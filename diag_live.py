@@ -1,20 +1,18 @@
-# náhľad vetvy dizajn-obce – profily obcí (PC a mobil), 2. kolo
+# produkcia po zlúčení #16 – podstránky v novom dizajne (overenie štýlov, bez osobných údajov)
 import subprocess, sys, os
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'playwright'], check=True)
 subprocess.run([sys.executable, '-m', 'playwright', 'install', '--with-deps', 'chromium'], check=True, capture_output=True)
 from playwright.sync_api import sync_playwright
-B = 'https://dizajn-obce.mestovcislach.pages.dev'
 os.makedirs('diag', exist_ok=True)
 with sync_playwright() as p:
     b = p.chromium.launch()
-    for u, n in [('/bratislavsky-kraj/pezinok/pezinok/', 'pez'), ('/banskobystricky-kraj/banska-bystrica/badin/', 'bad')]:
-        for typ, kw in [('pc', dict(viewport={'width': 1440, 'height': 1000})), ('mob', dict(**p.devices['iPhone 13']))]:
-            pg = b.new_page(**kw); ch = []
-            pg.on('pageerror', lambda e: ch.append(str(e)[:80]))
-            pg.goto(B + u, wait_until='load', timeout=60000); pg.wait_for_timeout(2500)
-            sir = pg.evaluate("document.documentElement.scrollWidth - innerWidth")
-            pg.screenshot(path=f'diag/obec-{typ}-{n}.jpg', quality=70)
-            print(typ, n, 'pretecenie:', sir, 'chyby JS:', ch)
-            pg.close()
+    for u in ['/bratislava/doprava/', '/trnava/', '/bratislavsky-kraj/pezinok/pezinok/', '/rebricky/']:
+        pg = b.new_page(viewport={'width': 1440, 'height': 1000}); ch = []
+        pg.on('pageerror', lambda e: ch.append(str(e)[:60]))
+        pg.goto('https://mestovcislach.sk' + u, wait_until='load', timeout=60000); pg.wait_for_timeout(2000)
+        r = pg.evaluate("""() => { const k = document.querySelector('main .kicker, .ob-cesta'); const t = document.querySelector('.ob-hlavne');
+          return [k ? getComputedStyle(k).fontFamily.slice(0, 22) : '-', t ? 'pas dlazdic' : '', document.documentElement.dataset.tema] }""")
+        print(u, r, 'chyby:', len(ch))
+        pg.close()
     b.close()
 print('HOTOVO')
