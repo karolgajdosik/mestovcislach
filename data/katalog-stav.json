@@ -1,8 +1,8 @@
 {
  "zdroj": "https://data.bratislava.sk",
  "pocty": {
-  "katalog": 603,
-  "osobitne": 34,
+  "katalog": 602,
+  "osobitne": 35,
   "vynechane": 19,
   "na_webe": 29
  },
@@ -4212,9 +4212,9 @@
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778142871000,
    "riadkov": 5717,
-   "stav": "katalog",
-   "kde": "/bratislava/katalog/81abdb9566e84d00aaad5ffd953d791a",
-   "stlpcov": 9
+   "stav": "osobitne",
+   "kde": "/bratislava/financie#faktury",
+   "pozn": "Objednávky Marianum"
   },
   {
    "id": "287e27b4174642369028a693db613320",

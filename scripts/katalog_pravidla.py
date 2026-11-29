@@ -28,7 +28,8 @@ OSOBITNE = {
     "7f719a61": ("/bratislava/financie#faktury", "Faktúry magistrátu", "zber_faktury.py"), "e3a9501c": ("/bratislava/financie#faktury", "Objednávky magistrátu", "zber_faktury.py"),
     "6b2c7034": ("/bratislava/financie#faktury", "Faktúry OLO", "zber_faktury.py"), "cb90eb53": ("/bratislava/financie#faktury", "Objednávky OLO", "zber_faktury.py"),
     "a5068dd4": ("/bratislava/financie#faktury", "Zmluvy OLO", "zber_faktury.py"), "bd9ee647": ("/bratislava/financie#faktury", "Faktúry Marianum", "zber_faktury.py"),
-    "b50effaa": ("/bratislava/financie#faktury", "Zmluvy Marianum", "zber_faktury.py"), "8cb2a28c": ("/bratislava/financie#faktury", "Faktúry MIB", "zber_faktury.py"),
+    "b50effaa": ("/bratislava/financie#faktury", "Zmluvy Marianum", "zber_faktury.py"),
+    "81abdb95": ("/bratislava/financie#faktury", "Objednávky Marianum", "zber_faktury.py"), "8cb2a28c": ("/bratislava/financie#faktury", "Faktúry MIB", "zber_faktury.py"),
     # bezpečnosť – udalosti mestskej polície (súhrny podľa MČ, ulíc, druhov a rokov)
     "2566d894": ("/bratislava/bezpecnost", "Priestupky podľa druhu 2017–2022", "zber_bezpecnost.py"), "22a2a9f6": ("/bratislava/bezpecnost", "Podozrenia z trestných činov", "zber_bezpecnost.py"),
     "45348130": ("/bratislava/bezpecnost", "Ostatné udalosti", "zber_bezpecnost.py"), "d3d71db2": ("/bratislava/bezpecnost", "Priestupky a výška pokút", "zber_bezpecnost.py"),

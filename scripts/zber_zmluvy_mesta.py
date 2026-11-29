@@ -22,7 +22,7 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 
 from spolocne import DATA, KOREN, s, spusti, zapis_ak_zmena
-from zber_zmluvy_mc import KONTAKT, POSKYTOVATEL, PRAVNA_FORMA, cislo, dalsi_dostupny_den, text
+from zber_zmluvy_mc import KONTAKT, POSKYTOVATEL, PRAVNA_FORMA, bez_osobnych, cislo, dalsi_dostupny_den, text
 
 OD = date(2022, 1, 1)
 ULOZISKO = DATA / "zmluvy-mesta"
@@ -52,9 +52,9 @@ def spracuj_den(d: date, zmluvy: dict) -> int:
             p = {k: v for k, v in re.findall(r"<(\w+)>(.*?)</\1>", re.sub(r"<prilohy>.*?</prilohy>", "", blok, flags=re.S), re.S)}
             i1, i2 = ico(p.get("ico1", "")), ico(p.get("ico", ""))
             if i1 in PODLA_ICO:
-                mesto, partner, ico_p = PODLA_ICO[i1], text(p.get("zs2", "")), i2
+                mesto, partner, ico_p = PODLA_ICO[i1], bez_osobnych(text(p.get("zs2", ""))), i2
             elif i2 in PODLA_ICO:
-                mesto, partner, ico_p = PODLA_ICO[i2], text(p.get("zs1", "")), i1
+                mesto, partner, ico_p = PODLA_ICO[i2], bez_osobnych(text(p.get("zs1", ""))), i1
             else:
                 continue
             podpis = (p.get("datum") or "")[:10]
