@@ -24,7 +24,7 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 
 from spolocne import DATA, KOREN, s, spusti, zapis_ak_zmena
-from zber_zmluvy_mc import KONTAKT, PRAVNA_FORMA, cislo, dalsi_dostupny_den, text
+from zber_zmluvy_mc import KONTAKT, PRAVNA_FORMA, bez_osobnych, cislo, dalsi_dostupny_den, text
 
 OD = date(2025, 1, 1)
 ULOZISKO = DATA / "zmluvy-obce"
@@ -106,9 +106,9 @@ def spracuj_den(d: date, podla_ico: dict[str, str], zmluvy: dict) -> int:
             p = {k: v for k, v in re.findall(r"<(\w+)>(.*?)</\1>", re.sub(r"<prilohy>.*?</prilohy>", "", blok, flags=re.S), re.S)}
             i1, i2 = ico(p.get("ico1", "")), ico(p.get("ico", ""))
             if i1 in podla_ico:
-                kod, partner, ico_p = podla_ico[i1], text(p.get("zs2", "")), i2
+                kod, partner, ico_p = podla_ico[i1], bez_osobnych(text(p.get("zs2", ""))), i2
             elif i2 in podla_ico:
-                kod, partner, ico_p = podla_ico[i2], text(p.get("zs1", "")), i1
+                kod, partner, ico_p = podla_ico[i2], bez_osobnych(text(p.get("zs1", ""))), i1
             else:
                 continue
             podpis = (p.get("datum") or "")[:10]
@@ -137,6 +137,13 @@ def nacitaj() -> tuple[dict, dict]:
     zmluvy: dict = {}
     for f in sorted(ULOZISKO.glob("20*.json")):
         zmluvy.update(json.loads(f.read_text(encoding="utf-8")))
+    for z in zmluvy.values():  # aj v už uložených zmluvách
+        if "p" in z:
+            p = bez_osobnych(z["p"])
+            if not p:
+                z.pop("p"); z.pop("i", None); z.pop("pr", None)
+            else:
+                z["p"] = p
     return stav, zmluvy
 
 
