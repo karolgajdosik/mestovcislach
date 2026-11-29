@@ -919,4 +919,17 @@ const uzkeBocne = /\/mapa\/?$/.test(Astro.url.pathname);
     .dolna-lista [aria-current] { background: var(--accent); color: var(--na-akcente); }
     .nova-verzia { bottom: calc(86px + env(safe-area-inset-bottom)); }
   }
+
+  /* ---- Dátový radar: podstránky (hlavička stránky, karty, tabuľky, fotka sekcie) ---- */
+  main .hero { padding-top: 44px; }
+  main .kicker { display: inline-flex; align-items: center; gap: 9px; font-family: var(--mono) !important; font-weight: 500 !important; font-size: 0.74rem !important; letter-spacing: 0.06em !important; text-transform: uppercase; color: var(--data) !important; }
+  main .kicker::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--data); box-shadow: 0 0 10px var(--data); flex: none; }
+  main .hero h1 { font-size: clamp(2.5rem, 6vw, 4.2rem); line-height: 0.97; letter-spacing: -0.045em; font-weight: 700; }
+  main .lead { font-size: 1.1rem; line-height: 1.55; }
+  main .card h2 { letter-spacing: -0.025em; }
+  main table th { font-family: var(--mono); font-weight: 500; font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+  main table td { font-variant-numeric: tabular-nums; }
+  main input[type='search'], main input[type='text'], main select { border-radius: 12px; }
+  .foto-pas { border-radius: 22px !important; border: 1px solid var(--line); }
+  .foto-pas::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background-image: linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px); background-size: 32px 32px; mask-image: linear-gradient(to top, #000, transparent 85%); -webkit-mask-image: linear-gradient(to top, #000, transparent 85%); }
 </style>
