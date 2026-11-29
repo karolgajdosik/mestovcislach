@@ -1163,8 +1163,8 @@
   {
    "typ": "zmluvy",
    "zdroj": "https://opendata.kosice.sk/datasets/6b66219049674794b462b90512081220",
-   "zaznamov": 47186,
-   "skryte_fyzicke_osoby": 7233,
+   "zaznamov": 47220,
+   "skryte_fyzicke_osoby": 7235,
    "roky": {
     "2010": {
      "pocet": 2,
@@ -1263,10 +1263,10 @@
      "fo_suma": 80771190
     },
     "2026": {
-     "pocet": 1189,
-     "suma": 248000168,
-     "fo_pocet": 545,
-     "fo_suma": 97634635
+     "pocet": 1193,
+     "suma": 248002887,
+     "fo_pocet": 547,
+     "fo_suma": 97636655
     }
    },
    "dodavatelia_posledne_3_roky": [
@@ -1407,18 +1407,18 @@
      "popis": "Zmluva o poskytnutí NFP, kód projektu: 401301G285 - Most č. M5850 na ceste II/547 a lávka, Hlinkova ul., Košice"
     },
     {
-     "datum": "2025-12-18",
-     "dodavatel": "Všeobecná úverová banka, a.s.",
-     "ico": "31320155",
-     "suma": 10000000,
-     "popis": "Zmluva o termínovanom úvere č. 892/2025/UZ"
-    },
-    {
      "datum": "2025-12-09",
      "dodavatel": "Slovenská sporiteľňa, a.s.",
      "ico": "00151653",
      "suma": 10000000,
      "popis": "Zmluva o úvere č. 1488/CC/25"
+    },
+    {
+     "datum": "2025-12-18",
+     "dodavatel": "Všeobecná úverová banka, a.s.",
+     "ico": "31320155",
+     "suma": 10000000,
+     "popis": "Zmluva o termínovanom úvere č. 892/2025/UZ"
     },
     {
      "datum": "2026-05-24",
@@ -1841,8 +1841,8 @@
   {
    "typ": "objednávky",
    "zdroj": "https://opendata.kosice.sk/datasets/06d4cb2866c54b43bb1997f7edf86f4d",
-   "zaznamov": 24504,
-   "skryte_fyzicke_osoby": 5240,
+   "zaznamov": 24509,
+   "skryte_fyzicke_osoby": 5241,
    "roky": {
     "2011": {
      "pocet": 991,
@@ -1935,10 +1935,10 @@
      "fo_suma": 532883
     },
     "2026": {
-     "pocet": 1866,
-     "suma": 12413294,
-     "fo_pocet": 240,
-     "fo_suma": 462097
+     "pocet": 1871,
+     "suma": 12419269,
+     "fo_pocet": 241,
+     "fo_suma": 462174
     }
    },
    "dodavatelia_posledne_3_roky": [
@@ -1950,8 +1950,8 @@
     },
     {
      "ico": "44518684",
-     "pocet": 471,
-     "suma": 7191629,
+     "pocet": 472,
+     "suma": 7196414,
      "nazov": "Bytový podnik mesta Košice, s.r.o."
     },
     {
@@ -2040,8 +2040,8 @@
     },
     {
      "ico": "50673289",
-     "pocet": 5,
-     "suma": 240884,
+     "pocet": 6,
+     "suma": 241441,
      "nazov": "Box Park, s.r.o."
     },
     {
@@ -2149,13 +2149,6 @@
      "popis": "Objednávame si u Vás stavebné práce na základe priloženého rozpočtu za dodržania špecifikácie a zmluvných podmienok realizácie ktoré tvoria prílohu č. 2. Zaručná doba na dodanie a osadenie odvodňovací"
     },
     {
-     "datum": "2025-11-27",
-     "dodavatel": "Eryva s.r.o.",
-     "ico": "55451209",
-     "suma": 136244.82,
-     "popis": "V súlade s výsledkom verejného obstarávania na predmet zákazky \"Výmena strešných plášťov vo vybraných MŠ\" si u Vás objednávame uskutočnenie všetkých prác a dodávok v rozsahu výkazu výmer.- celková cen"
-    },
-    {
      "datum": "2026-03-17",
      "dodavatel": "SAROUTE, s.r.o.",
      "ico": "31606458",
@@ -2168,9 +2161,16 @@
      "ico": "51658330",
      "suma": 119873.5,
      "popis": "Objednávame si u Vás na základe cenovej ponuky :Dodanie SMART LED svietidiel verejného osvetlenia 2026 - Dodanie 222 ks SMART LED svietidiel v meste Košice.Cena je uvedená s DPH"
+    },
+    {
+     "datum": "2026-07-16",
+     "dodavatel": "SEAK, s.r.o.",
+     "ico": "46150749",
+     "suma": 116572.3,
+     "popis": "Objednávame si u Vás na základe cenovej ponuky :Dodanie a výmena s montážou pôvodných trubicových stropných svietidiel za LED svietidlá v pasáži na ulici Budapeštianska.Cena je uvedená s DPH"
     }
    ]
   }
  ],
- "aktualizovane": "2026-11-27T09:29:55+00:00"
+ "aktualizovane": "2026-11-29T20:16:37+00:00"
 }
