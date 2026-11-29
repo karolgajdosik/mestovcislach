@@ -1,14 +1,21 @@
-import json, urllib.request
-UA={'User-Agent':'mestovcislach.sk (info@mestovcislach.sk)'}
-g=lambda u: urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60).read()
-d=json.loads(g('https://mestovcislach.sk/data/studio/obce.json'))
-v=[o for o in d['oblasti'] if o['id']=='volby'][0]
-print('volby polia',len(v['polia']),[p['k'] for p in v['polia']][-18:][:4],'pokrytie',v['polia'][-1]['pocet'])
-ii=[o[0] for o in d['obce']].index('508454')
-h=json.loads(g('https://mestovcislach.sk/data/studio/volby.json'))['h']
-print('Badin PS 2023',h['n23ps'][ii],'Pellegrini',h['p24peterpellegrini'][ii])
-for u in ['https://mestovcislach.sk/data/mestovcislach-obce.pbids','https://mestovcislach.sk/data/mestovcislach-obce.pq']:
-    r=urllib.request.urlopen(urllib.request.Request(u,headers=UA)); print(u.split('/')[-1],r.status,r.headers.get('content-type'),r.headers.get('content-disposition'))
-t=g('https://mestovcislach.sk/banskobystricky-kraj/ziar-nad-hronom/kremnica/').decode()
-print('Kremnica title', t.split('<title>')[1].split('</title>')[0])
+# náhľad nového dizajnu (vetva novy-dizajn) – snímky PC a mobil, kontrola písma a chýb
+import subprocess, sys, os
+subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'playwright'], check=True)
+subprocess.run([sys.executable, '-m', 'playwright', 'install', '--with-deps', 'chromium'], check=True, capture_output=True)
+from playwright.sync_api import sync_playwright
+B = 'https://novy-dizajn.mestovcislach.pages.dev'
+os.makedirs('diag', exist_ok=True)
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    for u, n in [('/', 'uvod'), ('/bratislava/', 'ba'), ('/datove-studio/', 'studio')]:
+        for typ, kw in [('pc', dict(viewport={'width': 1440, 'height': 1000})), ('mob', dict(**p.devices['iPhone 13']))]:
+            pg = b.new_page(**kw); ch = []
+            pg.on('pageerror', lambda e: ch.append(str(e)))
+            pg.on('console', lambda m: ch.append(m.text) if m.type == 'error' else None)
+            pg.goto(B + u, wait_until='networkidle'); pg.wait_for_timeout(1200)
+            pismo = pg.evaluate("document.fonts.check('16px \"Space Grotesk Variable\"') + ' ' + getComputedStyle(document.body).fontFamily.slice(0,40) + ' tema=' + document.documentElement.dataset.tema")
+            pg.screenshot(path=f'diag/nahlad-{typ}-{n}.jpg', quality=70)
+            print(typ, u, 'pismo:', pismo, 'chyby:', len(ch), ch[:2])
+            pg.close()
+    b.close()
 print('HOTOVO')
