@@ -3,15 +3,15 @@
   "nazov": "Mesto Prešov – GTFS MHD Prešov (Dopravný podnik mesta Prešov), CC BY 4.0",
   "url": "https://www.arcgis.com/home/item.html?id=f1033ca6c2f4461d9aba285e1c7cb079"
  },
- "den": "2026-10-19",
+ "den": "2026-11-30",
  "platnost": [
-  "20260901",
-  "20261031"
+  "20261001",
+  "20261212"
  ],
  "spolu": {
   "spojov": 1637,
   "liniek": 55,
-  "zastavok": 262,
+  "zastavok": 261,
   "odchodov": 24995,
   "trolejbusovych": 8
  },
@@ -852,8 +852,8 @@
   },
   {
    "nazov": "Duklianska  *",
-   "lat": 49.00298,
-   "lon": 21.24246,
+   "lat": 49.00301,
+   "lon": 21.2425,
    "odchody": 328,
    "linky": [
     "1",
@@ -912,8 +912,8 @@
   },
   {
    "nazov": "Dopravný podnik  *",
-   "lat": 49.01072,
-   "lon": 21.25765,
+   "lat": 49.01105,
+   "lon": 21.25842,
    "odchody": 261,
    "linky": [
     "1",
@@ -3541,16 +3541,7 @@
    "linky": [
     "P"
    ]
-  },
-  {
-   "nazov": "Garáž",
-   "lat": 49.01335,
-   "lon": 21.26115,
-   "odchody": 0,
-   "linky": [
-    "1"
-   ]
   }
  ],
- "aktualizovane": "2026-11-01T10:19:39+00:00"
+ "aktualizovane": "2026-11-29T20:09:35+00:00"
 }
