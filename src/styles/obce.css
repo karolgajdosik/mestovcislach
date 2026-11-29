@@ -213,10 +213,11 @@ main section[id], main .ob-blok, main .ob-dva[id] { scroll-margin-top: 64px; }
 .ob-hero .lead { font-size: 1.05rem; }
 /* hlavné čísla: spojený pás dlaždíc */
 .ob-hlavne { gap: 1px !important; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
-.ob-hlavne > li { flex: 1 1 112px !important; border: 0 !important; border-radius: 0 !important; padding: 14px 16px !important; }
+.ob-hlavne > li { flex: 1 1 112px !important; border: 0 !important; border-radius: 0 !important; padding: 14px !important; }
 .ob-hlavne b { font-size: clamp(1.2rem, 1.9vw, 1.55rem) !important; white-space: nowrap; }
 .ob-hlavne small { display: block; color: var(--muted); font-family: var(--mono); font-size: .72rem; margin-top: 2px; }
-.ob-hlavne span { overflow-wrap: anywhere; }
+.ob-hlavne span { font-size: .8rem; overflow-wrap: break-word; hyphens: auto; }
+@media (min-width: 900px) { .ob-hero.s-fotkou { grid-template-columns: minmax(0, 1fr) minmax(260px, 350px); } }
 .ob-hlavne .ob-lepsie b { color: var(--data); }
 .ob-hlavne .ob-horsie b { color: var(--accent); }
 .ob-akcia, .ob-kviz { border-radius: 12px !important; }
