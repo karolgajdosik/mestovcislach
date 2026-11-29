@@ -12,11 +12,11 @@
  },
  "mesto": {
   "km": {
-   "cyklocesticka": 149.9,
+   "cyklocesticka": 150.1,
    "spolocna": 31.7,
-   "cyklopruh": 36.5
+   "cyklopruh": 36.6
   },
-  "km_spolu": 218.1
+  "km_spolu": 218.4
  },
  "mestske_casti": [
   {
@@ -35,11 +35,11 @@
    "kod_obce": "529320",
    "nazov": "Ružinov",
    "km": {
-    "cyklocesticka": 21.7,
+    "cyklocesticka": 21.8,
     "spolocna": 6.1,
     "cyklopruh": 3.9
    },
-   "km_spolu": 31.7,
+   "km_spolu": 31.8,
    "km_na_km2": 0.8,
    "m_na_obyvatela": 0.38
   },
@@ -47,11 +47,11 @@
    "kod_obce": "529346",
    "nazov": "Nové Mesto",
    "km": {
-    "cyklocesticka": 12.4,
+    "cyklocesticka": 12.5,
     "spolocna": 1.6,
     "cyklopruh": 5.2
    },
-   "km_spolu": 19.2,
+   "km_spolu": 19.3,
    "km_na_km2": 0.51,
    "m_na_obyvatela": 0.42
   },
@@ -193,11 +193,11 @@
    "km": {
     "cyklocesticka": 0.3,
     "spolocna": 0.9,
-    "cyklopruh": 1.8
+    "cyklopruh": 1.9
    },
-   "km_spolu": 2.9,
-   "km_na_km2": 0.34,
-   "m_na_obyvatela": 0.08
+   "km_spolu": 3.1,
+   "km_na_km2": 0.35,
+   "m_na_obyvatela": 0.09
   },
   {
    "kod_obce": "529419",
@@ -224,5 +224,5 @@
    "m_na_obyvatela": 0.13
   }
  ],
- "aktualizovane": "2026-11-22T19:41:10+00:00"
+ "aktualizovane": "2026-11-29T12:36:57+00:00"
 }

@@ -154,14 +154,14 @@
    "nazov": "Rača",
    "obyvatelia": 26686,
    "lekarne": 9,
-   "ambulancie": 7,
+   "ambulancie": 6,
    "nemocnice": 1,
    "nabijanie": 5,
    "nabijacie_miesta": 15,
    "pamiatky": 0,
    "stromy": 0,
    "lekarne_na_10000": 3.4,
-   "ambulancie_na_10000": 2.6
+   "ambulancie_na_10000": 2.2
   },
   {
    "kod_obce": "529494",
@@ -182,14 +182,14 @@
    "nazov": "Ružinov",
    "obyvatelia": 84233,
    "lekarne": 61,
-   "ambulancie": 104,
+   "ambulancie": 105,
    "nemocnice": 30,
    "nabijanie": 40,
    "nabijacie_miesta": 124,
    "pamiatky": 1,
    "stromy": 2,
    "lekarne_na_10000": 7.2,
-   "ambulancie_na_10000": 12.3
+   "ambulancie_na_10000": 12.5
   },
   {
    "kod_obce": "528595",
@@ -262,5 +262,5 @@
    "ambulancie_na_10000": 0.0
   }
  ],
- "aktualizovane": "2026-11-22T19:41:28+00:00"
+ "aktualizovane": "2026-11-29T12:37:15+00:00"
 }
