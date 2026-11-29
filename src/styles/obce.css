@@ -202,3 +202,46 @@ main section[id], main .ob-blok, main .ob-dva[id] { scroll-margin-top: 64px; }
 .ob-nove ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; }
 .ob-nove time { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 4px; }
 .ob-rebr { margin: 8px 0 0; font-size: .88rem; }
+
+/* ===== Dizajn „Dátový radar“ – profil obce (2026-11) ===== */
+.ob-cesta { font-family: var(--mono); font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; color: var(--data); margin-bottom: 10px; }
+.ob-cesta a { color: inherit; text-decoration: none; }
+.ob-cesta a:hover { text-decoration: underline; }
+.ob-hero h1 { font-size: clamp(2.6rem, 7vw, 5rem); line-height: .95; letter-spacing: -.05em; margin: 0 0 12px; }
+.ob-hero h1::after { content: '.'; color: var(--accent); }
+.ob-hero h1.ob-s-erbom::after { margin-left: -.6rem; } /* bodka hneď za názvom aj pri erbe (flex s medzerou) */
+.ob-hero .lead { font-size: 1.05rem; }
+/* hlavné čísla: spojený pás dlaždíc */
+.ob-hlavne { gap: 1px !important; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.ob-hlavne > li { flex: 1 1 112px !important; border: 0 !important; border-radius: 0 !important; padding: 14px 16px !important; }
+.ob-hlavne b { font-size: clamp(1.2rem, 1.9vw, 1.55rem) !important; white-space: nowrap; }
+.ob-hlavne small { display: block; color: var(--muted); font-family: var(--mono); font-size: .72rem; margin-top: 2px; }
+.ob-hlavne span { overflow-wrap: anywhere; }
+.ob-hlavne .ob-lepsie b { color: var(--data); }
+.ob-hlavne .ob-horsie b { color: var(--accent); }
+.ob-akcia, .ob-kviz { border-radius: 12px !important; }
+.ob-moja[aria-pressed='true'] { background: var(--accent); color: var(--na-akcente); border-color: var(--accent); }
+.ob-hero-foto img { border-radius: 20px; }
+@media (max-width: 899px) { .ob-hero-foto img { border-radius: 0; } }
+/* obsah stránky: číslované čipy */
+.ob-obsah ul { counter-reset: obs; }
+.ob-obsah a { border-radius: 10px; counter-increment: obs; gap: 7px; }
+.ob-obsah a::before { content: counter(obs, decimal-leading-zero); font-family: var(--mono); font-size: .68rem; font-weight: 500; color: var(--muted); }
+.ob-obsah a[aria-current] { background: var(--card); color: var(--text); border-color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); }
+.ob-obsah a[aria-current]::before { color: var(--accent); }
+/* veľké bloky */
+.ob-blok { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); }
+.ob-blok h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); letter-spacing: -.035em; }
+.ob-blok h2::before { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+/* graf obyvateľov */
+.ob-graf { height: 190px; overflow: visible; }
+.ob-graf path.plocha[fill] { fill: url(#ob-plocha-g); }
+.ob-graf .mriezka { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
+.ob-graf .bod { fill: var(--bg); stroke: var(--accent); stroke-width: 2.5; }
+.ob-graf text { font-family: var(--mono); }
+/* pruhy a tabuľky */
+.ob-bary .pruh { background: color-mix(in srgb, var(--line) 70%, transparent); }
+.ob-tab th { font-family: var(--mono); font-size: .72rem; font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.ob-tab th button { font-weight: 500; }
+.ob-skratka { border-left: 0 !important; background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 12%, var(--card)) 0%, var(--card) 70%) !important; border-color: color-mix(in srgb, var(--accent) 30%, var(--line)) !important; }
+.ob-bary .pruh i { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 45%, transparent), var(--accent)); border-radius: inherit; }

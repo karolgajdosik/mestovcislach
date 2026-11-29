@@ -49,3 +49,12 @@ export function ukazovatele(): Ukazovatele[] {
 export function rokyUkazovatelov() {
   return { rozpocet: (rozpocetInfo() as any)?.rok ?? null, klima: (klimaInfo() as any)?.obdobie ?? null, ovzdusie: (ovzdusieInfo() as any)?.rok ?? null, nez: (nezamInfo() as any)?.mesiac ?? null };
 }
+
+// Medián ukazovateľa cez všetky obce Slovenska (na porovnanie v hlavných dlaždiciach profilu obce)
+const MEDIANY: Record<string, number | null> = {};
+export function medianSR(k: string): number | null {
+  if (k in MEDIANY) return MEDIANY[k];
+  const v = ukazovatele().map((x) => x.h[k]).filter((x): x is number => x != null && Number.isFinite(x)).sort((a, b) => a - b);
+  const m = v.length >> 1;
+  return (MEDIANY[k] = v.length ? (v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2) : null);
+}
