@@ -43,7 +43,7 @@ const pripravujeme = MESTA.filter((m) => !m.aktivne);
 <Base title="mestovčíslach.sk – slovenské mestá v číslach" description="Otvorené dáta o slovenských mestách prehľadne a so zdrojmi: obyvatelia, voľby, peniaze, doprava, výstavba a živé údaje." jsonld={webSite()}>
   <section class="hero">
     <div class="hero-text">
-      <p class="kicker mono"><i aria-hidden="true"></i>Otvorené dáta · aktualizované {aktualizovane}</p>
+      <p class="kicker mono">Otvorené dáta · aktualizované {aktualizovane}</p>
       <h1>Slovensko <span>v číslach.</span></h1>
       <p class="lead">Každá obec a každé mesto – obyvatelia, voľby, rozpočet, zmluvy, doprava, výstavba aj živé údaje. Bez registrácie, so zdrojom pri každom čísle.</p>
       <p class="skuste"><span class="mono">Skúste:</span>
@@ -119,8 +119,8 @@ const pripravujeme = MESTA.filter((m) => !m.aktivne);
   .hero-text { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
   .kicker { display: inline-flex; align-items: center; gap: 10px; color: var(--data); text-transform: uppercase; letter-spacing: 0.05em !important; font-size: 0.78rem; font-weight: 500 !important; margin: 0; }
   .kicker i { width: 8px; height: 8px; border-radius: 50%; background: var(--data); box-shadow: 0 0 12px var(--data); flex: none; }
-  h1 { font-size: clamp(3rem, 8.5vw, 5.6rem); line-height: 0.92; letter-spacing: -0.05em; margin: 0; }
-  h1 span { display: block; color: var(--accent); }
+  .hero-text h1 { font-size: clamp(3rem, 8.5vw, 5.6rem); line-height: 0.92; letter-spacing: -0.05em; margin: 0; }
+  .hero-text h1 span { display: block; color: var(--accent); }
   .lead { color: var(--muted); font-size: 1.12rem; line-height: 1.55; max-width: 34em; margin: 0; }
   .skuste { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
   .skuste .mono { font-size: 0.72rem; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-right: 2px; }
