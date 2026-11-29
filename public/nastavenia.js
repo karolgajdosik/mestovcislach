@@ -13,7 +13,8 @@
   if (l !== 'sk') d.className += ' prekladam';
   // graf vložený na iný web (/vlozit/…, functions/vlozit) – bez hlavičky, menu a pätičky
   if (d.getAttribute('data-vlozit')) d.className += ' vlozene';
-  var tmava = v.tema === 'tmava' || (v.tema !== 'svetla' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  // dizajn „Dátový radar“: predvolený je tmavý režim; „auto“ = podľa zariadenia
+  var tmava = !v.tema || v.tema === 'tmava' || (v.tema === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
   d.setAttribute('data-tema', tmava ? 'tmava' : 'svetla');
   if (v.slabozraky) d.setAttribute('data-slabozraky', '1');
   var p = (v.pismo || 100) * (v.slabozraky ? 1.2 : 1);
