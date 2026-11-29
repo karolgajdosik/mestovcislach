@@ -2,7 +2,7 @@
  "mesto": "presov",
  "ico": "00327646",
  "od": "2022-01-01",
- "do": "2026-11-27",
+ "do": "2026-11-28",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
@@ -167,14 +167,6 @@
   ],
   "najvacsie_12_mesiacov": [
    {
-    "datum": "2025-11-28",
-    "dodavatel": "Všeobecná úverová banka, a.s.",
-    "ico": "31320155",
-    "suma": 8000000.0,
-    "popis": "Zmluva o termínovanom úvere č. 891/2025/UZ",
-    "url": "https://www.crz.gov.sk/zmluva/11667050/"
-   },
-   {
     "datum": "2026-11-10",
     "dodavatel": "PEhAES, a.s.",
     "ico": "00155764",
@@ -285,6 +277,14 @@
     "suma": 1688414.05,
     "popis": "Dodatok č. 1 k Zmluve o poskytnutí nenávratného finančného príspevku č. Z401101C148 zo dňa 24.11.2025",
     "url": "https://www.crz.gov.sk/zmluva/12490899/"
+   },
+   {
+    "datum": "2026-10-12",
+    "dodavatel": "Úrad práce, sociálnych vecí a rodiny Prešov",
+    "ico": "",
+    "suma": 1493242.79,
+    "popis": "Dodatok o navýšení finančného príspevku k dohode č. 2024/PO/043",
+    "url": "https://www.crz.gov.sk/zmluva/12928426/"
    }
   ],
   "dotacie_poskytnute": [
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-11-28T14:21:03+00:00"
+ "aktualizovane": "2026-11-29T14:24:01+00:00"
 }
