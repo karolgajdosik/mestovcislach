@@ -45,7 +45,7 @@
   const hodnota = document.getElementById('zb-hodnota')!;
   const slabo = document.getElementById('zb-slabozraky')!;
 
-  const tmava = () => v.tema === 'tmava' || (v.tema !== 'svetla' && matchMedia('(prefers-color-scheme: dark)').matches);
+  const tmava = () => !v.tema || v.tema === 'tmava' || (v.tema === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
   function pouzi(prekreslit: boolean) {
     const predtym = d.dataset.tema;
     d.dataset.tema = tmava() ? 'tmava' : 'svetla';
@@ -54,7 +54,7 @@
     d.style.fontSize = pismo === 100 ? '' : `${pismo}%`;
     try { localStorage.setItem('zobrazenie', JSON.stringify(v)); } catch { /* nevadí – platí aspoň na tejto stránke */ }
     // ovládacie prvky
-    panel.querySelectorAll<HTMLInputElement>('input[name=zb-tema]').forEach((i) => (i.checked = i.value === (v.tema ?? 'auto')));
+    panel.querySelectorAll<HTMLInputElement>('input[name=zb-tema]').forEach((i) => (i.checked = i.value === (v.tema ?? 'tmava')));
     hodnota.textContent = `${v.pismo ?? 100} %`;
     (document.getElementById('zb-mensie') as HTMLButtonElement).disabled = (v.pismo ?? 100) <= KROKY[0];
     (document.getElementById('zb-vacsie') as HTMLButtonElement).disabled = (v.pismo ?? 100) >= KROKY[KROKY.length - 1];
@@ -82,7 +82,7 @@
   slabo.addEventListener('click', () => { v.slabozraky = !v.slabozraky; pouzi(false); });
   document.getElementById('zb-reset')!.addEventListener('click', () => { const t = tmava(); v = {}; pouzi(t !== tmava()); });
   // pri voľbe „podľa zariadenia“ sledujeme zmenu systému
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (!v.tema || v.tema === 'auto') pouzi(true); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (v.tema === 'auto') pouzi(true); });
 </script>
 
 <style>

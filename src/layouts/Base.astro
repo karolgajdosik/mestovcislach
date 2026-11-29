@@ -13,6 +13,9 @@ import Rozcestnik from '../components/Rozcestnik.astro';
 import { fotoPreStranku } from '../lib/fotky';
 import { obceSKvizom } from '../lib/obce';
 import { VERZIA } from '../lib/verzia';
+// Písma dizajnu „Dátový radar“ – hostené u nás (žiadne Google Fonts, GDPR); stiahne sa len potrebná sada znakov
+import '@fontsource-variable/space-grotesk/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
 interface Props {
   title: string;
   description?: string;
@@ -541,28 +544,37 @@ const uzkeBocne = /\/mapa\/?$/.test(Astro.url.pathname);
   .preklad-pruh { background: var(--accent-soft); border-bottom: 1px solid var(--line); font-size: 0.8rem; color: var(--text); }
   .preklad-pruh .wrap { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; padding-top: 6px; padding-bottom: 6px; }
   .preklad-pruh button { border: 0; background: none; padding: 0; color: var(--accent); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+  /* Dizajn „Dátový radar“: svetlý variant */
   :root {
-    --bg: #f7f7f5;
+    --bg: #f3f5f8;
     --card: #ffffff;
-    --text: #1b1d21;
-    --muted: #5d636e;
-    --line: #e3e4e0;
-    --accent: #c8102e;
-    --accent-soft: #c8102e1a;
+    --text: #0b0f16;
+    --muted: #556071;
+    --line: #dde2ea;
+    --accent: #d61f35;
+    --accent-soft: #d61f351a;
     --na-akcente: #ffffff; /* text na pozadí v akcentovej farbe */
-    --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --data: #0a87a3; /* dátová (azúrová) farba */
+    --na-datach: #ffffff;
+    --mriezka: rgb(11 15 22 / 0.045);
+    --font: 'Space Grotesk Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   }
-  /* Tmavý režim: data-tema nastavuje skript v <head> podľa voľby používateľa alebo systému */
+  /* Tmavý variant (predvolený): grafitová s jemnou mriežkou, signálna červená a dátová azúrová.
+     data-tema nastavuje skript v <head> (public/nastavenia.js) podľa voľby používateľa */
   :root[data-tema="tmava"] {
     color-scheme: dark;
-    --bg: #121417;
-    --card: #1b1e23;
-    --text: #eceef1;
-    --muted: #9aa1ad;
-    --line: #2c3037;
-    --accent: #ff4d63;
-    --accent-soft: #ff4d6326;
-    --na-akcente: #16181c;
+    --bg: #07090d;
+    --card: #0d1118;
+    --text: #e9eef5;
+    --muted: #8f9bad;
+    --line: #222a36;
+    --accent: #ff3b4e;
+    --accent-soft: #ff3b4e26;
+    --na-akcente: #07090d;
+    --data: #38d9f5;
+    --na-datach: #07090d;
+    --mriezka: rgb(255 255 255 / 0.035);
   }
   /* Režim pre slabozrakých: vysoký kontrast, výraznejšie okraje a odkazy, väčšie riadkovanie, bez animácií */
   :root[data-slabozraky] {
@@ -680,7 +692,7 @@ const uzkeBocne = /\/mapa\/?$/.test(Astro.url.pathname);
     .mp-obsah { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 6px 12px 8px; max-width: 760px; margin: 0 auto; }
     .mesta-pas a { display: flex; align-items: center; justify-content: center; height: 30px; padding: 0 4px; border-radius: 15px; text-decoration: none; color: var(--text); font-weight: 600; font-size: 0.82rem; white-space: nowrap; overflow: hidden; background: var(--bg); border: 1px solid var(--line); }
     .mesta-pas a[aria-current] { background: var(--text); color: var(--card); border-color: var(--text); }
-    .mesta-pas .mp-oddel, .mesta-pas a[href='/porovnanie'] { display: none; }
+    .mesta-pas .mp-oddel, .mesta-pas a[href^='/porovnanie'] { display: none; }
   }
   .mp-kratke { display: none; }
   @media (max-width: 599px) {
@@ -851,4 +863,60 @@ const uzkeBocne = /\/mapa\/?$/.test(Astro.url.pathname);
   .podklad-prepinac input:checked + span { background: var(--text); color: var(--card); }
   .podklad-prepinac input:focus-visible + span { outline: 2px solid var(--accent); }
   :root[data-tema="tmava"] .podklad-osm { filter: grayscale(1) invert(1) brightness(0.8) contrast(0.85); }
+
+  /* =====================================================================
+     Dizajn „Dátový radar“ (2026-11): mriežka v pozadí, písmo Space Grotesk,
+     čísla v JetBrains Mono, väčšie zaoblenie, signálna červená + dátová azúrová.
+     Prepisuje staršie pravidlá vyššie – preto je na konci.
+     ===================================================================== */
+  body { background-color: var(--bg); background-image: linear-gradient(var(--mriezka) 1px, transparent 1px), linear-gradient(90deg, var(--mriezka) 1px, transparent 1px); background-size: 48px 48px; background-attachment: fixed; }
+  html.vlozene body { background-image: none; }
+  :root[data-slabozraky] body { background-image: none; }
+  h1, h2, h3, h4 { letter-spacing: -0.025em; }
+  h1 { font-weight: 700; letter-spacing: -0.04em; }
+  /* čísla: neproporčné písmo ako na prístrojovej doske */
+  .kpi .value, .ob-cisla b, .ob-tab .num, .ob-zoznam small, .m-cislo strong, .velke, .cislo, .mono { font-family: var(--mono); font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .kpi .value { font-size: 1.85rem; }
+  .ob-cisla b { font-size: 1.35rem; }
+  .card { border-radius: 20px; }
+  .ob-cisla li { border-radius: 16px; }
+  .kpis { gap: 1px !important; background: var(--line); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+  .kpis > .kpi, .kpis > .card { border: 0 !important; border-radius: 0 !important; margin: 0 !important; }
+  /* hlavička: priesvitná so sklom */
+  /* sklo len na počítači – na mobile by backdrop-filter uväznil panely s position: fixed (Zobrazenie) */
+  .top { background: var(--bg); box-shadow: 0 1px 0 var(--line); }
+  @media (min-width: 1100px) { .top { background: color-mix(in srgb, var(--bg) 84%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); } }
+  .top .mesta-pas, .top .menu { background: transparent; }
+  .logo { position: relative; padding-left: 37px; font-weight: 700; letter-spacing: -0.035em; }
+  .logo::before { content: '#'; position: absolute; left: 0; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--na-akcente); font-family: var(--mono); font-size: 0.9rem; font-weight: 700; letter-spacing: 0; flex: none; }
+  @media (max-width: 600px) { .logo { padding-left: 30px; } .logo::before { width: 23px; height: 23px; border-radius: 7px; font-size: 0.78rem; } }
+  .hlava-kviz { border-radius: 12px; }
+  @media (min-width: 1100px) { .hlava-video { border-radius: 12px; border-width: 1px; } }
+  .hlava-studio { background: var(--data); border-color: var(--data); color: var(--na-datach); }
+  .hlava-studio:hover { color: var(--na-datach); border-color: var(--data); filter: brightness(1.08); }
+  .mesta-pas a, .menu a, .mesto-volba { border-radius: 10px; }
+  .mesta-pas a[aria-current], .menu a[aria-current='page'], .bocne a[aria-current='page'] { background: var(--card); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+  .mesta-pas a:last-child[aria-current] { color: var(--text); }
+  .menu a[aria-current='page'] svg, .bocne a[aria-current='page'] svg { color: var(--accent); stroke: var(--accent); }
+  .bocne a[aria-current='page'] { box-shadow: inset 2px 0 0 var(--accent), inset 0 0 0 1px var(--line); }
+  .bocne-mesto, .bocne-skupina, .mp-nadpis, .zive-titul { font-family: var(--mono); font-weight: 500; letter-spacing: 0.08em; }
+  .chip { font-variant-numeric: tabular-nums; border-radius: 8px; }
+  .zive { background: transparent; }
+  .zive-titul i { background: var(--data); box-shadow: 0 0 10px var(--data); }
+  @keyframes pulz { 50% { box-shadow: 0 0 2px var(--data); } }
+  /* pätička */
+  .foot { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 28px; }
+  .foot-odkazy a { color: var(--text); }
+  /* mobil a tablet: plávajúca spodná lišta */
+  @media (max-width: 1099px) {
+    body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+    .dolna-lista {
+      left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); height: 64px; padding: 6px; gap: 2px;
+      border: 1px solid var(--line); border-radius: 20px; background: color-mix(in srgb, var(--card) 94%, transparent);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 12px 40px rgb(0 0 0 / 0.35);
+    }
+    .dolna-lista a, .dolna-lista button { border-radius: 14px; padding: 4px 2px; }
+    .dolna-lista [aria-current] { background: var(--accent); color: var(--na-akcente); }
+    .nova-verzia { bottom: calc(86px + env(safe-area-inset-bottom)); }
+  }
 </style>
