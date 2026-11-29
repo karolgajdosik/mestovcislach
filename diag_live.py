@@ -12,7 +12,7 @@ with sync_playwright() as p:
             pg = b.new_page(**kw); ch = []
             pg.on('pageerror', lambda e: ch.append(str(e)))
             pg.on('console', lambda m: ch.append(m.text) if m.type == 'error' else None)
-            pg.goto(B + u, wait_until='networkidle'); pg.wait_for_timeout(1200)
+            pg.goto(B + u, wait_until='load', timeout=60000); pg.wait_for_timeout(2500)
             pismo = pg.evaluate("document.fonts.check('16px \"Space Grotesk Variable\"') + ' ' + getComputedStyle(document.body).fontFamily.slice(0,40) + ' tema=' + document.documentElement.dataset.tema")
             pg.screenshot(path=f'diag/nahlad-{typ}-{n}.jpg', quality=70)
             print(typ, u, 'pismo:', pismo, 'chyby:', len(ch), ch[:2])
