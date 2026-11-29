@@ -1072,7 +1072,7 @@
    "popis": "Dataset obsahuje namerané údaje z cyklosčítačov v oblasti Košíc.",
    "jazyk": "sk-sk",
    "licencia": "Creative Commons Attribution 4.0 International License",
-   "velkost": 35241984,
+   "velkost": 35274752,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -1091,7 +1091,7 @@
      "nazov": "KE_pocitadla",
      "druh": "vrstva",
      "geometria": "esriGeometryPoint",
-     "pocet": 183602,
+     "pocet": 183794,
      "polia": [
       [
        "OBJECTID",
@@ -1199,7 +1199,7 @@
    "popis": "Dataset obsahuje namerané hodnoty prašnosti PM2,5 v µg/m³.",
    "jazyk": "en-gb",
    "licencia": "Creative Commons Attribution 4.0 International License",
-   "velkost": 63971328,
+   "velkost": 64020480,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -1219,7 +1219,7 @@
      "nazov": "KE_pocitadla_dustiness",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 388233,
+     "pocet": 388507,
      "polia": [
       [
        "OBJECTID",
@@ -1380,7 +1380,7 @@
    "kategorie": [
     "/Categories/Samospráva/Zmluvy, faktúry, objednávky"
    ],
-   "upravene": 1795745191000,
+   "upravene": 1795918201000,
    "popis": "Dataset obsahuje denne aktualizovaný zoznam dodávateľských faktúr.",
    "jazyk": "",
    "licencia": "Creative Commons Attribution 4.0 International License",
@@ -1397,7 +1397,7 @@
     "Hosted Service",
     "View Service"
    ],
-   "upravene_ms": 1795745191000,
+   "upravene_ms": 1795918201000,
    "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/Dodávateľské_faktúry_Mesta_Košice/FeatureServer",
    "vrstvy": [
     {
@@ -5660,7 +5660,7 @@
      "nazov": "meteostanice_ce_climate",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 752613,
+     "pocet": 756480,
      "polia": [
       [
        "OBJECTID",
@@ -5752,7 +5752,7 @@
    "kategorie": [
     "/Categories/Samospráva/Zmluvy, faktúry, objednávky"
    ],
-   "upravene": 1795745262000,
+   "upravene": 1795918260000,
    "popis": "Dataset obsahuje denne aktualizovaný zoznam objednávok.",
    "jazyk": "",
    "licencia": "Creative Commons Attribution 4.0 International License",
@@ -5769,7 +5769,7 @@
     "Hosted Service",
     "View Service"
    ],
-   "upravene_ms": 1795745262000,
+   "upravene_ms": 1795918260000,
    "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/objednavky_zobrazenie/FeatureServer",
    "vrstvy": [
     {
@@ -5777,7 +5777,7 @@
      "nazov": "objednavky",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 24504,
+     "pocet": 24509,
      "polia": [
       [
        "organizacia_ICO",
@@ -10117,7 +10117,7 @@
    "kategorie": [
     "/Categories/Samospráva/Zmluvy, faktúry, objednávky"
    ],
-   "upravene": 1795745362000,
+   "upravene": 1795918341000,
    "popis": "Dataset obsahuje denne aktualizovaný zoznam zmlúv.",
    "jazyk": "",
    "licencia": "Creative Commons Attribution 4.0 International License",
@@ -10134,7 +10134,7 @@
     "Hosted Service",
     "View Service"
    ],
-   "upravene_ms": 1795745362000,
+   "upravene_ms": 1795918341000,
    "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/zmluvy_zobrazenie/FeatureServer",
    "vrstvy": [
     {
@@ -10142,7 +10142,7 @@
      "nazov": "zmluvy",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 47186,
+     "pocet": 47220,
      "polia": [
       [
        "organizacia_ICO",
@@ -11124,7 +11124,7 @@
      "nazov": "uradna_tabula",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 78,
+     "pocet": 79,
      "polia": [
       [
        "OBJECTID",
@@ -11264,8 +11264,59 @@
     "Hosted Service"
    ],
    "upravene_ms": 1764597708000,
-   "chyba": "služba: Expecting value: line 1 column 1 (char 0)"
+   "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/Školské_obvody_v_Košiciach/FeatureServer",
+   "vrstvy": [
+    {
+     "id": 0,
+     "nazov": "Školské_obvody_v_Košiciach",
+     "druh": "tabulka",
+     "geometria": null,
+     "pocet": 778,
+     "polia": [
+      [
+       "zverejnil",
+       "String",
+       "zverejnil"
+      ],
+      [
+       "vznik_na_zaklade",
+       "String",
+       "vznik_na_zaklade"
+      ],
+      [
+       "cislo_skolskeho_obvodu",
+       "String",
+       "cislo_skolskeho_obvodu"
+      ],
+      [
+       "nazov_skolskeho_obvodu",
+       "String",
+       "nazov_skolskeho_obvodu"
+      ],
+      [
+       "skola_ICO",
+       "String",
+       "skola_ICO"
+      ],
+      [
+       "ulice_tvoriace_skolsky_obvod",
+       "String",
+       "ulice_tvoriace_skolsky_obvod"
+      ],
+      [
+       "mestska_cast",
+       "String",
+       "mestska_cast"
+      ],
+      [
+       "ObjectId",
+       "OID",
+       "ObjectId"
+      ]
+     ]
+    }
+   ]
   }
  ],
- "aktualizovane": "2026-11-27T09:26:49+00:00"
+ "aktualizovane": "2026-11-29T20:13:01+00:00"
 }
