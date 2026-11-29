@@ -1,4 +1,4 @@
-# náhľad vetvy dizajn-obce – profily obcí (PC a mobil)
+# náhľad vetvy dizajn-obce – profily obcí (PC a mobil), 2. kolo
 import subprocess, sys, os
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'playwright'], check=True)
 subprocess.run([sys.executable, '-m', 'playwright', 'install', '--with-deps', 'chromium'], check=True, capture_output=True)
