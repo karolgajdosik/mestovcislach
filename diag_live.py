@@ -3,7 +3,7 @@ import subprocess, sys, os
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'playwright'], check=True)
 subprocess.run([sys.executable, '-m', 'playwright', 'install', '--with-deps', 'chromium'], check=True, capture_output=True)
 from playwright.sync_api import sync_playwright
-B = 'https://novy-dizajn.mestovcislach.pages.dev'
+B = 'https://mestovcislach.sk'  # produkcia
 os.makedirs('diag', exist_ok=True)
 with sync_playwright() as p:
     b = p.chromium.launch()
