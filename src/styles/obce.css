@@ -207,7 +207,7 @@ main section[id], main .ob-blok, main .ob-dva[id] { scroll-margin-top: 64px; }
 .ob-cesta { font-family: var(--mono); font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; color: var(--data); margin-bottom: 10px; }
 .ob-cesta a { color: inherit; text-decoration: none; }
 .ob-cesta a:hover { text-decoration: underline; }
-.ob-hero h1 { font-size: clamp(2.6rem, 7vw, 5rem); line-height: .95; letter-spacing: -.05em; margin: 0 0 12px; }
+main .ob-hero h1 { font-size: clamp(2.6rem, 7vw, 5rem); line-height: .95; letter-spacing: -.05em; margin: 0 0 12px; }
 .ob-hero h1::after { content: '.'; color: var(--accent); }
 .ob-hero h1.ob-s-erbom::after { margin-left: -.6rem; } /* bodka hneď za názvom aj pri erbe (flex s medzerou) */
 .ob-hero .lead { font-size: 1.05rem; }
