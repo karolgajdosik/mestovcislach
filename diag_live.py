@@ -1,21 +1,13 @@
-# náhľad nového dizajnu (vetva novy-dizajn) – snímky PC a mobil, kontrola písma a chýb
-import subprocess, sys, os
+# odkiaľ je chyba o.href.indexOf na úvode produkcie (len typy a skripty, žiadne osobné údaje)
+import subprocess, sys
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'playwright'], check=True)
 subprocess.run([sys.executable, '-m', 'playwright', 'install', '--with-deps', 'chromium'], check=True, capture_output=True)
 from playwright.sync_api import sync_playwright
-B = 'https://mestovcislach.sk'  # produkcia
-os.makedirs('diag', exist_ok=True)
 with sync_playwright() as p:
-    b = p.chromium.launch()
-    for u, n in [('/', 'uvod'), ('/bratislava/', 'ba'), ('/datove-studio/', 'studio')]:
-        for typ, kw in [('pc', dict(viewport={'width': 1440, 'height': 1000})), ('mob', dict(**p.devices['iPhone 13']))]:
-            pg = b.new_page(**kw); ch = []
-            pg.on('pageerror', lambda e: ch.append(str(e)))
-            pg.on('console', lambda m: ch.append(m.text) if m.type == 'error' else None)
-            pg.goto(B + u, wait_until='load', timeout=60000); pg.wait_for_timeout(2500)
-            pismo = pg.evaluate("document.fonts.check('16px \"Space Grotesk Variable\"') + ' ' + getComputedStyle(document.body).fontFamily.slice(0,40) + ' tema=' + document.documentElement.dataset.tema")
-            pg.screenshot(path=f'diag/nahlad-{typ}-{n}.jpg', quality=70)
-            print(typ, u, 'pismo:', pismo, 'chyby:', len(ch), ch[:2])
-            pg.close()
+    b = p.chromium.launch(); pg = b.new_page()
+    pg.on('pageerror', lambda e: print('CHYBA', str(e)[:80], '|', (e.stack or '')[:400].replace('\n', ' / ')))
+    pg.goto('https://mestovcislach.sk/', wait_until='load', timeout=60000); pg.wait_for_timeout(3000)
+    print('SKRIPTY', [s for s in pg.evaluate("[...document.scripts].map(s => s.src).filter(Boolean)")])
+    print('SVG_A', pg.evaluate("document.querySelectorAll('svg a').length"))
     b.close()
 print('HOTOVO')
