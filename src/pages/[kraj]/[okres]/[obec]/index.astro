@@ -12,7 +12,7 @@ import Por from '../../../../components/Por.astro';
 import OdberEmail from '../../../../components/OdberEmail.astro';
 import PozriObec from '../../../../components/PozriObec.astro';
 import type { Snimka } from '../../../../scripts/video-obce';
-import { POLIA, ukazovatele } from '../../../../lib/ukazovatele-obci';
+import { POLIA, ukazovatele, medianSR } from '../../../../lib/ukazovatele-obci';
 import { pamiatkyPreletu } from '../../../../lib/obce';
 import { pamiatkyVidea } from '../../../../lib/video-data';
 import { umiestnenia } from '../../../../lib/rebricky';
@@ -355,6 +355,8 @@ const blok = (id: string) => obsah.find((x) => x.id === id);
         {mes != null ? <li><b>{fmt(mes)}</b><span>obyvateľov ku {mesText}</span></li> : p && <li><b>{fmt(p[1])}</b><span>obyvateľov k 31. 12. {p[0]}</span></li>}
         {z10 != null && <li><b>{z10 > 0 ? '+' : z10 < 0 ? '−' : ''}{des(Math.abs(z10))} %</b><span>obyvateľov za 10 rokov</span></li>}
         {wk?.[1] ? <li><b>{fmt(wk[1])} m</b><span>nadmorská výška</span></li> : uz && <li><b>{des(uz.ha / 100, 1)} km²</b><span>rozloha katastra</span></li>}
+        {ukz.vek != null && <li><b>{des(ukz.vek!)}</b><span>priemerný vek{medianSR('vek') != null && <small>SR medián {des(medianSR('vek')!)}</small>}</span></li>}
+        {ukz.nez != null && <li class={medianSR('nez') != null ? (ukz.nez! <= medianSR('nez')! ? 'ob-lepsie' : 'ob-horsie') : undefined}><b>{des(ukz.nez!)} %</b><span>nezamestnanosť{medianSR('nez') != null && <small>SR medián {des(medianSR('nez')!)} %</small>}</span></li>}
       </ul>
       {(wk?.[0] || uz || obr?.partneri) && <p class="pozn ob-hero-info">{[wk?.[0] ? `Prvá písomná zmienka ${wk[0]}` : null, uz && wk?.[1] ? `rozloha ${des(uz.ha / 100, uz.ha < 1000 ? 2 : 1)} km²` : null, hustota != null ? `${fmt(Math.round(hustota))} obyvateľov na km²` : null].filter(Boolean).join(' · ')}{obr?.partneri ? <><br />Partnerské obce a mestá: <span translate="no">{obr.partneri.join(', ')}</span></> : ''}</p>}
       <p class="ob-akcie"><button type="button" class="ob-akcia ob-moja" aria-pressed="false">☆ Moja obec</button><a class="ob-akcia" href={`/porovnaj-obce/?a=${o.kod}`}>Porovnať s inou obcou</a><button type="button" class="ob-akcia ob-tlac">Vytlačiť / PDF</button><PoslatZnamemu text={`${o.nazov} v číslach`} />{maKviz && <a class="ob-kviz" href={`${u}/kviz`}>Kvíz: poznáte {o.nazov}?</a>}</p>
@@ -566,8 +568,11 @@ const blok = (id: string) => obsah.find((x) => x.id === id);
       <section class="card">
         <h2>Počet obyvateľov {rad[0][0]} – {rad[rad.length - 1][0]}</h2>
         <svg class="ob-graf" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Počet obyvateľov: ${rad[0][0]} ${fmt(rad[0][1])}, ${rad[rad.length - 1][0]} ${fmt(rad[rad.length - 1][1])}`}>
-          <path class="plocha" d={`${ciara}L${sx(rad.length - 1)},${H - P}L${sx(0)},${H - P}Z`} />
+          <defs><linearGradient id="ob-plocha-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: var(--accent); stop-opacity: 0.32" /><stop offset="1" style="stop-color: var(--accent); stop-opacity: 0" /></linearGradient></defs>
+          <line class="mriezka" x1={P} x2={W - P} y1={sy(maxV)} y2={sy(maxV)} /><line class="mriezka" x1={P} x2={W - P} y1={sy(minV)} y2={sy(minV)} />
+          <path class="plocha" d={`${ciara}L${sx(rad.length - 1)},${H - P}L${sx(0)},${H - P}Z`} fill="url(#ob-plocha-g)" />
           <path class="ciara" d={ciara} />
+          <circle class="bod" cx={sx(rad.length - 1)} cy={sy(rad[rad.length - 1][1])} r="4.5" />
           <text x={P} y={H - 6}>{rad[0][0]}</text><text x={W - P} y={H - 6} text-anchor="end">{rad[rad.length - 1][0]}</text>
           <text x={P} y={14}>{fmt(maxV)}</text><text x={P} y={H - P - 4}>{fmt(minV)}</text>
         </svg>
