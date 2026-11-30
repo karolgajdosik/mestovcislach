@@ -1,0 +1,266 @@
+{
+ "cas": "2026-11-30T06:43:40.483736Z",
+ "stranky": [
+  {
+   "url": "/",
+   "stav": 200,
+   "s": 7.6,
+   "js": [
+    "TypeError: o.href.indexOf is not a function at c (https://mestovcislach.sk/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js:1:576) at i (https://mestovcislach.sk/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js:1:974) at https://mestovcislach.sk/cdn-cgi/scripts/5c5dd728/c"
+   ],
+   "csp": [],
+   "obrazky": [],
+   "zlyhane": []
+  },
+  {
+   "url": "/bratislava/",
+   "stav": 200,
+   "s": 9.2,
+   "js": [],
+   "csp": [],
+   "obrazky": [],
+   "zlyhane": []
+  },
+  {
+   "url": "/kosice/",
+   "stav": 200,
+   "s": 7.8,
+   "js": [],
+   "csp": [],
+   "obrazky": [],
+   "zlyhane": []
+  },
+  {
+   "url": "/presov/",
+   "stav": 200,
+   "s": 7.7,
+   "js": [],
+   "csp": [],
+   "obrazky": [],
+   "zlyhane": []
+  },
+  {
+   "url": "/zilina/",
+   "stav": 200,
+   "s": 8.0,
+   "js": [],
+   "csp": [],
+   "obrazky": [],
+   "zlyhane": []
+  },
+  {
+   "url": "/banska-bystrica/",
+   "stav": 200,
+   "s": 7.8,
+   "js": [],
+   "csp": [],
+   "obrazky": [],
+   "zlyhane": []
+  },
+  {
+   "url": "/nitra/",
+   "stav": 200,
+   "s": 7.8,
+   "js": [],
+   "csp": [],
+   "obrazky": [],
+   "zlyhane": []
+  },
+  {
+   "url": "/trnava/",
+   "stav": 200,
+   "s": 7.9,
+   "js": [],
+   "csp": [],
+   "obrazky": [],
+   "zlyhane": []
+  },
+  {
+   "url": "/trencin/",
+   "stav": 200,
+   "s": 7.9,
+   "js": [],
+   "csp": [],
+   "obrazky": [],
+   "zlyhane": []
+  },
+  {
+   "url": "/kosicky-kraj/roznava/hrhov/",
+   "stav": 200,
+   "s": 8.0,
+   "js": [],
+   "csp": [],
+   "obrazky": [],
+   "zlyhane": []
+  },
+  {
+   "url": "/kosicky-kraj/roznava/petrovo/",
+   "stav": 200,
+   "s": 7.9,
+   "js": [],
+   "csp": [],
+   "obrazky": [],
+   "zlyhane": []
+  },
+  {
+   "url": "/nitriansky-kraj/nove-zamky/banov/",
+   "stav": 200,
+   "s": 7.8,
+   "js": [],
+   "csp": [],
+   "obrazky": [],
+   "zlyhane": []
+  },
+  {
+   "url": "/kosicky-kraj/gelnica/smolnicka-huta/",
+   "stav": 200,
+   "s": 7.9,
+   "js": [],
+   "csp": [],
+   "obrazky": [],
+   "zlyhane": []
+  },
+  {
+   "url": "/zilinsky-kraj/martin/nolcovo/",
+   "stav": 200,
+   "s": 7.7,
+   "js": [],
+   "csp": [],
+   "obrazky": [],
+   "zlyhane": []
+  },
+  {
+   "url": "/banskobystricky-kraj/revuca/hucin/",
+   "stav": 200,
+   "s": 7.6,
+   "js": [],
+   "csp": [],
+   "obrazky": [],
+   "zlyhane": []
+  },
+  {
+   "url": "/banskobystricky-kraj/zvolen/turova/",
+   "stav": 200,
+   "s": 7.7,
+   "js": [],
+   "csp": [],
+   "obrazky": [],
+   "zlyhane": []
+  },
+  {
+   "url": "/zilinsky-kraj/zilina/cicmany/",
+   "stav": 200,
+   "s": 7.8,
+   "js": [],
+   "csp": [],
+   "obrazky": [],
+   "zlyhane": []
+  },
+  {
+   "url": "/zilinsky-kraj/ruzomberok/liptovska-tepla/",
+   "stav": 200,
+   "s": 7.8,
+   "js": [],
+   "csp": [],
+   "obrazky": [],
+   "zlyhane": []
+  },
+  {
+   "url": "/banskobystricky-kraj/rimavska-sobota/dubovec/",
+   "stav": 200,
+   "s": 7.8,
+   "js": [],
+   "csp": [],
+   "obrazky": [],
+   "zlyhane": []
+  },
+  {
+   "url": "/bratislava/mestske-casti/ruzinov/",
+   "stav": 200,
+   "s": 7.5,
+   "js": [],
+   "csp": [],
+   "obrazky": [],
+   "zlyhane": []
+  },
+  {
+   "url": "/kosice/mestske-casti/lunik-ix/",
+   "stav": 200,
+   "s": 7.5,
+   "js": [],
+   "csp": [],
+   "obrazky": [],
+   "zlyhane": []
+  },
+  {
+   "url": "/videozona/",
+   "stav": 200,
+   "s": 7.4,
+   "js": [],
+   "csp": [],
+   "obrazky": [],
+   "zlyhane": []
+  },
+  {
+   "url": "/mapa-obci/",
+   "stav": 200,
+   "s": 7.7,
+   "js": [],
+   "csp": [],
+   "obrazky": [],
+   "zlyhane": []
+  },
+  {
+   "url": "/rebricky/",
+   "stav": 200,
+   "s": 7.4,
+   "js": [],
+   "csp": [],
+   "obrazky": [],
+   "zlyhane": []
+  },
+  {
+   "url": "/stav-dat/",
+   "stav": 200,
+   "s": 7.5,
+   "js": [],
+   "csp": [],
+   "obrazky": [],
+   "zlyhane": []
+  }
+ ],
+ "videozona": {
+  "kroky": [
+   "vyhľadanie OK: Kremnica mesto · okres Žiar nad Hronom 🏛 6 pamiatok",
+   "načítanie OK: Kremnica – video a 3D prelet – Videozóna – mestovcislach.sk",
+   "video spustené (tlačidlo ▶ skryté: True)",
+   "prelet spustený: canvas=True titulok='4 534 obyvateľov'"
+  ],
+  "chyby": []
+ },
+ "odkazy": {
+  "overenych": 352,
+  "nefunkcnych": 0,
+  "zoznam": []
+ },
+ "rychlost": {
+  "/": {
+   "ttfb": 84,
+   "fcp": 228,
+   "lcp": 228,
+   "dcl": 323,
+   "load": 336,
+   "kb": 392,
+   "poziadavky": 30
+  },
+  "/kosicky-kraj/roznava/hrhov/": {
+   "ttfb": 54,
+   "fcp": 152,
+   "lcp": 236,
+   "dcl": 268,
+   "load": 287,
+   "kb": 257,
+   "poziadavky": 37
+  }
+ }
+}
