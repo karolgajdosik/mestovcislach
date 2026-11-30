@@ -3,7 +3,7 @@ import subprocess, sys
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'playwright'], check=True)
 subprocess.run([sys.executable, '-m', 'playwright', 'install', '--with-deps', 'chromium'], check=True, capture_output=True)
 from playwright.sync_api import sync_playwright
-U = ['/', '/kosice/', '/kosice/kviz/', '/kosicky-kraj/kosice-okolie/cana/', '/rebricky/', '/datove-studio/', '/videozona/', '/volby-2026/']
+U = ['/kosice/', '/bratislava/mestske-casti/', '/banska-bystrica/kalendar/', '/kosicky-kraj/kosice-okolie/cana/']  # 2. kolo
 with sync_playwright() as p:
     b = p.chromium.launch()
     for w in (360, 390):
