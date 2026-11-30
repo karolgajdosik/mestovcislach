@@ -1,5 +1,5 @@
 {
- "aktualizovane": "2026-11-01T10:21:10",
+ "aktualizovane": "2026-11-30T16:04:39",
  "ceny": {
   "zdroj": {
    "nazov": "ŠÚ SR – Indexy realizačných cien nehnuteľností na bývanie, regionálne (sp3801qr)",
@@ -329,6 +329,25 @@
     "sr_total_idx": 135.61,
     "ba_dw_new_idx": 126.96,
     "ba_dw_exst_idx": 139.21
+   },
+   {
+    "obdobie": "2026-Q3",
+    "ba_dw_exst_rr": 110.9,
+    "ba_dw_exst_qq": 102.5,
+    "ba_dw_new_rr": 109.7,
+    "ba_dw_new_qq": 98.7,
+    "ba_total_rr": 110.8,
+    "ba_total_qq": 101.6,
+    "sr_dw_exst_rr": 110.3,
+    "sr_dw_exst_qq": 101.8,
+    "sr_dw_new_rr": 108.8,
+    "sr_dw_new_qq": 100.9,
+    "sr_total_rr": 110.1,
+    "sr_total_qq": 101.6,
+    "ba_total_idx": 139.08,
+    "sr_total_idx": 137.78,
+    "ba_dw_new_idx": 125.31,
+    "ba_dw_exst_idx": 142.69
    }
   ]
  },

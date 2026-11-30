@@ -1,5 +1,5 @@
 {
- "aktualizovane": "2026-11-23T15:18:09",
+ "aktualizovane": "2026-11-30T16:06:09",
  "mesta": [
   {
    "slug": "bratislava",
@@ -14,7 +14,7 @@
    "pdu": 2.63,
    "ucast_komunalne": 47.37,
    "byty_10r": 2486,
-   "ceny_kraj": 16.2
+   "ceny_kraj": 10.8
   },
   {
    "slug": "trnava",
@@ -29,7 +29,7 @@
    "pdu": 2.47,
    "ucast_komunalne": 41.96,
    "byty_10r": 883,
-   "ceny_kraj": 11.9
+   "ceny_kraj": 10.3
   },
   {
    "slug": "nitra",
@@ -44,7 +44,7 @@
    "pdu": 2.39,
    "ucast_komunalne": 41.02,
    "byty_10r": 806,
-   "ceny_kraj": 9.9
+   "ceny_kraj": 7.9
   },
   {
    "slug": "trencin",
@@ -59,7 +59,7 @@
    "pdu": 2.42,
    "ucast_komunalne": 39.66,
    "byty_10r": 505,
-   "ceny_kraj": 11.6
+   "ceny_kraj": 9.7
   },
   {
    "slug": "zilina",
@@ -74,7 +74,7 @@
    "pdu": 2.89,
    "ucast_komunalne": 42.99,
    "byty_10r": 591,
-   "ceny_kraj": 11.0
+   "ceny_kraj": 8.6
   },
   {
    "slug": "banska-bystrica",
@@ -89,7 +89,7 @@
    "pdu": 3.3,
    "ucast_komunalne": 44.48,
    "byty_10r": 307,
-   "ceny_kraj": 12.4
+   "ceny_kraj": 9.2
   },
   {
    "slug": "presov",
@@ -104,7 +104,7 @@
    "pdu": 3.12,
    "ucast_komunalne": 44.19,
    "byty_10r": 666,
-   "ceny_kraj": 8.9
+   "ceny_kraj": 9.1
   },
   {
    "slug": "kosice",
@@ -119,7 +119,7 @@
    "pdu": 3.02,
    "ucast_komunalne": 37.11,
    "byty_10r": 580,
-   "ceny_kraj": 7.9
+   "ceny_kraj": 8.9
   }
  ]
 }
