@@ -1,9 +1,42 @@
-360 /kosice/ {'lista': 'Mestá', 'pretec': 0, 'sirka': 360, 'mono': '30px'}
-360 /bratislava/mestske-casti/ {'lista': 'Mestá', 'pretec': 0, 'sirka': 360, 'mono': '30px'}
-360 /banska-bystrica/kalendar/ {'lista': 'Mestá', 'pretec': 0, 'sirka': 360, 'mono': '30px'}
-360 /kosicky-kraj/kosice-okolie/cana/ {'lista': 'Mestá', 'pretec': 0, 'sirka': 360, 'mono': '30px'}
-390 /kosice/ {'lista': 'Mestá', 'pretec': 0, 'sirka': 390, 'mono': '30px'}
-390 /bratislava/mestske-casti/ {'lista': 'Mestá', 'pretec': 0, 'sirka': 390, 'mono': '30px'}
-390 /banska-bystrica/kalendar/ {'lista': 'Mestá', 'pretec': 0, 'sirka': 390, 'mono': '30px'}
-390 /kosicky-kraj/kosice-okolie/cana/ {'lista': 'Mestá', 'pretec': 0, 'sirka': 390, 'mono': '30px'}
+/home/runner/work/mestovcislach/mestovcislach/diag_live.py:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  out={"cas":datetime.datetime.utcnow().isoformat()+"Z","stranky":[],"videozona":{},"odkazy":{},"rychlost":{}}
+obcí v obce.json: 2887 | vzorka: 25
+/ 200 7.6s js=1 csp=0 obr=0 zlyh=0
+     js TypeError: o.href.indexOf is not a function at c (https://mestovcislach.sk/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js:1:576) at i (https://mestovcislach.sk/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js:1:974) at https://mestovcislach.sk/cdn-cgi/scripts/5c5dd728/c
+/bratislava/ 200 9.2s js=0 csp=0 obr=0 zlyh=0
+/kosice/ 200 7.8s js=0 csp=0 obr=0 zlyh=0
+/presov/ 200 7.7s js=0 csp=0 obr=0 zlyh=0
+/zilina/ 200 8.0s js=0 csp=0 obr=0 zlyh=0
+/banska-bystrica/ 200 7.8s js=0 csp=0 obr=0 zlyh=0
+/nitra/ 200 7.8s js=0 csp=0 obr=0 zlyh=0
+/trnava/ 200 7.9s js=0 csp=0 obr=0 zlyh=0
+/trencin/ 200 7.9s js=0 csp=0 obr=0 zlyh=0
+/kosicky-kraj/roznava/hrhov/ 200 8.0s js=0 csp=0 obr=0 zlyh=0
+/kosicky-kraj/roznava/petrovo/ 200 7.9s js=0 csp=0 obr=0 zlyh=0
+/nitriansky-kraj/nove-zamky/banov/ 200 7.8s js=0 csp=0 obr=0 zlyh=0
+/kosicky-kraj/gelnica/smolnicka-huta/ 200 7.9s js=0 csp=0 obr=0 zlyh=0
+/zilinsky-kraj/martin/nolcovo/ 200 7.7s js=0 csp=0 obr=0 zlyh=0
+/banskobystricky-kraj/revuca/hucin/ 200 7.6s js=0 csp=0 obr=0 zlyh=0
+/banskobystricky-kraj/zvolen/turova/ 200 7.7s js=0 csp=0 obr=0 zlyh=0
+/zilinsky-kraj/zilina/cicmany/ 200 7.8s js=0 csp=0 obr=0 zlyh=0
+/zilinsky-kraj/ruzomberok/liptovska-tepla/ 200 7.8s js=0 csp=0 obr=0 zlyh=0
+/banskobystricky-kraj/rimavska-sobota/dubovec/ 200 7.8s js=0 csp=0 obr=0 zlyh=0
+/bratislava/mestske-casti/ruzinov/ 200 7.5s js=0 csp=0 obr=0 zlyh=0
+/kosice/mestske-casti/lunik-ix/ 200 7.5s js=0 csp=0 obr=0 zlyh=0
+/videozona/ 200 7.4s js=0 csp=0 obr=0 zlyh=0
+/mapa-obci/ 200 7.7s js=0 csp=0 obr=0 zlyh=0
+/rebricky/ 200 7.4s js=0 csp=0 obr=0 zlyh=0
+/stav-dat/ 200 7.5s js=0 csp=0 obr=0 zlyh=0
+VIDEOZÓNA {
+ "kroky": [
+  "vyhľadanie OK: Kremnica mesto · okres Žiar nad Hronom 🏛 6 pamiatok",
+  "načítanie OK: Kremnica – video a 3D prelet – Videozóna – mestovcislach.sk",
+  "video spustené (tlačidlo ▶ skryté: True)",
+  "prelet spustený: canvas=True titulok='4 534 obyvateľov'"
+ ],
+ "chyby": []
+}
+RÝCHLOSŤ (ms, medián 3) / {'ttfb': 84, 'fcp': 228, 'lcp': 228, 'dcl': 323, 'load': 336, 'kb': 392, 'poziadavky': 30}
+RÝCHLOSŤ (ms, medián 3) /kosicky-kraj/roznava/hrhov/ {'ttfb': 54, 'fcp': 152, 'lcp': 236, 'dcl': 268, 'load': 287, 'kb': 257, 'poziadavky': 37}
+ODKAZY overených 352 nefunkčných 0
 HOTOVO
