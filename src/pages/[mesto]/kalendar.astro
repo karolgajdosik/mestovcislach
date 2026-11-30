@@ -80,5 +80,7 @@ const TYP: Record<string, string> = { termin: 'Termín', zastupitelstvo: 'Zastup
   .ka-zoznam p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
   .ka-minule p { font-size: 0.85rem; }
   .pozn { font-size: 0.82rem; color: var(--muted); }
+  .ka-zoznam li > * { min-width: 0; }
+  .ka-zoznam strong, .ka-zoznam p { overflow-wrap: anywhere; }
   @media (max-width: 600px) { .ka-zoznam li { grid-template-columns: 1fr; } }
 </style>

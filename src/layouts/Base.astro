@@ -935,6 +935,9 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|videozona|
   main .card h2 { letter-spacing: -0.025em; }
   main table th { font-family: var(--mono); font-weight: 500; font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
   main table td { font-variant-numeric: tabular-nums; }
+  main .tabulka-obal { overflow-x: auto; max-width: 100%; }
+  /* mono hlavičky sú širšie – na telefóne sa smú zalomiť, aby tabuľka nerozťahovala stránku */
+  @media (max-width: 600px) { main table th { font-size: 0.64rem; letter-spacing: 0.02em; white-space: normal !important; overflow-wrap: anywhere; } }
   main input[type='search'], main input[type='text'], main select { border-radius: 12px; }
   .foto-pas { border-radius: 22px !important; border: 1px solid var(--line); }
   .foto-pas::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background-image: linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px); background-size: 32px 32px; mask-image: linear-gradient(to top, #000, transparent 85%); -webkit-mask-image: linear-gradient(to top, #000, transparent 85%); }
