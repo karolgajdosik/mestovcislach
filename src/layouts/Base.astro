@@ -142,6 +142,10 @@ const vsetkyLd = [...(Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []), 
 // na stránkach s mapou (vlastný ľavý panel) je bočné menu len pás ikon
 const fotoPas = fotoPreStranku(Astro.url.pathname);
 const uzkeBocne = /\/mapa\/?$/.test(Astro.url.pathname);
+// Dolná lišta: „Mestá“ svieti na úvode, na stránkach miest, krajov, okresov a obcí – nie v kvíze, štúdiu,
+// videozóne ani na servisných stránkach (súkromie, prístupnosť…)
+const cesta = Astro.url.pathname;
+const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|videozona|sukromie|pristupnost|stav-dat|offline|vlozit|404)(\/|$)/.test(cesta);
 ---
 <!doctype html>
 <html lang="sk" data-mesto={mesto.slug} data-verzia={VERZIA}>
@@ -284,7 +288,7 @@ const uzkeBocne = /\/mapa\/?$/.test(Astro.url.pathname);
     {/* Dolná lišta je rovnaká na všetkých stránkach; Kvíz vedie na stránke obce do kvízu obce, inde do kvízu (naposledy otvoreného) mesta */}
     <nav class="dolna-lista" aria-label="Rýchla navigácia">
       {([
-        ['/', 'Mestá', PIN, Astro.url.pathname === '/', false],
+        ['/', 'Mestá', PIN, mestaAktivne, false],
         [obecKviz ?? `/${mesto.slug}/kviz`, 'Kvíz', NOVE.find((x) => x[0] === 'kviz')![2], /\/kviz\/?$/.test(Astro.url.pathname), spolocna && !obecKviz],
         ['/datove-studio/', 'Štúdio', '<path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/>', Astro.url.pathname.startsWith('/datove-studio'), false],
         ['/videozona/', 'Videozóna', '<rect x="3" y="5.5" width="13.5" height="13" rx="2.5"/><path d="m16.5 10 4.5-2.5v9L16.5 14"/>', Astro.url.pathname.startsWith('/videozona'), false],
@@ -890,6 +894,8 @@ const uzkeBocne = /\/mapa\/?$/.test(Astro.url.pathname);
   .logo { position: relative; padding-left: 37px; font-weight: 700; letter-spacing: -0.035em; }
   .logo::before { content: '#'; position: absolute; left: 0; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--na-akcente); font-family: var(--mono); font-size: 0.9rem; font-weight: 700; letter-spacing: 0; flex: none; }
   @media (max-width: 600px) { .logo { padding-left: 30px; } .logo::before { width: 23px; height: 23px; border-radius: 7px; font-size: 0.78rem; } }
+  /* telefóny: Videozóna je v dolnej lište, v hlavičke by sa ikona prekrývala so zvončekom */
+  @media (max-width: 600px) { .hlava-stred .hlava-video:not(.hlava-studio) { display: none !important; } }
   .hlava-kviz { border-radius: 12px; }
   @media (min-width: 1100px) { .hlava-video { border-radius: 12px; border-width: 1px; } }
   .hlava-studio { background: var(--data); border-color: var(--data); color: var(--na-datach); }
