@@ -70,3 +70,9 @@
 .s3-titulok { position: absolute; left: 16px; right: 16px; bottom: 58px; padding: 14px 18px; border-radius: 14px; background: rgb(7 9 13 / .82); border: 1px solid #222a36; color: #e9eef5; display: grid; gap: 2px; pointer-events: none; }
 .s3-titulok b { font-size: 1.4rem; letter-spacing: -.03em; }
 .s3-titulok span { color: #8f9bad; font-size: .9rem; }
+.s3-mesto-stitok { position: absolute; transform: translate(-50%, 0); pointer-events: none; font: 700 1rem/1.1 var(--font); letter-spacing: -.02em; color: #e9eef5; background: rgb(7 9 13 / .8); border: 1px solid #222a36; border-radius: 10px; padding: 6px 12px; white-space: nowrap; }
+.s3-mesto-stitok[data-kto='B'] { border-color: #f5a524; color: #f5a524; }
+.s3-mesto-stitok[data-kto='A'] { border-color: #38d9f5; color: #38d9f5; }
+.s3-rezim { display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.s3-rezim button { min-height: 34px; padding: 0 12px; border: 0; border-radius: 9px; background: transparent; color: var(--text); font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; }
+.s3-rezim button[aria-pressed='true'] { background: var(--text); color: var(--bg); }
