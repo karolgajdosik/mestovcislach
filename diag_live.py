@@ -1,14 +1,11 @@
-# produkcia: záložka 3D obec v Dátovom štúdiu (načítanie three.js, CSP, chyby)
-import subprocess, sys
-subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'playwright'], check=True)
-subprocess.run([sys.executable, '-m', 'playwright', 'install', '--with-deps', 'chromium'], check=True, capture_output=True)
-from playwright.sync_api import sync_playwright
-with sync_playwright() as p:
-    b = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'])
-    pg = b.new_page(viewport={'width': 1440, 'height': 1000}); ch = []
-    pg.on('pageerror', lambda e: ch.append(str(e)[:80]))
-    pg.on('console', lambda m: ch.append(m.text[:80]) if m.type == 'error' else None)
-    pg.goto('https://mestovcislach.sk/datove-studio/?v=obec3d&o=508179', wait_until='load', timeout=60000); pg.wait_for_timeout(8000)
-    print('VYSLEDOK', pg.evaluate("({ zoznam: document.querySelectorAll('.s3-zoznam li').length, stitky: document.querySelectorAll('.s3-stitok').length, canvas: !!document.querySelector('.s3-scena canvas'), nadpis: document.getElementById('ds-nadpis').textContent })"), 'chyby:', ch)
-    b.close()
+# produkcia: je v HTML Dátového štúdia záložka 3D obec? hlavičky cache, service worker
+import urllib.request, re
+for u in ['https://mestovcislach.sk/datove-studio/', 'https://mestovcislach.sk/datove-studio', 'https://www.mestovcislach.sk/datove-studio/', 'https://mestovcislach.sk/sw.js']:
+    try:
+        r = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'mestovcislach.sk (info@mestovcislach.sk)'}), timeout=30)
+        t = r.read().decode('utf-8', 'replace')
+        print(u, r.status, r.geturl(), 'cache:', r.headers.get('cache-control'), 'cf:', r.headers.get('cf-cache-status'), 'obec3d:', t.count('data-v="obec3d"'), 'verzia:', re.findall(r'VERZIA[^,;]{0,40}|data-verzia="[^"]+"', t)[:1])
+        if u.endswith('sw.js'): print(t[:900])
+    except Exception as e:
+        print(u, 'CHYBA', e)
 print('HOTOVO')
