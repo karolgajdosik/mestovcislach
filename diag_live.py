@@ -1,4 +1,4 @@
-# produkcia: AI vysvetlenie veže v štúdiu a porovnanie (výpis v jednom riadku)
+# produkcia: AI vysvetlenie veže po oprave poradia
 import subprocess, sys
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'playwright'], check=True)
 subprocess.run([sys.executable, '-m', 'playwright', 'install', '--with-deps', 'chromium'], check=True, capture_output=True)
