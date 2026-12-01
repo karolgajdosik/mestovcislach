@@ -1,0 +1,79 @@
+---
+// Kvíz „Uhádni obec“: 3D model obce bez názvu (mesto z čísel) a tri možnosti. Jedna stránka, údaje zo /data/studio/*.json.
+// Hádajú sa obce so štatútom mesta (141) – sú známejšie; zlé možnosti sú z rovnakého kraja aj odinakiaľ.
+import Base from '../layouts/Base.astro';
+import '../styles/studio3d.css';
+---
+<Base title="Uhádni obec podľa čísel – 3D kvíz – mestovcislach.sk" description="Pozrite sa na mesto postavené z čísel – vysoké veže, nízke veže, výnimočné štvrte – a uhádnite, ktorá slovenská obec to je.">
+  <section class="hero">
+    <p class="kicker">Kvíz · 3D</p>
+    <h1>Uhádni obec podľa čísel</h1>
+    <p class="lead">Každá štvrť je jedna oblasť, každá veža jeden ukazovateľ – čím vyššia, tým viac obcí má nižšiu hodnotu. Prejdite myšou po vežiach a tipnite si.</p>
+  </section>
+  <div class="ho-hra">
+    <div class="ho-hore">
+      <p class="ho-skore mono" id="ho-skore" aria-live="polite"></p>
+      <div class="ho-moznosti" id="ho-moznosti" role="group" aria-label="Ktorá obec je to?"></div>
+      <p class="ho-vysledok" id="ho-vysledok" aria-live="assertive" hidden></p>
+    </div>
+    <div id="ho-model"><p class="pozn">Načítavam obce…</p></div>
+  </div>
+  <p class="pozn">Celý model ktorejkoľvek obce, okresu či kraja nájdete v <a href="/datove-studio/">Dátovom štúdiu</a>.</p>
+</Base>
+
+<script>
+  import { nacitajData, model, type Data } from '../scripts/studio-data';
+  const $ = (id: string) => document.getElementById(id)!;
+  const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  let D: Data, mod: typeof import('../scripts/studio3d');
+  let skore = { dobre: 0, spolu: 0, seria: 0, naj: 0 };
+  try { skore = { ...skore, ...JSON.parse(localStorage.getItem('hadaj-obec') || '{}') }; } catch { /* bez úložiska */ }
+  const uloz = () => { try { localStorage.setItem('hadaj-obec', JSON.stringify(skore)); } catch { /* bez úložiska */ } };
+  const ukazSkore = () => { $('ho-skore').textContent = skore.spolu ? `${skore.dobre} / ${skore.spolu} správne · séria ${skore.seria} · najlepšia ${skore.naj}` : 'Koľko uhádnete za sebou?'; };
+  const nahodne = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
+  let posledne: number[] = [];
+
+  async function kolo() {
+    const mesta = D.OBCE.map((o, i) => [o, i] as const).filter(([o]) => o.mesto).map(([, i]) => i);
+    let ciel = nahodne(mesta.filter((i) => !posledne.includes(i)));
+    posledne = [...posledne.slice(-20), ciel];
+    const o = D.OBCE[ciel];
+    const zly1 = nahodne(mesta.filter((i) => i !== ciel && D.OBCE[i].kraj === o.kraj));
+    const zly2 = nahodne(mesta.filter((i) => i !== ciel && i !== zly1 && D.OBCE[i].kraj !== o.kraj));
+    const moznosti = [ciel, zly1 ?? nahodne(mesta), zly2].sort(() => Math.random() - 0.5);
+    const m = model(D, { typ: 'obec', n: o.n, obce: [ciel] }, true);
+    m.skryNazov = true; m.podnazov = 'mesto Slovenska'; m.url = undefined;
+    mod.zobraz3D($('ho-model'), m);
+    const v = $('ho-vysledok'); v.hidden = true;
+    const box = $('ho-moznosti');
+    box.innerHTML = moznosti.map((i) => `<button type="button" data-i="${i}" translate="no">${esc(D.OBCE[i].n)}</button>`).join('');
+    box.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => {
+      const ok = Number(b.dataset.i) === ciel;
+      skore.spolu++; if (ok) { skore.dobre++; skore.seria++; skore.naj = Math.max(skore.naj, skore.seria); } else skore.seria = 0;
+      uloz(); ukazSkore();
+      box.querySelectorAll<HTMLButtonElement>('button').forEach((x) => { x.disabled = true; x.classList.toggle('ho-dobre', Number(x.dataset.i) === ciel); x.classList.toggle('ho-zle', x === b && !ok); });
+      v.hidden = false;
+      v.innerHTML = `${ok ? '<b>Správne!</b>' : '<b>Nie.</b>'} Je to <b translate="no">${esc(o.n)}</b> (okres <span translate="no">${esc(o.okres)}</span>). <a href="/datove-studio/?o=${o.kod}">Model v štúdiu</a> · <a href="${esc(o.u)}">Profil obce</a> · <button type="button" id="ho-dalsie">Ďalšia obec →</button>`;
+      $('ho-dalsie').addEventListener('click', kolo);
+      $('ho-dalsie').focus();
+    }));
+  }
+
+  ukazSkore();
+  Promise.all([nacitajData(), import('../scripts/studio3d')]).then(([d, m]) => { D = d; mod = m; kolo(); })
+    .catch(() => { $('ho-model').innerHTML = '<p class="pozn">Údaje sa nepodarilo načítať. Skúste obnoviť stránku.</p>'; });
+</script>
+
+<style>
+  .ho-hra { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+  .ho-hore { display: flex; flex-direction: column; gap: 10px; }
+  .ho-skore { margin: 0; color: var(--muted); font-size: 0.85rem; }
+  .ho-moznosti { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ho-moznosti button { min-height: 48px; padding: 0 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--text); font: inherit; font-size: 1.05rem; font-weight: 600; cursor: pointer; }
+  .ho-moznosti button:hover:not(:disabled) { border-color: var(--data); }
+  .ho-moznosti button:disabled { cursor: default; opacity: 0.6; }
+  .ho-moznosti .ho-dobre { opacity: 1 !important; border-color: var(--data); background: color-mix(in srgb, var(--data) 18%, var(--card)); }
+  .ho-moznosti .ho-zle { opacity: 1 !important; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, var(--card)); }
+  .ho-vysledok { margin: 0; font-size: 1rem; }
+  .ho-vysledok button { min-height: 38px; padding: 0 14px; margin-left: 4px; border: 0; border-radius: 10px; background: var(--data); color: var(--na-datach); font: inherit; font-weight: 700; cursor: pointer; }
+</style>

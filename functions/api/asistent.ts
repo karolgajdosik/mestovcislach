@@ -312,6 +312,8 @@ export const onRequestPost = async (ctx: any) => {
 
   let telo: any;
   try { telo = await request.json(); } catch { return json({ chyba: 'Neplatná požiadavka.' }, 400); }
+  // Dátové štúdio (3D): krátke vysvetlenie jednej veže – fakty posiela prehliadač, model ich len vysvetlí
+  if (telo.vysvetli && typeof telo.vysvetli === 'object') return vysvetliUkazovatel(env, telo.vysvetli);
   const otazkaPovodna = String(telo.otazka ?? '').trim().slice(0, MAX_OTAZKA);
   if (otazkaPovodna.length < 3) return json({ chyba: 'Napíšte otázku.' }, 400);
   const jazyk = JAZYKY_ODPOVEDE[telo.jazyk] ? String(telo.jazyk) : 'sk';
@@ -569,4 +571,29 @@ async function streamuj(ctx: any, messages: any[], odkazy: any[]) {
     }
   })());
   return new Response(readable, { headers: { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no' } });
+}
+
+// Vysvetlenie jedného ukazovateľa obce (3D model v Dátovom štúdiu). Žiadne vyhľadávanie – len fakty z požiadavky.
+async function vysvetliUkazovatel(env: any, v: any) {
+  const t = (x: unknown, n = 160) => String(x ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
+  const p = Math.max(0, Math.min(100, Math.round(Number(v.percentil))));
+  const fakty = {
+    miesto: t(v.miesto, 80), typ: t(v.typ, 20) || 'obec', ukazovatel: t(v.ukazovatel), hodnota: t(v.hodnota, 60),
+    oblast: t(v.oblast, 60), opis: t(v.opis, 400), zdroj: t(v.zdroj, 80), percentil: p, porovnavaneS: t(v.porovnavane, 60) || 'obcami Slovenska',
+  };
+  if (!fakty.miesto || !fakty.ukazovatel) return json({ chyba: 'Chýba ukazovateľ.' }, 400);
+  const messages = [
+    { role: 'system', content: 'Si analytik otvorených dát webu mestovcislach.sk. Po slovensky v 2 – 3 krátkych vetách vysvetli, čo ukazovateľ znamená a ako čítať hodnotu miesta v porovnaní s ostatnými (percentil = koľko percent má nižšiu hodnotu). Používaj len uvedené fakty. Príčiny neuvádzaj ako istotu – nanajvýš „môže súvisieť s“. Nehodnoť politicky, nespomínaj strany ani osoby. Bez nadpisov a odrážok.' },
+    { role: 'user', content: JSON.stringify(fakty) },
+  ];
+  let odpoved = '';
+  for (const model of MODELY) {
+    try {
+      const r: any = await env.AI.run(model, { messages, ...PARAMETRE, max_tokens: 260, max_completion_tokens: 260 });
+      odpoved = (r?.response ?? r?.choices?.[0]?.message?.content ?? '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+      if (odpoved) break;
+    } catch { /* skúsi ďalší model */ }
+  }
+  if (!odpoved) return json({ chyba: 'Asistent teraz neodpovedá. Skúste to o chvíľu.' }, 502);
+  return json({ odpoved });
 }
