@@ -1,14 +1,6 @@
-/* Dátové štúdio – záložka 3D obec (DOM vytvára src/scripts/studio3d.ts, preto globálne štýly) */
-.s3-hore { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 12px; }
-.s3-obce { display: flex; flex-wrap: wrap; gap: 6px; }
-.s3-obce button { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; }
-.s3-obce button i { width: 9px; height: 9px; border-radius: 50%; }
-.s3-obce button[aria-pressed='true'] { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+/* Dátové štúdio – 3D obec (DOM vytvára src/scripts/studio3d.ts, preto globálne štýly) */
 .s3-prepocet { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted); cursor: pointer; }
 .s3-prepocet input { width: 18px; height: 18px; accent-color: var(--data); }
-.s3-prazdne { padding: 28px 8px; color: var(--muted); max-width: 60ch; }
-.s3-prazdne button { min-height: 38px; padding: 0 14px; margin: 4px 2px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
-.s3-prazdne button:hover { border-color: var(--accent); }
 
 .s3-plocha { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; align-items: start; }
 @media (max-width: 1000px) { .s3-plocha { grid-template-columns: minmax(0, 1fr); } }
@@ -61,7 +53,5 @@
   .s3-stitok small { display: none; }
   .s3-navod { font-size: .62rem; max-width: calc(100% - 20px); }
 }
-.s3-tip-obec { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .86rem; color: var(--muted); }
-.s3-tip-obec b { color: var(--text); }
-.s3-tip-obec button { min-height: 32px; padding: 0 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; }
-.s3-tip-obec button:hover { border-color: var(--accent); }
+
+.s3-karta { min-width: 0; }
