@@ -12,7 +12,11 @@ export type Model3D = {
   slovo?: string; // „obcí“ / „okresov“ / „krajov“
   nazov2?: string; // porovnávaná obec (obrysy veží)
   skryNazov?: boolean; // kvíz – názov sa neukazuje
+  rezim?: Rezim; // ako zobraziť porovnanie dvoch miest
 };
+export type Rezim = 'vedla' | 'pary' | 'rozdiel';
+export const FARBA_B = '#f5a524'; // druhé miesto pri porovnaní (jantárová)
+export const FARBA_A = '#4cc9f0'; // prvé miesto pri porovnaní dvojičiek (azúrová)
 export type Moznosti = { vysvetli?: (x: Ukaz3D) => Promise<string>; otacat?: boolean };
 export type Ovladac = {
   aktualizuj(u: Ukaz3D[], podnazov?: string): void;
@@ -31,31 +35,53 @@ const mix = (a: string, b: string, t: number) => {
   const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
   return '#' + pa.map((v, i) => Math.round(v + (pb[i] - v) * t).toString(16).padStart(2, '0')).join('');
 };
-const farbaVeze = (x: Ukaz3D) => { const e = extrem(x.p); return e === 'hore' ? HORE : e === 'dole' ? DOLE : mix(FARBY[x.obl % FARBY.length], SIVA, 0.35); };
+const farbaUkaz = (x: Ukaz3D) => { const e = extrem(x.p); return e === 'hore' ? HORE : e === 'dole' ? DOLE : mix(FARBY[x.obl % FARBY.length], SIVA, 0.35); };
+const farbaVeze = (v: { x: Ukaz3D; farba?: string }) => v.farba ?? farbaUkaz(v.x);
 const ease = (k: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, k)), 3);
 
 // ---------- rozloženie mesta (spoločné pre WebGL aj izometriu) ----------
-type Veza = { x: Ukaz3D; wx: number; wz: number; rot: number; h: number; h0: number; t0: number; h2: number | null };
-type Stvrt = { i: number; cx: number; cz: number; uhol: number; sir: number; hl: number; max: number; veze: Veza[] };
+type Veza = { x: Ukaz3D; wx: number; wz: number; rot: number; h: number; h0: number; t0: number; h2: number | null; w: number; kto: 'A' | 'B'; farba?: string; d?: number };
+type Stvrt = { i: number; cx: number; cz: number; uhol: number; sir: number; hl: number; max: number; veze: Veza[]; kto: 'A' | 'B' };
 const vyskaTeraz = (v: Veza, t: number, reduce: boolean) => (reduce ? v.h : v.h0 + (v.h - v.h0) * ease((t - v.t0) / 650));
 function rozloz(m: Model3D) {
   const podla: Ukaz3D[][] = m.oblasti.map(() => []);
   m.u.forEach((x) => podla[x.obl]?.push(x));
+  const rez: Rezim | null = m.nazov2 ? (m.rezim ?? 'pary') : null;
   const N = m.oblasti.length, R = 15, krok = 1.25, t0 = performance.now();
   const stvrte: Stvrt[] = [];
-  podla.forEach((zoz, i) => {
+  // „vedľa seba“ = dve celé mestá vedľa seba; inak jedno mesto
+  const mesta: { kto: 'A' | 'B'; ox: number }[] = rez === 'vedla' ? [{ kto: 'A', ox: -25 }, { kto: 'B', ox: 25 }] : [{ kto: 'A', ox: 0 }];
+  for (const { kto, ox } of mesta) podla.forEach((zoz, i) => {
     if (!zoz.length) return;
     const uhol = (i / N) * Math.PI * 2 - Math.PI / 2;
     const st = Math.ceil(Math.sqrt(zoz.length)), rad = Math.ceil(zoz.length / st);
-    const cx = Math.cos(uhol) * R, cz = Math.sin(uhol) * R, rot = -uhol + Math.PI / 2;
+    const cx = ox + Math.cos(uhol) * R, cz = Math.sin(uhol) * R, rot = -uhol + Math.PI / 2;
+    const veze: Veza[] = [];
+    const poloz = (lx: number, lz: number) => ({ wx: cx + lx * Math.cos(rot) + lz * Math.sin(rot), wz: cz - lx * Math.sin(rot) + lz * Math.cos(rot) });
     // poradie veží v štvrti podľa kľúča (stabilné aj pri zmene rokov)
-    const veze: Veza[] = [...zoz].sort((a, b) => a.k.localeCompare(b.k)).map((x, j) => {
+    [...zoz].sort((a, b) => a.k.localeCompare(b.k)).forEach((x, j) => {
       const lx = (j % st) * krok - ((st - 1) * krok) / 2, lz = Math.floor(j / st) * krok - ((rad - 1) * krok) / 2;
-      return { x, wx: cx + lx * Math.cos(rot) + lz * Math.sin(rot), wz: cz - lx * Math.sin(rot) + lz * Math.cos(rot), rot, h: vyska(x.p), h0: 0, t0: t0 + j * 18 + i * 40, h2: x.p2 != null ? vyska(x.p2) : null };
+      const zac = t0 + j * 18 + i * 40 + (kto === 'B' ? 200 : 0);
+      const zaklad = { rot, h0: 0, t0: zac, h2: null, kto } as const;
+      if (!rez) { veze.push({ ...zaklad, x, ...poloz(lx, lz), h: vyska(x.p), h2: x.p2 != null ? vyska(x.p2) : null, w: 0.9 }); return; }
+      if (rez === 'vedla') {
+        if (kto === 'A') veze.push({ ...zaklad, x, ...poloz(lx, lz), h: vyska(x.p), w: 0.9 });
+        else if (x.p2 != null) veze.push({ ...zaklad, x: { ...x, p: x.p2, v: x.v2 ?? '–' }, ...poloz(lx, lz), h: vyska(x.p2), w: 0.9 });
+        return;
+      }
+      if (rez === 'pary') {
+        veze.push({ ...zaklad, x, ...poloz(lx - 0.24, lz), h: vyska(x.p), w: 0.44, farba: FARBA_A });
+        if (x.p2 != null) veze.push({ ...zaklad, kto: 'B', x: { ...x, p: x.p2, v: x.v2 ?? '–' }, ...poloz(lx + 0.24, lz), h: vyska(x.p2), w: 0.44, farba: FARBA_B, t0: zac + 120 });
+        return;
+      }
+      // rozdiel: výška = o koľko percentilových bodov je jedno miesto vyššie; farba = ktoré
+      if (x.p2 == null) return;
+      const d = x.p - x.p2;
+      veze.push({ ...zaklad, x, ...poloz(lx, lz), h: 0.12 + (Math.abs(d) / 100) * 7, w: 0.9, d, farba: Math.abs(d) < 5 ? '#4a5568' : d > 0 ? HORE : FARBA_B });
     });
-    stvrte.push({ i, cx, cz, uhol, sir: st * krok + 0.6, hl: rad * krok + 0.6, max: 7.6, veze });
+    stvrte.push({ i, cx, cz, uhol, sir: st * krok + 0.6, hl: rad * krok + 0.6, max: 7.6, veze, kto });
   });
-  return { podla, stvrte };
+  return { podla, stvrte, rez };
 }
 
 type Pohlad = {
@@ -77,7 +103,7 @@ export function zobraz3D(el: HTMLElement, m: Model3D, opt: Moznosti = {}): Ovlad
   zrusPredch?.();
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const slovo = m.slovo ?? 'obcí';
-  const { podla, stvrte } = rozloz(m);
+  const { podla, stvrte, rez } = rozloz(m);
   const vsetkyVeze = stvrte.flatMap((s) => s.veze);
   const nazovHtml = m.skryNazov ? '<b>Ktorá obec je to?</b>' : `<b translate="no">${esc(m.nazov)}</b>`;
   el.innerHTML = `
@@ -91,19 +117,19 @@ export function zobraz3D(el: HTMLElement, m: Model3D, opt: Moznosti = {}): Ovlad
         <div class="s3-ovl">
           <button type="button" data-a="celok">Celá obec</button>
           <button type="button" data-a="median" aria-pressed="true">Hladina mediánu</button>
-          <button type="button" data-a="otacat" aria-pressed="${!reduce && opt.otacat !== false}">Otáčať</button>
+          <button type="button" data-a="otacat" aria-pressed="${!reduce && opt.otacat !== false && !(m.nazov2 && m.rezim === 'vedla')}">Otáčať</button>
         </div>
       </div>
       <aside class="s3-panel">
         <div class="s3-obec">${nazovHtml}<span class="s3-pod"></span>${m.url && !m.skryNazov ? `<a href="${esc(m.url)}">Profil →</a>` : ''}</div>
-        ${m.nazov2 ? `<p class="s3-por"><i class="s3-por-plny"></i><span translate="no">${esc(m.nazov)}</span> <i class="s3-por-obrys"></i><span translate="no">${esc(m.nazov2)}</span></p>` : ''}
+        ${m.nazov2 ? `<p class="s3-por">${rez === 'rozdiel' ? `<i style="background:${HORE}"></i><span>vyššie má <b translate="no">${esc(m.nazov)}</b></span> <i style="background:${FARBA_B}"></i><span>vyššie má <b translate="no">${esc(m.nazov2)}</b></span>` : `<i style="background:${rez === 'pary' ? FARBA_A : HORE}"></i><span translate="no">${esc(m.nazov)}</span> <i style="background:${FARBA_B}"></i><span translate="no">${esc(m.nazov2)}</span>`}</p>` : ''}
         <div class="s3-oblasti" role="group" aria-label="Štvrte – oblasti údajov"></div>
         <h3 class="s3-nadpis"></h3>
         <ul class="s3-zoznam"></ul>
         <div class="s3-ai" hidden></div>
       </aside>
     </div>
-    <div class="s3-legenda"><span><i class="s3-l-v"></i>výška = koľko % ${slovo} má nižšiu hodnotu</span><span><i class="s3-l-m"></i>polovica ${slovo} (medián)</span><span><i class="s3-l-h"></i>najvyššie 10 %</span><span><i class="s3-l-d"></i>najnižšie 10 %</span>${m.nazov2 ? `<span><i class="s3-l-o"></i>obrys = <b translate="no">${esc(m.nazov2)}</b></span>` : ''}</div>`;
+    <div class="s3-legenda">${rez === 'rozdiel' ? '' : `<span><i class="s3-l-v"></i>výška = koľko % ${slovo} má nižšiu hodnotu</span><span><i class="s3-l-m"></i>polovica ${slovo} (medián)</span>`}${!rez || rez === 'vedla' ? '<span><i class="s3-l-h"></i>najvyššie 10 %</span><span><i class="s3-l-d"></i>najnižšie 10 %</span>' : ''}${m.nazov2 ? (rez === 'pary' ? `<span><i style="background:${FARBA_A}"></i><b translate="no">${esc(m.nazov)}</b></span>` : '') + (rez === 'rozdiel' ? `<span><i style="background:${HORE}"></i>výška = rozdiel v poradí, vyššie má <b translate="no">${esc(m.nazov)}</b></span><span><i style="background:${FARBA_B}"></i>vyššie má <b translate="no">${esc(m.nazov2)}</b></span>` : `<span><i style="background:${FARBA_B}"></i><b translate="no">${esc(m.nazov2)}</b></span>`) : ''}</div>`;
   const q = <T extends Element = HTMLElement>(s: string) => el.querySelector(s) as unknown as T;
   const scena = q('.s3-scena'), platno = q<HTMLCanvasElement>('canvas'), tip = q('.s3-tip'), ai = q('.s3-ai');
   let aktObl: number | null = null, aktVeza: Veza | null = null;
@@ -111,14 +137,14 @@ export function zobraz3D(el: HTMLElement, m: Model3D, opt: Moznosti = {}): Ovlad
   podnazov(m.podnazov);
 
   // štítky štvrtí a tlačidlá oblastí
-  const stitky = stvrte.map((s) => {
+  const stitky = stvrte.filter((s) => s.kto === 'A').map((s) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 's3-stitok'; b.style.setProperty('--f', FARBY[s.i % FARBY.length]);
     b.addEventListener('click', () => vyberOblast(aktObl === s.i ? null : s.i));
     q('.s3-stitky').appendChild(b);
     return { b, s };
   });
-  const stitkyText = () => stitky.forEach(({ b, s }) => { const p = s.veze.filter((v) => extrem(v.x.p)).length; b.innerHTML = `${esc(kratko(m.oblasti[s.i]))}${p ? `<small>${p}× výnimočná</small>` : ''}`; });
+  const stitkyText = () => stitky.forEach(({ b, s }) => { const p = rez === 'rozdiel' ? 0 : s.veze.filter((v) => v.kto === 'A' && extrem(v.x.p)).length; b.innerHTML = `${esc(kratko(m.oblasti[s.i]))}${p ? `<small>${p}× výnimočná</small>` : ''}`; });
   stitkyText();
   const obl = q('.s3-oblasti');
   m.oblasti.forEach((n, i) => {
@@ -129,19 +155,25 @@ export function zobraz3D(el: HTMLElement, m: Model3D, opt: Moznosti = {}): Ovlad
     obl.appendChild(b);
   });
 
-  const umiestni = (proj: (x: number, y: number, z: number) => [number, number] | null) => stitky.forEach(({ b, s }) => {
-    const xy = proj(s.cx, s.max + 1.1, s.cz);
-    b.hidden = !xy; if (xy) { b.style.left = xy[0] + 'px'; b.style.top = xy[1] + 'px'; }
-  });
+  const mestaStitky = rez === 'vedla' ? (['A', 'B'] as const).map((kto) => {
+    const b = document.createElement('span'); b.className = 's3-mesto-stitok'; b.dataset.kto = kto; b.textContent = kto === 'A' ? m.nazov : m.nazov2 ?? '';
+    b.setAttribute('translate', 'no'); q('.s3-stitky').appendChild(b); return { b, x: kto === 'A' ? -25 : 25 };
+  }) : [];
+  const umiestni = (proj: (x: number, y: number, z: number) => [number, number] | null) => {
+    stitky.forEach(({ b, s }) => { const xy = proj(s.cx, s.max + 1.1, s.cz); b.hidden = !xy; if (xy) { b.style.left = xy[0] + 'px'; b.style.top = xy[1] + 'px'; } });
+    mestaStitky.forEach(({ b, x }) => { const xy = proj(x, 0.2, 0); b.hidden = !xy; if (xy) { b.style.left = xy[0] + 'px'; b.style.top = xy[1] + 'px'; } });
+  };
   let pohlad: Pohlad;
   try {
     if (!maWebGL()) throw new Error('bez WebGL');
-    pohlad = webgl(scena, platno, stvrte, vsetkyVeze, reduce, umiestni);
+    pohlad = webgl(scena, platno, stvrte, vsetkyVeze, reduce, umiestni, rez === 'vedla');
   } catch {
-    pohlad = izo(scena, platno, stvrte, vsetkyVeze, reduce, umiestni);
+    pohlad = izo(scena, platno, stvrte, vsetkyVeze, reduce, umiestni, rez === 'vedla');
     q('.s3-navod').textContent = 'zjednodušené zobrazenie (prehliadač nemá 3D grafiku) · ťahaním otáčate';
   }
-  pohlad.otacat(!reduce && opt.otacat !== false);
+  const otacatHned = !reduce && opt.otacat !== false && rez !== 'vedla'; // dve mestá vedľa seba sa neotáčajú okolo stredu
+  pohlad.otacat(otacatHned);
+  if (rez === 'rozdiel') { pohlad.median(false); q('[data-a="median"]').setAttribute('aria-pressed', 'false'); }
 
   function vyberOblast(i: number | null) {
     aktObl = i;
@@ -192,7 +224,9 @@ export function zobraz3D(el: HTMLElement, m: Model3D, opt: Moznosti = {}): Ovlad
 
   function tipUkaz(v: Veza, px: number, py: number) {
     const x = v.x;
-    tip.innerHTML = `<b>${esc(x.n)}</b><span class="s3-h">${esc(x.v)}</span>${x.v2 != null ? `<span class="s3-p" translate="no">${esc(m.nazov2 ?? '')}: ${esc(x.v2)} (vyššie ako ${x.p2} %)</span>` : ''}<span class="s3-p">${esc(m.oblasti[x.obl])} · vyššie ako ${x.p} % z ${x.pocet.toLocaleString('sk-SK')} ${slovo}${x.pozn ? `<br>${esc(x.pozn)}` : ''}</span>${opt.vysvetli ? '<span class="s3-p s3-klik">kliknutím vysvetlí AI asistent</span>' : ''}`;
+    const kto = v.kto === 'B' ? m.nazov2 ?? '' : m.nazov;
+    const rozd = rez === 'rozdiel' && v.d != null ? `<span class="s3-p">${Math.abs(v.d) < 5 ? 'približne rovnako' : `vyššie má <b translate="no">${esc(v.d > 0 ? m.nazov : m.nazov2 ?? '')}</b> o ${Math.abs(v.d)} percentilových bodov`}</span>` : '';
+    tip.innerHTML = `<b>${esc(x.n)}</b>${rez ? `<span class="s3-p" translate="no">${esc(kto)}</span>` : ''}<span class="s3-h">${esc(x.v)}</span>${x.v2 != null && v.kto === 'A' ? `<span class="s3-p" translate="no">${esc(m.nazov2 ?? '')}: ${esc(x.v2)} (vyššie ako ${x.p2} %)</span>` : ''}${rozd}<span class="s3-p">${esc(m.oblasti[x.obl])} · vyššie ako ${x.p} % z ${x.pocet.toLocaleString('sk-SK')} ${slovo}${x.pozn ? `<br>${esc(x.pozn)}` : ''}</span>${opt.vysvetli ? '<span class="s3-p s3-klik">kliknutím vysvetlí AI asistent</span>' : ''}`;
     tip.hidden = false;
     tip.style.left = Math.max(8, Math.min(px + 14, scena.clientWidth - 270)) + 'px';
     tip.style.top = Math.max(py - 90, 8) + 'px';
@@ -312,10 +346,13 @@ export function zobraz3D(el: HTMLElement, m: Model3D, opt: Moznosti = {}): Ovlad
     const t = performance.now(), mapa = new Map(u.map((x) => [x.k, x]));
     for (const v of vsetkyVeze) {
       const nove = mapa.get(v.x.k); if (!nove) continue;
-      v.h0 = vyskaTeraz(v, t, reduce); v.t0 = t; v.h = vyska(nove.p);
-      Object.assign(v.x, nove); v.h2 = nove.p2 != null ? vyska(nove.p2) : null;
+      v.h0 = vyskaTeraz(v, t, reduce); v.t0 = t;
+      if (v.kto === 'B') { Object.assign(v.x, nove, { p: nove.p2 ?? 0, v: nove.v2 ?? '–' }); v.h = vyska(nove.p2 ?? 0); continue; }
+      Object.assign(v.x, nove);
+      if (rez === 'rozdiel') { const d = nove.p - (nove.p2 ?? nove.p); v.d = d; v.h = 0.12 + (Math.abs(d) / 100) * 7; v.farba = Math.abs(d) < 5 ? '#4a5568' : d > 0 ? HORE : FARBA_B; }
+      else { v.h = vyska(nove.p); if (!rez) v.h2 = nove.p2 != null ? vyska(nove.p2) : null; }
     }
-    m.u = vsetkyVeze.map((v) => v.x);
+    m.u = vsetkyVeze.filter((v) => v.kto === 'A').map((v) => v.x);
     pohlad.obnovFarby(); stitkyText(); zoznam(); if (pod) podnazov(pod);
     if (aktVeza) zvyrazni(aktVeza);
   }
@@ -328,17 +365,18 @@ export function zobraz3D(el: HTMLElement, m: Model3D, opt: Moznosti = {}): Ovlad
 export function zrus3D() { zrusPredch?.(); }
 
 // ---------------- WebGL (three.js) ----------------
-function webgl(scena: HTMLElement, platno: HTMLCanvasElement, stvrte: Stvrt[], vsetky: Veza[], reduce: boolean, stitky: (proj: (x: number, y: number, z: number) => [number, number] | null) => void): Pohlad {
+function webgl(scena: HTMLElement, platno: HTMLCanvasElement, stvrte: Stvrt[], vsetky: Veza[], reduce: boolean, stitky: (proj: (x: number, y: number, z: number) => [number, number] | null) => void, siroke = false): Pohlad {
+  const CELOK = siroke ? new THREE.Vector3(0, 66, 52) : new THREE.Vector3(0, 30, 34);
   const renderer = new THREE.WebGLRenderer({ canvas: platno, antialias: true, alpha: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const svet = new THREE.Scene();
-  svet.fog = new THREE.Fog(0x07090d, 45, 95);
+  svet.fog = new THREE.Fog(0x07090d, 55, 120);
   const kamera = new THREE.PerspectiveCamera(42, 1, 0.1, 300);
   const ovl = new OrbitControls(kamera, platno);
-  ovl.enableDamping = true; ovl.dampingFactor = 0.08; ovl.maxPolarAngle = Math.PI * 0.47; ovl.minDistance = 8; ovl.maxDistance = 70; ovl.autoRotateSpeed = 0.6;
+  ovl.enableDamping = true; ovl.dampingFactor = 0.08; ovl.maxPolarAngle = Math.PI * 0.47; ovl.minDistance = 8; ovl.maxDistance = 95; ovl.autoRotateSpeed = 0.6;
   svet.add(new THREE.HemisphereLight(0xcfe6ff, 0x0b0e14, 2.2));
   const slnko = new THREE.DirectionalLight(0xffffff, 1.6); slnko.position.set(18, 30, 12); svet.add(slnko);
-  const zem = new THREE.GridHelper(80, 40, 0x1c2330, 0x141a24); zem.position.y = -0.02; svet.add(zem);
+  const zem = new THREE.GridHelper(120, 60, 0x1c2330, 0x141a24); zem.position.y = -0.02; svet.add(zem);
   type M = THREE.Mesh<THREE.BoxGeometry, THREE.MeshStandardMaterial>;
   const meshe = new Map<Veza, { m: M; obrys: THREE.LineSegments | null }>(); const medPlochy: THREE.Object3D[] = [];
   for (const s of stvrte) {
@@ -354,10 +392,10 @@ function webgl(scena: HTMLElement, platno: HTMLCanvasElement, stvrte: Stvrt[], v
     mo.rotation.x = -Math.PI / 2; mo.position.y = med.position.y; mo.computeLineDistances(); g.add(mo); medPlochy.push(mo);
   }
   const obrysG = new THREE.EdgesGeometry(new THREE.BoxGeometry(1.02, 1, 1.02));
-  const farbyMat = (mat: THREE.MeshStandardMaterial, x: Ukaz3D) => { const e = extrem(x.p); mat.color.set(farbaVeze(x)); mat.emissive.setHex(e === 'hore' ? 0x0e5f70 : e === 'dole' ? 0x6b0f1a : 0x000000); };
+  const farbyMat = (mat: THREE.MeshStandardMaterial, v: Veza) => { const x = v.x; const e = v.farba ? '' : extrem(x.p); mat.color.set(farbaVeze(v)); mat.emissive.setHex(e === 'hore' ? 0x0e5f70 : e === 'dole' ? 0x6b0f1a : 0x000000); };
   for (const v of vsetky) {
-    const mat = new THREE.MeshStandardMaterial({ roughness: 0.55, metalness: 0.1 }); farbyMat(mat, v.x);
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1, 0.9), mat) as M;
+    const mat = new THREE.MeshStandardMaterial({ roughness: 0.55, metalness: 0.1 }); farbyMat(mat, v);
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(v.w, 1, v.w), mat) as M;
     mesh.rotation.y = v.rot; mesh.position.set(v.wx, 0.18, v.wz); mesh.scale.y = 0.001;
     svet.add(mesh);
     let obrys: THREE.LineSegments | null = null;
@@ -374,7 +412,7 @@ function webgl(scena: HTMLElement, platno: HTMLCanvasElement, stvrte: Stvrt[], v
   };
   const velkost = () => { const w = scena.clientWidth, h = scena.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); kamera.aspect = w / h; kamera.fov = w < 600 ? 58 : 42; kamera.updateProjectionMatrix(); };
   const ro = new ResizeObserver(velkost); ro.observe(scena);
-  kamera.position.set(0, 30, 34); ovl.target.set(0, 1.5, 0); velkost();
+  kamera.position.copy(CELOK); ovl.target.set(0, 1.5, 0); velkost();
   let beh = true, raf = 0;
   const vykresli = (t: number) => {
     for (const [v, { m, obrys }] of meshe) {
@@ -391,11 +429,11 @@ function webgl(scena: HTMLElement, platno: HTMLCanvasElement, stvrte: Stvrt[], v
   return {
     vyberOblast(i) {
       for (const [v, { m }] of meshe) { const t = i !== null && v.x.obl !== i; if (m.material.transparent !== t) { m.material.transparent = t; m.material.needsUpdate = true; } m.material.opacity = t ? 0.18 : 1; m.material.depthWrite = !t; }
-      if (i === null) ciel = { poz: new THREE.Vector3(0, 30, 34), terc: new THREE.Vector3(0, 1.5, 0) };
-      else { const s = stvrte.find((x) => x.i === i)!; const c = new THREE.Vector3(s.cx, 0, s.cz); const smer = c.clone().normalize(); ciel = { poz: c.clone().add(smer.multiplyScalar(17)).setY(13), terc: c.clone().setY(3) }; }
+      if (i === null) ciel = { poz: CELOK.clone(), terc: new THREE.Vector3(0, 1.5, 0) };
+      else { const s = stvrte.find((x) => x.i === i)!; const c = new THREE.Vector3(s.cx, 0, s.cz); const smer = c.clone().sub(new THREE.Vector3(siroke ? -25 : 0, 0, 0)).normalize(); ciel = { poz: c.clone().add(smer.multiplyScalar(17)).setY(13), terc: c.clone().setY(3) }; }
     },
     zvyrazni(v) {
-      if (akt) farbyMat(meshe.get(akt)!.m.material, akt.x);
+      if (akt) farbyMat(meshe.get(akt)!.m.material, akt);
       akt = v; if (v) meshe.get(v)!.m.material.emissive.setHex(0x8899aa);
     },
     bodVeze(v) { return proj(v.wx, v.h + 0.4, v.wz) ?? [scena.clientWidth / 2, scena.clientHeight / 2]; },
@@ -408,7 +446,7 @@ function webgl(scena: HTMLElement, platno: HTMLCanvasElement, stvrte: Stvrt[], v
     },
     median(z) { medPlochy.forEach((o) => (o.visible = z)); },
     otacat(z) { ovl.autoRotate = z; },
-    obnovFarby() { for (const [v, { m }] of meshe) farbyMat(m.material, v.x); if (akt) meshe.get(akt)!.m.material.emissive.setHex(0x8899aa); },
+    obnovFarby() { for (const [v, { m }] of meshe) farbyMat(m.material, v); if (akt) meshe.get(akt)!.m.material.emissive.setHex(0x8899aa); },
     snimka() { vykresli(performance.now()); },
     zrus() {
       beh = false; cancelAnimationFrame(raf); ro.disconnect(); ovl.dispose();
@@ -419,14 +457,14 @@ function webgl(scena: HTMLElement, platno: HTMLCanvasElement, stvrte: Stvrt[], v
 }
 
 // ---------------- izometrické 2D plátno (bez WebGL) ----------------
-function izo(scena: HTMLElement, platno: HTMLCanvasElement, stvrte: Stvrt[], vsetky: Veza[], reduce: boolean, stitky: (proj: (x: number, y: number, z: number) => [number, number] | null) => void): Pohlad {
+function izo(scena: HTMLElement, platno: HTMLCanvasElement, stvrte: Stvrt[], vsetky: Veza[], reduce: boolean, stitky: (proj: (x: number, y: number, z: number) => [number, number] | null) => void, siroke = false): Pohlad {
   const ctx = platno.getContext('2d')!;
   let W = 0, H = 0, dpr = 1;
   let uhol = 0.6, k = 9, cx = 0, cz = 0, zakl = 0.56;
   const sklon = 0.55;
   let ciel: { k: number; cx: number; cz: number; zakl: number } | null = null;
   let otacat = false, ukazMedian = true, vybrana: number | null = null, akt: Veza | null = null;
-  const zakladK = () => Math.min(W, H * 1.6) / 46;
+  const zakladK = () => Math.min(W, H * 1.6) / (siroke ? 100 : 46);
   const velkost = () => {
     W = scena.clientWidth; H = scena.clientHeight; dpr = Math.min(devicePixelRatio, 2);
     platno.width = W * dpr; platno.height = H * dpr;
@@ -464,8 +502,8 @@ function izo(scena: HTMLElement, platno: HTMLCanvasElement, stvrte: Stvrt[], vse
     tvary = [];
     for (const v of [...vsetky].sort((a, b) => hlbka(a.wx, a.wz) - hlbka(b.wx, b.wz))) {
       const h = vyskaTeraz(v, t, reduce);
-      const dno = roh(v.wx, v.wz, 0.45, 0.45, v.rot, 0.18), vrch = roh(v.wx, v.wz, 0.45, 0.45, v.rot, 0.18 + h);
-      const f = farbaVeze(v.x), al = vybrana === null || vybrana === v.x.obl ? 1 : 0.16;
+      const dno = roh(v.wx, v.wz, v.w / 2, v.w / 2, v.rot, 0.18), vrch = roh(v.wx, v.wz, v.w / 2, v.w / 2, v.rot, 0.18 + h);
+      const f = farbaVeze(v), al = vybrana === null || vybrana === v.x.obl ? 1 : 0.16;
       const steny: [number, number][][] = [];
       for (let i = 0; i < 4; i++) {
         const j = (i + 1) % 4; const st: [number, number][] = [dno[i], dno[j], vrch[j], vrch[i]];
@@ -473,7 +511,7 @@ function izo(scena: HTMLElement, platno: HTMLCanvasElement, stvrte: Stvrt[], vse
         if (plocha < 0) { steny.push(st); poly(st, tmave(f, 0.25 + (i % 2) * 0.18), undefined, al); }
       }
       poly(vrch, v === akt ? '#ffffff' : f, 'rgba(0,0,0,0.25)', al);
-      if (extrem(v.x.p) && al === 1) { ctx.shadowColor = f; ctx.shadowBlur = 10; poly(vrch, f, undefined, 0.6); ctx.shadowBlur = 0; }
+      if (!v.farba && extrem(v.x.p) && al === 1) { ctx.shadowColor = f; ctx.shadowBlur = 10; poly(vrch, f, undefined, 0.6); ctx.shadowBlur = 0; }
       if (v.h2 != null && al === 1) {
         const o = roh(v.wx, v.wz, 0.48, 0.48, v.rot, 0.18 + v.h2), od = roh(v.wx, v.wz, 0.48, 0.48, v.rot, 0.18);
         ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 1.2; cesta(o); ctx.stroke();
