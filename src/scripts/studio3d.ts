@@ -184,7 +184,7 @@ export function zobraz3D(el: HTMLElement, m: Model3D, opt: Moznosti = {}): Ovlad
     pohlad = webgl(scena, platno, stvrte, vsetkyVeze, reduce, umiestni, rez);
   } catch {
     pohlad = izo(scena, platno, stvrte, vsetkyVeze, reduce, umiestni, rez);
-    q('.s3-navod').textContent = 'zjednodušené zobrazenie (prehliadač nemá 3D grafiku) · ťahaním otáčate';
+    q('.s3-navod').textContent = 'zjednodušené zobrazenie (prehliadač nemá 3D grafiku) · ťahaním otáčate a nakláňate, dvoma prstami približujete';
   }
   const otacatHned = !reduce && opt.otacat !== false && rez !== 'vedla' && rez !== 'obrazovka'; // dve mestá vedľa seba sa neotáčajú okolo stredu
   pohlad.otacat(otacatHned);
@@ -514,7 +514,7 @@ function izo(scena: HTMLElement, platno: HTMLCanvasElement, stvrte: Stvrt[], vse
   const siroke = rez === 'vedla' || rez === 'obrazovka', zrkadlo = rez === 'zrkadlo';
   let W = 0, H = 0, dpr = 1;
   let uhol = 0.6, k = 9, cx = 0, cz = 0, zakl = 0.56;
-  const sklon = 0.55;
+  let sklon = 0.55; // náklon pohľadu (ťahanie hore/dole)
   let ciel: { k: number; cx: number; cz: number; zakl: number } | null = null;
   let otacat = false, ukazMedian = true, vybrana: number | null = null, akt: Veza | null = null;
   const zakladK = () => Math.min(W, H * 1.6) / (siroke ? 100 : rez === 'duel' ? 58 : zrkadlo ? 52 : 46);
@@ -527,7 +527,7 @@ function izo(scena: HTMLElement, platno: HTMLCanvasElement, stvrte: Stvrt[], vse
   const proj = (x: number, y: number, z: number): [number, number] => {
     const dx = x - cx, dz = z - cz;
     const rx = dx * Math.cos(uhol) - dz * Math.sin(uhol), rz = dx * Math.sin(uhol) + dz * Math.cos(uhol);
-    return [W / 2 + rx * k, H * zakl + rz * k * sklon - y * k * 0.85];
+    return [W / 2 + rx * k, H * zakl + rz * k * sklon - y * k * Math.sqrt(1 - sklon * sklon) * 1.02];
   };
   const hlbka = (x: number, z: number) => { const dx = x - cx, dz = z - cz; return dx * Math.sin(uhol) + dz * Math.cos(uhol); };
   type Tvar = { v: Veza; poly: [number, number][][] };
@@ -589,12 +589,21 @@ function izo(scena: HTMLElement, platno: HTMLCanvasElement, stvrte: Stvrt[], vse
   };
   const slucka = (t: number) => { if (!beh) return; vykresli(t); raf = requestAnimationFrame(slucka); };
   raf = requestAnimationFrame(slucka);
-  let tah: number | null = null;
-  const dole = (e: PointerEvent) => { tah = e.clientX; platno.setPointerCapture(e.pointerId); ciel = null; };
-  const pohyb = (e: PointerEvent) => { if (tah === null || !e.buttons) return; uhol += (e.clientX - tah) * 0.008; tah = e.clientX; };
-  const hore = () => { tah = null; };
+  // gestá: jeden prst/myš = otáčanie (vodorovne) a náklon (zvisle), dva prsty = priblíženie
+  const prsty = new Map<number, [number, number]>();
+  let stiep = 0;
+  const vzd = () => { const [a, b] = [...prsty.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
+  const dole = (e: PointerEvent) => { prsty.set(e.pointerId, [e.clientX, e.clientY]); platno.setPointerCapture(e.pointerId); ciel = null; if (prsty.size === 2) stiep = vzd(); };
+  const pohyb = (e: PointerEvent) => {
+    const pred = prsty.get(e.pointerId); if (!pred) return;
+    prsty.set(e.pointerId, [e.clientX, e.clientY]);
+    if (prsty.size >= 2) { const d = vzd(); if (stiep > 0) k = Math.max(4, Math.min(60, k * (d / stiep))); stiep = d; return; }
+    uhol += (e.clientX - pred[0]) * 0.008;
+    sklon = Math.max(0.2, Math.min(0.92, sklon + (e.clientY - pred[1]) * 0.004));
+  };
+  const hore = (e: PointerEvent) => { prsty.delete(e.pointerId); stiep = prsty.size === 2 ? vzd() : 0; };
   const koliesko = (e: WheelEvent) => { e.preventDefault(); k = Math.max(4, Math.min(60, k * (e.deltaY < 0 ? 1.1 : 0.9))); ciel = null; };
-  platno.addEventListener('pointerdown', dole); platno.addEventListener('pointermove', pohyb); platno.addEventListener('pointerup', hore); platno.addEventListener('wheel', koliesko, { passive: false });
+  platno.addEventListener('pointerdown', dole); platno.addEventListener('pointermove', pohyb); platno.addEventListener('pointerup', hore); platno.addEventListener('pointercancel', hore); platno.addEventListener('wheel', koliesko, { passive: false });
   const vnutri = (px: number, py: number, p: [number, number][]) => {
     let dnu = false;
     for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > py) !== (p[j][1] > py) && px < ((p[j][0] - p[i][0]) * (py - p[i][1])) / (p[j][1] - p[i][1]) + p[i][0]) dnu = !dnu;
