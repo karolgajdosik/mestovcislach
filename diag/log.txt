@@ -1,5 +1,7 @@
-VYSLEDOK firefox {'zoznam': 12, 'obec': 'Bratislava', 'navod': 'zjednodušené zobrazenie (prehl'} chyby: []
-VYSLEDOK chrome {'zoznam': 12, 'obec': 'Bratislava', 'navod': 'ťahaním otáčate · kolieskom al'} chyby: []
-VYSLEDOK chrome-bez-webgl {'zoznam': 12, 'obec': 'Bratislava', 'navod': 'zjednodušené zobrazenie (prehl'} chyby: []
-VYSLEDOK safari {'zoznam': 12, 'obec': 'Bratislava', 'navod': 'ťahaním otáčate · kolieskom al'} chyby: []
+SUBOR /data/mestovcislach-obce.pbids HTTP Error 404: Not Found
+SUBOR h.sk/data/obce-ukazovatele.csv 200
+VYSLEDOK firefox {'obec': 'Bratislava', 'zoznam': 12, 'stareZalozky': False, 'navod': 'zjednodušené zobrazenie ('} chyby: []
+VYSLEDOK chrome {'obec': 'Bratislava', 'zoznam': 12, 'stareZalozky': False, 'navod': 'ťahaním otáčate · koliesk'} chyby: []
+VYSLEDOK chrome-bez-webgl {'obec': 'Bratislava', 'zoznam': 12, 'stareZalozky': False, 'navod': 'zjednodušené zobrazenie ('} chyby: []
+VYSLEDOK safari {'obec': 'Bratislava', 'zoznam': 12, 'stareZalozky': False, 'navod': 'ťahaním otáčate · koliesk'} chyby: []
 HOTOVO
