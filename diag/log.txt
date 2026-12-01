@@ -1,8 +1,13 @@
-VYSLEDOK safari {'zoznam': 12, 'canvas': True, 'text3d': 'ObyvateliaSpoločnosťPrácaPeniazeBývanieSlužbyPrírodaKlímaOdpadVoľbyTurizmusťahaním otáčate · kolieskom alebo prstami pri', 'tab': True, 'webgl': True}
-VYSLEDOK android {'zoznam': 12, 'canvas': True, 'text3d': 'Obyvatelia\nSpoločnosť\nPráca\nPeniaze\nBývanie\nSlužby\nPríroda\nKlíma\nOdpad\nVoľby\nTurizmus\nťahaním otáčate · kolieskom alebo ', 'tab': True, 'webgl': True}
-   warning Error with Permissions-Policy header: Unrecognized feature: 'interest-cohort'.
-   warning [.WebGL-0x371401fe1a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-   warning [.WebGL-0x371401fe1a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-   warning [.WebGL-0x371401fe1a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-   warning [.WebGL-0x371401fe1a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+VYSLEDOK firefox 'Vyberte obec v kroku 5. Porovnať konkrétne obce nad grafom –' {'zoznam': 0, 'text': 'ťahaním otáčate · kolieskom alebo prstami približujete\nCelá obec\nHladina mediánu'}
+   error THREE.WebGLRenderer: A WebGL context could not be created. Reason:  WebGL creation failed: 
+* AllowWebgl2:false restricts context creation on this system. ()
+   error THREE.WebGLRenderer: A WebGL context could not be created. Reason:  WebGL creation failed: 
+* AllowWebgl2:false restricts context creation on this system. ()
+   error THREE.WebGLRenderer: Error creating WebGL context.
+   PAGEERROR Error creating WebGL context.
+VYSLEDOK chrome-bez-webgl 'Vyberte obec v kroku 5. Porovnať konkrétne obce nad grafom –' {'zoznam': 0, 'text': 'ťahaním otáčate · kolieskom alebo prstami približujete\nCelá obec\nHladina mediánu'}
+   error THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch
+   error THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch
+   error THREE.WebGLRenderer: Error creating WebGL context.
+   PAGEERROR Error creating WebGL context.
 HOTOVO
