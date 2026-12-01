@@ -76,3 +76,4 @@
 .s3-rezim { display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
 .s3-rezim button { min-height: 34px; padding: 0 12px; border: 0; border-radius: 9px; background: transparent; color: var(--text); font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; }
 .s3-rezim button[aria-pressed='true'] { background: var(--text); color: var(--bg); }
+.s3-delene::after { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: linear-gradient(transparent, #38d9f5 20%, #f5a524 80%, transparent); opacity: .6; pointer-events: none; }
