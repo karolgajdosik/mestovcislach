@@ -55,3 +55,18 @@
 }
 
 .s3-karta { min-width: 0; }
+/* porovnanie, AI, titulok prehliadky */
+.s3-por { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; font-size: .82rem; color: var(--muted); }
+.s3-por i { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.s3-por-plny { background: var(--data); }
+.s3-por-obrys, .s3-l-o { border: 1.5px solid var(--text); background: transparent !important; }
+.s3-p2 { position: absolute; top: -3px; width: 8px; height: 12px; border: 1.5px solid var(--text); border-radius: 3px; background: transparent; }
+.s3-zoznam .v small { color: var(--muted); font-weight: 400; }
+.s3-klik { color: #38d9f5 !important; }
+.s3-ai { border: 1px solid color-mix(in srgb, var(--data) 40%, var(--line)); background: color-mix(in srgb, var(--data) 8%, var(--card)); border-radius: 14px; padding: 12px 14px; font-size: .88rem; }
+.s3-ai b { display: block; margin-bottom: 4px; }
+.s3-ai p { margin: 0 0 6px; line-height: 1.5; }
+.s3-ai small { color: var(--muted); font-size: .72rem; }
+.s3-titulok { position: absolute; left: 16px; right: 16px; bottom: 58px; padding: 14px 18px; border-radius: 14px; background: rgb(7 9 13 / .82); border: 1px solid #222a36; color: #e9eef5; display: grid; gap: 2px; pointer-events: none; }
+.s3-titulok b { font-size: 1.4rem; letter-spacing: -.03em; }
+.s3-titulok span { color: #8f9bad; font-size: .9rem; }
