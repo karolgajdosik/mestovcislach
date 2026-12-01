@@ -8,6 +8,7 @@ import { krajeMapy, SIRKA, VYSKA } from '../lib/obce';
 import { OBLASTI, VSETKY_POLIA, OPISY, RAD_PRE } from '../lib/studio-ukazovatele';
 import '../styles/stranka.css';
 import '../styles/obce.css';
+import '../styles/studio3d.css';
 const kraje = krajeMapy();
 const norm = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 // slová, pod ktorými ľudia ukazovateľ hľadajú (vyhľadávanie vo výbere)
@@ -87,6 +88,7 @@ const hladajText = (p: { k: string; n: string; j: string }, o: { n: string }) =>
           <button type="button" role="tab" data-v="tabulka" aria-selected="false">Tabuľka</button>
           <button type="button" role="tab" data-v="vyvoj" aria-selected="false">Vývoj v čase</button>
           <button type="button" role="tab" data-v="porovnanie" aria-selected="false">Porovnanie obcí</button>
+          <button type="button" role="tab" data-v="obec3d" aria-selected="false">3D obec</button>
         </div>
         <div class="ds-akcie">
           <button type="button" id="ds-csv" title="Stiahnuť vybrané obce so všetkými ukazovateľmi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg><span>CSV</span></button>
@@ -130,6 +132,13 @@ const hladajText = (p: { k: string; n: string; j: string }, o: { n: string }) =>
         <div class="ds-pohlad" data-pohlad="porovnanie" hidden>
           <div id="ds-porov"></div>
         </div>
+        <div class="ds-pohlad" data-pohlad="obec3d" hidden>
+          <div class="s3-hore">
+            <div class="s3-obce" id="ds-3d-obce"></div>
+            <label class="s3-prepocet"><input type="checkbox" id="ds-3d-prepocet" checked /> Počty (školy, lekárne, zmluvy…) prepočítať na 1 000 obyvateľov</label>
+          </div>
+          <div id="ds-3d"></div>
+        </div>
         <p class="zdroj" id="ds-zdroj"></p>
       </section>
       <section class="card ds-vysv" aria-labelledby="ds-vysv-n">
@@ -139,6 +148,7 @@ const hladajText = (p: { k: string; n: string; j: string }, o: { n: string }) =>
           <div><dt>Medián výberu a Slovenska</dt><dd>Medián vybraných obcí (kraj, okres, veľkosť) porovnaný s mediánom všetkých obcí Slovenska – hneď vidno, či je výber nad alebo pod bežnou úrovňou.</dd></div>
           <div><dt>Čiarkovaná čiara v grafe</dt><dd>Medián Slovenska. Stĺpce za čiarou majú vyššiu hodnotu ako polovica slovenských obcí.</dd></div>
           <div><dt>Farby na mape</dt><dd>Vybrané obce sú rozdelené do 7 rovnako početných skupín – od najnižších (svetlé) po najvyššie (tmavé) hodnoty. Sivé bodky sú obce mimo výberu.</dd></div>
+          <div><dt>3D obec</dt><dd>Obec ako mesto z čísel: každá štvrť je jedna oblasť, každá veža jeden ukazovateľ. Výška veže hovorí, koľko percent slovenských obcí má nižšiu hodnotu – 50 % je presne v strede (priesvitná hladina). Azúrové veže patria medzi najvyšších 10 % obcí, červené medzi najnižších 10 %. Výška nehodnotí, či je to dobre alebo zle.</dd></div>
           <div><dt>Bez údaja</dt><dd>Obec v zdroji chýba (napr. ovzdušie merajú len stanice v okolí niektorých obcí). Takéto obce sa nerátajú ako nula, len sa vynechajú.</dd></div>
           <div><dt>„na obyvateľa“, „na 1 000 obyv.“</dt><dd>Číslo je prepočítané na počet obyvateľov, aby sa dala porovnať malá obec s veľkým mestom.</dd></div>
           <div><dt>p. b. (percentuálny bod)</dt><dd>Rozdiel dvoch percent. Ak nezamestnanosť klesla z 5 % na 4 %, zmena je −1 p. b. (nie −20 %).</dd></div>
@@ -227,7 +237,7 @@ const hladajText = (p: { k: string; n: string; j: string }, o: { n: string }) =>
   function zAdresy() {
     const q = new URLSearchParams(location.search);
     for (const k of Object.keys(S) as (keyof typeof S)[]) { const v = q.get(k); if (v != null) S[k] = v; }
-    if (!['graf', 'mapa', 'tabulka', 'vyvoj', 'porovnanie'].includes(S.v)) S.v = 'graf';
+    if (!['graf', 'mapa', 'tabulka', 'vyvoj', 'porovnanie', 'obec3d'].includes(S.v)) S.v = 'graf';
     if (!['0', 'm', 'o', '500', '1000', '2000', '5000', '10000', '20000'].includes(S.min)) S.min = '0';
   }
   const PRED: typeof S = { ...S };
@@ -258,6 +268,7 @@ const hladajText = (p: { k: string; n: string; j: string }, o: { n: string }) =>
     $('ds-nadpis').textContent = pU.n;
     $('ds-podnadpis').textContent = popisVyberu(vyb.length);
     $('ds-opis').textContent = pU.opis ?? '';
+    if (S.v === 'obec3d') { $('ds-nadpis').textContent = 'Obec ako mesto z čísel'; $('ds-podnadpis').textContent = 'Každá štvrť je jedna oblasť, každá veža jeden ukazovateľ. Výška = koľko percent obcí má nižšiu hodnotu.'; $('ds-opis').textContent = ''; }
     stitky();
     const hodn = vyb.map((o) => o.h[S.u]).filter((v): v is number => v != null && Number.isFinite(v));
     const mSK = median(OBCE.map((o) => o.h[S.u]).filter((v): v is number => v != null && Number.isFinite(v)));
@@ -271,15 +282,18 @@ const hladajText = (p: { k: string; n: string; j: string }, o: { n: string }) =>
     ].map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('') : '<p class="pozn">Pre tento výber nie sú údaje.</p>';
     document.querySelectorAll<HTMLElement>('.ds-pohlad').forEach((p) => (p.hidden = p.dataset.pohlad !== S.v));
     document.querySelectorAll<HTMLButtonElement>('.ds-zalozky button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.v === S.v)));
-    $('ds-suhrn').hidden = S.v === 'porovnanie';
+    $('ds-suhrn').hidden = S.v === 'porovnanie' || S.v === 'obec3d';
+    if (S.v !== 'obec3d' && mod3d) mod3d.zrus3D();
     kresliObceCipy();
     if (S.v === 'graf') kresliStlpce(vyb, mSK);
     else if (S.v === 'mapa') kresliMapu(vyb);
     else if (S.v === 'vyvoj') kresliVyvoj(vyb);
     else if (S.v === 'porovnanie') kresliPorovnanie();
+    else if (S.v === 'obec3d') kresli3D();
     else kresliTabulku(vyb);
     const bez = vyb.length - hodn.length;
     const kl = [S.u];
+    if (S.v === 'obec3d') { $('ds-zdroj').innerHTML = 'Výška veže = koľko percent zo slovenských obcí má nižšiu hodnotu (nehodnotí, či je to dobre alebo zle). Pri voľbách len účasť, nie výsledky strán. Zdroje pri každom ukazovateli v časti Hľadať ukazovateľ a v súbore CSV.'; doAdresy(); return; }
     if (S.v === 'porovnanie') { $('ds-zdroj').innerHTML = 'Zdroje sú uvedené pri každom ukazovateli vo výbere (Hľadať ukazovateľ) a v súbore CSV.'; doAdresy(); return; }
     const zdroje = 'Zdroj: ' + kl.map((k) => { const p = pole(k); return `${esc(p.n)} – ${esc(p.z)}${p.p ? ` (${esc(p.p)})` : ''}`; }).join('; ') + '.' + (bez > 0 ? ` Bez údaja: ${bez.toLocaleString('sk-SK')} z ${vyb.length.toLocaleString('sk-SK')} vybraných obcí.` : '');
     $('ds-zdroj').innerHTML = `${zdroje}${vlozene ? ` <a href="https://mestovcislach.sk/datove-studio/${dotaz()}" target="_blank" rel="noopener">Otvoriť v Dátovom štúdiu</a>` : ''}`;
@@ -403,6 +417,52 @@ const hladajText = (p: { k: string; n: string; j: string }, o: { n: string }) =>
     el.querySelectorAll<HTMLButtonElement>('[data-vi]').forEach((b) => b.addEventListener('click', () => { S.vi = b.dataset.vi!; kresliVyvoj(vyber()); doAdresy(); }));
     $('ds-zdroj').textContent = `Zdroj: ${rad.z}. Prepočty na obyvateľov podľa počtu obyvateľov v danom roku.${idx ? ' Index: hodnota v prvom roku s údajom = 100.' : ''}`;
   }
+
+  // ---------- 3D obec (three.js sa načíta až tu) ----------
+  let mod3d: typeof import('../scripts/studio3d') | null = null;
+  let obec3d = -1;
+  // počty, ktoré prirodzene rastú s veľkosťou obce – pri prepočte sa porovnávajú na 1 000 obyvateľov
+  const POCTY = new Set(['uoz', 'zml', 'ms', 'zs', 'ziaci', 'ss', 'vseob', 'zubar', 'lekarne', 'posta', 'potr', 'jedlo', 'ihr', 'sport', 'zast', 'bankom', 'nabij', 'vlaky', 'chran', 'zosuv', 'pam', 'lozka', 'ubyt', 'kand']);
+  const VYSLEDKY_STRAN = /^(n23|ep24|p24)/;
+  const zoradene = new Map<string, number[]>();
+  const hodnota3d = (o: Obec, k: string, prep: boolean) => { const v = o.h[k]; if (v == null || !Number.isFinite(v)) return null; if (prep && POCTY.has(k)) { const n = o.h.obyv; return n ? (v / n) * 1000 : null; } return v; };
+  function percentil(k: string, v: number, prep: boolean) {
+    const kl = k + (prep ? '|p' : '');
+    let a = zoradene.get(kl);
+    if (!a) { a = OBCE.map((o) => hodnota3d(o, k, prep)).filter((x): x is number => x != null).sort((x, y) => x - y); zoradene.set(kl, a); }
+    let lo = 0, hi = a.length; while (lo < hi) { const m = (lo + hi) >> 1; if (a[m] < v) lo = m + 1; else hi = m; }
+    let hi2 = lo; while (hi2 < a.length && a[hi2] === v) hi2++;
+    return { p: Math.round((100 * (lo + hi2)) / 2 / a.length), n: a.length };
+  }
+  async function kresli3D() {
+    const el = $('ds-3d'), cipy = $('ds-3d-obce');
+    const ix = vybraneObce();
+    if (!ix.length) {
+      cipy.innerHTML = '';
+      el.innerHTML = `<div class="s3-prazdne"><p>Vyberte obec v kroku <b>5. Porovnať konkrétne obce</b> nad grafom – uvidíte ju ako 3D mesto z čísel: každá štvrť je jedna oblasť, každá veža jeden ukazovateľ a výška ukazuje, koľko percent obcí má nižšiu hodnotu.</p><p>Alebo skúste: ${['Pezinok', 'Badín', 'Ždiar', 'Košice'].map((n) => `<button type="button" data-n="${n}" translate="no">${n}</button>`).join(' ')}</p></div>`;
+      el.querySelectorAll<HTMLButtonElement>('button[data-n]').forEach((b) => b.addEventListener('click', () => { const o = OBCE.find((x) => x.n === b.dataset.n && (x.n !== 'Pezinok' || x.okres === 'Pezinok')); if (o) { S.o = o.kod; obnov(); } }));
+      return;
+    }
+    if (!ix.includes(obec3d)) obec3d = ix[0];
+    cipy.innerHTML = ix.length > 1 ? ix.map((i, j) => `<button type="button" data-i="${i}" aria-pressed="${i === obec3d}"><i style="background:${FARBY_OBCI[j]}"></i><span translate="no">${esc(OBCE[i].n)}</span></button>`).join('') : '';
+    cipy.querySelectorAll<HTMLButtonElement>('button[data-i]').forEach((b) => b.addEventListener('click', () => { obec3d = Number(b.dataset.i); kresli3D(); }));
+    el.innerHTML = '<p class="pozn">Načítavam všetky ukazovatele a 3D model…</p>';
+    const [m] = await Promise.all([mod3d ? Promise.resolve(mod3d) : import('../scripts/studio3d'), ...OBLASTI.map((o) => nacitajOblast(o.id))]);
+    mod3d = m;
+    if (S.v !== 'obec3d') return;
+    const prep = ($('ds-3d-prepocet') as HTMLInputElement).checked;
+    const o = OBCE[obec3d];
+    const u: import('../scripts/studio3d').Ukaz3D[] = [];
+    OBLASTI.forEach((ob, oi) => ob.polia.forEach((p) => {
+      if (VYSLEDKY_STRAN.test(p.k)) return;
+      const v = hodnota3d(o, p.k, prep); if (v == null) return;
+      const { p: pc, n } = percentil(p.k, v, prep); if (n < 50) return;
+      const naObyv = prep && POCTY.has(p.k);
+      u.push({ obl: oi, n: naObyv ? `${p.n} na 1 000 obyv.` : p.n, j: p.j, v: naObyv ? v.toLocaleString('sk-SK', { maximumFractionDigits: v < 10 ? 2 : 1 }) : f(p.k, o.h[p.k]), p: pc, pocet: n, pozn: naObyv ? `spolu ${f(p.k, o.h[p.k])}` : undefined });
+    }));
+    m.zobraz3D(el, { nazov: o.n, okres: o.okres, url: o.u, oblasti: OBLASTI.map((x) => x.n), u });
+  }
+  document.getElementById('ds-3d-prepocet')?.addEventListener('change', () => { if (S.v === 'obec3d') kresli3D(); });
 
   // ---------- Porovnanie obcí ----------
   async function kresliPorovnanie() {
