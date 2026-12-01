@@ -1,7 +1,12 @@
-SUBOR /data/mestovcislach-obce.pbids HTTP Error 404: Not Found
-SUBOR h.sk/data/obce-ukazovatele.csv 200
-VYSLEDOK firefox {'obec': 'Bratislava', 'zoznam': 12, 'stareZalozky': False, 'navod': 'zjednodušené zobrazenie ('} chyby: []
-VYSLEDOK chrome {'obec': 'Bratislava', 'zoznam': 12, 'stareZalozky': False, 'navod': 'ťahaním otáčate · koliesk'} chyby: []
-VYSLEDOK chrome-bez-webgl {'obec': 'Bratislava', 'zoznam': 12, 'stareZalozky': False, 'navod': 'zjednodušené zobrazenie ('} chyby: []
-VYSLEDOK safari {'obec': 'Bratislava', 'zoznam': 12, 'stareZalozky': False, 'navod': 'ťahaním otáčate · koliesk'} chyby: []
+POROVNANIE Pezinok
+Bratislava 12
+AI Oxid dusičitý NO₂ (najbližšia stanica)
+
+Tento ukazovateľ vyjadruje priemernú ročnú koncentráciu oxidu dusičitého na najbližšej stanici merania. Hodnota 8,2 µg/m³ znamená, že Pezinok má v tomto smere percentil 22, čo znamená, že 22 % porovnávaných obcí má nižšiu hodnotu koncentrácie. Nižšie percentil
+KRAJ Prešovský kraj
+664 obcí · medián obcí kraja · 120 ukazovateľov, z toho 24 v krajných 10 %
+VYVOJ ['2019', 12]
+KVIZ 3 Ktorá obec je to?
+VIDEOZONA ['Prehliadka: Služby a vybavenosť', 18]
+CHYBY []
 HOTOVO
