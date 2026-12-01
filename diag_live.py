@@ -1,13 +1,14 @@
-# produkcia: porovnanie Zrkadlo – opakovaná kontrola Chrome s WebGL
+# over povod-dat na produkcii (1. 12. 2026, PR #22)
 import subprocess, sys
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'playwright'], check=True)
-subprocess.run([sys.executable, '-m', 'playwright', 'install', '--with-deps', 'chromium', 'firefox'], check=True, capture_output=True)
+subprocess.run([sys.executable, '-m', 'playwright', 'install', '--with-deps', 'chromium'], check=True, capture_output=True)
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
-    for meno, br, args in [('chrome', p.chromium, ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'])]:
-        b = br.launch(args=args); pg = b.new_page(viewport={'width': 1600, 'height': 1000}); ch = []
-        pg.on('pageerror', lambda e: ch.append(str(e)[:80]))
-        pg.goto('https://mestovcislach.sk/datove-studio/?o=582000&s=501620', wait_until='load', timeout=60000); pg.wait_for_timeout(9000)
-        print('VYSLEDOK', meno, pg.evaluate("({ legenda: document.querySelector('.s3-legenda')?.innerText.slice(0, 50), rezim: !!document.getElementById('s3-rezim'), zoznam: document.querySelectorAll('.s3-zoznam li').length })"), 'chyby:', ch)
+    for args in (['--use-gl=swiftshader', '--enable-unsafe-swiftshader'], ['--disable-webgl', '--disable-3d-apis']):
+        b = p.chromium.launch(args=args); pg = b.new_page(viewport={'width': 1400, 'height': 900})
+        chyby = []; pg.on('pageerror', lambda e: chyby.append(str(e)[:120]))
+        pg.goto('https://mestovcislach.sk/datove-studio/?o=582000&p=1', wait_until='networkidle'); pg.wait_for_timeout(3000)
+        print(args[0], 'tlacidlo', pg.locator('#s3-povod').count(), 'pressed', pg.locator('#s3-povod').get_attribute('aria-pressed'),
+              'zdroje', pg.locator('.p3-zdroje button').count(), 'stitky', pg.locator('.p3-uzol').count(), 'chyby', chyby)
         b.close()
 print('HOTOVO')
