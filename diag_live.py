@@ -1,4 +1,4 @@
-# produkcia: 3D obec – Firefox a Chromium bez WebGL (firemné PC), klik na záložku bez vybranej obce
+# produkcia po oprave: 3D obec – Firefox a Chromium bez WebGL (firemné PC)
 import subprocess, sys, os
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'playwright'], check=True)
 subprocess.run([sys.executable, '-m', 'playwright', 'install', '--with-deps', 'firefox', 'chromium'], check=True, capture_output=True)
