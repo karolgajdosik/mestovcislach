@@ -1,2 +1,4 @@
-VYD {'vyd': 1203, 'inv': 152, 'invp': 12.6, 'mzdy': 103}
+VYSLEDOK chrome {'legenda': None, 'rezim': True, 'zoznam': 0} chyby: []
+VYSLEDOK bez-webgl {'legenda': 'nad sklom\nBratislava\n, pod sklom\nHubice\nvýška = ko', 'rezim': False, 'zoznam': 12} chyby: []
+VYSLEDOK firefox {'legenda': 'nad sklom\nBratislava\n, pod sklom\nHubice\nvýška = ko', 'rezim': False, 'zoznam': 12} chyby: []
 HOTOVO
