@@ -32,9 +32,9 @@ import '../styles/studio3d.css';
     <button type="button" id="s3-vyvoj" class="s3-tl" aria-pressed="false">Vývoj v čase</button>
     <button type="button" id="s3-obrazok" class="s3-tl">Stiahnuť obrázok</button>
     <div class="s3-rezim" id="s3-rezim" role="group" aria-label="Spôsob porovnania" hidden>
-      <button type="button" data-r="pary" aria-pressed="true">Dvojičky</button>
-      <button type="button" data-r="vedla" aria-pressed="false">Vedľa seba</button>
-      <button type="button" data-r="rozdiel" aria-pressed="false">Rozdiel</button>
+      <button type="button" data-r="zrkadlo" aria-pressed="true">Zrkadlo</button>
+      <button type="button" data-r="obrazovka" aria-pressed="false">Dve obrazovky</button>
+      <button type="button" data-r="duel" aria-pressed="false">Duel štvrtí</button>
     </div>
   </div>
   <div class="s3-roky" id="s3-roky" hidden>
@@ -57,7 +57,7 @@ import '../styles/studio3d.css';
   const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
   const norm = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   let D: Data, A: Jednotka, B: Jednotka | null = null, ov: Ovladac | null = null;
-  let rezim: Rezim = (['pary', 'vedla', 'rozdiel'] as const).find((r) => r === new URLSearchParams(location.search).get('r')) ?? 'pary';
+  let rezim: Rezim = (['zrkadlo', 'obrazovka', 'duel', 'pary', 'vedla', 'rozdiel'] as const).find((r) => r === new URLSearchParams(location.search).get('r')) ?? 'zrkadlo';
   let mod: typeof import('../scripts/studio3d') | null = null;
   let vyvoj = false, roky: string[] = [], rady: Awaited<ReturnType<typeof nacitajRady>> = [];
   const prep = () => ($('s3-prepocet') as HTMLInputElement).checked;
@@ -74,7 +74,7 @@ import '../styles/studio3d.css';
   function adresa() {
     const p = new URLSearchParams();
     const kod = (j: Jednotka) => (j.typ === 'obec' ? D.OBCE[j.obce[0]].kod : `${j.typ}:${j.n}`);
-    p.set('o', kod(A)); if (B) { p.set('s', kod(B)); if (rezim !== 'pary') p.set('r', rezim); } if (vyvoj) p.set('rok', roky[Number(($('s3-rok') as HTMLInputElement).value)] ?? '');
+    p.set('o', kod(A)); if (B) { p.set('s', kod(B)); if (rezim !== 'zrkadlo') p.set('r', rezim); } if (vyvoj) p.set('rok', roky[Number(($('s3-rok') as HTMLInputElement).value)] ?? '');
     history.replaceState(null, '', `${location.pathname}?${p}`);
     document.title = `${meno(A)}${B ? ` vs ${meno(B)}` : ''} – Dátové štúdio – mestovcislach.sk`;
   }
