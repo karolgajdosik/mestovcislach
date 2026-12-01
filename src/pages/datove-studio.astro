@@ -29,6 +29,7 @@ import '../styles/studio3d.css';
   </div>
   <div class="s3-akcie">
     <label class="s3-prepocet"><input type="checkbox" id="s3-prepocet" checked /> Počty (školy, lekárne, zmluvy…) na 1 000 obyvateľov</label>
+    <button type="button" id="s3-povod" class="s3-tl" aria-pressed="false">Odkiaľ sú čísla</button>
     <button type="button" id="s3-vyvoj" class="s3-tl" aria-pressed="false">Vývoj v čase</button>
     <button type="button" id="s3-obrazok" class="s3-tl">Stiahnuť obrázok</button>
   </div>
@@ -54,6 +55,7 @@ import '../styles/studio3d.css';
   let D: Data, A: Jednotka, B: Jednotka | null = null, ov: Ovladac | null = null;
   const rezim: Rezim = 'zrkadlo'; // porovnanie dvoch miest: zrkadlo (vybral majiteľ 1. 12. 2026)
   let mod: typeof import('../scripts/studio3d') | null = null;
+  let povod = false, pmod: typeof import('../scripts/studio-povod') | null = null;
   let vyvoj = false, roky: string[] = [], rady: Awaited<ReturnType<typeof nacitajRady>> = [];
   const prep = () => ($('s3-prepocet') as HTMLInputElement).checked;
   const meno = (j: Jednotka) => (j.typ === 'okres' ? `okres ${j.n}` : j.n);
@@ -69,9 +71,9 @@ import '../styles/studio3d.css';
   function adresa() {
     const p = new URLSearchParams();
     const kod = (j: Jednotka) => (j.typ === 'obec' ? D.OBCE[j.obce[0]].kod : `${j.typ}:${j.n}`);
-    p.set('o', kod(A)); if (B) { p.set('s', kod(B)); } if (vyvoj) p.set('rok', roky[Number(($('s3-rok') as HTMLInputElement).value)] ?? '');
+    p.set('o', kod(A)); if (B && !povod) { p.set('s', kod(B)); } if (povod) p.set('p', '1'); else if (vyvoj) p.set('rok', roky[Number(($('s3-rok') as HTMLInputElement).value)] ?? '');
     history.replaceState(null, '', `${location.pathname}?${p}`);
-    document.title = `${meno(A)}${B ? ` vs ${meno(B)}` : ''} – Dátové štúdio – mestovcislach.sk`;
+    document.title = `${meno(A)}${povod ? ' – odkiaľ sú čísla' : B ? ` vs ${meno(B)}` : ''} – Dátové štúdio – mestovcislach.sk`;
   }
   function zKodu(k: string | null): Jednotka | null {
     if (!k) return null;
@@ -84,6 +86,17 @@ import '../styles/studio3d.css';
   async function kresli() {
     const el = $('s3-model');
     try {
+      // „Odkiaľ sú čísla“: vrstvy obec → oblasti → ukazovatele → zdroje (len pre jedno miesto)
+      if (povod) {
+        mod?.zrus3D(); ov = null;
+        pmod ??= await import('../scripts/studio-povod');
+        const m = model(D, A, prep(), null);
+        pmod.zobrazPovod(el, { nazov: m.nazov, podnazov: m.podnazov, oblasti: m.oblasti, u: m.u });
+        ($('s3-q') as HTMLInputElement).placeholder = `${meno(A)} – vybrať iné miesto`;
+        adresa();
+        return;
+      }
+      pmod?.zrusPovod();
       mod ??= await import('../scripts/studio3d');
       const m = model(D, A, prep(), B);
       if (vyvoj) { const rok = roky[Number(($('s3-rok') as HTMLInputElement).value)]; m.u = ukazovateleRok(D, rady, A, rok, B); m.podnazov = `${m.podnazov} · rok ${rok}`; }
@@ -130,6 +143,14 @@ import '../styles/studio3d.css';
     q.addEventListener('blur', () => setTimeout(zatvor, 150));
   }
   $('s3-zrus2').addEventListener('click', () => { B = null; kresli(); });
+  function nastavPovod(zap: boolean) {
+    povod = zap; $('s3-povod').setAttribute('aria-pressed', String(zap));
+    if (zap && vyvoj) $('s3-vyvoj').click(); // vypne vývoj (ten sám prekreslí)
+    ($('s3-vyvoj') as HTMLButtonElement).disabled = zap; ($('s3-obrazok') as HTMLButtonElement).disabled = zap;
+    ($('s3-q2') as HTMLInputElement).disabled = zap; $('s3-zrus2').hidden = zap || !B;
+    ($('s3-q2') as HTMLInputElement).placeholder = zap ? 'Porovnanie je v 3D pohľade' : B ? `vs ${meno(B)}` : 'Porovnať s…';
+  }
+  $('s3-povod').addEventListener('click', () => { nastavPovod(!povod); kresli(); });
   $('s3-prepocet').addEventListener('change', () => kresli());
 
   // obrázok na zdieľanie
@@ -193,7 +214,8 @@ import '../styles/studio3d.css';
       a = i >= 0 ? { typ: 'obec', n: D.OBCE[i].n, obce: [i] } : zKodu('582000') ?? { typ: 'obec', n: D.OBCE[0].n, obce: [0] };
     }
     A = a; B = zKodu(p.get('s')); if (B && B.typ !== A.typ) B = null;
-    if (p.get('rok')) $('s3-vyvoj').click(); else await kresli();
+    if (p.get('p') === '1') nastavPovod(true);
+    if (p.get('rok') && !povod) $('s3-vyvoj').click(); else await kresli();
   }).catch(() => { $('s3-model').innerHTML = '<p class="pozn">Údaje sa nepodarilo načítať. Skúste obnoviť stránku.</p>'; });
 </script>
 
@@ -215,7 +237,9 @@ import '../styles/studio3d.css';
   .s3-navrhy .s3-nic { color: var(--muted); cursor: default; }
   .s3-akcie { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 12px; }
   .s3-tl { min-height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
-  .s3-tl:hover { border-color: var(--data); }
+  .s3-tl:hover:not(:disabled) { border-color: var(--data); }
+  .s3-tl:disabled { opacity: 0.45; cursor: not-allowed; }
+  .s3-hladaj:has(input:disabled) { opacity: 0.55; }
   .s3-tl[aria-pressed='true'] { border-color: var(--data); color: var(--data); box-shadow: inset 0 0 0 1px var(--data); }
   .s3-roky { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: -2px 0 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
   .s3-roky input[type='range'] { flex: 1 1 200px; accent-color: var(--data); }
