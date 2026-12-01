@@ -579,11 +579,12 @@ async function vysvetliUkazovatel(env: any, v: any) {
   const p = Math.max(0, Math.min(100, Math.round(Number(v.percentil))));
   const fakty = {
     miesto: t(v.miesto, 80), typ: t(v.typ, 20) || 'obec', ukazovatel: t(v.ukazovatel), hodnota: t(v.hodnota, 60),
-    oblast: t(v.oblast, 60), opis: t(v.opis, 400), zdroj: t(v.zdroj, 80), percentil: p, porovnavaneS: t(v.porovnavane, 60) || 'obcami Slovenska',
+    oblast: t(v.oblast, 60), opis: t(v.opis, 400), zdroj: t(v.zdroj, 80),
+    poradie: `Nižšiu hodnotu má ${p} % ${t(v.porovnavane, 20) || 'obcí'} Slovenska, vyššiu ${100 - p} %.${p >= 90 ? ' Patrí medzi 10 % s najvyššou hodnotou.' : p <= 10 ? ' Patrí medzi 10 % s najnižšou hodnotou.' : p >= 40 && p <= 60 ? ' Je približne v strede.' : ''}`,
   };
   if (!fakty.miesto || !fakty.ukazovatel) return json({ chyba: 'Chýba ukazovateľ.' }, 400);
   const messages = [
-    { role: 'system', content: 'Si analytik otvorených dát webu mestovcislach.sk. Po slovensky v 2 – 3 krátkych vetách vysvetli, čo ukazovateľ znamená a ako čítať hodnotu miesta v porovnaní s ostatnými (percentil = koľko percent má nižšiu hodnotu). Používaj len uvedené fakty. Príčiny neuvádzaj ako istotu – nanajvýš „môže súvisieť s“. Nehodnoť politicky, nespomínaj strany ani osoby. Bez nadpisov a odrážok.' },
+    { role: 'system', content: 'Si analytik otvorených dát webu mestovcislach.sk. Po slovensky v 2 – 3 krátkych vetách vysvetli, čo ukazovateľ znamená a ako čítať hodnotu miesta v porovnaní s ostatnými. Používaj len uvedené fakty a vetu o poradí prevezmi významovo presne – nepočítaj percentuálne rozdiely ani iné nové čísla. Príčiny neuvádzaj ako istotu – nanajvýš „môže súvisieť s“. Nehodnoť politicky, nespomínaj strany ani osoby. Bez nadpisov a odrážok.' },
     { role: 'user', content: JSON.stringify(fakty) },
   ];
   let odpoved = '';
