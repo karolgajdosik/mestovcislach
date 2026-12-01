@@ -1163,7 +1163,7 @@
   {
    "typ": "zmluvy",
    "zdroj": "https://opendata.kosice.sk/datasets/6b66219049674794b462b90512081220",
-   "zaznamov": 47220,
+   "zaznamov": 47258,
    "skryte_fyzicke_osoby": 7235,
    "roky": {
     "2010": {
@@ -1502,8 +1502,8 @@
   {
    "typ": "faktúry",
    "zdroj": "https://opendata.kosice.sk/datasets/f3fae948601148c9a458e375a572c84c",
-   "zaznamov": 90220,
-   "skryte_fyzicke_osoby": 15164,
+   "zaznamov": 90484,
+   "skryte_fyzicke_osoby": 15202,
    "roky": {
     "2010": {
      "pocet": 2,
@@ -1602,17 +1602,17 @@
      "fo_suma": 3347717
     },
     "2026": {
-     "pocet": 5551,
-     "suma": 103411357,
-     "fo_pocet": 665,
-     "fo_suma": 2857216
+     "pocet": 5815,
+     "suma": 108342330,
+     "fo_pocet": 703,
+     "fo_suma": 3025694
     }
    },
    "dodavatelia_posledne_3_roky": [
     {
      "ico": "36205214",
-     "pocet": 519,
-     "suma": 67253133,
+     "pocet": 532,
+     "suma": 69154448,
      "nazov": "KOSIT a.s."
     },
     {
@@ -1623,9 +1623,15 @@
     },
     {
      "ico": "44518684",
-     "pocet": 2382,
-     "suma": 15562488,
+     "pocet": 2412,
+     "suma": 15749724,
      "nazov": "Bytový podnik mesta Košice, s.r.o."
+    },
+    {
+     "ico": "31701914",
+     "pocet": 169,
+     "suma": 10490520,
+     "nazov": "Dopravný podnik mesta Košice, akciová spoločnosť"
     },
     {
      "ico": "31651402",
@@ -1634,15 +1640,9 @@
      "nazov": "COLAS Slovakia, a.s."
     },
     {
-     "ico": "31701914",
-     "pocet": 164,
-     "suma": 9513002,
-     "nazov": "Dopravný podnik mesta Košice, akciová spoločnosť"
-    },
-    {
      "ico": "36570460",
-     "pocet": 355,
-     "suma": 7857153,
+     "pocet": 360,
+     "suma": 7871275,
      "nazov": "Východoslovenská vodárenská spoločnosť, a.s."
     },
     {
@@ -1659,14 +1659,14 @@
     },
     {
      "ico": "31684343",
-     "pocet": 15,
-     "suma": 2487029,
+     "pocet": 17,
+     "suma": 2507011,
      "nazov": "BETPRES s.r.o."
     },
     {
      "ico": "36631124",
-     "pocet": 251,
-     "suma": 1807106,
+     "pocet": 255,
+     "suma": 1825425,
      "nazov": "Slovenská pošta, a.s."
     },
     {
@@ -1683,15 +1683,21 @@
     },
     {
      "ico": "53684141",
-     "pocet": 84,
-     "suma": 1407459,
+     "pocet": 87,
+     "suma": 1448383,
      "nazov": "Yunex, s.r.o."
     },
     {
      "ico": "44483767",
-     "pocet": 1627,
-     "suma": 1390942,
+     "pocet": 1640,
+     "suma": 1420837,
      "nazov": "Energetika Slovensko, a. s."
+    },
+    {
+     "ico": "17078202",
+     "pocet": 637,
+     "suma": 1274674,
+     "nazov": "Správa mestskej zelene v Košiciach"
     },
     {
      "ico": "35871113",
@@ -1701,20 +1707,20 @@
     },
     {
      "ico": "46320610",
-     "pocet": 17,
-     "suma": 1216549,
+     "pocet": 18,
+     "suma": 1217749,
      "nazov": "STAV RD s.r.o."
     },
     {
-     "ico": "17078202",
-     "pocet": 625,
-     "suma": 1199930,
-     "nazov": "Správa mestskej zelene v Košiciach"
+     "ico": "47575832",
+     "pocet": 12,
+     "suma": 1158370,
+     "nazov": "USD Lučenec s.r.o."
     },
     {
      "ico": "35697270",
-     "pocet": 411,
-     "suma": 1039453,
+     "pocet": 413,
+     "suma": 1040153,
      "nazov": "Orange Slovensko, a.s."
     },
     {
@@ -1722,12 +1728,6 @@
      "pocet": 33,
      "suma": 950376,
      "nazov": "MP KANAL service s.r.o."
-    },
-    {
-     "ico": "36693481",
-     "pocet": 3,
-     "suma": 904455,
-     "nazov": "PROENERGS s.r.o."
     }
    ],
    "najvacsie_12_mesiacov": [
@@ -2172,5 +2172,5 @@
    ]
   }
  ],
- "aktualizovane": "2026-11-29T20:16:37+00:00"
+ "aktualizovane": "2026-12-01T22:58:38+00:00"
 }
