@@ -32,7 +32,7 @@ export function zobrazPovod(el: HTMLElement, m: ModelPovodu) {
         <canvas aria-label="Vrstvový model pôvodu dát: ${esc(m.nazov)}. Rovnaké údaje sú v paneli vedľa."></canvas>
         <div class="s3-stitky"></div>
         <div class="s3-tip" hidden></div>
-        <span class="s3-navod">ťahaním otáčate · kolieskom približujete</span>
+        <span class="s3-navod">ťahaním otáčate a nakláňate · kolieskom alebo dvoma prstami približujete</span>
         <div class="s3-ovl"><button type="button" data-a="celok">Celá obec</button><button type="button" data-a="otacat" aria-pressed="${!reduce}">Otáčať</button></div>
       </div>
       <aside class="s3-panel">
@@ -81,12 +81,12 @@ export function zobrazPovod(el: HTMLElement, m: ModelPovodu) {
   // ---------- projekcia (vlastná perspektíva) ----------
   let W = 0, H = 0, dpr = 1, uhol = 0.5, otacat = !reduce, zoom = 1, fit = 1, posun = 0;
   const D = 34;
-  const SKLON = 0.5, STRED_Y = 4.4;
+  let sklon = 0.5; const STRED_Y = 4.4; // náklon: ťahanie hore/dole
   const velkost = () => { W = scena.clientWidth; H = scena.clientHeight; dpr = Math.min(devicePixelRatio, 2); platno.width = W * dpr; platno.height = H * dpr; };
   const ro = new ResizeObserver(velkost); ro.observe(scena); velkost();
   const proj = (x: number, y: number, z: number): [number, number, number] => {
     const xr = x * Math.cos(uhol) - z * Math.sin(uhol), zr = x * Math.sin(uhol) + z * Math.cos(uhol);
-    const yy = y - STRED_Y, y2 = yy * Math.cos(SKLON) - zr * Math.sin(SKLON), z2 = yy * Math.sin(SKLON) + zr * Math.cos(SKLON);
+    const yy = y - STRED_Y, y2 = yy * Math.cos(sklon) - zr * Math.sin(sklon), z2 = yy * Math.sin(sklon) + zr * Math.cos(sklon);
     const hl = D - z2, f = Math.min(W, H * 1.5) * fit * zoom;
     return [W / 2 + (xr * f) / hl, H * 0.5 + (posun - y2 / hl) * f, hl];
   };
@@ -148,7 +148,7 @@ export function zobrazPovod(el: HTMLElement, m: ModelPovodu) {
     // vmestenie: celý model pri zoom 1 zaberie ~80 % výšky (resp. šírky bez miesta na štítky vrstiev), stred mierne pod stredom plochy
     if (W > 0 && y1 > y0) {
       const f = Math.min(W, H * 1.5) * fit * zoom, k = Math.min((0.8 * H) / (y1 - y0), ((W - (W < 520 ? 0 : Math.min(200, W * 0.28))) * (W < 520 ? 1.02 : 0.92)) / (x1 - x0));
-      fit = Math.max(0.2, Math.min(4, fit * zoom * k)) / zoom;
+      fit = Math.max(0.2, Math.min(4, fit * zoom * k)); // zoom ostáva navrch
       posun = posun - ((y0 + y1) / 2 - H * 0.53) / f;
     }
     const vsetko = vyber.typ === 'obec';
@@ -217,10 +217,23 @@ export function zobrazPovod(el: HTMLElement, m: ModelPovodu) {
   };
   const rel = (e: PointerEvent | WheelEvent) => { const r = platno.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] as const; };
   const stop = () => { otacat = false; q('[data-a="otacat"]').setAttribute('aria-pressed', 'false'); };
-  let dole: [number, number] | null = null, tah: number | null = null;
-  platno.addEventListener('pointerdown', (e) => { dole = [e.clientX, e.clientY]; tah = e.clientX; platno.setPointerCapture(e.pointerId); stop(); });
+  // gestá: jeden prst/myš = otáčanie (vodorovne) a náklon (zvisle), dva prsty = priblíženie
+  const prsty = new Map<number, [number, number]>();
+  let dole: [number, number] | null = null, stiep = 0, viacPrstov = false;
+  const vzd = () => { const [a, b] = [...prsty.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
+  platno.addEventListener('pointerdown', (e) => {
+    prsty.set(e.pointerId, [e.clientX, e.clientY]); platno.setPointerCapture(e.pointerId); stop();
+    if (prsty.size === 1) { dole = [e.clientX, e.clientY]; viacPrstov = false; } else { viacPrstov = true; stiep = vzd(); }
+  });
   platno.addEventListener('pointermove', (e) => {
-    if (tah !== null && e.buttons) { uhol -= (e.clientX - tah) * 0.008; tah = e.clientX; tip.hidden = true; return; }
+    const pred = prsty.get(e.pointerId);
+    if (pred && e.buttons) {
+      prsty.set(e.pointerId, [e.clientX, e.clientY]); tip.hidden = true;
+      if (prsty.size >= 2) { const d = vzd(); if (stiep > 0) zoom = Math.max(0.6, Math.min(2.6, zoom * (d / stiep))); stiep = d; return; }
+      uhol -= (e.clientX - pred[0]) * 0.008;
+      sklon = Math.max(0.12, Math.min(1.1, sklon + (e.clientY - pred[1]) * 0.004));
+      return;
+    }
     if (e.pointerType !== 'mouse') return;
     const [x, y] = rel(e), u = najblizsi(x, y);
     if (!u) { tip.hidden = true; platno.style.cursor = 'grab'; return; }
@@ -228,9 +241,11 @@ export function zobrazPovod(el: HTMLElement, m: ModelPovodu) {
     tip.innerHTML = `<b>${esc(u.n)}</b><span class="s3-p">${{ obec: 'obec', oblast: 'oblasť', ukaz: 'ukazovateľ', zdroj: 'zdroj údajov' }[u.typ]}${esc(hod)}</span>`;
     tip.hidden = false; tip.style.left = Math.min(x + 14, W - 270) + 'px'; tip.style.top = Math.max(y - 50, 8) + 'px'; platno.style.cursor = 'pointer';
   });
+  const pusti = (e: PointerEvent) => { prsty.delete(e.pointerId); stiep = prsty.size === 2 ? vzd() : 0; };
+  platno.addEventListener('pointercancel', pusti);
   platno.addEventListener('pointerup', (e) => {
-    tah = null;
-    if (!dole || Math.hypot(e.clientX - dole[0], e.clientY - dole[1]) > 6) return;
+    pusti(e);
+    if (viacPrstov || !dole || Math.hypot(e.clientX - dole[0], e.clientY - dole[1]) > 6) return;
     const [x, y] = rel(e), u = najblizsi(x, y);
     zvyrazni(u && u !== vyber ? u : OBEC);
   });
