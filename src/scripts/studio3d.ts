@@ -142,7 +142,7 @@ export function zobraz3D(el: HTMLElement, m: Model3D, opt: Moznosti = {}): Ovlad
         <div class="s3-ai" hidden></div>
       </aside>
     </div>
-    <div class="s3-legenda">${rez === 'rozdiel' ? '' : `${rez === 'zrkadlo' ? `<span>nad sklom <b translate="no">${esc(m.nazov)}</b>, pod sklom <b translate="no">${esc(m.nazov2 ?? '')}</b></span>` : ''}${rez === 'duel' ? `<span>v každej štvrti vľavo <b translate="no">${esc(m.nazov)}</b>, vpravo <b translate="no">${esc(m.nazov2 ?? '')}</b></span>` : ''}<span><i class="s3-l-v"></i>výška = koľko % ${slovo} má nižšiu hodnotu</span><span><i class="s3-l-m"></i>polovica ${slovo} (medián)</span>`}${!rez || rez === 'vedla' || rez === 'obrazovka' ? '<span><i class="s3-l-h"></i>najvyššie 10 %</span><span><i class="s3-l-d"></i>najnižšie 10 %</span>' : ''}${m.nazov2 ? ((rez === 'pary' || rez === 'zrkadlo' || rez === 'duel') ? `<span><i style="background:${FARBA_A}"></i><b translate="no">${esc(m.nazov)}</b></span>` : '') + (rez === 'rozdiel' ? `<span><i style="background:${HORE}"></i>výška = rozdiel v poradí, vyššie má <b translate="no">${esc(m.nazov)}</b></span><span><i style="background:${FARBA_B}"></i>vyššie má <b translate="no">${esc(m.nazov2)}</b></span>` : `<span><i style="background:${FARBA_B}"></i><b translate="no">${esc(m.nazov2)}</b></span>`) : ''}</div>`;
+    <div class="s3-legenda">${rez === 'rozdiel' ? '' : `${rez === 'zrkadlo' ? `<span>nad sklom <b translate="no">${esc(m.nazov)}</b>, pod sklom <b translate="no">${esc(m.nazov2 ?? '')}</b></span>` : ''}${rez === 'duel' ? `<span>v každej štvrti vľavo <b translate="no">${esc(m.nazov)}</b>, vpravo <b translate="no">${esc(m.nazov2 ?? '')}</b></span>` : ''}<span><i class="s3-l-v"></i>výška = koľko % ${slovo} má nižšiu hodnotu</span>${rez === 'zrkadlo' ? '' : `<span><i class="s3-l-m"></i>polovica ${slovo} (medián)</span>`}`}${!rez || rez === 'vedla' || rez === 'obrazovka' ? '<span><i class="s3-l-h"></i>najvyššie 10 %</span><span><i class="s3-l-d"></i>najnižšie 10 %</span>' : ''}${m.nazov2 ? ((rez === 'pary' || rez === 'zrkadlo' || rez === 'duel') ? `<span><i style="background:${FARBA_A}"></i><b translate="no">${esc(m.nazov)}</b></span>` : '') + (rez === 'rozdiel' ? `<span><i style="background:${HORE}"></i>výška = rozdiel v poradí, vyššie má <b translate="no">${esc(m.nazov)}</b></span><span><i style="background:${FARBA_B}"></i>vyššie má <b translate="no">${esc(m.nazov2)}</b></span>` : `<span><i style="background:${FARBA_B}"></i><b translate="no">${esc(m.nazov2)}</b></span>`) : ''}</div>`;
   const q = <T extends Element = HTMLElement>(s: string) => el.querySelector(s) as unknown as T;
   const scena = q('.s3-scena'), platno = q<HTMLCanvasElement>('canvas'), tip = q('.s3-tip'), ai = q('.s3-ai');
   let aktObl: number | null = null, aktVeza: Veza | null = null;
@@ -173,7 +173,7 @@ export function zobraz3D(el: HTMLElement, m: Model3D, opt: Moznosti = {}): Ovlad
     b.setAttribute('translate', 'no'); q('.s3-stitky').appendChild(b); return { b, x: kto === 'A' ? -25 : 25 };
   }) : [];
   const umiestni = (proj: (x: number, y: number, z: number) => [number, number] | null, projB = proj) => {
-    stitky.forEach(({ b, s }) => { const xy = proj(s.cx, s.max + 1.1, s.cz); b.hidden = !xy; if (xy) { b.style.left = xy[0] + 'px'; b.style.top = xy[1] + 'px'; } });
+    stitky.forEach(({ b, s }) => { const xy = proj(s.cx, rez === 'zrkadlo' ? 0.3 : s.max + 1.1, s.cz); b.hidden = !xy; if (xy) { b.style.left = xy[0] + 'px'; b.style.top = xy[1] + 'px'; } });
     // pri dvoch obrazovkách sú názvy pevne hore nad každou polovicou
     if (rez === 'obrazovka') { mestaStitky.forEach(({ b, x }) => { b.hidden = false; b.style.left = (x > 0 ? 75 : 25) + '%'; b.style.top = '40px'; }); return; }
     mestaStitky.forEach(({ b, x }) => { const xy = (x > 0 ? projB : proj)(x, 0.2, 0); b.hidden = !xy; if (xy) { b.style.left = xy[0] + 'px'; b.style.top = xy[1] + 'px'; } });
@@ -190,6 +190,7 @@ export function zobraz3D(el: HTMLElement, m: Model3D, opt: Moznosti = {}): Ovlad
   pohlad.otacat(otacatHned);
   scena.classList.toggle('s3-delene', rez === 'obrazovka');
   if (rez === 'rozdiel' || rez === 'zrkadlo') { pohlad.median(false); q('[data-a="median"]').setAttribute('aria-pressed', 'false'); }
+  if (rez === 'zrkadlo') q('[data-a="median"]').hidden = true;
 
   function vyberOblast(i: number | null) {
     aktObl = i;
@@ -384,8 +385,8 @@ export function zrus3D() { zrusPredch?.(); }
 function webgl(scena: HTMLElement, platno: HTMLCanvasElement, stvrte: Stvrt[], vsetky: Veza[], reduce: boolean, stitky: (proj: (x: number, y: number, z: number) => [number, number] | null, projB?: (x: number, y: number, z: number) => [number, number] | null) => void, rez: Rezim | null = null): Pohlad {
   const siroke = rez === 'vedla', delene = rez === 'obrazovka', zrkadlo = rez === 'zrkadlo';
   // rozdelená obrazovka: ľavá kamera sleduje mesto A (x = −25), pravá rovnako posunutá na mesto B (x = +25)
-  const STRED = delene ? new THREE.Vector3(-25, zrkadlo ? 0 : 1.5, 0) : new THREE.Vector3(0, zrkadlo ? 0 : 1.5, 0);
-  const CELOK = siroke ? new THREE.Vector3(0, 66, 52) : zrkadlo ? new THREE.Vector3(0, 15, 62) : delene ? new THREE.Vector3(-25, 46, 54) : rez === 'duel' ? new THREE.Vector3(0, 40, 48) : new THREE.Vector3(0, 30, 34);
+  const STRED = delene ? new THREE.Vector3(-25, 1.5, 0) : new THREE.Vector3(0, zrkadlo ? -0.8 : 1.5, 0);
+  const CELOK = siroke ? new THREE.Vector3(0, 66, 52) : zrkadlo ? new THREE.Vector3(0, 15, 47) : delene ? new THREE.Vector3(-25, 46, 54) : rez === 'duel' ? new THREE.Vector3(0, 40, 48) : new THREE.Vector3(0, 30, 34);
   const POSUN = new THREE.Vector3(50, 0, 0);
   const renderer = new THREE.WebGLRenderer({ canvas: platno, antialias: true, alpha: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -400,9 +401,9 @@ function webgl(scena: HTMLElement, platno: HTMLCanvasElement, stvrte: Stvrt[], v
   const zem = new THREE.GridHelper(120, 60, 0x1c2330, 0x141a24); zem.position.y = -0.02; svet.add(zem);
   if (zrkadlo) {
     zem.visible = false;
-    const sklo = new THREE.Mesh(new THREE.CircleGeometry(30, 64), new THREE.MeshBasicMaterial({ color: 0x38d9f5, transparent: true, opacity: 0.05, side: THREE.DoubleSide, depthWrite: false }));
+    const sklo = new THREE.Mesh(new THREE.CircleGeometry(24, 64), new THREE.MeshBasicMaterial({ color: 0x38d9f5, transparent: true, opacity: 0.05, side: THREE.DoubleSide, depthWrite: false }));
     sklo.rotation.x = -Math.PI / 2; svet.add(sklo);
-    const kruh = new THREE.LineLoop(new THREE.EdgesGeometry(new THREE.CircleGeometry(30, 64)), new THREE.LineBasicMaterial({ color: 0x38d9f5, transparent: true, opacity: 0.35 }));
+    const kruh = new THREE.LineLoop(new THREE.EdgesGeometry(new THREE.CircleGeometry(24, 64)), new THREE.LineBasicMaterial({ color: 0x38d9f5, transparent: true, opacity: 0.35 }));
     kruh.rotation.x = -Math.PI / 2; svet.add(kruh);
   }
   type M = THREE.Mesh<THREE.BoxGeometry, THREE.MeshStandardMaterial>;

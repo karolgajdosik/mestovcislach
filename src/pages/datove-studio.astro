@@ -31,11 +31,6 @@ import '../styles/studio3d.css';
     <label class="s3-prepocet"><input type="checkbox" id="s3-prepocet" checked /> Počty (školy, lekárne, zmluvy…) na 1 000 obyvateľov</label>
     <button type="button" id="s3-vyvoj" class="s3-tl" aria-pressed="false">Vývoj v čase</button>
     <button type="button" id="s3-obrazok" class="s3-tl">Stiahnuť obrázok</button>
-    <div class="s3-rezim" id="s3-rezim" role="group" aria-label="Spôsob porovnania" hidden>
-      <button type="button" data-r="zrkadlo" aria-pressed="true">Zrkadlo</button>
-      <button type="button" data-r="obrazovka" aria-pressed="false">Dve obrazovky</button>
-      <button type="button" data-r="duel" aria-pressed="false">Duel štvrtí</button>
-    </div>
   </div>
   <div class="s3-roky" id="s3-roky" hidden>
     <button type="button" id="s3-hraj" class="s3-tl" aria-label="Prehrať vývoj">▶</button>
@@ -57,7 +52,7 @@ import '../styles/studio3d.css';
   const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
   const norm = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   let D: Data, A: Jednotka, B: Jednotka | null = null, ov: Ovladac | null = null;
-  let rezim: Rezim = (['zrkadlo', 'obrazovka', 'duel', 'pary', 'vedla', 'rozdiel'] as const).find((r) => r === new URLSearchParams(location.search).get('r')) ?? 'zrkadlo';
+  const rezim: Rezim = 'zrkadlo'; // porovnanie dvoch miest: zrkadlo (vybral majiteľ 1. 12. 2026)
   let mod: typeof import('../scripts/studio3d') | null = null;
   let vyvoj = false, roky: string[] = [], rady: Awaited<ReturnType<typeof nacitajRady>> = [];
   const prep = () => ($('s3-prepocet') as HTMLInputElement).checked;
@@ -74,7 +69,7 @@ import '../styles/studio3d.css';
   function adresa() {
     const p = new URLSearchParams();
     const kod = (j: Jednotka) => (j.typ === 'obec' ? D.OBCE[j.obce[0]].kod : `${j.typ}:${j.n}`);
-    p.set('o', kod(A)); if (B) { p.set('s', kod(B)); if (rezim !== 'zrkadlo') p.set('r', rezim); } if (vyvoj) p.set('rok', roky[Number(($('s3-rok') as HTMLInputElement).value)] ?? '');
+    p.set('o', kod(A)); if (B) { p.set('s', kod(B)); } if (vyvoj) p.set('rok', roky[Number(($('s3-rok') as HTMLInputElement).value)] ?? '');
     history.replaceState(null, '', `${location.pathname}?${p}`);
     document.title = `${meno(A)}${B ? ` vs ${meno(B)}` : ''} – Dátové štúdio – mestovcislach.sk`;
   }
@@ -98,8 +93,6 @@ import '../styles/studio3d.css';
       ($('s3-q') as HTMLInputElement).placeholder = `${meno(A)} – vybrať iné miesto`;
       ($('s3-q2') as HTMLInputElement).placeholder = B ? `vs ${meno(B)}` : 'Porovnať s…';
       $('s3-zrus2').hidden = !B;
-      $('s3-rezim').hidden = !B;
-      $('s3-rezim').querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.r === rezim)));
       adresa();
     } catch (e) {
       el.innerHTML = `<p class="pozn">Model sa nepodarilo zobraziť (${esc(String((e as Error)?.message ?? e).slice(0, 120))}). Skúste obnoviť stránku.</p>`;
@@ -137,7 +130,6 @@ import '../styles/studio3d.css';
     q.addEventListener('blur', () => setTimeout(zatvor, 150));
   }
   $('s3-zrus2').addEventListener('click', () => { B = null; kresli(); });
-  $('s3-rezim').querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => { rezim = b.dataset.r as Rezim; kresli(); }));
   $('s3-prepocet').addEventListener('change', () => kresli());
 
   // obrázok na zdieľanie
