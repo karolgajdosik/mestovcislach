@@ -8,6 +8,7 @@ import { kraje, odkaz, pamiatkyPreletu } from '../lib/obce';
 import { pamiatkyMesta } from '../lib/video-data';
 import { MESTA } from '../mesta';
 import '../styles/stranka.css';
+import '../styles/studio3d.css';
 
 // Odporúčané: obce s najviac pamiatkami s fotkou (najviac 2 z kraja, aby bol výber pestrý)
 const mestaUrl = new Map(MESTA.filter((m) => m.aktivne).map((m) => [`/${m.slug}`, m]));
@@ -64,6 +65,21 @@ const mesta = MESTA.filter((m) => m.aktivne).sort((a, b) => a.nazov.localeCompar
   <div id="vz-prehravac" class="vz-prehravac">
     <PozriObec prazdny nazov="Video a prelet" nad="" />
   </div>
+
+  <section class="vz-dm card" id="vz-dm" aria-labelledby="vz-dm-h" hidden>
+    <div class="vz-dm-hlava">
+      <div>
+        <h2 id="vz-dm-h">Dátové mesto</h2>
+        <p class="pozn">Krátka prehliadka obce ako 3D mesta z čísel – štvrte, v ktorých je obec najvýnimočnejšia. Dá sa nahrať ako video.</p>
+      </div>
+      <div class="vz-dm-tl">
+        <button type="button" id="vz-dm-hraj">▶ Prehrať prehliadku</button>
+        <button type="button" id="vz-dm-nahraj">Nahrať video</button>
+      </div>
+    </div>
+    <p class="vz-dm-stav pozn" id="vz-dm-stav" aria-live="polite"></p>
+    <div id="vz-dm-model"></div>
+  </section>
 
   {tipy.length > 0 && (
     <section class="vz-tipy" aria-labelledby="vz-tipy-h">
@@ -187,10 +203,49 @@ const mesta = MESTA.filter((m) => m.aktivne).sort((a, b) => a.nazov.localeCompar
       history.replaceState(null, '', `/videozona/?m=${encodeURIComponent(u)}`);
       document.title = `${n} – video a 3D prelet – Videozóna – mestovcislach.sk`;
       sekcia.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      dmMiesto(u, n);
     } catch {
       if (moje === poradie) stav.textContent = `${n} sa nepodarilo načítať. Skúste to znova.`;
     }
   }
+
+  // ---------- Dátové mesto: 3D model obce s prehliadkou kamerou (údaje a three.js sa načítajú až po kliknutí) ----------
+  let dmU = '', dmN = '', dmOv: import('../scripts/studio3d').Ovladac | null = null, dmBezi = false;
+  const dmStav = document.getElementById('vz-dm-stav')!;
+  function dmMiesto(u: string, n: string) {
+    dmU = u; dmN = n; dmOv?.zrus(); dmOv = null;
+    document.getElementById('vz-dm-model')!.innerHTML = '';
+    dmStav.textContent = '';
+    document.getElementById('vz-dm')!.hidden = false;
+  }
+  async function dmSpusti(nahrat: boolean) {
+    if (dmBezi) return;
+    dmBezi = true;
+    try {
+      dmStav.textContent = 'Načítavam čísla obce…';
+      const [{ nacitajData, model }, mod] = await Promise.all([import('../scripts/studio-data'), import('../scripts/studio3d')]);
+      const D = await nacitajData();
+      const cesta = (x: string) => x.replace(/^https?:\/\/[^/]+/, '').replace(/\/+$/, '');
+      let i = D.OBCE.findIndex((o) => cesta(o.u) === cesta(dmU));
+      if (i < 0) i = D.OBCE.findIndex((o) => o.n === dmN);
+      if (i < 0) { dmStav.textContent = `Pre ${dmN} dátové mesto nie je (mestské časti nemajú vlastné ukazovatele obce).`; return; }
+      if (!dmOv) dmOv = mod.zobraz3D(document.getElementById('vz-dm-model')!, model(D, { typ: 'obec', n: D.OBCE[i].n, obce: [i] }, true), { otacat: false });
+      document.getElementById('vz-dm-model')!.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (nahrat && !('MediaRecorder' in window)) { dmStav.textContent = 'Tento prehliadač nevie nahrávať video – prehliadka sa len prehrá.'; nahrat = false; }
+      dmStav.textContent = nahrat ? 'Nahrávam… (asi 20 sekúnd)' : 'Prehliadka beží…';
+      const video = await dmOv.prehliadka(nahrat, (t) => { dmStav.textContent = `${nahrat ? 'Nahrávam' : 'Prehliadka'}: ${t}`; });
+      if (video) {
+        const a = document.createElement('a'); a.href = URL.createObjectURL(video);
+        a.download = `datove-mesto-${dmN.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.${video.type.includes('mp4') ? 'mp4' : 'webm'}`;
+        document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+        dmStav.textContent = 'Video je stiahnuté. Pokračovať môžete 3D preletom nad skutočnou obcou vyššie.';
+      } else dmStav.textContent = 'Hotovo. Pokračovať môžete 3D preletom nad skutočnou obcou vyššie.';
+    } catch {
+      dmStav.textContent = 'Dátové mesto sa nepodarilo načítať. Skúste to znova.';
+    } finally { dmBezi = false; }
+  }
+  document.getElementById('vz-dm-hraj')!.addEventListener('click', () => dmSpusti(false));
+  document.getElementById('vz-dm-nahraj')!.addEventListener('click', () => dmSpusti(true));
 
   // odkaz na konkrétne miesto: /videozona/?m=/kosice/
   const m = new URLSearchParams(location.search).get('m');
@@ -202,6 +257,14 @@ const mesta = MESTA.filter((m) => m.aktivne).sort((a, b) => a.nazov.localeCompar
 </script>
 
 <style>
+  .vz-dm { margin-top: 20px; }
+  .vz-dm-hlava { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 20px; margin-bottom: 8px; }
+  .vz-dm-hlava h2 { margin: 0 0 4px; }
+  .vz-dm-hlava .pozn { margin: 0; max-width: 60ch; }
+  .vz-dm-tl { display: flex; flex-wrap: wrap; gap: 8px; }
+  .vz-dm-tl button { min-height: 42px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+  .vz-dm-tl button:first-child { background: var(--data); color: var(--na-datach); border-color: var(--data); }
+  .vz-dm-stav { min-height: 1.4em; margin: 0 0 8px; }
   .vz-skryty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .vz-hladaj { position: relative; }
   .vz-pole { display: flex; align-items: center; gap: 10px; padding: 0 16px; height: 56px; border: 2px solid var(--line); border-radius: 16px; background: var(--card); }

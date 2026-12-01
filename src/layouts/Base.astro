@@ -145,7 +145,7 @@ const uzkeBocne = /\/mapa\/?$/.test(Astro.url.pathname);
 // Dolná lišta: „Mestá“ svieti na úvode, na stránkach miest, krajov, okresov a obcí – nie v kvíze, štúdiu,
 // videozóne ani na servisných stránkach (súkromie, prístupnosť…)
 const cesta = Astro.url.pathname;
-const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|videozona|sukromie|pristupnost|stav-dat|offline|vlozit|404)(\/|$)/.test(cesta);
+const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|hadaj-obec|videozona|sukromie|pristupnost|stav-dat|offline|vlozit|404)(\/|$)/.test(cesta);
 ---
 <!doctype html>
 <html lang="sk" data-mesto={mesto.slug} data-verzia={VERZIA}>
