@@ -61,3 +61,7 @@
   .s3-stitok small { display: none; }
   .s3-navod { font-size: .62rem; max-width: calc(100% - 20px); }
 }
+.s3-tip-obec { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .86rem; color: var(--muted); }
+.s3-tip-obec b { color: var(--text); }
+.s3-tip-obec button { min-height: 32px; padding: 0 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; }
+.s3-tip-obec button:hover { border-color: var(--accent); }

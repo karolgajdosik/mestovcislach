@@ -434,18 +434,29 @@ const hladajText = (p: { k: string; n: string; j: string }, o: { n: string }) =>
     let hi2 = lo; while (hi2 < a.length && a[hi2] === v) hi2++;
     return { p: Math.round((100 * (lo + hi2)) / 2 / a.length), n: a.length };
   }
+  // bez vybranej obce sa hneď ukáže „moja obec“ (ak ju má návštevník uloženú), inak Bratislava – nech sa po kliknutí niečo stane
+  function predvolenaObec3D(): number {
+    let u = '';
+    try { u = (JSON.parse(localStorage.getItem('moja-obec') || 'null') as { u?: string } | null)?.u ?? ''; } catch { /* bez úložiska */ }
+    const cesta = (x: string) => x.replace(/^https?:\/\/[^/]+/, '').replace(/\/$/, '');
+    let i = u ? OBCE.findIndex((o) => cesta(o.u) === cesta(u)) : -1;
+    if (i < 0) i = OBCE.findIndex((o) => o.kod === '582000');
+    if (i < 0) i = OBCE.findIndex((o) => o.n === 'Bratislava');
+    return i;
+  }
   async function kresli3D() {
+    try { await kresli3DVnutro(); }
+    catch (e) { $('ds-3d').innerHTML = `<p class="pozn">Model sa nepodarilo zobraziť (${esc(String((e as Error)?.message ?? e).slice(0, 120))}). Rovnaké údaje nájdete v záložke Porovnanie obcí.</p>`; }
+  }
+  async function kresli3DVnutro() {
     const el = $('ds-3d'), cipy = $('ds-3d-obce');
-    const ix = vybraneObce();
-    if (!ix.length) {
-      cipy.innerHTML = '';
-      el.innerHTML = `<div class="s3-prazdne"><p>Vyberte obec v kroku <b>5. Porovnať konkrétne obce</b> nad grafom – uvidíte ju ako 3D mesto z čísel: každá štvrť je jedna oblasť, každá veža jeden ukazovateľ a výška ukazuje, koľko percent obcí má nižšiu hodnotu.</p><p>Alebo skúste: ${['Pezinok', 'Badín', 'Ždiar', 'Košice'].map((n) => `<button type="button" data-n="${n}" translate="no">${n}</button>`).join(' ')}</p></div>`;
-      el.querySelectorAll<HTMLButtonElement>('button[data-n]').forEach((b) => b.addEventListener('click', () => { const o = OBCE.find((x) => x.n === b.dataset.n && (x.n !== 'Pezinok' || x.okres === 'Pezinok')); if (o) { S.o = o.kod; obnov(); } }));
-      return;
-    }
+    let ix = vybraneObce(), predvolena = false;
+    if (!ix.length) { const i = predvolenaObec3D(); if (i >= 0) { ix = [i]; predvolena = true; } }
+    if (!ix.length) { el.innerHTML = '<p class="pozn">Vyberte obec v kroku 5. Porovnať konkrétne obce.</p>'; return; }
     if (!ix.includes(obec3d)) obec3d = ix[0];
-    cipy.innerHTML = ix.length > 1 ? ix.map((i, j) => `<button type="button" data-i="${i}" aria-pressed="${i === obec3d}"><i style="background:${FARBY_OBCI[j]}"></i><span translate="no">${esc(OBCE[i].n)}</span></button>`).join('') : '';
+    cipy.innerHTML = predvolena ? `<span class="s3-tip-obec">Zobrazená obec: <b translate="no">${esc(OBCE[ix[0]].n)}</b> · inú vyberiete v kroku 5 nad grafom alebo: ${['Pezinok', 'Badín', 'Ždiar', 'Košice'].map((n) => `<button type="button" data-n="${n}" translate="no">${n}</button>`).join('')}</span>` : ix.length > 1 ? ix.map((i, j) => `<button type="button" data-i="${i}" aria-pressed="${i === obec3d}"><i style="background:${FARBY_OBCI[j]}"></i><span translate="no">${esc(OBCE[i].n)}</span></button>`).join('') : '';
     cipy.querySelectorAll<HTMLButtonElement>('button[data-i]').forEach((b) => b.addEventListener('click', () => { obec3d = Number(b.dataset.i); kresli3D(); }));
+    cipy.querySelectorAll<HTMLButtonElement>('button[data-n]').forEach((b) => b.addEventListener('click', () => { const o = OBCE.find((x) => x.n === b.dataset.n && (x.n !== 'Pezinok' || x.okres === 'Pezinok')); if (o) { S.o = o.kod; obnov(); } }));
     el.innerHTML = '<p class="pozn">Načítavam všetky ukazovatele a 3D model…</p>';
     let m: typeof import('../scripts/studio3d');
     try { [m] = await Promise.all([mod3d ? Promise.resolve(mod3d) : import('../scripts/studio3d'), ...OBLASTI.map((o) => nacitajOblast(o.id))]); }
@@ -466,6 +477,10 @@ const hladajText = (p: { k: string; n: string; j: string }, o: { n: string }) =>
     catch { el.innerHTML = '<p class="pozn">Model sa v tomto prehliadači nepodarilo zobraziť. Rovnaké údaje nájdete v záložke Porovnanie obcí.</p>'; }
   }
   document.getElementById('ds-3d-prepocet')?.addEventListener('change', () => { if (S.v === 'obec3d') kresli3D(); });
+  // akákoľvek chyba počas 3D zobrazenia sa ukáže v záložke (inak by návštevník videl len prázdne miesto)
+  const chyba3D = (t: string) => { if (S.v === 'obec3d') { const el = $('ds-3d'); if (el && !el.querySelector('.s3-plocha')) el.innerHTML = `<p class="pozn">Model sa nepodarilo zobraziť (${esc(t.slice(0, 120))}). Rovnaké údaje nájdete v záložke Porovnanie obcí.</p>`; } };
+  addEventListener('error', (e) => chyba3D(String(e.message ?? 'chyba')));
+  addEventListener('unhandledrejection', (e) => chyba3D(String((e.reason as Error)?.message ?? e.reason ?? 'chyba')));
 
   // ---------- Porovnanie obcí ----------
   async function kresliPorovnanie() {
@@ -597,7 +612,7 @@ const hladajText = (p: { k: string; n: string; j: string }, o: { n: string }) =>
   $('ds-zobraz').addEventListener('click', () => document.querySelector('.ds-vysledok')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }));
   const zmena = (id: string, k: keyof typeof S) => $<HTMLSelectElement>(id).addEventListener('change', (e) => { S[k] = (e.target as HTMLSelectElement).value; vsetkyRiadky = false; obnov(); });
   zmena('ds-n', 'n'); zmena('ds-por', 'por');
-  document.querySelectorAll<HTMLButtonElement>('.ds-zalozky button').forEach((b) => b.addEventListener('click', () => { S.v = b.dataset.v!; obnov(); }));
+  document.querySelectorAll<HTMLButtonElement>('.ds-zalozky button').forEach((b) => b.addEventListener('click', async () => { S.v = b.dataset.v!; await obnov(); if (S.v === 'obec3d') $('studio-vysledok').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
   $('ds-viac').addEventListener('click', () => { vsetkyRiadky = true; kresli(); });
 
   // ---------- výber ukazovateľa (oblasti + vyhľadávanie) ----------
