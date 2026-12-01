@@ -447,7 +447,9 @@ const hladajText = (p: { k: string; n: string; j: string }, o: { n: string }) =>
     cipy.innerHTML = ix.length > 1 ? ix.map((i, j) => `<button type="button" data-i="${i}" aria-pressed="${i === obec3d}"><i style="background:${FARBY_OBCI[j]}"></i><span translate="no">${esc(OBCE[i].n)}</span></button>`).join('') : '';
     cipy.querySelectorAll<HTMLButtonElement>('button[data-i]').forEach((b) => b.addEventListener('click', () => { obec3d = Number(b.dataset.i); kresli3D(); }));
     el.innerHTML = '<p class="pozn">Načítavam všetky ukazovatele a 3D model…</p>';
-    const [m] = await Promise.all([mod3d ? Promise.resolve(mod3d) : import('../scripts/studio3d'), ...OBLASTI.map((o) => nacitajOblast(o.id))]);
+    let m: typeof import('../scripts/studio3d');
+    try { [m] = await Promise.all([mod3d ? Promise.resolve(mod3d) : import('../scripts/studio3d'), ...OBLASTI.map((o) => nacitajOblast(o.id))]); }
+    catch { el.innerHTML = '<p class="pozn">Model sa nepodarilo načítať. Skúste obnoviť stránku.</p>'; return; }
     mod3d = m;
     if (S.v !== 'obec3d') return;
     const prep = ($('ds-3d-prepocet') as HTMLInputElement).checked;
@@ -460,7 +462,8 @@ const hladajText = (p: { k: string; n: string; j: string }, o: { n: string }) =>
       const naObyv = prep && POCTY.has(p.k);
       u.push({ obl: oi, n: naObyv ? `${p.n} na 1 000 obyv.` : p.n, j: p.j, v: naObyv ? v.toLocaleString('sk-SK', { maximumFractionDigits: v < 10 ? 2 : 1 }) : f(p.k, o.h[p.k]), p: pc, pocet: n, pozn: naObyv ? `spolu ${f(p.k, o.h[p.k])}` : undefined });
     }));
-    m.zobraz3D(el, { nazov: o.n, okres: o.okres, url: o.u, oblasti: OBLASTI.map((x) => x.n), u });
+    try { m.zobraz3D(el, { nazov: o.n, okres: o.okres, url: o.u, oblasti: OBLASTI.map((x) => x.n), u }); }
+    catch { el.innerHTML = '<p class="pozn">Model sa v tomto prehliadači nepodarilo zobraziť. Rovnaké údaje nájdete v záložke Porovnanie obcí.</p>'; }
   }
   document.getElementById('ds-3d-prepocet')?.addEventListener('change', () => { if (S.v === 'obec3d') kresli3D(); });
 
