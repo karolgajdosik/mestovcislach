@@ -77,3 +77,26 @@
 .s3-rezim button { min-height: 34px; padding: 0 12px; border: 0; border-radius: 9px; background: transparent; color: var(--text); font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; }
 .s3-rezim button[aria-pressed='true'] { background: var(--text); color: var(--bg); }
 .s3-delene::after { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: linear-gradient(transparent, #38d9f5 20%, #f5a524 80%, transparent); opacity: .6; pointer-events: none; }
+
+/* „Odkiaľ sú čísla“ – vrstvový model pôvodu dát (DOM vytvára src/scripts/studio-povod.ts) */
+.p3-vrstva { position: absolute; transform: translate(-100%, -50%); font: 600 .78rem var(--font); color: #c9d6ff; background: rgb(13 17 24 / .85); border: 1px solid #2a3a5a; border-radius: 999px; padding: 4px 11px; white-space: nowrap; }
+.p3-vrstva small { color: #8f9bad; font: 400 .68rem var(--mono); margin-left: 6px; }
+.p3-uzol { position: absolute; transform: translate(-50%, -140%); font: 500 .68rem/1.2 var(--mono); color: #e9eef5; background: rgb(7 9 13 / .8); border: 0; border-left: 2px solid var(--f, #38d9f5); border-radius: 5px; padding: 2px 6px; white-space: nowrap; pointer-events: auto; cursor: pointer; }
+.p3-uzol:hover { background: rgb(19 25 36 / .95); }
+.p3-tu { font: 700 .82rem var(--font); color: #ff3b4e; background: none; border: 0; transform: translate(-50%, -190%); pointer-events: none; }
+.p3-detail { display: grid; gap: 4px; font-size: .86rem; color: var(--muted); }
+.p3-detail p { margin: 0; line-height: 1.45; }
+.p3-detail b { color: var(--text); }
+.p3-typ { font: 600 .7rem var(--mono) !important; text-transform: uppercase; letter-spacing: .06em; color: var(--data); }
+.p3-nazov { font-size: 1.25rem; letter-spacing: -.03em; line-height: 1.2; }
+.p3-hodnota { font: 600 1.5rem var(--mono); color: var(--text) !important; letter-spacing: -.02em; }
+.p3-zoz { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; max-height: 360px; overflow: auto; }
+.p3-zoz li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 6px 8px; border-radius: 9px; cursor: pointer; font-size: .84rem; color: var(--text); }
+.p3-zoz li:hover { background: color-mix(in srgb, var(--text) 7%, transparent); }
+.p3-zoz li span:last-child { font: 600 .82rem var(--mono); white-space: nowrap; }
+.p3-zoz li i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 7px; background: var(--f); }
+.p3-zdroje { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.p3-zdroje button { font: 500 .78rem var(--font); color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; min-height: 32px; cursor: pointer; }
+.p3-zdroje button:hover, .p3-zdroje button[aria-pressed='true'] { border-color: var(--data); color: var(--data); }
+.p3-zdroje small { color: var(--muted); font-family: var(--mono); margin-left: 4px; }
+@media (max-width: 600px) { .p3-vrstva { font-size: .66rem; padding: 3px 8px; } .p3-uzol { font-size: .6rem; } }
