@@ -1,3 +1,5 @@
-VYSLEDOK firefox 'Vyberte obec v kroku 5. Porovnať konkrétne obce nad grafom –' {'zoznam': 12, 'text': 'Obyvatelia2× výnimočná\nSpoločnosť4× výnimočná\nPráca2× výnimočná\nPeniaze1× výnimo'}
-VYSLEDOK chrome-bez-webgl 'Vyberte obec v kroku 5. Porovnať konkrétne obce nad grafom –' {'zoznam': 12, 'text': 'Obyvatelia2× výnimočná\nSpoločnosť4× výnimočná\nPráca2× výnimočná\nPeniaze1× výnimo'}
+VYSLEDOK firefox {'zoznam': 12, 'obec': 'Bratislava', 'navod': 'zjednodušené zobrazenie (prehl'} chyby: []
+VYSLEDOK chrome {'zoznam': 12, 'obec': 'Bratislava', 'navod': 'ťahaním otáčate · kolieskom al'} chyby: []
+VYSLEDOK chrome-bez-webgl {'zoznam': 12, 'obec': 'Bratislava', 'navod': 'zjednodušené zobrazenie (prehl'} chyby: []
+VYSLEDOK safari {'zoznam': 12, 'obec': 'Bratislava', 'navod': 'ťahaním otáčate · kolieskom al'} chyby: []
 HOTOVO
