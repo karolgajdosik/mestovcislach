@@ -1,2 +1,22 @@
-VYSLEDOK {'zoznam': 12, 'stitky': 11, 'canvas': True, 'nadpis': 'Obec ako mesto z čísel'} chyby: []
+https://mestovcislach.sk/datove-studio/ 200 https://mestovcislach.sk/datove-studio/ cache: public, max-age=0, must-revalidate cf: DYNAMIC obec3d: 1 verzia: ['data-verzia="7aba32b7d50e"']
+https://mestovcislach.sk/datove-studio 200 https://mestovcislach.sk/datove-studio/ cache: public, max-age=0, must-revalidate cf: DYNAMIC obec3d: 1 verzia: ['data-verzia="7aba32b7d50e"']
+https://www.mestovcislach.sk/datove-studio/ 200 https://mestovcislach.sk/datove-studio/ cache: public, max-age=0, must-revalidate cf: DYNAMIC obec3d: 1 verzia: ['data-verzia="7aba32b7d50e"']
+https://mestovcislach.sk/sw.js 200 https://mestovcislach.sk/sw.js cache: max-age=14400 cf: REVALIDATED obec3d: 0 verzia: ["VERZIA = 'v1'"]
+// Service worker mestovcislach.sk: rýchlejšie opakované načítanie a základné stránky aj bez internetu.
+// Stránky a dáta: najprv sieť (vždy aktuálne výsledky, napr. počas volieb), pri výpadku uložená verzia.
+// Skripty, štýly a obrázky s hašom v názve: z vyrovnávacej pamäte. Ukladá sa len do zariadenia, nič sa neposiela.
+const VERZIA = 'v1';
+const STRANKY = `stranky-${VERZIA}`, ZDROJE = `zdroje-${VERZIA}`;
+const OFFLINE = '/offline/';
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(STRANKY).then((c) => c.addAll(['/', OFFLINE])).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => ![STRANKY, ZDROJE].includes(n)).map((n) => caches.delete(n)))).then(() => self.clients.claim()));
+});
+
+const orez = async (nazov, max) => {
+  const c = await caches.open(nazov);
+  const k = await 
 HOTOVO
