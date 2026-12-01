@@ -52,14 +52,28 @@ def posledny_rok() -> int:
     return p["rok"] if p.get("mesiac") == 12 else p["rok"] - 1
 
 
+def _bez_diakritiky(t: str) -> str:
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", t) if unicodedata.category(c) != "Mn").lower().strip()
+
+
+# Samotný úrad obce (nie jej príspevková organizácia, škola či firma). Bratislava je v portáli ako
+# „Hlavne mesto Slovenskej republiky Bratislava“ – predtým sa omylom brala prvá organizácia v zozname (STARZ).
+OBECNE = ("obec ", "mesto ", "hlavne mesto", "mestska cast")
+
+
 def org_id(o: dict, rok: int) -> int | None:
     for x in get(f"organizacie/hladajObec/{quote(o['nazov'])}/{rok}").get("payload") or []:
         if str(x.get("kod")) == o["kod"]:
-            for p in x.get("podurovne") or []:
-                if str(p.get("nazov", "")).startswith(("Obec ", "Mesto ")):
-                    return p["id"]
             pod = x.get("podurovne") or []
-            return pod[0]["id"] if pod else None
+            for p in pod:
+                if _bez_diakritiky(str(p.get("nazov", ""))).startswith(OBECNE):
+                    return p["id"]
+            # jediná organizácia = obec; pri viacerých bez zjavného úradu radšej nič (nepublikovať cudzie čísla)
+            if len(pod) == 1:
+                return pod[0]["id"]
+            print(f"  {o['kod']} {o['nazov']}: úrad obce sa medzi {len(pod)} organizáciami nenašiel")
+            return None
     return None
 
 
@@ -79,6 +93,10 @@ def main() -> int:
     stare = json.loads(SUBOR.read_text(encoding="utf-8")) if SUBOR.exists() else {}
     ids: dict[str, int | None] = stare.get("org", {})
     obce: dict[str, dict] = stare.get("obce", {})
+    # 2026-12: Bratislava mala priradenú organizáciu STARZ (806333) – zmazať a zistiť znova
+    if ids.get("582000") == 806333:
+        ids.pop("582000", None)
+        obce.pop("582000", None)
     rok = posledny_rok()
     zac = time.time()
     hotovo = chyby = 0
