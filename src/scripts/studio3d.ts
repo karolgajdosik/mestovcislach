@@ -17,11 +17,16 @@ export type Model3D = {
 export type Rezim = 'vedla' | 'pary' | 'rozdiel' | 'zrkadlo' | 'duel' | 'obrazovka';
 export const FARBA_B = '#f5a524'; // druhé miesto pri porovnaní (jantárová)
 export const FARBA_A = '#4cc9f0'; // prvé miesto pri porovnaní dvojičiek (azúrová)
-export type Moznosti = { vysvetli?: (x: Ukaz3D) => Promise<string>; otacat?: boolean };
+export type Moznosti = {
+  vysvetli?: (x: Ukaz3D) => Promise<string>; otacat?: boolean;
+  priVybere?: (k: string | null, obl: number | null) => void; // vybraná veža / štvrť (odkaz v adrese)
+  rebricek?: (x: Ukaz3D) => string; // HTML s poradím v okrese (Dátové štúdio)
+};
 export type Ovladac = {
   aktualizuj(u: Ukaz3D[], podnazov?: string): void;
   obrazok(): Promise<Blob | null>;
   prehliadka(nahrat: boolean, priebeh?: (t: string) => void): Promise<Blob | null>;
+  vyber(k: string | null, obl?: number | null): void; // vyberie vežu (alebo len štvrť) zvonku – odkaz, „oproti okresu“
   zrus(): void;
 };
 
@@ -122,7 +127,8 @@ export function zobraz3D(el: HTMLElement, m: Model3D, opt: Moznosti = {}): Ovlad
   el.innerHTML = `
     <div class="s3-plocha">
       <div class="s3-scena">
-        <canvas aria-label="${m.skryNazov ? 'Model hádanej obce' : `Model: ${esc(m.nazov)}`} – štvrte podľa oblastí, veže podľa ukazovateľov. Rovnaké údaje sú v zozname vedľa."></canvas>
+        <canvas tabindex="0" aria-label="${m.skryNazov ? 'Model hádanej obce' : `Model: ${esc(m.nazov)}`} – štvrte podľa oblastí, veže podľa ukazovateľov. Rovnaké údaje sú v zozname vedľa. Klávesnica: šípky doľava a doprava prechádzajú vežami, hore a dole štvrťami, Enter vysvetlí, Escape zobrazí celé mesto."></canvas>
+        <p class="s3-sr" aria-live="polite"></p>
         <div class="s3-stitky"></div>
         <div class="s3-tip" hidden></div>
         <div class="s3-titulok" hidden></div>
@@ -140,6 +146,7 @@ export function zobraz3D(el: HTMLElement, m: Model3D, opt: Moznosti = {}): Ovlad
         <h3 class="s3-nadpis"></h3>
         <ul class="s3-zoznam"></ul>
         <div class="s3-ai" hidden></div>
+        <div class="s3-rebricek" hidden></div>
       </aside>
     </div>
     <div class="s3-legenda">${rez === 'rozdiel' ? '' : `${rez === 'zrkadlo' ? `<span>nad sklom <b translate="no">${esc(m.nazov)}</b>, pod sklom <b translate="no">${esc(m.nazov2 ?? '')}</b></span>` : ''}${rez === 'duel' ? `<span>v každej štvrti vľavo <b translate="no">${esc(m.nazov)}</b>, vpravo <b translate="no">${esc(m.nazov2 ?? '')}</b></span>` : ''}<span><i class="s3-l-v"></i>výška = koľko % ${slovo} má nižšiu hodnotu</span>${rez === 'zrkadlo' ? '' : `<span><i class="s3-l-m"></i>polovica ${slovo} (medián)</span>`}`}${!rez || rez === 'vedla' || rez === 'obrazovka' ? '<span><i class="s3-l-h"></i>najvyššie 10 %</span><span><i class="s3-l-d"></i>najnižšie 10 %</span>' : ''}${m.nazov2 ? ((rez === 'pary' || rez === 'zrkadlo' || rez === 'duel') ? `<span><i style="background:${FARBA_A}"></i><b translate="no">${esc(m.nazov)}</b></span>` : '') + (rez === 'rozdiel' ? `<span><i style="background:${HORE}"></i>výška = rozdiel v poradí, vyššie má <b translate="no">${esc(m.nazov)}</b></span><span><i style="background:${FARBA_B}"></i>vyššie má <b translate="no">${esc(m.nazov2)}</b></span>` : `<span><i style="background:${FARBA_B}"></i><b translate="no">${esc(m.nazov2)}</b></span>`) : ''}</div>`;
@@ -198,13 +205,26 @@ export function zobraz3D(el: HTMLElement, m: Model3D, opt: Moznosti = {}): Ovlad
     obl.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.i) === i)));
     pohlad.vyberOblast(i);
     zoznam();
+    if (!tichy) opt.priVybere?.(null, i);
+  }
+  let tichy = false; // pri výbere veže sa štvrť neoznamuje zvlášť
+  // výber veže kliknutím, zo zoznamu, klávesnicou alebo zvonku: štvrť, zvýraznenie, poradie v okrese, adresa
+  function zvol(v: Veza, ai = true) {
+    tichy = true; if (aktObl !== v.x.obl) vyberOblast(v.x.obl); tichy = false;
+    zvyrazni(v);
+    q('.s3-zoznam li.akt')?.scrollIntoView({ block: 'nearest' });
+    const rb = q('.s3-rebricek'), h = opt.rebricek?.(v.x) ?? '';
+    rb.hidden = !h; rb.innerHTML = h;
+    q('.s3-sr').textContent = `${v.x.n}: ${v.x.v}, vyššie ako ${v.x.p} % ${slovo}. ${m.oblasti[v.x.obl]}.`;
+    opt.priVybere?.(v.x.k, v.x.obl);
+    if (ai) vysvetli(v.x);
   }
 
   // panel
   const riadok = (x: Ukaz3D, sOblastou: boolean) => {
     const e = extrem(x.p), f = e === 'hore' ? 'var(--data)' : e === 'dole' ? 'var(--accent)' : FARBY[x.obl % FARBY.length];
     const druha = x.p2 != null ? `<i class="s3-p2" style="left:calc(${x.p2}% - 4px)"></i>` : '';
-    return `<li data-k="${esc(x.k)}" style="--f:${f}"><span class="n">${esc(x.n)}</span><span class="v">${esc(x.v)}${x.v2 != null ? `<small translate="no"> / ${esc(x.v2)}</small>` : ''}</span><span class="s3-pruh">${druha}<i style="left:calc(${x.p}% - 1.5px)"></i></span><span class="s3-pp">${sOblastou ? esc(kratko(m.oblasti[x.obl])) + ' · ' : ''}vyššie ako ${x.p} % ${slovo}${x.pozn ? ' · ' + esc(x.pozn) : ''}</span></li>`;
+    return `<li data-k="${esc(x.k)}" tabindex="0" style="--f:${f}"><span class="n">${esc(x.n)}</span><span class="v">${esc(x.v)}${x.v2 != null ? `<small translate="no"> / ${esc(x.v2)}</small>` : ''}</span><span class="s3-pruh">${druha}<i style="left:calc(${x.p}% - 1.5px)"></i></span><span class="s3-pp">${sOblastou ? esc(kratko(m.oblasti[x.obl])) + ' · ' : ''}vyššie ako ${x.p} % ${slovo}${x.pozn ? ' · ' + esc(x.pozn) : ''}</span></li>`;
   };
   function zoznam() {
     const z = q('.s3-zoznam'), h = q('.s3-nadpis');
@@ -220,7 +240,8 @@ export function zobraz3D(el: HTMLElement, m: Model3D, opt: Moznosti = {}): Ovlad
     z.querySelectorAll<HTMLLIElement>('li').forEach((li) => {
       const v = vsetkyVeze.find((w) => w.x.k === li.dataset.k);
       li.addEventListener('mouseenter', () => v && zvyrazni(v));
-      li.addEventListener('click', () => { if (v) { zvyrazni(v); vysvetli(v.x); } });
+      li.addEventListener('click', () => { if (v) zvol(v); });
+      li.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && v) { e.preventDefault(); zvol(v); } });
     });
   }
 
@@ -267,10 +288,28 @@ export function zobraz3D(el: HTMLElement, m: Model3D, opt: Moznosti = {}): Ovlad
   platno.addEventListener('pointerup', (e) => {
     if (!dole || Math.hypot(e.clientX - dole[0], e.clientY - dole[1]) > 6) return;
     const [x, y] = rel(e); const v = pohlad.zasah(x, y);
-    if (v) { if (aktObl !== v.x.obl) vyberOblast(v.x.obl); zvyrazni(v); q('.s3-zoznam li.akt')?.scrollIntoView({ block: 'nearest' }); vysvetli(v.x); }
+    if (v) zvol(v);
+  });
+  // klávesnica: ←/→ veže (v štvrti alebo v celom meste), ↑/↓ štvrte, Enter = vysvetlenie, Escape = celé mesto
+  const vezeA = () => vsetkyVeze.filter((v) => v.kto === 'A' && (aktObl === null || v.x.obl === aktObl)).sort((a, b) => a.x.obl - b.x.obl || b.x.p - a.x.p);
+  const oblastiS = stvrte.filter((s) => s.kto === 'A').map((s) => s.i);
+  platno.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault(); stopOtacat();
+      const zoz = vezeA(); if (!zoz.length) return;
+      const i = aktVeza ? zoz.indexOf(aktVeza) : -1;
+      zvol(zoz[(i + (e.key === 'ArrowRight' ? 1 : zoz.length - 1) + (i < 0 && e.key === 'ArrowLeft' ? 1 : 0)) % zoz.length], false);
+    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault(); stopOtacat();
+      const i = aktObl === null ? -1 : oblastiS.indexOf(aktObl), n = oblastiS.length;
+      const nova = oblastiS[(i + (e.key === 'ArrowDown' ? 1 : n - 1) + (i < 0 && e.key === 'ArrowUp' ? 1 : 0)) % n];
+      zvyrazni(null); vyberOblast(nova);
+      q('.s3-sr').textContent = `Štvrť ${m.oblasti[nova]}: ${podla[nova].length} ukazovateľov.`;
+    } else if (e.key === 'Enter' && aktVeza) { e.preventDefault(); vysvetli(aktVeza.x); }
+    else if (e.key === 'Escape') { zvyrazni(null); vyberOblast(null); q('.s3-sr').textContent = 'Celé mesto.'; }
   });
   platno.addEventListener('pointerleave', () => (tip.hidden = true));
-  q('[data-a="celok"]').addEventListener('click', () => vyberOblast(null));
+  q('[data-a="celok"]').addEventListener('click', () => { zvyrazni(null); q('.s3-rebricek').hidden = true; vyberOblast(null); });
   q('[data-a="median"]').addEventListener('click', (e) => { const b = e.currentTarget as HTMLElement; const z = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(z)); pohlad.median(z); });
   q('[data-a="otacat"]').addEventListener('click', (e) => { const b = e.currentTarget as HTMLElement; const z = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(z)); pohlad.otacat(z); });
   zoznam();
@@ -374,9 +413,14 @@ export function zobraz3D(el: HTMLElement, m: Model3D, opt: Moznosti = {}): Ovlad
     if (aktVeza) zvyrazni(aktVeza);
   }
 
+  function vyber(k: string | null, o: number | null = null) {
+    const v = k ? vsetkyVeze.find((w) => w.kto === 'A' && w.x.k === k) : undefined;
+    if (v) { stopOtacat(); zvol(v, false); return; }
+    if (o != null && podla[o]?.length) { stopOtacat(); tichy = true; vyberOblast(o); tichy = false; }
+  }
   const zrus = () => { pohlad.zrus(); zrusPredch = null; };
   zrusPredch = zrus;
-  return { aktualizuj, obrazok, prehliadka, zrus };
+  return { aktualizuj, obrazok, prehliadka, vyber, zrus };
 }
 
 export function zrus3D() { zrusPredch?.(); }
