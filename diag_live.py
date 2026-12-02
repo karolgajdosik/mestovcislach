@@ -14,4 +14,5 @@ with sync_playwright() as p:
     pg.click('#s3-tabulka'); pg.wait_for_timeout(800); print('tabulka riadkov', pg.locator('.s3-tab tr[data-k]').count())
     pg.click('#s3-povod'); pg.wait_for_timeout(1500); print('legenda', pg.locator('.p3-legenda span').count(), 'chyby', chyby)
     b.close()
+print('overené:', U)
 print('HOTOVO')
