@@ -100,3 +100,41 @@
 .p3-zdroje button:hover, .p3-zdroje button[aria-pressed='true'] { border-color: var(--data); color: var(--data); }
 .p3-zdroje small { color: var(--muted); font-family: var(--mono); margin-left: 4px; }
 @media (max-width: 600px) { .p3-vrstva { font-size: .66rem; padding: 3px 8px; } .p3-uzol { font-size: .6rem; } }
+.p3-legenda { display: grid; gap: 4px; font-size: .8rem; color: var(--muted); padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.p3-legenda b { color: var(--text); font-size: .85rem; }
+.p3-legenda span { display: flex; align-items: center; gap: 7px; }
+.p3-legenda i, .p3-vek i { width: 10px; height: 10px; border-radius: 50%; flex: none; display: inline-block; }
+.p3-legenda small { margin-left: auto; font-family: var(--mono); }
+.p3-vek { display: flex; align-items: center; gap: 7px; }
+.p3-zoz li small { color: var(--muted); font: .7rem var(--mono); }
+
+/* prístupnosť: hlásenia čítačke, zameranie klávesnicou */
+.s3-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.s3-scena canvas:focus-visible { outline: 2px solid #38d9f5; outline-offset: -2px; }
+.s3-zoznam li:focus-visible { outline: 2px solid var(--data); outline-offset: -2px; }
+
+/* poradie v okrese (pod AI vysvetlením) */
+.s3-rebricek { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: .86rem; }
+.s3-rebricek b { display: block; margin-bottom: 2px; }
+.s3-rebricek p { margin: 0 0 8px; color: var(--muted); }
+.s3-rebricek ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.s3-rebricek li { display: grid; grid-template-columns: 2.4em minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 4px 6px; border-radius: 8px; }
+.s3-rebricek li.ja { background: color-mix(in srgb, var(--data) 14%, transparent); font-weight: 600; }
+.s3-rebricek .po { font: .76rem var(--mono); color: var(--muted); text-align: right; }
+.s3-rebricek .hv { font: 600 .8rem var(--mono); white-space: nowrap; }
+.s3-rebricek button { all: unset; cursor: pointer; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s3-rebricek button:hover, .s3-rebricek button:focus-visible { color: var(--data); text-decoration: underline; }
+
+/* textový režim (tabuľka namiesto 3D) */
+.s3-tab-obal { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+.s3-tab { width: 100%; border-collapse: collapse; font-size: .86rem; }
+.s3-tab caption { text-align: left; padding: 12px 14px 4px; font-weight: 600; }
+.s3-tab th, .s3-tab td { padding: 7px 12px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.s3-tab thead th { font: 600 .7rem var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); border-top: 0; }
+.s3-tab tbody th[scope='rowgroup'] { background: color-mix(in srgb, var(--text) 5%, transparent); font-size: .9rem; border-left: 3px solid var(--f); }
+.s3-tab td.c { font-family: var(--mono); white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+.s3-tab td.z { color: var(--muted); font-size: .78rem; }
+.s3-tab tr.akt td, .s3-tab tr.akt th { background: color-mix(in srgb, var(--data) 14%, transparent); }
+.s3-tab tbody th[scope='row'] { font: 400 .86rem/1.35 var(--font); text-transform: none; letter-spacing: 0; color: var(--text); min-width: 180px; }
+.s3-tab tbody th[scope='rowgroup'] { font: 600 .9rem var(--font); text-transform: none; letter-spacing: 0; color: var(--text); }
+@media (max-width: 600px) { .s3-tab { font-size: .8rem; } .s3-tab th, .s3-tab td { padding: 6px 8px; } .s3-tab tbody th[scope='row'] { min-width: 140px; } }
