@@ -2,15 +2,15 @@
  "mesto": "trencin",
  "ico": "00312037",
  "od": "2022-01-01",
- "do": "2026-11-29",
+ "do": "2026-12-01",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 12648,
-  "skryte_fyzicke_osoby": 6942,
+  "zaznamov": 12655,
+  "skryte_fyzicke_osoby": 6947,
   "roky": {
    "2022": {
     "pocet": 1819,
@@ -37,10 +37,10 @@
     "fo_suma": 9669829
    },
    "2026": {
-    "pocet": 2389,
-    "suma": 104558250,
-    "fo_pocet": 1184,
-    "fo_suma": 2541403
+    "pocet": 2396,
+    "suma": 104741810,
+    "fo_pocet": 1189,
+    "fo_suma": 2541693
    }
   },
   "dodavatelia_posledne_3_roky": [
@@ -59,8 +59,8 @@
    {
     "ico": "46715894",
     "nazov": "Adifex a.s.",
-    "pocet": 20,
-    "suma": 30690433
+    "pocet": 21,
+    "suma": 30873703
    },
    {
     "ico": "37920413",
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-11-30T17:07:57+00:00"
+ "aktualizovane": "2026-12-02T00:00:25+00:00"
 }

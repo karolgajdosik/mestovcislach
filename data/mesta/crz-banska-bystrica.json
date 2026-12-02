@@ -2,15 +2,15 @@
  "mesto": "banska-bystrica",
  "ico": "00313271",
  "od": "2022-01-01",
- "do": "2026-11-29",
+ "do": "2026-12-01",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 8298,
-  "skryte_fyzicke_osoby": 4164,
+  "zaznamov": 8309,
+  "skryte_fyzicke_osoby": 4168,
   "roky": {
    "2022": {
     "pocet": 1257,
@@ -37,10 +37,10 @@
     "fo_suma": 4197336
    },
    "2026": {
-    "pocet": 1988,
-    "suma": 98863131,
-    "fo_pocet": 1089,
-    "fo_suma": 5688144
+    "pocet": 1999,
+    "suma": 98865678,
+    "fo_pocet": 1093,
+    "fo_suma": 5690688
    }
   },
   "dodavatelia_posledne_3_roky": [
@@ -95,7 +95,7 @@
    {
     "ico": "30794536",
     "nazov": "Ústredie práce, sociálnych vecí a rodiny, Úrad práce, sociálnych vecí a rodiny Banská Bystrica",
-    "pocet": 76,
+    "pocet": 78,
     "suma": 8467165
    },
    {
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-11-30T17:07:57+00:00"
+ "aktualizovane": "2026-12-02T00:00:25+00:00"
 }
