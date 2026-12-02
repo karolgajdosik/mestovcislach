@@ -1,8 +1,8 @@
-# over náhľad vetvy studio-vylepsenia (PR #24)
+# over produkciu po PR #24
 import subprocess, sys, urllib.request
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'playwright'], check=True)
 subprocess.run([sys.executable, '-m', 'playwright', 'install', '--with-deps', 'chromium'], check=True, capture_output=True)
-U = 'https://studio-vylepsenia.mestovcislach.pages.dev/datove-studio/'
+U = 'https://mestovcislach.sk/datove-studio/'
 r = urllib.request.urlopen(urllib.request.Request(U, headers={'User-Agent': 'mestovcislach.sk (info@mestovcislach.sk)'}))
 print('Link hlavicka:', (r.headers.get('Link') or 'ziadna')[:120])
 from playwright.sync_api import sync_playwright
