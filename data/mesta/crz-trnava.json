@@ -2,15 +2,15 @@
  "mesto": "trnava",
  "ico": "00313114",
  "od": "2022-01-01",
- "do": "2026-11-29",
+ "do": "2026-12-01",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 4672,
-  "skryte_fyzicke_osoby": 1409,
+  "zaznamov": 4675,
+  "skryte_fyzicke_osoby": 1410,
   "roky": {
    "2022": {
     "pocet": 720,
@@ -37,10 +37,10 @@
     "fo_suma": 3426023
    },
    "2026": {
-    "pocet": 906,
-    "suma": 60499074,
-    "fo_pocet": 272,
-    "fo_suma": 3926543
+    "pocet": 909,
+    "suma": 60511876,
+    "fo_pocet": 273,
+    "fo_suma": 3927045
    }
   },
   "dodavatelia_posledne_3_roky": [
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-11-30T17:07:57+00:00"
+ "aktualizovane": "2026-12-02T00:00:25+00:00"
 }
