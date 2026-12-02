@@ -124,3 +124,109 @@ export function ukazovateleRok(D: Data, rady: Rad[], j: Jednotka, rok: string, j
     return x;
   });
 }
+
+// ---------- vylepšenia štúdia (2. 12. 2026): hodnota miesta, vek údaja, podobné miesta, oproti okoliu, rebríček ----------
+export const hodnotaMiesta = (D: Data, j: Jednotka, k: string, prep: boolean) => hodnotaJednotky(D, j, k, prep);
+export const naObyvatela = (k: string, prep: boolean) => prep && POCTY.has(k);
+const polia = (D: Data) => new Map(D.OBLASTI.flatMap((o) => o.polia.map((p) => [p.k, p] as const)));
+/** Zobrazenie hodnoty miesta (pri prepočte číslo na 1 000 obyvateľov bez jednotky – ako v modeli). */
+export function zobrazHodnotu(D: Data, k: string, v: number | null, prep: boolean) {
+  if (v == null) return '–';
+  const p = polia(D).get(k); if (!p) return cislo(v);
+  return naObyvatela(k, prep) ? cislo(v) : formatuj(p, v);
+}
+
+/** Vek údaja zo zápisu zdroja: posledný rok v texte („ŠÚ SR, 2015 – 2025“ → 2025). Bez roka = priebežne aktualizovaný register. */
+export type Cerstvost = 'nove' | 'stredne' | 'stare' | 'priebezne';
+export function vekUdaja(z?: string, teraz = new Date().getFullYear()): { rok: number | null; c: Cerstvost; text: string } {
+  const roky = [...(z ?? '').matchAll(/(?:19|20)\d{2}/g)].map((m) => Number(m[0]));
+  if (!roky.length) return { rok: null, c: 'priebezne', text: /posledný rok/.test(z ?? '') ? 'posledný dostupný rok' : 'priebežne aktualizované' };
+  const rok = Math.max(...roky), vek = teraz - rok;
+  return { rok, c: vek <= 1 ? 'nove' : vek <= 3 ? 'stredne' : 'stare', text: `údaj z roku ${rok}` };
+}
+export const CERSTVOST: Record<Cerstvost, { n: string; f: string }> = {
+  nove: { n: 'tento alebo minulý rok', f: '#6ee7a8' },
+  stredne: { n: '2 – 3 roky', f: '#ffd166' },
+  stare: { n: 'staršie (napr. sčítanie 2021)', f: '#ff8a5c' },
+  priebezne: { n: 'priebežne / posledný dostupný', f: '#38d9f5' },
+};
+
+// kľúče, z ktorých sa počíta podobnosť: rovnaké ako v modeli, bez volieb (podobnosť nemá byť o tom, ako kto volí)
+function klucePodobnosti(D: Data) {
+  return D.OBLASTI.filter((o) => o.id !== 'volby').flatMap((o) => o.polia.map((p) => p.k)).filter((k) => !VYSLEDKY_STRAN.test(k));
+}
+const _vektory = new Map<string, { j: Jednotka[]; v: (number | null)[][] }>();
+function vektory(D: Data, typ: Jednotka['typ'], prep: boolean) {
+  const kl = `${typ}|${prep ? 1 : 0}`;
+  let x = _vektory.get(kl);
+  if (!x) {
+    const js = jednotky(D, typ), K = klucePodobnosti(D).filter((k) => rozdelenie(D, typ, k, prep).length >= (typ === 'obec' ? 50 : 5));
+    const v = js.map((j) => K.map((k) => { const h = hodnotaJednotky(D, j, k, prep); return h == null ? null : percentilZ(rozdelenie(D, typ, k, prep), h); }));
+    x = { j: js, v }; _vektory.set(kl, x);
+  }
+  return x;
+}
+/** Najpodobnejšie miesta rovnakého typu: priemerný rozdiel percentilov cez spoločné ukazovatele (bez volieb). */
+export function podobne(D: Data, j: Jednotka, prep: boolean, n = 5): { j: Jednotka; zhoda: number }[] {
+  const { j: js, v } = vektory(D, j.typ, prep);
+  const kluc = (x: Jednotka) => `${x.typ}|${x.n}|${x.obce[0]}`;
+  const ia = js.findIndex((x) => kluc(x) === kluc(j)); if (ia < 0) return [];
+  const a = v[ia], maA = a.filter((x) => x != null).length;
+  const vysl: { j: Jednotka; zhoda: number }[] = [];
+  v.forEach((b, ib) => {
+    if (ib === ia) return;
+    let s = 0, c = 0;
+    for (let i = 0; i < a.length; i++) { const x = a[i], y = b[i]; if (x != null && y != null) { s += Math.abs(x - y); c++; } }
+    if (c < Math.max(5, maA * 0.6)) return;
+    vysl.push({ j: js[ib], zhoda: Math.round(100 - s / c) });
+  });
+  return vysl.sort((x, y) => y.zhoda - x.zhoda).slice(0, n);
+}
+
+/** Celok, s ktorým sa miesto porovnáva: obec → jej okres, okres → jeho kraj, kraj → celé Slovensko (mediány obcí). */
+// Okres s 1 – 2 obcami (Bratislava, Košice) nemá s kým porovnávať → obec sa porovná so svojím krajom.
+export function nadradeny(D: Data, j: Jednotka): { j: Jednotka; nazov: string; skupina: Jednotka[]; vSkupine: string; ref: string } {
+  const o = D.OBCE[j.obce[0]];
+  const obce = (x: Jednotka): Jednotka[] => x.obce.map((i) => ({ typ: 'obec', n: D.OBCE[i].n, obce: [i] }));
+  if (j.typ === 'obec') {
+    const ok = jednotky(D, 'okres').find((x) => x.n === o.okres)!;
+    if (ok.obce.length >= 3) return { j: ok, nazov: `okres ${o.okres}`, skupina: obce(ok), vSkupine: `v okrese ${o.okres}`, ref: `mediánu obcí v okrese ${o.okres}` };
+    const kr = jednotky(D, 'kraj').find((x) => x.n === o.kraj)!;
+    return { j: kr, nazov: o.kraj, skupina: obce(kr), vSkupine: `v kraji (${o.kraj})`, ref: `mediánu obcí kraja (${o.kraj})` };
+  }
+  if (j.typ === 'okres') { const kr = jednotky(D, 'kraj').find((x) => x.n === o.kraj)!; return { j: kr, nazov: o.kraj, skupina: jednotky(D, 'okres').filter((x) => D.OBCE[x.obce[0]].kraj === o.kraj), vSkupine: `v kraji (${o.kraj})`, ref: `mediánu obcí kraja (${o.kraj})` }; }
+  return { j: { typ: 'kraj', n: 'Slovensko', obce: D.OBCE.map((_, i) => i) }, nazov: 'Slovensko', skupina: jednotky(D, 'kraj'), vSkupine: 'medzi krajmi', ref: 'mediánu obcí Slovenska' };
+}
+
+/** Kde je miesto najviac nad / pod mediánom svojho okolia (rozdiel percentilov). Neutrálne – nehodnotí, či je to dobre. */
+export function oprotiOkoliu(D: Data, j: Jednotka, prep: boolean, u: Ukaz3D[], n = 3) {
+  const nad = nadradeny(D, j);
+  const riadky = u.flatMap((x) => {
+    const r = hodnotaJednotky(D, nad.j, x.k, prep); if (r == null) return [];
+    if (r === 0 && POCTY.has(x.k)) return []; // „0,7 zubárov vs 0“ – v menších obciach zariadenie nebýva, nič to nehovorí
+    const pr = percentilZ(rozdelenie(D, j.typ, x.k, prep), r), d = x.p - pr;
+    return Math.abs(d) < 8 ? [] : [{ x, d, vRef: zobrazHodnotu(D, x.k, r, prep) }];
+  });
+  // rovnaký údaj pod dvoma menami (napr. lôžka a lôžka na 1 000 obyv.) len raz
+  const videne = new Set<string>();
+  riadky.splice(0, riadky.length, ...riadky.filter((r) => { const kl = `${r.d}|${r.x.n.split(' ')[0]}`; if (videne.has(kl)) return false; videne.add(kl); return true; }));
+  return {
+    nazov: nad.nazov, ref: nad.ref,
+    nad: riadky.filter((r) => r.d > 0).sort((a, b) => b.d - a.d).slice(0, n),
+    pod: riadky.filter((r) => r.d < 0).sort((a, b) => a.d - b.d).slice(0, n),
+  };
+}
+
+/** Poradie miesta v jeho skupine (obec v okrese, okres v kraji, kraj medzi krajmi), 1. = najvyššia hodnota. */
+export function rebricek(D: Data, j: Jednotka, k: string, prep: boolean) {
+  const nad = nadradeny(D, j);
+  const kod = (x: Jednotka) => (x.typ === 'obec' ? D.OBCE[x.obce[0]].kod : `${x.typ}:${x.n}`);
+  const meno = (x: Jednotka) => (x.typ === 'okres' ? `okres ${x.n}` : x.n);
+  const zoz = nad.skupina.map((x) => ({ x, h: hodnotaJednotky(D, x, k, prep) })).filter((r): r is { x: Jednotka; h: number } => r.h != null).sort((a, b) => b.h - a.h);
+  const ja = zoz.findIndex((r) => kod(r.x) === kod(j)); if (ja < 0 || zoz.length < 2) return null;
+  const od = Math.max(0, Math.min(ja - 2, zoz.length - 5));
+  return {
+    vSkupine: nad.vSkupine, poradie: ja + 1, pocet: zoz.length, vsetkych: nad.skupina.length,
+    okolie: zoz.slice(od, od + 5).map((r, i) => ({ poradie: od + i + 1, n: meno(r.x), kod: kod(r.x), v: zobrazHodnotu(D, k, r.h, prep), ja: od + i === ja })),
+  };
+}
