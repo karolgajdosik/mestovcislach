@@ -2,6 +2,7 @@
 // Kreslí sa do obyčajného 2D plátna s vlastnou perspektívou – funguje aj bez WebGL (firemné PC) a bez three.js.
 // Kliknutie na zdroj, oblasť alebo ukazovateľ rozsvieti len jeho cestu k obci.
 import type { Ukaz3D } from './studio3d';
+import { vekUdaja, CERSTVOST, type Cerstvost } from './studio-data';
 
 export type ModelPovodu = { nazov: string; podnazov: string; oblasti: string[]; u: Ukaz3D[] };
 type Uzol = { id: number; typ: 'obec' | 'oblast' | 'ukaz' | 'zdroj'; i: number; n: string; x: number; y: number; z: number; farba: string; r: number };
@@ -24,6 +25,11 @@ export function zobrazPovod(el: HTMLElement, m: ModelPovodu) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const zdroje = [...new Set(m.u.map((x) => institucia(x.z)))].sort((a, b) => m.u.filter((x) => institucia(x.z) === b).length - m.u.filter((x) => institucia(x.z) === a).length);
   const zdrojU = m.u.map((x) => zdroje.indexOf(institucia(x.z)));
+  // vek údaja (farba ukazovateľov pri zapnutom „Vek údajov“)
+  const VEK = m.u.map((x) => vekUdaja(x.z));
+  let vekZap = true;
+  const farbaUk = (k: number) => (vekZap ? CERSTVOST[VEK[k].c].f : FARBY[m.u[k].obl % FARBY.length]);
+  const rokyZdroja = (ks: number[]) => { const r = ks.map((k) => VEK[k].rok).filter((x): x is number => x != null); if (!r.length) return 'priebežne'; const a = Math.min(...r), b = Math.max(...r); return a === b ? String(a) : `${a} – ${b}`; };
   const pouziteObl = [...new Set(m.u.map((x) => x.obl))].sort((a, b) => a - b);
 
   el.innerHTML = `
@@ -33,10 +39,11 @@ export function zobrazPovod(el: HTMLElement, m: ModelPovodu) {
         <div class="s3-stitky"></div>
         <div class="s3-tip" hidden></div>
         <span class="s3-navod">ťahaním otáčate a nakláňate · kolieskom alebo dvoma prstami približujete</span>
-        <div class="s3-ovl"><button type="button" data-a="celok">Celá obec</button><button type="button" data-a="otacat" aria-pressed="${!reduce}">Otáčať</button></div>
+        <div class="s3-ovl"><button type="button" data-a="celok">Celá obec</button><button type="button" data-a="otacat" aria-pressed="${!reduce}">Otáčať</button><button type="button" data-a="vek" aria-pressed="true">Vek údajov</button></div>
       </div>
       <aside class="s3-panel">
         <div class="p3-detail"></div>
+        <div class="p3-legenda" aria-label="Vek údajov"></div>
         <div><h3 class="s3-nadpis">Zdroje <small>počet ukazovateľov</small></h3><div class="p3-zdroje"></div></div>
       </aside>
     </div>`;
@@ -56,7 +63,7 @@ export function zobrazPovod(el: HTMLElement, m: ModelPovodu) {
     const a0 = ((j - 0.42) / pouziteObl.length) * Math.PI * 2, a1 = ((j + 0.42) / pouziteObl.length) * Math.PI * 2;
     zoz.forEach(([x, k], t) => {
       const f = zoz.length > 1 ? t / (zoz.length - 1) : 0.5, a = a0 + (a1 - a0) * f, r = VRSTVY[2].r * (t % 2 ? 0.7 : 0.88);
-      UK[k] = pridaj({ typ: 'ukaz', i: k, n: x.n, x: Math.cos(a) * r, y: VRSTVY[2].y, z: Math.sin(a) * r, farba: FARBY[oi % FARBY.length], r: 2.4 });
+      UK[k] = pridaj({ typ: 'ukaz', i: k, n: x.n, x: Math.cos(a) * r, y: VRSTVY[2].y, z: Math.sin(a) * r, farba: farbaUk(k), r: 2.4 });
     });
   });
   const ZDR = zdroje.map((n, i) => { const a = (i / zdroje.length) * Math.PI * 2 + 0.2; return pridaj({ typ: 'zdroj', i, n, x: Math.cos(a) * 7.6, y: VRSTVY[3].y, z: Math.sin(a) * 7.6, farba: '#38d9f5', r: 5 }); });
@@ -180,7 +187,12 @@ export function zobrazPovod(el: HTMLElement, m: ModelPovodu) {
   };
 
   // ---------- panel ----------
-  const riadok = (k: number) => { const x = m.u[k]; return `<li data-k="${k}" style="--f:${FARBY[x.obl % FARBY.length]}"><span><i></i>${esc(x.n)}</span><span>${esc(x.v)}</span></li>`; };
+  const riadok = (k: number) => { const x = m.u[k]; return `<li data-k="${k}" style="--f:${farbaUk(k)}" title="${esc(VEK[k].text)}"><span><i></i>${esc(x.n)}${vekZap && VEK[k].rok ? ` <small>${VEK[k].rok}</small>` : ''}</span><span>${esc(x.v)}</span></li>`; };
+  function legenda() {
+    const lg = q('.p3-legenda'); lg.hidden = !vekZap;
+    const poc = (c: Cerstvost) => VEK.filter((v) => v.c === c).length;
+    lg.innerHTML = `<b>Vek údajov</b>` + (Object.keys(CERSTVOST) as Cerstvost[]).filter((c) => poc(c)).map((c) => `<span><i style="background:${CERSTVOST[c].f}"></i>${CERSTVOST[c].n} <small>${poc(c)}</small></span>`).join('');
+  }
   function panel(u: Uzol) {
     const d = q('.p3-detail');
     if (u.typ === 'obec') d.innerHTML = `<p class="p3-typ">Odkiaľ sú čísla</p><b class="p3-nazov" translate="no">${esc(m.nazov)}</b><p>${esc(m.podnazov)} · ${m.u.length} ukazovateľov v ${OBL.size} oblastiach zo ${zdroje.length} zdrojov.</p><p>Kliknite na zdroj, oblasť alebo ukazovateľ – rozsvieti sa len jeho cesta k obci.</p>`;
@@ -189,17 +201,18 @@ export function zobrazPovod(el: HTMLElement, m: ModelPovodu) {
       d.innerHTML = `<p class="p3-typ" style="color:${u.farba}">Oblasť</p><b class="p3-nazov">${esc(u.n)}</b><p>${ks.length} ukazovateľov · zdroje: ${esc([...new Set(ks.map((k) => zdroje[zdrojU[k]]))].join(', '))}</p><ul class="p3-zoz">${ks.map(riadok).join('')}</ul>`;
     } else if (u.typ === 'ukaz') {
       const x = m.u[u.i];
-      d.innerHTML = `<p class="p3-typ" style="color:${u.farba}">Ukazovateľ · ${esc(m.oblasti[x.obl])}</p><b class="p3-nazov">${esc(x.n)}</b><p class="p3-hodnota">${esc(x.v)}</p>${x.opis ? `<p>${esc(x.opis)}</p>` : ''}<p>Zdroj: <b>${esc(x.z || zdroje[zdrojU[u.i]])}</b></p>`;
+      d.innerHTML = `<p class="p3-typ" style="color:${u.farba}">Ukazovateľ · ${esc(m.oblasti[x.obl])}</p><b class="p3-nazov">${esc(x.n)}</b><p class="p3-hodnota">${esc(x.v)}</p>${x.opis ? `<p>${esc(x.opis)}</p>` : ''}<p>Zdroj: <b>${esc(x.z || zdroje[zdrojU[u.i]])}</b></p><p class="p3-vek"><i style="background:${CERSTVOST[VEK[u.i].c].f}"></i>${esc(VEK[u.i].text)}</p>`;
     } else {
       const ks = m.u.map((_, k) => k).filter((k) => zdrojU[k] === u.i);
-      d.innerHTML = `<p class="p3-typ">Zdroj</p><b class="p3-nazov">${esc(u.n)}</b><p>${ks.length} ukazovateľov v oblastiach: ${esc([...new Set(ks.map((k) => m.oblasti[m.u[k].obl]))].join(', '))}</p><ul class="p3-zoz">${ks.map(riadok).join('')}</ul>`;
+      d.innerHTML = `<p class="p3-typ">Zdroj</p><b class="p3-nazov">${esc(u.n)}</b><p>Roky údajov: <b>${rokyZdroja(ks)}</b></p><p>${ks.length} ukazovateľov v oblastiach: ${esc([...new Set(ks.map((k) => m.oblasti[m.u[k].obl]))].join(', '))}</p><ul class="p3-zoz">${ks.map(riadok).join('')}</ul>`;
     }
     d.querySelectorAll<HTMLLIElement>('li[data-k]').forEach((li) => li.addEventListener('click', () => zvyrazni(UK[Number(li.dataset.k)])));
   }
   const zbox = q('.p3-zdroje');
   zdroje.forEach((n, i) => {
     const b = document.createElement('button'); b.type = 'button'; b.dataset.i = String(i);
-    b.innerHTML = `${esc(n)}<small>${zdrojU.filter((z) => z === i).length}</small>`;
+    const ks = m.u.map((_, k) => k).filter((k) => zdrojU[k] === i);
+    b.innerHTML = `${esc(n)}<small>${ks.length}</small>`; b.title = `roky údajov: ${rokyZdroja(ks)}`;
     b.addEventListener('click', () => { stop(); zvyrazni(vyber.typ === 'zdroj' && vyber.i === i ? OBEC : ZDR[i]); });
     zbox.appendChild(b);
   });
@@ -253,6 +266,12 @@ export function zobrazPovod(el: HTMLElement, m: ModelPovodu) {
   const koliesko = (e: WheelEvent) => { e.preventDefault(); zoom = Math.max(0.6, Math.min(2.6, zoom * (e.deltaY < 0 ? 1.08 : 0.92))); };
   platno.addEventListener('wheel', koliesko, { passive: false });
   q('[data-a="celok"]').addEventListener('click', () => zvyrazni(OBEC));
+  q('[data-a="vek"]').addEventListener('click', (e) => {
+    vekZap = !vekZap; (e.currentTarget as HTMLElement).setAttribute('aria-pressed', String(vekZap));
+    m.u.forEach((_, k) => (UK[k].farba = farbaUk(k)));
+    legenda(); zvyrazni(vyber);
+  });
+  legenda();
   q('[data-a="otacat"]').addEventListener('click', (e) => { otacat = !otacat; (e.currentTarget as HTMLElement).setAttribute('aria-pressed', String(otacat)); });
 
   zvyrazni(OBEC);
