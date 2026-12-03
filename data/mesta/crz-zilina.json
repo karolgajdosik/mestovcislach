@@ -2,14 +2,14 @@
  "mesto": "zilina",
  "ico": "00321796",
  "od": "2022-01-01",
- "do": "2026-12-01",
+ "do": "2026-12-02",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 8610,
+  "zaznamov": 8614,
   "skryte_fyzicke_osoby": 3876,
   "roky": {
    "2022": {
@@ -37,8 +37,8 @@
     "fo_suma": 5442968
    },
    "2026": {
-    "pocet": 1916,
-    "suma": 143441999,
+    "pocet": 1920,
+    "suma": 144842296,
     "fo_pocet": 976,
     "fo_suma": 4750681
    }
@@ -53,8 +53,8 @@
    {
     "ico": "50349287",
     "nazov": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky",
-    "pocet": 55,
-    "suma": 54285984
+    "pocet": 56,
+    "suma": 55685984
    },
    {
     "ico": "00682420",
@@ -271,20 +271,20 @@
     "url": "https://www.crz.gov.sk/zmluva/12294038/"
    },
    {
-    "datum": "2026-09-14",
+    "datum": "2026-11-25",
     "dodavatel": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky",
     "ico": "50349287",
-    "suma": 1333681.4,
-    "popis": "ZMLUVA O POSKYTNUTÍ NENÁVRATNÉHO FINANČNÉHO PRÍSPEVKU kód projektu: 401202G541",
-    "url": "https://www.crz.gov.sk/zmluva/12811631/"
+    "suma": 1400000.0,
+    "popis": "ZMLUVA O POSKYTNUTÍ NENÁVRATNÉHO FINANČNÉHO PRÍSPEVKU kód projektu: 401501H137",
+    "url": "https://www.crz.gov.sk/zmluva/13164284/"
    },
    {
     "datum": "2026-09-14",
     "dodavatel": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky",
     "ico": "50349287",
     "suma": 1333681.4,
-    "popis": "Zmluva o poskytnutí NFP č. 1016/2026 - kód projektu: 401202G541",
-    "url": "https://www.crz.gov.sk/zmluva/12935745/"
+    "popis": "ZMLUVA O POSKYTNUTÍ NENÁVRATNÉHO FINANČNÉHO PRÍSPEVKU kód projektu: 401202G541",
+    "url": "https://www.crz.gov.sk/zmluva/12811631/"
    }
   ],
   "dotacie_poskytnute": [
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-02T00:00:25+00:00"
+ "aktualizovane": "2026-12-03T05:16:27+00:00"
 }
