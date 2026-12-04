@@ -2,14 +2,14 @@
  "mesto": "presov",
  "ico": "00327646",
  "od": "2022-01-01",
- "do": "2026-12-02",
+ "do": "2026-12-03",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 6315,
+  "zaznamov": 6319,
   "skryte_fyzicke_osoby": 1597,
   "roky": {
    "2022": {
@@ -37,8 +37,8 @@
     "fo_suma": 8470220
    },
    "2026": {
-    "pocet": 1163,
-    "suma": 76478849,
+    "pocet": 1167,
+    "suma": 76497443,
     "fo_pocet": 323,
     "fo_suma": 1833189
    }
@@ -88,8 +88,8 @@
    },
    {
     "ico": "55472672",
-    "nazov": "Mestský podnik služieb Prešov, s.r.o.",
-    "pocet": 52,
+    "nazov": "Mestský podnik služieb Prešov, s. r. o.",
+    "pocet": 53,
     "suma": 10521260
    },
    {
@@ -255,22 +255,6 @@
     "url": "https://www.crz.gov.sk/zmluva/11793602/"
    },
    {
-    "datum": "2025-12-03",
-    "dodavatel": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky",
-    "ico": "50349287",
-    "suma": 1911751.92,
-    "popis": "ZMLUVA O POSKYTNUTÍ NENÁVRATNÉHO FINANČNÉHO PRÍSPEVKU reg. č. PSK-SIEA-007-2024-ITI-EFRR/F453",
-    "url": "https://www.crz.gov.sk/zmluva/11690058/"
-   },
-   {
-    "datum": "2025-12-03",
-    "dodavatel": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky",
-    "ico": "50349287",
-    "suma": 1911751.92,
-    "popis": "Zmluva o poskytnutí nenávratného finančného príspevku reg. č. PSK-SIEA-007-2024-ITI-EFRR/F453",
-    "url": "https://www.crz.gov.sk/zmluva/11707669/"
-   },
-   {
     "datum": "2026-06-17",
     "dodavatel": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky",
     "ico": "50349287",
@@ -285,6 +269,22 @@
     "suma": 1493242.79,
     "popis": "Dodatok o navýšení finančného príspevku k dohode č. 2024/PO/043",
     "url": "https://www.crz.gov.sk/zmluva/12928426/"
+   },
+   {
+    "datum": "2026-10-12",
+    "dodavatel": "Úrad práce sociálnych vecí a rodiny Prešov",
+    "ico": "30794560",
+    "suma": 1493242.79,
+    "popis": "Dodatok č. 4 k Dohode o poskytnutí finančného príspevku na opatrovateľskú službu číslo: 2024/PO/043 uzatvorenej dňa 24.4.2024 v súlade s § 269 ods. 2 zákona č. 513/1991 Zb. Obchodný zákonník v znení n",
+    "url": "https://www.crz.gov.sk/zmluva/12937654/"
+   },
+   {
+    "datum": "2026-09-01",
+    "dodavatel": "TATRAN rescue capital, družstvo",
+    "ico": "57731497",
+    "suma": 1400000.0,
+    "popis": "Zmluva o prevode akcií",
+    "url": "https://www.crz.gov.sk/zmluva/12750961/"
    }
   ],
   "dotacie_poskytnute": [
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-03T05:16:27+00:00"
+ "aktualizovane": "2026-12-04T06:07:39+00:00"
 }
