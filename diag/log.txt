@@ -1,10 +1,10 @@
-GET nahlasit (503, '{"ok":false}')
-GET studio (503, '{"ok":false}')
+GET nahlasit (200, '{"ok":true,"dovody":["hodnota je nesprávna","údaj je zastaraný","údaj chýba alebo je navyše","iné"],"mesiace":{"2026-12":{"hlaseni":0,"top":[]}}}')
+GET studio (200, '{"ok":true,"mesiace":{"2026-12":{}}}')
 GET vlozit 200
-POST nahlasit 503 
+POST nahlasit 403 
 POST studio 204
 susedia 15 sosovka Rodiny
 vlozene: riadkov 120 hlavicka viditelna False zdroj odkaz 1
 chyby []
-overenie 2
+overenie produkcie
 HOTOVO
