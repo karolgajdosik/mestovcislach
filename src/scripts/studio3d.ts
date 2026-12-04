@@ -21,6 +21,7 @@ export type Moznosti = {
   vysvetli?: (x: Ukaz3D) => Promise<string>; otacat?: boolean;
   priVybere?: (k: string | null, obl: number | null) => void; // vybraná veža / štvrť (odkaz v adrese)
   rebricek?: (x: Ukaz3D) => string; // HTML s poradím v okrese (Dátové štúdio)
+  zmenene?: Set<string>; // ukazovatele zmenené od poslednej návštevy (štítok „zmena“ v zozname)
 };
 export type Ovladac = {
   aktualizuj(u: Ukaz3D[], podnazov?: string): void;
@@ -224,7 +225,7 @@ export function zobraz3D(el: HTMLElement, m: Model3D, opt: Moznosti = {}): Ovlad
   const riadok = (x: Ukaz3D, sOblastou: boolean) => {
     const e = extrem(x.p), f = e === 'hore' ? 'var(--data)' : e === 'dole' ? 'var(--accent)' : FARBY[x.obl % FARBY.length];
     const druha = x.p2 != null ? `<i class="s3-p2" style="left:calc(${x.p2}% - 4px)"></i>` : '';
-    return `<li data-k="${esc(x.k)}" tabindex="0" style="--f:${f}"><span class="n">${esc(x.n)}</span><span class="v">${esc(x.v)}${x.v2 != null ? `<small translate="no"> / ${esc(x.v2)}</small>` : ''}</span><span class="s3-pruh">${druha}<i style="left:calc(${x.p}% - 1.5px)"></i></span><span class="s3-pp">${sOblastou ? esc(kratko(m.oblasti[x.obl])) + ' · ' : ''}vyššie ako ${x.p} % ${slovo}${x.pozn ? ' · ' + esc(x.pozn) : ''}</span></li>`;
+    return `<li data-k="${esc(x.k)}" tabindex="0" style="--f:${f}"${opt.zmenene?.has(x.k) ? ' class="zmena"' : ''}><span class="n">${esc(x.n)}</span><span class="v">${esc(x.v)}${x.v2 != null ? `<small translate="no"> / ${esc(x.v2)}</small>` : ''}</span><span class="s3-pruh">${druha}<i style="left:calc(${x.p}% - 1.5px)"></i></span><span class="s3-pp">${sOblastou ? esc(kratko(m.oblasti[x.obl])) + ' · ' : ''}vyššie ako ${x.p} % ${slovo}${x.pozn ? ' · ' + esc(x.pozn) : ''}</span></li>`;
   };
   function zoznam() {
     const z = q('.s3-zoznam'), h = q('.s3-nadpis');

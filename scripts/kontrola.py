@@ -85,6 +85,17 @@ def main() -> int:
     over("Morava (SHMÚ)", WEB + "/api/dunaj?rieka=morava", jcheck(lambda d: None if isinstance(d.get("stav"), (int, float)) else "chýba vodný stav"))
     over("Výstrahy (MeteoAlarm)", WEB + "/api/vystrahy", jcheck(lambda d: None))
     over("Ovzdušie (SHMÚ)", WEB + "/api/ovzdusie", jcheck(lambda d: None if d.get("stanice") else "žiadne stanice"))
+    # „Tento údaj nesedí“ z Dátového štúdia (functions/api/nahlasit.ts): údaj nahlásený aspoň 3× tento mesiac treba preveriť
+    try:
+        h = s.get(WEB + "/api/nahlasit?mesiace=1", timeout=30).json()
+        for m, v in (h.get("mesiace") or {}).items():
+            for kod, k, pocty in v.get("top", []):
+                if sum(pocty) >= 3:
+                    dovody = ", ".join(f"{h['dovody'][i]} {n}×" for i, n in enumerate(pocty) if n)
+                    problemy.append(f"**Nahlásený údaj** – {kod} · ukazovateľ `{k}` ({dovody}) – preveriť zdroj, prehľad na {WEB}/stav-dat/#studio")
+        print("OK   hlásenia údajov prečítané")
+    except Exception as e:  # noqa: BLE001
+        print(f"POZOR hlásenia údajov: {e}")
     over("Podklady asistenta", WEB + "/data/asistent.json", jcheck(lambda d: None if d.get("temy") else "chýbajú témy"))
     over("Uzávierky (ArcGIS mesta)", UZAVIERKY, jcheck(lambda d: None if "count" in d else f"nečakaná odpoveď: {str(d)[:120]}"),
          params={"where": "1=1", "returnCountOnly": "true", "f": "json"})
