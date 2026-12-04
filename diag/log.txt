@@ -1,10 +1,5 @@
-GET nahlasit (200, '{"ok":true,"dovody":["hodnota je nesprávna","údaj je zastaraný","údaj chýba alebo je navyše","iné"],"mesiace":{"2026-12":{"hlaseni":0,"top":[]}}}')
-GET studio (200, '{"ok":true,"mesiace":{"2026-12":{}}}')
-GET vlozit 200
-POST nahlasit 403 
+POST nahlasit 200
 POST studio 204
-susedia 15 sosovka Rodiny
-vlozene: riadkov 120 hlavicka viditelna False zdroj odkaz 1
-chyby []
-overenie produkcie
+zle data 400
+GET studio {"ok":true,"mesiace":{"2026-12":{"navstevy":1,"akcia:test":1}}}
 HOTOVO
