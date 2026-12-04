@@ -1,6 +1,10 @@
-Link hlavicka: </data/studio/obce.json>; rel=preload; as=fetch; crossorigin, </data/studio/obyvatelia.json>; rel=preload; as=fetch; cro
-podobne 5 okolie 6 rebricek 5
-tabulka riadkov 120
-legenda 4 chyby []
-overené: https://mestovcislach.sk/datove-studio/
+GET nahlasit (503, '{"ok":false}')
+GET studio (503, '{"ok":false}')
+GET vlozit 200
+POST nahlasit 503 
+POST studio 204
+susedia 15 sosovka Rodiny
+vlozene: riadkov 120 hlavicka viditelna False zdroj odkaz 1
+chyby []
+overenie 2
 HOTOVO
