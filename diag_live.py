@@ -1,8 +1,8 @@
-# over náhľad vetvy studio-vylepsenia-2 (PR #26)
+# over produkciu po PR #26
 import subprocess, sys, json, urllib.request
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'playwright'], check=True)
 subprocess.run([sys.executable, '-m', 'playwright', 'install', '--with-deps', 'chromium'], check=True, capture_output=True)
-W = 'https://studio-vylepsenia-2.mestovcislach.pages.dev'
+W = 'https://mestovcislach.sk'
 def get(u):
     try:
         r = urllib.request.urlopen(urllib.request.Request(W + u, headers={'User-Agent': 'Mozilla/5.0 mestovcislach-test'}), timeout=30); return r.status, r.read()[:300].decode()
@@ -26,5 +26,5 @@ with sync_playwright() as p:
     print('vlozene: riadkov', pg.locator('.s3-tab tr[data-k]').count(), 'hlavicka viditelna', pg.locator('.s3-sosovky').is_visible(), 'zdroj odkaz', pg.locator('.vlozit-zdroj').count())
     print('chyby', chyby)
     b.close()
-print('overenie 2')
+print('overenie produkcie')
 print('HOTOVO')
