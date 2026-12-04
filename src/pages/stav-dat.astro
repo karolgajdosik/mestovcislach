@@ -61,10 +61,49 @@ const zostavene = new Date().toISOString();
     <div class="ob-obal" tabindex="0" role="region" aria-label="Najhrávanejšie kvízy"><table class="ob-tab" id="kz-top" hidden><thead><tr><th>Kvíz</th><th class="num">Spustené</th><th class="num">Dohrané</th></tr></thead><tbody></tbody></table></div>
     <p class="zdroj">Anonymné počítadlo od 24. 11. 2026: kvíz sa započíta pri prvej odpovedi a pri výsledku. Ukladajú sa len počty za kvíz a mesiac – žiadne IP adresy, identifikátory ani odpovede; roboty sa nepočítajú.</p>
   </section>
+  <section class="card" id="studio">
+    <h2>Dátové štúdio – čo sa používa</h2>
+    <p class="pozn" id="st-stav">Načítavam…</p>
+    <div class="ob-obal" tabindex="0" role="region" aria-label="Používanie Dátového štúdia"><table class="ob-tab" id="st-tab" hidden><thead><tr><th>Čo</th><th class="num">Návštev tento mesiac</th><th class="num">Minulý mesiac</th></tr></thead><tbody></tbody></table></div>
+    <h3>Nahlásené údaje („Tento údaj nesedí“)</h3>
+    <p class="pozn" id="nh-stav">Načítavam…</p>
+    <div class="ob-obal" tabindex="0" role="region" aria-label="Nahlásené údaje"><table class="ob-tab" id="nh-tab" hidden><thead><tr><th>Miesto</th><th>Ukazovateľ</th><th>Dôvody</th><th class="num">Spolu</th></tr></thead><tbody></tbody></table></div>
+    <p class="zdroj">Anonymné počítadlá od 4. 12. 2026: bez cookies, IP adries a identifikátorov – ukladajú sa len mesačné súčty (koľko návštev použilo danú vec). Hlásenie chyby obsahuje len miesto, ukazovateľ a dôvod z ponuky, žiadny text. Údaj nahlásený aspoň 3× za mesiac sa objaví v kontrole webu.</p>
+  </section>
   <p class="zdroj">Dátum je čas posledného zberu, pri ktorom sa súbor zmenil (ak zdroj nepriniesol nič nové, dátum ostáva). Kód zberov je verejný na GitHube.</p>
 </Base>
 
 <script>
+  // Dátové štúdio: používanie (functions/api/studio.ts) a nahlásené údaje (functions/api/nahlasit.ts)
+  {
+    const e = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    const N: Record<string, string> = {
+      navstevy: 'Návštevy s aktivitou', 'pohlad:mesto': 'Pohľad 3D mesto', 'pohlad:povod': 'Pohľad Odkiaľ sú čísla', 'pohlad:susedia': 'Pohľad Susedia', 'pohlad:rebricek': 'Pohľad Rebríček', 'pohlad:tabulka': 'Pohľad Tabuľka',
+      'sosovka:rodiny': 'Pre rodiny', 'sosovka:seniori': 'Pre seniorov', 'sosovka:podnikatelia': 'Pre podnikateľov', 'sosovka:turisti': 'Pre turistov',
+      'akcia:ai': 'AI vysvetlenie veže', 'akcia:csv': 'Stiahnutie CSV', 'akcia:obrazok': 'Stiahnutie obrázka', 'akcia:odkaz': 'Kopírovanie odkazu', 'akcia:vlozit': 'Vložiť na web', 'akcia:tlac': 'Karta na tlač', 'akcia:porovnanie': 'Porovnanie', 'akcia:podobne': 'Klik na podobné miesto', 'akcia:okolie': 'Klik v „oproti okresu“', 'akcia:skok': 'Prechod na suseda v rebríčku', 'akcia:sused': 'Presun na mape susedov', 'akcia:vyvoj': 'Vývoj v čase', 'akcia:zmena': 'Klik na zmenu od návštevy', 'akcia:nahlasit': 'Nahlásenie údaja',
+      'typ:obec': 'Výber obce', 'typ:okres': 'Výber okresu', 'typ:kraj': 'Výber kraja', 'typ:vlozene': 'Vložené na inom webe',
+    };
+    const st = document.getElementById('st-stav')!, tab = document.getElementById('st-tab') as HTMLTableElement;
+    fetch('/api/studio?mesiace=2').then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((d) => {
+      const [m0, m1] = Object.values(d.mesiace as Record<string, Record<string, number>>);
+      const kluce = [...new Set([...Object.keys(m0 ?? {}), ...Object.keys(m1 ?? {})])].filter((k) => !k.startsWith('ukaz:'));
+      if (!kluce.length) { st.textContent = 'Zatiaľ žiadne údaje (počítadlo beží od 4. 12. 2026).'; return; }
+      kluce.sort((a, b) => (a === 'navstevy' ? -1 : b === 'navstevy' ? 1 : (m0?.[b] ?? 0) - (m0?.[a] ?? 0)));
+      const ukaz = Object.entries(m0 ?? {}).filter(([k]) => k.startsWith('ukaz:')).sort((a, b) => b[1] - a[1]).slice(0, 10);
+      tab.tBodies[0].innerHTML = kluce.map((k) => `<tr><td>${e(N[k] ?? k)}</td><td class="num">${m0?.[k] ?? 0}</td><td class="num">${m1?.[k] ?? 0}</td></tr>`).join('') + (ukaz.length ? `<tr><td colspan="3"><b>Najklikanejšie ukazovatele:</b> ${ukaz.map(([k, n]) => `${e(k.slice(5))} (${n})`).join(', ')}</td></tr>` : '');
+      tab.hidden = false; st.hidden = true;
+    }).catch(() => { st.textContent = 'Počty sa nepodarilo načítať.'; });
+    const nh = document.getElementById('nh-stav')!, nt = document.getElementById('nh-tab') as HTMLTableElement;
+    fetch('/api/nahlasit?mesiace=3').then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then(async (d) => {
+      const r = Object.values(d.mesiace as Record<string, { top: [string, string, number[]][] }>).flatMap((m) => m.top);
+      if (!r.length) { nh.textContent = 'Za posledné 3 mesiace nikto nenahlásil chybu v údaji.'; return; }
+      const o = await fetch('/data/studio/obce.json').then((x) => x.json());
+      const obce = new Map<string, string>((o.obce as any[]).map((x) => [String(x[0]), String(x[1])]));
+      const polia = new Map<string, string>((o.oblasti as any[]).flatMap((b) => b.polia.map((p: any) => [p.k, p.n])));
+      nt.tBodies[0].innerHTML = r.map(([kod, k, p]) => `<tr><td><a href="/datove-studio/?o=${encodeURIComponent(kod)}&amp;u=${e(k)}">${e(obce.get(kod) ?? kod.replace(/^okres:/, 'okres '))}</a></td><td>${e(polia.get(k) ?? k)}</td><td>${p.map((n, i) => (n ? `${e(d.dovody[i])} ${n}×` : '')).filter(Boolean).join(', ')}</td><td class="num">${p.reduce((a, b) => a + b, 0)}</td></tr>`).join('');
+      nt.hidden = false; nh.hidden = true;
+    }).catch(() => { nh.textContent = 'Hlásenia sa nepodarilo načítať.'; });
+  }
   // počítadlo kvízov (functions/api/kviz.ts)
   {
     const kz = document.getElementById('kz-stav')!;
