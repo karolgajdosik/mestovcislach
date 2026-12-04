@@ -4,7 +4,7 @@ import type { Ukaz3D, Model3D } from './studio3d';
 
 export type Pole = { k: string; n: string; j: string; d: number; z?: string; opis?: string };
 export type Oblast = { id: string; n: string; polia: Pole[] };
-export type Obec = { kod: string; n: string; okres: string; kraj: string; u: string; mesto: boolean; h: Record<string, number | null> };
+export type Obec = { kod: string; n: string; okres: string; kraj: string; u: string; mesto: boolean; lat: number | null; lon: number | null; h: Record<string, number | null> };
 export type Data = { OBLASTI: Oblast[]; OBCE: Obec[]; KRAJE: string[] };
 
 // počty, ktoré prirodzene rastú s veľkosťou obce – pri prepočte sa porovnávajú na 1 000 obyvateľov
@@ -17,7 +17,7 @@ let _data: Promise<Data> | null = null;
 export function nacitajData(): Promise<Data> {
   _data ??= (async () => {
     const d: { kraje: string[]; oblasti: Oblast[]; obce: (string | number | null)[][] } = await fetch('/data/studio/obce.json').then((r) => { if (!r.ok) throw new Error('obce'); return r.json(); });
-    const OBCE: Obec[] = d.obce.map((r) => ({ kod: String(r[0]), n: String(r[1]), okres: String(r[2]), kraj: d.kraje[Number(r[3])] ?? '', u: String(r[4]), mesto: r[8] === 1, h: { obyv: typeof r[5] === 'number' ? r[5] : null } }));
+    const OBCE: Obec[] = d.obce.map((r) => ({ kod: String(r[0]), n: String(r[1]), okres: String(r[2]), kraj: d.kraje[Number(r[3])] ?? '', u: String(r[4]), mesto: r[8] === 1, lat: typeof r[6] === 'number' ? r[6] : null, lon: typeof r[7] === 'number' ? r[7] : null, h: { obyv: typeof r[5] === 'number' ? r[5] : null } }));
     await Promise.all(d.oblasti.map((o) => fetch(`/data/studio/${o.id}.json`).then((r) => r.json()).then((x: { h: Record<string, (number | null)[]> }) => {
       for (const [k, arr] of Object.entries(x.h)) arr.forEach((v, i) => { if (OBCE[i]) OBCE[i].h[k] = v; });
     })));
@@ -229,4 +229,38 @@ export function rebricek(D: Data, j: Jednotka, k: string, prep: boolean) {
     vSkupine: nad.vSkupine, poradie: ja + 1, pocet: zoz.length, vsetkych: nad.skupina.length,
     okolie: zoz.slice(od, od + 5).map((r, i) => ({ poradie: od + i + 1, n: meno(r.x), kod: kod(r.x), v: zobrazHodnotu(D, k, r.h, prep), ja: od + i === ja })),
   };
+}
+
+// ---------- vylepšenia štúdia 2 (4. 12. 2026): pohľady podľa situácie, susedia, rebríček, karta na tlač ----------
+/** Pohľady podľa životnej situácie – ktoré ukazovatele sú pre koho dôležité (ostatné veže sa skryjú). */
+export const SOSOVKY: Record<string, { n: string; opis: string; k: string[] }> = {
+  rodiny: { n: 'Pre rodiny', opis: 'škôlky, školy, lekári, ihriská, bývanie, doprava, ovzdušie', k: ['deti', 'domd', 'nar', 'z10', 'ms', 'zs', 'ziaci', 'vseob', 'zubar', 'lekarne', 'ihr', 'sport', 'potr', 'byty', 'm2', 'izby', 'nove', 'najom', 'kanal', 'vodovod', 'zast', 'vlaky', 'nez', 'pm25', 'no2'] },
+  seniori: { n: 'Pre seniorov', opis: 'lekári, lekárne, pošta, obchody, doprava, klíma, ovzdušie', k: ['sen', 'star', 'vek', 'jedn', 'doch', 'vseob', 'zubar', 'lekarne', 'posta', 'potr', 'jedlo', 'bankom', 'zast', 'vlaky', 'kanal', 'plyn', 'teplaren', 'tep', 'trop', 'mraz', 'snez', 'pm10', 'pm25', 'no2', 'hus'] },
+  podnikatelia: { n: 'Pre podnikateľov', opis: 'firmy, živnostníci, ľudia na trhu práce, peniaze obce, doprava', k: ['obyv', 'z10', 'mig', 'vs', 'sm', 'akt', 'nez', 'nezr', 'uoz', 'firmy', 'zivn', 'firmyz', 'nezisk', 'dan', 'inv', 'invp', 'zml', 'zmlo', 'nfp', 'zast', 'vlaky', 'nabij', 'zastr', 'lozka'] },
+  turisti: { n: 'Pre turistov', opis: 'ubytovanie, pamiatky, príroda, trasy, počasie', k: ['lozka', 'lozkap', 'ubyt', 'vyuz', 'pam', 'zmienka', 'chran', 'les', 'vin', 'vodp', 'vys', 'turist', 'cyklo', 'jedlo', 'nabij', 'vlaky', 'tep', 'leto', 'trop', 'snez', 'zr'] },
+};
+export const sosovka = (u: Ukaz3D[], l: string) => (SOSOVKY[l] ? u.filter((x) => SOSOVKY[l].k.includes(x.k)) : u);
+
+/** Hlavné čísla na karte na tlač (keď nie je zvolený pohľad podľa situácie). */
+export const KARTA = ['obyv', 'z10', 'vek', 'deti', 'sen', 'vs', 'nez', 'firmy', 'vyd', 'inv', 'dan', 'zav', 'byty', 'm2', 'kanal', 'ms', 'zs', 'vseob', 'lekarne', 'zast', 'kg', 'tri', 'les', 'pm25', 'uc'];
+
+/** Percentil miesta (vyššie ako koľko % miest rovnakého typu), null bez údaja. */
+export function percentilMiesta(D: Data, j: Jednotka, k: string, prep: boolean) {
+  const h = hodnotaJednotky(D, j, k, prep); if (h == null) return null;
+  const a = rozdelenie(D, j.typ, k, prep); return a.length ? percentilZ(a, h) : null;
+}
+
+/** Stred miesta (obec = jej poloha, okres/kraj = priemer polôh obcí). */
+export function stred(D: Data, j: Jednotka): [number, number] | null {
+  const b = j.obce.map((i) => D.OBCE[i]).filter((o) => o.lat != null && o.lon != null);
+  if (!b.length) return null;
+  return [b.reduce((s, o) => s + o.lat!, 0) / b.length, b.reduce((s, o) => s + o.lon!, 0) / b.length];
+}
+/** Najbližší susedia rovnakého typu s posunom v km (x na východ, y na sever). Prvý je miesto samo. */
+export function susedia(D: Data, j: Jednotka, n = j.typ === 'obec' ? 14 : j.typ === 'okres' ? 10 : 7) {
+  const s0 = stred(D, j); if (!s0) return [];
+  const kmX = 111.32 * Math.cos((s0[0] * Math.PI) / 180), kmY = 110.57;
+  const kluc = (x: Jednotka) => `${x.typ}|${x.n}|${x.obce[0]}`;
+  return jednotky(D, j.typ).flatMap((x) => { const s = stred(D, x); if (!s) return []; const dx = (s[1] - s0[1]) * kmX, dy = (s[0] - s0[0]) * kmY; return [{ j: x, dx, dy, km: Math.hypot(dx, dy), ja: kluc(x) === kluc(j) }]; })
+    .sort((a, b) => (b.ja ? 1 : 0) - (a.ja ? 1 : 0) || a.km - b.km).slice(0, n + 1);
 }
