@@ -138,3 +138,74 @@
 .s3-tab tbody th[scope='row'] { font: 400 .86rem/1.35 var(--font); text-transform: none; letter-spacing: 0; color: var(--text); min-width: 180px; }
 .s3-tab tbody th[scope='rowgroup'] { font: 600 .9rem var(--font); text-transform: none; letter-spacing: 0; color: var(--text); }
 @media (max-width: 600px) { .s3-tab { font-size: .8rem; } .s3-tab th, .s3-tab td { padding: 6px 8px; } .s3-tab tbody th[scope='row'] { min-width: 140px; } }
+
+/* „Susedia“ (src/scripts/studio-susedia.ts) */
+.su-stitok { position: absolute; transform: translate(-50%, -100%); pointer-events: auto; display: grid; justify-items: center; gap: 1px; font: 600 .7rem/1.15 var(--font); color: #e9eef5; background: rgb(7 9 13 / .78); border: 1px solid #222a36; border-radius: 7px; padding: 3px 7px; white-space: nowrap; cursor: pointer; }
+.su-stitok small { font: 500 .64rem var(--mono); color: #8f9bad; }
+.su-stitok.ja { border-color: #38d9f5; color: #38d9f5; font-size: .8rem; z-index: 2; }
+.su-stitok.akt { border-color: #f5a524; color: #f5a524; z-index: 3; }
+.su-zoz { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-height: 430px; overflow: auto; }
+.su-zoz li { display: grid; grid-template-columns: 2.2em minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px; border-radius: 9px; cursor: pointer; font-size: .86rem; }
+.su-zoz li:hover, .su-zoz li.akt { background: color-mix(in srgb, var(--text) 7%, transparent); }
+.su-zoz li.akt { box-shadow: inset 3px 0 0 #f5a524; }
+.su-zoz li.ja { background: color-mix(in srgb, var(--data) 12%, transparent); font-weight: 600; }
+.su-zoz li:focus-visible { outline: 2px solid var(--data); outline-offset: -2px; }
+.su-zoz .po { font: .76rem var(--mono); color: var(--muted); text-align: right; }
+.su-zoz .n small { display: block; font: 400 .7rem var(--mono); color: var(--muted); }
+.su-zoz .v { font: 600 .82rem var(--mono); white-space: nowrap; }
+.su-akcie { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid #f5a524; border-radius: 12px; font-size: .86rem; }
+.su-akcie span { color: var(--muted); }
+.su-akcie div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.su-akcie .s3-tl { min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); font: inherit; font-size: .84rem; font-weight: 600; cursor: pointer; }
+.su-akcie .s3-tl:hover { border-color: var(--data); }
+@media (max-width: 600px) { .su-stitok { font-size: .6rem; padding: 2px 5px; } .su-stitok small { display: none; } .su-stitok.ja small { display: block; } }
+
+/* nástroje pohľadov Susedia a Rebríček (výber ukazovateľa) */
+.s3-nastroje { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
+.s3-nastroje label { font-size: .85rem; color: var(--muted); }
+.s3-nastroje select { min-height: 40px; max-width: 100%; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); font: inherit; font-size: .9rem; }
+.s3-nastroje .s3-seg { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.s3-nastroje .s3-seg button { min-height: 32px; padding: 0 10px; border: 0; border-radius: 7px; background: transparent; color: var(--text); font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; }
+.s3-nastroje .s3-seg button[aria-pressed='true'] { background: var(--text); color: var(--bg); }
+
+/* Rebríček (tabuľka všetkých obcí okresu) */
+.rb-tab td.bar { width: 32%; min-width: 90px; }
+.rb-tab .pruh { display: block; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--data) 70%, transparent); min-width: 2px; }
+.rb-tab tr.ja td, .rb-tab tr.ja th { background: color-mix(in srgb, var(--data) 14%, transparent); font-weight: 600; }
+.rb-tab th button { all: unset; cursor: pointer; text-align: left; }
+.rb-tab th button:hover, .rb-tab th button:focus-visible { color: var(--data); text-decoration: underline; }
+.rb-tab thead button { all: unset; cursor: pointer; }
+.rb-tab thead button:focus-visible { outline: 2px solid var(--data); }
+
+/* veže zmenené od poslednej návštevy (zoznam v 3D) */
+.s3-zoznam li.zmena .n::after { content: 'zmena'; margin-left: 6px; padding: 1px 5px; border-radius: 5px; font: 600 .62rem var(--mono); color: #0b0e14; background: #f5a524; vertical-align: 1px; }
+.s3-rebricek .s3-nahlas, .s3-tab .s3-nahlas { all: unset; cursor: pointer; font-size: .76rem; color: var(--muted); text-decoration: underline; margin-top: 8px; display: inline-block; }
+.s3-tab .s3-nahlas { margin: 0; }
+.s3-rebricek .s3-nahlas:hover, .s3-tab .s3-nahlas:hover { color: var(--accent); }
+.s3-tab .s3-zm { padding: 1px 5px; border-radius: 5px; font: 600 .62rem var(--mono); color: #0b0e14; background: #f5a524; }
+html[data-vlozit] .s3-nahlas { display: none !important; }
+
+/* karta na tlač (vytvára ju datove-studio.astro tesne pred window.print) */
+.s3-tlac { display: none; }
+@media print {
+  html.tlac-karta, html.tlac-karta body { background: #fff !important; color: #000 !important; }
+  html.tlac-karta body > *:not(.s3-tlac) { display: none !important; }
+  html.tlac-karta .s3-tlac { display: block; font: 9pt/1.35 'Space Grotesk Variable', system-ui, sans-serif; color: #000; }
+  @page { size: A4; margin: 12mm; }
+  .s3-tlac header { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; border-bottom: 2px solid #000; padding-bottom: 6px; margin-bottom: 8px; }
+  .s3-tlac h1 { margin: 2px 0; font-size: 22pt; letter-spacing: -.02em; }
+  .s3-tlac header p { margin: 0; }
+  .s3-tlac .t-kicker { font: 600 7.5pt ui-monospace, monospace; text-transform: uppercase; letter-spacing: .06em; color: #444; }
+  .s3-tlac .t-datum { font: 8pt ui-monospace, monospace; color: #444; }
+  .s3-tlac table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+  .s3-tlac th, .s3-tlac td { border-bottom: 1px solid #ccc; padding: 2.5px 5px; text-align: left; vertical-align: top; }
+  .s3-tlac thead th { font: 600 7pt ui-monospace, monospace; text-transform: uppercase; color: #444; border-bottom: 1px solid #000; }
+  .s3-tlac td.c { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .s3-tlac td.z { color: #555; font-size: 7.5pt; }
+  .s3-tlac tr { break-inside: avoid; }
+  .s3-tlac .t-stlpce { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .s3-tlac h2 { font-size: 9.5pt; margin: 0 0 3px; }
+  .s3-tlac ul { margin: 0; padding-left: 14px; }
+  .s3-tlac footer { margin-top: 8px; border-top: 1px solid #000; padding-top: 5px; font-size: 7.5pt; color: #333; }
+  .s3-tlac footer p { margin: 0 0 3px; }
+}
