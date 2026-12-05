@@ -86,7 +86,7 @@ const zostavene = new Date().toISOString();
     const st = document.getElementById('st-stav')!, tab = document.getElementById('st-tab') as HTMLTableElement;
     fetch('/api/studio?mesiace=2').then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((d) => {
       const [m0, m1] = Object.values(d.mesiace as Record<string, Record<string, number>>);
-      const kluce = [...new Set([...Object.keys(m0 ?? {}), ...Object.keys(m1 ?? {})])].filter((k) => !k.startsWith('ukaz:'));
+      const kluce = [...new Set([...Object.keys(m0 ?? {}), ...Object.keys(m1 ?? {})])].filter((k) => !k.startsWith('ukaz:') && !k.endsWith(':test'));
       if (!kluce.length) { st.textContent = 'Zatiaľ žiadne údaje (počítadlo beží od 4. 12. 2026).'; return; }
       kluce.sort((a, b) => (a === 'navstevy' ? -1 : b === 'navstevy' ? 1 : (m0?.[b] ?? 0) - (m0?.[a] ?? 0)));
       const ukaz = Object.entries(m0 ?? {}).filter(([k]) => k.startsWith('ukaz:')).sort((a, b) => b[1] - a[1]).slice(0, 10);
