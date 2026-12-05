@@ -56,7 +56,7 @@ const ostatne = REBRICKY.filter((x) => x.slug !== r.slug);
   <section class="card">
     <h2>Ďalšie rebríčky</h2>
     <p class="rb-dalsie">{ostatne.map((x) => <a href={`/rebricky/${x.slug}/`}>{x.nadpis}</a>)}</p>
-    <p class="pozn">Celé poradie a ďalšie ukazovatele si môžete pozrieť na <a href="/mapa-obci/">mape obcí</a> alebo porovnať dve obce na stránke <a href="/porovnaj-obce/">Porovnaj dve obce</a>.</p>
+    <p class="pozn">Celé poradie a ďalšie ukazovatele si môžete pozrieť na <a href="/mapa-obci/">mape obcí</a> alebo v <a href={`/datove-studio/?v=rebricek&u=${r.k}`}>Dátovom štúdiu</a> – poradie obcí vo vašom okrese, susedia na mape a porovnanie.</p>
   </section>
   <p class="zdroj">{r.popis} Údaje sú rovnaké ako na profiloch obcí; pri každej obci je uvedený zdroj a metodika.</p>
 </Base>

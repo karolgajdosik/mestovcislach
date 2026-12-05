@@ -1,0 +1,88 @@
+---
+// Hry na jednom mieste (reorganizácia webu 12/2026): kvíz o meste a o obci, Súťaž miest, Súboj miest a Uhádni obec (3D kvíz
+// z Dátového štúdia). Samotné hry ostávajú na svojich adresách – táto stránka je jediný vstup z hlavičky a mobilnej lišty.
+import Base from '../layouts/Base.astro';
+import '../styles/stranka.css';
+import { MESTA } from '../mesta';
+import { vacsieObce, obceSKvizom, urlObce } from '../lib/obce';
+
+const mesta = MESTA.filter((m) => m.aktivne);
+const sKvizom = obceSKvizom();
+const obce = vacsieObce().filter((o) => sKvizom.has(urlObce(o))).map((o) => ({ n: o.nazov, u: urlObce(o), okres: o.okres }))
+  .sort((a, b) => a.n.localeCompare(b.n, 'sk'));
+---
+<Base title="Hry – kvízy, súťaž a súboj miest – mestovcislach.sk" description="Kvízy o 8 krajských mestách a 129 obciach, týždenná Súťaž miest, denný Súboj miest a Uhádni obec podľa 3D modelu z Dátového štúdia.">
+  <section class="hero">
+    <p class="kicker">Hry</p>
+    <h1>Hrajte s číslami</h1>
+    <p class="lead">Všetky hry na jednom mieste. Otázky sú z tých istých otvorených dát ako zvyšok webu – pri každej odpovedi uvidíte, odkiaľ je číslo.</p>
+  </section>
+
+  <div class="hry-mriezka">
+    <section class="card hra hra-hlavna">
+      <p class="hra-typ">Každý týždeň</p>
+      <h2>Súťaž miest</h2>
+      <p>Päť otázok, rovnakých pre všetkých. Hrajte za svoje mesto – vyhráva mesto s najvyšším priemerom bodov.</p>
+      <a class="tlacidlo" href="/sutaz">Hrať Súťaž miest</a>
+    </section>
+    <section class="card hra">
+      <p class="hra-typ">Každý deň</p>
+      <h2>Súboj miest</h2>
+      <p>Ktoré z dvoch miest má viac? Jedna otázka denne a séria správnych odpovedí.</p>
+      <a class="tlacidlo" href="/suboj">Hrať Súboj miest</a>
+    </section>
+    <section class="card hra">
+      <p class="hra-typ">3D z Dátového štúdia</p>
+      <h2>Uhádni obec</h2>
+      <p>Obec ako 3D mesto z čísel bez mena. Podľa veží uhádnete, ktorá to je?</p>
+      <a class="tlacidlo" href="/hadaj-obec/">Hrať Uhádni obec</a>
+    </section>
+    <section class="card hra">
+      <p class="hra-typ">8 krajských miest</p>
+      <h2>Kvíz o meste</h2>
+      <p>Koľko viete o svojom meste? Desať otázok z údajov mesta.</p>
+      <ul class="hra-mesta">{mesta.map((m) => <li><a href={`/${m.slug}/kviz`} translate="no">{m.nazov}</a></li>)}</ul>
+    </section>
+    <section class="card hra hra-siroka">
+      <p class="hra-typ">{obce.length} obcí</p>
+      <h2>Kvíz o obci</h2>
+      <p>Väčšie obce a mestá majú vlastný kvíz. <span id="hry-moja" hidden></span></p>
+      <label class="hra-hladaj">Nájsť obec<input type="search" id="hry-q" list="hry-obce" placeholder="napr. Senec" autocomplete="off" /></label>
+      <datalist id="hry-obce">{obce.map((o) => <option value={o.n} data-u={o.u}>{`okres ${o.okres}`}</option>)}</datalist>
+      <details class="hra-zoznam"><summary>Všetky obce s kvízom</summary>
+        <ul>{obce.map((o) => <li><a href={`${o.u}/kviz`} translate="no">{o.n}</a></li>)}</ul>
+      </details>
+    </section>
+  </div>
+  <p class="zdroj">Výsledky hier sa ukladajú len vo vašom prehliadači. Počítame len anonymné súčty odohraných hier (bez cookies) – prehľad na stránke <a href="/stav-dat/">Stav dát</a>.</p>
+</Base>
+
+<script>
+  // výber obce v hľadaní → jej kvíz; „moja obec“ (☆ na stránke obce), ak má kvíz
+  const q = document.getElementById('hry-q') as HTMLInputElement;
+  const moznosti = [...document.querySelectorAll<HTMLOptionElement>('#hry-obce option')];
+  q.addEventListener('change', () => { const o = moznosti.find((x) => x.value.toLowerCase() === q.value.trim().toLowerCase()); if (o) location.href = `${o.dataset.u}/kviz`; });
+  try {
+    const m = JSON.parse(localStorage.getItem('moja-obec') || 'null') as { n?: string; u?: string } | null;
+    const o = m?.u ? moznosti.find((x) => x.dataset.u === m.u.replace(/\/$/, '')) : undefined;
+    if (o) { const s = document.getElementById('hry-moja')!; s.innerHTML = `Vaša obec: <a href="${o.dataset.u}/kviz">kvíz ${o.value.replace(/[<>&"]/g, '')}</a>.`; s.hidden = false; }
+  } catch { /* bez úložiska */ }
+</script>
+
+<style>
+  .hry-mriezka { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 8px; }
+  .hry-mriezka .card { margin: 0 !important; display: flex; flex-direction: column; gap: 8px; }
+  .hra h2 { margin: 0 !important; }
+  .hra p { margin: 0; color: var(--muted); }
+  .hra .tlacidlo { margin-top: auto; align-self: flex-start; }
+  .hra-typ { font: 600 0.7rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--data) !important; }
+  .hra-hlavna { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
+  .hra-siroka { grid-column: 1 / -1; }
+  .hra-mesta { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .hra-mesta a, .hra-zoznam a { display: inline-block; padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.88rem; font-weight: 600; text-decoration: none; color: var(--text); }
+  .hra-mesta a:hover, .hra-zoznam a:hover { border-color: var(--data); }
+  .hra-hladaj { display: grid; gap: 4px; font-size: 0.85rem; color: var(--muted); max-width: 360px; }
+  .hra-hladaj input { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); font: inherit; font-size: 1rem; }
+  .hra-zoznam summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+  .hra-zoznam ul { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+</style>
