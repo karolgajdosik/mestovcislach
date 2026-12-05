@@ -1,5 +1,82 @@
-POST nahlasit 200
-POST studio 204
-zle data 400
-GET studio {"ok":true,"mesiace":{"2026-12":{"navstevy":1,"akcia:test":1}}}
+POZOR desktop /                                                                        2.9s
+      ! console: TypeError: o.href.indexOf is not a function
+    at c (https://mestovcislach.sk/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.j
+      ! console: TypeError: o.href.indexOf is not a function
+    at c (https://mestovcislach.sk/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.j
+      ! console: TypeError: o.href.indexOf is not a function
+    at c (https://mestovcislach.sk/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.j
+      ! console: TypeError: o.href.indexOf is not a function
+    at c (https://mestovcislach.sk/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.j
+OK  desktop /bratislava/                                                             4.0s
+OK  desktop /kosice/                                                                 3.0s
+OK  desktop /banska-bystrica/dane/                                                   3.2s
+OK  desktop /trnavsky-kraj/galanta/cierny-brod/                                      2.7s
+OK  desktop /nitriansky-kraj/nitra/jelenec/                                          2.9s
+OK  desktop /banskobystricky-kraj/krupina/krupina/                                   2.6s
+OK  desktop /kosicky-kraj/kosice-okolie/jasov/                                       2.4s
+OK  desktop /sutaz/                                                                  2.7s
+OK  desktop /stav-dat/                                                               4.4s
+OK  desktop /hadaj-obec/                                                             2.8s
+OK  desktop /videozona/                                                              2.6s
+OK  desktop /porovnanie/                                                             2.4s
+OK  desktop /bratislava/kviz/                                                        2.6s
+OK  desktop /bratislava/mapa/                                                        2.7s
+OK  desktop /datove-studio/                                                          3.1s
+OK  desktop /datove-studio/?o=508217                                                 3.8s
+OK  desktop /datove-studio/?o=508217&v=povod                                         3.8s
+OK  desktop /datove-studio/?o=508217&v=susedia                                       3.7s
+OK  desktop /datove-studio/?o=508217&v=rebricek                                      3.6s
+OK  desktop /datove-studio/?o=508217&v=tabulka                                       3.6s
+OK  desktop /datove-studio/?o=508217&s=503011                                        3.9s
+OK  desktop /datove-studio/?o=okres:Senec&v=susedia                                  3.4s
+OK  desktop /datove-studio/?o=kraj:Žilinský kraj                                     3.9s
+OK  desktop /datove-studio/?o=582000&l=seniori                                       3.3s
+OK  desktop /datove-studio/?o=508217&rok=2020                                        3.6s
+OK  desktop /datove-studio/?o=508217&u=kg&l=rodiny                                   4.0s
+POZOR desktop /datove-studio/?o=503011                                                37.4s
+      ! NAČÍTANIE: Page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator(".su-akcie [data-a=\"porovnaj\"]")
+
+POZOR mobil   /                                                                        2.6s
+      ! console: TypeError: o.href.indexOf is not a function
+    at c (https://mestovcislach.sk/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.j
+      ! console: TypeError: o.href.indexOf is not a function
+    at c (https://mestovcislach.sk/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.j
+      ! console: TypeError: o.href.indexOf is not a function
+    at c (https://mestovcislach.sk/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.j
+      ! console: TypeError: o.href.indexOf is not a function
+    at c (https://mestovcislach.sk/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.j
+OK  mobil   /bratislava/                                                             2.4s
+OK  mobil   /kosice/                                                                 2.3s
+OK  mobil   /banska-bystrica/dane/                                                   2.3s
+OK  mobil   /trnavsky-kraj/galanta/cierny-brod/                                      2.3s
+OK  mobil   /nitriansky-kraj/nitra/jelenec/                                          2.2s
+OK  mobil   /banskobystricky-kraj/krupina/krupina/                                   2.3s
+OK  mobil   /kosicky-kraj/kosice-okolie/jasov/                                       2.2s
+OK  mobil   /sutaz/                                                                  2.2s
+OK  mobil   /stav-dat/                                                               4.4s
+OK  mobil   /hadaj-obec/                                                             2.5s
+OK  mobil   /videozona/                                                              2.3s
+OK  mobil   /porovnanie/                                                             2.3s
+OK  mobil   /bratislava/kviz/                                                        2.2s
+OK  mobil   /bratislava/mapa/                                                        2.7s
+OK  mobil   /datove-studio/                                                          3.0s
+OK  mobil   /datove-studio/?o=508217                                                 4.0s
+OK  mobil   /datove-studio/?o=508217&v=povod                                         3.6s
+OK  mobil   /datove-studio/?o=508217&v=susedia                                       3.7s
+OK  mobil   /datove-studio/?o=508217&v=rebricek                                      3.6s
+OK  mobil   /datove-studio/?o=508217&v=tabulka                                       3.7s
+OK  mobil   /datove-studio/?o=508217&s=503011                                        4.0s
+OK  mobil   /datove-studio/?o=okres:Senec&v=susedia                                  3.5s
+OK  mobil   /datove-studio/?o=kraj:Žilinský kraj                                     3.9s
+OK  mobil   /datove-studio/?o=582000&l=seniori                                       4.0s
+OK  mobil   /datove-studio/?o=508217&rok=2020                                        3.4s
+OK  mobil   /datove-studio/?o=508217&u=kg&l=rodiny                                   4.0s
+POZOR mobil   /datove-studio/?o=503011                                                37.5s
+      ! NAČÍTANIE: Page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator(".su-akcie [data-a=\"porovnaj\"]")
+
+kontrola webu 5.12.
 HOTOVO
