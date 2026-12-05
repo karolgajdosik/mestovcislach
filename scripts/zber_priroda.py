@@ -63,10 +63,17 @@ def main() -> int:
     def km2(g) -> float:
         return transform(do_utm, g).area / 1e6
 
-    vrstvy = {
-        "narodne": [f for f in stiahni("CDDA_Dyna_WM", 4, "countryCode='SK'") if f.get("geometry")],
-        "natura": [f for f in stiahni("Natura2000Sites", 2, "MS='SK'") if f.get("geometry")],
-    }
+    try:
+        vrstvy = {
+            "narodne": [f for f in stiahni("CDDA_Dyna_WM", 4, "countryCode='SK'") if f.get("geometry")],
+            "natura": [f for f in stiahni("Natura2000Sites", 2, "MS='SK'") if f.get("geometry")],
+        }
+    except requests.RequestException as e:
+        # služba EEA býva dlhšie nedostupná (11/2026 timeout aj 503) – chránené územia sa menia zriedka,
+        # ponecháme posledné stiahnuté údaje a zber OpenStreetMap kvôli tomu nezlyhá
+        stare = json.loads((DATA / "priroda-bratislava.json").read_text(encoding="utf-8")).get("aktualizovane", "?")
+        print(f"::warning::EEA (chránená príroda) je nedostupná ({str(e)[:160]}) – ponechávam údaje z {stare}")
+        return 0
     if len(vrstvy["narodne"]) < 10:
         raise RuntimeError(f"EEA: podozrivo málo národných území ({len(vrstvy['narodne'])}).")
 
