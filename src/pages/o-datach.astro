@@ -4,9 +4,16 @@
 import Base from '../layouts/Base.astro';
 import '../styles/stranka.css';
 import { MESTA } from '../mesta';
+import fs from 'node:fs';
+import { zbery, vsetkyZdroje, ZIVE } from '../lib/synchronizacia';
+import { poslednaAktualizacia } from '../lib/aktualizacia';
 
 const mesta = MESTA.filter((m) => m.aktivne);
 const katalogy = MESTA.filter((m: any) => m.aktivne && (m.plne || m.katalog));
+const Z = zbery(), zdroje = vsetkyZdroje();
+const suborov = ['data', 'data/obce', 'data/mesta'].reduce((s, d) => { try { return s + fs.readdirSync(d).filter((f) => f.endsWith('.json')).length; } catch { return s; } }, 0);
+const posledna = poslednaAktualizacia().toLocaleString('sk-SK', { day: 'numeric', month: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'Europe/Bratislava' });
+const GH = 'https://github.com/karolgajdosik/mestovcislach';
 ---
 <Base title="O dátach – zdroje, stav, sťahovanie a odber – mestovcislach.sk" description="Odkiaľ sú čísla na mestovcislach.sk, kedy sa naposledy aktualizovali, ako si ich stiahnuť (CSV, katalóg) a ako dostávať upozornenia e-mailom.">
   <section class="hero">
@@ -14,6 +21,14 @@ const katalogy = MESTA.filter((m: any) => m.aktivne && (m.plne || m.katalog));
     <h1>Odkiaľ sú čísla a ako s nimi pracovať</h1>
     <p class="lead">Všetky údaje sú z verejných otvorených zdrojov – Štatistický úrad SR, ÚPSVaR, ministerstvá, mestá, SHMÚ, OpenStreetMap a ďalšie. Pri každom čísle na webe je uvedený zdroj.</p>
   </section>
+
+  <dl class="od-suhrn">
+    <div><dt>automatických zberov</dt><dd>{Z.length}</dd></div>
+    <div><dt>zdrojov údajov</dt><dd>{zdroje.length}</dd></div>
+    <div><dt>dátových súborov</dt><dd>{suborov}</dd></div>
+    <div><dt>posledná aktualizácia</dt><dd class="od-mensie">{posledna}</dd></div>
+  </dl>
+  <p class="od-skok"><a href="#synchronizacia">Čo sa synchronizuje, odkiaľ a ako často ↓</a></p>
 
   <div class="od-mriezka">
     <section class="card od">
@@ -52,10 +67,83 @@ const katalogy = MESTA.filter((m: any) => m.aktivne && (m.plne || m.katalog));
       <ul class="od-zoz">{mesta.map((m) => <li><a href={`/${m.slug}/upozornenia`} translate="no">{m.nazov}</a></li>)}</ul>
     </section>
   </div>
+  <section class="card od-sync" id="synchronizacia">
+    <h2>Ako sa údaje synchronizujú</h2>
+    <p class="pozn">Údaje sťahujú automatické zbery na GitHube podľa rozvrhu. Keď sa zdroj zmení, zber uloží nové údaje a web sa do pár minút znova zostaví. Ak zdroj neodpovedá, ostanú posledné platné údaje – polovičné údaje nezverejňujeme. Stav každého súboru je na stránke <a href="/stav-dat/">Stav dát</a>, každé 3 hodiny všetko preveruje automatická kontrola webu.</p>
+    <p class="od-stav" id="od-stav" role="status">Načítavam posledné behy zberov…</p>
+    <div class="tabulka-obal" tabindex="0" role="region" aria-label="Automatické zbery dát">
+      <table class="od-tab">
+        <thead><tr><th scope="col">Zber</th><th scope="col">Čo prináša</th><th scope="col">Zdroje</th><th scope="col">Ako často</th><th scope="col">Posledný beh</th></tr></thead>
+        <tbody>
+          {Z.map((z) => (
+            <tr data-subor={z.subor}>
+              <th scope="row"><a href={`${GH}/actions/workflows/${z.subor}`} rel="noopener">{z.nazov}</a></th>
+              <td>{z.co}</td>
+              <td class="od-zdroje">{z.zdroje.map((x, i) => <>{i > 0 && ', '}{x.u ? <a href={x.u} rel="noopener">{x.n}</a> : x.n}</>)}</td>
+              <td class="od-kedy">{z.kedy}</td>
+              <td class="od-beh">–</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <h3>Živé údaje (pri otvorení stránky)</h3>
+    <ul class="od-zive">
+      {ZIVE.map((z) => <li><b>{z.n}</b> – {z.co}. <span>Zdroj: {z.zdroj.u ? <a href={z.zdroj.u} rel="noopener">{z.zdroj.n}</a> : z.zdroj.n}; {z.ako}.</span></li>)}
+    </ul>
+    <h3>Všetky zdroje ({zdroje.length})</h3>
+    <ul class="od-zoz od-vsetky">{zdroje.map((x) => <li>{x.u ? <a href={x.u} rel="noopener">{x.n}</a> : <span>{x.n}</span>}</li>)}</ul>
+    <p class="pozn">Časy sú bratislavské. Rozvrh sa číta priamo z nastavení zberov pri každom zostavení webu, posledný beh z verejného GitHubu (obnovuje sa každých 15 minút).</p>
+  </section>
+
   <p class="zdroj">Kód webu a zberov je otvorený na <a href="https://github.com/karolgajdosik/mestovcislach">GitHube</a>. Kontakt: <!--email_off-->info@mestovcislach.sk<!--/email_off--> · <a href="/sukromie">Ochrana súkromia</a> · <a href="/pristupnost">Prístupnosť</a></p>
 </Base>
 
+<script>
+  // posledný beh každého zberu (functions/api/zbery.ts – verejné GitHub Actions, cache 15 min)
+  const stav = document.getElementById('od-stav')!;
+  const fmt = (s: string) => new Date(s).toLocaleString('sk-SK', { day: 'numeric', month: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'Europe/Bratislava' });
+  fetch('/api/zbery').then((r) => r.json()).then((d) => {
+    if (!d.ok) throw new Error();
+    let ok = 0, zle = 0;
+    document.querySelectorAll<HTMLTableRowElement>('tr[data-subor]').forEach((tr) => {
+      const b = d.behy[tr.dataset.subor!], td = tr.querySelector<HTMLElement>('.od-beh')!;
+      if (!b) { td.textContent = 'dávnejšie'; return; }
+      b.ok ? ok++ : zle++;
+      td.innerHTML = `<a href="${b.url}" rel="noopener" class="${b.ok ? 'ok' : 'zle'}">${b.ok ? '✓' : '✗'} ${fmt(b.cas)}</a>`;
+      td.title = b.ok ? 'úspešný beh' : 'beh zlyhal – ostali posledné platné údaje';
+    });
+    stav.textContent = zle ? `Posledné behy: ${ok} úspešných, ${zle} zlyhal${zle === 1 ? '' : 'o'} (ostali posledné platné údaje).` : `Všetkých ${ok} posledných behov prebehlo úspešne.`;
+    stav.classList.toggle('zle', zle > 0);
+  }).catch(() => { stav.textContent = 'Posledné behy sa teraz nepodarilo načítať z GitHubu – rozvrh platí, podrobnosti na stránke Stav dát.'; });
+</script>
+
 <style>
+  .od-suhrn { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; margin: 4px 0 8px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--line); }
+  .od-suhrn div { background: var(--card); padding: 14px 16px; display: flex; flex-direction: column-reverse; gap: 2px; }
+  .od-suhrn dt { font-size: 0.82rem; color: var(--muted); }
+  .od-suhrn dd { margin: 0; font: 600 1.6rem var(--mono); color: var(--data); }
+  .od-suhrn dd.od-mensie { font-size: 1.05rem; padding-top: 6px; }
+  .od-skok { margin: 0 0 16px; font-weight: 600; }
+  .od-skok a { color: var(--data); }
+  .od-sync { margin-top: 20px !important; scroll-margin-top: 90px; }
+  .od-sync h3 { margin: 18px 0 6px; font-size: 1rem; }
+  .od-stav { font-weight: 600; color: var(--data); margin: 8px 0; }
+  .od-stav.zle { color: var(--accent); }
+  .od-tab { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  .od-tab th, .od-tab td { padding: 8px 10px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .od-tab tbody th { font: 600 0.88rem var(--font); text-transform: none; letter-spacing: 0; min-width: 150px; }
+  .od-tab thead th { white-space: nowrap; }
+  .od-tab tbody th a { color: var(--text); }
+  .od-zdroje { color: var(--muted); min-width: 180px; }
+  .od-zdroje a { color: var(--muted); }
+  .od-kedy, .od-beh { white-space: nowrap; font-family: var(--mono); font-size: 0.8rem; }
+  .od-beh a { text-decoration: none; }
+  .od-beh a.ok { color: var(--data); }
+  .od-beh a.zle { color: var(--accent); }
+  .od-zive { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 0.9rem; }
+  .od-zive span { color: var(--muted); }
+  .od-vsetky span { display: inline-block; padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.88rem; font-weight: 600; }
   .od-mriezka { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 8px; }
   .od-mriezka .card { margin: 0 !important; display: flex; flex-direction: column; gap: 8px; }
   .od h2 { margin: 0 !important; }
