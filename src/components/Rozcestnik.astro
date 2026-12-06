@@ -7,13 +7,15 @@ import path from 'node:path';
 import { MESTA } from '../mesta';
 import { foto } from '../lib/fotky';
 
-interface Props { rezim: 'menu' | 'bocne'; nastroje: [string, string, string][] }
-const { rezim, nastroje } = Astro.props as Props;
+// miesto = stránka obce, okresu alebo kraja: mestské nástroje („Ktorá štvrť“, „Kam idú dane“…) tam nedávajú zmysel
+interface Props { rezim: 'menu' | 'bocne'; nastroje: [string, string, string][]; miesto?: boolean }
+const { rezim, nastroje, miesto = false } = Astro.props as Props;
 const p = path.join(process.cwd(), 'data', 'mesta', 'porovnanie.json');
 const por: any[] = fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf-8')).mesta : [];
 const mesta = MESTA.filter((m) => m.aktivne);
 const teraz = new Date();
 const volby = teraz >= new Date('2026-10-17') && teraz < new Date('2027-01-01');
+const rozpocty = teraz < new Date('2027-04-01');
 const IK = {
   porovnanie: '<path d="M4 4.5h7v7H4zM13 4.5h7v4.5h-7zM13 11h7v8.5h-7zM4 13.5h7v6H4z"/>',
   volby: '<path d="M4 11h16v9H4z"/><path d="M8 11V4h8v7"/><path d="m10 7.6 1.4 1.4L14.2 6"/>',
@@ -56,6 +58,7 @@ const fmt = (n: number) => n.toLocaleString('sk-SK');
     </>
   )}
 
+  {!miesto && (<>
   <p class="rz-nadpis" id={`rz-nastroje-${rezim}`}>Pre každé mesto</p>
   <ul class="rz-nastroje" aria-labelledby={`rz-nastroje-${rezim}`}>
     {nastroje.map(([cesta, nazov, ikona]) => (
@@ -68,19 +71,16 @@ const fmt = (n: number) => n.toLocaleString('sk-SK');
     <p class="rz-v-nadpis" data-rz-vyber-nadpis></p>
     <ul>{mesta.map((m) => <li><a href={`/${m.slug}`} data-rz-slug={m.slug} translate="no">{m.nazov}</a></li>)}</ul>
   </div>
+  </>)}
 
-  <p class="rz-nadpis" id={`rz-akt-${rezim}`}>Aktuálne</p>
+  <p class="rz-nadpis" id={`rz-akt-${rezim}`}>Objavovať</p>
   <ul class="rz-nastroje rz-aktualne" aria-labelledby={`rz-akt-${rezim}`}>
-    <li><a href="/volby-2026" class={volby ? 'rz-zvyrazni' : undefined}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={IK.volby} /><span>Voľby 2026 v číslach</span></a></li>
-    <li><a href="/datove-studio/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Dátové štúdio</span></a></li>
-    <li><a href="/hadaj-obec/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V12M9 20V7M14 20v-5M19 20V9"/><circle cx="18" cy="5" r="2.5"/></svg><span>Uhádni obec – 3D kvíz</span></a></li>
+    <li><a href="/datove-studio/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Dátové štúdio – 3D, porovnanie, rebríčky</span></a></li>
+    <li><a href="/hry/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4M15.5 11.5h.01M17.5 13.5h.01"/></svg><span>Hry – kvízy, súťaž, súboj</span></a></li>
     <li><a href="/videozona/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="13.5" height="13" rx="2.5"/><path d="m16.5 10 4.5-2.5v9L16.5 14"/></svg><span>Videozóna – videá a prelety</span></a></li>
-    <li><a href="/rozpocty-2027"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg><span>Rozpočty miest 2027</span></a></li>
-    <li><a href="/porovnanie"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={IK.porovnanie} /><span>Porovnanie miest</span></a></li>
-    <li><a href="/porovnaj"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={IK.porovnanie} /><span>Porovnaj dve mestá</span></a></li>
-    <li><a href="/sutaz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg><span>Súťaž miest – kvíz týždňa</span></a></li>
-    <li><a href="/suboj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M15 5h4v4M9 19H5v-4M19 19 13.5 13.5M5 5l5.5 5.5"/></svg><span>Súboj miest – otázka dňa</span></a></li>
-    <li><a href="/dodavatelia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5V9l8-5 8 5v11.5M9 20.5v-6h6v6"/></svg><span>Sledovať dodávateľa miest</span></a></li>
+    <li><a href="/o-datach/"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg><span>O dátach – zdroje, sťahovanie, odber</span></a></li>
+    {volby && <li><a href="/volby-2026" class="rz-zvyrazni"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={IK.volby} /><span>Voľby 2026 v číslach</span></a></li>}
+    {rozpocty && <li><a href="/rozpocty-2027"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg><span>Rozpočty miest 2027</span></a></li>}
   </ul>
 
   <p class="rz-odkazy">

@@ -163,7 +163,9 @@ import '../styles/studio3d.css';
     if (!k) return null;
     const m = k.match(/^(okres|kraj):(.+)$/);
     if (m) return jednotky(D, m[1] as 'okres' | 'kraj').find((j) => j.n === m[2]) ?? null;
-    const i = D.OBCE.findIndex((o) => o.kod === k.split('.')[0]);
+    let i = D.OBCE.findIndex((o) => o.kod === k.split('.')[0]);
+    // krajské mesto aj podľa adresy (?o=trnava – staré odkazy z /porovnaj/)
+    if (i < 0 && /^[a-z-]+$/.test(k)) i = D.OBCE.findIndex((o) => o.u.replace(/^https?:\/\/[^/]+/, '').replace(/\/$/, '') === `/${k}`);
     return i >= 0 ? { typ: 'obec', n: D.OBCE[i].n, obce: [i] } : null;
   }
   const zrusVsetko = () => { mod?.zrus3D(); pmod?.zrusPovod(); smod?.zrusSusedov(); ov = null; };
@@ -570,6 +572,8 @@ import '../styles/studio3d.css';
     ];
     zriadHladanie('a'); zriadHladanie('b');
     const p = new URLSearchParams(location.search);
+    // staré odkazy z Porovnaj dve obce / mestá (?a=…&b=…) – od 12/2026 presmerované sem
+    if (!p.get('o') && p.get('a')) { p.set('o', p.get('a')!); if (p.get('b')) p.set('s', p.get('b')!); }
     let a = zKodu(p.get('o'));
     if (!a) {
       let u = '';

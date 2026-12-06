@@ -1,0 +1,68 @@
+---
+// O dátach (reorganizácia webu 12/2026): jedno miesto pre zdroje, stav zberov, sťahovanie, katalógy, sledovanie dodávateľov,
+// prehľady (rebríčky, mapa obcí, porovnanie krajských miest) a odber e-mailom. Samotné stránky ostávajú na svojich adresách.
+import Base from '../layouts/Base.astro';
+import '../styles/stranka.css';
+import { MESTA } from '../mesta';
+
+const mesta = MESTA.filter((m) => m.aktivne);
+const katalogy = MESTA.filter((m: any) => m.aktivne && (m.plne || m.katalog));
+---
+<Base title="O dátach – zdroje, stav, sťahovanie a odber – mestovcislach.sk" description="Odkiaľ sú čísla na mestovcislach.sk, kedy sa naposledy aktualizovali, ako si ich stiahnuť (CSV, katalóg) a ako dostávať upozornenia e-mailom.">
+  <section class="hero">
+    <p class="kicker">O dátach</p>
+    <h1>Odkiaľ sú čísla a ako s nimi pracovať</h1>
+    <p class="lead">Všetky údaje sú z verejných otvorených zdrojov – Štatistický úrad SR, ÚPSVaR, ministerstvá, mestá, SHMÚ, OpenStreetMap a ďalšie. Pri každom čísle na webe je uvedený zdroj.</p>
+  </section>
+
+  <div class="od-mriezka">
+    <section class="card od">
+      <h2>Odkiaľ sú čísla</h2>
+      <p>Vrstvový model obec → oblasti → ukazovatele → zdroje, aj s vekom každého údaja.</p>
+      <a class="tlacidlo" href="/datove-studio/?v=povod">Otvoriť v Dátovom štúdiu</a>
+    </section>
+    <section class="card od">
+      <h2>Stav dát</h2>
+      <p>Kedy sa ktorý zber naposledy podaril, aké staré sú súbory a čo ľudia nahlásili ako chybu („Tento údaj nesedí“).</p>
+      <a class="tlacidlo" href="/stav-dat/">Stav dát</a>
+    </section>
+    <section class="card od">
+      <h2>Stiahnuť údaje</h2>
+      <p>138 ukazovateľov za všetkých 2 900 obcí v jednom súbore. CSV konkrétnej obce stiahnete aj v Dátovom štúdiu alebo na stránke obce.</p>
+      <a class="tlacidlo" href="/data/obce-ukazovatele.csv">CSV všetkých obcí</a>
+    </section>
+    <section class="card od">
+      <h2>Katalóg dát miest</h2>
+      <p>Všetky datasety mestských portálov a čo s nimi web robí.</p>
+      <ul class="od-zoz">{katalogy.map((m) => <li><a href={`/${m.slug}/katalog`} translate="no">{m.nazov}</a></li>)}</ul>
+    </section>
+    <section class="card od">
+      <h2>Sledovať dodávateľa</h2>
+      <p>Zmluvy firiem s mestami z Centrálneho registra zmlúv a e-mail pri novej zmluve.</p>
+      <a class="tlacidlo" href="/dodavatelia">Sledovať dodávateľa</a>
+    </section>
+    <section class="card od">
+      <h2>Ďalšie prehľady</h2>
+      <p>Rebríčky a mapa všetkých obcí, porovnanie 8 krajských miest. Ľubovoľné porovnanie, poradie v okrese a susedov na mape nájdete v Dátovom štúdiu.</p>
+      <ul class="od-zoz"><li><a href="/rebricky/">Rebríčky obcí</a></li><li><a href="/mapa-obci/">Mapa obcí</a></li><li><a href="/porovnanie">Porovnanie krajských miest</a></li><li><a href="/datove-studio/">Dátové štúdio</a></li></ul>
+    </section>
+    <section class="card od od-siroka">
+      <h2>Upozornenia e-mailom</h2>
+      <p>Nové zmluvy, uzávierky, zastupiteľstvo a týždenník mesta – vyberte si mesto. Pri obciach sa prihlásite na stránke obce (časť „Upozornenia e-mailom“).</p>
+      <ul class="od-zoz">{mesta.map((m) => <li><a href={`/${m.slug}/upozornenia`} translate="no">{m.nazov}</a></li>)}</ul>
+    </section>
+  </div>
+  <p class="zdroj">Kód webu a zberov je otvorený na <a href="https://github.com/karolgajdosik/mestovcislach">GitHube</a>. Kontakt: <!--email_off-->info@mestovcislach.sk<!--/email_off--> · <a href="/sukromie">Ochrana súkromia</a> · <a href="/pristupnost">Prístupnosť</a></p>
+</Base>
+
+<style>
+  .od-mriezka { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 8px; }
+  .od-mriezka .card { margin: 0 !important; display: flex; flex-direction: column; gap: 8px; }
+  .od h2 { margin: 0 !important; }
+  .od p { margin: 0; color: var(--muted); }
+  .od .tlacidlo { margin-top: auto; align-self: flex-start; }
+  .od-siroka { grid-column: 1 / -1; }
+  .od-zoz { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .od-zoz a { display: inline-block; padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.88rem; font-weight: 600; text-decoration: none; color: var(--text); }
+  .od-zoz a:hover { border-color: var(--data); }
+</style>
