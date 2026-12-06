@@ -1,7 +1,7 @@
 api ok True workflowov 18 
    crz.yml 2026-12-05T14:31:07Z OK
    cyklo.yml 2026-12-05T21:03:36Z OK
-   diag.yml 2026-12-06T06:42:37Z OK
+   diag.yml 2026-12-06T07:00:39Z OK
    hospodarenie-obce.yml 2026-12-05T09:51:47Z OK
    hranice.yml 2026-11-29T20:14:54Z OK
    katalog.yml 2026-12-01T22:58:57Z OK
@@ -19,5 +19,5 @@ api ok True workflowov 18
    zber-dat.yml 2026-12-05T11:06:11Z OK
 desktop stav: Všetkých 14 posledných behov prebehlo úspešne. | behov vyplnených 14 | presah 0 | chyby []
 mobil stav: Všetkých 14 posledných behov prebehlo úspešne. | behov vyplnených 14 | presah 0 | chyby []
-overenie sync 1
+overenie sync produkcia
 HOTOVO
