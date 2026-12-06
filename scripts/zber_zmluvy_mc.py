@@ -51,6 +51,23 @@ def text(x: str) -> str:
     return re.sub(r"\s+", " ", unescape(x or "")).strip()
 
 
+# osobné údaje štatutárov v názve zmluvnej strany (dátum narodenia, rodné číslo)
+OSOBNE = re.compile(r"\bnar(?:\.|oden\w*)\s*(?:dňa\s*)?\d|\b\d{2}[0156]\d[0-3]\d\s?/\s?\d{3,4}\b", re.I)
+
+
+def bez_osobnych(partner: str) -> str:
+    """Názov zmluvnej strany bez údajov o fyzických osobách: ponechá sa len časť po právnu formu,
+    inak prázdny reťazec (partner sa potom len započíta)."""
+    m = OSOBNE.search(partner or "")
+    if not m:
+        return partner
+    f = PRAVNA_FORMA.search(partner[: m.start()])
+    if not f:
+        return ""
+    koniec = f.end() + (1 if partner[f.end(): f.end() + 1] == "." else 0)
+    return partner[:koniec].strip(" ,;-")
+
+
 def cislo(x: str) -> float:
     try:
         return round(float((x or "0").replace(",", ".")), 2)
@@ -93,7 +110,7 @@ def spracuj_den(d: date, zmluvy: dict) -> int:
             if not (mc1 or mc2):
                 continue
             mc, partner, ico = (mc1, p.get("zs2", ""), p.get("ico", "")) if mc1 else (mc2, p.get("zs1", ""), p.get("ico1", ""))
-            partner = text(partner)
+            partner = bez_osobnych(text(partner))
             ico = re.sub(r"\D", "", ico or "")
             ico = ico if 6 <= len(ico) <= 8 else ""
             podpis = (p.get("datum") or "")[:10]
