@@ -140,7 +140,7 @@
       }
       // veta (aspoň 3 slová) → ponuka „Porozumieť vete“; pri povelových slovách alebo dlhšej vete ako prvá
       const povelRiadok = slovaQ.length >= 3
-        ? `<p class="hl-skupina">Povel vlastnými slovami</p><a class="hl-riadok hl-povel-r" role="option" id="hladanie-r{I}" href="#" data-povel="1"><span class="hl-ikona" aria-hidden="true"></span><span class="hl-obsah"><span class="hl-nazov">Porozumieť vete: „${esc(q)}“</span><span class="hl-popis">zistí, čo chcete urobiť – porovnanie, rebríček, 3D model, sekcia obce – a spýta sa na potvrdenie</span></span></a>` : '';
+        ? `<p class="hl-skupina">Povel vlastnými slovami</p><a class="hl-riadok hl-povel-r" role="option" id="hladanie-r{I}" href="#" data-povel="1"><span class="hl-ikona" aria-hidden="true"></span><span class="hl-obsah"><span class="hl-nazov">Porozumieť vete: „${esc(q)}“</span><span class="hl-popis">zistí, čo chcete urobiť – porovnanie, rebríček, 3D model, sekcia obce – a hneď ho otvorí</span></span></a>` : '';
       const povelPrvy = povelRiadok && (slovaQ.length >= 4 || slovaQ.some((w) => POVELOVE.test(w)));
       if (povelPrvy) { html = povelRiadok.replace('{I}', '0') + html.replace(/hladanie-r(\d+)/g, (_, n) => `hladanie-r${Number(n) + 1}`); i++; }
       let najdene = ms.search(q, { combineWith: 'AND' });
@@ -228,12 +228,17 @@
       if (!r.ok || !d.rozumel) throw new Error(d.chyba || 'Vete sa nepodarilo porozumieť.');
       if (!dialog.open) return;
       povel = d as Povel;
-      const ok = povel.akcia === 'otazka' ? 'Opýtať sa asistenta' : 'Áno, otvoriť';
-      stav(`<div class="hl-povel">${hlasom ? `<p class="hl-povel-p">Počul som: „${esc(text)}“</p>` : ''}<p class="hl-povel-k">Rozumel som</p><p class="hl-povel-t">${esc(povel.rozumel)}</p>`
-        + `<div class="hl-povel-b"><button type="button" class="hl-hlas-btn hl-hlavne" data-hlas="ok">${ok}</button><button type="button" class="hl-hlas-btn" data-hlas="text">Nie, hľadať ako text</button>`
-        + (povel.akcia !== 'otazka' ? `<button type="button" class="hl-hlas-btn" data-hlas="ai">Opýtať sa asistenta</button>` : '') + `</div></div>`);
-      hlas.querySelector<HTMLButtonElement>('[data-hlas="ok"]')?.focus();
+      // bez potvrdenia: hneď vykoná, čo rozpoznal (text „Rozumel som“ ostane viditeľný, kým sa stránka načíta)
+      stav(`<div class="hl-povel">${hlasom ? `<p class="hl-povel-p">Počul som: „${esc(text)}“</p>` : ''}<p class="hl-povel-k">Rozumel som – otváram</p><p class="hl-povel-t">${esc(povel.rozumel)}</p></div>`);
+      vykonaj(povel);
     } catch (e) { chyba((e as Error).message); }
+  }
+
+  function vykonaj(p: Povel) {
+    if (p.akcia === 'otazka' || !p.url) { zavri(); window.dispatchEvent(new CustomEvent('asistent:otazka', { detail: p.otazka ?? p.text })); return; }
+    const ciel = new URL(p.url, location.href);
+    if (ciel.pathname === location.pathname && ciel.search === location.search) { const a = document.createElement('a'); a.href = ciel.href; prejdi(a); }
+    else location.href = ciel.href;
   }
 
   // 16 kHz mono WAV – Whisper ho prečíta vždy (MediaRecorder dáva podľa prehliadača webm, ogg alebo mp4)
