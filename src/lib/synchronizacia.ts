@@ -60,7 +60,7 @@ export const ZIVE: { n: string; co: string; zdroj: Zdroj; ako: string }[] = [
   { n: 'Ovzdušie', co: 'index kvality ovzdušia zo staníc', zdroj: Z.shmu, ako: 'pri otvorení stránky, najviac 10 min staré' },
   { n: 'Počasie', co: 'aktuálne počasie a predpoveď na 7 dní', zdroj: Z.meteo, ako: 'priamo z prehliadača pri otvorení stránky' },
   { n: 'Uzávierky', co: 'uzávierky, rozkopávky a poruchy v Bratislave', zdroj: Z.ba, ako: 'pri otvorení stránky' },
-  { n: 'AI asistent a preklad', co: 'odpovede len z údajov webu, preklad do 4 jazykov', zdroj: { n: 'Cloudflare Workers AI', u: 'https://developers.cloudflare.com/workers-ai/' }, ako: 'na požiadanie' },
+  { n: 'AI asistent, povely a preklad', co: 'odpovede len z údajov webu, porozumenie vete a prepis reči vo vyhľadávaní, preklad do 4 jazykov', zdroj: { n: 'Cloudflare Workers AI', u: 'https://developers.cloudflare.com/workers-ai/' }, ako: 'na požiadanie' },
 ];
 
 // ---------- rozvrh z cron (UTC) do slovenčiny, čas v Bratislave ----------

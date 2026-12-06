@@ -115,7 +115,7 @@ import '../styles/studio3d.css';
   let pohlad: Pohlad = (POHLADY as string[]).includes(p0.get('v') ?? '') ? (p0.get('v') as Pohlad) : p0.get('p') === '1' ? 'povod' : p0.get('t') === '1' ? 'tabulka' : 'mesto';
   if (pohlad === 'mesto') nacitaj3D().catch(() => (mod3dP = null));
   let sos = SOSOVKY[p0.get('l') ?? ''] ? (p0.get('l') as string) : '';
-  let rozsah: 'okres' | 'kraj' = p0.get('r') === 'kraj' ? 'kraj' : 'okres', smer = 1;
+  let rozsah: 'okres' | 'kraj' = p0.get('r') === 'kraj' ? 'kraj' : 'okres', smer = p0.get('z') === 'vzostupne' ? -1 : 1;
   let vybranyK: string | null = null, vybranaObl: number | null = null, zmenene = new Set<string>();
   let vyvoj = false, roky: string[] = [], rady: Awaited<ReturnType<typeof nacitajRady>> = [];
   const prep = () => ($('s3-prepocet') as HTMLInputElement).checked;
