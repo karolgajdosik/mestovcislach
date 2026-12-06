@@ -27,6 +27,85 @@ export function zbalovanie(): void {
 }
 
 /** Obsah stránky: kliknutie posunie na sekciu tak, aby ju neprekryla hlavička ani pás čipov; aktuálna sekcia je zvýraznená. */
+// ---------- karty na stránke obce (reorganizácia webu 12/2026) ----------
+// 33 sekcií obce sa rozdelí do 6 kariet na tej istej stránke (žiadne nové súbory). Bez JS a pri tlači je vidno všetko.
+// Kotvy sekcií (#skoly) fungujú ďalej – otvoria kartu so sekciou; karta má vlastnú kotvu #k-<karta>.
+// Každá karta vedie do 3D Dátového štúdia na rovnakú tému (oblasť štúdia = index v /data/studio/obce.json).
+const KARTY: { id: string; n: string; sekcie: string[]; studio: string; studioN: string }[] = [
+  { id: 'prehlad', n: 'Prehľad', sekcie: ['video', 'pocasie', 'kalendar'], studio: '', studioN: 'Celá obec v 3D' },
+  { id: 'ludia', n: 'Ľudia', sekcie: ['obyvatelia', 'pohyb', 'vek', 'vzdelanie', 'domacnosti'], studio: '&obl=0', studioN: 'Ľudia v 3D' },
+  { id: 'zivot', n: 'Život a bývanie', sekcie: ['skoly', 'sluzby', 'odpad', 'pamiatky', 'byvanie', 'nezamestnanost', 'firmy', 'podnebie', 'kataster'], studio: '&obl=5', studioN: 'Služby v 3D' },
+  { id: 'peniaze', n: 'Peniaze', sekcie: ['hospodarenie', 'eurofondy', 'zmluvy', 'eia'], studio: '&obl=3', studioN: 'Peniaze v 3D' },
+  { id: 'volby', n: 'Voľby', sekcie: ['volby', 'volby-celostatne'], studio: '&obl=9', studioN: 'Voľby v 3D' },
+  { id: 'okolie', n: 'Okolie', sekcie: ['okres-cisla', 'okolie'], studio: '&v=susedia', studioN: 'Susedia na mape' },
+];
+const BLOKY_OBCE = ['prakticky', 'zivot', 'peniaze'];
+
+export function kartyObce(): void {
+  const nav = document.querySelector<HTMLElement>('.ob-obsah');
+  const kod = document.querySelector<HTMLElement>('.ob-hero')?.dataset.kod;
+  if (!nav || !kod) return;
+  const el = (id: string) => document.getElementById(id);
+  const karty = KARTY.map((k) => ({ ...k, sekcie: k.sekcie.filter((s) => el(s)) })).filter((k) => k.sekcie.length);
+  if (karty.length < 2) return;
+  const kartaSekcie = new Map(karty.flatMap((k) => k.sekcie.map((s) => [s, k.id] as const)));
+  // lišta kariet nad čipmi sekcií
+  const lista = document.createElement('div');
+  lista.className = 'ob-karty';
+  lista.setAttribute('role', 'tablist');
+  lista.setAttribute('aria-label', 'Témy obce');
+  lista.innerHTML = karty.map((k) => `<button type="button" role="tab" data-karta="${k.id}" aria-selected="false">${k.n}</button>`).join('') +
+    `<a class="ob-karty-3d" href="/datove-studio/?o=${kod}">Celá obec v 3D</a>`;
+  nav.prepend(lista);
+  const odkaz3d = lista.querySelector<HTMLAnchorElement>('.ob-karty-3d')!;
+  document.documentElement.classList.add('ob-karty-zap');
+  BLOKY_OBCE.forEach((b) => el(b)?.setAttribute('data-karta-blok', ''));
+  let akt = '';
+  const zobraz = (id: string) => {
+    if (id === akt) return;
+    akt = id;
+    const k = karty.find((x) => x.id === id) ?? karty[0];
+    for (const x of karty) for (const s of x.sekcie) el(s)!.toggleAttribute('data-karta-skryta', x.id !== k.id);
+    lista.querySelectorAll<HTMLButtonElement>('[role="tab"]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.karta === k.id)));
+    nav.querySelectorAll<HTMLAnchorElement>('ul a[href^="#"]').forEach((a) => {
+      const kk = kartaSekcie.get(a.hash.slice(1));
+      a.parentElement!.hidden = !!kk && kk !== k.id;
+    });
+    nav.querySelectorAll<HTMLElement>('ul li.sep').forEach((s) => (s.hidden = true));
+    odkaz3d.href = `/datove-studio/?o=${kod}${k.studio}`;
+    odkaz3d.textContent = k.studioN;
+  };
+  // po prepnutí karty sa obsah začína pod lištou (pri odkaze #k-… aj z vrchu stránky)
+  const posunNaObsah = (vzdy = false) => {
+    const y = nav.getBoundingClientRect().top + scrollY - (document.querySelector<HTMLElement>('.top')?.offsetHeight ?? 0);
+    if (vzdy || scrollY > y) scrollTo({ top: y, behavior: 'auto' });
+  };
+  lista.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[role="tab"]'); if (!b) return;
+    zobraz(b.dataset.karta!); posunNaObsah();
+    history.replaceState(null, '', `#k-${b.dataset.karta}`);
+  });
+  lista.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const t = [...lista.querySelectorAll<HTMLButtonElement>('[role="tab"]')], i = t.findIndex((b) => b.dataset.karta === akt);
+    const n = t[(i + (e.key === 'ArrowRight' ? 1 : t.length - 1)) % t.length]; n.focus(); n.click();
+  });
+  // odkaz na sekciu inej karty (čip, #skoly v adrese, odkaz v texte) najprv prepne kartu
+  const kartaPreHash = (h: string) => (h.startsWith('#k-') ? h.slice(3) : kartaSekcie.get(h.slice(1)));
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+    const k = a && kartaPreHash(a.hash); if (k) zobraz(k);
+  }, true);
+  const zHashu = () => {
+    const k = kartaPreHash(location.hash);
+    zobraz(k ?? karty[0].id);
+    if (k && !location.hash.startsWith('#k-')) requestAnimationFrame(() => el(location.hash.slice(1))?.scrollIntoView());
+    else if (k) requestAnimationFrame(() => posunNaObsah(true));
+  };
+  addEventListener('hashchange', zHashu);
+  zHashu();
+}
+
 export function obsahStranky(): void {
   const nav = document.querySelector<HTMLElement>('.ob-obsah');
   if (!nav) return;
@@ -58,7 +137,7 @@ export function obsahStranky(): void {
   const oznac = () => {
     const hranica = (hlavicka?.getBoundingClientRect().bottom ?? 0) + nav.offsetHeight + 40;
     let i = -1;
-    ciele.forEach((c, j) => { if (c.getBoundingClientRect().top <= hranica) i = j; });
+    ciele.forEach((c, j) => { if (c.offsetParent !== null && c.getBoundingClientRect().top <= hranica) i = j; });
     const a = i >= 0 ? odkazy.find((x) => x.hash === `#${ciele[i].id}`) ?? null : null;
     if (a === akt) return;
     akt?.removeAttribute('aria-current');

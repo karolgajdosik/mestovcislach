@@ -252,3 +252,15 @@ main .ob-hero h1 { font-size: clamp(2.6rem, 7vw, 5rem); line-height: .95; letter
 .ob-studio a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font-size: .86rem; font-weight: 600; text-decoration: none; }
 .ob-studio a:first-child { border-color: color-mix(in srgb, var(--data) 55%, var(--line)); color: var(--data); }
 .ob-studio a:hover { border-color: var(--accent); }
+/* karty na stránke obce (src/scripts/stranka-obce.ts kartyObce) – pri tlači je vidno všetko */
+.ob-karty { display: flex; gap: 4px; padding: 0 16px 8px; overflow-x: auto; scrollbar-width: none; align-items: center; }
+.ob-karty::-webkit-scrollbar { display: none; }
+.ob-karty [role='tab'] { flex: none; min-height: 38px; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font: inherit; font-size: .95rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.ob-karty [role='tab']:hover { color: var(--text); background: color-mix(in srgb, var(--text) 6%, transparent); }
+.ob-karty [role='tab'][aria-selected='true'] { color: var(--text); background: var(--card); box-shadow: inset 0 -3px 0 var(--accent); }
+.ob-karty-3d { flex: none; margin-left: auto; display: inline-flex; align-items: center; min-height: 34px; padding: 0 12px; border: 1px solid color-mix(in srgb, var(--data) 55%, var(--line)); border-radius: 10px; color: var(--data) !important; background: transparent !important; font-size: .84rem; font-weight: 700; text-decoration: none; white-space: nowrap; height: auto !important; }
+.ob-karty-3d::after { content: ' →'; }
+@media screen {
+  .ob-karty-zap [data-karta-skryta], .ob-karty-zap [data-karta-blok] { display: none !important; }
+}
+.ob-karty-3d::before { content: none !important; display: none !important; }
