@@ -1,22 +1,21 @@
-# over produkciu po PR #28
+# over náhľad vetvy karty-obce (PR #29)
 import subprocess, sys
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'playwright'], check=True)
 subprocess.run([sys.executable, '-m', 'playwright', 'install', '--with-deps', 'chromium'], check=True, capture_output=True)
 from playwright.sync_api import sync_playwright
-W = 'https://mestovcislach.sk'
-UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+W = 'https://karty-obce.mestovcislach.pages.dev'
 with sync_playwright() as p:
     b = p.chromium.launch()
-    for nazov, kw in (('desktop', dict(viewport={'width': 1366, 'height': 900}, user_agent=UA)), ('mobil', dict(**p.devices['iPhone 13']))):
+    for nazov, kw in (('desktop', dict(viewport={'width': 1366, 'height': 900})), ('mobil', dict(**p.devices['iPhone 13']))):
         ctx = b.new_context(**kw); pg = ctx.new_page(); chyby = []
         pg.on('pageerror', lambda e: chyby.append(str(e)[:120]))
-        for c in ['/', '/hry/', '/o-datach/', '/trnava/', '/bratislava/', '/trnavsky-kraj/galanta/cierny-brod/', '/trnavsky-kraj/galanta/', '/trnavsky-kraj/', '/rebricky/deti/', '/datove-studio/?o=508217']:
+        for c in ['/trnavsky-kraj/galanta/cierny-brod/', '/banskobystricky-kraj/krupina/krupina/#skoly', '/kosicky-kraj/kosice-okolie/jasov/#k-peniaze', '/nitriansky-kraj/nitra/jelenec/#volby']:
             pg.goto(W + c, wait_until='load', timeout=60000); pg.wait_for_timeout(2500)
-            print(nazov, c, 'presah', pg.evaluate('document.documentElement.scrollWidth - innerWidth'))
-        for c in ['/porovnaj-obce/?a=508217&b=503011', '/porovnaj/?a=trnava&b=nitra']:
-            pg.goto(W + c, wait_until='load', timeout=60000); pg.wait_for_timeout(4000); print(' ', c, '->', pg.url.replace(W, ''))
-        pg.goto(W + '/trnava/', wait_until='load'); print(' trnava odkazy do studia', pg.locator('a[href^="/datove-studio/?o=506745"]').count())
+            akt = pg.eval_on_selector('.ob-karty [aria-selected=true]', 'b => b.textContent')
+            n = pg.eval_on_selector_all('.ob-karty [role=tab]', 'x => x.length')
+            vid = pg.eval_on_selector_all('main section.card[id], main .ob-dva[id]', 'xs => xs.filter(x => x.offsetParent !== null).length')
+            print(nazov, c, '| kariet', n, '| aktívna', akt, '| viditeľných sekcií', vid, '| 3D', pg.eval_on_selector('.ob-karty-3d', 'a => a.getAttribute("href")'), '| presah', pg.evaluate('document.documentElement.scrollWidth - innerWidth'))
         print(' chyby', chyby); ctx.close()
     b.close()
-print('overenie produkcie po PR 28')
+print('overenie kariet')
 print('HOTOVO')
