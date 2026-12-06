@@ -10,6 +10,7 @@ import { maMapu, maSamospravu } from '../lib/mapa';
 import { maZivot } from '../lib/temy';
 import FotoPas from '../components/FotoPas.astro';
 import Rozcestnik from '../components/Rozcestnik.astro';
+import KartyMesta from '../components/KartyMesta.astro';
 import { fotoPreStranku } from '../lib/fotky';
 import { obceSKvizom, zoznam } from '../lib/obce';
 import { VERZIA } from '../lib/verzia';
@@ -286,6 +287,7 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|hadaj-obec
       )}
       <main class="wrap" id="obsah" tabindex="-1">
         {!spolocna && fotoPas && <FotoPas kluc={fotoPas.kluc} popis={`${fotoPas.popis} – ${mesto.nazov}`} />}
+        {!spolocna && <KartyMesta slug={mesto.slug} plne={!!mesto.plne} kod={kodMesta} hrefy={MENU.map(([h]) => h)} />}
         <slot />
       </main>
     </div>
