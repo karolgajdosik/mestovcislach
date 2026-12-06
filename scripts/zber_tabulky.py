@@ -200,6 +200,15 @@ def main() -> int:
             na_import.append(p)
         stav.append(zaznam)
 
+    # súbory datasetov, ktoré sa podľa pravidiel už neimportujú (osobitný zber, na webe, vynechané),
+    # sa zmažú – inak by na webe zostala stará verzia bez filtrov (napr. osobné údaje dodávateľov)
+    for z in stav:
+        if z["stav"] != "katalog":
+            stary = CIEL / f"{z['id']}.json"
+            if stary.exists():
+                stary.unlink()
+                print(f"Odstránený súbor vylúčeného datasetu: {stary.name}")
+
     def bezpecne(p):
         try:
             return p["id"], importuj(p), None
