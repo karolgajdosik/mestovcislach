@@ -1,23 +1,20 @@
-api ok True workflowov 18 
-   crz.yml 2026-12-05T14:31:07Z OK
-   cyklo.yml 2026-12-05T21:03:36Z OK
-   diag.yml 2026-12-06T07:00:39Z OK
-   hospodarenie-obce.yml 2026-12-05T09:51:47Z OK
-   hranice.yml 2026-11-29T20:14:54Z OK
-   katalog.yml 2026-12-01T22:58:57Z OK
-   kontrola.yml 2026-12-06T00:09:47Z OK
-   mesta-temy.yml 2026-11-30T14:29:29Z OK
-   obce-doplnky.yml 2026-12-03T04:20:31Z OK
-   obce-klima.yml 2026-12-06T00:18:45Z OK
-   obce-pamiatky-body.yml 2026-11-29T20:09:19Z OK
-   obce-temy.yml 2026-12-02T02:10:59Z OK
-   odber.yml 2026-12-05T13:19:10Z OK
-   slovensko.yml 2026-11-30T15:27:04Z OK
-   statistiky.yml 2026-11-30T19:00:02Z OK
-   volby.yml 2026-12-05T11:47:08Z OK
-   vystavba.yml 2026-12-05T13:43:57Z OK
-   zber-dat.yml 2026-12-05T11:06:11Z OK
-desktop stav: Všetkých 14 posledných behov prebehlo úspešne. | behov vyplnených 14 | presah 0 | chyby []
-mobil stav: Všetkých 14 posledných behov prebehlo úspešne. | behov vyplnených 14 | presah 0 | chyby []
-overenie sync produkcia
-HOTOVO
+/bin/sh: 1: ffmpeg: not found
+porovnaj Senec a Pezinok škôlky → (200, {'akcia': 'porovnaj', 'rozumel': 'Porovnanie: Senec a Pezinok · materské školy', 'url': '/datove-studio/?o=508217&s=508179&u=ms&obl=5', 'text': 'porovnaj Senec a Pezinok škôlky'}, 1.5)
+ukáž mi ako sa žije v Krupine → (200, {'akcia': 'studio', 'rozumel': '3D model: Krupina', 'url': '/datove-studio/?o=518557', 'text': 'ukáž mi ako sa žije v Krupine'}, 1.0)
+kde v okrese Galanta je najmenej nezamestnaných → (200, {'akcia': 'rebricek', 'rozumel': 'Rebríček obcí v okrese Galanta · miera nezamestnanosti · od najnižšej hodnoty', 'url': '/datove-studio/?v=rebricek&u=nez&obl=2&z=vzostupne&o=503665', 'text': 'kde v okrese Galanta je najmenej nezamestnaných'}, 1.3)
+aké sú školy v Šali → (200, {'akcia': 'obec', 'rozumel': 'Stránka obce Šaľa (okres Šaľa) · školy', 'url': '/nitriansky-kraj/sala/sala#skoly', 'text': 'aké sú školy v Šali'}, 0.8)
+chcem si zahrať kvíz o Trnave → (200, {'akcia': 'kviz', 'rozumel': 'Kvíz: Trnava', 'url': '/trnava/kviz', 'text': 'chcem si zahrať kvíz o Trnave'}, 1.0)
+koľko obyvateľov má Martin → (200, {'akcia': 'otazka', 'rozumel': 'Otázka pre AI asistenta: „Koľko obyvateľov má Martin?“', 'otazka': 'Koľko obyvateľov má Martin?', 'text': 'koľko obyvateľov má Martin'}, 1.2)
+ktorá obec v Žilinskom kraji triedi najviac odpadu → (200, {'akcia': 'rebricek', 'rozumel': 'Rebríček obcí v kraji (Žilinský kraj) · vytriedený komunálny odpad · od najvyššej hodnoty', 'url': '/datove-studio/?v=rebricek&u=tri&obl=8&o=517402&r=kraj', 'text': 'ktorá obec v Žilinskom kraji triedi najviac odpadu'}, 1.6)
+susedia Pezinka na mape → (200, {'akcia': 'susedia', 'rozumel': 'Susedia na mape: Pezinok a okolité obce', 'url': '/datove-studio/?o=508179&v=susedia', 'text': 'susedia Pezinka na mape'}, 0.7)
+porovnaj Bratislavský a Košický kraj → (200, {'akcia': 'porovnaj', 'rozumel': 'Porovnanie: Bratislavský kraj a Košický kraj', 'url': '/datove-studio/?o=kraj%3ABratislavsk%C3%BD+kraj&s=kraj%3AKo%C5%A1ick%C3%BD+kraj', 'text': 'porovnaj Bratislavský a Košický kraj'}, 2.6)
+aké bude zajtra počasie v Nitre → (200, {'akcia': 'otazka', 'rozumel': 'Otázka pre AI asistenta: „aké bude zajtra počasie v Nitre?“', 'otazka': 'aké bude zajtra počasie v Nitre?', 'text': 'aké bude zajtra počasie v Nitre'}, 1.9)
+najteplejšie obce na Slovensku → (200, {'akcia': 'otazka', 'rozumel': 'Otázka pre AI asistenta: „najteplejšie obce na Slovensku“', 'otazka': 'najteplejšie obce na Slovensku', 'text': 'najteplejšie obce na Slovensku'}, 1.0)
+otvor hry → (200, {'akcia': 'stranka', 'rozumel': 'Stránka Hry', 'url': '/hry/', 'text': 'otvor hry'}, 1.7)
+kde je najviac lekární v okrese Poprad → (200, {'akcia': 'rebricek', 'rozumel': 'Rebríček obcí v okrese Poprad · lekárne · od najvyššej hodnoty', 'url': '/datove-studio/?v=rebricek&u=lekarne&obl=5&o=523381', 'text': 'kde je najviac lekární v okrese Poprad'}, 1.1)
+porovnaj Ružomberok s Liptovským Mikulášom podľa priemerného veku → (200, {'akcia': 'porovnaj', 'rozumel': 'Porovnanie: Ružomberok a Liptovský Mikuláš · priemerný vek', 'url': '/datove-studio/?o=510998&s=510262&u=vek&obl=0', 'text': 'porovnaj Ružomberok s Liptovským Mikulášom podľa priemerného veku'}, 1.1)
+Traceback (most recent call last):
+  File "/home/runner/work/mestovcislach/mestovcislach/diag_live.py", line 22, in <module>
+    print('HLAS', v, '→', post('/api/prepis', open('/tmp/b.wav', 'rb').read(), 'audio/wav'))
+                                              ~~~~^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/b.wav'
