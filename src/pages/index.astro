@@ -1,5 +1,6 @@
 ---
 // Úvod: výber mesta. Každé mesto má vlastné stránky pod /<mesto>/.
+import { poslednaAktualizacia } from '../lib/aktualizacia';
 import Base from '../layouts/Base.astro';
 import { webSite } from '../lib/seo';
 import { MESTA } from '../mesta';
@@ -37,7 +38,8 @@ const pas = KRAJSKE_KODY.map(([skr, kod]) => {
   const zmena = typeof pred === 'number' ? Math.round((o.pdu - pred) * 100) / 100 : null;
   return { skr, nazov: obceVsetky.find((x) => x.kod === kod)?.nazov ?? skr, v: o.pdu, zmena };
 }).filter(Boolean) as { skr: string; nazov: string; v: number; zmena: number | null }[];
-const aktualizovane = (() => { const d = new Date(zoznamObci?.aktualizovane ?? Date.now()); return isNaN(+d) ? '' : d.toLocaleDateString('sk-SK', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'Europe/Bratislava' }); })();
+// najnovšia aktualizácia akýchkoľvek údajov (nie len zoznamu obcí, ktorý sa mení raz za mesiac)
+const aktualizovane = (() => { const d = poslednaAktualizacia(); return isNaN(+d) ? '' : d.toLocaleDateString('sk-SK', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'Europe/Bratislava' }); })();
 const pripravujeme = MESTA.filter((m) => !m.aktivne);
 ---
 <Base title="mestovčíslach.sk – slovenské mestá v číslach" description="Otvorené dáta o slovenských mestách prehľadne a so zdrojmi: obyvatelia, voľby, peniaze, doprava, výstavba a živé údaje." jsonld={webSite()}>
