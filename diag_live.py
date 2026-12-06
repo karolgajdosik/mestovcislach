@@ -1,21 +1,19 @@
-# over produkciu po PR #29
+# over karty krajských miest (PR #30)
 import subprocess, sys
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'playwright'], check=True)
 subprocess.run([sys.executable, '-m', 'playwright', 'install', '--with-deps', 'chromium'], check=True, capture_output=True)
 from playwright.sync_api import sync_playwright
-W = 'https://mestovcislach.sk'
+W = sys.argv[1] if len(sys.argv) > 1 else 'https://karty-mesta.mestovcislach.pages.dev'
 with sync_playwright() as p:
     b = p.chromium.launch()
     for nazov, kw in (('desktop', dict(viewport={'width': 1366, 'height': 900})), ('mobil', dict(**p.devices['iPhone 13']))):
         ctx = b.new_context(**kw); pg = ctx.new_page(); chyby = []
         pg.on('pageerror', lambda e: chyby.append(str(e)[:120]))
-        for c in ['/trnavsky-kraj/galanta/cierny-brod/', '/banskobystricky-kraj/krupina/krupina/#skoly', '/kosicky-kraj/kosice-okolie/jasov/#k-peniaze', '/nitriansky-kraj/nitra/jelenec/#volby']:
-            pg.goto(W + c, wait_until='load', timeout=60000); pg.wait_for_timeout(2500)
-            akt = pg.eval_on_selector('.ob-karty [aria-selected=true]', 'b => b.textContent')
-            n = pg.eval_on_selector_all('.ob-karty [role=tab]', 'x => x.length')
-            vid = pg.eval_on_selector_all('main section.card[id], main .ob-dva[id]', 'xs => xs.filter(x => x.offsetParent !== null).length')
-            print(nazov, c, '| kariet', n, '| aktívna', akt, '| viditeľných sekcií', vid, '| 3D', pg.eval_on_selector('.ob-karty-3d', 'a => a.getAttribute("href")'), '| presah', pg.evaluate('document.documentElement.scrollWidth - innerWidth'))
+        for c in ['/trnava/', '/nitra/samosprava', '/zilina/zastupitelstvo', '/banska-bystrica/skoly', '/kosice/mestske-casti/', '/bratislava/financie', '/trencin/dane']:
+            pg.goto(W + c, wait_until='load', timeout=60000); pg.wait_for_timeout(1500)
+            akt = pg.eval_on_selector('.mesto-karty [aria-current]', 'a => a.textContent')
+            print(nazov, c, '| aktívna', akt, '| kariet', pg.eval_on_selector_all('.mesto-karty li', 'x => x.length'), '|', pg.eval_on_selector('.mesto-karty-3d', 'a => a.getAttribute("href")'), '| presah', pg.evaluate('document.documentElement.scrollWidth - innerWidth'))
         print(' chyby', chyby); ctx.close()
     b.close()
-print('overenie kariet na produkcii')
+print('overenie kariet miest')
 print('HOTOVO')
