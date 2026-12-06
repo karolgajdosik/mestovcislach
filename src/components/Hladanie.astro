@@ -1,6 +1,7 @@
 ---
 // Fulltextové vyhľadávanie v hlavičke: stránky, datasety, miesta, ulice, poslanci, firmy.
 // Index /data/hladanie.json a knižnica MiniSearch sa načítajú až pri prvom otvorení (alebo pri prejdení myšou).
+// Povely vlastnými slovami: mikrofón → /api/prepis (Whisper), veta → /api/povel (zámer) → „Rozumel som: …“ a potvrdenie.
 ---
 <button class="hl-tlacidlo" id="hladanie-otvor" type="button" aria-haspopup="dialog" aria-controls="hladanie-dialog" title="Hľadať (/)">
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
@@ -14,8 +15,12 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
       <input id="hladanie-vstup" type="search" placeholder="Napr. Romanova, tenis Petržalka, nehody, Augustinič…" autocomplete="off" spellcheck="false"
         role="combobox" aria-expanded="true" aria-controls="hladanie-vysledky" aria-autocomplete="list" />
+      <button type="button" class="hl-mic" id="hladanie-mic" aria-label="Povedať, čo hľadáte (hlasom)" aria-pressed="false" title="Povedať hlasom" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" /></svg>
+      </button>
       <button type="button" class="hladanie-zavri" id="hladanie-zavri" aria-label="Zavrieť vyhľadávanie">Esc</button>
     </div>
+    <div class="hl-hlas" id="hladanie-hlas" aria-live="polite" hidden></div>
     <div class="hladanie-vysledky" id="hladanie-vysledky" role="listbox" aria-label="Výsledky"></div>
     <p class="hl-pata"><span><kbd>↑</kbd><kbd>↓</kbd> výber</span><span><kbd>Enter</kbd> otvoriť</span><span><kbd>Esc</kbd> zavrieť</span></p>
   </div>
@@ -99,6 +104,8 @@
   ];
   const sekcia = (slovo: string) => (slovo.length < 3 ? null : SEKCIE.find(([k]) => k.some((x) => slovo.startsWith(x) || (slovo.length >= 4 && x.startsWith(slovo)))) ?? null);
 
+  const POVELOVE = /^(porovna|ukaz|zobraz|otvor|kde|ktor|najviac|najmenej|najvy|najni|rebric|kviz|sused|3d|model|chcem|ako sa)/;
+
   let vybrany = 0;
   let riadky: HTMLAnchorElement[] = [];
   const oznac = (i: number) => {
@@ -131,6 +138,11 @@
           if (obce.length) html += `<p class="hl-skupina">Priamo na sekciu</p>` + obce.map((p) => riadok(`${p.u}#${tema![1]}`, `<span translate="no">${esc(p.t)}</span> – ${esc(tema![2])}`, esc(p.s), 'Obce a mestá', i++)).join('');
         }
       }
+      // veta (aspoň 3 slová) → ponuka „Porozumieť vete“; pri povelových slovách alebo dlhšej vete ako prvá
+      const povelRiadok = slovaQ.length >= 3
+        ? `<p class="hl-skupina">Povel vlastnými slovami</p><a class="hl-riadok hl-povel-r" role="option" id="hladanie-r{I}" href="#" data-povel="1"><span class="hl-ikona" aria-hidden="true"></span><span class="hl-obsah"><span class="hl-nazov">Porozumieť vete: „${esc(q)}“</span><span class="hl-popis">zistí, čo chcete urobiť – porovnanie, rebríček, 3D model, sekcia obce – a spýta sa na potvrdenie</span></span></a>` : '';
+      const povelPrvy = povelRiadok && (slovaQ.length >= 4 || slovaQ.some((w) => POVELOVE.test(w)));
+      if (povelPrvy) { html = povelRiadok.replace('{I}', '0') + html.replace(/hladanie-r(\d+)/g, (_, n) => `hladanie-r${Number(n) + 1}`); i++; }
       let najdene = ms.search(q, { combineWith: 'AND' });
       if (!najdene.length) najdene = ms.search(q, { combineWith: 'OR' });
       const slova = norm(q).split(/[^a-z0-9]+/).filter(Boolean);
@@ -148,6 +160,7 @@
         html += `<p class="hl-skupina">${esc(g)}</p>` + sk.p.map((p) => riadok(odkaz(p), BEZ_PREKLADU.has(g) ? `<span translate="no">${zvyrazni(p.t, slova)}</span>` : zvyrazni(p.t, slova), popis(p), g, i++)).join('');
       }
       if (!najdene.length && !html) html += `<p class="hl-prazdne">Nič sme nenašli. Skúste iné slovo alebo sa opýtajte asistenta.</p>`;
+      if (povelRiadok && !povelPrvy) html += povelRiadok.replace('{I}', String(i++));
       html += `<p class="hl-skupina">Asistent</p><a class="hl-riadok hl-ai" role="option" id="hladanie-r${i++}" href="#" data-ai="1"><span class="hl-ikona" aria-hidden="true"></span><span class="hl-obsah"><span class="hl-nazov" translate="no">${esc(tr('AI asistent'))}: „${esc(q)}“</span><span class="hl-popis">odpovie z údajov webu a pridá odkazy</span></span></a>`;
     }
     vysl.innerHTML = html;
@@ -161,9 +174,10 @@
     vstup.select();
     hladaj();
   }
-  function zavri() { if (dialog.open) dialog.close(); }
+  function zavri() { nahravanie?.zrus(); stav(''); if (dialog.open) dialog.close(); }
 
   function prejdi(a: HTMLAnchorElement) {
+    if (a.dataset.povel) { porozumej(vstup.value.trim(), false); return; }
     if (a.dataset.ai) {
       const q = vstup.value.trim();
       zavri();
@@ -187,7 +201,114 @@
   dialog.addEventListener('click', (e) => { if (e.target === dialog) zavri(); });
   dialog.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); zavri(); } });
   let casovac: number;
-  vstup.addEventListener('input', () => { clearTimeout(casovac); casovac = window.setTimeout(hladaj, 60); });
+  vstup.addEventListener('input', () => { if (!nahravanie) stav(''); clearTimeout(casovac); casovac = window.setTimeout(hladaj, 60); });
+
+  // ---------- povely vlastnými slovami (hlas aj text) ----------
+  const mic = document.getElementById('hladanie-mic') as HTMLButtonElement;
+  const hlas = document.getElementById('hladanie-hlas')!;
+  type Povel = { akcia: string; rozumel: string; url?: string; otazka?: string; text: string };
+  let povel: Povel | null = null;
+  let nahravanie: { stop: () => void; zrus: () => void } | null = null;
+  mic.hidden = !(navigator.mediaDevices?.getUserMedia && 'MediaRecorder' in window && 'AudioContext' in window);
+  function stav(html: string) { hlas.innerHTML = html; hlas.hidden = !html; if (!html) povel = null; }
+  const chyba = (t: string) => stav(`<p class="hl-hlas-chyba">${esc(t)} <button type="button" class="hl-hlas-btn" data-hlas="zavri">Zavrieť</button></p>`);
+  // miesto pre „tu“ a „moja obec“: otvorená stránka obce, inak obec uložená hviezdičkou
+  function tuMiesto() {
+    const h = document.querySelector<HTMLElement>('.ob-hero[data-nazov]');
+    if (h) return `${h.dataset.nazov} (${h.dataset.okres ?? ''})`;
+    try { const m = JSON.parse(localStorage.getItem('moja-obec') || 'null'); return typeof m?.n === 'string' ? m.n : ''; } catch { return ''; }
+  }
+
+  async function porozumej(text: string, hlasom: boolean) {
+    if (text.length < 3) return;
+    stav(`<p class="hl-hlas-stav"><span class="hl-bodky" aria-hidden="true"></span>Rozumiem vete…</p>`);
+    try {
+      const r = await fetch('/api/povel', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, tu: tuMiesto() }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.rozumel) throw new Error(d.chyba || 'Vete sa nepodarilo porozumieť.');
+      if (!dialog.open) return;
+      povel = d as Povel;
+      const ok = povel.akcia === 'otazka' ? 'Opýtať sa asistenta' : 'Áno, otvoriť';
+      stav(`<div class="hl-povel">${hlasom ? `<p class="hl-povel-p">Počul som: „${esc(text)}“</p>` : ''}<p class="hl-povel-k">Rozumel som</p><p class="hl-povel-t">${esc(povel.rozumel)}</p>`
+        + `<div class="hl-povel-b"><button type="button" class="hl-hlas-btn hl-hlavne" data-hlas="ok">${ok}</button><button type="button" class="hl-hlas-btn" data-hlas="text">Nie, hľadať ako text</button>`
+        + (povel.akcia !== 'otazka' ? `<button type="button" class="hl-hlas-btn" data-hlas="ai">Opýtať sa asistenta</button>` : '') + `</div></div>`);
+      hlas.querySelector<HTMLButtonElement>('[data-hlas="ok"]')?.focus();
+    } catch (e) { chyba((e as Error).message); }
+  }
+
+  // 16 kHz mono WAV – Whisper ho prečíta vždy (MediaRecorder dáva podľa prehliadača webm, ogg alebo mp4)
+  async function naWav(a: AudioBuffer): Promise<Blob> {
+    const sr = 16000, off = new OfflineAudioContext(1, Math.max(1, Math.ceil(a.duration * sr)), sr);
+    const z = off.createBufferSource(); z.buffer = a; z.connect(off.destination); z.start();
+    const d = (await off.startRendering()).getChannelData(0);
+    const v = new DataView(new ArrayBuffer(44 + d.length * 2));
+    const w = (o: number, t: string) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + d.length * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, d.length * 2, true);
+    for (let i = 0; i < d.length; i++) { const x = Math.max(-1, Math.min(1, d[i])); v.setInt16(44 + i * 2, x < 0 ? x * 0x8000 : x * 0x7fff, true); }
+    return new Blob([v], { type: 'audio/wav' });
+  }
+
+  async function nahraj() {
+    if (nahravanie) { nahravanie.stop(); return; }
+    let stream: MediaStream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } }); }
+    catch { chyba('Mikrofón nie je povolený. Povoľte ho v nastaveniach prehliadača alebo vetu napíšte.'); return; }
+    const rec = new MediaRecorder(stream), casti: Blob[] = [];
+    const ac = new AudioContext(), an = ac.createAnalyser();
+    an.fftSize = 1024; ac.createMediaStreamSource(stream).connect(an);
+    const buf = new Float32Array(an.fftSize), zaciatok = performance.now();
+    let hovoril = false, posledne = zaciatok, raf = 0, zrusene = false;
+    const koniec = () => { cancelAnimationFrame(raf); if (rec.state !== 'inactive') rec.stop(); };
+    nahravanie = { stop: koniec, zrus: () => { zrusene = true; koniec(); } };
+    mic.setAttribute('aria-pressed', 'true');
+    stav(`<p class="hl-hlas-stav"><span class="hl-vlna" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Počúvam… napr. „porovnaj Senec a Pezinok škôlky“ <button type="button" class="hl-hlas-btn" data-hlas="stop">Hotovo</button></p>`);
+    const vlna = hlas.querySelector<HTMLElement>('.hl-vlna')!;
+    // koniec po 1,5 s ticha, najviac 15 s; bez reči do 7 s sa nahrávanie zruší
+    const slucka = () => {
+      an.getFloatTimeDomainData(buf);
+      let s = 0; for (const x of buf) s += x * x;
+      const rms = Math.sqrt(s / buf.length), t = performance.now();
+      vlna.style.setProperty('--h', Math.min(1, rms * 14).toFixed(2));
+      if (rms > 0.02) { hovoril = true; posledne = t; }
+      if ((hovoril && t - posledne > 1500) || t - zaciatok > 15000 || (!hovoril && t - zaciatok > 7000)) { koniec(); return; }
+      raf = requestAnimationFrame(slucka);
+    };
+    rec.ondataavailable = (e) => { if (e.data.size) casti.push(e.data); };
+    rec.onstop = async () => {
+      stream.getTracks().forEach((t) => t.stop());
+      nahravanie = null; mic.setAttribute('aria-pressed', 'false');
+      if (zrusene) { ac.close(); return; }
+      if (!hovoril) { ac.close(); chyba('Nič som nepočul. Skúste to znova bližšie k mikrofónu.'); return; }
+      stav(`<p class="hl-hlas-stav"><span class="hl-bodky" aria-hidden="true"></span>Prepisujem reč…</p>`);
+      try {
+        const audio = await ac.decodeAudioData(await new Blob(casti, { type: rec.mimeType }).arrayBuffer());
+        ac.close();
+        const r = await fetch('/api/prepis', { method: 'POST', headers: { 'Content-Type': 'audio/wav' }, body: await naWav(audio) });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || !d.text) throw new Error(d.chyba || 'Prepis reči sa nepodaril.');
+        if (!dialog.open) return;
+        vstup.value = d.text;
+        hladaj();
+        await porozumej(d.text, true);
+      } catch (e) { chyba((e as Error).message); }
+    };
+    rec.start();
+    raf = requestAnimationFrame(slucka);
+  }
+  mic.addEventListener('click', nahraj);
+  hlas.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-hlas]');
+    if (!b) return;
+    const a = b.dataset.hlas, p = povel;
+    if (a === 'stop') nahravanie?.stop();
+    else if (a === 'zavri' || a === 'text') { stav(''); vstup.focus(); }
+    else if ((a === 'ok' || a === 'ai') && p) {
+      zavri();
+      if (a === 'ai' || p.akcia === 'otazka') window.dispatchEvent(new CustomEvent('asistent:otazka', { detail: a === 'ai' ? p.text : (p.otazka ?? p.text) }));
+      else if (p.url) location.href = p.url;
+    }
+  });
   vstup.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); oznac(Math.min(vybrany + 1, riadky.length - 1)); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); oznac(Math.max(vybrany - 1, 0)); }
@@ -261,6 +382,33 @@
   .hl-riadok[data-g='Poslanci'] .hl-ikona { background: #1f6fd1; }
   .hl-riadok[data-g='Mestské časti'] .hl-ikona { border-radius: 2px; transform: rotate(45deg); background: var(--text); }
   .hl-ai .hl-ikona { background: linear-gradient(135deg, var(--accent), #1f6fd1); }
+  /* povely: mikrofón, stav nahrávania a potvrdenie „Rozumel som“ */
+  .hl-mic { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--text); cursor: pointer; }
+  .hl-mic svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .hl-mic:hover { border-color: var(--accent); color: var(--accent); }
+  .hl-mic:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .hl-mic[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #fff; animation: hl-pulz 1.2s ease-in-out infinite; }
+  @keyframes hl-pulz { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 25%, transparent); } }
+  .hl-hlas { padding: 12px 16px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--accent) 5%, var(--card)); }
+  .hl-hlas p { margin: 0; }
+  .hl-hlas-stav, .hl-hlas-chyba { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 0.95rem; }
+  .hl-hlas-chyba { color: var(--text); }
+  .hl-hlas-btn { min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--text); font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+  .hl-hlas-btn:hover { border-color: var(--accent); }
+  .hl-hlas-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .hl-hlas-btn.hl-hlavne { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .hl-vlna { display: inline-flex; align-items: center; gap: 3px; height: 22px; --h: 0; }
+  .hl-vlna i { width: 4px; border-radius: 2px; background: var(--accent); height: calc(5px + var(--h) * 17px); transition: height 80ms linear; }
+  .hl-vlna i:nth-child(2n) { height: calc(5px + var(--h) * 11px); }
+  .hl-bodky { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--accent); animation: hl-toc 0.8s linear infinite; }
+  @keyframes hl-toc { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .hl-mic[aria-pressed='true'], .hl-bodky { animation: none; } }
+  .hl-povel { display: grid; gap: 4px; }
+  .hl-povel-p { font-size: 0.85rem; color: var(--muted); }
+  .hl-povel-k { font: 600 0.7rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--data); }
+  .hl-povel-t { font-size: 1.1rem; font-weight: 700; line-height: 1.35; }
+  .hl-povel-b { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .hl-povel-r .hl-ikona { border-radius: 2px; background: var(--data); }
   .hl-pata { display: flex; gap: 16px; margin: 0; padding: 10px 16px; border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--muted); }
   .hl-pata kbd { margin-right: 3px; }
   @media (max-width: 600px) { .hl-pata { display: none; } }
