@@ -346,7 +346,7 @@ const blok = (id: string) => obsah.find((x) => x.id === id);
 ---
 <Base title={`${o.nazov} – ${mesto ? 'mesto' : 'obec'} v číslach (okres ${o.okres}) – mestovcislach.sk`} description={popis} og={`/og/obec/${o.kod}.png`} jsonld={jsonld}
   drobceky={[[o.kraj, `/${o.kraj_slug}`], [`Okres ${o.okres}`, `/${o.kraj_slug}/${o.okres_slug}`], [o.nazov, `/${o.kraj_slug}/${o.okres_slug}/${o.slug}`]]}>
-  <section class={`hero ob-hero${obr?.foto ? ' s-fotkou' : ''}`} data-nazov={o.nazov} data-url={`/${o.kraj_slug}/${o.okres_slug}/${o.slug}`} data-okres={`okres ${o.okres}`} data-kraj={o.kraj} data-poloha={o.poloha ? JSON.stringify(o.poloha) : undefined}>
+  <section class={`hero ob-hero${obr?.foto ? ' s-fotkou' : ''}`} data-nazov={o.nazov} data-url={`/${o.kraj_slug}/${o.okres_slug}/${o.slug}`} data-okres={`okres ${o.okres}`} data-kraj={o.kraj} data-kod={o.kod} data-poloha={o.poloha ? JSON.stringify(o.poloha) : undefined}>
     <div class="ob-hero-text">
       <p class="ob-cesta"><a href="/">Slovensko</a> › <a href={`/${o.kraj_slug}`}>{o.kraj}</a> › <a href={`/${o.kraj_slug}/${o.okres_slug}`}>okres {o.okres}</a></p>
       <h1 translate="no" class={obr?.erb ? 'ob-s-erbom' : ''}>{obr?.erb && <img class="ob-erb" src={obr.erb.u} alt={`Erb ${mesto ? 'mesta' : 'obce'} ${o.nazov}`} width="56" height="64" loading="eager" decoding="async" />}{o.nazov}</h1>
@@ -959,8 +959,9 @@ const blok = (id: string) => obsah.find((x) => x.id === id);
 
 <script>
   import { pocasie } from '../../../../scripts/zive';
-  import { zbalovanie, obsahStranky, ulozPoslednu, mojaObec, tlac, odkazySekcii, stiahnutieDat } from '../../../../scripts/stranka-obce';
+  import { zbalovanie, obsahStranky, kartyObce, ulozPoslednu, mojaObec, tlac, odkazySekcii, stiahnutieDat } from '../../../../scripts/stranka-obce';
   zbalovanie();
+  kartyObce();
   obsahStranky();
   mojaObec();
   tlac();
