@@ -153,7 +153,7 @@ AKCIE:
 - porovnaj: porovnať dve miesta (2 položky v "miesta"), voliteľne podľa ukazovateľa.
 - studio: ukázať miesto ako 3D model v Dátovom štúdiu („ako sa žije v…“, „ukáž v 3D“, „model“).
 - susedia: obec a jej susedné obce na mape.
-- rebricek: rebríček obcí podľa ukazovateľa; "miesta" = okres („okres Galanta“) alebo kraj („Nitriansky kraj“), inak prázdne; "poradie" najviac/najmenej.
+- rebricek: rebríček obcí podľa ukazovateľa („najteplejšie“, „najväčšie“, „kde je najviac…“); "miesta" = okres („okres Galanta“) alebo kraj („Nitriansky kraj“), pre celé Slovensko prázdne; "poradie" najviac/najmenej.
 - kviz: kvíz o obci alebo hry.
 - stranka: všeobecná stránka webu; "stranka" je jedno z: hry, mapa, rebricky, o-datach, studio, sutaz, suboj, hadaj-obec, stav-dat, uvod.
 - otazka: všetko ostatné – otázka na konkrétny údaj, vysvetlenie, počasie dnes, „koľko…“, „prečo…“. Do "otazka" daj otázku celou vetou.
@@ -171,6 +171,7 @@ PRÍKLADY:
 „kde v okrese Galanta je najmenej nezamestnaných“ → {"akcia":"rebricek","miesta":["okres Galanta"],"ukazovatel":"nez","poradie":"najmenej"}
 „aké sú školy v Šali“ → {"akcia":"obec","miesta":["Šaľa"],"sekcia":"skoly"}
 „chcem si zahrať kvíz o Trnave“ → {"akcia":"kviz","miesta":["Trnava"]}
+„najteplejšie obce na Slovensku“ → {"akcia":"rebricek","miesta":[],"ukazovatel":"tep","poradie":"najviac"}
 „koľko obyvateľov má Martin“ → {"akcia":"otazka","otazka":"Koľko obyvateľov má Martin?"}
 
 UKAZOVATELE (kľúč=názov):
