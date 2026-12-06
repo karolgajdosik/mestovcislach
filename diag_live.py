@@ -1,9 +1,9 @@
-# over náhľad vetvy karty-obce (PR #29)
+# over produkciu po PR #29
 import subprocess, sys
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'playwright'], check=True)
 subprocess.run([sys.executable, '-m', 'playwright', 'install', '--with-deps', 'chromium'], check=True, capture_output=True)
 from playwright.sync_api import sync_playwright
-W = 'https://karty-obce.mestovcislach.pages.dev'
+W = 'https://mestovcislach.sk'
 with sync_playwright() as p:
     b = p.chromium.launch()
     for nazov, kw in (('desktop', dict(viewport={'width': 1366, 'height': 900})), ('mobil', dict(**p.devices['iPhone 13']))):
@@ -17,5 +17,5 @@ with sync_playwright() as p:
             print(nazov, c, '| kariet', n, '| aktívna', akt, '| viditeľných sekcií', vid, '| 3D', pg.eval_on_selector('.ob-karty-3d', 'a => a.getAttribute("href")'), '| presah', pg.evaluate('document.documentElement.scrollWidth - innerWidth'))
         print(' chyby', chyby); ctx.close()
     b.close()
-print('overenie kariet')
+print('overenie kariet na produkcii')
 print('HOTOVO')
