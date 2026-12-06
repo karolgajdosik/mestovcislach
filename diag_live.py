@@ -1,9 +1,9 @@
-# over karty krajských miest (PR #30)
+# over karty krajských miest na produkcii po PR #30
 import subprocess, sys
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'playwright'], check=True)
 subprocess.run([sys.executable, '-m', 'playwright', 'install', '--with-deps', 'chromium'], check=True, capture_output=True)
 from playwright.sync_api import sync_playwright
-W = sys.argv[1] if len(sys.argv) > 1 else 'https://karty-mesta.mestovcislach.pages.dev'
+W = 'https://mestovcislach.sk'
 with sync_playwright() as p:
     b = p.chromium.launch()
     for nazov, kw in (('desktop', dict(viewport={'width': 1366, 'height': 900})), ('mobil', dict(**p.devices['iPhone 13']))):
@@ -15,5 +15,5 @@ with sync_playwright() as p:
             print(nazov, c, '| aktívna', akt, '| kariet', pg.eval_on_selector_all('.mesto-karty li', 'x => x.length'), '|', pg.eval_on_selector('.mesto-karty-3d', 'a => a.getAttribute("href")'), '| presah', pg.evaluate('document.documentElement.scrollWidth - innerWidth'))
         print(' chyby', chyby); ctx.close()
     b.close()
-print('overenie kariet miest')
+print('overenie kariet miest na produkcii')
 print('HOTOVO')
