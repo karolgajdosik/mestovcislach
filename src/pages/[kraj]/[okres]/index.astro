@@ -67,6 +67,7 @@ if (nro) skratka.push('Patrí medzi najmenej rozvinuté okresy Slovenska');
     <p class="ob-cesta"><a href="/">Slovensko</a> › <a href={`/${o.kraj_slug}`}>{o.kraj}</a></p>
     <h1>Okres {o.nazov}</h1>
     <p class="lead">{o.obci} {o.obci === 1 ? 'obec' : o.obci < 5 ? 'obce' : 'obcí'} – počet obyvateľov, vývoj za 10 rokov, starostovia a účasť v komunálnych voľbách 2026.</p>
+    <p class="ob-studio"><a href={`/datove-studio/?o=${encodeURIComponent(`okres:${o.nazov}`)}`}>Okres ako 3D mesto z čísel</a><a href={`/datove-studio/?o=${encodeURIComponent(`okres:${o.nazov}`)}&v=rebricek`}>Rebríček obcí okresu</a><a href={`/datove-studio/?o=${encodeURIComponent(`okres:${o.nazov}`)}&v=susedia`}>Susedné okresy</a></p>
   </section>
 
   <ul class="ob-cisla">

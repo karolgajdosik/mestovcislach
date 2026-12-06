@@ -11,7 +11,7 @@ import { maZivot } from '../lib/temy';
 import FotoPas from '../components/FotoPas.astro';
 import Rozcestnik from '../components/Rozcestnik.astro';
 import { fotoPreStranku } from '../lib/fotky';
-import { obceSKvizom } from '../lib/obce';
+import { obceSKvizom, zoznam } from '../lib/obce';
 import { VERZIA } from '../lib/verzia';
 // Písma dizajnu „Dátový radar“ – hostené u nás (žiadne Google Fonts, GDPR); stiahne sa len potrebná sada znakov
 import '@fontsource-variable/space-grotesk/wght.css';
@@ -73,13 +73,13 @@ const NASTROJE: [string, string, string][] = ['kviz', 'stvrte', 'dane', 'skoly',
 const NOVE_MENU = NOVE.filter((x) => x[3]).map(([h, n, i]) => [`/${mesto.slug}/${h}`, n, i] as [string, string, string]);
 // Skupiny v bočnom a mobilnom menu mesta (položky v poradí MENU, skupina podľa poslednej časti adresy)
 const SKUPINY: [string, string[]][] = [
-  ['', ['', '#teraz', 'mapa', 'adresa']],
+  ['', ['', '#teraz', 'mapa', 'adresa', 'studio']],
   ['Ľudia a život', ['obyvatelia', '#obyvatelia', 'mestske-casti', '#praca', 'zivot', 'vybavenost', 'prostredie', 'bezpecnost', 'skoly', 'stvrte', 'pribeh']],
   ['Doprava', ['doprava', 'odchody', 'dosah']],
   ['Samospráva', ['volby', 'zastupitelstvo', 'samosprava', 'financie', 'dane', '#stavby', 'vystavba', 'novinky', 'kalendar', 'katalog']],
   ['Hry', ['kviz']],
 ];
-const kluc = (href: string) => href.replace(`/${mesto.slug}`, '').replace(/^\//, '');
+const kluc = (href: string) => (href.startsWith('/datove-studio') ? 'studio' : href.replace(`/${mesto.slug}`, '').replace(/^\//, ''));
 const skupinyMenu = (pol: [string, string, string][]) => {
   const out = SKUPINY.map(([n, k]) => ({ n, pol: pol.filter(([h]) => k.includes(kluc(h))) }));
   const zvysok = pol.filter(([h]) => !SKUPINY.some(([, k]) => k.includes(kluc(h))));
@@ -95,10 +95,23 @@ const rieka: any = (mesto as any).rieka_id;
 const IKONA = Object.fromEntries(MENU_MESTA.map(([h, , i]) => [h, i]));
 const obecKviz = (() => { const m = Astro.url.pathname.match(/^\/([a-z-]+-kraj)\/([a-z0-9-]+)\/([a-z0-9-]+)/); return m && obceSKvizom().has(`/${m[1]}/${m[2]}/${m[3]}`) ? `/${m[1]}/${m[2]}/${m[3]}/kviz` : null; })();
 const PIN = '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>';
+// Ikony a sezónne odkazy (reorganizácia webu 12/2026: porovnania sú v Dátovom štúdiu, hry na /hry/, ostatné na /o-datach/)
+const STUDIO_IK = '<path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/>';
+const HRY_IK = '<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4M15.5 11.5h.01M17.5 13.5h.01"/>';
+const DATA_IK = '<ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/>';
+const teraz = new Date();
+const stranaMiesta = /^\/[a-z-]+-kraj(\/|$)/.test(Astro.url.pathname);
+const SEZONNE: [string, string, string][] = [
+  ...(teraz < new Date('2027-01-01') ? [['/volby-2026', 'Voľby 2026 v číslach', IKONA['volby']] as [string, string, string]] : []),
+  ...(teraz < new Date('2027-04-01') ? [['/rozpocty-2027', 'Rozpočty miest 2027', IKONA['financie']] as [string, string, string]] : []),
+];
+// kód krajského mesta pre odkaz do Dátového štúdia (?o=<kód>)
+const kodMesta = zoznam().find((o) => o.nazov === mesto.nazov && o.url.endsWith(`/${mesto.slug}`))?.kod;
+const STUDIO_MESTA: [string, string, string] = [`/datove-studio/${kodMesta ? `?o=${kodMesta}` : ''}`, 'V 3D štúdiu', STUDIO_IK];
 const MENU: [string, string, string][] = spolocna
-  ? [...MESTA.filter((x) => x.aktivne).map((x) => [`/${x.slug}`, x.nazov, PIN] as [string, string, string]), ['/porovnanie', 'Porovnanie miest', IKONA['katalog']], ['/porovnaj', 'Porovnaj dve mestá', IKONA['mestske-casti']], ['/volby-2026', 'Voľby 2026 v číslach', IKONA['volby']], ['/rozpocty-2027', 'Rozpočty miest 2027', IKONA['financie']], ['/sutaz', 'Súťaž miest', '<path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/>'], ['/suboj', 'Súboj miest', '<path d="M5 19 19 5M15 5h4v4M9 19H5v-4M19 19 13.5 13.5M5 5l5.5 5.5"/>'], ['/dodavatelia', 'Sledovať dodávateľa', '<path d="M4 20.5V9l8-5 8 5v11.5M9 20.5v-6h6v6"/>']]
+  ? [...MESTA.filter((x) => x.aktivne).map((x) => [`/${x.slug}`, x.nazov, PIN] as [string, string, string]), ...SEZONNE, ['/o-datach/', 'O dátach', DATA_IK]]
   : mesto.plne
-  ? [...MENU_MESTA.slice(0, -1).map(([h, n, i]) => [`/${mesto.slug}${h ? `/${h}` : ''}`, n, i] as [string, string, string]), ...NOVE_MENU, [`/${mesto.slug}/katalog`, 'Katalóg dát', MENU_MESTA.at(-1)![2]]]
+  ? [...MENU_MESTA.slice(0, -1).map(([h, n, i]) => [`/${mesto.slug}${h ? `/${h}` : ''}`, n, i] as [string, string, string]), ...NOVE_MENU, STUDIO_MESTA, [`/${mesto.slug}/katalog`, 'Katalóg dát', MENU_MESTA.at(-1)![2]]]
   : [
       [`/${mesto.slug}`, 'Prehľad', IKONA['']],
       [`/${mesto.slug}#teraz`, 'Teraz', IKONA['prostredie']],
@@ -112,6 +125,7 @@ const MENU: [string, string, string][] = spolocna
       [`/${mesto.slug}/adresa`, 'Moja adresa', IKONA['adresa']],
       ...((mesto as any).katalog ? [[`/${mesto.slug}/katalog`, 'Katalóg dát', IKONA['katalog']] as [string, string, string]] : []),
       ...NOVE_MENU,
+      STUDIO_MESTA,
       ['/porovnanie', 'Porovnanie', IKONA['mestske-casti']],
     ];
 const OG = ['mestske-casti', 'vystavba', 'upozornenia', 'mapa', 'obyvatelia', 'volby', 'financie', 'doprava', 'vybavenost', 'prostredie', 'bezpecnost', 'katalog'];
@@ -145,7 +159,7 @@ const uzkeBocne = /\/mapa\/?$/.test(Astro.url.pathname);
 // Dolná lišta: „Mestá“ svieti na úvode, na stránkach miest, krajov, okresov a obcí – nie v kvíze, štúdiu,
 // videozóne ani na servisných stránkach (súkromie, prístupnosť…)
 const cesta = Astro.url.pathname;
-const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|hadaj-obec|videozona|sukromie|pristupnost|stav-dat|offline|vlozit|404)(\/|$)/.test(cesta);
+const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|hadaj-obec|videozona|sukromie|pristupnost|stav-dat|offline|vlozit|404|hry|o-datach|sutaz|suboj)(\/|$)/.test(cesta);
 ---
 <!doctype html>
 <html lang="sk" data-mesto={mesto.slug} data-verzia={VERZIA}>
@@ -190,9 +204,9 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|hadaj-obec
 
         <div class="hlava-stred">
           <Hladanie />
-          <a class="hlava-kviz" href={`/${mesto.slug}/kviz`} data-spolocna={spolocna ? '1' : undefined} aria-current={Astro.url.pathname.startsWith(`/${mesto.slug}/kviz`) ? 'page' : undefined}>
-            <svg viewBox="0 0 24 24" aria-hidden="true" set:html={NOVE.find((x) => x[0] === 'kviz')![2]} />
-            <span>Kvíz{spolocna ? '' : <span class="hk-mesto"> o meste</span>}</span>
+          <a class="hlava-kviz" href="/hry/" aria-current={/^\/(hry|sutaz|suboj|hadaj-obec)(\/|$)|\/kviz\/?$/.test(Astro.url.pathname) ? 'page' : undefined}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" set:html={HRY_IK} />
+            <span>Hry</span>
           </a>
           <a class="hlava-video" href="/videozona/" title="Videozóna – videá a 3D prelety obcí" aria-label="Videozóna" aria-current={Astro.url.pathname.startsWith('/videozona') ? 'page' : undefined}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="13.5" height="13" rx="2.5"/><path d="m16.5 10 4.5-2.5v9L16.5 14"/></svg>
@@ -250,7 +264,7 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|hadaj-obec
       </div>
     </div>}
     <div class={`telo${uzkeBocne ? ' uzke' : ''}`}>
-      {spolocna && <aside class="bocne" aria-label="Rozcestník"><Rozcestnik rezim="bocne" nastroje={NASTROJE} /></aside>}
+      {spolocna && <aside class="bocne" aria-label="Rozcestník"><Rozcestnik rezim="bocne" nastroje={NASTROJE} miesto={stranaMiesta} /></aside>}
       {!spolocna && (
         <nav class="bocne" aria-label={`Sekcie – ${mesto.nazov}`}>
           <p class="bocne-mesto" translate="no">{mesto.nazov}</p>
@@ -281,7 +295,7 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|hadaj-obec
         Kód je otvorený na <a href="https://github.com/karolgajdosik/mestovcislach">GitHube</a>. Všetky datasety mesta a čo s nimi robíme: <a href="/bratislava/katalog">Katalóg dát</a>.
         Živá lišta: počasie <a href="https://open-meteo.com">Open-Meteo</a> (CC BY 4.0), výstrahy, ovzdušie a Dunaj <a href="https://www.shmu.sk">SHMÚ</a>, cesty hlavné mesto SR Bratislava.
       </p>
-      <p class="foot-odkazy">{!spolocna && <><a href={`/${mesto.slug}/upozornenia`}>Upozornenia</a> · </>}<a href="/porovnanie">Porovnanie miest</a> · <a href="/datove-studio/">Dátové štúdio</a> · <a href="/videozona/">Videozóna</a> · <a href="/rebricky/">Rebríčky obcí</a> · <a href="/mapa-obci/">Mapa obcí</a> · <a href="/stav-dat/">Stav dát</a> · <a href="/sukromie">Ochrana súkromia</a> · <a href="/pristupnost">Prístupnosť</a> · Bez cookies a sledovania · <!--email_off--><a href="mailto:info@mestovcislach.sk">info@mestovcislach.sk</a><!--/email_off--></p>
+      <p class="foot-odkazy">{!spolocna && <><a href={`/${mesto.slug}/upozornenia`}>Upozornenia</a> · </>}<a href="/datove-studio/">Dátové štúdio</a> · <a href="/hry/">Hry</a> · <a href="/o-datach/">O dátach</a> · <a href="/sukromie">Ochrana súkromia</a> · <a href="/pristupnost">Prístupnosť</a> · Bez cookies a sledovania · <!--email_off--><a href="mailto:info@mestovcislach.sk">info@mestovcislach.sk</a><!--/email_off--></p>
     </footer>
     <Asistent mesto={spolocna ? undefined : mesto} />
     {/* Mobil a tablet (do 1099 px): dolná lišta + celoobrazovkové menu namiesto posúvacieho pásu */}
@@ -289,7 +303,7 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|hadaj-obec
     <nav class="dolna-lista" aria-label="Rýchla navigácia">
       {([
         ['/', 'Mestá', PIN, mestaAktivne, false],
-        [obecKviz ?? `/${mesto.slug}/kviz`, 'Kvíz', NOVE.find((x) => x[0] === 'kviz')![2], /\/kviz\/?$/.test(Astro.url.pathname), spolocna && !obecKviz],
+        ['/hry/', 'Hry', HRY_IK, /^\/(hry|sutaz|suboj|hadaj-obec)(\/|$)|\/kviz\/?$/.test(Astro.url.pathname), false],
         ['/datove-studio/', 'Štúdio', '<path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/>', Astro.url.pathname.startsWith('/datove-studio'), false],
         ['/videozona/', 'Videozóna', '<rect x="3" y="5.5" width="13.5" height="13" rx="2.5"/><path d="m16.5 10 4.5-2.5v9L16.5 14"/>', Astro.url.pathname.startsWith('/videozona'), false],
       ] as [string, string, string, boolean, boolean][]).map(([href, text, ikona, akt, posl]) => (
@@ -314,13 +328,13 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|hadaj-obec
           </ul>
         </>))
       )}
-      {spolocna ? <Rozcestnik rezim="menu" nastroje={NASTROJE} /> : (
+      {spolocna ? <Rozcestnik rezim="menu" nastroje={NASTROJE} miesto={stranaMiesta} /> : (
         <>
           <p class="mp-nadpis">Iné mesto</p>
           <ul class="mp-mesta">
             {MESTA.filter((x) => x.aktivne).map((x) => <li><a href={`/${x.slug}`} aria-current={x.slug === mesto.slug ? 'true' : undefined} translate="no">{x.nazov}</a></li>)}
           </ul>
-          <p class="mp-dalsie"><a href="/porovnanie">Porovnanie miest</a> · <a href={`/${mesto.slug}/upozornenia`}>Upozornenia</a> · <a href="/sukromie">Ochrana súkromia</a></p>
+          <p class="mp-dalsie"><a href="/hry/">Hry</a> · <a href="/o-datach/">O dátach</a> · <a href={`/${mesto.slug}/upozornenia`}>Upozornenia</a> · <a href="/sukromie">Ochrana súkromia</a></p>
         </>
       )}
     </dialog>

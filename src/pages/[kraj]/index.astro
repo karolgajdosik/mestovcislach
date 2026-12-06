@@ -32,6 +32,7 @@ const krajske = najvacsie.find((o) => webMesta(o.nazov));
     <p class="ob-cesta"><a href="/">Slovensko</a></p>
     <h1>{k.nazov}</h1>
     <p class="lead">Všetky obce a mestá kraja – počet obyvateľov, sčítanie 2021 a komunálne voľby 2026.{krajske && <> Najviac údajov má krajské mesto <a href={webMesta(krajske.nazov)!} translate="no">{krajske.nazov}</a>.</>}</p>
+    <p class="ob-studio"><a href={`/datove-studio/?o=${encodeURIComponent(`kraj:${k.nazov}`)}`}>Kraj ako 3D mesto z čísel</a><a href={`/datove-studio/?o=${encodeURIComponent(`kraj:${k.nazov}`)}&v=susedia`}>Kraje na mape</a></p>
   </section>
 
   <ul class="ob-cisla">

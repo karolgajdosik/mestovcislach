@@ -246,3 +246,9 @@ main .ob-hero h1 { font-size: clamp(2.6rem, 7vw, 5rem); line-height: .95; letter
 .ob-tab th button { font-weight: 500; }
 .ob-skratka { border-left: 0 !important; background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 12%, var(--card)) 0%, var(--card) 70%) !important; border-color: color-mix(in srgb, var(--accent) 30%, var(--line)) !important; }
 .ob-bary .pruh i { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 45%, transparent), var(--accent)); border-radius: inherit; }
+/* odkazy do Dátového štúdia (reorganizácia 12/2026): obec, okres, kraj */
+.ob-akcia.ob-3d { border-color: color-mix(in srgb, var(--data) 55%, var(--line)); color: var(--data); }
+.ob-studio { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.ob-studio a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font-size: .86rem; font-weight: 600; text-decoration: none; }
+.ob-studio a:first-child { border-color: color-mix(in srgb, var(--data) 55%, var(--line)); color: var(--data); }
+.ob-studio a:hover { border-color: var(--accent); }

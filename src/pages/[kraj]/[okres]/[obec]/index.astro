@@ -359,7 +359,7 @@ const blok = (id: string) => obsah.find((x) => x.id === id);
         {ukz.nez != null && <li class={medianSR('nez') != null ? (ukz.nez! <= medianSR('nez')! ? 'ob-lepsie' : 'ob-horsie') : undefined}><b>{des(ukz.nez!)} %</b><span>nezamestnanosť{medianSR('nez') != null && <small>SR medián {des(medianSR('nez')!)} %</small>}</span></li>}
       </ul>
       {(wk?.[0] || uz || obr?.partneri) && <p class="pozn ob-hero-info">{[wk?.[0] ? `Prvá písomná zmienka ${wk[0]}` : null, uz && wk?.[1] ? `rozloha ${des(uz.ha / 100, uz.ha < 1000 ? 2 : 1)} km²` : null, hustota != null ? `${fmt(Math.round(hustota))} obyvateľov na km²` : null].filter(Boolean).join(' · ')}{obr?.partneri ? <><br />Partnerské obce a mestá: <span translate="no">{obr.partneri.join(', ')}</span></> : ''}</p>}
-      <p class="ob-akcie"><button type="button" class="ob-akcia ob-moja" aria-pressed="false">☆ Moja obec</button><a class="ob-akcia" href={`/porovnaj-obce/?a=${o.kod}`}>Porovnať s inou obcou</a><button type="button" class="ob-akcia ob-tlac">Vytlačiť / PDF</button><PoslatZnamemu text={`${o.nazov} v číslach`} />{maKviz && <a class="ob-kviz" href={`${u}/kviz`}>Kvíz: poznáte {o.nazov}?</a>}</p>
+      <p class="ob-akcie"><button type="button" class="ob-akcia ob-moja" aria-pressed="false">☆ Moja obec</button><a class="ob-akcia ob-3d" href={`/datove-studio/?o=${o.kod}`}>3D model a porovnanie</a><a class="ob-akcia" href={`/datove-studio/?o=${o.kod}&v=susedia`}>Susedia na mape</a><button type="button" class="ob-akcia ob-tlac">Vytlačiť / PDF</button><PoslatZnamemu text={`${o.nazov} v číslach`} />{maKviz && <a class="ob-kviz" href={`${u}/kviz`}>Kvíz: poznáte {o.nazov}?</a>}</p>
     </div>
     {obr?.foto && (
       <figure class="ob-hero-foto">
