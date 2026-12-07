@@ -1,327 +1,46 @@
 {
- "cas": "2026-12-07 06:44 UTC",
- "stranky": [
-  {
-   "url": "/",
-   "js": [],
-   "konzola": [],
-   "zlyhane": [],
-   "csp": [],
-   "obrazky": [],
-   "http": 200,
-   "title": "mestovčíslach.sk – slovenské mestá v číslach"
-  },
-  {
-   "url": "/bratislava/",
-   "js": [],
-   "konzola": [],
-   "zlyhane": [],
-   "csp": [],
-   "obrazky": [],
-   "http": 200,
-   "title": "Bratislava v číslach – mestovcislach.sk"
-  },
-  {
-   "url": "/kosice/",
-   "js": [],
-   "konzola": [],
-   "zlyhane": [],
-   "csp": [],
-   "obrazky": [],
-   "http": 200,
-   "title": "Košice v číslach – mestovcislach.sk"
-  },
-  {
-   "url": "/presov/",
-   "js": [],
-   "konzola": [],
-   "zlyhane": [],
-   "csp": [],
-   "obrazky": [],
-   "http": 200,
-   "title": "Prešov v číslach – mestovcislach.sk"
-  },
-  {
-   "url": "/zilina/",
-   "js": [],
-   "konzola": [],
-   "zlyhane": [],
-   "csp": [],
-   "obrazky": [],
-   "http": 200,
-   "title": "Žilina v číslach – mestovcislach.sk"
-  },
-  {
-   "url": "/banska-bystrica/",
-   "js": [],
-   "konzola": [],
-   "zlyhane": [],
-   "csp": [],
-   "obrazky": [],
-   "http": 200,
-   "title": "Banská Bystrica v číslach – mestovcislach.sk"
-  },
-  {
-   "url": "/nitra/",
-   "js": [],
-   "konzola": [],
-   "zlyhane": [],
-   "csp": [],
-   "obrazky": [],
-   "http": 200,
-   "title": "Nitra v číslach – mestovcislach.sk"
-  },
-  {
-   "url": "/trnava/",
-   "js": [],
-   "konzola": [],
-   "zlyhane": [],
-   "csp": [],
-   "obrazky": [],
-   "http": 200,
-   "title": "Trnava v číslach – mestovcislach.sk"
-  },
-  {
-   "url": "/trencin/",
-   "js": [],
-   "konzola": [],
-   "zlyhane": [],
-   "csp": [],
-   "obrazky": [],
-   "http": 200,
-   "title": "Trenčín v číslach – mestovcislach.sk"
-  },
-  {
-   "url": "/banskobystricky-kraj/banska-stiavnica/stiavnicke-bane",
-   "js": [],
-   "konzola": [],
-   "zlyhane": [],
-   "csp": [],
-   "obrazky": [],
-   "http": 200,
-   "title": "Štiavnické Bane – obec v číslach (okres Banská Štiavnica)"
-  },
-  {
-   "url": "/banskobystricky-kraj/rimavska-sobota/nova-basta",
-   "js": [],
-   "konzola": [],
-   "zlyhane": [],
-   "csp": [],
-   "obrazky": [],
-   "http": 200,
-   "title": "Nová Bašta – obec v číslach (okres Rimavská Sobota)"
-  },
-  {
-   "url": "/zilinsky-kraj/martin/trebostovo",
-   "js": [],
-   "konzola": [],
-   "zlyhane": [],
-   "csp": [],
-   "obrazky": [],
-   "http": 200,
-   "title": "Trebostovo – obec v číslach (okres Martin) – mestovcislach.sk"
-  },
-  {
-   "url": "/kosicky-kraj/trebisov/velka-trna",
-   "js": [],
-   "konzola": [],
-   "zlyhane": [],
-   "csp": [],
-   "obrazky": [],
-   "http": 200,
-   "title": "Veľká Tŕňa – obec v číslach (okres Trebišov) – mestovcislach.sk"
-  },
-  {
-   "url": "/presovsky-kraj/presov/kojatice",
-   "js": [],
-   "konzola": [],
-   "zlyhane": [],
-   "csp": [],
-   "obrazky": [],
-   "http": 200,
-   "title": "Kojatice – obec v číslach (okres Prešov) – mestovcislach.sk"
-  },
-  {
-   "url": "/presovsky-kraj/bardejov/poliakovce",
-   "js": [],
-   "konzola": [],
-   "zlyhane": [],
-   "csp": [],
-   "obrazky": [],
-   "http": 200,
-   "title": "Poliakovce – obec v číslach (okres Bardejov) – mestovcislach.sk"
-  },
-  {
-   "url": "/presovsky-kraj/snina/kolbasov",
-   "js": [],
-   "konzola": [],
-   "zlyhane": [],
-   "csp": [],
-   "obrazky": [],
-   "http": 200,
-   "title": "Kolbasov – obec v číslach (okres Snina) – mestovcislach.sk"
-  },
-  {
-   "url": "/presov",
-   "js": [],
-   "konzola": [],
-   "zlyhane": [],
-   "csp": [],
-   "obrazky": [],
-   "http": 200,
-   "title": "Prešov v číslach – mestovcislach.sk"
-  },
-  {
-   "url": "/nitriansky-kraj/komarno/chotin",
-   "js": [],
-   "konzola": [],
-   "zlyhane": [],
-   "csp": [],
-   "obrazky": [],
-   "http": 200,
-   "title": "Chotín – obec v číslach (okres Komárno) – mestovcislach.sk"
-  },
-  {
-   "url": "/presovsky-kraj/bardejov/komarov",
-   "js": [],
-   "konzola": [],
-   "zlyhane": [],
-   "csp": [],
-   "obrazky": [],
-   "http": 200,
-   "title": "Komárov – obec v číslach (okres Bardejov) – mestovcislach.sk"
-  },
-  {
-   "url": "/kosice/mestske-casti/tahanovce/",
-   "js": [],
-   "konzola": [],
-   "zlyhane": [],
-   "csp": [],
-   "obrazky": [],
-   "http": 200,
-   "title": "Ťahanovce (Košice) – mestská časť v číslach – mestovcislach.sk"
-  },
-  {
-   "url": "/bratislava/mestske-casti/nove-mesto/",
-   "js": [],
-   "konzola": [],
-   "zlyhane": [],
-   "csp": [],
-   "obrazky": [],
-   "http": 200,
-   "title": "Nové Mesto – mestská časť Bratislavy – mestovcislach.sk"
-  },
-  {
-   "url": "/kosice/mestske-casti/myslava/",
-   "js": [],
-   "konzola": [],
-   "zlyhane": [],
-   "csp": [],
-   "obrazky": [],
-   "http": 200,
-   "title": "Myslava (Košice) – mestská časť v číslach – mestovcislach.sk"
-  },
-  {
-   "url": "/videozona/",
-   "js": [],
-   "konzola": [],
-   "zlyhane": [],
-   "csp": [],
-   "obrazky": [],
-   "http": 200,
-   "title": "Videozóna – videá a 3D prelety obcí a miest – mestovcislach.sk"
-  },
-  {
-   "url": "/mapa-obci/",
-   "js": [],
-   "konzola": [],
-   "zlyhane": [],
-   "csp": [],
-   "obrazky": [],
-   "http": 200,
-   "title": "Mapa obcí Slovenska podľa ukazovateľa – mestovcislach.sk"
-  },
-  {
-   "url": "/rebricky/",
-   "js": [],
-   "konzola": [],
-   "zlyhane": [],
-   "csp": [],
-   "obrazky": [],
-   "http": 200,
-   "title": "Rebríčky obcí Slovenska – mestovcislach.sk"
-  },
-  {
-   "url": "/stav-dat/",
-   "js": [],
-   "konzola": [],
-   "zlyhane": [],
-   "csp": [],
-   "obrazky": [],
-   "http": 200,
-   "title": "Stav dát – kedy sa čo aktualizovalo – mestovcislach.sk"
-  }
- ],
+ "cas": "2026-12-07 06:49 UTC",
+ "stranky": [],
  "videozona": {
   "js": [],
   "konzola": [],
-  "zlyhane": [],
-  "kroky": [
-   "návrhy: 1"
+  "zlyhane": [
+   "fetch https://tiles.openfreemap.org/planet/20261122_124456_pt/11/1132/708.pbf net::ERR_ABORTED",
+   "fetch https://tiles.openfreemap.org/planet/20261122_124456_pt/11/1132/707.pbf net::ERR_ABORTED",
+   "fetch https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1132/708.png net::ERR_ABORTED",
+   "fetch https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1132/707.png net::ERR_ABORTED",
+   "fetch https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/566/354.png net::ERR_ABORTED",
+   "fetch https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/566/353.png net::ERR_ABORTED",
+   "fetch https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4525/2830.png net::ERR_ABORTED",
+   "fetch https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4526/2830.png net::ERR_ABORTED",
+   "fetch https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4524/2830.png net::ERR_ABORTED",
+   "fetch https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4527/2830.png net::ERR_ABORTED",
+   "fetch https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4528/2832.png net::ERR_ABORTED",
+   "fetch https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9052/5662.png net::ERR_ABORTED",
+   "fetch https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4527/2831.png net::ERR_ABORTED",
+   "fetch https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1132/708.png net::ERR_ABORTED",
+   "fetch https://tiles.openfreemap.org/planet/20261122_124456_pt/14/9052/5663.pbf net::ERR_ABORTED",
+   "fetch https://tiles.openfreemap.org/planet/20261122_124456_pt/14/9052/5662.pbf net::ERR_ABORTED",
+   "fetch https://tiles.openfreemap.org/planet/20261122_124456_pt/13/4527/2831.pbf net::ERR_ABORTED",
+   "fetch https://tiles.openfreemap.org/planet/20261122_124456_pt/14/9051/5664.pbf net::ERR_ABORTED",
+   "fetch https://tiles.openfreemap.org/planet/20261122_124456_pt/14/9051/5664.pbf net::ERR_ABORTED",
+   "fetch https://tiles.openfreemap.org/planet/20261122_124456_pt/14/9051/5664.pbf net::ERR_ABORTED",
+   "fetch https://tiles.openfreemap.org/planet/20261122_124456_pt/14/9051/5664.pbf net::ERR_ABORTED",
+   "fetch https://tiles.openfreemap.org/planet/20261122_124456_pt/14/9052/5663.pbf net::ERR_ABORTED"
   ],
-  "chyba": "Page.wait_for_function: EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' https://static.cloudflareinsights.com\".\n\n    at eval (<anonymous>)\n    at predicate (eval at evalu"
+  "kroky": [
+   "návrhy: 1",
+   "obec načítaná: Banská Štiavnica – video a 3D prelet – Videozóna – mestovcislach.sk",
+   "video spustené",
+   "prelet: canvas=1, titulok=9 124 obyvateľov",
+   "dátové mesto: Prehliadka: Vzdelanie a spoločnosť, canvas=1"
+  ],
+  "csp": []
  },
  "odkazy": {
-  "skontrolovane": 296,
-  "najdene": 296,
+  "skontrolovane": 0,
+  "najdene": 0,
   "nefunkcne": []
  },
- "rychlost": {
-  "uvod": {
-   "url": "/",
-   "merania": [
-    {
-     "ttfb": 131,
-     "dcl": 499,
-     "load": 511,
-     "lcp": 372,
-     "poziadavky": 31,
-     "kb": 495,
-     "celkom_s": 0.51
-    },
-    {
-     "ttfb": 132,
-     "dcl": 553,
-     "load": 627,
-     "lcp": 340,
-     "poziadavky": 31,
-     "kb": 495,
-     "celkom_s": 0.63
-    }
-   ]
-  },
-  "obec": {
-   "url": "/banskobystricky-kraj/banska-stiavnica/stiavnicke-bane",
-   "merania": [
-    {
-     "ttfb": 178,
-     "dcl": 646,
-     "load": 651,
-     "lcp": 352,
-     "poziadavky": 37,
-     "kb": 247,
-     "celkom_s": 0.65
-    },
-    {
-     "ttfb": 180,
-     "dcl": 691,
-     "load": 697,
-     "lcp": 456,
-     "poziadavky": 37,
-     "kb": 247,
-     "celkom_s": 0.7
-    }
-   ]
-  }
- }
+ "rychlost": {}
 }
