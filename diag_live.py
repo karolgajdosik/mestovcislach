@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 B = 'https://mestovcislach.sk'
 UA_POZN = 'mestovcislach.sk-kontrola (github.com/karolgajdosik/mestovcislach)'
 OUT = 'diag/'
-IBA_VZ = True  # opakovanie len videozóny
+IBA_VZ = False  # True = opakovať len videozónu
 vysl = {'cas': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'stranky': [], 'videozona': {}, 'odkazy': {}, 'rychlost': {}}
 
 def get(u, metoda='GET'):
