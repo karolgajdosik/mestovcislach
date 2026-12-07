@@ -1,4 +1,43 @@
-HLAS porovnaj Senec a Pezinok → (200, {'text': 'Porovnaj Senec a Pezinok.'}, 1.1)
-HLAS ukáž mi Krupinu v trojde → (200, {'text': 'Ukáž mi Krupinu v 3D.'}, 3.5)
-mic v HTML: True
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+/ 200 js 0 kons 0 csp 0 img 0 req 0 
+/bratislava/ 200 js 0 kons 0 csp 0 img 0 req 0 
+/kosice/ 200 js 0 kons 0 csp 0 img 0 req 0 
+/presov/ 200 js 0 kons 0 csp 0 img 0 req 0 
+/zilina/ 200 js 0 kons 0 csp 0 img 0 req 0 
+/banska-bystrica/ 200 js 0 kons 0 csp 0 img 0 req 0 
+/nitra/ 200 js 0 kons 0 csp 0 img 0 req 0 
+/trnava/ 200 js 0 kons 0 csp 0 img 0 req 0 
+/trencin/ 200 js 0 kons 0 csp 0 img 0 req 0 
+/banskobystricky-kraj/banska-stiavnica/stiavnicke-bane 200 js 0 kons 0 csp 0 img 0 req 0 
+/banskobystricky-kraj/rimavska-sobota/nova-basta 200 js 0 kons 0 csp 0 img 0 req 0 
+/zilinsky-kraj/martin/trebostovo 200 js 0 kons 0 csp 0 img 0 req 0 
+/kosicky-kraj/trebisov/velka-trna 200 js 0 kons 0 csp 0 img 0 req 0 
+/presovsky-kraj/presov/kojatice 200 js 0 kons 0 csp 0 img 0 req 0 
+/presovsky-kraj/bardejov/poliakovce 200 js 0 kons 0 csp 0 img 0 req 0 
+/presovsky-kraj/snina/kolbasov 200 js 0 kons 0 csp 0 img 0 req 0 
+/presov 200 js 0 kons 0 csp 0 img 0 req 0 
+/nitriansky-kraj/komarno/chotin 200 js 0 kons 0 csp 0 img 0 req 0 
+/presovsky-kraj/bardejov/komarov 200 js 0 kons 0 csp 0 img 0 req 0 
+/kosice/mestske-casti/tahanovce/ 200 js 0 kons 0 csp 0 img 0 req 0 
+/bratislava/mestske-casti/nove-mesto/ 200 js 0 kons 0 csp 0 img 0 req 0 
+/kosice/mestske-casti/myslava/ 200 js 0 kons 0 csp 0 img 0 req 0 
+/videozona/ 200 js 0 kons 0 csp 0 img 0 req 0 
+/mapa-obci/ 200 js 0 kons 0 csp 0 img 0 req 0 
+/rebricky/ 200 js 0 kons 0 csp 0 img 0 req 0 
+/stav-dat/ 200 js 0 kons 0 csp 0 img 0 req 0 
+VIDEOZONA {"js": [], "konzola": [], "zlyhane": [], "kroky": ["návrhy: 1"], "chyba": "Page.wait_for_function: EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' https://static.cloudflareinsights.com\".\n\n    at eval (<anonymous>)\n    at predicate (eval at evalu"}
+ODKAZY 296 z 296 zlych 0 []
+RYCHLOST {"uvod": {"url": "/", "merania": [{"ttfb": 131, "dcl": 499, "load": 511, "lcp": 372, "poziadavky": 31, "kb": 495, "celkom_s": 0.51}, {"ttfb": 132, "dcl": 553, "load": 627, "lcp": 340, "poziadavky": 31, "kb": 495, "celkom_s": 0.63}]}, "obec": {"url": "/banskobystricky-kraj/banska-stiavnica/stiavnicke-bane", "merania": [{"ttfb": 178, "dcl": 646, "load": 651, "lcp": 352, "poziadavky": 37, "kb": 247, "celkom_s": 0.65}, {"ttfb": 180, "dcl": 691, "load": 697, "lcp": 456, "poziadavky": 37, "kb": 247, "celkom_s": 0.7}]}}
 HOTOVO
