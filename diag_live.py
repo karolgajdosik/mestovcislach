@@ -9,6 +9,7 @@ from playwright.sync_api import sync_playwright
 B = 'https://mestovcislach.sk'
 UA_POZN = 'mestovcislach.sk-kontrola (github.com/karolgajdosik/mestovcislach)'
 OUT = 'diag/'
+IBA_VZ = True  # opakovanie len videozóny
 vysl = {'cas': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'stranky': [], 'videozona': {}, 'odkazy': {}, 'rychlost': {}}
 
 def get(u, metoda='GET'):
@@ -65,7 +66,7 @@ with sync_playwright() as pw:
     br = pw.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'])
     ctx = br.new_context(viewport={'width': 1366, 'height': 900}, locale='sk-SK')
     odkazy = {}
-    for c in STRANKY:
+    for c in (STRANKY if not IBA_VZ else []):
         z = skontroluj(ctx, c, odkazy)
         vysl['stranky'].append(z)
         print(c, z.get('http'), 'js', len(z['js']), 'kons', len(z['konzola']), 'csp', len(z['csp']), 'img', len(z['obrazky']), 'req', len(z['zlyhane']), z.get('chyba', ''), flush=True)
@@ -81,7 +82,10 @@ with sync_playwright() as pw:
         p.wait_for_selector('#vz-navrhy li[data-i]', timeout=20000)
         v['kroky'].append('návrhy: ' + str(p.locator('#vz-navrhy li[data-i]').count()))
         p.click('#vz-navrhy li[data-i] >> nth=0')
-        p.wait_for_function("document.querySelector('#video .pv-mriezka')?.children.length>0 && !document.querySelector('#video').hidden", timeout=30000)
+        for _ in range(60):
+            if p.evaluate("document.querySelector('#video .pv-mriezka')?.children.length>0 && !document.querySelector('#video').hidden"): break
+            p.wait_for_timeout(500)
+        else: raise RuntimeError('obec sa vo videozóne nenačítala: ' + p.inner_text('#vz-stav')[:120])
         v['kroky'].append('obec načítaná: ' + p.title()[:80])
         if p.locator('#video .pv-hraj').count():
             p.locator('#video .pv-hraj').first.click(); p.wait_for_timeout(8000)
@@ -111,7 +115,7 @@ with sync_playwright() as pw:
     ctx.close()
 
     # 4. Rýchlosť na mobile (390×844), studená cache, 2 merania
-    for nazov, cesta in [('uvod', '/'), ('obec', vzorka_obci[0])]:
+    for nazov, cesta in ([] if IBA_VZ else [('uvod', '/'), ('obec', vzorka_obci[0])]):
         merania = []
         for i in range(2):
             ctx = br.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True, device_scale_factor=3, locale='sk-SK')
