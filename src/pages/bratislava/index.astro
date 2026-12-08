@@ -1,4 +1,5 @@
 ---
+import RozcestnikMesta from '../../components/RozcestnikMesta.astro';
 import Base from '../../layouts/Base.astro';
 import PozriObec from '../../components/PozriObec.astro';
 import { videoObce } from '../../lib/video-data';
@@ -53,6 +54,7 @@ const vid = videoObce('582000', '/bratislava', 'hlavné mesto v číslach');
   <section class="hero hero-pod">
     <p class="lead">Otvorené dáta o meste a jeho 17 mestských častiach, na jednom mieste a so zdrojmi.</p>
   </section>
+  <RozcestnikMesta />
 
   {!mesto ? (
     <div class="card empty">
