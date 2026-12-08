@@ -1,0 +1,61 @@
+---
+// Kde ste v meste (náhľady navigácie 12/2026): „Trnava › Život a bývanie › Školy“ a pod tým ostatné stránky tej istej témy.
+// Nahrádza ľavý panel a karty tém. Variant B pridáva „Všetko o meste“ (rozcestník na úvodnej stránke mesta).
+import { temyMesta, aktivnaTema, NAVIGACIA, type Polozka } from '../lib/temy-mesta';
+interface Props { slug: string; nazov: string; menu: Polozka[] }
+const { slug, nazov, menu } = Astro.props as Props;
+const cesta = Astro.url.pathname.replace(/\/$/, '');
+const temy = temyMesta(menu, slug);
+const akt = aktivnaTema(temy, cesta, slug);
+const prehlad = cesta === `/${slug}`;
+const jeAktivna = (href: string) => { const h = href.replace(/\/$/, ''); return !h.includes('#') && (cesta === h || (h !== `/${slug}` && cesta.startsWith(h + '/'))); };
+const stranka = akt.pol.find(([h]) => jeAktivna(h));
+---
+{!(NAVIGACIA === 'B' && prehlad) && (
+  <nav class="cesta-mesta" aria-label={`${nazov} – kde ste`}>
+    <p class="cm-cesta">
+      <a href={`/${slug}`} translate="no">{nazov}</a>
+      {!prehlad && <><span aria-hidden="true">›</span><span>{akt.n}</span></>}
+      {stranka && !prehlad && stranka[1] !== akt.n && <><span aria-hidden="true">›</span><span aria-current="page">{stranka[1]}</span></>}
+      {NAVIGACIA === 'B' && <a class="cm-vsetko" href={`/${slug}/#vsetko`}>Všetko o meste</a>}
+      {NAVIGACIA === 'A' && <button type="button" class="cm-vsetko cm-len-pc" data-otvor-vsetko aria-controls="vsetko-mesto">Všetky stránky mesta</button>}
+    </p>
+    {akt.pol.length > 1 && (
+      <ul class="cm-susedne" aria-label={`${akt.n} – ďalšie stránky`}>
+        {akt.pol.map(([href, text, ikona]) => (
+          <li><a href={href} aria-current={jeAktivna(href) ? 'page' : undefined}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ikona} />{text}</a></li>
+        ))}
+      </ul>
+    )}
+  </nav>
+)}
+
+<style>
+  .cesta-mesta { margin: 14px 0 16px; }
+  .cm-cesta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 0.88rem; color: var(--muted); }
+  .cm-cesta a { color: var(--text); font-weight: 700; text-decoration: none; }
+  .cm-cesta a:hover { color: var(--accent); }
+  .cm-cesta [aria-current] { color: var(--text); font-weight: 600; }
+  .cm-cesta .cm-vsetko { margin-left: auto; display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.86rem; }
+  .cm-cesta .cm-vsetko::before { content: ''; width: 12px; height: 12px; margin-right: 8px; background: currentColor; -webkit-mask: linear-gradient(currentColor 0 0) 0 0/5px 5px no-repeat, linear-gradient(currentColor 0 0) 7px 0/5px 5px no-repeat, linear-gradient(currentColor 0 0) 0 7px/5px 5px no-repeat, linear-gradient(currentColor 0 0) 7px 7px/5px 5px no-repeat; mask: linear-gradient(#000 0 0) 0 0/5px 5px no-repeat, linear-gradient(#000 0 0) 7px 0/5px 5px no-repeat, linear-gradient(#000 0 0) 0 7px/5px 5px no-repeat, linear-gradient(#000 0 0) 7px 7px/5px 5px no-repeat; }
+  .cm-cesta .cm-vsetko:hover { border-color: var(--accent); }
+  button.cm-vsetko { background: none; color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }
+  .cm-len-pc { display: none !important; }
+  @media (min-width: 1100px) { .cm-len-pc { display: inline-flex !important; } }
+  .cm-susedne { display: flex; gap: 6px; list-style: none; margin: 0; padding: 2px 0 4px; overflow-x: auto; scrollbar-width: none; }
+  .cm-susedne::-webkit-scrollbar { display: none; }
+  .cm-susedne a { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-size: 0.86rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .cm-susedne a svg { width: 16px; height: 16px; flex-shrink: 0; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .cm-susedne a:hover { border-color: var(--accent); }
+  .cm-susedne a[aria-current] { background: var(--text); border-color: var(--text); color: var(--card); }
+  .cm-susedne a[aria-current] svg { stroke: var(--card); }
+  @media (min-width: 1100px) { .cm-susedne { flex-wrap: wrap; overflow: visible; } }
+  @media print { .cesta-mesta { display: none; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.cm-susedne').forEach((n) => {
+    const a = n.querySelector<HTMLElement>('[aria-current]');
+    if (a && a.offsetLeft + a.offsetWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - 16;
+  });
+</script>

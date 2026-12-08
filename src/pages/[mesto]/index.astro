@@ -1,6 +1,7 @@
 ---
 // Prehľad krajského mesta z celoštátnych zdrojov (data/mesta/<slug>.json, scripts/zber_mesta.py).
 // Bratislava má vlastné, podrobnejšie stránky v src/pages/bratislava/.
+import RozcestnikMesta from '../../components/RozcestnikMesta.astro';
 import fs from 'node:fs';
 import PozriObec from '../../components/PozriObec.astro';
 import { videoObce } from '../../lib/video-data';
@@ -101,6 +102,7 @@ const vid = kodMesta ? videoObce(kodMesta, `/${m.slug}`, 'mesto v číslach') : 
   <section class="hero hero-pod">
     <p class="lead">Údaje z celoštátnych zdrojov – Štatistického úradu, volieb, úradov práce a Enviroportálu. {maMapu(m.slug) ? <> Na <a href={`/${m.slug}/mapa`}>mape mesta</a> nájdete lekárne, školy, zastávky, ihriská či úrady.</> : ''}{maZivot(m.slug) ? <> Školy, vlaky, kriminalitu, ovzdušie a kultúru nájdete v časti <a href={`/${m.slug}/zivot`}>Život v meste</a>.</> : ''}{maSamospravu(m.slug) ? <> Zmluvy, faktúry a hlasovania poslancov sú na stránke <a href={`/${m.slug}/samosprava`}>Samospráva</a>.</> : ''} Podrobnejšie mestské dáta (rozpočet, doprava) pribudnú podľa toho, čo mesto zverejňuje.</p>
   </section>
+  <RozcestnikMesta />
 
   <div class="kpis">
     <div class="card kpi"><p class="label">Obyvatelia {posl}</p><p class="value">{fmt(roky[posl])}</p><p class="delta">{znam(ja.zmena10)} za 10 rokov · {poradie('obyvatelia')} krajských miest</p></div>

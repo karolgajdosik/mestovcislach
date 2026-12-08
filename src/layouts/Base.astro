@@ -10,7 +10,8 @@ import { maMapu, maSamospravu } from '../lib/mapa';
 import { maZivot } from '../lib/temy';
 import FotoPas from '../components/FotoPas.astro';
 import Rozcestnik from '../components/Rozcestnik.astro';
-import KartyMesta from '../components/KartyMesta.astro';
+import CestaMesta from '../components/CestaMesta.astro';
+import { temyMesta, POPIS, klucStranky, NAVIGACIA } from '../lib/temy-mesta';
 import { zbery, vsetkyZdroje } from '../lib/synchronizacia';
 import { poslednaAktualizacia } from '../lib/aktualizacia';
 import { fotoPreStranku } from '../lib/fotky';
@@ -73,21 +74,6 @@ const NOVE: [string, string, string, boolean][] = [
   ['kviz', 'Kvíz', '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.8v.2"/>', true],
 ];
 const NOVE_MENU = NOVE.filter((x) => x[3]).map(([h, n, i]) => [`/${mesto.slug}/${h}`, n, i] as [string, string, string]);
-// Skupiny v bočnom a mobilnom menu mesta (položky v poradí MENU, skupina podľa poslednej časti adresy)
-const SKUPINY: [string, string[]][] = [
-  ['', ['', '#teraz', 'mapa', 'adresa', 'studio']],
-  ['Ľudia a život', ['obyvatelia', '#obyvatelia', 'mestske-casti', '#praca', 'zivot', 'vybavenost', 'prostredie', 'bezpecnost', 'skoly', 'stvrte', 'pribeh']],
-  ['Doprava', ['doprava', 'odchody', 'dosah']],
-  ['Samospráva', ['volby', 'zastupitelstvo', 'samosprava', 'financie', 'dane', '#stavby', 'vystavba', 'novinky', 'kalendar', 'katalog']],
-  ['Hry', ['kviz']],
-];
-const kluc = (href: string) => (href.startsWith('/datove-studio') ? 'studio' : href.replace(`/${mesto.slug}`, '').replace(/^\//, ''));
-const skupinyMenu = (pol: [string, string, string][]) => {
-  const out = SKUPINY.map(([n, k]) => ({ n, pol: pol.filter(([h]) => k.includes(kluc(h))) }));
-  const zvysok = pol.filter(([h]) => !SKUPINY.some(([, k]) => k.includes(kluc(h))));
-  if (zvysok.length) out.push({ n: 'Ďalšie', pol: zvysok });
-  return out.filter((s) => s.pol.length);
-};
 const spolocna = jeSpolocna(Astro.url.pathname.replace(/\/$/, '') || '/');
 const zivaLista = !spolocna;
 const ba = mesto.slug === 'bratislava';
@@ -131,6 +117,9 @@ const MENU: [string, string, string][] = spolocna
       STUDIO_MESTA,
       ['/porovnanie', 'Porovnanie', IKONA['mestske-casti']],
     ];
+// menu mesta v 6 témach ako na stránke obce (src/lib/temy-mesta.ts) – panel „Všetko o meste“, mobilné menu, rozcestník
+const TEMY_MENU = spolocna ? [] : temyMesta(MENU, mesto.slug);
+if (!spolocna) (Astro.locals as any).navMesta = { slug: mesto.slug, nazov: mesto.nazov, kod: kodMesta, menu: MENU };
 const OG = ['mestske-casti', 'vystavba', 'upozornenia', 'mapa', 'obyvatelia', 'volby', 'financie', 'doprava', 'vybavenost', 'prostredie', 'bezpecnost', 'katalog'];
 const casti = Astro.url.pathname.split('/').filter(Boolean);
 const sekcia = (casti[0] === mesto.slug ? casti[1] : casti[0]) ?? '';
@@ -246,13 +235,33 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|hadaj-obec
       </nav>
       <nav class="mesta-pas" aria-label="Mestá">
         <div class="mp-obsah">
-          {MESTA.filter((x) => x.aktivne).map((x) => (
-            <a href={`/${x.slug}`} aria-current={!spolocna && x.slug === mesto.slug ? 'true' : undefined} translate="no">{x.nazov.includes(' ') ? <><span class="mp-dlhe">{x.nazov}</span><span class="mp-kratke" aria-hidden="true">{x.nazov.replace(/^(\S)\S*\s/, '$1. ')}</span></> : x.nazov}</a>
-          ))}
+          {MESTA.filter((x) => x.aktivne).map((x) => (<>
+            <a href={`/${x.slug}`} aria-current={!spolocna && x.slug === mesto.slug ? 'true' : undefined} class={NAVIGACIA === 'A' && !spolocna && x.slug === mesto.slug ? 'mp-akt-odkaz' : undefined} translate="no">{x.nazov.includes(' ') ? <><span class="mp-dlhe">{x.nazov}</span><span class="mp-kratke" aria-hidden="true">{x.nazov.replace(/^(\S)\S*\s/, '$1. ')}</span></> : x.nazov}</a>
+            {NAVIGACIA === 'A' && !spolocna && x.slug === mesto.slug && <button type="button" class="mp-mesto" aria-expanded="false" aria-controls="vsetko-mesto" aria-current="true" translate="no">{x.nazov}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>}
+          </>))}
           <span class="mp-oddel" aria-hidden="true"></span>
           <a href="/porovnanie" aria-current={Astro.url.pathname.startsWith('/porovnanie') ? 'page' : undefined}>Porovnanie miest</a>
         </div>
       </nav>
+      {NAVIGACIA === 'A' && !spolocna && (
+        <div class="vsetko-mesto" id="vsetko-mesto" hidden>
+          <div class="vm-obsah">
+            <p class="vm-hlava"><span>Všetko o meste <strong translate="no">{mesto.nazov}</strong></span><a href={kodMesta ? `/datove-studio/?o=${kodMesta}` : '/datove-studio/'}>Celé mesto v 3D →</a></p>
+            <div class="vm-stlpce">
+              {TEMY_MENU.map((t) => (
+                <div class="vm-tema">
+                  <p class="vm-nadpis">{t.n}</p>
+                  <ul>
+                    {t.pol.map(([href, text, ikona]) => (
+                      <li><a href={href}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ikona} /><span><b>{text}</b><small>{POPIS[klucStranky(href, mesto.slug)] ?? ''}</small></span></a></li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </header>
     <div class="preklad-pruh" id="preklad-pruh" translate="no" hidden><div class="wrap"><span class="pp-text"></span> <button type="button" lang="sk">Slovenská verzia</button></div></div>
     {zivaLista && <div class="zive" role="region" aria-label={`Živé údaje – ${mesto.nazov}`} data-mesto={mesto.slug} data-stred={JSON.stringify(mesto.stred)} data-rieka={rieka ?? ''}>
@@ -267,29 +276,10 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|hadaj-obec
       </div>
     </div>}
     {/* spoločné stránky (úvod, obce, štúdio, hry…) nemajú ľavý panel – navigácia je v hornej lište a v päte */}
-    <div class={`telo${uzkeBocne ? ' uzke' : ''}${spolocna ? ' bez-bocneho' : ''}`}>
-      {!spolocna && (
-        <nav class="bocne" aria-label={`Sekcie – ${mesto.nazov}`}>
-          <p class="bocne-mesto" translate="no">{mesto.nazov}</p>
-          {skupinyMenu(MENU.filter(([href]) => href !== '/porovnanie')).map((s) => (<>
-            {s.n && <p class="bocne-skupina">{s.n}</p>}
-            <ul>
-              {s.pol.map(([href, text, ikona]) => {
-                const aktivne = href === `/${mesto.slug}` ? Astro.url.pathname.replace(/\/$/, '') === href : Astro.url.pathname.replace(/\/$/, '') === href || Astro.url.pathname.startsWith(href + '/');
-                return (
-                  <li><a href={href} aria-current={aktivne ? 'page' : undefined} class={href.endsWith('/mapa') ? 'menu-mapa' : undefined} title={uzkeBocne ? text : undefined}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true" set:html={ikona} />
-                    <span>{text}</span>
-                  </a></li>
-                );
-              })}
-            </ul>
-          </>))}
-        </nav>
-      )}
+    <div class={`telo bez-bocneho${uzkeBocne ? ' uzke' : ''}`}>
       <main class="wrap" id="obsah" tabindex="-1">
         {!spolocna && fotoPas && <FotoPas kluc={fotoPas.kluc} popis={`${fotoPas.popis} – ${mesto.nazov}`} />}
-        {!spolocna && <KartyMesta slug={mesto.slug} plne={!!mesto.plne} kod={kodMesta} hrefy={MENU.map(([h]) => h)} />}
+        {!spolocna && <CestaMesta slug={mesto.slug} nazov={mesto.nazov} menu={MENU} />}
         <slot />
       </main>
     </div>
@@ -323,7 +313,7 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|hadaj-obec
       </div>
       <button type="button" class="mp-asistent dl-asistent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4v-14Z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg><span>Opýtať sa AI asistenta</span></button>
       {!spolocna && (
-        skupinyMenu(MENU.filter(([href]) => href !== '/porovnanie')).map((s) => (<>
+        TEMY_MENU.map((s) => (<>
           {s.n && <p class="mp-nadpis">{s.n}</p>}
           <ul class="mp-sekcie">
             {s.pol.map(([href, text, ikona]) => {
@@ -409,14 +399,27 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|hadaj-obec
     document.querySelector('.dl-asistent')?.addEventListener('click', () => { menu?.close(); (document.getElementById('ai-otvor') as HTMLButtonElement | null)?.click(); });
   }
 
+  // variant A: panel „Všetko o meste“ pri aktívnom meste v páse miest (Esc alebo klik mimo zatvorí)
+  {
+    const tl = document.querySelector<HTMLButtonElement>('.mp-mesto');
+    const panel = document.getElementById('vsetko-mesto');
+    if (tl && panel) {
+      const prepni = (otvor: boolean) => { panel.hidden = !otvor; tl.setAttribute('aria-expanded', String(otvor)); };
+      tl.addEventListener('click', () => { prepni(panel.hidden); if (!panel.hidden) panel.querySelector<HTMLElement>('a')?.focus({ preventScroll: true }); });
+      document.querySelectorAll<HTMLButtonElement>('[data-otvor-vsetko]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); window.scrollTo({ top: 0, behavior: 'smooth' }); prepni(true); }));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { prepni(false); tl.focus(); } });
+      document.addEventListener('click', (e) => { if (!panel.hidden && !panel.contains(e.target as Node) && !tl.contains(e.target as Node)) prepni(false); });
+    }
+  }
+
   // bočné menu (široké obrazovky): pri skokoch na sekcie prehľadu (#teraz, #volby…) zvýrazní sekciu, ktorá je práve na obrazovke
   {
-    const odkazy = [...document.querySelectorAll<HTMLAnchorElement>('.bocne a[href*="#"]')];
+    const odkazy = [...document.querySelectorAll<HTMLAnchorElement>('.cm-susedne a[href*="#"]')];
     const sekcie = odkazy.map((a) => document.getElementById(a.hash.slice(1))).filter(Boolean) as HTMLElement[];
-    const prehlad = document.querySelector<HTMLAnchorElement>(`.bocne a[href="${location.pathname.replace(/\/$/, '')}"]`);
+    const prehlad = document.querySelector<HTMLAnchorElement>(`.cm-susedne a[href="${location.pathname.replace(/\/$/, '')}/"], .cm-susedne a[href="${location.pathname.replace(/\/$/, '')}"]`);
     if (sekcie.length && prehlad) {
       const nastav = (a: HTMLAnchorElement | null) => {
-        document.querySelectorAll('.bocne a[aria-current]').forEach((x) => x.removeAttribute('aria-current'));
+        document.querySelectorAll('.cm-susedne a[aria-current]').forEach((x) => x.removeAttribute('aria-current'));
         (a ?? prehlad).setAttribute('aria-current', 'page');
       };
       const viditelne = new Map<Element, boolean>();
@@ -814,7 +817,7 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|hadaj-obec
     .telo.bez-bocneho > main.wrap { max-width: 1960px !important; }
   }
   /* ---------- Široké obrazovky: mestá v hornom páse, sekcie mesta v bočnom menu vľavo ---------- */
-  .mesta-pas, .bocne { display: none; }
+  .mesta-pas, .bocne, .mp-mesto, .vsetko-mesto { display: none; }
   @media (min-width: 1100px) {
     .menu, .mv-hlava { display: none; }
     .top .hlava, .zive .wrap { max-width: 1340px; }
@@ -824,6 +827,27 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|hadaj-obec
     .mesta-pas a:hover { background: color-mix(in srgb, var(--accent) 9%, transparent); }
     .mesta-pas a[aria-current] { background: var(--text); color: var(--card); }
     .mp-oddel { width: 1px; height: 22px; background: var(--line); margin: 0 8px; flex-shrink: 0; }
+    /* variant A: aktívne mesto otvára panel „Všetko o meste“ */
+    .mesta-pas a.mp-akt-odkaz { display: none; }
+    .vsetko-mesto:not([hidden]) { display: block; }
+    .mp-mesto { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px 0 13px; border: 0; border-radius: 18px; background: var(--text); color: var(--card); font: inherit; font-weight: 600; font-size: 0.93rem; white-space: nowrap; cursor: pointer; }
+    .mp-mesto svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.15s; }
+    .mp-mesto[aria-expanded='true'] svg { transform: rotate(180deg); }
+    .mp-mesto:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .vsetko-mesto { position: absolute; left: 0; right: 0; top: 100%; z-index: 40; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--card); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); max-height: calc(100vh - 140px); overflow-y: auto; }
+    .vm-obsah { max-width: 1340px; margin: 0 auto; padding: 18px 16px 22px; }
+    .vm-hlava { display: flex; justify-content: space-between; align-items: center; margin: 0 0 14px; color: var(--muted); }
+    .vm-hlava strong { color: var(--text); }
+    .vm-hlava a { color: var(--data); font-weight: 700; text-decoration: none; font-size: 0.9rem; }
+    .vm-stlpce { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
+    .vm-nadpis { margin: 0 0 6px; font: 600 0.7rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--data); }
+    .vm-tema ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+    .vm-tema a { display: flex; gap: 9px; padding: 7px 8px; margin: 0 -8px; border-radius: 9px; color: var(--text); text-decoration: none; }
+    .vm-tema a:hover, .vm-tema a:focus-visible { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+    .vm-tema a svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .vm-tema b { display: block; font-size: 0.92rem; }
+    .vm-tema small { display: block; font-size: 0.78rem; line-height: 1.3; color: var(--muted); }
+    @media (max-width: 1299px) { .vm-stlpce { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     .mesta-pas a:last-child { color: var(--muted); font-weight: 500; }
     .mesta-pas a:last-child[aria-current] { color: var(--card); }
 
@@ -845,7 +869,7 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|hadaj-obec
 
     /* stránky s mapou: bočné menu ako pás ikon, mapa vyplní zvyšok šírky */
     .telo.uzke { grid-template-columns: 60px minmax(0, 1fr); gap: 0; max-width: none; padding: 0; }
-    .telo.uzke > main.wrap { max-width: none; }
+    .telo.uzke > main.wrap, .telo.bez-bocneho.uzke > main.wrap { max-width: none !important; }
     .telo.uzke .bocne { padding: 12px 8px; border-right: 1px solid var(--line); background: var(--card); }
     .telo.uzke .bocne-skupina { height: 1px; margin: 8px 6px; background: var(--line); font-size: 0; overflow: hidden; }
     .telo.uzke .bocne-mesto, .telo.uzke .bocne a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
