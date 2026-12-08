@@ -1,45 +1,56 @@
 ---
-// Karty krajského mesta (reorganizácia webu 12/2026, krok 3): rovnakých 6 tém ako na stránke obce, tu ako odkazy na
-// podstránky mesta. Aktívna karta podľa adresy; vpravo odkaz do 3D Dátového štúdia na rovnakú tému.
-interface Props { slug: string; plne: boolean; kod?: string; hrefy: string[] }
-const { slug, plne, kod, hrefy } = Astro.props as Props;
+// Navigácia krajského mesta (reorganizácia webu 12/2026): 6 tém ako na stránke obce a pod nimi stránky aktívnej témy.
+// Od 12/2026 jediná navigácia mesta na počítači (ľavý panel so sekciami sa zrušil – opakoval to isté).
+// Vpravo odkaz do 3D Dátového štúdia na rovnakú tému. Rozdelenie stránok do tém: src/lib/temy-mesta.ts.
+import { temyMesta, aktivnaTema, type Polozka } from '../lib/temy-mesta';
+interface Props { slug: string; kod?: string; menu: Polozka[] }
+const { slug, kod, menu } = Astro.props as Props;
 const cesta = Astro.url.pathname.replace(/\/$/, '');
-const sub = cesta === `/${slug}` ? '' : cesta.startsWith(`/${slug}/`) ? cesta.slice(slug.length + 2).split('/')[0] : '';
-const KARTY = [
-  { id: 'prehlad', n: 'Prehľad', ciel: '', casti: ['', 'novinky', 'kalendar', 'pribeh', 'upozornenia', 'kviz', 'dosah', 'katalog'], studio: '', studioN: 'Celé mesto v 3D' },
-  { id: 'ludia', n: 'Ľudia', ciel: plne ? 'obyvatelia' : '#obyvatelia', casti: ['obyvatelia'], studio: '&obl=0', studioN: 'Ľudia v 3D' },
-  { id: 'zivot', n: 'Život a bývanie', ciel: plne ? 'vybavenost' : 'zivot', casti: ['zivot', 'skoly', 'stvrte', 'adresa', 'odchody', 'doprava', 'vybavenost', 'prostredie', 'bezpecnost', 'vystavba'], studio: '&obl=5', studioN: 'Služby v 3D' },
-  { id: 'peniaze', n: 'Peniaze', ciel: plne ? 'financie' : 'samosprava', casti: ['samosprava', 'dane', 'financie'], studio: '&obl=3', studioN: 'Peniaze v 3D' },
-  { id: 'volby', n: 'Voľby', ciel: 'volby', casti: ['volby', 'zastupitelstvo', 'poslanci'], studio: '&obl=9', studioN: 'Voľby v 3D' },
-  { id: 'okolie', n: 'Mapa a okolie', ciel: 'mapa', casti: ['mapa', 'mestske-casti'], studio: '&v=susedia', studioN: 'Susedia na mape' },
-].map((k) => ({ ...k, href: k.ciel === '' ? `/${slug}` : k.ciel.startsWith('#') ? `/${slug}${k.ciel}` : `/${slug}/${k.ciel}` }))
-  .filter((k) => k.ciel === '' || hrefy.includes(k.href));
-const akt = KARTY.find((k) => k.casti.includes(sub)) ?? KARTY[0];
+const temy = temyMesta(menu, slug);
+const akt = aktivnaTema(temy, cesta, slug);
 const studio = `/datove-studio/${kod ? `?o=${kod}${akt.studio}` : ''}`;
+const jeAktivna = (href: string) => !href.includes('#') && (cesta === href || (href !== `/${slug}` && cesta.startsWith(href + '/')));
 ---
 <nav class="mesto-karty" aria-label="Témy mesta">
-  <ul>
-    {KARTY.map((k) => <li><a href={k.href} aria-current={k.id === akt.id ? 'page' : undefined}>{k.n}</a></li>)}
-  </ul>
-  <a class="mesto-karty-3d" href={studio}>{akt.studioN}</a>
+  <div class="mk-riadok">
+    <ul>
+      {temy.map((t) => <li><a href={t.pol[0][0]} aria-current={t.id === akt.id ? 'true' : undefined}>{t.n}</a></li>)}
+    </ul>
+    <a class="mesto-karty-3d" href={studio}>{akt.studioN}</a>
+  </div>
+  {akt.pol.length > 1 && (
+    <ul class="mesto-podkarty" aria-label={`${akt.n} – stránky`}>
+      {akt.pol.map(([href, text, ikona]) => (
+        <li><a href={href} aria-current={jeAktivna(href) ? 'page' : undefined}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ikona} />{text}</a></li>
+      ))}
+    </ul>
+  )}
 </nav>
 
 <style>
-  .mesto-karty { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; padding: 4px 0 8px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
-  .mesto-karty::-webkit-scrollbar { display: none; }
+  .mesto-karty { margin: 0 0 16px; border-bottom: 1px solid var(--line); }
+  .mk-riadok { display: flex; align-items: center; gap: 8px; padding: 4px 0 8px; overflow-x: auto; scrollbar-width: none; }
+  .mk-riadok::-webkit-scrollbar, .mesto-podkarty::-webkit-scrollbar { display: none; }
   .mesto-karty ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
-  .mesto-karty li a { display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border-radius: 10px; color: var(--muted); font-size: 0.95rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
-  .mesto-karty li a:hover { color: var(--text); background: color-mix(in srgb, var(--text) 6%, transparent); }
-  .mesto-karty li a[aria-current] { color: var(--text); background: var(--card); box-shadow: inset 0 -3px 0 var(--accent); }
+  .mk-riadok li a { display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border-radius: 10px; color: var(--muted); font-size: 0.95rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .mk-riadok li a:hover { color: var(--text); background: color-mix(in srgb, var(--text) 6%, transparent); }
+  .mk-riadok li a[aria-current] { color: var(--text); background: var(--card); box-shadow: inset 0 -3px 0 var(--accent); }
   .mesto-karty-3d { flex: none; margin-left: auto; display: inline-flex; align-items: center; min-height: 34px; padding: 0 12px; border: 1px solid color-mix(in srgb, var(--data) 55%, var(--line)); border-radius: 10px; color: var(--data); font-size: 0.84rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
   .mesto-karty-3d::after { content: ' →'; }
   .mesto-karty-3d:hover { border-color: var(--data); }
+  /* druhý riadok: stránky aktívnej témy */
+  .mesto-podkarty { gap: 6px !important; padding: 2px 0 12px !important; overflow-x: auto; scrollbar-width: none; }
+  .mesto-podkarty a { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-size: 0.86rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .mesto-podkarty a svg { width: 16px; height: 16px; flex-shrink: 0; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .mesto-podkarty a:hover { border-color: var(--accent); }
+  .mesto-podkarty a[aria-current] { background: var(--text); border-color: var(--text); color: var(--card); }
+  .mesto-podkarty a[aria-current] svg { stroke: var(--card); }
   @media print { .mesto-karty { display: none; } }
 </style>
 
 <script>
-  // na mobile posunie lištu tak, aby bola aktívna karta vidieť
-  document.querySelectorAll<HTMLElement>('.mesto-karty').forEach((n) => {
+  // na mobile posunie riadky tak, aby bola aktívna karta a stránka vidieť
+  document.querySelectorAll<HTMLElement>('.mk-riadok, .mesto-podkarty').forEach((n) => {
     const a = n.querySelector<HTMLElement>('[aria-current]');
     if (a && a.offsetLeft + a.offsetWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - 16;
   });
