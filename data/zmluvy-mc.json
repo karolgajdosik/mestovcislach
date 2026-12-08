@@ -5,7 +5,7 @@
   "licencia": "verejné údaje podľa zákona č. 211/2000 Z. z."
  },
  "od": "2022-01-01",
- "do": "2026-12-06",
+ "do": "2026-12-07",
  "mestske_casti": {
   "Devín": {
    "zmluv": 561,
@@ -212,8 +212,8 @@
    ]
   },
   "Devínska Nová Ves": {
-   "zmluv": 1455,
-   "suma": 64930066,
+   "zmluv": 1459,
+   "suma": 64931106,
    "roky": {
     "2022": [
      250,
@@ -232,13 +232,13 @@
      19516095
     ],
     "2026": [
-     259,
-     6829279
+     263,
+     6830319
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 524,
-    "suma": 1024099
+    "zmluv": 525,
+    "suma": 1023779
    },
    "najvacsi_partneri": [
     {
@@ -416,8 +416,8 @@
    ]
   },
   "Dúbravka": {
-   "zmluv": 2528,
-   "suma": 45596094,
+   "zmluv": 2531,
+   "suma": 45641718,
    "roky": {
     "2022": [
      443,
@@ -436,13 +436,13 @@
      9938981
     ],
     "2026": [
-     429,
-     16068691
+     432,
+     16114315
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 1063,
-    "suma": 3373159
+    "zmluv": 1065,
+    "suma": 3377002
    },
    "najvacsi_partneri": [
     {
@@ -1436,8 +1436,8 @@
    ]
   },
   "Nové Mesto": {
-   "zmluv": 1798,
-   "suma": 123369405,
+   "zmluv": 1800,
+   "suma": 123385081,
    "roky": {
     "2022": [
      277,
@@ -1456,13 +1456,13 @@
      10986412
     ],
     "2026": [
-     490,
-     22223379
+     492,
+     22239054
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 623,
-    "suma": 5313867
+    "zmluv": 624,
+    "suma": 5313987
    },
    "najvacsi_partneri": [
     {
@@ -1640,8 +1640,8 @@
    ]
   },
   "Petržalka": {
-   "zmluv": 5174,
-   "suma": 215173862,
+   "zmluv": 5183,
+   "suma": 215210434,
    "roky": {
     "2022": [
      753,
@@ -1660,13 +1660,13 @@
      66104103
     ],
     "2026": [
-     963,
-     59330940
+     972,
+     59367513
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 2515,
-    "suma": 7480828
+    "zmluv": 2518,
+    "suma": 7487753
    },
    "najvacsi_partneri": [
     {
@@ -1844,8 +1844,8 @@
    ]
   },
   "Podunajské Biskupice": {
-   "zmluv": 1849,
-   "suma": 50373631,
+   "zmluv": 1850,
+   "suma": 51192340,
    "roky": {
     "2022": [
      234,
@@ -1864,8 +1864,8 @@
      11397075
     ],
     "2026": [
-     324,
-     17295628
+     325,
+     18114337
     ]
    },
    "fyzicke_osoby": {
@@ -1908,6 +1908,12 @@
      "ico": "52626431",
      "zmluv": 2,
      "suma": 1847013
+    },
+    {
+     "nazov": "BTR group invest s.r.o.",
+     "ico": "56595441",
+     "zmluv": 3,
+     "suma": 1096465
     },
     {
      "nazov": "Ground SK, s.r.o.",
@@ -1956,12 +1962,6 @@
      "ico": "47011858",
      "zmluv": 5,
      "suma": 533416
-    },
-    {
-     "nazov": "Všeobecná úverová banka, a.s.; skrátený názov: VÚB, a.s.",
-     "ico": "31320155",
-     "zmluv": 7,
-     "suma": 400000
     }
    ],
    "najvacsie_zmluvy": [
@@ -2048,8 +2048,8 @@
    ]
   },
   "Rača": {
-   "zmluv": 3272,
-   "suma": 54612810,
+   "zmluv": 3280,
+   "suma": 54635408,
    "roky": {
     "2022": [
      568,
@@ -2068,13 +2068,13 @@
      11753305
     ],
     "2026": [
-     716,
-     10093031
+     724,
+     10115629
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 1438,
-    "suma": 2290283
+    "zmluv": 1439,
+    "suma": 2290403
    },
    "najvacsi_partneri": [
     {
@@ -2456,8 +2456,8 @@
    ]
   },
   "Ružinov": {
-   "zmluv": 2728,
-   "suma": 177879557,
+   "zmluv": 2733,
+   "suma": 177881022,
    "roky": {
     "2022": [
      334,
@@ -2476,13 +2476,13 @@
      27813497
     ],
     "2026": [
-     522,
-     71348020
+     527,
+     71349485
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 1526,
-    "suma": 2909911
+    "zmluv": 1531,
+    "suma": 2911376
    },
    "najvacsi_partneri": [
     {
@@ -3273,7 +3273,7 @@
   },
   "Záhorská Bystrica": {
    "zmluv": 887,
-   "suma": 17948167,
+   "suma": 17947940,
    "roky": {
     "2022": [
      143,
@@ -3293,7 +3293,7 @@
     ],
     "2026": [
      177,
-     6425100
+     6424872
     ]
    },
    "fyzicke_osoby": {
@@ -3380,10 +3380,10 @@
      "suma": 195822
     },
     {
-     "nazov": "Hlavné mesto SR BA odd. pultu centrál. ochrany a informatik",
+     "nazov": "Hlavné mesto SR BA",
      "ico": "00603481",
-     "zmluv": 17,
-     "suma": 179227
+     "zmluv": 16,
+     "suma": 179000
     },
     {
      "nazov": "KEMA SK s.r.o.",
@@ -5000,5 +5000,5 @@
    }
   }
  },
- "aktualizovane": "2026-12-07T17:15:39+00:00"
+ "aktualizovane": "2026-12-08T16:54:04+00:00"
 }
