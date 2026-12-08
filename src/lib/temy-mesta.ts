@@ -34,7 +34,7 @@ export function aktivnaTema<T extends Tema>(temy: T[], cesta: string, slug: stri
 
 // Variant navigácie mesta (náhľady 12/2026): A = rozbaľovací panel „Všetko o meste“ pri meste v páse miest,
 // B = rozcestník s dlaždicami na úvodnej stránke mesta. Drobčeky a stránky témy nad obsahom majú obe.
-export const NAVIGACIA: 'A' | 'B' = 'A';
+export const NAVIGACIA: 'A' | 'B' = 'B';
 
 /** Krátky popis stránky mesta (panel „Všetko o meste“ a dlaždice rozcestníka). */
 export const POPIS: Record<string, string> = {
