@@ -12,9 +12,9 @@ const c = (v: number, d = 0) => v.toLocaleString('sk-SK', { maximumFractionDigit
 const CISLO: Record<string, [string, (v: number) => string]> = {
   obyvatelia: ['obyv', (v) => `${c(v)} obyvateľov`], '#obyvatelia': ['obyv', (v) => `${c(v)} obyvateľov`],
   pribeh: ['z10', (v) => `${v > 0 ? '+' : ''}${c(v, 1)} % obyvateľov za 10 rokov`],
-  skoly: ['zs', (v) => `${c(v)} základných škôl`], vybavenost: ['lekarne', (v) => `${c(v)} lekární`], zivot: ['lekarne', (v) => `${c(v)} lekární`],
-  '#praca': ['nez', (v) => `nezamestnanosť ${c(v, 1)} %`], doprava: ['zast', (v) => `${c(v)} zastávok`], odchody: ['zast', (v) => `${c(v)} zastávok`],
-  prostredie: ['tri', (v) => `triedi ${c(v, 1)} % odpadu`], vystavba: ['nove', (v) => `${c(v)} % domov postavených po 2001`], '#stavby': ['nove', (v) => `${c(v)} % domov postavených po 2001`],
+  vybavenost: ['lekarne', (v) => `${c(v)} lekární`], zivot: ['lekarne', (v) => `${c(v)} lekární`],
+  '#praca': ['nez', (v) => `nezamestnanosť ${c(v, 1)} %`], doprava: ['zast', (v) => `${c(v)} zastávok`],
+  prostredie: ['tri', (v) => `triedi ${c(v, 1)} % odpadu`],
   samosprava: ['inv', (v) => `${c(v)} € investícií na obyvateľa`], financie: ['inv', (v) => `${c(v)} € investícií na obyvateľa`],
   dane: ['dan', (v) => `${c(v)} € daní na obyvateľa`], volby: ['uc', (v) => `účasť vo voľbách ${c(v, 1)} %`], mapa: ['rozl', (v) => `rozloha ${c(v, 1)} km²`],
 };
