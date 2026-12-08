@@ -10,6 +10,7 @@ import { maMapu, maSamospravu } from '../lib/mapa';
 import { maZivot } from '../lib/temy';
 import FotoPas from '../components/FotoPas.astro';
 import Rozcestnik from '../components/Rozcestnik.astro';
+import { temyMesta, aktivnaTema } from '../lib/temy-mesta';
 import KartyMesta from '../components/KartyMesta.astro';
 import { zbery, vsetkyZdroje } from '../lib/synchronizacia';
 import { poslednaAktualizacia } from '../lib/aktualizacia';
@@ -73,21 +74,6 @@ const NOVE: [string, string, string, boolean][] = [
   ['kviz', 'Kvíz', '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.8v.2"/>', true],
 ];
 const NOVE_MENU = NOVE.filter((x) => x[3]).map(([h, n, i]) => [`/${mesto.slug}/${h}`, n, i] as [string, string, string]);
-// Skupiny v bočnom a mobilnom menu mesta (položky v poradí MENU, skupina podľa poslednej časti adresy)
-const SKUPINY: [string, string[]][] = [
-  ['', ['', '#teraz', 'mapa', 'adresa', 'studio']],
-  ['Ľudia a život', ['obyvatelia', '#obyvatelia', 'mestske-casti', '#praca', 'zivot', 'vybavenost', 'prostredie', 'bezpecnost', 'skoly', 'stvrte', 'pribeh']],
-  ['Doprava', ['doprava', 'odchody', 'dosah']],
-  ['Samospráva', ['volby', 'zastupitelstvo', 'samosprava', 'financie', 'dane', '#stavby', 'vystavba', 'novinky', 'kalendar', 'katalog']],
-  ['Hry', ['kviz']],
-];
-const kluc = (href: string) => (href.startsWith('/datove-studio') ? 'studio' : href.replace(`/${mesto.slug}`, '').replace(/^\//, ''));
-const skupinyMenu = (pol: [string, string, string][]) => {
-  const out = SKUPINY.map(([n, k]) => ({ n, pol: pol.filter(([h]) => k.includes(kluc(h))) }));
-  const zvysok = pol.filter(([h]) => !SKUPINY.some(([, k]) => k.includes(kluc(h))));
-  if (zvysok.length) out.push({ n: 'Ďalšie', pol: zvysok });
-  return out.filter((s) => s.pol.length);
-};
 const spolocna = jeSpolocna(Astro.url.pathname.replace(/\/$/, '') || '/');
 const zivaLista = !spolocna;
 const ba = mesto.slug === 'bratislava';
@@ -131,6 +117,10 @@ const MENU: [string, string, string][] = spolocna
       STUDIO_MESTA,
       ['/porovnanie', 'Porovnanie', IKONA['mestske-casti']],
     ];
+// menu mesta (ľavý panel aj mobil) v 6 témach ako na stránke obce – rozdelenie v src/lib/temy-mesta.ts
+const TEMY_MENU = spolocna ? [] : temyMesta(MENU, mesto.slug);
+const temaStranky = TEMY_MENU.length ? aktivnaTema(TEMY_MENU, Astro.url.pathname, mesto.slug) : null;
+const STUDIO_TEMA = temaStranky && kodMesta ? `/datove-studio/?o=${kodMesta}${temaStranky.studio}` : STUDIO_MESTA[0];
 const OG = ['mestske-casti', 'vystavba', 'upozornenia', 'mapa', 'obyvatelia', 'volby', 'financie', 'doprava', 'vybavenost', 'prostredie', 'bezpecnost', 'katalog'];
 const casti = Astro.url.pathname.split('/').filter(Boolean);
 const sekcia = (casti[0] === mesto.slug ? casti[1] : casti[0]) ?? '';
@@ -271,7 +261,8 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|hadaj-obec
       {!spolocna && (
         <nav class="bocne" aria-label={`Sekcie – ${mesto.nazov}`}>
           <p class="bocne-mesto" translate="no">{mesto.nazov}</p>
-          {skupinyMenu(MENU.filter(([href]) => href !== '/porovnanie')).map((s) => (<>
+          {temaStranky && <a class="bocne-3d" href={STUDIO_TEMA}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={STUDIO_IK} /><span>{temaStranky.studioN}</span></a>}
+          {TEMY_MENU.map((s) => (<>
             {s.n && <p class="bocne-skupina">{s.n}</p>}
             <ul>
               {s.pol.map(([href, text, ikona]) => {
@@ -323,7 +314,7 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|hadaj-obec
       </div>
       <button type="button" class="mp-asistent dl-asistent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4v-14Z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg><span>Opýtať sa AI asistenta</span></button>
       {!spolocna && (
-        skupinyMenu(MENU.filter(([href]) => href !== '/porovnanie')).map((s) => (<>
+        TEMY_MENU.map((s) => (<>
           {s.n && <p class="mp-nadpis">{s.n}</p>}
           <ul class="mp-sekcie">
             {s.pol.map(([href, text, ikona]) => {
@@ -333,6 +324,7 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|hadaj-obec
           </ul>
         </>))
       )}
+      {temaStranky && <ul class="mp-sekcie"><li><a href={STUDIO_TEMA}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={STUDIO_IK} /><span>{temaStranky.studioN}</span></a></li></ul>}
       {spolocna ? <Rozcestnik /> : (
         <>
           <p class="mp-nadpis">Iné mesto</p>
@@ -842,6 +834,11 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|hadaj-obec
     .bocne a.menu-mapa:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); }
     .bocne a[aria-current='page'] { background: var(--text); color: var(--card); box-shadow: none; }
     .bocne a[aria-current='page'] svg { stroke: var(--card); }
+    /* odkaz do 3D štúdia na tému otvorenej stránky (namiesto kariet nad obsahom) */
+    .bocne a.bocne-3d { margin: 0 0 6px; border: 1px solid color-mix(in srgb, var(--data) 55%, var(--line)); color: var(--data); font-size: 0.88rem; }
+    .bocne a.bocne-3d svg { stroke: var(--data); }
+    .bocne a.bocne-3d:hover { background: color-mix(in srgb, var(--data) 10%, transparent); }
+    .telo.uzke .bocne a.bocne-3d { border: 0; margin: 0 0 4px; }
 
     /* stránky s mapou: bočné menu ako pás ikon, mapa vyplní zvyšok šírky */
     .telo.uzke { grid-template-columns: 60px minmax(0, 1fr); gap: 0; max-width: none; padding: 0; }

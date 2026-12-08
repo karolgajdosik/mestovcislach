@@ -1,5 +1,5 @@
 ---
-// Karty krajského mesta (reorganizácia webu 12/2026, krok 3): rovnakých 6 tém ako na stránke obce, tu ako odkazy na
+// Karty krajského mesta (reorganizácia webu 12/2026, krok 3; od 12/2026 len mobil a tablet): 6 tém ako na stránke obce, odkazy na
 // podstránky mesta. Aktívna karta podľa adresy; vpravo odkaz do 3D Dátového štúdia na rovnakú tému.
 interface Props { slug: string; plne: boolean; kod?: string; hrefy: string[] }
 const { slug, plne, kod, hrefy } = Astro.props as Props;
@@ -34,7 +34,8 @@ const studio = `/datove-studio/${kod ? `?o=${kod}${akt.studio}` : ''}`;
   .mesto-karty-3d { flex: none; margin-left: auto; display: inline-flex; align-items: center; min-height: 34px; padding: 0 12px; border: 1px solid color-mix(in srgb, var(--data) 55%, var(--line)); border-radius: 10px; color: var(--data); font-size: 0.84rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
   .mesto-karty-3d::after { content: ' →'; }
   .mesto-karty-3d:hover { border-color: var(--data); }
-  @media print { .mesto-karty { display: none; } }
+  /* na počítači je navigácia mesta v ľavom paneli (rovnakých 6 tém) – karty len na mobile a tablete */
+  @media print, (min-width: 1100px) { .mesto-karty { display: none; } }
 </style>
 
 <script>
