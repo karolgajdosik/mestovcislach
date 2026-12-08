@@ -30,7 +30,7 @@
   }
  },
  "posledny_rok": {
-  "od": "2025-12-07",
+  "od": "2025-12-08",
   "suma_bez_ico": 29622.43,
   "dodavatelia": [
    {
@@ -76,12 +76,6 @@
     "suma": 5338751.38
    },
    {
-    "ico": "50614339",
-    "nazov": "ALDESA CONSTRUCCIONES POLSKA SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ, organizačná zložka",
-    "pocet": 8,
-    "suma": 5172620.84
-   },
-   {
     "ico": "45917833",
     "nazov": "A.I.I. Technické služby s. r. o.",
     "pocet": 1,
@@ -92,6 +86,12 @@
     "nazov": "XENEX, s.r.o.",
     "pocet": 1,
     "suma": 3920010.0
+   },
+   {
+    "ico": "50614339",
+    "nazov": "ALDESA CONSTRUCCIONES POLSKA SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ, organizačná zložka",
+    "pocet": 7,
+    "suma": 3778386.82
    },
    {
     "ico": "31606458",
@@ -261,15 +261,6 @@
     "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZBR2600113"
    },
    {
-    "datum": "2025-12-08",
-    "dodavatel": "ALDESA CONSTRUCCIONES POLSKA SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ, organizačná zložka",
-    "ico": "50614339",
-    "predmet": "Dodatok č.34 k ZoD NSMHD2-valorizácia 3Q/2025",
-    "suma": 1394234.02,
-    "dodatok": false,
-    "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZD2500201"
-   },
-   {
     "datum": "2026-02-16",
     "dodavatel": "EUROVIA SK, a.s.",
     "ico": "31651518",
@@ -304,8 +295,17 @@
     "suma": 969663.71,
     "dodatok": false,
     "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZBR2600067"
+   },
+   {
+    "datum": "2026-09-22",
+    "dodavatel": "CITY STONE DESIGN s.r.o.",
+    "ico": "47978929",
+    "predmet": "RD MAGZBR2600207 - Výroba a dodávka bratislavskej dlažby",
+    "suma": 884985.0,
+    "dodatok": false,
+    "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZBR2600207"
    }
   ]
  },
- "aktualizovane": "2026-12-07T11:51:49+00:00"
+ "aktualizovane": "2026-12-08T13:30:55+00:00"
 }
