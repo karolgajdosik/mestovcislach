@@ -1,0 +1,52 @@
+---
+// Rozcestník na úvodnej stránke krajského mesta (variant B navigácie, náhľad 12/2026): všetky stránky mesta ako dlaždice
+// v 6 témach, pri každej jedno číslo z Dátového štúdia (rovnaké údaje ako 3D model mesta). Menu mesta posiela Base.astro
+// cez Astro.locals.navMesta (layout sa vykoná pred obsahom stránky).
+import { temyMesta, POPIS, klucStranky, NAVIGACIA } from '../lib/temy-mesta';
+import { riadkyStudia } from '../lib/studio-ukazovatele';
+const nav = (Astro.locals as any).navMesta as { slug: string; nazov: string; kod?: string; menu: [string, string, string][] } | undefined;
+const temy = nav && NAVIGACIA === 'B' ? temyMesta(nav.menu, nav.slug) : [];
+const h = nav?.kod ? riadkyStudia().find((r: any) => String(r.kod) === String(nav.kod))?.h ?? {} : {};
+const c = (v: number, d = 0) => v.toLocaleString('sk-SK', { maximumFractionDigits: d, minimumFractionDigits: d });
+// číslo na dlaždici: kľúč ukazovateľa → text (len ak údaj existuje)
+const CISLO: Record<string, [string, (v: number) => string]> = {
+  obyvatelia: ['obyv', (v) => `${c(v)} obyvateľov`], '#obyvatelia': ['obyv', (v) => `${c(v)} obyvateľov`],
+  pribeh: ['z10', (v) => `${v > 0 ? '+' : ''}${c(v, 1)} % obyvateľov za 10 rokov`],
+  vybavenost: ['lekarne', (v) => `${c(v)} lekární`], zivot: ['lekarne', (v) => `${c(v)} lekární`],
+  '#praca': ['nez', (v) => `nezamestnanosť ${c(v, 1)} %`], doprava: ['zast', (v) => `${c(v)} zastávok`],
+  prostredie: ['tri', (v) => `triedi ${c(v, 1)} % odpadu`],
+  samosprava: ['inv', (v) => `${c(v)} € investícií na obyvateľa`], financie: ['inv', (v) => `${c(v)} € investícií na obyvateľa`],
+  dane: ['dan', (v) => `${c(v)} € daní na obyvateľa`], volby: ['uc', (v) => `účasť vo voľbách ${c(v, 1)} %`], mapa: ['rozl', (v) => `rozloha ${c(v, 1)} km²`],
+};
+const cislo = (href: string) => { const k = CISLO[klucStranky(href, nav!.slug)]; const v = k ? h[k[0]] : null; return typeof v === 'number' && isFinite(v) ? k![1](v) : null; };
+---
+{temy.length > 0 && (
+  <section class="card rm" id="vsetko" aria-labelledby="rm-nadpis">
+    <h2 id="rm-nadpis">Všetko o meste <span translate="no">{nav!.nazov}</span></h2>
+    {temy.map((t) => (
+      <div class="rm-tema">
+        <h3>{t.n}</h3>
+        <ul>
+          {t.pol.filter(([href]) => href.replace(/\/$/, '') !== `/${nav!.slug}`).map(([href, text, ikona]) => {
+            const n = cislo(href);
+            return <li><a href={href}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ikona} /><span class="rm-n">{text}</span><span class={n ? 'rm-c' : 'rm-p'}>{n ?? POPIS[klucStranky(href, nav!.slug)] ?? ''}</span></a></li>;
+          })}
+        </ul>
+      </div>
+    ))}
+    <p class="zdroj">Čísla na dlaždiciach sú z <a href={`/datove-studio/${nav!.kod ? `?o=${nav!.kod}` : ''}`}>Dátového štúdia</a> – rovnaké údaje ako 3D model mesta, so zdrojom pri každom ukazovateli.</p>
+  </section>
+)}
+
+<style>
+  .rm h2 { margin-top: 0; }
+  .rm-tema + .rm-tema { margin-top: 18px; }
+  .rm h3 { margin: 0 0 8px; font: 600 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--data); }
+  .rm ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .rm a { display: grid; grid-template-columns: 22px 1fr; column-gap: 10px; row-gap: 2px; height: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); text-decoration: none; }
+  .rm a:hover { border-color: var(--accent); }
+  .rm a svg { grid-row: span 2; width: 20px; height: 20px; margin-top: 1px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .rm-n { font-weight: 700; }
+  .rm-c { font: 600 0.84rem var(--mono); color: var(--data); }
+  .rm-p { font-size: 0.84rem; color: var(--muted); }
+</style>
