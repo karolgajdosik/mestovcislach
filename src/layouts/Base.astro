@@ -72,7 +72,6 @@ const NOVE: [string, string, string, boolean][] = [
   ['pribeh', '10 rokov v číslach', '<path d="M4 20V10M9.5 20V4M15 20v-7M20.5 20V8"/>', true],
   ['kviz', 'Kvíz', '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.8v.2"/>', true],
 ];
-const NASTROJE: [string, string, string][] = ['kviz', 'stvrte', 'dane', 'skoly', 'zastupitelstvo', 'novinky'].map((k) => { const x = NOVE.find((n) => n[0] === k)!; return [k, k === 'stvrte' ? 'Ktorá štvrť je pre mňa' : k === 'dane' ? 'Kam idú moje dane' : x[1], x[2]]; });
 const NOVE_MENU = NOVE.filter((x) => x[3]).map(([h, n, i]) => [`/${mesto.slug}/${h}`, n, i] as [string, string, string]);
 // Skupiny v bočnom a mobilnom menu mesta (položky v poradí MENU, skupina podľa poslednej časti adresy)
 const SKUPINY: [string, string[]][] = [
@@ -105,7 +104,6 @@ const DATA_IK = '<ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0
 const teraz = new Date();
 // pätička: stav synchronizácie údajov (počíta sa raz pri zostavení webu – zostavuje sa po každom zbere)
 const SYNC = { zberov: zbery().length, zdrojov: vsetkyZdroje().length, kedy: poslednaAktualizacia().toLocaleString('sk-SK', { day: 'numeric', month: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'Europe/Bratislava' }) };
-const stranaMiesta = /^\/[a-z-]+-kraj(\/|$)/.test(Astro.url.pathname);
 const SEZONNE: [string, string, string][] = [
   ...(teraz < new Date('2027-01-01') ? [['/volby-2026', 'Voľby 2026 v číslach', IKONA['volby']] as [string, string, string]] : []),
   ...(teraz < new Date('2027-04-01') ? [['/rozpocty-2027', 'Rozpočty miest 2027', IKONA['financie']] as [string, string, string]] : []),
@@ -268,8 +266,8 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|hadaj-obec
         {ba && <a class="chip" id="z-cesty" href="/bratislava/doprava#naozivo" title="Uzávierky a poruchy na cestách (hlavné mesto)">Cesty …</a>}
       </div>
     </div>}
-    <div class={`telo${uzkeBocne ? ' uzke' : ''}`}>
-      {spolocna && <aside class="bocne" aria-label="Rozcestník"><Rozcestnik rezim="bocne" nastroje={NASTROJE} miesto={stranaMiesta} /></aside>}
+    {/* spoločné stránky (úvod, obce, štúdio, hry…) nemajú ľavý panel – navigácia je v hornej lište a v päte */}
+    <div class={`telo${uzkeBocne ? ' uzke' : ''}${spolocna ? ' bez-bocneho' : ''}`}>
       {!spolocna && (
         <nav class="bocne" aria-label={`Sekcie – ${mesto.nazov}`}>
           <p class="bocne-mesto" translate="no">{mesto.nazov}</p>
@@ -302,7 +300,7 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|hadaj-obec
         Živá lišta: počasie <a href="https://open-meteo.com">Open-Meteo</a> (CC BY 4.0), výstrahy, ovzdušie a Dunaj <a href="https://www.shmu.sk">SHMÚ</a>, cesty hlavné mesto SR Bratislava.
       </p>
       <p class="foot-sync"><span class="foot-sync-bod" aria-hidden="true"></span>Údaje sa synchronizujú automaticky: {SYNC.zberov} zberov z {SYNC.zdrojov} zdrojov, posledná aktualizácia {SYNC.kedy}. <a href="/o-datach/#synchronizacia">Čo sa synchronizuje a odkiaľ</a></p>
-      <p class="foot-odkazy">{!spolocna && <><a href={`/${mesto.slug}/upozornenia`}>Upozornenia</a> · </>}<a href="/datove-studio/">Dátové štúdio</a> · <a href="/hry/">Hry</a> · <a href="/o-datach/">O dátach</a> · <a href="/sukromie">Ochrana súkromia</a> · <a href="/pristupnost">Prístupnosť</a> · Bez cookies a sledovania · <!--email_off--><a href="mailto:info@mestovcislach.sk">info@mestovcislach.sk</a><!--/email_off--></p>
+      <p class="foot-odkazy"><a href={`/${spolocna ? 'bratislava' : mesto.slug}/upozornenia`} data-upozornenia={spolocna ? '1' : undefined}>Upozornenia e-mailom</a> · <a href="/datove-studio/">Dátové štúdio</a> · <a href="/hry/">Hry</a> · <a href="/o-datach/">O dátach</a> · <a href="/sukromie">Ochrana súkromia</a> · <a href="/pristupnost">Prístupnosť</a> · Bez cookies a sledovania · <!--email_off--><a href="mailto:info@mestovcislach.sk">info@mestovcislach.sk</a><!--/email_off--></p>
     </footer>
     <Asistent mesto={spolocna ? undefined : mesto} />
     {/* Mobil a tablet (do 1099 px): dolná lišta + celoobrazovkové menu namiesto posúvacieho pásu */}
@@ -335,7 +333,7 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|hadaj-obec
           </ul>
         </>))
       )}
-      {spolocna ? <Rozcestnik rezim="menu" nastroje={NASTROJE} miesto={stranaMiesta} /> : (
+      {spolocna ? <Rozcestnik /> : (
         <>
           <p class="mp-nadpis">Iné mesto</p>
           <ul class="mp-mesta">
@@ -402,6 +400,10 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|hadaj-obec
     // tlačidlo Kvíz v hlavičke na spoločných stránkach vedie do naposledy otvoreného mesta
     document.querySelectorAll<HTMLAnchorElement>('.hlava-kviz[data-spolocna], .dolna-lista [data-spolocna-kviz]').forEach((hk) => {
       try { const p = JSON.parse(localStorage.getItem('mesto-posledne') || 'null'); if (p?.slug) { hk.href = `/${p.slug}/kviz`; hk.title = `Kvíz o meste ${p.nazov ?? ''}`.trim(); } } catch { /* bez úložiska */ }
+    });
+    // Upozornenia e-mailom v päte spoločných stránok → naposledy otvorené mesto
+    document.querySelectorAll<HTMLAnchorElement>('[data-upozornenia]').forEach((u) => {
+      try { const p = JSON.parse(localStorage.getItem('mesto-posledne') || 'null'); if (p?.slug) u.href = `/${p.slug}/upozornenia`; } catch { /* bez úložiska */ }
     });
     if (tm) { try { localStorage.setItem('mesto-posledne', JSON.stringify({ slug: tm, nazov: document.body.dataset.mestoNazov })); } catch { /* bez úložiska */ } }
     document.querySelector('.dl-asistent')?.addEventListener('click', () => { menu?.close(); (document.getElementById('ai-otvor') as HTMLButtonElement | null)?.click(); });
@@ -801,13 +803,15 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|hadaj-obec
   @media (min-width: 1600px) {
     .top .hlava, .zive .wrap, .mp-obsah { max-width: 1640px !important; }
     .telo { max-width: 1640px !important; grid-template-columns: 232px minmax(0, 1fr) !important; gap: 40px !important; }
-    .telo > main.wrap, .telo.bez-bocneho > main.wrap { max-width: 1360px !important; }
+    .telo > main.wrap { max-width: 1360px !important; }
+    .telo.bez-bocneho > main.wrap { max-width: 1640px !important; }
   }
   @media (min-width: 2000px) {
     html { font-size: 106.25%; }
     .top .hlava, .zive .wrap, .mp-obsah { max-width: 1960px !important; }
     .telo { max-width: 1960px !important; grid-template-columns: 250px minmax(0, 1fr) !important; gap: 48px !important; }
-    .telo > main.wrap, .telo.bez-bocneho > main.wrap { max-width: 1640px !important; }
+    .telo > main.wrap { max-width: 1640px !important; }
+    .telo.bez-bocneho > main.wrap { max-width: 1960px !important; }
   }
   /* ---------- Široké obrazovky: mestá v hornom páse, sekcie mesta v bočnom menu vľavo ---------- */
   .mesta-pas, .bocne { display: none; }
@@ -826,7 +830,7 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|hadaj-obec
     .telo { display: grid; grid-template-columns: 216px minmax(0, 1fr); gap: 32px; max-width: 1340px; margin: 0 auto; padding: 0 16px; }
     .telo > main.wrap { max-width: 1040px; width: 100%; margin: 0; padding: 0; min-width: 0; }
     .telo.bez-bocneho { display: block; max-width: none; padding: 0; }
-    .telo.bez-bocneho > main.wrap { margin: 0 auto; padding: 0 16px; }
+    .telo.bez-bocneho > main.wrap { margin: 0 auto; padding: 0 16px; max-width: 1340px; }
     .bocne { display: block; position: sticky; top: var(--vyska-hlavicky); align-self: start; max-height: calc(100dvh - var(--vyska-hlavicky)); overflow-y: auto; padding: 22px 0 24px; scrollbar-width: thin; }
     .bocne-mesto { margin: 0 0 8px 12px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
     .bocne ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
