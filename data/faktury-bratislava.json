@@ -4,7 +4,7 @@
    "organizacia": "Magistrát",
    "typ": "faktúry",
    "zdroj": "https://data.bratislava.sk/datasets/7f719a610a7b401fac526b15d0682534",
-   "zaznamov": 151729,
+   "zaznamov": 151809,
    "vynechane_bez_ico": 498,
    "roky": {
     "2005": {
@@ -88,16 +88,16 @@
      "suma": 152797993
     },
     "2026": {
-     "pocet": 9959,
-     "suma": 132381565
+     "pocet": 10039,
+     "suma": 135912608
     }
    },
    "dodavatelia_posledne_3_roky": [
     {
      "ico": "00681300",
      "nazov": "Odvoz a likvidácia odpadu a.s. v skratke: OLO a.s.",
-     "pocet": 125,
-     "suma": 97257492
+     "pocet": 126,
+     "suma": 100182611
     },
     {
      "ico": "50614339",
@@ -120,14 +120,14 @@
     {
      "ico": "44298170",
      "nazov": "HOCHTIEF SK s.r.o.",
-     "pocet": 334,
-     "suma": 16274209
+     "pocet": 335,
+     "suma": 16665119
     },
     {
      "ico": "17317282",
      "nazov": "STRABAG s.r.o.",
-     "pocet": 107,
-     "suma": 15268829
+     "pocet": 111,
+     "suma": 15256748
     },
     {
      "ico": "45917833",
@@ -150,8 +150,8 @@
     {
      "ico": "35850370",
      "nazov": "Bratislavská vodárenská spoločnosť, a.s.",
-     "pocet": 2667,
-     "suma": 9372164
+     "pocet": 2671,
+     "suma": 9374991
     },
     {
      "ico": "35943301",
@@ -162,8 +162,8 @@
     {
      "ico": "35778806",
      "nazov": "zares, spol. s r.o.",
-     "pocet": 1287,
-     "suma": 7291969
+     "pocet": 1289,
+     "suma": 7294123
     },
     {
      "ico": "00688967",
@@ -174,8 +174,8 @@
     {
      "ico": "35732881",
      "nazov": "METRO Bratislava a.s.",
-     "pocet": 397,
-     "suma": 5272244
+     "pocet": 398,
+     "suma": 5333744
     },
     {
      "ico": "47758970",
@@ -279,6 +279,13 @@
      "popis": "Odvoz komunálneho odpadu 9/2026"
     },
     {
+     "datum": "2026-11-04",
+     "dodavatel": "Odvoz a likvidácia odpadu a.s. v skratke: OLO a.s.",
+     "ico": "00681300",
+     "suma": 2925119.27,
+     "popis": "Odvoz komunálneho odpadu 10/2026"
+    },
+    {
      "datum": "2026-01-12",
      "dodavatel": "Odvoz a likvidácia odpadu a.s. v skratke: OLO a.s.",
      "ico": "00681300",
@@ -312,13 +319,6 @@
      "ico": "50778501",
      "suma": 1585136.96,
      "popis": "stavebné práce na stavbe TT Patronka Riviera v zmysle ZoD MAGZBR2500230 5/2026"
-    },
-    {
-     "datum": "2026-02-10",
-     "dodavatel": "ENERGA s.r.o.",
-     "ico": "50778501",
-     "suma": 1428807.59,
-     "popis": "Nová TT Patrónka-Riviéra 01/2026"
     }
    ],
    "median_dni_uhrady": {
@@ -345,8 +345,8 @@
    "organizacia": "Magistrát",
    "typ": "objednávky",
    "zdroj": "https://data.bratislava.sk/datasets/e3a9501c0fb64dbf9ff6de81847e3b9a",
-   "zaznamov": 65998,
-   "vynechane_bez_ico": 653,
+   "zaznamov": 66151,
+   "vynechane_bez_ico": 656,
    "roky": {
     "2011": {
      "pocet": 3665,
@@ -409,8 +409,8 @@
      "suma": 48507149
     },
     "2026": {
-     "pocet": 4494,
-     "suma": 56867810
+     "pocet": 4644,
+     "suma": 58104105
     }
    },
    "dodavatelia_posledne_3_roky": [
@@ -423,14 +423,14 @@
     {
      "ico": "35943653",
      "nazov": "Pittel + Brausewetter s.r.o.",
-     "pocet": 334,
-     "suma": 19845985
+     "pocet": 338,
+     "suma": 20160310
     },
     {
      "ico": "35778806",
      "nazov": "zares, spol. s r.o.",
-     "pocet": 826,
-     "suma": 11198432
+     "pocet": 827,
+     "suma": 11216703
     },
     {
      "ico": "17317282",
@@ -441,8 +441,8 @@
     {
      "ico": "00688967",
      "nazov": "Športový klub IAMES Bratislava",
-     "pocet": 281,
-     "suma": 8445595
+     "pocet": 282,
+     "suma": 8519595
     },
     {
      "ico": "35738880",
@@ -453,32 +453,32 @@
     {
      "ico": "53684141",
      "nazov": "Yunex, s. r. o.",
-     "pocet": 294,
-     "suma": 5166313
+     "pocet": 297,
+     "suma": 5185366
     },
     {
      "ico": "44723024",
      "nazov": "Martiny, s. r. o.",
-     "pocet": 145,
-     "suma": 4111568
+     "pocet": 152,
+     "suma": 4235150
     },
     {
      "ico": "51806576",
      "nazov": "RETAN, s. r. o.",
-     "pocet": 1805,
-     "suma": 3743575
+     "pocet": 1840,
+     "suma": 3778809
+    },
+    {
+     "ico": "44547234",
+     "nazov": "Interiér 48 s. r. o.",
+     "pocet": 259,
+     "suma": 2848287
     },
     {
      "ico": "31606458",
      "nazov": "SAROUTE s.r.o.",
      "pocet": 89,
      "suma": 2841273
-    },
-    {
-     "ico": "44547234",
-     "nazov": "Interiér 48 s. r. o.",
-     "pocet": 258,
-     "suma": 2828707
     },
     {
      "ico": "45917833",
@@ -507,14 +507,14 @@
     {
      "ico": "35693011",
      "nazov": "Mobilita, s.r.o.",
-     "pocet": 186,
-     "suma": 1353729
+     "pocet": 187,
+     "suma": 1356048
     },
     {
      "ico": "54302102",
      "nazov": "Technické siete Bratislava, a.s.",
-     "pocet": 46,
-     "suma": 1147796
+     "pocet": 47,
+     "suma": 1208796
     },
     {
      "ico": "36667102",
@@ -906,11 +906,11 @@
      "popis": "Renault trucks zberové vozidlo s rotačným lisovaní"
     },
     {
-     "datum": "2025-12-04",
-     "dodavatel": "LZ-STAV s. r. o.",
-     "ico": "45399166",
-     "suma": 198495.25,
-     "popis": "Stavebné práce na zákl. výpisu vykon. prác 11/25"
+     "datum": "2026-11-09",
+     "dodavatel": "Aricoma Systems s.r.o.",
+     "ico": "36396222",
+     "suma": 192470.0,
+     "popis": "Dátové úložisko + záloh. server"
     }
    ],
    "median_dni_uhrady": null
@@ -1190,7 +1190,7 @@
    "organizacia": "OLO",
    "typ": "zmluvy",
    "zdroj": "https://data.bratislava.sk/datasets/a5068dd4455b4df292f2c22e614c2484",
-   "zaznamov": 1949,
+   "zaznamov": 1952,
    "vynechane_bez_ico": 347,
    "roky": {
     "2015": {
@@ -1226,16 +1226,16 @@
      "suma": 175611587
     },
     "2023": {
-     "pocet": 126,
-     "suma": 11784915
+     "pocet": 127,
+     "suma": 12053515
     },
     "2024": {
      "pocet": 98,
      "suma": 21368243
     },
     "2025": {
-     "pocet": 152,
-     "suma": 271948480
+     "pocet": 153,
+     "suma": 271949900
     },
     "2026": {
      "pocet": 153,
@@ -1477,7 +1477,7 @@
    "organizacia": "Marianum",
    "typ": "faktúry",
    "zdroj": "https://data.bratislava.sk/datasets/bd9ee647db7445ad9b33bf525c41908c",
-   "zaznamov": 17248,
+   "zaznamov": 17274,
    "vynechane_bez_ico": 903,
    "roky": {
     "2021": {
@@ -1497,26 +1497,26 @@
      "suma": 4133159
     },
     "2025": {
-     "pocet": 3765,
-     "suma": 6353062
+     "pocet": 3788,
+     "suma": 6384065
     },
     "2026": {
-     "pocet": 2484,
-     "suma": 4583598
+     "pocet": 2487,
+     "suma": 4587845
     }
    },
    "dodavatelia_posledne_3_roky": [
     {
      "ico": "50635310",
      "nazov": "K-T-S SLOVAKIA PLUS, s.r.o.",
-     "pocet": 201,
-     "suma": 2717555
+     "pocet": 202,
+     "suma": 2728849
     },
     {
      "ico": "53992288",
      "nazov": "Storge Sk s.r.o.",
-     "pocet": 699,
-     "suma": 1543848
+     "pocet": 702,
+     "suma": 1546366
     },
     {
      "ico": "31450911",
@@ -1533,8 +1533,8 @@
     {
      "ico": "36836842",
      "nazov": "Čopák & partners s.r.o.",
-     "pocet": 35,
-     "suma": 451933
+     "pocet": 36,
+     "suma": 464995
     },
     {
      "ico": "37028707",
@@ -1587,8 +1587,8 @@
     {
      "ico": "44483767",
      "nazov": "Energetika Slovensko, a.s.",
-     "pocet": 131,
-     "suma": 244340
+     "pocet": 132,
+     "suma": 244168
     },
     {
      "ico": "00604381",
@@ -1605,8 +1605,8 @@
     {
      "ico": "35850370",
      "nazov": "Bratislavská vodárenská spoločnosť, a.s.",
-     "pocet": 1650,
-     "suma": 162762
+     "pocet": 1652,
+     "suma": 162871
     },
     {
      "ico": "34718761",
@@ -1621,10 +1621,10 @@
      "suma": 146960
     },
     {
-     "ico": "47256397",
-     "nazov": "Todos s.r.o.",
-     "pocet": 10,
-     "suma": 138576
+     "ico": "48139726",
+     "nazov": "CERVA Retail Slovensko, s.r.o.",
+     "pocet": 157,
+     "suma": 139959
     }
    ],
    "najvacsie_12_mesiacov": [
@@ -1692,13 +1692,6 @@
      "popis": "dodávka pohrebných truhiel a pohrebné doplnky"
     },
     {
-     "datum": "2025-12-03",
-     "dodavatel": "EKORAD spol. s r.o.",
-     "ico": "31450911",
-     "suma": 52073.28,
-     "popis": "revitalizácia fontány Svetový poštár, Poštová ulica, Bratislava"
-    },
-    {
      "datum": "2026-07-23",
      "dodavatel": "GENESIS POZEMNÉ STAVBY, s.r.o.",
      "ico": "46059105",
@@ -1732,6 +1725,13 @@
      "ico": "50635310",
      "suma": 42508.8,
      "popis": "dodávka pohrebných truhiel a pohrebné doplnky"
+    },
+    {
+     "datum": "2026-07-21",
+     "dodavatel": "EKORAD spol. s r.o.",
+     "ico": "31450911",
+     "suma": 41095.53,
+     "popis": "Čistenie, údržba, prevádzkovanie a opravy fontán v Bratislave"
     }
    ],
    "median_dni_uhrady": null
@@ -1740,7 +1740,7 @@
    "organizacia": "Marianum",
    "typ": "objednávky",
    "zdroj": "https://data.bratislava.sk/datasets/81abdb9566e84d00aaad5ffd953d791a",
-   "zaznamov": 5717,
+   "zaznamov": 5732,
    "vynechane_bez_ico": 2378,
    "roky": {
     "2022": {
@@ -1756,20 +1756,20 @@
      "suma": 6032399
     },
     "2025": {
-     "pocet": 1069,
-     "suma": 10830452
+     "pocet": 1078,
+     "suma": 11006827
     },
     "2026": {
-     "pocet": 734,
-     "suma": 6569922
+     "pocet": 740,
+     "suma": 6576579
     }
    },
    "dodavatelia_posledne_3_roky": [
     {
      "ico": "40231551",
      "nazov": "Vladimír Novák",
-     "pocet": 43,
-     "suma": 6031767
+     "pocet": 44,
+     "suma": 6199317
     },
     {
      "ico": "50635310",
@@ -1804,8 +1804,8 @@
     {
      "ico": "35778806",
      "nazov": "zares, spol. s r.o.",
-     "pocet": 58,
-     "suma": 656911
+     "pocet": 59,
+     "suma": 657452
     },
     {
      "ico": "37028707",
@@ -1862,6 +1862,12 @@
      "suma": 183707
     },
     {
+     "ico": "44921730",
+     "nazov": "Humania spol. s r.o.",
+     "pocet": 46,
+     "suma": 152679
+    },
+    {
      "ico": "54656885",
      "nazov": "Komunálny podnik mesta Bratislavy",
      "pocet": 12,
@@ -1872,12 +1878,6 @@
      "nazov": "Technology Solutions Bene Slovakia, s.r.o.",
      "pocet": 31,
      "suma": 149051
-    },
-    {
-     "ico": "44921730",
-     "nazov": "Humania spol. s r.o.",
-     "pocet": 45,
-     "suma": 148989
     },
     {
      "ico": "55793282",
@@ -2019,5 +2019,5 @@
  "chyby": [
   "Marianum zmluvy: Marianum zmluvy: žiadne použiteľné riadky"
  ],
- "aktualizovane": "2026-12-01T22:53:27+00:00"
+ "aktualizovane": "2026-12-08T15:42:34+00:00"
 }

@@ -3,7 +3,7 @@
  "pocty": {
   "katalog": 603,
   "osobitne": 34,
-  "vynechane": 19,
+  "vynechane": 22,
   "na_webe": 29
  },
  "datasety": [
@@ -2380,7 +2380,7 @@
    "id": "aba12fd2cbac4843bc7406151bc66106",
    "nazov": "Cestovné poriadky MHD vo formáte GTFS",
    "kategoria": "Doprava a komunikácie",
-   "upravene": 1796101238000,
+   "upravene": 1796360443000,
    "riadkov": null,
    "stav": "na_webe",
    "kde": "/bratislava/doprava",
@@ -2587,30 +2587,57 @@
    "nazov": "Počet prechádzajúcich chodcov podľa sčítačov za hodinu",
    "kategoria": "Doprava a komunikácie",
    "upravene": 1771492980000,
-   "riadkov": 875911,
+   "riadkov": 879223,
    "stav": "na_webe",
    "kde": "/bratislava/doprava#premavka",
    "pozn": "Sčítače chodcov"
+  },
+  {
+   "id": "0ac2a371f77346aca6080da8a2f090de",
+   "nazov": "Počet prechádzajúcich chodcov podľa sčítačov za hodinu - test",
+   "kategoria": "Doprava a komunikácie",
+   "upravene": 1796633169000,
+   "riadkov": 879775,
+   "stav": "vynechane",
+   "dovod": "Príliš veľký na všeobecný import (879775 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "097b7c8bc4b94560a7e34c9e64139a5e",
    "nazov": "Počet prejazdov cyklistov podľa sčítačov za hodinu",
    "kategoria": "Doprava a komunikácie",
    "upravene": 1771492966000,
-   "riadkov": 875911,
+   "riadkov": 879223,
    "stav": "na_webe",
    "kde": "/bratislava/doprava#premavka",
    "pozn": "Sčítače cyklistov"
+  },
+  {
+   "id": "a31e2011f8f84af2941eaec4a9b1a98f",
+   "nazov": "Počet prejazdov cyklistov podľa sčítačov za hodinu - test",
+   "kategoria": "Doprava a komunikácie",
+   "upravene": 1796642190000,
+   "riadkov": 879775,
+   "stav": "vynechane",
+   "dovod": "Príliš veľký na všeobecný import (879775 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "7b5628f9234a461e8becfa37665290b3",
    "nazov": "Počet prejazdov vozidiel podľa sčítačov za hodinu",
    "kategoria": "Doprava a komunikácie",
    "upravene": 1771492972000,
-   "riadkov": 507274,
+   "riadkov": 510010,
    "stav": "na_webe",
    "kde": "/bratislava/doprava#premavka",
    "pozn": "Sčítače áut"
+  },
+  {
+   "id": "083eee637f50442c8eab2776591be209",
+   "nazov": "Počet prejazdov vozidiel podľa sčítačov za hodinu - test",
+   "kategoria": "Doprava a komunikácie",
+   "upravene": 1796633768000,
+   "riadkov": 510466,
+   "stav": "vynechane",
+   "dovod": "Príliš veľký na všeobecný import (510466 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "34a7ec013dcd4ba4a1bd6f7051e13a78",
@@ -4012,7 +4039,7 @@
    "nazov": "Faktúry Magistrátu hlavného mesta SR Bratislava od roku 2011",
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778151953000,
-   "riadkov": 151729,
+   "riadkov": 151809,
    "stav": "osobitne",
    "kde": "/bratislava/financie#faktury",
    "pozn": "Faktúry magistrátu"
@@ -4042,7 +4069,7 @@
    "nazov": "Faktúry Pohrebníctva mesta Bratislava - MARIANUM",
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778142878000,
-   "riadkov": 17248,
+   "riadkov": 17274,
    "stav": "osobitne",
    "kde": "/bratislava/financie#faktury",
    "pozn": "Faktúry Marianum"
@@ -4191,7 +4218,7 @@
    "nazov": "Objednávky Magistrátu hlavného mesta SR Bratislava od roku 2011",
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778151897000,
-   "riadkov": 65998,
+   "riadkov": 66151,
    "stav": "osobitne",
    "kde": "/bratislava/financie#faktury",
    "pozn": "Objednávky magistrátu"
@@ -4211,7 +4238,7 @@
    "nazov": "Objednávky Pohrebníctva mesta Bratislava - MARIANUM",
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778142871000,
-   "riadkov": 5717,
+   "riadkov": 5732,
    "stav": "katalog",
    "kde": "/bratislava/katalog/81abdb9566e84d00aaad5ffd953d791a",
    "stlpcov": 9
@@ -4818,7 +4845,7 @@
    "nazov": "Zmluvy Magistrátu hlavného mesta SR Bratislava zverejnené od júla 2022",
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778151852000,
-   "riadkov": 13449,
+   "riadkov": 13494,
    "stav": "na_webe",
    "kde": "/bratislava/financie",
    "pozn": "Zmluvy magistrátu"
@@ -4838,7 +4865,7 @@
    "nazov": "Zmluvy Odvozu a likvidácie odpadu Bratislava (OLO)",
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778136780000,
-   "riadkov": 1949,
+   "riadkov": 1952,
    "stav": "osobitne",
    "kde": "/bratislava/financie#faktury",
    "pozn": "Zmluvy OLO"
@@ -6837,5 +6864,5 @@
    "stlpcov": 7
   }
  ],
- "aktualizovane": "2026-12-01T22:51:47+00:00"
+ "aktualizovane": "2026-12-08T15:41:31+00:00"
 }

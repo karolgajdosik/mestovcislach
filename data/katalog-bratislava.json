@@ -1,6 +1,6 @@
 {
  "zdroj": "https://data.bratislava.sk",
- "pocet": 684,
+ "pocet": 687,
  "datasety": [
   {
    "id": "cd6711958334494685f4e01f4ab3e482",
@@ -1473,17 +1473,17 @@
    "kategorie": [
     "/Categories/Doprava a komunikácie"
    ],
-   "upravene": 1796101238000,
+   "upravene": 1796360443000,
    "popis": "Cestovné poriadky MHD vo formáte GTFS",
    "jazyk": "sk",
    "licencia": "CC BY 4.0",
-   "velkost": 6383231,
+   "velkost": 6342245,
    "typove_slova": [
     "CSV Collection",
     "Metadata",
     "zip"
    ],
-   "upravene_ms": 1796101238000
+   "upravene_ms": 1796360443000
   },
   {
    "id": "4a8eab30e596432486f494649840c694",
@@ -6799,7 +6799,7 @@
    "popis": "Dataset všetkých faktúr Magistrátu hlavného mesta SR Bratislava od roku 2011. Dataset je aktualizovaný v nočných hodinách. V prípade výpadku, čí chýbajúcej aktualizácii nás prosím kontaktujte na data@bratislava.sk.",
    "jazyk": "en-gb",
    "licencia": "CC BY-NC 4.0",
-   "velkost": 116506624,
+   "velkost": 116555776,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -6819,7 +6819,7 @@
      "nazov": "Faktúry_Magistrátu_hlavného_mesta_SR_Bratislava_od_roku_2011",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 151729,
+     "pocet": 151809,
      "polia": [
       [
        "IDENTIFIKÁTOR_FAKTÚRY",
@@ -7107,7 +7107,7 @@
    "popis": "Faktúry Pohrebníctva mesta Bratislava - MARIANUM",
    "jazyk": "sk",
    "licencia": "CC BY-NC 4.0",
-   "velkost": 8675328,
+   "velkost": 8691712,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -7127,7 +7127,7 @@
      "nazov": "Nove_faktury_marianum3",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 17248,
+     "pocet": 17274,
      "polia": [
       [
        "Interné_číslo_faktúry",
@@ -12179,7 +12179,7 @@
    "popis": "Dataset všetkých objednávok Magistrátu hlavného mesta SR Bratislava od roku 2011. Dataset je aktualizovaný v nočných hodinách. V prípade výpadku, čí chýbajúcej aktualizácii nás prosím kontaktujte na data@bratislava.sk.",
    "jazyk": "en-gb",
    "licencia": "CC BY-NC 4.0",
-   "velkost": 52133888,
+   "velkost": 52232192,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -12197,7 +12197,7 @@
      "nazov": "Objednávky_Magistrátu_hlavného_mesta_SR_Bratislava_od_roku_2011",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 65998,
+     "pocet": 66151,
      "polia": [
       [
        "IDENTIFIKÁTOR_OBJEDNÁVKY",
@@ -12436,7 +12436,7 @@
      "nazov": "Nove_objednavky_marianum",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 5717,
+     "pocet": 5732,
      "polia": [
       [
        "Číslo_objednávky",
@@ -23880,7 +23880,7 @@
    "popis": "Dáta môžu byť spätne upravované (maximálne do dvoch mesiacov spätne), kvôli výpadkom sčítačov, ku ktorým môže prísť z dôvodu vplyvov počasia, prípadne z iných dôvodov. V prípade chybnej kalibrácie prístroja nie je možné dáta spätne dopočítať.&nbsp;",
    "jazyk": "sk",
    "licencia": "CC BY 4.0",
-   "velkost": 234954752,
+   "velkost": 235659264,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -23900,7 +23900,7 @@
      "nazov": "chodci10_01",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 875911,
+     "pocet": 879223,
      "polia": [
       [
        "NAZOV",
@@ -23946,6 +23946,91 @@
        "ObjectId",
        "OID",
        "ObjectId"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "0ac2a371f77346aca6080da8a2f090de",
+   "nazov": "Počet prechádzajúcich chodcov podľa sčítačov za hodinu - test",
+   "typ": "Feature Service",
+   "url": "https://services8.arcgis.com/pRlN1m0su5BYaFAS/arcgis/rest/services/Počet_prechádzajúcich_chodcov_podľa_sčítačov_za_hodinu_-_test/FeatureServer",
+   "tagy": [
+    "Sčítače"
+   ],
+   "kategorie": [
+    "/Categories/Doprava a komunikácie"
+   ],
+   "upravene": 1796633169000,
+   "popis": "Dáta môžu byť spätne upravované (maximálne do dvoch mesiacov spätne), kvôli výpadkom sčítačov, ku ktorým môže prísť z dôvodu vplyvov počasia, prípadne z iných dôvodov. V prípade chybnej kalibrácie prístroja nie je možné dáta spätne dopočítať.",
+   "jazyk": "sk-sk",
+   "licencia": "CC BY 4.0",
+   "velkost": 151805952,
+   "typove_slova": [
+    "ArcGIS Server",
+    "Data",
+    "Feature Access",
+    "Feature Service",
+    "Service",
+    "Singlelayer",
+    "Table",
+    "Hosted Service"
+   ],
+   "upravene_ms": 1796633169000,
+   "sluzba": "https://services8.arcgis.com/pRlN1m0su5BYaFAS/arcgis/rest/services/Počet_prechádzajúcich_chodcov_podľa_sčítačov_za_hodinu_-_test/FeatureServer",
+   "vrstvy": [
+    {
+     "id": 0,
+     "nazov": "data",
+     "druh": "tabulka",
+     "geometria": null,
+     "pocet": 879775,
+     "polia": [
+      [
+       "NAZOV",
+       "String",
+       "NAZOV"
+      ],
+      [
+       "ZEMEPISNA_SIRKA",
+       "Double",
+       "ZEMEPISNA_SIRKA"
+      ],
+      [
+       "ZEMEPISNA_DLZKA",
+       "Double",
+       "ZEMEPISNA_DLZKA"
+      ],
+      [
+       "SMER_DO",
+       "String",
+       "SMER_DO"
+      ],
+      [
+       "SMER_Z",
+       "String",
+       "SMER_Z"
+      ],
+      [
+       "DATUM_A_CAS",
+       "Date",
+       "DATUM_A_CAS"
+      ],
+      [
+       "POCET_DO",
+       "Integer",
+       "POCET_DO"
+      ],
+      [
+       "POCET_Z",
+       "Integer",
+       "POCET_Z"
+      ],
+      [
+       "FID",
+       "OID",
+       "FID"
       ]
      ]
     }
@@ -23967,7 +24052,7 @@
    "popis": "Dáta môžu byť spätne upravované (maximálne do dvoch mesiacov spätne), kvôli výpadkom sčítačov, ku ktorým môže prísť z dôvodu vplyvov počasia, prípadne z iných dôvodov. V prípade chybnej kalibrácie prístroja nie je možné dáta spätne dopočítať.&nbsp;",
    "jazyk": "sk",
    "licencia": "CC BY 4.0",
-   "velkost": 234373120,
+   "velkost": 235077632,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -23987,7 +24072,7 @@
      "nazov": "cyklisti2_0",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 875911,
+     "pocet": 879223,
      "polia": [
       [
        "NAZOV",
@@ -24039,6 +24124,91 @@
    ]
   },
   {
+   "id": "a31e2011f8f84af2941eaec4a9b1a98f",
+   "nazov": "Počet prejazdov cyklistov podľa sčítačov za hodinu - test",
+   "typ": "Feature Service",
+   "url": "https://services8.arcgis.com/pRlN1m0su5BYaFAS/arcgis/rest/services/Počet_prejazdov_cyklistov_podľa_sčítačov_za_hodinu_-_test/FeatureServer",
+   "tagy": [
+    "Sčítače"
+   ],
+   "kategorie": [
+    "/Categories/Doprava a komunikácie"
+   ],
+   "upravene": 1796642190000,
+   "popis": "Dáta môžu byť spätne upravované (maximálne do dvoch mesiacov spätne), kvôli výpadkom sčítačov, ku ktorým môže prísť z dôvodu vplyvov počasia, prípadne z iných dôvodov. V prípade chybnej kalibrácie prístroja nie je možné dáta spätne dopočítať.",
+   "jazyk": "sk-sk",
+   "licencia": "CC BY 4.0",
+   "velkost": 151789568,
+   "typove_slova": [
+    "ArcGIS Server",
+    "Data",
+    "Feature Access",
+    "Feature Service",
+    "Service",
+    "Singlelayer",
+    "Table",
+    "Hosted Service"
+   ],
+   "upravene_ms": 1796642190000,
+   "sluzba": "https://services8.arcgis.com/pRlN1m0su5BYaFAS/arcgis/rest/services/Počet_prejazdov_cyklistov_podľa_sčítačov_za_hodinu_-_test/FeatureServer",
+   "vrstvy": [
+    {
+     "id": 0,
+     "nazov": "data",
+     "druh": "tabulka",
+     "geometria": null,
+     "pocet": 879775,
+     "polia": [
+      [
+       "NAZOV",
+       "String",
+       "NAZOV"
+      ],
+      [
+       "ZEMEPISNA_SIRKA",
+       "Double",
+       "ZEMEPISNA_SIRKA"
+      ],
+      [
+       "ZEMEPISNA_DLZKA",
+       "Double",
+       "ZEMEPISNA_DLZKA"
+      ],
+      [
+       "SMER_DO",
+       "String",
+       "SMER_DO"
+      ],
+      [
+       "SMER_Z",
+       "String",
+       "SMER_Z"
+      ],
+      [
+       "DATUM_A_CAS",
+       "Date",
+       "DATUM_A_CAS"
+      ],
+      [
+       "POCET_DO",
+       "Integer",
+       "POCET_DO"
+      ],
+      [
+       "POCET_Z",
+       "Integer",
+       "POCET_Z"
+      ],
+      [
+       "FID",
+       "OID",
+       "FID"
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "id": "7b5628f9234a461e8becfa37665290b3",
    "nazov": "Počet prejazdov vozidiel podľa sčítačov za hodinu",
    "typ": "Feature Service",
@@ -24054,7 +24224,7 @@
    "popis": "Dáta môžu byť spätne upravované (maximálne do dvoch mesiacov spätne), kvôli výpadkom sčítačov, ku ktorým môže prísť z dôvodu vplyvov počasia, prípadne z iných dôvodov. V prípade chybnej kalibrácie prístroja nie je možné dáta spätne dopočítať.&nbsp;",
    "jazyk": "sk",
    "licencia": "CC BY 4.0",
-   "velkost": 120061952,
+   "velkost": 120643584,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -24074,7 +24244,7 @@
      "nazov": "vozidla_00",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 507274,
+     "pocet": 510010,
      "polia": [
       [
        "NAZOV",
@@ -24120,6 +24290,91 @@
        "ObjectId",
        "OID",
        "ObjectId"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "083eee637f50442c8eab2776591be209",
+   "nazov": "Počet prejazdov vozidiel podľa sčítačov za hodinu - test",
+   "typ": "Feature Service",
+   "url": "https://services8.arcgis.com/pRlN1m0su5BYaFAS/arcgis/rest/services/Počet_prejazdov_vozidiel_podľa_sčítačov_za_hodinu_-_test/FeatureServer",
+   "tagy": [
+    "Sčítače"
+   ],
+   "kategorie": [
+    "/Categories/Doprava a komunikácie"
+   ],
+   "upravene": 1796633768000,
+   "popis": "Dáta môžu byť spätne upravované (maximálne do dvoch mesiacov spätne), kvôli výpadkom sčítačov, ku ktorým môže prísť z dôvodu vplyvov počasia, prípadne z iných dôvodov. V prípade chybnej kalibrácie prístroja nie je možné dáta spätne dopočítať.",
+   "jazyk": "sk-sk",
+   "licencia": "CC BY 4.0",
+   "velkost": 81526784,
+   "typove_slova": [
+    "ArcGIS Server",
+    "Data",
+    "Feature Access",
+    "Feature Service",
+    "Service",
+    "Singlelayer",
+    "Table",
+    "Hosted Service"
+   ],
+   "upravene_ms": 1796633768000,
+   "sluzba": "https://services8.arcgis.com/pRlN1m0su5BYaFAS/arcgis/rest/services/Počet_prejazdov_vozidiel_podľa_sčítačov_za_hodinu_-_test/FeatureServer",
+   "vrstvy": [
+    {
+     "id": 0,
+     "nazov": "data",
+     "druh": "tabulka",
+     "geometria": null,
+     "pocet": 510466,
+     "polia": [
+      [
+       "NAZOV",
+       "String",
+       "NAZOV"
+      ],
+      [
+       "ZEMEPISNA_SIRKA",
+       "Double",
+       "ZEMEPISNA_SIRKA"
+      ],
+      [
+       "ZEMEPISNA_DLZKA",
+       "Double",
+       "ZEMEPISNA_DLZKA"
+      ],
+      [
+       "SMER_DO",
+       "String",
+       "SMER_DO"
+      ],
+      [
+       "SMER_Z",
+       "String",
+       "SMER_Z"
+      ],
+      [
+       "DATUM_A_CAS",
+       "Date",
+       "DATUM_A_CAS"
+      ],
+      [
+       "POCET_DO",
+       "Integer",
+       "POCET_DO"
+      ],
+      [
+       "POCET_Z",
+       "Integer",
+       "POCET_Z"
+      ],
+      [
+       "FID",
+       "OID",
+       "FID"
       ]
      ]
     }
@@ -48665,7 +48920,7 @@
    "popis": "Dataset všetkých zmlúv Magistrátu hlavného mesta SR Bratislava zverejnených od júla 2022. Dataset je aktualizovaný v nočných hodinách. V prípade výpadku, čí chýbajúcej aktualizácii nás prosím kontaktujte na data@bratislava.sk.",
    "jazyk": "en-gb",
    "licencia": "CC BY-NC 4.0",
-   "velkost": 13443072,
+   "velkost": 13484032,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -48685,7 +48940,7 @@
      "nazov": "Zmluvy_Magistrátu_hlavného_mesta_SR_Bratislava_zverejnené_od_júla_2022",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 13449,
+     "pocet": 13494,
      "polia": [
       [
        "IČO_SAMOSPRÁVY",
@@ -48871,7 +49126,7 @@
      "nazov": "ccc",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 1949,
+     "pocet": 1952,
      "polia": [
       [
        "Číslo_zmluvy",
@@ -54484,5 +54739,5 @@
    ]
   }
  ],
- "aktualizovane": "2026-12-01T22:51:24+00:00"
+ "aktualizovane": "2026-12-08T15:41:15+00:00"
 }
