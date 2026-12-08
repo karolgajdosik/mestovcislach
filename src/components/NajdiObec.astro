@@ -24,7 +24,7 @@ const velke = vacsieObce().map((o) => ({ o, n: posledne(o.obyvatelia)?.[1] ?? 0 
       <ul id="no-navrhy" class="no-navrhy" role="listbox" hidden></ul>
       <p class="no-rychle" id="no-posledne" hidden><span>Naposledy pozreté:</span></p>
       {velke.length > 0 && <p class="no-rychle"><span>Väčšie mestá:</span>{velke.map(({ o }) => <a href={urlObce(o)} translate="no">{o.nazov}</a>)}</p>}
-      <p class="no-rychle"><span>Nástroje:</span><a href="/datove-studio/">Dátové štúdio – 3D a porovnanie</a><a href="/rebricky/">Rebríčky obcí</a><a href="/mapa-obci/">Mapa obcí</a><a href="/hry/">Hry</a><a href="/videozona/">Videozóna</a></p>
+      <p class="no-rychle"><span>Nástroje:</span><a href="/datove-studio/">Dátové štúdio – 3D a porovnanie</a><a href="/rebricky/">Rebríčky obcí</a><a href="/mapa-obci/">Mapa obcí</a></p>
       <div class="no-vyber">
         <label>Kraj<select id="no-kraj"><option value="">— vyberte —</option>{k.map((x, i) => <option value={i}>{x.nazov}</option>)}</select></label>
         <label>Okres<select id="no-okres" disabled><option value="">—</option></select></label>
@@ -85,6 +85,9 @@ const velke = vacsieObce().map((o) => ({ o, n: posledne(o.obyvatelia)?.[1] ?? 0 
     const box = document.getElementById('no-posledne');
     try {
       const zoz: { n: string; u: string; p?: string }[] = JSON.parse(localStorage.getItem('obce-posledne') || '[]');
+      // naposledy otvorené krajské mesto (predtým „Pokračovať“ v ľavom paneli)
+      const m: { slug?: string; nazov?: string } | null = JSON.parse(localStorage.getItem('mesto-posledne') || 'null');
+      if (m?.slug && /^[a-z-]+$/.test(m.slug) && !zoz.some((x) => x.u === `/${m.slug}`)) zoz.unshift({ n: m.nazov ?? m.slug, u: `/${m.slug}`, p: 'naposledy otvorené mesto' });
       if (box && zoz.length) {
         zoz.filter((x) => typeof x.u === 'string' && x.u.startsWith('/')).forEach((x) => { const a = document.createElement('a'); a.href = x.u; a.textContent = x.n; a.title = x.p ?? ''; a.translate = false; box.append(a); });
         box.hidden = box.querySelectorAll('a').length === 0;
