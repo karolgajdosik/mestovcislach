@@ -1,17 +1,13 @@
-
-Running kernel seems to be up-to-date.
-
-Restarting services...
-
-Service restarts being deferred:
- systemctl restart hosted-compute-agent.service
-
-No containers need to be restarted.
-
-No user sessions are running outdated binaries.
-
-No VM guests are running outdated hypervisor (qemu) binaries on this host.
-VIDEOZONA {"js": [], "konzola": [], "zlyhane": ["fetch https://tiles.openfreemap.org/planet/20261122_124456_pt/11/1132/708.pbf net::ERR_ABORTED", "fetch https://tiles.openfreemap.org/planet/20261122_124456_pt/11/1132/707.pbf net::ERR_ABORTED", "fetch https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1132/708.png net::ERR_ABORTED", "fetch https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1132/707.png net::ERR_ABORTED", "fetch https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/566/354.png net::ERR_ABORTED", "fetch https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/566/353.png net::ERR_ABORTED", "fetch https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4525/2830.png net::ERR_ABORTED", "fetch https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4526/2830.png net::ERR_ABORTED", "fetch https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4524/2830.png net::ERR_ABORTED", "fetch https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4527/2830.png net::ERR_ABORTED", "fetch https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4528/2832.png net::ERR_ABORTED", "fetch https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9052/5662.png net::ERR_ABORTED", "fetch https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4527/2831.png net::ERR_ABORTED", "fetch https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1132/708.png net::ERR_ABORTED", "fetch https://tiles.openfreemap.org/planet/20261122_124456_pt/14/9052/5663.pbf net::ERR_ABORTED", "fetch https://tiles.openfreemap.org/planet/20261122_124456_pt/14/9052/5662.pbf net::ERR_ABORTED", "fetch https://tiles.openfreemap.org/planet/20261122_124456_pt/13/4527/2831.pbf net::ERR_ABORTED", "fetch https://tiles.openfreemap.org/planet/20261122_124456_pt/14/9051/5664.pbf net::ERR_ABORTED", "fetch https://tiles.openfreemap.org/planet/20261122_124456_pt/14/9051/5664.pbf net::ERR_ABORTED", "fetch https://tiles.openfreemap.org/planet/20261122_124456_pt/14/9051/5664.pbf net::ERR_A
-ODKAZY 0 z 0 zlych 0 []
-RYCHLOST {}
+/ 1440 {'b': False, 'm': 1340, 's': 1440, 'sez': 2} []
+/ 390 {'b': False, 'm': 390, 's': 390, 'sez': 2} []
+/bratislavsky-kraj/senec/senec/ 1440 {'b': False, 'm': 1340, 's': 1440, 'sez': 0} []
+/bratislavsky-kraj/senec/senec/ 390 {'b': False, 'm': 390, 's': 390, 'sez': 0} []
+/hry/ 1440 {'b': False, 'm': 1340, 's': 1440, 'sez': 0} []
+/hry/ 390 {'b': False, 'm': 390, 's': 390, 'sez': 0} []
+/datove-studio/ 1440 {'b': False, 'm': 1340, 's': 1440, 'sez': 0} []
+/datove-studio/ 390 {'b': False, 'm': 390, 's': 390, 'sez': 0} []
+/o-datach/ 1440 {'b': False, 'm': 1340, 's': 1440, 'sez': 0} []
+/o-datach/ 390 {'b': False, 'm': 390, 's': 390, 'sez': 0} []
+/trnava 1440 {'b': True, 'm': 1040, 's': 1440, 'sez': 0} []
+/trnava 390 {'b': False, 'm': 390, 's': 390, 'sez': 0} []
 HOTOVO
