@@ -1163,8 +1163,8 @@
   {
    "typ": "zmluvy",
    "zdroj": "https://opendata.kosice.sk/datasets/6b66219049674794b462b90512081220",
-   "zaznamov": 47258,
-   "skryte_fyzicke_osoby": 7235,
+   "zaznamov": 47394,
+   "skryte_fyzicke_osoby": 7247,
    "roky": {
     "2010": {
      "pocet": 2,
@@ -1263,10 +1263,10 @@
      "fo_suma": 80771190
     },
     "2026": {
-     "pocet": 1193,
-     "suma": 248002887,
-     "fo_pocet": 547,
-     "fo_suma": 97636655
+     "pocet": 1211,
+     "suma": 248119998,
+     "fo_pocet": 559,
+     "fo_suma": 97747481
     }
    },
    "dodavatelia_posledne_3_roky": [
@@ -1841,8 +1841,8 @@
   {
    "typ": "objednávky",
    "zdroj": "https://opendata.kosice.sk/datasets/06d4cb2866c54b43bb1997f7edf86f4d",
-   "zaznamov": 24509,
-   "skryte_fyzicke_osoby": 5241,
+   "zaznamov": 24539,
+   "skryte_fyzicke_osoby": 5245,
    "roky": {
     "2011": {
      "pocet": 991,
@@ -1935,10 +1935,10 @@
      "fo_suma": 532883
     },
     "2026": {
-     "pocet": 1871,
-     "suma": 12419269,
-     "fo_pocet": 241,
-     "fo_suma": 462174
+     "pocet": 1901,
+     "suma": 12523373,
+     "fo_pocet": 245,
+     "fo_suma": 463335
     }
    },
    "dodavatelia_posledne_3_roky": [
@@ -1950,14 +1950,14 @@
     },
     {
      "ico": "44518684",
-     "pocet": 472,
-     "suma": 7196414,
+     "pocet": 475,
+     "suma": 7280300,
      "nazov": "Bytový podnik mesta Košice, s.r.o."
     },
     {
      "ico": "17078202",
-     "pocet": 602,
-     "suma": 1502345,
+     "pocet": 605,
+     "suma": 1503739,
      "nazov": "Správa mestskej zelene v Košiciach"
     },
     {
@@ -2114,32 +2114,11 @@
      "popis": "Na základe Rámcovej dohody č. 2026000626 si u Vás objednávame práce stavebnej údržby - dlaždené kryty pozemných komunikácií podľa špecifikácie uvedenej v prílohe. Fakturácia na základe skutočne vykona"
     },
     {
-     "datum": "2025-12-07",
-     "dodavatel": "ESA Construction s.r.o.",
-     "ico": "53105311",
-     "suma": 150862.01,
-     "popis": "V súlade s výsledkom verejného obstarávania na predmet zákazky \"Výmena svietidiel vo vybraných MŠ\" si u Vás objednávame uskutočnenie všetkých prác a dodávok v rozsahu výkazu výmer.- celková cena diela"
-    },
-    {
-     "datum": "2025-12-07",
-     "dodavatel": "CAMEO, s.r.o.",
-     "ico": "31693237",
-     "suma": 150526.18,
-     "popis": "V súlade s výsledkom verejného obstarávania na predmet zákazky \"Výmena nášľapných vrstiev vo vybraných ŠZ\" si u Vás objednávame uskutočnenie všetkých prác a dodávok v rozsahu výkazu výmer.- celková ce"
-    },
-    {
      "datum": "2026-02-22",
      "dodavatel": "Unique People, s.r.o.",
      "ico": "46789146",
      "suma": 146105.4,
      "popis": "Na základe rámcovej dohody č. 2026000395, čl. II bod 4 si u Vás objednávame prenájom licencií produktov spoločnosti Microsoft podľa priloženého zoznamu na 4 mesiace (Marec - Jún)."
-    },
-    {
-     "datum": "2025-12-07",
-     "dodavatel": "CENAV, s.r.o.",
-     "ico": "44049323",
-     "suma": 143747.27,
-     "popis": "V súlade s výsledkom verejného obstarávania na predmet zákazky \"Stavebné úpravy v časti 2.NP ŠZ Petzvalova 4\" si u Vás objednávame uskutočnenie všetkých prác a dodávok v rozsahu výkazu výmer.- celková"
     },
     {
      "datum": "2026-06-25",
@@ -2168,9 +2147,30 @@
      "ico": "46150749",
      "suma": 116572.3,
      "popis": "Objednávame si u Vás na základe cenovej ponuky :Dodanie a výmena s montážou pôvodných trubicových stropných svietidiel za LED svietidlá v pasáži na ulici Budapeštianska.Cena je uvedená s DPH"
+    },
+    {
+     "datum": "2026-06-14",
+     "dodavatel": "Unique People, s.r.o.",
+     "ico": "46789146",
+     "suma": 116295.58,
+     "popis": "Na základe rámcovej dohody č. 2026000395, čl. II bod 4 si u Vás objednávame prenájom licencií produktov spoločnosti Microsoft podľa priloženého zoznamu na 3 mesiace (Júl-September)."
+    },
+    {
+     "datum": "2026-09-06",
+     "dodavatel": "Unique People, s.r.o.",
+     "ico": "46789146",
+     "suma": 114800.28,
+     "popis": "Na základe rámcovej dohody č. 2026000395, čl. II bod 4 si u Vás objednávame prenájom licencií produktov spoločnosti Microsoft podľa priloženého zoznamu na 3 mesiace (Október - December)."
+    },
+    {
+     "datum": "2026-06-08",
+     "dodavatel": "Bytový podnik mesta Košice, s.r.o.",
+     "ico": "44518684",
+     "suma": 109504.2,
+     "popis": "Na základe rámcovej dohody č. 2026000626 si u Vás objednávame práce stavebnej údržby - dlaždené kryty pozemných komunikácií podľa špecifikácie uvedenej v prílohe. Fakturácia na základe skutočne vykona"
     }
    ]
   }
  ],
- "aktualizovane": "2026-12-01T22:58:38+00:00"
+ "aktualizovane": "2026-12-08T15:46:00+00:00"
 }
