@@ -40,6 +40,10 @@ const pas = KRAJSKE_KODY.map(([skr, kod]) => {
 }).filter(Boolean) as { skr: string; nazov: string; v: number; zmena: number | null }[];
 // najnovšia aktualizácia akýchkoľvek údajov (nie len zoznamu obcí, ktorý sa mení raz za mesiac)
 const aktualizovane = (() => { const d = poslednaAktualizacia(); return isNaN(+d) ? '' : d.toLocaleDateString('sk-SK', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'Europe/Bratislava' }); })();
+// sezónne témy (predtým v ľavom paneli) – po skončení sezóny zmiznú samé
+const teraz = new Date();
+const volby = teraz >= new Date('2026-10-17') && teraz < new Date('2027-01-01');
+const rozpocty = teraz < new Date('2027-04-01');
 const pripravujeme = MESTA.filter((m) => !m.aktivne);
 ---
 <Base title="mestovčíslach.sk – slovenské mestá v číslach" description="Otvorené dáta o slovenských mestách prehľadne a so zdrojmi: obyvatelia, voľby, peniaze, doprava, výstavba a živé údaje." jsonld={webSite()}>
@@ -49,9 +53,9 @@ const pripravujeme = MESTA.filter((m) => !m.aktivne);
       <h1>Slovensko <span>v číslach.</span></h1>
       <p class="lead">Každá obec a každé mesto – obyvatelia, voľby, rozpočet, zmluvy, doprava, výstavba aj živé údaje. Bez registrácie, so zdrojom pri každom čísle.</p>
       <p class="skuste"><span class="mono">Skúste:</span>
-        <a href="/bratislava">Bratislava</a>
+        {volby && <a href="/volby-2026" class="skuste-sezona">Voľby 2026 v číslach</a>}
+        {rozpocty && <a href="/rozpocty-2027" class="skuste-sezona">Rozpočty miest 2027</a>}
         <a href="/bratislava/dane">Kam idú moje dane</a>
-        <a href="/rebricky/">Rebríčky obcí</a>
         <a href="/datove-studio/">Porovnať obce v 3D</a>
       </p>
       <dl class="pocitadla">
@@ -128,6 +132,7 @@ const pripravujeme = MESTA.filter((m) => !m.aktivne);
   .skuste .mono { font-size: 0.72rem; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-right: 2px; }
   .skuste a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); text-decoration: none; font-size: 0.92rem; font-weight: 500; }
   .skuste a:hover { border-color: var(--accent); }
+  .skuste a.skuste-sezona { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); color: var(--accent); font-weight: 600; }
   .pocitadla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 0; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
   .pocitadla div { background: var(--card); padding: 14px 16px; display: flex; flex-direction: column-reverse; gap: 2px; min-width: 0; }
   .pocitadla dt { font-size: 0.8rem; color: var(--muted); }
