@@ -2,14 +2,14 @@
  "mesto": "presov",
  "ico": "00327646",
  "od": "2022-01-01",
- "do": "2026-12-06",
+ "do": "2026-12-07",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 6325,
+  "zaznamov": 6333,
   "skryte_fyzicke_osoby": 1599,
   "roky": {
    "2022": {
@@ -37,8 +37,8 @@
     "fo_suma": 8470220
    },
    "2026": {
-    "pocet": 1173,
-    "suma": 76619183,
+    "pocet": 1181,
+    "suma": 77448449,
     "fo_pocet": 325,
     "fo_suma": 1904529
    }
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-07T17:15:40+00:00"
+ "aktualizovane": "2026-12-08T16:54:06+00:00"
 }
