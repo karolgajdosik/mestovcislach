@@ -5,7 +5,7 @@
   "licencia": "verejné údaje podľa zákona č. 211/2000 Z. z."
  },
  "od": "2022-01-01",
- "do": "2026-12-07",
+ "do": "2026-12-08",
  "mestske_casti": {
   "Devín": {
    "zmluv": 561,
@@ -212,8 +212,8 @@
    ]
   },
   "Devínska Nová Ves": {
-   "zmluv": 1459,
-   "suma": 64931106,
+   "zmluv": 1462,
+   "suma": 65191334,
    "roky": {
     "2022": [
      250,
@@ -232,12 +232,12 @@
      19516095
     ],
     "2026": [
-     263,
-     6830319
+     266,
+     7090547
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 525,
+    "zmluv": 527,
     "suma": 1023779
    },
    "najvacsi_partneri": [
@@ -262,8 +262,8 @@
     {
      "nazov": "MBM-GROUP a.s.",
      "ico": "36740519",
-     "zmluv": 37,
-     "suma": 6110125
+     "zmluv": 38,
+     "suma": 6370352
     },
     {
      "nazov": "Všeobecná úverová banka a.s.",
@@ -620,7 +620,7 @@
    ]
   },
   "Hlavné mesto": {
-   "zmluv": 15008,
+   "zmluv": 15010,
    "suma": 2714223732,
    "roky": {
     "2022": [
@@ -640,7 +640,7 @@
      334776233
     ],
     "2026": [
-     2850,
+     2852,
      624928417
     ]
    },
@@ -824,8 +824,8 @@
    ]
   },
   "Jarovce": {
-   "zmluv": 937,
-   "suma": 9791201,
+   "zmluv": 938,
+   "suma": 9820239,
    "roky": {
     "2022": [
      86,
@@ -844,8 +844,8 @@
      1756731
     ],
     "2026": [
-     93,
-     2785646
+     94,
+     2814684
     ]
    },
    "fyzicke_osoby": {
@@ -932,16 +932,16 @@
      "suma": 31733
     },
     {
+     "nazov": "ProfiGrant, s.r.o.",
+     "ico": "51015102",
+     "zmluv": 1,
+     "suma": 29038
+    },
+    {
      "nazov": "DREVOKOM SLOVAKIA s.r.o.",
      "ico": "47136201",
      "zmluv": 1,
      "suma": 23080
-    },
-    {
-     "nazov": "Bratislavský samosprávny kraj",
-     "ico": "36063606",
-     "zmluv": 7,
-     "suma": 23018
     }
    ],
    "najvacsie_zmluvy": [
@@ -1028,8 +1028,8 @@
    ]
   },
   "Karlova Ves": {
-   "zmluv": 2519,
-   "suma": 73208701,
+   "zmluv": 2522,
+   "suma": 73209181,
    "roky": {
     "2022": [
      564,
@@ -1048,13 +1048,13 @@
      8212235
     ],
     "2026": [
-     408,
-     23260712
+     411,
+     23261192
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 1026,
-    "suma": 3926583
+    "zmluv": 1027,
+    "suma": 3926673
    },
    "najvacsi_partneri": [
     {
@@ -1232,8 +1232,8 @@
    ]
   },
   "Lamač": {
-   "zmluv": 1361,
-   "suma": 35153660,
+   "zmluv": 1362,
+   "suma": 35197264,
    "roky": {
     "2022": [
      493,
@@ -1252,8 +1252,8 @@
      4758500
     ],
     "2026": [
-     187,
-     6605535
+     188,
+     6649138
     ]
    },
    "fyzicke_osoby": {
@@ -1436,8 +1436,8 @@
    ]
   },
   "Nové Mesto": {
-   "zmluv": 1800,
-   "suma": 123385081,
+   "zmluv": 1810,
+   "suma": 123408769,
    "roky": {
     "2022": [
      277,
@@ -1456,19 +1456,19 @@
      10986412
     ],
     "2026": [
-     492,
-     22239054
+     502,
+     22262743
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 624,
-    "suma": 5313987
+    "zmluv": 629,
+    "suma": 5314276
    },
    "najvacsi_partneri": [
     {
-     "nazov": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky",
+     "nazov": "Ministerstvo investícii regionálneho rozvoja a informatizácie SR",
      "ico": "50349287",
-     "zmluv": 29,
+     "zmluv": 30,
      "suma": 34383553
     },
     {
@@ -1640,8 +1640,8 @@
    ]
   },
   "Petržalka": {
-   "zmluv": 5183,
-   "suma": 215210434,
+   "zmluv": 5190,
+   "suma": 215401285,
    "roky": {
     "2022": [
      753,
@@ -1660,13 +1660,13 @@
      66104103
     ],
     "2026": [
-     972,
-     59367513
+     979,
+     59558363
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 2518,
-    "suma": 7487753
+    "zmluv": 2521,
+    "suma": 7488684
    },
    "najvacsi_partneri": [
     {
@@ -1844,8 +1844,8 @@
    ]
   },
   "Podunajské Biskupice": {
-   "zmluv": 1850,
-   "suma": 51192340,
+   "zmluv": 1851,
+   "suma": 51192581,
    "roky": {
     "2022": [
      234,
@@ -1864,13 +1864,13 @@
      11397075
     ],
     "2026": [
-     325,
-     18114337
+     326,
+     18114578
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 989,
-    "suma": 1322140
+    "zmluv": 990,
+    "suma": 1322381
    },
    "najvacsi_partneri": [
     {
@@ -2456,8 +2456,8 @@
    ]
   },
   "Ružinov": {
-   "zmluv": 2733,
-   "suma": 177881022,
+   "zmluv": 2737,
+   "suma": 177890103,
    "roky": {
     "2022": [
      334,
@@ -2476,13 +2476,13 @@
      27813497
     ],
     "2026": [
-     527,
-     71349485
+     531,
+     71358566
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 1531,
-    "suma": 2911376
+    "zmluv": 1533,
+    "suma": 2912382
    },
    "najvacsi_partneri": [
     {
@@ -3068,7 +3068,7 @@
    ]
   },
   "Vrakuňa": {
-   "zmluv": 1135,
+   "zmluv": 1136,
    "suma": 27048616,
    "roky": {
     "2022": [
@@ -3088,7 +3088,7 @@
      6223199
     ],
     "2026": [
-     178,
+     179,
      5661677
     ]
    },
@@ -5000,5 +5000,5 @@
    }
   }
  },
- "aktualizovane": "2026-12-08T16:54:04+00:00"
+ "aktualizovane": "2026-12-09T19:07:37+00:00"
 }

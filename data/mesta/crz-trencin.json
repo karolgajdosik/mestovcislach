@@ -2,15 +2,15 @@
  "mesto": "trencin",
  "ico": "00312037",
  "od": "2022-01-01",
- "do": "2026-12-07",
+ "do": "2026-12-08",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 12707,
-  "skryte_fyzicke_osoby": 6984,
+  "zaznamov": 12714,
+  "skryte_fyzicke_osoby": 6985,
   "roky": {
    "2022": {
     "pocet": 1819,
@@ -37,9 +37,9 @@
     "fo_suma": 9669829
    },
    "2026": {
-    "pocet": 2448,
-    "suma": 104874081,
-    "fo_pocet": 1226,
+    "pocet": 2455,
+    "suma": 104885682,
+    "fo_pocet": 1227,
     "fo_suma": 2608805
    }
   },
@@ -137,8 +137,8 @@
    {
     "ico": "17317282",
     "nazov": "STRABAG s.r.o.",
-    "pocet": 36,
-    "suma": 2797501
+    "pocet": 37,
+    "suma": 2801801
    },
    {
     "ico": "36726885",
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-08T16:54:06+00:00"
+ "aktualizovane": "2026-12-09T19:07:39+00:00"
 }
