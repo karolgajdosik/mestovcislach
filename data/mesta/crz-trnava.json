@@ -2,7 +2,7 @@
  "mesto": "trnava",
  "ico": "00313114",
  "od": "2022-01-01",
- "do": "2026-12-08",
+ "do": "2026-12-09",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
@@ -231,22 +231,6 @@
     "url": "https://www.crz.gov.sk/zmluva/12384320/"
    },
    {
-    "datum": "2025-12-09",
-    "dodavatel": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky",
-    "ico": "50349287",
-    "suma": 2607923.1,
-    "popis": "ZMLUVA O POSKYTNUTÍ NENÁVRATNÉHO FINANČNÉHO PRÍSPEVKU reg. č. PSK-SIEA-007-2024-ITI-EFRR/F181",
-    "url": "https://www.crz.gov.sk/zmluva/11711232/"
-   },
-   {
-    "datum": "2025-12-09",
-    "dodavatel": "Ministerstvo investícií regionálneho rozvoja a informatizácie Slovenskej republiky",
-    "ico": "50349287",
-    "suma": 2607923.1,
-    "popis": "ZMLUVA O POSKYTNUTÍ NENÁVRATNÉHO FINANČNÉHO PRÍSPEVKU reg. č. PSK-SIEA-007-2024-ITI-EFRR/F181",
-    "url": "https://www.crz.gov.sk/zmluva/11726357/"
-   },
-   {
     "datum": "2025-12-16",
     "dodavatel": "Služby Cífer s.r.o.",
     "ico": "47843942",
@@ -285,6 +269,22 @@
     "suma": 1715984.21,
     "popis": "Dodatok č. 3 k zmluve o poskytnutí prostriedkov mechanizmu na podporu obnovy a odolnosti č. 044/02I02-29-V01/2024",
     "url": "https://www.crz.gov.sk/zmluva/12613491/"
+   },
+   {
+    "datum": "2026-07-20",
+    "dodavatel": "Ministerstvo dopravy Slovenskej republiky",
+    "ico": "30416094",
+    "suma": 1715984.21,
+    "popis": "Dodatok č.3 k Zmluve o PPM na podporu obnovy a odolnosti č.044_02I02_29_V0_12024 zo dňa 12.03.2024 _ PRACHÁREŇ",
+    "url": "https://www.crz.gov.sk/zmluva/12615191/"
+   },
+   {
+    "datum": "2026-02-11",
+    "dodavatel": "Ministerstvo práce, sociálnych vecí a rodiny SR",
+    "ico": "00681156",
+    "suma": 1638600.0,
+    "popis": "Zmluva o poskytnutí finančného príspevku na poskytovanie sociálnej služby v zariadeniach podmienených odkázanosťou podľa § 78a ods. 1 písm. a) a b) zákona č. 448/2008 Z.z. o sociálnych službách na roz",
+    "url": "https://www.crz.gov.sk/zmluva/11997262/"
    }
   ],
   "dotacie_poskytnute": [
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-09T19:07:39+00:00"
+ "aktualizovane": "2026-12-10T21:00:33+00:00"
 }
