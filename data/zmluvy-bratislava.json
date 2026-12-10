@@ -6,7 +6,7 @@
   "url": "https://data.bratislava.sk/datasets/dec22cd06721435d81161b9067556c3a",
   "upravene": "2026-05-07"
  },
- "pocet_spolu": 12147,
+ "pocet_spolu": 12178,
  "po_rokoch": {
   "2022": {
    "pocet": 1395,
@@ -25,13 +25,13 @@
    "suma": 272587537.89
   },
   "2026": {
-   "pocet": 2534,
-   "suma": 421956019.4
+   "pocet": 2565,
+   "suma": 423656947.17
   }
  },
  "posledny_rok": {
-  "od": "2025-12-09",
-  "suma_bez_ico": 36377.43,
+  "od": "2025-12-10",
+  "suma_bez_ico": 36777.43,
   "dodavatelia": [
    {
     "ico": "36412678",
@@ -307,5 +307,5 @@
    }
   ]
  },
- "aktualizovane": "2026-12-09T15:12:03+00:00"
+ "aktualizovane": "2026-12-10T17:03:07+00:00"
 }
