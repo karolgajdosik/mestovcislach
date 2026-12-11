@@ -43,11 +43,32 @@ s = requests.Session()
 s.headers["User-Agent"] = UA
 
 
+def z_katalogu(item: str) -> tuple[str | None, str | None]:
+    """Adresa služby a názov datasetu z inventára data.bratislava.sk (data/katalog-bratislava.json)."""
+    cesta = VYSTUP.parent / "katalog-bratislava.json"
+    if cesta.exists():
+        for p in json.loads(cesta.read_text(encoding="utf-8")).get("datasety", []):
+            if p.get("id") == item and p.get("sluzba"):
+                vrstvy = p.get("vrstvy") or [{"id": 0}]
+                return f"{p['sluzba'].rstrip('/')}/{vrstvy[0]['id']}", p.get("nazov")
+    return None, None
+
+
 def sluzba(item: str) -> tuple[str, dict]:
     it = s.get(f"https://www.arcgis.com/sharing/rest/content/items/{item}", params={"f": "json"}, timeout=60).json()
-    url = it["url"].rstrip("/")
-    url = url if url[-1].isdigit() else url + "/0"
-    zdroj = {"nazov": it.get("title"), "url": f"https://data.bratislava.sk/datasets/{item}", "licencia": "CC BY 4.0"}
+    nazov = it.get("title")
+    if it.get("url"):
+        url = it["url"].rstrip("/")
+        url = url if url[-1].isdigit() else url + "/0"
+    else:
+        # Položka nevracia adresu služby (zmazaná, neverejná alebo zmenená) – skúsime adresu z katalógu.
+        chyba = it.get("error") or {}
+        url, nazov_kat = z_katalogu(item)
+        print(f"Položka {item} bez adresy služby (ArcGIS: {chyba.get('code')} {chyba.get('message')}); z katalógu: {url or 'nie je'}")
+        if not url:
+            raise RuntimeError(f"položka {item} nevracia adresu služby (ArcGIS: {chyba.get('code')} {chyba.get('message')})")
+        nazov = nazov or nazov_kat
+    zdroj = {"nazov": nazov, "url": f"https://data.bratislava.sk/datasets/{item}", "licencia": "CC BY 4.0"}
     return url, zdroj
 
 
