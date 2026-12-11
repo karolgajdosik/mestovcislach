@@ -6,7 +6,7 @@
   "url": "https://data.bratislava.sk/datasets/dec22cd06721435d81161b9067556c3a",
   "upravene": "2026-05-07"
  },
- "pocet_spolu": 12178,
+ "pocet_spolu": 12182,
  "po_rokoch": {
   "2022": {
    "pocet": 1395,
@@ -25,13 +25,13 @@
    "suma": 272587537.89
   },
   "2026": {
-   "pocet": 2565,
-   "suma": 423656947.17
+   "pocet": 2569,
+   "suma": 423680784.59
   }
  },
  "posledny_rok": {
-  "od": "2025-12-10",
-  "suma_bez_ico": 36777.43,
+  "od": "2025-12-11",
+  "suma_bez_ico": 37277.43,
   "dodavatelia": [
    {
     "ico": "36412678",
@@ -44,12 +44,6 @@
     "nazov": "zares, spol. s r.o.",
     "pocet": 2,
     "suma": 38499999.98
-   },
-   {
-    "ico": "00681300",
-    "nazov": "Odvoz a likvidácia odpadu a.s. v skratke: OLO a.s.",
-    "pocet": 1,
-    "suma": 35101431.27
    },
    {
     "ico": "36302031",
@@ -106,12 +100,6 @@
     "suma": 2850404.58
    },
    {
-    "ico": "31595545",
-    "nazov": "KOMUNÁLNA poisťovňa, a.s. Vienna Insurance Group",
-    "pocet": 4,
-    "suma": 2077217.31
-   },
-   {
     "ico": "45860637",
     "nazov": "MET Slovakia, a. s.",
     "pocet": 1,
@@ -122,6 +110,18 @@
     "nazov": "Bratislavský samosprávny kraj",
     "pocet": 7,
     "suma": 1778922.09
+   },
+   {
+    "ico": "35763418",
+    "nazov": "Mediatex s.r.o.",
+    "pocet": 1,
+    "suma": 1500000.0
+   },
+   {
+    "ico": "35732881",
+    "nazov": "METRO Bratislava  a.s.",
+    "pocet": 8,
+    "suma": 1204031.04
    }
   ],
   "najvacsie": [
@@ -133,15 +133,6 @@
     "suma": 61500000.0,
     "dodatok": false,
     "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZBR2600231"
-   },
-   {
-    "datum": "2025-12-11",
-    "dodavatel": "Odvoz a likvidácia odpadu a.s. v skratke: OLO a.s.",
-    "ico": "00681300",
-    "predmet": "Dodatok č. 5 k Zmluve o zabezpečení služieb v oblasti odpadového hospodárstva č. MAGTS2200236",
-    "suma": 35101431.27,
-    "dodatok": false,
-    "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZD2500197"
    },
    {
     "datum": "2026-03-05",
@@ -243,15 +234,6 @@
     "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZBR2500385"
    },
    {
-    "datum": "2025-12-11",
-    "dodavatel": "KOMUNÁLNA poisťovňa, a.s. Vienna Insurance Group",
-    "ico": "31595545",
-    "predmet": "Poistná zmluva č. 4419017890, Komunálna poisťovňa, a.s. Vienna Insurance Group, na dobu 72 mesiacov, Nosný systém MHD 2. časť Bosákova – Janíkov dvor Bratislava",
-    "suma": 1500315.12,
-    "dodatok": false,
-    "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZBR2500403"
-   },
-   {
     "datum": "2026-06-05",
     "dodavatel": "Mediatex s.r.o.",
     "ico": "35763418",
@@ -304,8 +286,26 @@
     "suma": 884985.0,
     "dodatok": false,
     "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZBR2600207"
+   },
+   {
+    "datum": "2026-06-12",
+    "dodavatel": "ENERGA s.r.o.",
+    "ico": "50778501",
+    "predmet": "Dodatok č.3 TT Patronka Riviera naviac práce",
+    "suma": 858767.6,
+    "dodatok": false,
+    "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZD2600066"
+   },
+   {
+    "datum": "2026-03-05",
+    "dodavatel": "ALDESA CONSTRUCCIONES POLSKA SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ, organizačná zložka",
+    "ico": "50614339",
+    "predmet": "Dodatok č.36 k ZoD NSMHD2- valorizácia za 4Q 2025.",
+    "suma": 850039.05,
+    "dodatok": false,
+    "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZD2600012"
    }
   ]
  },
- "aktualizovane": "2026-12-10T17:03:07+00:00"
+ "aktualizovane": "2026-12-11T18:29:19+00:00"
 }
