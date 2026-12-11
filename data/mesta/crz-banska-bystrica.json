@@ -2,15 +2,15 @@
  "mesto": "banska-bystrica",
  "ico": "00313271",
  "od": "2022-01-01",
- "do": "2026-12-09",
+ "do": "2026-12-10",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 8327,
-  "skryte_fyzicke_osoby": 4174,
+  "zaznamov": 8333,
+  "skryte_fyzicke_osoby": 4178,
   "roky": {
    "2022": {
     "pocet": 1257,
@@ -37,10 +37,10 @@
     "fo_suma": 4197336
    },
    "2026": {
-    "pocet": 2017,
-    "suma": 102626002,
-    "fo_pocet": 1099,
-    "fo_suma": 5692481
+    "pocet": 2023,
+    "suma": 103741661,
+    "fo_pocet": 1103,
+    "fo_suma": 5692888
    }
   },
   "dodavatelia_posledne_3_roky": [
@@ -135,16 +135,16 @@
     "suma": 5034196
    },
    {
+    "ico": "31627421",
+    "nazov": "PEMAX PLUS, spol. s r.o.",
+    "pocet": 13,
+    "suma": 4906495
+   },
+   {
     "ico": "42181810",
     "nazov": "Ministerstvo životného prostredia Slovenskej republiky",
     "pocet": 3,
     "suma": 3945028
-   },
-   {
-    "ico": "31627421",
-    "nazov": "PEMAX PLUS, spol. s r.o.",
-    "pocet": 12,
-    "suma": 3800329
    },
    {
     "ico": "31631134",
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-10T21:00:33+00:00"
+ "aktualizovane": "2026-12-11T22:08:03+00:00"
 }
