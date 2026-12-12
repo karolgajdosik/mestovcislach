@@ -1,0 +1,179 @@
+---
+// Odtlačok obce (12. 12. 2026): animovaný postup – bubliny (ukazovatele) → zhluky oblastí → dátový kvet.
+// Rovnaké údaje a percentily ako Dátové štúdio (src/scripts/studio-data.ts, /data/studio/*.json) – žiadne súbory na obec.
+// Kreslenie: src/scripts/odtlacok.ts (three.js). Adresa: ?o=<kód obce> | okres:Názov | kraj:Názov.
+import Base from '../layouts/Base.astro';
+---
+<Base title="Odtlačok obce – každá obec má vlastný tvar – mestovcislach.sk" description="Ukazovatele obce sa ako bubliny zoskupia do oblastí a rozvinú do dátového kvetu: každý lupeň je jedna oblasť, jeho dĺžka ukazuje, ako si obec stojí oproti ostatným.">
+  <section class="hero">
+    <p class="kicker">Odtlačok obce</p>
+    <h1>Každá obec má vlastný tvar</h1>
+  </section>
+  <div class="od">
+    <div class="od-info">
+      <div class="od-hladaj">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+        <input id="od-q" type="search" placeholder="Obec, okres alebo kraj" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="od-navrhy" aria-label="Vyhľadať obec, okres alebo kraj" disabled />
+        <ul id="od-navrhy" class="od-navrhy" role="listbox" hidden></ul>
+      </div>
+      <p class="od-nazov" id="od-nazov" translate="no">Načítavam údaje…</p>
+      <p class="od-pod mono" id="od-pod"></p>
+      <p class="od-veta" id="od-veta"></p>
+      <ul class="od-obl" id="od-obl"></ul>
+      <p class="od-odkazy" id="od-odkazy"></p>
+    </div>
+    <div class="od-scena" id="od-scena">
+      <button type="button" class="od-znova" id="od-znova" aria-label="Prehrať znova">↺ Znova</button>
+    </div>
+  </div>
+  <section class="od-ako">
+    <h2>Ako čítať kvet</h2>
+    <div>
+      <p><b>Lupeň = oblasť.</b> Číslo pri lupeni je priemerný percentil jej ukazovateľov.</p>
+      <p><b>Bublina = ukazovateľ.</b> Čím ďalej od stredu leží, tým viac obcí má nižšiu hodnotu. Prejdite po nej myšou.</p>
+      <p><b>Kruh mediánu.</b> Výraznejší kruh je 50 %. Čo siaha za neho, je nad bežnou obcou. Nie je to známka – vysoká nezamestnanosť je tiež „ďaleko“.</p>
+      <p><b>Údaje.</b> Rovnaké ako v <a href="/datove-studio/">Dátovom štúdiu</a>, počty sú prepočítané na 1 000 obyvateľov. Okres a kraj = medián ich obcí.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { nacitajData, model, jednotky, type Data, type Jednotka } from '../scripts/studio-data';
+  const $ = (id: string) => document.getElementById(id)!;
+  const norm = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const el = (t: string, c?: string, txt?: string) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+  let D: Data;
+  const modP = import('../scripts/odtlacok');
+  let od: import('../scripts/odtlacok').Odtlacok | null = null;
+
+  type Polozka = { j: Jednotka; n: string; s: string; key: string; vaha: number; id: string };
+  let POL: Polozka[] = [];
+
+  function vyber(p: Polozka, zapis = true) {
+    const m = model(D, p.j, true);
+    $('od-nazov').textContent = m.nazov;
+    $('od-pod').textContent = `${m.podnazov} · ${m.u.length} ukazovateľov`;
+    if (zapis) history.replaceState(null, '', `?o=${encodeURIComponent(p.id)}`);
+    od?.zobraz(m);
+    const ul = $('od-obl'); ul.textContent = '';
+    (od?.oblasti() ?? []).forEach((o, i) => {
+      const li = el('li'); li.tabIndex = 0;
+      const n = el('span'); const d = el('i', 'od-dot'); d.style.background = o.farba; n.append(d, o.n);
+      const bar = el('div', 'od-bar'), f = el('i'); f.style.width = o.avg + '%'; if (o.avg < 50) bar.classList.add('lo'); bar.append(f);
+      li.append(n, bar, el('b', 'mono', `${o.avg} %`));
+      li.onmouseenter = li.onfocus = () => od?.zvyrazni(i); li.onmouseleave = li.onblur = () => od?.zvyrazni(-1);
+      ul.append(li);
+    });
+    const top = [...m.u].sort((a, b) => b.p - a.p);
+    $('od-veta').textContent = top.length ? `Najvyššie: ${top[0].n.toLowerCase()} (${top[0].p} %). Najnižšie: ${top.at(-1)!.n.toLowerCase()} (${top.at(-1)!.p} %).` : '';
+    const odk = $('od-odkazy'); odk.textContent = '';
+    const a = el('a', '', 'Všetky čísla v Dátovom štúdiu') as HTMLAnchorElement; a.href = `/datove-studio/?o=${encodeURIComponent(p.id)}`; odk.append(a);
+    if (m.url) { const b = el('a', '', 'Profil obce') as HTMLAnchorElement; b.href = m.url; odk.append(' · ', b); }
+  }
+
+  function hladanie() {
+    const q = $('od-q') as HTMLInputElement, ul = $('od-navrhy');
+    let vysl: Polozka[] = [], kurzor = 0;
+    const zatvor = () => { ul.hidden = true; q.setAttribute('aria-expanded', 'false'); };
+    const ukaz = () => {
+      const t = norm(q.value.trim()); if (!t) { zatvor(); return; }
+      vysl = POL.filter((p) => p.key.includes(t)).sort((a, b) => (a.key.startsWith(t) ? 0 : 1) - (b.key.startsWith(t) ? 0 : 1) || b.vaha - a.vaha).slice(0, 8);
+      kurzor = 0; ul.textContent = '';
+      if (!vysl.length) ul.append(el('li', 'od-nic', 'Nič sme nenašli'));
+      vysl.forEach((p, i) => { const li = el('li'); li.setAttribute('role', 'option'); li.dataset.i = String(i); li.setAttribute('aria-selected', String(i === 0)); const b = el('b', '', p.n); b.translate = false; li.append(b, el('span', '', p.s)); ul.append(li); });
+      ul.hidden = false; q.setAttribute('aria-expanded', 'true');
+    };
+    const ber = (p: Polozka) => { q.value = ''; zatvor(); vyber(p); };
+    q.addEventListener('input', ukaz);
+    q.addEventListener('keydown', (e) => {
+      if (ul.hidden || !vysl.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); kurzor = (kurzor + (e.key === 'ArrowDown' ? 1 : vysl.length - 1)) % vysl.length; ul.querySelectorAll('li').forEach((li, j) => li.setAttribute('aria-selected', String(j === kurzor))); }
+      else if (e.key === 'Enter') { e.preventDefault(); ber(vysl[kurzor]); }
+      else if (e.key === 'Escape') zatvor();
+    });
+    ul.addEventListener('mousedown', (e) => { const li = (e.target as HTMLElement).closest<HTMLElement>('li[data-i]'); if (li) { e.preventDefault(); ber(vysl[Number(li.dataset.i)]); } });
+    q.addEventListener('blur', () => setTimeout(zatvor, 150));
+  }
+
+  (async () => {
+    try {
+      const [d, mod] = await Promise.all([nacitajData(), modP]);
+      D = d;
+      od = mod.vytvor($('od-scena'));
+      POL = [
+        ...D.OBCE.map((o, i) => ({ j: { typ: 'obec' as const, n: o.n, obce: [i] }, n: o.n, s: `okres ${o.okres}`, key: norm(o.n), vaha: o.h.obyv ?? 0, id: o.kod })),
+        ...jednotky(D, 'okres').map((j) => ({ j, n: `okres ${j.n}`, s: `${j.obce.length} obcí`, key: norm(`okres ${j.n} ${j.n}`), vaha: 2e6, id: `okres:${j.n}` })),
+        ...jednotky(D, 'kraj').map((j) => ({ j, n: j.n, s: `${j.obce.length} obcí`, key: norm(`${j.n} kraj`), vaha: 3e6, id: `kraj:${j.n}` })),
+      ];
+      hladanie(); ($('od-q') as HTMLInputElement).disabled = false;
+      $('od-znova').addEventListener('click', () => od?.znova());
+      const o = new URLSearchParams(location.search).get('o');
+      const mesta = POL.filter((p) => p.j.typ === 'obec' && D.OBCE[p.j.obce[0]].mesto);
+      const start = POL.find((p) => p.id === o) ?? mesta[Math.floor(Math.random() * mesta.length)];
+      vyber(start, !!o && start.id === o);
+    } catch {
+      $('od-nazov').textContent = 'Údaje sa nepodarilo načítať. Skúste obnoviť stránku.';
+    }
+  })();
+</script>
+
+<style>
+  .hero { padding-bottom: 4px; }
+  .od { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .od-info { display: flex; flex-direction: column; gap: 8px; }
+  .od-hladaj { position: relative; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+  .od-hladaj:focus-within { border-color: var(--data); }
+  .od-hladaj svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
+  .od-hladaj input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 1rem; outline: none; }
+  .od-navrhy { position: absolute; left: -1px; right: -1px; top: calc(100% + 6px); z-index: 20; margin: 0; padding: 6px; list-style: none; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 16px 40px rgb(0 0 0 / 0.35); }
+  .od-navrhy :global(li) { display: flex; justify-content: space-between; gap: 12px; padding: 9px 10px; border-radius: 9px; cursor: pointer; }
+  .od-navrhy :global(li span) { color: var(--muted); font-size: 0.82rem; }
+  .od-navrhy :global(li[aria-selected='true']), .od-navrhy :global(li[data-i]:hover) { background: color-mix(in srgb, var(--text) 8%, transparent); }
+  .od-nazov { margin: 10px 0 0; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; line-height: 1.1; }
+  .od-pod { margin: 0; color: var(--muted); font-size: 0.85rem; }
+  .od-veta { margin: 4px 0 8px; color: var(--muted); }
+  .od-obl { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .od-obl :global(li) { display: grid; grid-template-columns: minmax(0, 1fr) 80px 3.4em; gap: 10px; align-items: center; padding: 7px 4px; border-bottom: 1px solid var(--line); font-size: 0.92rem; cursor: default; }
+  .od-obl :global(li:hover), .od-obl :global(li:focus) { background: color-mix(in srgb, var(--data) 10%, transparent); outline: none; }
+  .od-obl :global(.od-dot) { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+  .od-obl :global(.od-bar) { position: relative; height: 6px; border-radius: 3px; background: var(--line); }
+  .od-obl :global(.od-bar i) { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--data); }
+  .od-obl :global(.od-bar.lo i) { background: var(--accent); }
+  .od-obl :global(.od-bar)::after { content: ''; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--muted); }
+  .od-obl :global(b) { text-align: right; font-size: 0.85rem; }
+  .od-odkazy { font-size: 0.9rem; }
+  .od-scena { position: relative; min-height: min(80vh, 760px); height: 100%; border-radius: 16px; overflow: hidden; background: radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--data) 7%, transparent), transparent 65%); }
+  .od-scena :global(.od-platno) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+  .od-scena :global(.od-stitky) { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .od-scena :global(.od-st) { position: absolute; transform: translate(-50%, -50%); font: 600 0.75rem var(--mono); color: var(--text); white-space: nowrap; text-shadow: 0 0 8px var(--bg), 0 0 3px var(--bg); transition: opacity 0.35s; }
+  .od-scena :global(.od-fin) { text-align: center; font: 600 0.8rem/1.2 inherit; font-family: inherit; }
+  .od-scena :global(.od-fin span) { display: block; max-width: 12ch; white-space: normal; }
+  .od-scena :global(.od-fin b) { display: block; font: 600 1.05rem var(--mono); }
+  .od-scena :global(.od-gl) { font: 400 0.68rem var(--mono); color: var(--muted); transform: translate(4px, -50%); }
+  .od-scena :global(.od-tip) { position: absolute; pointer-events: none; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 0.85rem; max-width: 260px; opacity: 0; transition: opacity 0.15s; z-index: 3; }
+  .od-scena :global(.od-tip small) { display: block; color: var(--muted); font: 0.75rem var(--mono); }
+  .od-scena :global(.od-tip b) { display: block; }
+  .od-scena :global(.od-tp) { font: 600 1.35rem var(--mono); }
+  .od-scena :global(.od-tp.hi) { color: var(--data); } .od-scena :global(.od-tp.lo) { color: var(--accent); }
+  .od-scena :global(.od-kroky) { position: absolute; left: 12px; top: 12px; display: flex; flex-wrap: wrap; gap: 6px; z-index: 2; }
+  .od-scena :global(.od-kroky button) { min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 18px; background: color-mix(in srgb, var(--card) 85%, transparent); color: var(--text); font: inherit; font-size: 0.85rem; cursor: pointer; }
+  .od-scena :global(.od-kroky button.hot) { border-color: var(--data); }
+  .od-scena :global(.od-kroky button.on) { background: var(--data); border-color: var(--data); color: #07090d; }
+  .od-scena :global(.od-cap) { position: absolute; left: 12px; top: 58px; margin: 0; max-width: min(460px, calc(100% - 24px)); font-size: clamp(1rem, 1.8vw, 1.25rem); line-height: 1.3; font-weight: 600; text-shadow: 0 0 12px var(--bg), 0 0 4px var(--bg); pointer-events: none; z-index: 2; transition: opacity 0.4s; }
+  .od-znova { position: absolute; right: 12px; bottom: 12px; z-index: 2; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); font: inherit; font-size: 0.88rem; cursor: pointer; }
+  .od-znova:hover, .od-scena :global(.od-kroky button:hover) { border-color: var(--data); }
+  .od-ako { margin-top: 32px; }
+  .od-ako div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+  .od-ako p { margin: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--muted); }
+  .od-ako b { color: var(--text); }
+  @media (max-width: 860px) {
+    .od { grid-template-columns: minmax(0, 1fr); }
+    .od-info { display: contents; }
+    .od-hladaj, .od-nazov, .od-pod { order: -2; }
+    .od-scena { order: -1; min-height: 560px; }
+    .od-scena :global(.od-cap) { top: 96px; }
+    .od-scena :global(.od-fin) { font-size: 0.68rem; }
+    .od-scena :global(.od-fin b) { font-size: 0.82rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .od-scena :global(*) { transition: none !important; } }
+</style>
