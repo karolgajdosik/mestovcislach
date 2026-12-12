@@ -23,7 +23,7 @@ export type Moznosti = {
   priVybere?: (k: string | null, obl: number | null) => void; // vybraná veža / štvrť (odkaz v adrese)
   rebricek?: (x: Ukaz3D) => string; // HTML s poradím v okrese (Dátové štúdio)
   zmenene?: Set<string>; // ukazovatele zmenené od poslednej návštevy (štítok „zmena“ v zozname)
-  kvet?: boolean; // Dátové štúdio: kvet namiesto veží (src/scripts/kvet3d.ts), porovnanie = jantárové krúžky
+  kvet?: boolean; // Dátové štúdio: kvet namiesto veží (src/scripts/kvet3d.ts), porovnanie = jantárový druhý kvet + krúžky
 };
 export type Ovladac = {
   aktualizuj(u: Ukaz3D[], podnazov?: string): void;
@@ -136,7 +136,7 @@ export function zobraz3D(el: HTMLElement, m: Model3D, opt: Moznosti = {}): Ovlad
         <div class="s3-stitky"></div>
         <div class="s3-tip" hidden></div>
         <div class="s3-titulok" hidden></div>
-        <span class="s3-navod">${kv ? 'lupeň = oblasť · čím ďalej od stredu, tým vyšší percentil · kolieskom približujete' : 'ťahaním otáčate · kolieskom alebo prstami približujete'}</span>
+        <span class="s3-navod">${kv ? (m.nazov2 ? `farebný kvet = ${esc(m.nazov)} · jantárový obrys = ${esc(m.nazov2)}` : 'lupeň = oblasť · čím ďalej od stredu, tým vyšší percentil · kolieskom približujete') : 'ťahaním otáčate · kolieskom alebo prstami približujete'}</span>
         <div class="s3-ovl">
           <button type="button" data-a="celok">Celá obec</button>
           <button type="button" data-a="median" aria-pressed="true">${kv ? 'Kruh mediánu' : 'Hladina mediánu'}</button>
@@ -145,7 +145,7 @@ export function zobraz3D(el: HTMLElement, m: Model3D, opt: Moznosti = {}): Ovlad
       </div>
       <aside class="s3-panel">
         <div class="s3-obec">${nazovHtml}<span class="s3-pod"></span>${m.url && !m.skryNazov ? `<a href="${esc(m.url)}">Profil →</a>` : ''}</div>
-        ${m.nazov2 ? `<p class="s3-por">${rez === 'rozdiel' ? `<i style="background:${HORE}"></i><span>vyššie má <b translate="no">${esc(m.nazov)}</b></span> <i style="background:${FARBA_B}"></i><span>vyššie má <b translate="no">${esc(m.nazov2)}</b></span>` : `<i style="background:${(rez === 'pary' || rez === 'zrkadlo' || rez === 'duel') ? FARBA_A : HORE}"></i><span translate="no">${esc(m.nazov)}</span> <i style="background:${FARBA_B}"></i><span translate="no">${esc(m.nazov2)}</span>`}</p>` : ''}
+        ${m.nazov2 && kv ? `<p class="s3-por"><span>farebný kvet = <b translate="no">${esc(m.nazov)}</b></span> <i style="background:${FARBA_B}"></i><span>jantárový obrys = <b translate="no">${esc(m.nazov2)}</b></span></p>` : ''}${m.nazov2 && !kv ? `<p class="s3-por">${rez === 'rozdiel' ? `<i style="background:${HORE}"></i><span>vyššie má <b translate="no">${esc(m.nazov)}</b></span> <i style="background:${FARBA_B}"></i><span>vyššie má <b translate="no">${esc(m.nazov2)}</b></span>` : `<i style="background:${(rez === 'pary' || rez === 'zrkadlo' || rez === 'duel') ? FARBA_A : HORE}"></i><span translate="no">${esc(m.nazov)}</span> <i style="background:${FARBA_B}"></i><span translate="no">${esc(m.nazov2)}</span>`}</p>` : ''}
         <div class="s3-oblasti" role="group" aria-label="Štvrte – oblasti údajov"></div>
         <h3 class="s3-nadpis"></h3>
         <ul class="s3-zoznam"></ul>
@@ -169,7 +169,7 @@ export function zobraz3D(el: HTMLElement, m: Model3D, opt: Moznosti = {}): Ovlad
     return { b, s };
   });
   const stitkyText = () => stitky.forEach(({ b, s }) => {
-    if (kv) { const a = s.veze.filter((v) => v.kto === 'A'), pr = Math.round(a.reduce((x, v) => x + v.x.p, 0) / (a.length || 1)); b.innerHTML = `${esc(kratko(m.oblasti[s.i]))}<small>${pr} %</small>`; return; }
+    if (kv) { const a = s.veze.filter((v) => v.kto === 'A'), pr = Math.round(a.reduce((x, v) => x + v.x.p, 0) / (a.length || 1)), a2 = a.filter((v) => v.x.p2 != null), pr2 = a2.length ? Math.round(a2.reduce((x, v) => x + v.x.p2!, 0) / a2.length) : null; b.innerHTML = `${esc(kratko(m.oblasti[s.i]))}<small>${pr} %</small>${pr2 != null ? `<small class="s3-st-b" style="color:${FARBA_B}">${pr2} %</small>` : ''}`; return; }
     const p = rez === 'rozdiel' ? 0 : s.veze.filter((v) => v.kto === 'A' && extrem(v.x.p)).length; b.innerHTML = `${esc(kratko(m.oblasti[s.i]))}${p ? `<small>${p}× výnimočná</small>` : ''}`;
   });
   stitkyText();
