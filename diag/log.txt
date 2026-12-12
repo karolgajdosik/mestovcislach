@@ -1,6 +1,4 @@
 HTTP /datove-studio/ 200
-povod 1440 {'rk_zdroje': 15, 'rk_vek': 4, 'rk_scena': True, 'lk_riadky': 0, 'lk_oblasti': 0, 'lk_scena': False, 'stare_veze': 0, 'akcie': False, 'detail': 'Zdroj'} chyby: []
-povod 390 {'rk_zdroje': 15, 'rk_vek': 4, 'rk_scena': True, 'lk_riadky': 0, 'lk_oblasti': 0, 'lk_scena': False, 'stare_veze': 0, 'akcie': False, 'detail': 'Odkiaľ sú čísla'} chyby: []
-susedia 1440 {'rk_zdroje': 0, 'rk_vek': 0, 'rk_scena': False, 'lk_riadky': 15, 'lk_oblasti': 11, 'lk_scena': True, 'stare_veze': 0, 'akcie': True, 'detail': ''} chyby: []
-susedia 390 {'rk_zdroje': 0, 'rk_vek': 0, 'rk_scena': False, 'lk_riadky': 15, 'lk_oblasti': 11, 'lk_scena': True, 'stare_veze': 0, 'akcie': False, 'detail': ''} chyby: []
+1536 900 {'hlava': True, 'lista': True, 'viac': True, 'model_top': 240, 'platno_top': 241, 'okolie_pod_modelom': True} chyby: []
+390 844 {'hlava': True, 'lista': True, 'viac': True, 'model_top': 270, 'platno_top': 271, 'okolie_pod_modelom': True} chyby: []
 HOTOVO
