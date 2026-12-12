@@ -1,9 +1,6 @@
 HTTP /datove-studio/ 200
-HTTP /odtlacok-obce/ 200
-/datove-studio/?o=582000 1440 {'h1': 'Každá obec má vlastný tvar', 'tlacidlo': 'Kvet', 'navod': 'lupeň = oblasť · čím ďalej od stredu, tý', 'median': 'Kruh mediánu', 'stitky': ['Obyvatelia69 %', 'Spoločnosť42 %', 'Práca56 %'], 'krokyOdtlacok': 0, 'oblastiOdtlacok': 0, 'nazov': '', 'platno': 1} chyby: []
-/datove-studio/?o=582000 390 {'h1': 'Každá obec má vlastný tvar', 'tlacidlo': 'Kvet', 'navod': 'lupeň = oblasť · čím ďalej od stredu, tý', 'median': 'Kruh mediánu', 'stitky': ['Obyvatelia69 %', 'Spoločnosť42 %', 'Práca56 %'], 'krokyOdtlacok': 0, 'oblastiOdtlacok': 0, 'nazov': '', 'platno': 1} chyby: []
-/datove-studio/?o=582000&s=517402 1440 {'h1': 'Každá obec má vlastný tvar', 'tlacidlo': 'Kvet', 'navod': 'lupeň = oblasť · čím ďalej od stredu, tý', 'median': 'Kruh mediánu', 'stitky': ['Obyvatelia69 %', 'Spoločnosť42 %', 'Práca56 %'], 'krokyOdtlacok': 0, 'oblastiOdtlacok': 0, 'nazov': '', 'platno': 1} chyby: []
-/datove-studio/?o=582000&s=517402 390 {'h1': 'Každá obec má vlastný tvar', 'tlacidlo': 'Kvet', 'navod': 'lupeň = oblasť · čím ďalej od stredu, tý', 'median': 'Kruh mediánu', 'stitky': ['Obyvatelia69 %', 'Spoločnosť42 %', 'Práca56 %'], 'krokyOdtlacok': 0, 'oblastiOdtlacok': 0, 'nazov': '', 'platno': 1} chyby: []
-/odtlacok-obce/?o=517402 1440 {'h1': 'Každá obec má vlastný tvar', 'tlacidlo': '', 'navod': '', 'median': '', 'stitky': [], 'krokyOdtlacok': 4, 'oblastiOdtlacok': 11, 'nazov': 'Žilina', 'platno': 1} chyby: []
-/odtlacok-obce/?o=517402 390 {'h1': 'Každá obec má vlastný tvar', 'tlacidlo': '', 'navod': '', 'median': '', 'stitky': [], 'krokyOdtlacok': 4, 'oblastiOdtlacok': 11, 'nazov': 'Žilina', 'platno': 1} chyby: []
+povod 1440 {'rk_zdroje': 15, 'rk_vek': 4, 'rk_scena': True, 'lk_riadky': 0, 'lk_oblasti': 0, 'lk_scena': False, 'stare_veze': 0, 'akcie': False, 'detail': 'Zdroj'} chyby: []
+povod 390 {'rk_zdroje': 15, 'rk_vek': 4, 'rk_scena': True, 'lk_riadky': 0, 'lk_oblasti': 0, 'lk_scena': False, 'stare_veze': 0, 'akcie': False, 'detail': 'Odkiaľ sú čísla'} chyby: []
+susedia 1440 {'rk_zdroje': 0, 'rk_vek': 0, 'rk_scena': False, 'lk_riadky': 15, 'lk_oblasti': 11, 'lk_scena': True, 'stare_veze': 0, 'akcie': True, 'detail': ''} chyby: []
+susedia 390 {'rk_zdroje': 0, 'rk_vek': 0, 'rk_scena': False, 'lk_riadky': 15, 'lk_oblasti': 11, 'lk_scena': True, 'stare_veze': 0, 'akcie': False, 'detail': ''} chyby: []
 HOTOVO
