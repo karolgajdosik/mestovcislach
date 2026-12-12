@@ -36,13 +36,13 @@ export function kvet(scena: HTMLElement, platno: HTMLCanvasElement, stvrte: Stvr
   // uhly lúčov: v lupeni najvyššie hodnoty v strede → hladký tvar
   const SLOTS = NT + no * GAP, SL = (Math.PI * 2) / SLOTS;
   const A = new Float32Array(NT), L = new Int32Array(NT).fill(-1), Rr = new Int32Array(NT).fill(-1), O = new Uint8Array(NT);
-  const labelA: number[] = [];
+  const labelA: number[] = [], ORD: number[][] = [];
   let s0 = 0;
   stvrte.forEach((s, k) => {
     const a0 = s0, ord: number[] = [];
     s.veze.filter((v) => v.kto === 'A').map((v) => idx.get(v)!).sort((a, b) => V[b].x.p - V[a].x.p).forEach((j, n) => (n % 2 ? ord.push(j) : ord.unshift(j)));
     ord.forEach((j, n) => { A[j] = (s0 + 0.5) * SL; O[j] = k; L[j] = ord[n - 1] ?? -1; Rr[j] = ord[n + 1] ?? -1; s0++; });
-    labelA[k] = ((a0 + s0) / 2) * SL; s0 += GAP;
+    labelA[k] = ((a0 + s0) / 2) * SL; ORD[k] = ord; s0 += GAP;
   });
   // bubliny: voľné pozície a zhluky oblastí
   const H = V.map(() => new THREE.Vector3((rr() - 0.5) * 4.6, (rr() - 0.5) * 3.2, (rr() - 0.5) * 2.4)), W = V.map(() => rr() * 9), DL = V.map(() => rr() * 0.5);
@@ -58,6 +58,25 @@ export function kvet(scena: HTMLElement, platno: HTMLCanvasElement, stvrte: Stvr
   const N = reduce ? 5000 : 9000, F = geo(N), FJ = new Uint16Array(N), FA = new Float32Array(N), FU = new Float32Array(N);
   for (let i = 0; i < N; i++) { FJ[i] = Math.floor(rr() * NT); FA[i] = rr() - 0.5; FU[i] = rr(); }
   F.s.fill(2.2); G.add(new THREE.Points(F.g, matF));
+  // porovnanie: druhý kvet (porovnávané miesto) ako polopriehľadné jantárové lupene s výrazným obrysom
+  const CMP: { k: number; fill: THREE.MeshBasicMaterial; line: THREE.LineBasicMaterial }[] = [];
+  if (V.some((v) => v.x.p2 != null)) stvrte.forEach((_, k) => {
+    const ord = ORD[k].filter((j) => V[j].x.p2 != null); if (!ord.length) return;
+    const out: THREE.Vector3[] = [], inn: THREE.Vector3[] = [];
+    const bodA = (a: number, r: number) => new THREE.Vector3(Math.sin(a) * r, Math.cos(a) * r, 0);
+    out.push(bodA(A[ord[0]] - SL * 0.5, R0)); inn.push(bodA(A[ord[0]] - SL * 0.5, R0));
+    ord.forEach((j) => { out.push(bodA(A[j], rOf(V[j].x.p2!))); inn.push(bodA(A[j], R0)); });
+    out.push(bodA(A[ord[ord.length - 1]] + SL * 0.5, R0)); inn.push(bodA(A[ord[ord.length - 1]] + SL * 0.5, R0));
+    const tri: number[] = [];
+    for (let i = 0; i < out.length - 1; i++) { const a = inn[i], b = out[i], c = out[i + 1], d = inn[i + 1]; tri.push(a.x, a.y, 0, b.x, b.y, 0, c.x, c.y, 0, a.x, a.y, 0, c.x, c.y, 0, d.x, d.y, 0); }
+    const gf = new THREE.BufferGeometry(); gf.setAttribute('position', new THREE.Float32BufferAttribute(tri, 3));
+    const fill = new THREE.MeshBasicMaterial({ color: farbaB, transparent: true, opacity: 0, depthTest: false, depthWrite: false, side: THREE.DoubleSide });
+    G.add(new THREE.Mesh(gf, fill));
+    const line = new THREE.LineBasicMaterial({ color: farbaB, transparent: true, opacity: 0, depthTest: false, depthWrite: false });
+    // obrys dvakrát tesne vedľa seba → hrubšia čiara (WebGL kreslí čiary 1 px)
+    [1, 1.012].forEach((sk) => { const gl = new THREE.BufferGeometry().setFromPoints(out.map((x) => x.clone().multiplyScalar(sk))); G.add(new THREE.Line(gl, line)); });
+    CMP.push({ k, fill, line });
+  });
   const B = geo(NT), K = geo(NT); G.add(new THREE.Points(K.g, matK)); const BP = new THREE.Points(B.g, matB); G.add(BP);
   const cB = new THREE.Color(farbaB); for (let j = 0; j < NT; j++) cB.toArray(K.c, j * 3);
   // vodiace kruhy 25/50/75/100 %
@@ -123,7 +142,7 @@ export function kvet(scena: HTMLElement, platno: HTMLCanvasElement, stvrte: Stvr
       tmp.copy(OC[k]); if (hl !== null && stvrte[k].i !== hl) tmp.lerp(CC.dim, 0.8); if (V[j] === hov) tmp.set(0xffffff); tmp.toArray(B.c, j * 3);
       const big = 6 + v * 0.15, e = sm(DL[j] * 0.6, 1, b2 * 1.6); B.s[j] = V[j] === hov ? 13 : big + (4.4 - big) * e;
       // porovnanie: jantárový krúžok v percentile druhého miesta
-      const p2 = V[j].x.p2; XY(A[j], rOf(p2 ?? 0), tp); K.p.set([tp.x, tp.y, 0], j * 3); K.s[j] = p2 == null ? 0 : (hl !== null && stvrte[k].i !== hl ? 3 : 7) * b3;
+      const p2 = V[j].x.p2; XY(A[j], rOf(p2 ?? 0), tp); K.p.set([tp.x, tp.y, 0], j * 3); K.s[j] = p2 == null ? 0 : (hl !== null && stvrte[k].i !== hl ? 3 : 8) * b3;
     }
     B.g.attributes.position.needsUpdate = B.g.attributes.color.needsUpdate = B.g.attributes.size.needsUpdate = true;
     K.g.attributes.position.needsUpdate = K.g.attributes.size.needsUpdate = true;
@@ -138,6 +157,7 @@ export function kvet(scena: HTMLElement, platno: HTMLCanvasElement, stvrte: Stvr
       }
       F.g.attributes.position.needsUpdate = F.g.attributes.color.needsUpdate = true;
     }
+    CMP.forEach((c) => { const tlm = hl !== null && stvrte[c.k].i !== hl; c.fill.opacity = (tlm ? 0.04 : 0.2) * b3; c.line.opacity = (tlm ? 0.25 : 1) * b3; });
     GR.forEach((x) => (x.m.opacity = med ? (x.p === 50 ? 0.6 : 0.16) * Math.max(b3, fo * 0.5) : 0));
     for (let i = 0; i < DN; i++) { const o = dd[i], a = t * o.s, c = Math.cos(a), s = Math.sin(a); D.p[i * 3] = (o.v.x * c - o.v.z * s) * o.r; D.p[i * 3 + 1] = o.v.y * o.r; D.p[i * 3 + 2] = (o.v.x * s + o.v.z * c) * o.r; }
     if (DN) D.g.attributes.position.needsUpdate = true;
