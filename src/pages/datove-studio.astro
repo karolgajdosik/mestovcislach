@@ -14,12 +14,10 @@ import Base from '../layouts/Base.astro';
 import '../styles/studio3d.css';
 ---
 <Base title="Dátové štúdio – obec ako kvet z čísel – mestovcislach.sk" description="Každá obec, okres a kraj Slovenska ako dátový kvet: lupeň za každú oblasť, bublina za každý ukazovateľ, vzdialenosť od stredu podľa poradia. Pohľady pre rodiny, seniorov, podnikateľov a turistov, susedia na mape, rebríček okresu, porovnanie a karta na tlač.">
-  <section class="hero">
-    <p class="kicker">Dátové štúdio</p>
-    <h1>Každá obec má vlastný tvar</h1>
-  </section>
-
-  <div class="s3-vyber">
+  <!-- 12. 12. 2026: kompaktná hlavička – kvet je viditeľný hneď po otvorení; podobné miesta, zmeny a „oproti mediánu“ sú pod ním -->
+  <section class="s3-hlava">
+    <h1><span class="s3-kick">Dátové štúdio</span>Každá obec má vlastný tvar</h1>
+    <div class="s3-vyber">
     <div class="s3-hladaj" data-pole="a">
       <label for="s3-q" class="sr-only">Vyberte obec, okres alebo kraj</label>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
@@ -33,18 +31,9 @@ import '../styles/studio3d.css';
       <button type="button" id="s3-zrus2" class="s3-zrus" aria-label="Zrušiť porovnanie" hidden>✕</button>
       <ul id="s3-navrhy-b" class="s3-navrhy" role="listbox" hidden></ul>
     </div>
-  </div>
-  <div class="s3-podobne" id="s3-podobne" hidden></div>
-  <div class="s3-sosovky" role="group" aria-label="Pre koho">
-    <span class="s3-pod-n">Pre koho</span>
-    <button type="button" data-l="" aria-pressed="true">Všetko</button>
-    <button type="button" data-l="rodiny" aria-pressed="false">Rodiny</button>
-    <button type="button" data-l="seniori" aria-pressed="false">Seniori</button>
-    <button type="button" data-l="podnikatelia" aria-pressed="false">Podnikatelia</button>
-    <button type="button" data-l="turisti" aria-pressed="false">Turisti</button>
-    <span class="s3-sos-opis" id="s3-sos-opis"></span>
-  </div>
-  <div class="s3-akcie">
+    </div>
+  </section>
+  <div class="s3-lista">
     <div class="s3-skup s3-pohlady" role="group" aria-label="Pohľad">
       <button type="button" class="s3-tl" data-v="mesto" aria-pressed="true">Kvet</button>
       <button type="button" class="s3-tl" data-v="povod" aria-pressed="false">Odkiaľ sú čísla</button>
@@ -52,18 +41,31 @@ import '../styles/studio3d.css';
       <button type="button" class="s3-tl" data-v="rebricek" aria-pressed="false">Rebríček</button>
       <button type="button" class="s3-tl" data-v="tabulka" aria-pressed="false">Tabuľka</button>
     </div>
+    <span class="s3-oddel" aria-hidden="true"></span>
+    <div class="s3-sosovky" role="group" aria-label="Pre koho">
+    <span class="s3-pod-n">Pre koho</span>
+    <button type="button" data-l="" aria-pressed="true">Všetko</button>
+    <button type="button" data-l="rodiny" aria-pressed="false">Rodiny</button>
+    <button type="button" data-l="seniori" aria-pressed="false">Seniori</button>
+    <button type="button" data-l="podnikatelia" aria-pressed="false">Podnikatelia</button>
+    <button type="button" data-l="turisti" aria-pressed="false">Turisti</button>
+    </div>
     <button type="button" id="s3-vyvoj" class="s3-tl" aria-pressed="false">Vývoj v čase</button>
-    <label class="s3-prepocet"><input type="checkbox" id="s3-prepocet" checked /> Počty na 1 000 obyvateľov</label>
-  </div>
-  <div class="s3-akcie s3-zdielaj">
-    <div class="s3-skup" role="group" aria-label="Zdieľať a stiahnuť">
+    <details class="s3-viac">
+      <summary class="s3-tl">Viac</summary>
+      <div class="s3-viac-menu">
+        <label class="s3-prepocet"><input type="checkbox" id="s3-prepocet" checked /> Počty na 1 000 obyvateľov</label>
+        <div class="s3-skup" role="group" aria-label="Zdieľať a stiahnuť">
       <button type="button" id="s3-odkaz" class="s3-tl s3-tl2">Kopírovať odkaz</button>
       <button type="button" id="s3-vlozit" class="s3-tl s3-tl2" data-vlozit-otvor="studio">Vložiť na web</button>
       <button type="button" id="s3-obrazok" class="s3-tl s3-tl2">Obrázok</button>
       <button type="button" id="s3-csv" class="s3-tl s3-tl2">CSV</button>
       <button type="button" id="s3-tlac" class="s3-tl s3-tl2">Karta na tlač</button>
-    </div>
+        </div>
+      </div>
+    </details>
   </div>
+  <p class="s3-sos-opis" id="s3-sos-opis"></p>
   <div class="s3-roky" id="s3-roky" hidden>
     <button type="button" id="s3-hraj" class="s3-tl" aria-label="Prehrať vývoj">▶</button>
     <input type="range" id="s3-rok" min="0" max="0" step="1" value="0" aria-label="Rok" />
@@ -71,12 +73,14 @@ import '../styles/studio3d.css';
     <span class="pozn">len ukazovatele s ročnými údajmi</span>
   </div>
 
-  <div class="s3-zmeny" id="s3-zmeny" role="status" hidden></div>
-  <details class="s3-okolie" id="s3-okolie" open hidden></details>
   <section class="s3-karta" id="studio" aria-live="polite" data-vlozit-karta data-vlozit-vlastne data-vyska="780">
     <h2 class="sr-only" id="s3-karta-nadpis">Dátové štúdio</h2>
     <div id="s3-model"><p class="pozn">Načítavam obce a ukazovatele…</p></div>
   </section>
+
+  <div class="s3-zmeny" id="s3-zmeny" role="status" hidden></div>
+  <div class="s3-podobne" id="s3-podobne" hidden></div>
+  <details class="s3-okolie" id="s3-okolie" open hidden></details>
   <p class="pozn s3-zdroj">Lupeň = oblasť, bublina = ukazovateľ. Vzdialenosť bubliny od stredu = koľko percent porovnávaných miest má nižšiu hodnotu (nehodnotí, či je to dobre alebo zle). Okres a kraj = medián ich obcí. Pri voľbách len účasť, nie výsledky strán. Podobné miesta sa počítajú bez volieb. Používanie štúdia počítame anonymne, bez cookies (len súčty, napr. koľkokrát sa otvorili Susedia). Zdroje: ŠÚ SR, ÚPSVaR, sčítanie 2021 a ďalšie; všetky čísla aj ako <a href="/data/obce-ukazovatele.csv">CSV</a>. Rovnaké čísla ako animovaný kvet: <a href="/odtlacok-obce/">Odtlačok obce</a>.</p>
 
   <dialog class="s3-nahlas-dialog" id="s3-nahlas">
@@ -239,6 +243,8 @@ import '../styles/studio3d.css';
     vybranaObl = null;
   }
   document.querySelectorAll<HTMLButtonElement>('.s3-sosovky [data-l]').forEach((b) => b.addEventListener('click', () => { nastavSosovku(b.dataset.l ?? ''); kresli(); }));
+  // menu „Viac“ (prepočet, zdieľanie) sa zavrie kliknutím mimo neho
+  document.addEventListener('click', (e) => { const d = document.querySelector<HTMLDetailsElement>('.s3-viac'); if (d?.open && !d.contains(e.target as Node)) d.open = false; });
 
   // ukazovatele pre Susedov a Rebríček (podľa šošovky), predvolený = vybraná veža, inak prvý v šošovke / počet obyvateľov
   function ukazovatelePohladu() {
@@ -598,10 +604,12 @@ import '../styles/studio3d.css';
 </script>
 
 <style>
-  .hero { padding-bottom: 8px; }
-  .hero h1 { margin: 6px 0 0; }
-  .s3-vyber { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 10px; }
-  .s3-hladaj { position: relative; flex: 1 1 280px; max-width: 420px; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+  /* kompaktná hlavička: nadpis + vyhľadávanie v jednom riadku, pod ním jedna lišta ovládania */
+  .s3-hlava { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 18px 0 10px; }
+  .s3-hlava h1 { margin: 0; font-size: clamp(1.3rem, 2.4vw, 1.9rem); line-height: 1.1; letter-spacing: -0.035em; font-weight: 700; }
+  .s3-kick { display: block; margin-bottom: 4px; font: 500 0.68rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--data); }
+  .s3-vyber { display: flex; gap: 8px; flex: 1 1 520px; max-width: 760px; }
+  .s3-hladaj { position: relative; flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
   .s3-hladaj:focus-within { border-color: var(--data); }
   .s3-hladaj svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
   .s3-hladaj input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 1rem; outline: none; }
@@ -613,9 +621,17 @@ import '../styles/studio3d.css';
   .s3-navrhy li span { color: var(--muted); font-size: 0.82rem; }
   .s3-navrhy li[aria-selected='true'], .s3-navrhy li[data-i]:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
   .s3-navrhy .s3-nic { color: var(--muted); cursor: default; }
-  .s3-akcie { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 10px; }
-  .s3-zdielaj { margin-bottom: 12px; }
-  .s3-tl { min-height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+  .s3-hladaj-b { flex: 0.8 1 0; }
+  .s3-lista { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 12px; }
+  .s3-oddel { width: 1px; height: 26px; background: var(--line); }
+  .s3-viac { position: relative; }
+  .s3-viac summary { display: inline-flex; align-items: center; gap: 6px; list-style: none; }
+  .s3-viac summary::-webkit-details-marker { display: none; }
+  .s3-viac summary::after { content: '▾'; font-size: 0.7rem; color: var(--muted); }
+  .s3-viac[open] summary { border-color: var(--data); }
+  .s3-viac-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 25; width: min(300px, 86vw); display: grid; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: 0 16px 40px rgb(0 0 0 / 0.35); }
+  .s3-viac-menu .s3-skup { display: grid; grid-template-columns: 1fr 1fr; }
+  .s3-tl { min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
   .s3-tl:hover:not(:disabled) { border-color: var(--data); }
   .s3-tl:disabled { opacity: 0.45; cursor: not-allowed; }
   .s3-hladaj:has(input:disabled) { opacity: 0.55; }
@@ -633,16 +649,32 @@ import '../styles/studio3d.css';
   .s3-podobne :global(.s3-chip span) { color: var(--muted); font-weight: 400; font-size: 0.75rem; }
   .s3-podobne :global(.s3-chip small) { font-family: var(--mono); color: var(--data); font-size: 0.72rem; }
   .s3-podobne :global(.s3-chip:hover) { border-color: #f5a524; }
-  .s3-sosovky { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 12px; }
+  .s3-sosovky { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .s3-sosovky .s3-pod-n { cursor: default; }
-  .s3-sosovky button { min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+  .s3-sosovky button { min-height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
   .s3-sosovky button:hover { border-color: var(--data); }
   .s3-sosovky button[aria-pressed='true'] { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .s3-sos-opis { font-size: 0.8rem; color: var(--muted); }
+  .s3-sos-opis { margin: -4px 0 10px; font-size: 0.8rem; color: var(--muted); }
+  .s3-sos-opis:empty { display: none; }
+  .s3-podobne { margin: 14px 0 10px; }
   @media (max-width: 600px) {
-    .s3-podobne, .s3-sosovky { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
-    .s3-podobne :global(.s3-chip), .s3-podobne :global(.s3-pod-n), .s3-sosovky > * { flex: none; }
+    .s3-hlava { padding: 12px 0 8px; gap: 8px; }
+    .s3-kick { display: none; }
+    .s3-vyber { flex-basis: 100%; }
+    .s3-hladaj { min-height: 42px; padding: 0 10px; gap: 6px; }
+    .s3-hladaj input { font-size: 0.95rem; }
+    .s3-hladaj svg { display: none; }
+    .s3-hladaj-b { flex: 0.6 1 0; }
+    /* jedna posúvateľná lišta namiesto štyroch riadkov */
+    .s3-lista, .s3-podobne { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+    .s3-lista { margin-bottom: 8px; }
+    .s3-lista > *, .s3-lista .s3-skup, .s3-sosovky { flex: none; flex-wrap: nowrap; }
+    .s3-lista .s3-tl { min-height: 34px; padding: 0 11px; font-size: 0.84rem; white-space: nowrap; }
+    .s3-sosovky button { white-space: nowrap; }
+    .s3-podobne :global(.s3-chip), .s3-podobne :global(.s3-pod-n) { flex: none; }
     .s3-sos-opis { display: none; }
+    .s3-viac { position: static; }
+    .s3-viac-menu { position: fixed; left: 12px; right: 12px; top: auto; bottom: 90px; width: auto; }
   }
   .s3-zmeny { position: relative; margin: 0 0 12px; padding: 10px 44px 10px 14px; border: 1px solid #f5a524; border-radius: 14px; background: color-mix(in srgb, #f5a524 8%, var(--card)); font-size: 0.86rem; }
   .s3-zmeny :global(ul) { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 3px; }
