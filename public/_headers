@@ -50,3 +50,17 @@ https://:version.:project.pages.dev/*
   Link: </data/studio/odpad.json>; rel=preload; as=fetch; crossorigin
   Link: </data/studio/volby.json>; rel=preload; as=fetch; crossorigin
   Link: </data/studio/turizmus.json>; rel=preload; as=fetch; crossorigin
+
+/odtlacok-obce/
+  Link: </data/studio/obce.json>; rel=preload; as=fetch; crossorigin
+  Link: </data/studio/obyvatelia.json>; rel=preload; as=fetch; crossorigin
+  Link: </data/studio/spolocnost.json>; rel=preload; as=fetch; crossorigin
+  Link: </data/studio/praca.json>; rel=preload; as=fetch; crossorigin
+  Link: </data/studio/financie.json>; rel=preload; as=fetch; crossorigin
+  Link: </data/studio/byvanie.json>; rel=preload; as=fetch; crossorigin
+  Link: </data/studio/vybavenost.json>; rel=preload; as=fetch; crossorigin
+  Link: </data/studio/uzemie.json>; rel=preload; as=fetch; crossorigin
+  Link: </data/studio/klima.json>; rel=preload; as=fetch; crossorigin
+  Link: </data/studio/odpad.json>; rel=preload; as=fetch; crossorigin
+  Link: </data/studio/volby.json>; rel=preload; as=fetch; crossorigin
+  Link: </data/studio/turizmus.json>; rel=preload; as=fetch; crossorigin
