@@ -5,6 +5,7 @@
 // Bez WebGL (firemné PC) sa mesto kreslí izometricky do 2D plátna – rovnaké štvrte, veže a ovládanie.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { kvet } from './kvet3d';
 
 export type Ukaz3D = { k: string; obl: number; n: string; j: string; v: string; p: number; pocet: number; pozn?: string; opis?: string; z?: string; p2?: number; v2?: string };
 export type Model3D = {
@@ -22,6 +23,7 @@ export type Moznosti = {
   priVybere?: (k: string | null, obl: number | null) => void; // vybraná veža / štvrť (odkaz v adrese)
   rebricek?: (x: Ukaz3D) => string; // HTML s poradím v okrese (Dátové štúdio)
   zmenene?: Set<string>; // ukazovatele zmenené od poslednej návštevy (štítok „zmena“ v zozname)
+  kvet?: boolean; // Dátové štúdio: kvet namiesto veží (src/scripts/kvet3d.ts), porovnanie = jantárové krúžky
 };
 export type Ovladac = {
   aktualizuj(u: Ukaz3D[], podnazov?: string): void;
@@ -46,8 +48,8 @@ const farbaVeze = (v: { x: Ukaz3D; farba?: string }) => v.farba ?? farbaUkaz(v.x
 const ease = (k: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, k)), 3);
 
 // ---------- rozloženie mesta (spoločné pre WebGL aj izometriu) ----------
-type Veza = { x: Ukaz3D; wx: number; wz: number; rot: number; h: number; h0: number; t0: number; h2: number | null; w: number; kto: 'A' | 'B'; farba?: string; d?: number; dole?: boolean };
-type Stvrt = { i: number; cx: number; cz: number; uhol: number; sir: number; hl: number; max: number; veze: Veza[]; kto: 'A' | 'B'; sklo?: boolean; delic?: boolean };
+export type Veza = { x: Ukaz3D; wx: number; wz: number; rot: number; h: number; h0: number; t0: number; h2: number | null; w: number; kto: 'A' | 'B'; farba?: string; d?: number; dole?: boolean };
+export type Stvrt = { i: number; cx: number; cz: number; uhol: number; sir: number; hl: number; max: number; veze: Veza[]; kto: 'A' | 'B'; sklo?: boolean; delic?: boolean };
 const vyskaTeraz = (v: Veza, t: number, reduce: boolean) => (reduce ? v.h : v.h0 + (v.h - v.h0) * ease((t - v.t0) / 650));
 function rozloz(m: Model3D) {
   const podla: Ukaz3D[][] = m.oblasti.map(() => []);
@@ -103,7 +105,7 @@ function rozloz(m: Model3D) {
   return { podla, stvrte, rez };
 }
 
-type Pohlad = {
+export type Pohlad = {
   vyberOblast(i: number | null): void;
   zvyrazni(v: Veza | null): void;
   bodVeze(v: Veza): [number, number];
@@ -122,7 +124,8 @@ export function zobraz3D(el: HTMLElement, m: Model3D, opt: Moznosti = {}): Ovlad
   zrusPredch?.();
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const slovo = m.slovo ?? 'obcí';
-  const { podla, stvrte, rez } = rozloz(m);
+  const kv = !!opt.kvet && maWebGL();
+  const { podla, stvrte, rez } = rozloz(kv ? { ...m, nazov2: undefined } : m);
   const vsetkyVeze = stvrte.flatMap((s) => s.veze);
   const nazovHtml = m.skryNazov ? '<b>Ktorá obec je to?</b>' : `<b translate="no">${esc(m.nazov)}</b>`;
   el.innerHTML = `
@@ -133,10 +136,10 @@ export function zobraz3D(el: HTMLElement, m: Model3D, opt: Moznosti = {}): Ovlad
         <div class="s3-stitky"></div>
         <div class="s3-tip" hidden></div>
         <div class="s3-titulok" hidden></div>
-        <span class="s3-navod">ťahaním otáčate · kolieskom alebo prstami približujete</span>
+        <span class="s3-navod">${kv ? 'lupeň = oblasť · čím ďalej od stredu, tým vyšší percentil · kolieskom približujete' : 'ťahaním otáčate · kolieskom alebo prstami približujete'}</span>
         <div class="s3-ovl">
           <button type="button" data-a="celok">Celá obec</button>
-          <button type="button" data-a="median" aria-pressed="true">Hladina mediánu</button>
+          <button type="button" data-a="median" aria-pressed="true">${kv ? 'Kruh mediánu' : 'Hladina mediánu'}</button>
           <button type="button" data-a="otacat" aria-pressed="${!reduce && opt.otacat !== false && !(m.nazov2 && m.rezim === 'vedla')}">Otáčať</button>
         </div>
       </div>
@@ -150,7 +153,7 @@ export function zobraz3D(el: HTMLElement, m: Model3D, opt: Moznosti = {}): Ovlad
         <div class="s3-rebricek" hidden></div>
       </aside>
     </div>
-    <div class="s3-legenda">${rez === 'rozdiel' ? '' : `${rez === 'zrkadlo' ? `<span>nad sklom <b translate="no">${esc(m.nazov)}</b>, pod sklom <b translate="no">${esc(m.nazov2 ?? '')}</b></span>` : ''}${rez === 'duel' ? `<span>v každej štvrti vľavo <b translate="no">${esc(m.nazov)}</b>, vpravo <b translate="no">${esc(m.nazov2 ?? '')}</b></span>` : ''}<span><i class="s3-l-v"></i>výška = koľko % ${slovo} má nižšiu hodnotu</span>${rez === 'zrkadlo' ? '' : `<span><i class="s3-l-m"></i>polovica ${slovo} (medián)</span>`}`}${!rez || rez === 'vedla' || rez === 'obrazovka' ? '<span><i class="s3-l-h"></i>najvyššie 10 %</span><span><i class="s3-l-d"></i>najnižšie 10 %</span>' : ''}${m.nazov2 ? ((rez === 'pary' || rez === 'zrkadlo' || rez === 'duel') ? `<span><i style="background:${FARBA_A}"></i><b translate="no">${esc(m.nazov)}</b></span>` : '') + (rez === 'rozdiel' ? `<span><i style="background:${HORE}"></i>výška = rozdiel v poradí, vyššie má <b translate="no">${esc(m.nazov)}</b></span><span><i style="background:${FARBA_B}"></i>vyššie má <b translate="no">${esc(m.nazov2)}</b></span>` : `<span><i style="background:${FARBA_B}"></i><b translate="no">${esc(m.nazov2)}</b></span>`) : ''}</div>`;
+    <div class="s3-legenda">${rez === 'rozdiel' ? '' : `${rez === 'zrkadlo' ? `<span>nad sklom <b translate="no">${esc(m.nazov)}</b>, pod sklom <b translate="no">${esc(m.nazov2 ?? '')}</b></span>` : ''}${rez === 'duel' ? `<span>v každej štvrti vľavo <b translate="no">${esc(m.nazov)}</b>, vpravo <b translate="no">${esc(m.nazov2 ?? '')}</b></span>` : ''}<span><i class="s3-l-v"></i>${kv ? 'vzdialenosť od stredu' : 'výška'} = koľko % ${slovo} má nižšiu hodnotu</span>${rez === 'zrkadlo' ? '' : `<span><i class="s3-l-m"></i>${kv ? 'kruh = ' : ''}polovica ${slovo} (medián)</span>`}`}${!rez || rez === 'vedla' || rez === 'obrazovka' ? '<span><i class="s3-l-h"></i>najvyššie 10 %</span><span><i class="s3-l-d"></i>najnižšie 10 %</span>' : ''}${m.nazov2 ? ((rez === 'pary' || rez === 'zrkadlo' || rez === 'duel') ? `<span><i style="background:${FARBA_A}"></i><b translate="no">${esc(m.nazov)}</b></span>` : '') + (rez === 'rozdiel' ? `<span><i style="background:${HORE}"></i>výška = rozdiel v poradí, vyššie má <b translate="no">${esc(m.nazov)}</b></span><span><i style="background:${FARBA_B}"></i>vyššie má <b translate="no">${esc(m.nazov2)}</b></span>` : `<span><i style="background:${FARBA_B}"></i><b translate="no">${esc(m.nazov2)}</b></span>`) : ''}</div>`;
   const q = <T extends Element = HTMLElement>(s: string) => el.querySelector(s) as unknown as T;
   const scena = q('.s3-scena'), platno = q<HTMLCanvasElement>('canvas'), tip = q('.s3-tip'), ai = q('.s3-ai');
   let aktObl: number | null = null, aktVeza: Veza | null = null;
@@ -165,7 +168,10 @@ export function zobraz3D(el: HTMLElement, m: Model3D, opt: Moznosti = {}): Ovlad
     q('.s3-stitky').appendChild(b);
     return { b, s };
   });
-  const stitkyText = () => stitky.forEach(({ b, s }) => { const p = rez === 'rozdiel' ? 0 : s.veze.filter((v) => v.kto === 'A' && extrem(v.x.p)).length; b.innerHTML = `${esc(kratko(m.oblasti[s.i]))}${p ? `<small>${p}× výnimočná</small>` : ''}`; });
+  const stitkyText = () => stitky.forEach(({ b, s }) => {
+    if (kv) { const a = s.veze.filter((v) => v.kto === 'A'), pr = Math.round(a.reduce((x, v) => x + v.x.p, 0) / (a.length || 1)); b.innerHTML = `${esc(kratko(m.oblasti[s.i]))}<small>${pr} %</small>`; return; }
+    const p = rez === 'rozdiel' ? 0 : s.veze.filter((v) => v.kto === 'A' && extrem(v.x.p)).length; b.innerHTML = `${esc(kratko(m.oblasti[s.i]))}${p ? `<small>${p}× výnimočná</small>` : ''}`;
+  });
   stitkyText();
   const obl = q('.s3-oblasti');
   m.oblasti.forEach((n, i) => {
@@ -189,7 +195,7 @@ export function zobraz3D(el: HTMLElement, m: Model3D, opt: Moznosti = {}): Ovlad
   let pohlad: Pohlad;
   try {
     if (!maWebGL()) throw new Error('bez WebGL');
-    pohlad = webgl(scena, platno, stvrte, vsetkyVeze, reduce, umiestni, rez);
+    pohlad = kv ? kvet(scena, platno, stvrte, vsetkyVeze, reduce, umiestni, FARBY, FARBA_B) : webgl(scena, platno, stvrte, vsetkyVeze, reduce, umiestni, rez);
   } catch {
     pohlad = izo(scena, platno, stvrte, vsetkyVeze, reduce, umiestni, rez);
     q('.s3-navod').textContent = 'zjednodušené zobrazenie (prehliadač nemá 3D grafiku) · ťahaním otáčate a nakláňate, dvoma prstami približujete';
