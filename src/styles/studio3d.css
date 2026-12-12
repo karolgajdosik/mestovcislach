@@ -79,11 +79,6 @@
 .s3-delene::after { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: linear-gradient(transparent, #38d9f5 20%, #f5a524 80%, transparent); opacity: .6; pointer-events: none; }
 
 /* „Odkiaľ sú čísla“ – vrstvový model pôvodu dát (DOM vytvára src/scripts/studio-povod.ts) */
-.p3-vrstva { position: absolute; transform: translate(-100%, -50%); font: 600 .78rem var(--font); color: #c9d6ff; background: rgb(13 17 24 / .85); border: 1px solid #2a3a5a; border-radius: 999px; padding: 4px 11px; white-space: nowrap; }
-.p3-vrstva small { color: #8f9bad; font: 400 .68rem var(--mono); margin-left: 6px; }
-.p3-uzol { position: absolute; transform: translate(-50%, -140%); font: 500 .68rem/1.2 var(--mono); color: #e9eef5; background: rgb(7 9 13 / .8); border: 0; border-left: 2px solid var(--f, #38d9f5); border-radius: 5px; padding: 2px 6px; white-space: nowrap; pointer-events: auto; cursor: pointer; }
-.p3-uzol:hover { background: rgb(19 25 36 / .95); }
-.p3-tu { font: 700 .82rem var(--font); color: #ff3b4e; background: none; border: 0; transform: translate(-50%, -190%); pointer-events: none; }
 .p3-detail { display: grid; gap: 4px; font-size: .86rem; color: var(--muted); }
 .p3-detail p { margin: 0; line-height: 1.45; }
 .p3-detail b { color: var(--text); }
@@ -95,16 +90,6 @@
 .p3-zoz li:hover { background: color-mix(in srgb, var(--text) 7%, transparent); }
 .p3-zoz li span:last-child { font: 600 .82rem var(--mono); white-space: nowrap; }
 .p3-zoz li i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 7px; background: var(--f); }
-.p3-zdroje { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.p3-zdroje button { font: 500 .78rem var(--font); color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; min-height: 32px; cursor: pointer; }
-.p3-zdroje button:hover, .p3-zdroje button[aria-pressed='true'] { border-color: var(--data); color: var(--data); }
-.p3-zdroje small { color: var(--muted); font-family: var(--mono); margin-left: 4px; }
-@media (max-width: 600px) { .p3-vrstva { font-size: .66rem; padding: 3px 8px; } .p3-uzol { font-size: .6rem; } }
-.p3-legenda { display: grid; gap: 4px; font-size: .8rem; color: var(--muted); padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
-.p3-legenda b { color: var(--text); font-size: .85rem; }
-.p3-legenda span { display: flex; align-items: center; gap: 7px; }
-.p3-legenda i, .p3-vek i { width: 10px; height: 10px; border-radius: 50%; flex: none; display: inline-block; }
-.p3-legenda small { margin-left: auto; font-family: var(--mono); }
 .p3-vek { display: flex; align-items: center; gap: 7px; }
 .p3-zoz li small { color: var(--muted); font: .7rem var(--mono); }
 
@@ -140,10 +125,6 @@
 @media (max-width: 600px) { .s3-tab { font-size: .8rem; } .s3-tab th, .s3-tab td { padding: 6px 8px; } .s3-tab tbody th[scope='row'] { min-width: 140px; } }
 
 /* „Susedia“ (src/scripts/studio-susedia.ts) */
-.su-stitok { position: absolute; transform: translate(-50%, -100%); pointer-events: auto; display: grid; justify-items: center; gap: 1px; font: 600 .7rem/1.15 var(--font); color: #e9eef5; background: rgb(7 9 13 / .78); border: 1px solid #222a36; border-radius: 7px; padding: 3px 7px; white-space: nowrap; cursor: pointer; }
-.su-stitok small { font: 500 .64rem var(--mono); color: #8f9bad; }
-.su-stitok.ja { border-color: #38d9f5; color: #38d9f5; font-size: .8rem; z-index: 2; }
-.su-stitok.akt { border-color: #f5a524; color: #f5a524; z-index: 3; }
 .su-zoz { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-height: 430px; overflow: auto; }
 .su-zoz li { display: grid; grid-template-columns: 2.2em minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px; border-radius: 9px; cursor: pointer; font-size: .86rem; }
 .su-zoz li:hover, .su-zoz li.akt { background: color-mix(in srgb, var(--text) 7%, transparent); }
@@ -158,7 +139,6 @@
 .su-akcie div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 .su-akcie .s3-tl { min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); font: inherit; font-size: .84rem; font-weight: 600; cursor: pointer; }
 .su-akcie .s3-tl:hover { border-color: var(--data); }
-@media (max-width: 600px) { .su-stitok { font-size: .6rem; padding: 2px 5px; } .su-stitok small { display: none; } .su-stitok.ja small { display: block; } }
 
 /* nástroje pohľadov Susedia a Rebríček (výber ukazovateľa) */
 .s3-nastroje { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
@@ -209,3 +189,26 @@ html[data-vlozit] .s3-nahlas { display: none !important; }
   .s3-tlac footer { margin-top: 8px; border-top: 1px solid #000; padding-top: 5px; font-size: 7.5pt; color: #333; }
   .s3-tlac footer p { margin: 0 0 3px; }
 }
+
+/* „Odkiaľ sú čísla“ – rieky dát (src/scripts/studio-povod.ts) */
+.rk-vek, .lk-obl { display: flex; flex-wrap: wrap; gap: 6px; }
+.rk-vek button, .lk-obl button { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font: 500 .8rem var(--font); cursor: pointer; }
+.rk-vek button[aria-pressed='true'], .lk-obl button[aria-pressed='true'] { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+.rk-vek i, .lk-obl i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.rk-vek small { font-family: var(--mono); color: var(--muted); }
+.rk-zdroje { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; max-height: 420px; overflow: auto; }
+.rk-zdroje button { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 70px 2.4em; gap: 10px; align-items: center; padding: 7px 8px; border: 0; border-radius: 9px; background: none; color: var(--text); font: 500 .86rem var(--font); text-align: left; cursor: pointer; }
+.rk-zdroje button:hover, .rk-zdroje button[aria-pressed='true'] { background: color-mix(in srgb, var(--text) 7%, transparent); }
+.rk-zdroje button[aria-pressed='true'] { box-shadow: inset 3px 0 0 var(--data); }
+.rk-zdroje small { display: block; font: 400 .7rem var(--mono); color: var(--muted); }
+.rk-zdroje b { font: 600 .84rem var(--mono); text-align: right; }
+.rk-pruh, .lk-pruh { display: block; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--text) 10%, transparent); overflow: hidden; }
+.rk-pruh i, .lk-pruh i { display: block; height: 100%; border-radius: 3px; min-width: 2px; }
+.rk-spat { justify-self: start; margin-top: 4px; min-height: 32px; padding: 0 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); font: 500 .82rem var(--font); cursor: pointer; }
+.rk-spat:hover { border-color: var(--data); }
+
+/* „Susedia“ – lúka susedov (src/scripts/studio-susedia.ts) */
+.lk-zoz li { grid-template-columns: 2.2em minmax(0, 1fr) 64px 3.2em; }
+.lk-zoz .v { text-align: right; }
+.rk-scena .s3-navod, .lk-scena .s3-navod { top: auto; bottom: 10px; }
+@media (max-width: 600px) { .rk-scena .s3-navod, .lk-scena .s3-navod { display: none; } }
