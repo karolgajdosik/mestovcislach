@@ -212,3 +212,4 @@ html[data-vlozit] .s3-nahlas { display: none !important; }
 .lk-zoz .v { text-align: right; }
 .rk-scena .s3-navod, .lk-scena .s3-navod { top: auto; bottom: 10px; }
 @media (max-width: 600px) { .rk-scena .s3-navod, .lk-scena .s3-navod { display: none; } }
+.s3-stitok small.s3-st-b { font-weight: 600; }
