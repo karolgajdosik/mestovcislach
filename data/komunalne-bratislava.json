@@ -1710,7 +1710,14 @@
      }
     ]
    },
-   "zdroj_oso": "https://volby.statistics.sk/oso/oso2022/files/OSO2022_SK_csv.zip",
+   "zdroj_oso": "https://web.archive.org/web/20241201215347id_/https://volby.statistics.sk/oso/oso2022/files/OSO2022_SK_csv.zip",
+   "stav": "vysledky",
+   "spracovanie": {
+    "okrsky": 394,
+    "spolu": 394,
+    "pct": 100.0,
+    "priebezne": false
+   },
    "osk": {
     "predseda": {
      "kraj": {
@@ -2078,14 +2085,7 @@
      ]
     }
    },
-   "zdroj_osk": "https://volby.statistics.sk/osk/osk2022/files/OSK2022_SK_csv.zip",
-   "stav": "vysledky",
-   "spracovanie": {
-    "okrsky": 394,
-    "spolu": 394,
-    "pct": 100.0,
-    "priebezne": false
-   }
+   "zdroj_osk": "https://volby.statistics.sk/osk/osk2022/files/OSK2022_SK_csv.zip"
   },
   {
    "id": "2026",
@@ -3960,5 +3960,5 @@
    }
   }
  ],
- "aktualizovane": "2026-10-27T15:15:34+00:00"
+ "aktualizovane": "2026-12-12T18:04:16+00:00"
 }
