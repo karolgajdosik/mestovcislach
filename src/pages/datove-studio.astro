@@ -1,5 +1,6 @@
 ---
 // Dátové štúdio = 3D model („obec ako mesto z čísel“). Od 1. 12. 2026 nahrádza pôvodné štúdio.
+// 12. 12. 2026: namiesto veží kvet (src/scripts/kvet3d.ts) – bubliny sa zoskupia do oblastí a rozvinú do lupeňov.
 // Obec, okres alebo kraj; porovnanie s druhým miestom (Zrkadlo); vývoj v čase; obrázok na zdieľanie;
 // kliknutie na vežu = krátke vysvetlenie od AI asistenta (/api/asistent, režim „vysvetli“).
 // 2. 12. 2026: podobné miesta, „oproti okresu“, poradie v okrese, odkaz na vežu (?u=), CSV, tabuľka, klávesnica, vek údajov.
@@ -10,10 +11,10 @@
 import Base from '../layouts/Base.astro';
 import '../styles/studio3d.css';
 ---
-<Base title="Dátové štúdio – obec ako 3D mesto z čísel – mestovcislach.sk" description="Každá obec, okres a kraj Slovenska ako 3D mesto z čísel: veža za každý ukazovateľ, výška podľa poradia. Pohľady pre rodiny, seniorov, podnikateľov a turistov, susedia na mape, rebríček okresu, porovnanie a karta na tlač.">
+<Base title="Dátové štúdio – obec ako kvet z čísel – mestovcislach.sk" description="Každá obec, okres a kraj Slovenska ako dátový kvet: lupeň za každú oblasť, bublina za každý ukazovateľ, vzdialenosť od stredu podľa poradia. Pohľady pre rodiny, seniorov, podnikateľov a turistov, susedia na mape, rebríček okresu, porovnanie a karta na tlač.">
   <section class="hero">
     <p class="kicker">Dátové štúdio</p>
-    <h1>Obec ako mesto z čísel</h1>
+    <h1>Každá obec má vlastný tvar</h1>
   </section>
 
   <div class="s3-vyber">
@@ -43,7 +44,7 @@ import '../styles/studio3d.css';
   </div>
   <div class="s3-akcie">
     <div class="s3-skup s3-pohlady" role="group" aria-label="Pohľad">
-      <button type="button" class="s3-tl" data-v="mesto" aria-pressed="true">3D mesto</button>
+      <button type="button" class="s3-tl" data-v="mesto" aria-pressed="true">Kvet</button>
       <button type="button" class="s3-tl" data-v="povod" aria-pressed="false">Odkiaľ sú čísla</button>
       <button type="button" class="s3-tl" data-v="susedia" aria-pressed="false">Susedia</button>
       <button type="button" class="s3-tl" data-v="rebricek" aria-pressed="false">Rebríček</button>
@@ -74,7 +75,7 @@ import '../styles/studio3d.css';
     <h2 class="sr-only" id="s3-karta-nadpis">Dátové štúdio</h2>
     <div id="s3-model"><p class="pozn">Načítavam obce a ukazovatele…</p></div>
   </section>
-  <p class="pozn s3-zdroj">Výška veže = koľko percent porovnávaných miest má nižšiu hodnotu (nehodnotí, či je to dobre alebo zle). Okres a kraj = medián ich obcí. Pri voľbách len účasť, nie výsledky strán. Podobné miesta sa počítajú bez volieb. Používanie štúdia počítame anonymne, bez cookies (len súčty, napr. koľkokrát sa otvorili Susedia). Zdroje: ŠÚ SR, ÚPSVaR, sčítanie 2021 a ďalšie; všetky čísla aj ako <a href="/data/obce-ukazovatele.csv">CSV</a>. Rovnaké čísla ako animovaný kvet: <a href="/odtlacok-obce/">Odtlačok obce</a>.</p>
+  <p class="pozn s3-zdroj">Lupeň = oblasť, bublina = ukazovateľ. Vzdialenosť bubliny od stredu = koľko percent porovnávaných miest má nižšiu hodnotu (nehodnotí, či je to dobre alebo zle). Okres a kraj = medián ich obcí. Pri voľbách len účasť, nie výsledky strán. Podobné miesta sa počítajú bez volieb. Používanie štúdia počítame anonymne, bez cookies (len súčty, napr. koľkokrát sa otvorili Susedia). Zdroje: ŠÚ SR, ÚPSVaR, sčítanie 2021 a ďalšie; všetky čísla aj ako <a href="/data/obce-ukazovatele.csv">CSV</a>. Rovnaké čísla ako animovaný kvet: <a href="/odtlacok-obce/">Odtlačok obce</a>.</p>
 
   <dialog class="s3-nahlas-dialog" id="s3-nahlas">
     <form method="dialog" id="s3-nahlas-form">
@@ -203,7 +204,7 @@ import '../styles/studio3d.css';
           mod ??= await nacitaj3D();
           m.rezim = rezim;
           m.odkaz = location.origin + location.pathname + location.search;
-          ov = mod.zobraz3D(el, m, { vysvetli, priVybere, rebricek: vyvoj ? undefined : rebricekHtml, zmenene });
+          ov = mod.zobraz3D(el, m, { vysvetli, priVybere, rebricek: vyvoj ? undefined : rebricekHtml, zmenene, kvet: true });
           if (vybranyK || vybranaObl != null) ov.vyber(vybranyK, vybranaObl);
         }
       }
