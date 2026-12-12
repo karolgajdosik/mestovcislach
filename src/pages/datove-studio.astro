@@ -1,6 +1,8 @@
 ---
 // Dátové štúdio = 3D model („obec ako mesto z čísel“). Od 1. 12. 2026 nahrádza pôvodné štúdio.
 // 12. 12. 2026: namiesto veží kvet (src/scripts/kvet3d.ts) – bubliny sa zoskupia do oblastí a rozvinú do lupeňov.
+// 12. 12. 2026: „Odkiaľ sú čísla“ = rieky dát (pramene inštitúcií → prúdy podľa veku údaja → kvet), src/scripts/studio-povod.ts;
+// „Susedia“ = lúka susedov (malé kvety na mape, podobnosť tvaru, porovnanie oblasti), src/scripts/studio-susedia.ts.
 // Obec, okres alebo kraj; porovnanie s druhým miestom (Zrkadlo); vývoj v čase; obrázok na zdieľanie;
 // kliknutie na vežu = krátke vysvetlenie od AI asistenta (/api/asistent, režim „vysvetli“).
 // 2. 12. 2026: podobné miesta, „oproti okresu“, poradie v okrese, odkaz na vežu (?u=), CSV, tabuľka, klávesnica, vek údajov.
@@ -254,17 +256,19 @@ import '../styles/studio3d.css';
   }
   const naZmenuUkaz = (el: HTMLElement) => el.querySelector('#s3-ukaz')?.addEventListener('change', (e) => { vybranyK = (e.target as HTMLSelectElement).value; stopa(`ukaz:${vybranyK}`); kresli(); });
 
-  // ---------- Susedia na mape ----------
+  // ---------- Susedia: lúka dátových kvetov na mape (lupeň = oblasť, dĺžka = priemerný percentil) ----------
   function kresliSusedov(el: HTMLElement) {
-    const u = ukazovatelePohladu(), x = aktUkaz(u);
-    if (!x) { el.innerHTML = '<p class="pozn">Pre toto miesto nemáme ukazovatele.</p>'; return; }
     const pr = prep(), sus = susedia(D, A);
     if (sus.length < 2) { el.innerHTML = '<p class="pozn">Pre toto miesto nemáme polohu susedov.</p>'; return; }
-    el.innerHTML = `<div class="s3-nastroje">${vyberUkazHtml(u, x.k)}<span class="pozn">${sus.length - 1} najbližších ${{ obec: 'obcí', okres: 'okresov', kraj: 'krajov' }[A.typ]}</span></div><div class="s3-vid"></div>`;
-    naZmenuUkaz(el);
+    const oblasti = D.OBLASTI.map((o) => o.n);
+    el.innerHTML = '<div class="s3-vid"></div>';
     smod!.zobrazSusedov(el.querySelector('.s3-vid')!, {
-      nazov: meno(A), ukazovatel: x.n, slovo: SLOVO[A.typ],
-      miesta: sus.map((s) => { const h = hodnotaMiesta(D, s.j, x.k, pr); return { n: meno(s.j), kod: kodJ(s.j), dx: s.dx, dy: s.dy, km: s.km, ja: s.ja, h, v: zobrazHodnotu(D, x.k, h, pr), p: percentilMiesta(D, s.j, x.k, pr) }; }),
+      nazov: meno(A), slovo: SLOVO[A.typ], oblasti,
+      miesta: sus.map((s) => {
+        const u = sosovka(model(D, s.j, pr, null).u, sos);
+        const av = oblasti.map((_, oi) => { const z = u.filter((x) => x.obl === oi && x.p != null); return z.length ? z.reduce((q, x) => q + x.p, 0) / z.length : null; });
+        return { n: meno(s.j), kod: kodJ(s.j), dx: s.dx, dy: s.dy, km: s.km, ja: s.ja, av };
+      }),
     }, {
       otvor: (kod) => { const j = zKodu(kod); if (j) { A = j; B = null; stopa('akcia:sused'); kresli(); } },
       porovnaj: (kod) => { const j = zKodu(kod); if (j) { B = j; stopa('akcia:porovnanie'); nastavPohlad('mesto'); kresli(); } },
