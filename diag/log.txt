@@ -1,15 +1,9 @@
-/trnava 1440 {'rm': 17, 'cesta': '', 'bocne': False, 's': 1440} []
-/trnava 390 {'rm': 17, 'cesta': '', 'bocne': False, 's': 390} []
-/bratislava 1440 {'rm': 22, 'cesta': '', 'bocne': False, 's': 1440} []
-/bratislava 390 {'rm': 22, 'cesta': '', 'bocne': False, 's': 390} []
-/kosice 1440 {'rm': 19, 'cesta': '', 'bocne': False, 's': 1440} []
-/kosice 390 {'rm': 19, 'cesta': '', 'bocne': False, 's': 390} []
-/bratislava/doprava 1440 {'rm': 0, 'cesta': 'Bratislava›Život a bývanie›DopravaVšetko o meste', 'bocne': False, 's': 1440} []
-/bratislava/doprava 390 {'rm': 0, 'cesta': 'Bratislava›Život a bývanie›DopravaVšetko o meste', 'bocne': False, 's': 390} []
-/presov/volby 1440 {'rm': 0, 'cesta': 'Prešov›VoľbyVšetko o meste', 'bocne': False, 's': 1440} []
-/presov/volby 390 {'rm': 0, 'cesta': 'Prešov›VoľbyVšetko o meste', 'bocne': False, 's': 390} []
-/bratislava/mapa 1440 {'rm': 0, 'cesta': 'Bratislava›Mapa a okolie›MapaVšetko o meste', 'bocne': False, 's': 1440} []
-/bratislava/mapa 390 {'rm': 0, 'cesta': 'Bratislava›Mapa a okolie›MapaVšetko o meste', 'bocne': False, 's': 390} []
-/ 1440 {'rm': 0, 'cesta': '', 'bocne': False, 's': 1440} []
-/ 390 {'rm': 0, 'cesta': '', 'bocne': False, 's': 390} []
+HTTP /datove-studio/ 200
+HTTP /odtlacok-obce/ 200
+/datove-studio/?o=582000 1440 {'h1': 'Každá obec má vlastný tvar', 'tlacidlo': 'Kvet', 'navod': 'lupeň = oblasť · čím ďalej od stredu, tý', 'median': 'Kruh mediánu', 'stitky': ['Obyvatelia69 %', 'Spoločnosť42 %', 'Práca56 %'], 'krokyOdtlacok': 0, 'oblastiOdtlacok': 0, 'nazov': '', 'platno': 1} chyby: []
+/datove-studio/?o=582000 390 {'h1': 'Každá obec má vlastný tvar', 'tlacidlo': 'Kvet', 'navod': 'lupeň = oblasť · čím ďalej od stredu, tý', 'median': 'Kruh mediánu', 'stitky': ['Obyvatelia69 %', 'Spoločnosť42 %', 'Práca56 %'], 'krokyOdtlacok': 0, 'oblastiOdtlacok': 0, 'nazov': '', 'platno': 1} chyby: []
+/datove-studio/?o=582000&s=517402 1440 {'h1': 'Každá obec má vlastný tvar', 'tlacidlo': 'Kvet', 'navod': 'lupeň = oblasť · čím ďalej od stredu, tý', 'median': 'Kruh mediánu', 'stitky': ['Obyvatelia69 %', 'Spoločnosť42 %', 'Práca56 %'], 'krokyOdtlacok': 0, 'oblastiOdtlacok': 0, 'nazov': '', 'platno': 1} chyby: []
+/datove-studio/?o=582000&s=517402 390 {'h1': 'Každá obec má vlastný tvar', 'tlacidlo': 'Kvet', 'navod': 'lupeň = oblasť · čím ďalej od stredu, tý', 'median': 'Kruh mediánu', 'stitky': ['Obyvatelia69 %', 'Spoločnosť42 %', 'Práca56 %'], 'krokyOdtlacok': 0, 'oblastiOdtlacok': 0, 'nazov': '', 'platno': 1} chyby: []
+/odtlacok-obce/?o=517402 1440 {'h1': 'Každá obec má vlastný tvar', 'tlacidlo': '', 'navod': '', 'median': '', 'stitky': [], 'krokyOdtlacok': 4, 'oblastiOdtlacok': 11, 'nazov': 'Žilina', 'platno': 1} chyby: []
+/odtlacok-obce/?o=517402 390 {'h1': 'Každá obec má vlastný tvar', 'tlacidlo': '', 'navod': '', 'median': '', 'stitky': [], 'krokyOdtlacok': 4, 'oblastiOdtlacok': 11, 'nazov': 'Žilina', 'platno': 1} chyby: []
 HOTOVO
