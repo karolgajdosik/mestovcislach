@@ -1,4 +1,6 @@
 HTTP /datove-studio/ 200
-1536 900 {'hlava': True, 'lista': True, 'viac': True, 'model_top': 240, 'platno_top': 241, 'okolie_pod_modelom': True} chyby: []
-390 844 {'hlava': True, 'lista': True, 'viac': True, 'model_top': 270, 'platno_top': 271, 'okolie_pod_modelom': True} chyby: []
+/datove-studio/?o=504025&s=508101 1536 {'navod': 'farebný kvet = Šaľa · jantárový obrys = Modra', 'por': 'farebný kvet = Šaľa jantárový obrys = Modra', 'stitky_s_dvoma': 11, 'stitok': 'Obyvatelia57 %65 %'} chyby: []
+/datove-studio/?o=504025&s=508101 390 {'navod': 'farebný kvet = Šaľa · jantárový obrys = Modra', 'por': 'farebný kvet = Šaľa jantárový obrys = Modra', 'stitky_s_dvoma': 11, 'stitok': 'Obyvatelia57 %65 %'} chyby: []
+/datove-studio/?o=504025 1536 {'navod': 'lupeň = oblasť · čím ďalej od stredu, tým vyšší percentil · kolieskom približujete', 'por': '', 'stitky_s_dvoma': 0, 'stitok': 'Obyvatelia57 %'} chyby: []
+/datove-studio/?o=504025 390 {'navod': 'lupeň = oblasť · čím ďalej od stredu, tým vyšší percentil · kolieskom približujete', 'por': '', 'stitky_s_dvoma': 0, 'stitok': 'Obyvatelia57 %'} chyby: []
 HOTOVO
