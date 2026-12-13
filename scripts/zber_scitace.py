@@ -74,19 +74,28 @@ def sluzba(item: str) -> tuple[str, dict]:
     return url, zdroj
 
 
-def id_pole(url: str) -> str:
-    """Názov ID poľa vrstvy (ObjectId v pôvodných službách, FID v nových)."""
+def vrstva(url: str) -> tuple[str, bool]:
+    """ID pole vrstvy (ObjectId v pôvodných službách, FID v nových) a či je DATUM_A_CAS typu Date (nové služby)."""
     r = s.get(url, params={"f": "json"}, timeout=60).json()
     if "error" in r:
         raise RuntimeError(f"{url}: {r['error']}")
-    return r.get("objectIdField") or "ObjectId"
+    typ = next((f.get("type") for f in r.get("fields") or [] if f.get("name") == "DATUM_A_CAS"), "")
+    return r.get("objectIdField") or "ObjectId", typ == "esriFieldTypeDate"
 
 
-def stiahni(url: str, od: str, oid: str = "ObjectId") -> list[dict]:
+def cas(hodnota) -> datetime:
+    """DATUM_A_CAS: text ISO (pôvodné služby) alebo milisekundy od 1970 v UTC (pole typu Date)."""
+    if isinstance(hodnota, (int, float)):
+        return datetime.fromtimestamp(hodnota / 1000, timezone.utc).astimezone(TZ)
+    return datetime.fromisoformat(hodnota).astimezone(TZ)
+
+
+def stiahni(url: str, od: str, oid: str = "ObjectId", datum: bool = False) -> list[dict]:
     riadky, offset = [], 0
+    podmienka = f"DATUM_A_CAS >= TIMESTAMP '{od} 00:00:00'" if datum else f"DATUM_A_CAS >= '{od}'"
     while True:
         r = s.get(url + "/query", params={
-            "where": f"DATUM_A_CAS >= '{od}'", "outFields": "NAZOV,ZEMEPISNA_SIRKA,ZEMEPISNA_DLZKA,SMER_DO,SMER_Z,DATUM_A_CAS,POCET_DO,POCET_Z",
+            "where": podmienka, "outFields": "NAZOV,ZEMEPISNA_SIRKA,ZEMEPISNA_DLZKA,SMER_DO,SMER_Z,DATUM_A_CAS,POCET_DO,POCET_Z",
             "returnGeometry": "false", "orderByFields": oid, "resultOffset": offset, "resultRecordCount": 1000, "f": "json",
         }, timeout=120).json()
         if "error" in r:
@@ -98,7 +107,7 @@ def stiahni(url: str, od: str, oid: str = "ObjectId") -> list[dict]:
         offset += len(davka)
 
 
-def mesacne(url: str, oid: str = "ObjectId") -> dict[str, dict[str, int]]:
+def mesacne(url: str, oid: str = "ObjectId", datum: bool = False) -> dict[str, dict[str, int]]:
     """Priemerný počet za deň po mesiacoch pre každý sčítač (agregácia na serveri). Pri chybe vráti {}."""
     try:
         stat = [{"statisticType": "sum", "onStatisticField": "POCET_DO", "outStatisticFieldName": "do_"},
@@ -107,7 +116,8 @@ def mesacne(url: str, oid: str = "ObjectId") -> dict[str, dict[str, int]]:
         # Hodiny s nulou v oboch smeroch sú výpadky – nerátame ich do priemeru.
         r = s.get(url + "/query", params={
             "where": "POCET_DO > 0 OR POCET_Z > 0", "outStatistics": json.dumps(stat),
-            "groupByFieldsForStatistics": "NAZOV, SUBSTRING(DATUM_A_CAS, 1, 7)", "f": "json",
+            "groupByFieldsForStatistics": ("NAZOV, EXTRACT(YEAR FROM DATUM_A_CAS), EXTRACT(MONTH FROM DATUM_A_CAS)" if datum
+                                           else "NAZOV, SUBSTRING(DATUM_A_CAS, 1, 7)"), "f": "json",
         }, timeout=180).json()
         if "error" in r:
             print(f"Mesačná agregácia nedostupná: {r['error'].get('message')}")
@@ -116,6 +126,11 @@ def mesacne(url: str, oid: str = "ObjectId") -> dict[str, dict[str, int]]:
         for f in r.get("features", []):
             a = f["attributes"]
             mesiac = next((v for k, v in a.items() if isinstance(v, str) and len(v) == 7 and v[4] == "-"), None)
+            if datum:
+                ine = [int(v) for k, v in a.items() if k not in ("NAZOV", "do_", "z_", "n") and isinstance(v, (int, float))]
+                rok = next((v for v in ine if v > 1900), None)
+                mes = next((v for v in ine if 1 <= v <= 12), None)
+                mesiac = f"{rok}-{mes:02d}" if rok and mes and len(ine) == 2 else None
             hodin = a.get("n") or 0
             if mesiac and hodin >= 24 * 15:  # aspoň ~15 dní dát v mesiaci
                 vysledok[a["NAZOV"].strip()][mesiac] = round(((a.get("do_") or 0) + (a.get("z_") or 0)) / (hodin / 24))
@@ -136,7 +151,7 @@ def spracuj(data: list[dict], trend: dict) -> tuple[list[dict], list[str]]:
     hodnoty: dict[str, dict[str, dict[str, dict[int, float]]]] = defaultdict(lambda: {"do": defaultdict(dict), "z": defaultdict(dict)})
     info: dict[str, dict] = {}
     for r in data:
-        t = datetime.fromisoformat(r["DATUM_A_CAS"]).astimezone(TZ)
+        t = cas(r["DATUM_A_CAS"])
         den, hod = t.date().isoformat(), t.hour
         n = r["NAZOV"].strip()
         info.setdefault(n, {"nazov": n.split(" - ", 1)[-1].strip(), "id": n.split(" - ")[0].strip("# "),
@@ -209,9 +224,9 @@ def main() -> int:
             for item in polozky:
                 try:
                     url, zdroj = sluzba(item)
-                    oid = id_pole(url)
-                    data = stiahni(url, od, oid)
-                    scitace, datumy = spracuj(data, mesacne(url, oid))
+                    oid, datum = vrstva(url)
+                    data = stiahni(url, od, oid, datum)
+                    scitace, datumy = spracuj(data, mesacne(url, oid, datum))
                     if not scitace:
                         raise RuntimeError(f"žiadny sčítač s dátami ({len(data)} záznamov)")
                     break
