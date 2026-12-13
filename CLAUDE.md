@@ -19,4 +19,12 @@ Otvorené dáta o slovenských mestách a obciach. Odpovedaj a píš po slovensk
 - Keď je zdroj nespoľahlivý alebo neúplný, nepublikovať polovičné dáta – nahlásiť to.
 - User-Agent pri zbere: „mestovcislach.sk (info@mestovcislach.sk)“ alebo všeobecný názov – nikdy osobný e-mail.
 - Commity končia riadkom `Co-Authored-By: Claude <noreply@anthropic.com>` (agent môže doplniť odkaz na reláciu).
-- Veľké zmeny webu, mazanie dát alebo zmeny vzhľadu: pripraviť ako pull request na schválenie, nie priamo do `main`.
+- Každá zmena ide cez pull request (nie priamo do `main`); výnimkou sú len automatické commity dát zo zberových workflowov.
+
+## Zlučovanie a nasadenie (stály súhlas majiteľa od 13. 12. 2026)
+- **Zlučuj a nasadzuj sám, bez pýtania:**
+  - opravy chýb – padajúci zber dát (skripty v `scripts/`, workflowy), chyby z denných a týždenných kontrol (Strážca dát, Kontrola webu, issue „Kontrola webu“), chyby webu nájdené pri kontrole;
+  - zmeny, ktoré majiteľ už schválil ako návrh (aj veľké zmeny webu či vzhľadu, ak ich schválil).
+  Postup: otestuj (dotknutý skript, `python -m py_compile`, pri zmenách webu `npm run build`), počkaj na zelené kontroly PR, zlúč (squash).
+- **Na súhlas majiteľa čaká len:** mazanie dát (aj prepisovanie histórie) a všetko, čo sa týka GDPR / osobných údajov. Nové, neschválené veľké zmeny webu alebo vzhľadu najprv navrhni.
+- **Po zlúčení sleduj nasadenie až do konca:** kontrola „Cloudflare Pages“ na zlučovacom commite v `main` (`gh api repos/karolgajdosik/mestovcislach/commits/<sha>/check-runs`) musí skončiť `success`; potom over na https://mestovcislach.sk, že zmena je naozaj vidieť (prípadne znovu spusti dotknutý workflow a over, že prešiel). Až potom oznám majiteľovi, že je nasadené a overené. Ak nasadenie zlyhá, oprav to a postup zopakuj.
