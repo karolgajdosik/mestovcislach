@@ -2,14 +2,14 @@
  "mesto": "trencin",
  "ico": "00312037",
  "od": "2022-01-01",
- "do": "2026-12-11",
+ "do": "2026-12-12",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 12739,
+  "zaznamov": 12740,
   "skryte_fyzicke_osoby": 7002,
   "roky": {
    "2022": {
@@ -37,7 +37,7 @@
     "fo_suma": 9669829
    },
    "2026": {
-    "pocet": 2480,
+    "pocet": 2481,
     "suma": 105755030,
     "fo_pocet": 1244,
     "fo_suma": 2611755
@@ -83,7 +83,7 @@
    {
     "ico": "54345987",
     "nazov": "Kreatívny inštitút Trenčín,n.o. Anglická verzia názvu je: Creative Institute Trenčín, n.o.",
-    "pocet": 281,
+    "pocet": 282,
     "suma": 7524246
    },
    {
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-12T20:53:00+00:00"
+ "aktualizovane": "2026-12-13T20:04:00+00:00"
 }
