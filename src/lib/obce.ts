@@ -180,6 +180,11 @@ let _zm: { od: string; do: string; obce: Record<string, ZmluvyObce> } | null | u
 let _eia: { web: string; obce: Record<string, EiaObce> } | null | undefined;
 export const zmluvyInfo = () => (_zm === undefined ? (_zm = citaj('data', 'obce', 'zmluvy.json')) : _zm);
 export const zmluvyObce = (kod: string): ZmluvyObce | null => zmluvyInfo()?.obce?.[kod] ?? null;
+// Eurofondy podľa miesta realizácie z Kohesio (scripts/zber_obce_eurofondy.py).
+export type EuProjekt = [string, string, string | null, number, number, number | null, number | null, string];
+export type EurofondyObce = { n: number; eu: number; spolu: number; obdobia: Record<string, [number, number]>; obec: [number, number]; zoz: EuProjekt[] };
+let _euf: { obce: Record<string, EurofondyObce> } | null | undefined;
+export const eurofondyObce = (kod: string): EurofondyObce | null => (_euf === undefined ? (_euf = citaj('data', 'obce', 'eurofondy.json')) : _euf)?.obce?.[kod] ?? null;
 export const eiaWeb = () => (_eia === undefined ? (_eia = citaj('data', 'obce', 'eia.json')) : _eia)?.web ?? 'https://www.enviroportal.sk/eia/detail/';
 export const eiaObce = (kod: string): EiaObce | null => { eiaWeb(); return _eia?.obce?.[kod] ?? null; };
 export const KAT_EIA: Record<string, string> = { plan: 'plán / koncepcia', odpady: 'odpady', doprava: 'doprava', energia: 'energetika', priemysel: 'priemysel a sklady', byvanie: 'bývanie a ubytovanie', voda: 'voda', obcianska: 'občianska vybavenosť', ine: 'iné' };
