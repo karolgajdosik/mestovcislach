@@ -30,10 +30,12 @@ from zoneinfo import ZoneInfo
 import requests
 
 VYSTUP = Path(__file__).resolve().parent.parent / "data" / "scitace-bratislava.json"
+# Pre každú kategóriu položky v poradí, v akom ich skúšame. Mesto 7. 12. 2026 zverejnilo
+# nové služby („… - test“, rovnaké polia, ID pole FID) a pôvodné od 9. 12. vyžadujú token.
 KATEGORIE = {
-    "auta": "7b5628f9234a461e8becfa37665290b3",
-    "cyklisti": "097b7c8bc4b94560a7e34c9e64139a5e",
-    "chodci": "84ba9f28423e4a52aae97c8cfb7d58e6",
+    "auta": ("083eee637f50442c8eab2776591be209", "7b5628f9234a461e8becfa37665290b3"),
+    "cyklisti": ("a31e2011f8f84af2941eaec4a9b1a98f", "097b7c8bc4b94560a7e34c9e64139a5e"),
+    "chodci": ("0ac2a371f77346aca6080da8a2f090de", "84ba9f28423e4a52aae97c8cfb7d58e6"),
 }
 UA = "mestovcislach.sk (github.com/karolgajdosik/mestovcislach)"
 TZ = ZoneInfo("Europe/Bratislava")
@@ -72,12 +74,20 @@ def sluzba(item: str) -> tuple[str, dict]:
     return url, zdroj
 
 
-def stiahni(url: str, od: str) -> list[dict]:
+def id_pole(url: str) -> str:
+    """Názov ID poľa vrstvy (ObjectId v pôvodných službách, FID v nových)."""
+    r = s.get(url, params={"f": "json"}, timeout=60).json()
+    if "error" in r:
+        raise RuntimeError(f"{url}: {r['error']}")
+    return r.get("objectIdField") or "ObjectId"
+
+
+def stiahni(url: str, od: str, oid: str = "ObjectId") -> list[dict]:
     riadky, offset = [], 0
     while True:
         r = s.get(url + "/query", params={
             "where": f"DATUM_A_CAS >= '{od}'", "outFields": "NAZOV,ZEMEPISNA_SIRKA,ZEMEPISNA_DLZKA,SMER_DO,SMER_Z,DATUM_A_CAS,POCET_DO,POCET_Z",
-            "returnGeometry": "false", "orderByFields": "ObjectId", "resultOffset": offset, "resultRecordCount": 1000, "f": "json",
+            "returnGeometry": "false", "orderByFields": oid, "resultOffset": offset, "resultRecordCount": 1000, "f": "json",
         }, timeout=120).json()
         if "error" in r:
             raise RuntimeError(f"{url}: {r['error']}")
@@ -88,12 +98,12 @@ def stiahni(url: str, od: str) -> list[dict]:
         offset += len(davka)
 
 
-def mesacne(url: str) -> dict[str, dict[str, int]]:
+def mesacne(url: str, oid: str = "ObjectId") -> dict[str, dict[str, int]]:
     """Priemerný počet za deň po mesiacoch pre každý sčítač (agregácia na serveri). Pri chybe vráti {}."""
     try:
         stat = [{"statisticType": "sum", "onStatisticField": "POCET_DO", "outStatisticFieldName": "do_"},
                 {"statisticType": "sum", "onStatisticField": "POCET_Z", "outStatisticFieldName": "z_"},
-                {"statisticType": "count", "onStatisticField": "ObjectId", "outStatisticFieldName": "n"}]
+                {"statisticType": "count", "onStatisticField": oid, "outStatisticFieldName": "n"}]
         # Hodiny s nulou v oboch smeroch sú výpadky – nerátame ich do priemeru.
         r = s.get(url + "/query", params={
             "where": "POCET_DO > 0 OR POCET_Z > 0", "outStatistics": json.dumps(stat),
@@ -193,13 +203,22 @@ def main() -> int:
     stary = json.loads(VYSTUP.read_text(encoding="utf-8")) if VYSTUP.exists() else {}
     vystup = {"obdobie": None, "kategorie": {}}
     chyby, vsetky_datumy = [], set()
-    for kat, item in KATEGORIE.items():
+    for kat, polozky in KATEGORIE.items():
         try:
-            url, zdroj = sluzba(item)
-            data = stiahni(url, od)
-            scitace, datumy = spracuj(data, mesacne(url))
-            if not scitace:
-                raise RuntimeError(f"žiadny sčítač s dátami ({len(data)} záznamov)")
+            pokusy = []
+            for item in polozky:
+                try:
+                    url, zdroj = sluzba(item)
+                    oid = id_pole(url)
+                    data = stiahni(url, od, oid)
+                    scitace, datumy = spracuj(data, mesacne(url, oid))
+                    if not scitace:
+                        raise RuntimeError(f"žiadny sčítač s dátami ({len(data)} záznamov)")
+                    break
+                except Exception as e:  # noqa: BLE001
+                    pokusy.append(f"{item}: {e}")
+            else:
+                raise RuntimeError(" | ".join(pokusy))
             vystup["kategorie"][kat] = {"zdroj": zdroj, "scitace": scitace}
             vsetky_datumy.update(datumy)
             print(f"OK {kat}: {len(scitace)} sčítačov")
