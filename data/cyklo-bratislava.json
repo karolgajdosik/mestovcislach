@@ -12,11 +12,11 @@
  },
  "mesto": {
   "km": {
-   "cyklocesticka": 150.1,
+   "cyklocesticka": 150.3,
    "spolocna": 31.7,
    "cyklopruh": 36.6
   },
-  "km_spolu": 218.4
+  "km_spolu": 218.6
  },
  "mestske_casti": [
   {
@@ -35,12 +35,12 @@
    "kod_obce": "529320",
    "nazov": "Ružinov",
    "km": {
-    "cyklocesticka": 21.8,
+    "cyklocesticka": 22.0,
     "spolocna": 6.1,
     "cyklopruh": 3.9
    },
-   "km_spolu": 31.8,
-   "km_na_km2": 0.8,
+   "km_spolu": 32.0,
+   "km_na_km2": 0.81,
    "m_na_obyvatela": 0.38
   },
   {
@@ -224,5 +224,5 @@
    "m_na_obyvatela": 0.13
   }
  ],
- "aktualizovane": "2026-12-06T12:37:44+00:00"
+ "aktualizovane": "2026-12-13T18:38:04+00:00"
 }
