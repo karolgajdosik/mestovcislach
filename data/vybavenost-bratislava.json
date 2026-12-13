@@ -15,12 +15,12 @@
   "lekarne": 234,
   "ambulancie": 330,
   "nemocnice": 93,
-  "nabijanie": 184,
-  "nabijacie_miesta": 511,
+  "nabijanie": 185,
+  "nabijacie_miesta": 515,
   "pamiatky": 101,
   "stromy": 30,
   "muzea": 97,
-  "kultura": 193
+  "kultura": 189
  },
  "mestske_casti": [
   {
@@ -114,8 +114,8 @@
    "lekarne": 30,
    "ambulancie": 28,
    "nemocnice": 14,
-   "nabijanie": 21,
-   "nabijacie_miesta": 65,
+   "nabijanie": 22,
+   "nabijacie_miesta": 69,
    "pamiatky": 14,
    "stromy": 0,
    "lekarne_na_10000": 6.5,
@@ -262,5 +262,5 @@
    "ambulancie_na_10000": 0.0
   }
  ],
- "aktualizovane": "2026-12-06T12:38:01+00:00"
+ "aktualizovane": "2026-12-13T18:38:29+00:00"
 }
