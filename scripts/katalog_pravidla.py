@@ -90,12 +90,15 @@ STLPCE_PREC = {
     "3a6d0c8a": ["Meno", "Priezvisko", "Funkcia", "Ulica", "PSČ", "Miesto"],
     # register sociálnych služieb BSK: mená štatutárov a zodpovedných zástupcov
     "46175339": ["Meno_a_priezvisko_štatutárneho_", "Meno_a_priezvisko_zodpovedného_"],
+    # objednávky Marianum: adresa dodávateľa môže byť bydlisko živnostníka, podpisujúci = zamestnanec organizácie mesta
+    "81abdb95": ["Dodávateľ__adresa_sídlo", "Za_objednávateľa_podpísal_meno_"],
 }
 # Riadky, ktoré sa vynechajú (fyzické osoby): dataset -> (stĺpec, pravidlo)
-#   "ico" = vynechať riadky bez IČO;  "pravnicka" = vynechať, ak názov vyzerá ako meno a priezvisko osoby
+#   "ico" = vynechať riadky bez IČO (rodné číslo v stĺpci IČO sa za IČO nepovažuje);  "pravnicka" = vynechať, ak názov vyzerá ako meno a priezvisko osoby
 RIADKY_PREC = {
     "e5913475": ("IČO", "ico"), "3a6d0c8a": ("IČO", "ico"),
     "46175339": ("Poskytovateľ", "pravnicka"),
+    "81abdb95": ("Dodávateľ__IČO", "ico"),
 }
 # Všeobecný import: tieto názvy stĺpcov sa vyhodia vždy, keď nejde o organizáciu (telefón/e-mail osoby)
 STLPCE_KONTAKT = r"(telef|mail|mobil)"

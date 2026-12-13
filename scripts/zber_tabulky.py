@@ -139,7 +139,9 @@ def importuj(p: dict) -> dict:
         stlpec, pravidlo = RIADKY_PREC[kid]
         povodne = len(riadky)
         if pravidlo == "ico":
-            riadky = [r for r in riadky if len(re.sub(r"\D", "", str(r.get(stlpec) or ""))) >= 6]
+            # v stĺpci IČO býva pri fyzických osobách aj rodné číslo (napr. 123456/7890) – také riadky tiež vynechať
+            riadky = [r for r in riadky if len(re.sub(r"\D", "", str(r.get(stlpec) or ""))) >= 6
+                      and not re.fullmatch(r"\d{6}\s*/\s*\d{3,4}", str(r.get(stlpec) or "").strip())]
         else:
             fo = re.compile(r"^(?:[A-Za-z]{2,5}\.\s*)*[A-ZÁČĎÉÍĽĹŇÓÔŔŠŤÚÝŽ][a-záäčďéíľĺňóôŕšťúýž]+ [A-ZÁČĎÉÍĽĹŇÓÔŔŠŤÚÝŽ][a-záäčďéíľĺňóôŕšťúýž]+(ová)?\s*(,|-|$)")
             riadky = [r for r in riadky if not fo.match(str(r.get(stlpec) or "").strip())]
