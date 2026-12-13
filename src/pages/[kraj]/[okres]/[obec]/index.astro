@@ -6,7 +6,7 @@ import '../../../../styles/stranka.css';
 import '../../../../styles/obce.css';
 import PoslatZnamemu from '../../../../components/PoslatZnamemu.astro';
 import Kalendar from '../../../../components/Kalendar.astro';
-import { kraje, obceKraja, odkaz, posledne, zmena10, km, webMesta, jeVacsia, idsPoslancov, kvizObce, urlObce, zmluvyObce, zmluvyInfo, eiaObce, eiaWeb, KAT_EIA, hospodarenieObce, medianOkresu, medianPodobnych, skupinaVelkosti, SKUPINY_VELKOSTI, cistyDlh, type HospRok, nezamInfo, odpadInfo, skolyInfo, volbyInfo, pohybInfo, byvanieInfo, firmyInfo, sluzbyInfo, turizmusInfo, vlakyInfo, obyvateliaInfo, uzemieInfo, chraneneInfo, socialneInfo, okresyInfo, vekInfo, mesacneInfo, sodb2Info, kulturaInfo, wikiInfo, osmInfo, rozpocetInfo, t9Info, pamiatkyInfo, trasyInfo, historiaInfo, starosta22Info, klimaInfo, geologiaInfo, obrazkyInfo, maturitaInfo, ovzdusieInfo, jeMesto, type Obec } from '../../../../lib/obce';
+import { kraje, obceKraja, odkaz, posledne, zmena10, km, webMesta, jeVacsia, idsPoslancov, kvizObce, urlObce, zmluvyObce, zmluvyInfo, obstaravanieObce, obstaravanieInfo, eiaObce, eiaWeb, KAT_EIA, hospodarenieObce, medianOkresu, medianPodobnych, skupinaVelkosti, SKUPINY_VELKOSTI, cistyDlh, type HospRok, nezamInfo, odpadInfo, skolyInfo, volbyInfo, pohybInfo, byvanieInfo, firmyInfo, sluzbyInfo, turizmusInfo, vlakyInfo, obyvateliaInfo, uzemieInfo, chraneneInfo, socialneInfo, okresyInfo, vekInfo, mesacneInfo, sodb2Info, kulturaInfo, wikiInfo, osmInfo, rozpocetInfo, t9Info, pamiatkyInfo, trasyInfo, historiaInfo, starosta22Info, klimaInfo, geologiaInfo, obrazkyInfo, maturitaInfo, ovzdusieInfo, jeMesto, type Obec } from '../../../../lib/obce';
 import { skrat, skratStrany } from '../../../../lib/zastupitelstvo';
 import Por from '../../../../components/Por.astro';
 import OdberEmail from '../../../../components/OdberEmail.astro';
@@ -120,6 +120,10 @@ const SK_TVARY: Record<string, [string, string, string]> = {
 const skTvar = (t_: string, n: number) => { const f = SK_TVARY[t_]; return f ? f[n === 1 ? 0 : n < 5 ? 1 : 2] : t_; };
 // eurofondy a dotácie (zmluvy o NFP v CRZ)
 const nfp = zm?.nfp && zm.nfp[0] > 0 ? zm : null;
+const obst = obstaravanieObce(o.kod);
+const obstI = obstaravanieInfo();
+const zakText = (n: number) => (n === 1 ? 'nadlimitnú zákazku' : n < 5 ? 'nadlimitné zákazky' : 'nadlimitných zákaziek');
+const ponText = (n: number | null) => (n == null ? '' : n === 0 ? 'bez ponuky alebo zrušená' : n === 1 ? '1 ponuka' : n < 5 ? `${n} ponuky` : `${n} ponúk`);
 const zmlText = (n: number) => (n === 1 ? 'zmluva' : n < 5 ? 'zmluvy' : 'zmlúv');
 // celoštátne voľby
 const VOLI = volbyInfo()?.volby ?? {};
@@ -346,7 +350,7 @@ const skratka = fakty.sort((a_, b_) => b_[0] - a_[0]).slice(0, 4).map(([, t_]) =
 const BLOKY: [string, string, [string, string, unknown][]][] = [
   ['prakticky', 'Prakticky', [['video', 'Video a prelet', true], ['pocasie', 'Počasie', o.poloha], ['kalendar', 'Meniny a sviatky', true], ['volby', 'Voľby 2026', v], ['skoly', 'Školy', skI], ['sluzby', 'Služby', slu || vl || sluI || kul || os_], ['odpad', 'Odpad', odP && odI && odRok], ['pamiatky', 'Pamiatky', pam && pam.n > 0]]],
   ['zivot', 'Ako sa tu žije', [['obyvatelia', 'Obyvatelia', rad.length > 2 || sklad.length > 0], ['pohyb', 'Pohyb', poh?.rad || poh?.vek != null], ['vek', 'Vek', vk && vkSpolu > 0], ['vzdelanie', 'Vzdelanie', oby?.vzd], ['domacnosti', 'Domácnosti', so2 && (so2.dom || so2.byty || so2.ekon)], ['byvanie', 'Domy a siete', byv], ['nezamestnanost', 'Práca', nez && nezI], ['firmy', 'Firmy', firP], ['okres-cisla', 'Okres', mzP || byP || neh || nro], ['podnebie', 'Podnebie', kli && kliI], ['kataster', 'Príroda', uz || chr || tra || geo], ['volby-celostatne', 'Ako sa volilo', celostatne.length > 0 || starsie.length > 0]]],
-  ['peniaze', mesto ? 'Mesto a peniaze' : 'Obec a peniaze', [['hospodarenie', 'Rozpočet', hP || roz], ['eurofondy', 'Eurofondy', nfp], ['zmluvy', 'Zmluvy', zmInfo], ['eia', 'Výstavba', eia]]],
+  ['peniaze', mesto ? 'Mesto a peniaze' : 'Obec a peniaze', [['hospodarenie', 'Rozpočet', hP || roz], ['eurofondy', 'Eurofondy', nfp], ['obstaravanie', 'Obstarávanie', obst], ['zmluvy', 'Zmluvy', zmInfo], ['eia', 'Výstavba', eia]]],
 ];
 const obsah = BLOKY.map(([id, n, s_]) => ({ id, n, s: s_.filter(([, , ok]) => ok).map(([i, t_]) => ({ i, t: t_ })) })).filter((x) => x.s.length);
 const blok = (id: string) => obsah.find((x) => x.id === id);
@@ -838,7 +842,7 @@ const blok = (id: string) => obsah.find((x) => x.id === id);
     </section>
   )}
 
-  {blok('peniaze') && <div class="ob-blok" id="peniaze"><h2>Obec a peniaze</h2><p>Hospodárenie, eurofondy, zmluvy a plánované stavby.</p></div>}
+  {blok('peniaze') && <div class="ob-blok" id="peniaze"><h2>Obec a peniaze</h2><p>Hospodárenie, eurofondy, obstarávania, zmluvy a plánované stavby.</p></div>}
 
   {(hP || roz) && (
     <section class="card" id="hospodarenie">
@@ -897,6 +901,17 @@ const blok = (id: string) => obsah.find((x) => x.id === id);
         {nfp.nfp_zoz!.map(([d, p_, s, pr, id]) => <li><a href={`https://www.crz.gov.sk/zmluva/${id}/`} rel="noopener"><b>{eur(s)}</b> <span translate="no">{p_}</span></a><small>{datum(d)}{pr ? ` · ${pr}` : ''}</small></li>)}
       </ul>
       <details class="zdroj"><summary>Zdroj a poznámky</summary><p>Zdroj: <a href="https://www.crz.gov.sk" rel="noopener">Centrálny register zmlúv</a> – zmluvy o poskytnutí nenávratného finančného príspevku (NFP) uzavreté od 1. 1. {zmInfo!.od.slice(0, 4)}, bez dodatkov: eurofondy (Program Slovensko, Program rozvoja vidieka), plán obnovy a ďalšie. Suma je maximálna výška príspevku podľa zmluvy, nie to, čo už obec dostala. Staršie projekty nájdete na <a href="https://www.itms2014.sk" rel="noopener">itms2014.sk</a>.</p></details>
+    </section>
+  )}
+
+  {obst && obstI && (
+    <section class="card" id="obstaravanie">
+      <h2>Veľké verejné obstarávania</h2>
+      <p>Od roku {obstI.od.slice(0, 4)} {mesto ? 'mesto vyhodnotilo' : 'obec vyhodnotila'} <b>{fmt(obst.n)}</b> {zakText(obst.n)}{obst.suma > 0 ? <> v hodnote <b>{eur(obst.suma)}</b></> : ''}.{obst.jedna > 0 ? <> {obst.jedna === 1 ? 'Jedna z nich mala' : `${fmt(obst.jedna)} z nich malo`} len jednu ponuku.</> : ''}</p>
+      <ul class="ob-zmluvy" data-zbal={obst.zoz.length > 4 ? '3' : undefined}>
+        {obst.zoz.map(([d, n, s_, pon, vit, cislo]) => <li><a href={`https://ted.europa.eu/sk/notice/-/detail/${cislo}`} rel="noopener">{s_ != null && <b>{eur(s_)}</b>} <span>{n}</span></a><small>{datum(d)}{pon != null ? ` · ${ponText(pon)}` : ''}{vit.length ? <> · <span translate="no">{vit.join(', ')}</span></> : ''}</small></li>)}
+      </ul>
+      <details class="zdroj"><summary>Zdroj a poznámky</summary><p>Zdroj: <a href="https://ted.europa.eu" rel="noopener">Úradný vestník EÚ (TED)</a> – oznámenia o výsledku verejného obstarávania od 1. 1. {obstI.od.slice(0, 4)}, kde je obstarávateľom {mesto ? 'mesto' : 'obec'} (podľa IČO). Sú tu len zákazky nad finančnými limitmi EÚ; menšie zákazky nájdete vo <a href="https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek" rel="noopener">vestníku ÚVO</a>. Hodnota je podľa oznámenia – pri rámcových dohodách ide o maximálnu možnú hodnotu, nie o to, čo sa skutočne zaplatí. Fyzické osoby ako víťazov len spočítame, bez mena.</p></details>
     </section>
   )}
 
