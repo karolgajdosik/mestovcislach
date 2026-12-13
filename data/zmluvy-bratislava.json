@@ -6,7 +6,7 @@
   "url": "https://data.bratislava.sk/datasets/dec22cd06721435d81161b9067556c3a",
   "upravene": "2026-05-07"
  },
- "pocet_spolu": 12182,
+ "pocet_spolu": 12193,
  "po_rokoch": {
   "2022": {
    "pocet": 1395,
@@ -25,12 +25,12 @@
    "suma": 272587537.89
   },
   "2026": {
-   "pocet": 2569,
-   "suma": 423680784.59
+   "pocet": 2580,
+   "suma": 425302978.5
   }
  },
  "posledny_rok": {
-  "od": "2025-12-12",
+  "od": "2025-12-13",
   "suma_bez_ico": 37277.43,
   "dodavatelia": [
    {
@@ -112,16 +112,16 @@
     "suma": 1778922.09
    },
    {
+    "ico": "31617913",
+    "nazov": "H B H , a.s.",
+    "pocet": 1,
+    "suma": 1621088.91
+   },
+   {
     "ico": "35763418",
     "nazov": "Mediatex s.r.o.",
     "pocet": 1,
     "suma": 1500000.0
-   },
-   {
-    "ico": "35732881",
-    "nazov": "METRO Bratislava  a.s.",
-    "pocet": 8,
-    "suma": 1204031.04
    }
   ],
   "najvacsie": [
@@ -234,6 +234,15 @@
     "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZBR2500385"
    },
    {
+    "datum": "2026-10-02",
+    "dodavatel": "H B H , a.s.",
+    "ico": "31617913",
+    "predmet": "ZoD - stavebné práce CVČ Gessayova 6",
+    "suma": 1621088.91,
+    "dodatok": false,
+    "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZBR2500371"
+   },
+   {
     "datum": "2026-06-05",
     "dodavatel": "Mediatex s.r.o.",
     "ico": "35763418",
@@ -295,17 +304,8 @@
     "suma": 858767.6,
     "dodatok": false,
     "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZD2600066"
-   },
-   {
-    "datum": "2026-03-05",
-    "dodavatel": "ALDESA CONSTRUCCIONES POLSKA SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ, organizačná zložka",
-    "ico": "50614339",
-    "predmet": "Dodatok č.36 k ZoD NSMHD2- valorizácia za 4Q 2025.",
-    "suma": 850039.05,
-    "dodatok": false,
-    "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZD2600012"
    }
   ]
  },
- "aktualizovane": "2026-12-12T17:13:15+00:00"
+ "aktualizovane": "2026-12-13T11:19:41+00:00"
 }
