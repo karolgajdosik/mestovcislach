@@ -53,7 +53,8 @@ def jcheck(fn):
 NAZVY = {"zber-dat.yml": "Zber dát", "crz.yml": "Zmluvy (CRZ)", "slovensko.yml": "Celoštátne zdroje (týždenne)", "katalog.yml": "Katalóg dát",
          "mesta-temy.yml": "Život v mestách", "volby.yml": "Komunálne voľby", "vystavba.yml": "Výstavba, bývanie a krajské mestá",
          "hospodarenie-obce.yml": "Hospodárenie obcí", "obce-temy.yml": "Obce – nezamestnanosť, odpad, školy",
-         "obstaravanie.yml": "Obstarávanie obcí (TED)"}
+         "obstaravanie.yml": "Obstarávanie obcí (TED)",
+         "eurofondy.yml": "Eurofondy obcí (Kohesio)"}
 
 
 def zbery(dni: dict[str, int]) -> None:
@@ -103,7 +104,7 @@ def main() -> int:
     over("Počasie (Open-Meteo)", "https://api.open-meteo.com/v1/forecast", jcheck(lambda d: None if d.get("current") else "chýba current"),
          params={"latitude": 48.1486, "longitude": 17.1077, "current": "temperature_2m"})
     # zbery dát (dni podľa frekvencie workflowu + rezerva); OpenStreetMap (cyklo.yml) nesledujeme – Overpass býva preťažený
-    zbery({"zber-dat.yml": 3, "crz.yml": 3, "slovensko.yml": 10, "katalog.yml": 10, "mesta-temy.yml": 10, "volby.yml": 3, "vystavba.yml": 3, "hospodarenie-obce.yml": 3, "obce-temy.yml": 10, "obstaravanie.yml": 10})
+    zbery({"zber-dat.yml": 3, "crz.yml": 3, "slovensko.yml": 10, "katalog.yml": 10, "mesta-temy.yml": 10, "volby.yml": 3, "vystavba.yml": 3, "hospodarenie-obce.yml": 3, "obce-temy.yml": 10, "obstaravanie.yml": 10, "eurofondy.yml": 40})
     # školské prázdniny (data/prazdniny.json) treba každý rok doplniť z harmonogramu MŠVVaM SR
     try:
         pr = json.loads((Path(__file__).resolve().parent.parent / "data" / "prazdniny.json").read_text(encoding="utf-8"))

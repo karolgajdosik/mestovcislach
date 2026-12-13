@@ -6,7 +6,7 @@ import '../../../../styles/stranka.css';
 import '../../../../styles/obce.css';
 import PoslatZnamemu from '../../../../components/PoslatZnamemu.astro';
 import Kalendar from '../../../../components/Kalendar.astro';
-import { kraje, obceKraja, odkaz, posledne, zmena10, km, webMesta, jeVacsia, idsPoslancov, kvizObce, urlObce, zmluvyObce, zmluvyInfo, obstaravanieObce, obstaravanieInfo, eiaObce, eiaWeb, KAT_EIA, hospodarenieObce, medianOkresu, medianPodobnych, skupinaVelkosti, SKUPINY_VELKOSTI, cistyDlh, type HospRok, nezamInfo, odpadInfo, skolyInfo, volbyInfo, pohybInfo, byvanieInfo, firmyInfo, sluzbyInfo, turizmusInfo, vlakyInfo, obyvateliaInfo, uzemieInfo, chraneneInfo, socialneInfo, okresyInfo, vekInfo, mesacneInfo, sodb2Info, kulturaInfo, wikiInfo, osmInfo, rozpocetInfo, t9Info, pamiatkyInfo, trasyInfo, historiaInfo, starosta22Info, klimaInfo, geologiaInfo, obrazkyInfo, maturitaInfo, ovzdusieInfo, jeMesto, type Obec } from '../../../../lib/obce';
+import { kraje, obceKraja, odkaz, posledne, zmena10, km, webMesta, jeVacsia, idsPoslancov, kvizObce, urlObce, zmluvyObce, zmluvyInfo, obstaravanieObce, obstaravanieInfo, eurofondyObce, eiaObce, eiaWeb, KAT_EIA, hospodarenieObce, medianOkresu, medianPodobnych, skupinaVelkosti, SKUPINY_VELKOSTI, cistyDlh, type HospRok, nezamInfo, odpadInfo, skolyInfo, volbyInfo, pohybInfo, byvanieInfo, firmyInfo, sluzbyInfo, turizmusInfo, vlakyInfo, obyvateliaInfo, uzemieInfo, chraneneInfo, socialneInfo, okresyInfo, vekInfo, mesacneInfo, sodb2Info, kulturaInfo, wikiInfo, osmInfo, rozpocetInfo, t9Info, pamiatkyInfo, trasyInfo, historiaInfo, starosta22Info, klimaInfo, geologiaInfo, obrazkyInfo, maturitaInfo, ovzdusieInfo, jeMesto, type Obec } from '../../../../lib/obce';
 import { skrat, skratStrany } from '../../../../lib/zastupitelstvo';
 import Por from '../../../../components/Por.astro';
 import OdberEmail from '../../../../components/OdberEmail.astro';
@@ -120,6 +120,8 @@ const SK_TVARY: Record<string, [string, string, string]> = {
 const skTvar = (t_: string, n: number) => { const f = SK_TVARY[t_]; return f ? f[n === 1 ? 0 : n < 5 ? 1 : 2] : t_; };
 // eurofondy a dotácie (zmluvy o NFP v CRZ)
 const nfp = zm?.nfp && zm.nfp[0] > 0 ? zm : null;
+const euf = eurofondyObce(o.kod);
+const projText = (n: number) => (n === 1 ? 'projekt' : n < 5 ? 'projekty' : 'projektov');
 const obst = obstaravanieObce(o.kod);
 const obstI = obstaravanieInfo();
 const zakText = (n: number) => (n === 1 ? 'nadlimitnú zákazku' : n < 5 ? 'nadlimitné zákazky' : 'nadlimitných zákaziek');
@@ -350,7 +352,7 @@ const skratka = fakty.sort((a_, b_) => b_[0] - a_[0]).slice(0, 4).map(([, t_]) =
 const BLOKY: [string, string, [string, string, unknown][]][] = [
   ['prakticky', 'Prakticky', [['video', 'Video a prelet', true], ['pocasie', 'Počasie', o.poloha], ['kalendar', 'Meniny a sviatky', true], ['volby', 'Voľby 2026', v], ['skoly', 'Školy', skI], ['sluzby', 'Služby', slu || vl || sluI || kul || os_], ['odpad', 'Odpad', odP && odI && odRok], ['pamiatky', 'Pamiatky', pam && pam.n > 0]]],
   ['zivot', 'Ako sa tu žije', [['obyvatelia', 'Obyvatelia', rad.length > 2 || sklad.length > 0], ['pohyb', 'Pohyb', poh?.rad || poh?.vek != null], ['vek', 'Vek', vk && vkSpolu > 0], ['vzdelanie', 'Vzdelanie', oby?.vzd], ['domacnosti', 'Domácnosti', so2 && (so2.dom || so2.byty || so2.ekon)], ['byvanie', 'Domy a siete', byv], ['nezamestnanost', 'Práca', nez && nezI], ['firmy', 'Firmy', firP], ['okres-cisla', 'Okres', mzP || byP || neh || nro], ['podnebie', 'Podnebie', kli && kliI], ['kataster', 'Príroda', uz || chr || tra || geo], ['volby-celostatne', 'Ako sa volilo', celostatne.length > 0 || starsie.length > 0]]],
-  ['peniaze', mesto ? 'Mesto a peniaze' : 'Obec a peniaze', [['hospodarenie', 'Rozpočet', hP || roz], ['eurofondy', 'Eurofondy', nfp], ['obstaravanie', 'Obstarávanie', obst], ['zmluvy', 'Zmluvy', zmInfo], ['eia', 'Výstavba', eia]]],
+  ['peniaze', mesto ? 'Mesto a peniaze' : 'Obec a peniaze', [['hospodarenie', 'Rozpočet', hP || roz], ['eurofondy', 'Eurofondy', nfp || euf], ['obstaravanie', 'Obstarávanie', obst], ['zmluvy', 'Zmluvy', zmInfo], ['eia', 'Výstavba', eia]]],
 ];
 const obsah = BLOKY.map(([id, n, s_]) => ({ id, n, s: s_.filter(([, , ok]) => ok).map(([i, t_]) => ({ i, t: t_ })) })).filter((x) => x.s.length);
 const blok = (id: string) => obsah.find((x) => x.id === id);
@@ -893,14 +895,34 @@ const blok = (id: string) => obsah.find((x) => x.id === id);
     </section>
   )}
 
-  {nfp && (
+  {(nfp || euf) && (
     <section class="card" id="eurofondy">
       <h2>Eurofondy a dotácie</h2>
-      <p><b>{fmt(nfp.nfp![0])}</b> {zmlText(nfp.nfp![0])} o nenávratnom finančnom príspevku v hodnote <b>{eur(nfp.nfp![1])}</b> od roku {zmInfo!.od.slice(0, 4)}.</p>
-      <ul class="ob-zmluvy" data-zbal={nfp.nfp_zoz!.length > 4 ? '3' : undefined}>
-        {nfp.nfp_zoz!.map(([d, p_, s, pr, id]) => <li><a href={`https://www.crz.gov.sk/zmluva/${id}/`} rel="noopener"><b>{eur(s)}</b> <span translate="no">{p_}</span></a><small>{datum(d)}{pr ? ` · ${pr}` : ''}</small></li>)}
-      </ul>
-      <details class="zdroj"><summary>Zdroj a poznámky</summary><p>Zdroj: <a href="https://www.crz.gov.sk" rel="noopener">Centrálny register zmlúv</a> – zmluvy o poskytnutí nenávratného finančného príspevku (NFP) uzavreté od 1. 1. {zmInfo!.od.slice(0, 4)}, bez dodatkov: eurofondy (Program Slovensko, Program rozvoja vidieka), plán obnovy a ďalšie. Suma je maximálna výška príspevku podľa zmluvy, nie to, čo už obec dostala. Staršie projekty nájdete na <a href="https://www.itms2014.sk" rel="noopener">itms2014.sk</a>.</p></details>
+      {euf && (
+        <>
+          <ul class="ob-cisla">
+            <li><b>{eur(euf.eu)}</b><span>príspevok EÚ na {fmt(euf.n)} {projText(euf.n)} v {mesto ? 'meste' : 'obci'}</span></li>
+            {euf.obec[0] > 0 && <li><b>{eur(euf.obec[1])}</b><span>z toho {mesto ? 'mesto' : 'obec'} ako prijímateľ ({fmt(euf.obec[0])} {projText(euf.obec[0])})</span></li>}
+            {obyvH > 0 && <li><b>{fmt(Math.round(euf.eu / obyvH))} €</b><span>na obyvateľa</span></li>}
+          </ul>
+          <p class="pozn">{Object.entries(euf.obdobia).sort().map(([ob, [n, eu]]) => `obdobie ${ob.replace('-', ' – ')}: ${fmt(n)} ${projText(n)}, ${eur(eu)}`).join(' · ')}</p>
+          <h3>Najväčšie projekty</h3>
+          <ul class="ob-zmluvy" data-zbal={euf.zoz.length > 4 ? '3' : undefined}>
+            {euf.zoz.map(([ob, n, prij, eu, , od, do_, id]) => <li><a href={`https://kohesio.ec.europa.eu/sk/projects/${id}`} rel="noopener"><b>{eur(eu)}</b> <span>{n}</span></a><small>{od && do_ ? `${od} – ${do_}` : ob}{prij ? <> · <span translate="no">{prij}</span></> : ''}</small></li>)}
+          </ul>
+        </>
+      )}
+      {nfp && (
+        <>
+          {euf && <h3>Nové zmluvy o príspevku v registri zmlúv</h3>}
+          <p><b>{fmt(nfp.nfp![0])}</b> {zmlText(nfp.nfp![0])} o nenávratnom finančnom príspevku v hodnote <b>{eur(nfp.nfp![1])}</b> od roku {zmInfo!.od.slice(0, 4)}.</p>
+          <ul class="ob-zmluvy" data-zbal={nfp.nfp_zoz!.length > 4 ? '3' : undefined}>
+          {nfp.nfp_zoz!.map(([d, p_, s, pr, id]) => <li><a href={`https://www.crz.gov.sk/zmluva/${id}/`} rel="noopener"><b>{eur(s)}</b> <span translate="no">{p_}</span></a><small>{datum(d)}{pr ? ` · ${pr}` : ''}</small></li>)}
+          </ul>
+          <details class="zdroj"><summary>Zdroj a poznámky</summary><p>Zdroj: <a href="https://www.crz.gov.sk" rel="noopener">Centrálny register zmlúv</a> – zmluvy o poskytnutí nenávratného finančného príspevku (NFP) uzavreté od 1. 1. {zmInfo!.od.slice(0, 4)}, bez dodatkov: eurofondy (Program Slovensko, Program rozvoja vidieka), plán obnovy a ďalšie. Suma je maximálna výška príspevku podľa zmluvy, nie to, čo už obec dostala. Staršie projekty nájdete na <a href="https://www.itms2014.sk" rel="noopener">itms2014.sk</a>.</p></details>
+        </>
+      )}
+      {euf && <details class="zdroj"><summary>Zdroj eurofondových projektov</summary><p>Zdroj: <a href="https://kohesio.ec.europa.eu" rel="noopener">Európska komisia – Kohesio</a>, projekty kohéznej politiky 2014 – 2020 a 2021 – 2027 (údaje z ITMS) podľa miesta realizácie. Suma je príspevok EÚ (bez štátneho rozpočtu a vlastných zdrojov) podľa schváleného projektu, nie to, čo už bolo vyplatené. Pri celoštátnych projektoch býva miestom realizácie sídlo prijímateľa. Bez Programu rozvoja vidieka a plánu obnovy. Prijímateľov, ktorí sú fyzickými osobami, neuvádzame.</p></details>}
     </section>
   )}
 
