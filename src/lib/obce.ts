@@ -180,6 +180,12 @@ let _zm: { od: string; do: string; obce: Record<string, ZmluvyObce> } | null | u
 let _eia: { web: string; obce: Record<string, EiaObce> } | null | undefined;
 export const zmluvyInfo = () => (_zm === undefined ? (_zm = citaj('data', 'obce', 'zmluvy.json')) : _zm);
 export const zmluvyObce = (kod: string): ZmluvyObce | null => zmluvyInfo()?.obce?.[kod] ?? null;
+// Nadlimitné verejné obstarávania z vestníka EÚ TED (scripts/zber_obce_obstaravanie.py).
+export type Zakazka = [string, string, number | null, number | null, string[], string];
+export type ObstaravanieObce = { n: number; suma: number; jedna: number; zoz: Zakazka[] };
+let _obst: { od: string; obce: Record<string, ObstaravanieObce> } | null | undefined;
+export const obstaravanieInfo = () => (_obst === undefined ? (_obst = citaj('data', 'obce', 'obstaravanie.json')) : _obst);
+export const obstaravanieObce = (kod: string): ObstaravanieObce | null => obstaravanieInfo()?.obce?.[kod] ?? null;
 // Eurofondy podľa miesta realizácie z Kohesio (scripts/zber_obce_eurofondy.py).
 export type EuProjekt = [string, string, string | null, number, number, number | null, number | null, string];
 export type EurofondyObce = { n: number; eu: number; spolu: number; obdobia: Record<string, [number, number]>; obec: [number, number]; zoz: EuProjekt[] };
@@ -209,6 +215,34 @@ export const medianOkresu = (obce: Obec[], rok: string, f: (h: HospRok) => numbe
   const m = Math.floor(hodnoty.length / 2);
   return hodnoty.length % 2 ? hodnoty[m] : (hodnoty[m - 1] + hodnoty[m]) / 2;
 };
+/** Veľkostné skupiny obcí podľa počtu obyvateľov – na porovnanie s podobnými obcami v celej SR. */
+export const SKUPINY_VELKOSTI: [number, number, string][] = [
+  [0, 500, 'do 500 obyvateľov'], [500, 1000, '500 – 999 obyvateľov'], [1000, 2000, '1 000 – 1 999 obyvateľov'],
+  [2000, 5000, '2 000 – 4 999 obyvateľov'], [5000, 10000, '5 000 – 9 999 obyvateľov'], [10000, 20000, '10 000 – 19 999 obyvateľov'],
+  [20000, Infinity, '20 000 a viac obyvateľov'],
+];
+export const skupinaVelkosti = (obyv: number) => SKUPINY_VELKOSTI.findIndex(([a, b]) => obyv >= a && obyv < b);
+const _medSk = new Map<string, number | null>();
+/** Medián hodnoty na obyvateľa v obciach SR rovnakej veľkostnej skupiny (rovnaký rok); cache pre všetky stránky. */
+export const medianPodobnych = (skupina: number, rok: string, kluc: keyof HospRok | 'cisty_dlh'): number | null => {
+  const id = `${skupina}|${rok}|${kluc}`;
+  if (_medSk.has(id)) return _medSk.get(id)!;
+  const hodnoty: number[] = [];
+  for (const z of zoznam()) {
+    if (!z.obyvatelia || skupinaVelkosti(z.obyvatelia) !== skupina) continue;
+    const h = hospodarenieObce(z.kod)?.[rok];
+    const v = h ? (kluc === 'cisty_dlh' ? cistyDlh(h) : h[kluc]) : undefined;
+    if (v != null) hodnoty.push(v / z.obyvatelia);
+  }
+  hodnoty.sort((a, b) => a - b);
+  const m = Math.floor(hodnoty.length / 2);
+  const r = hodnoty.length < 10 ? null : hodnoty.length % 2 ? hodnoty[m] : (hodnoty[m - 1] + hodnoty[m]) / 2;
+  _medSk.set(id, r);
+  return r;
+};
+/** Bankové úvery mínus peniaze na účtoch; záporné = obec má viac rezerv ako úverov. */
+export const cistyDlh = (h: HospRok): number | undefined =>
+  h.bankove_uvery != null && h.financne_ucty != null ? h.bankove_uvery - h.financne_ucty : undefined;
 
 // Nezamestnanosť (ÚPSVaR), komunálny odpad (ŠÚ SR), školy (MŠVVaM) – scripts/zber_obce_temy.py.
 export type NezamObce = { uoz: number; disp: number; opv: number; abs: number; pdu: number | null; rad: Record<string, number> };
