@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Treba sťahovať?
         id: treba
@@ -36,7 +36,7 @@ jobs:
             echo "ano=1" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         if: steps.treba.outputs.ano == '1'
         with:
           python-version: "3.12"
