@@ -2,14 +2,14 @@
  "mesto": "zilina",
  "ico": "00321796",
  "od": "2022-01-01",
- "do": "2026-12-10",
+ "do": "2026-12-11",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 8641,
+  "zaznamov": 8642,
   "skryte_fyzicke_osoby": 3895,
   "roky": {
    "2022": {
@@ -37,8 +37,8 @@
     "fo_suma": 5442968
    },
    "2026": {
-    "pocet": 1947,
-    "suma": 145772178,
+    "pocet": 1948,
+    "suma": 146401895,
     "fo_pocet": 995,
     "fo_suma": 4751304
    }
@@ -53,8 +53,8 @@
    {
     "ico": "50349287",
     "nazov": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky",
-    "pocet": 57,
-    "suma": 56315700
+    "pocet": 58,
+    "suma": 56945416
    },
    {
     "ico": "00682420",
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-11T22:08:03+00:00"
+ "aktualizovane": "2026-12-12T20:53:00+00:00"
 }
