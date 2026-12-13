@@ -2,6 +2,8 @@
 
 Otvorené dáta o slovenských mestách a obciach. Odpovedaj a píš po slovensky.
 
+**Zlučovanie, nasadenie a opravy chýb:** riaď sa jednotným štandardom v [`.github/AUTOMATIZACIA.md`](.github/AUTOMATIZACIA.md) (PR so zelenými kontrolami sa zlučujú a nasadzujú automaticky). Pri rozpore má prednosť.
+
 ## Technika
 - Astro (statický web) + Cloudflare Pages (build z Git po každom pushe do `main`). Build `npm run build` trvá ~6 min, vytvorí ~17 400 súborov.
 - **Limit Cloudflare Pages je 20 000 súborov** – nepridávaj nové súbory na každú obec. Nové funkcie riešiť jedným súborom / klientskym načítaním.
