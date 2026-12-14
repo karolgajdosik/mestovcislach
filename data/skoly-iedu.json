@@ -649,10 +649,10 @@
   ]
  },
  "zaujem_ss": {
-  "skol": 70,
-  "plan": 6622,
-  "zaujem1": 3599,
-  "zaujem12": 5874,
+  "skol": 68,
+  "plan": 6602,
+  "zaujem1": 3478,
+  "zaujem12": 5686,
   "zapisani": 0,
   "najzaujimavejsie": [
    {
@@ -714,16 +714,6 @@
     "zaujem12": 221,
     "zapisani": 0,
     "zaujem_na_miesto": 0.86
-   },
-   {
-    "nazov": "Stredná odborná škola kaderníctva a vizážistiky",
-    "adresa": "Svätoplukova 2",
-    "mc": "Ružinov",
-    "plan": 0,
-    "zaujem1": 119,
-    "zaujem12": 184,
-    "zapisani": 0,
-    "zaujem_na_miesto": null
    },
    {
     "nazov": "Stredná zdravotnícka škola",
@@ -804,8 +794,18 @@
     "zaujem12": 155,
     "zapisani": 0,
     "zaujem_na_miesto": 0.69
+   },
+   {
+    "nazov": "Gymnázium Ladislava Novomeského",
+    "adresa": "Tomášikova 2",
+    "mc": "Ružinov",
+    "plan": 122,
+    "zaujem1": 85,
+    "zaujem12": 134,
+    "zapisani": 0,
+    "zaujem_na_miesto": 0.7
    }
   ]
  },
- "aktualizovane": "2026-12-07T15:09:45+00:00"
+ "aktualizovane": "2026-12-14T20:45:26+00:00"
 }

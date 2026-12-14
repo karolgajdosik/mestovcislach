@@ -688,6 +688,226 @@
      "pomer": 50.83,
      "dlhova_sluzba": 3.09
     }
+   },
+   "2024": {
+    "Staré Mesto": {
+     "dlh": 2,
+     "prijmy": 44612508,
+     "pomer": 0.0,
+     "dlhova_sluzba": 0.62
+    },
+    "Podunajské Biskupice": {
+     "dlh": 0,
+     "prijmy": 16529915,
+     "pomer": 0.0,
+     "dlhova_sluzba": 0.0
+    },
+    "Ružinov": {
+     "dlh": 13300008,
+     "prijmy": 69429712,
+     "pomer": 19.16,
+     "dlhova_sluzba": 2.19
+    },
+    "Vrakuňa": {
+     "dlh": 1748629,
+     "prijmy": 17021329,
+     "pomer": 10.27,
+     "dlhova_sluzba": 4.37
+    },
+    "Nové Mesto": {
+     "dlh": 8317784,
+     "prijmy": 40226466,
+     "pomer": 20.68,
+     "dlhova_sluzba": 4.99
+    },
+    "Rača": {
+     "dlh": 4861568,
+     "prijmy": 20498062,
+     "pomer": 23.72,
+     "dlhova_sluzba": 5.29
+    },
+    "Vajnory": {
+     "dlh": 1163367,
+     "prijmy": 5340115,
+     "pomer": 21.79,
+     "dlhova_sluzba": 8.0
+    },
+    "Devín": {
+     "dlh": 3033670,
+     "prijmy": 1222464,
+     "pomer": 248.16,
+     "dlhova_sluzba": 0.63
+    },
+    "Devínska Nová Ves": {
+     "dlh": 1527992,
+     "prijmy": 16191148,
+     "pomer": 9.44,
+     "dlhova_sluzba": 2.03
+    },
+    "Dúbravka": {
+     "dlh": 2094000,
+     "prijmy": 25072180,
+     "pomer": 8.35,
+     "dlhova_sluzba": 1.03
+    },
+    "Karlova Ves": {
+     "dlh": 1206680,
+     "prijmy": 24264598,
+     "pomer": 4.97,
+     "dlhova_sluzba": 1.73
+    },
+    "Lamač": {
+     "dlh": 969294,
+     "prijmy": 7228662,
+     "pomer": 13.41,
+     "dlhova_sluzba": 3.02
+    },
+    "Záhorská Bystrica": {
+     "dlh": 1596601,
+     "prijmy": 5920239,
+     "pomer": 26.97,
+     "dlhova_sluzba": 6.32
+    },
+    "Čunovo": {
+     "dlh": 148228,
+     "prijmy": 1215173,
+     "pomer": 12.2,
+     "dlhova_sluzba": 4.6
+    },
+    "Jarovce": {
+     "dlh": 680000,
+     "prijmy": 2797030,
+     "pomer": 24.31,
+     "dlhova_sluzba": 0.43
+    },
+    "Petržalka": {
+     "dlh": 2573476,
+     "prijmy": 77653367,
+     "pomer": 3.31,
+     "dlhova_sluzba": 1.57
+    },
+    "Rusovce": {
+     "dlh": 28610,
+     "prijmy": 3956627,
+     "pomer": 0.72,
+     "dlhova_sluzba": 47.61
+    },
+    "Hlavné mesto": {
+     "dlh": 229198167,
+     "prijmy": 468470491,
+     "pomer": 48.92,
+     "dlhova_sluzba": 4.41
+    }
+   },
+   "2025": {
+    "Staré Mesto": {
+     "dlh": 2,
+     "prijmy": 46552084,
+     "pomer": 0.0,
+     "dlhova_sluzba": 0.56
+    },
+    "Podunajské Biskupice": {
+     "dlh": 397435,
+     "prijmy": 17536546,
+     "pomer": 2.27,
+     "dlhova_sluzba": 0.04
+    },
+    "Ružinov": {
+     "dlh": 16857249,
+     "prijmy": 73426749,
+     "pomer": 22.96,
+     "dlhova_sluzba": 1.86
+    },
+    "Vrakuňa": {
+     "dlh": 1395773,
+     "prijmy": 16745486,
+     "pomer": 8.34,
+     "dlhova_sluzba": 4.06
+    },
+    "Nové Mesto": {
+     "dlh": 7253456,
+     "prijmy": 40028638,
+     "pomer": 18.12,
+     "dlhova_sluzba": 5.05
+    },
+    "Rača": {
+     "dlh": 4373634,
+     "prijmy": 21973729,
+     "pomer": 19.9,
+     "dlhova_sluzba": 4.64
+    },
+    "Vajnory": {
+     "dlh": 1141688,
+     "prijmy": 5630782,
+     "pomer": 20.28,
+     "dlhova_sluzba": 5.95
+    },
+    "Devín": {
+     "dlh": 3026685,
+     "prijmy": 1246038,
+     "pomer": 242.9,
+     "dlhova_sluzba": 0.62
+    },
+    "Devínska Nová Ves": {
+     "dlh": 6868435,
+     "prijmy": 19266874,
+     "pomer": 35.65,
+     "dlhova_sluzba": 2.54
+    },
+    "Dúbravka": {
+     "dlh": 3482910,
+     "prijmy": 25574515,
+     "pomer": 13.62,
+     "dlhova_sluzba": 1.95
+    },
+    "Karlova Ves": {
+     "dlh": 1560085,
+     "prijmy": 25560750,
+     "pomer": 6.1,
+     "dlhova_sluzba": 1.73
+    },
+    "Lamač": {
+     "dlh": 1252018,
+     "prijmy": 7899569,
+     "pomer": 15.85,
+     "dlhova_sluzba": 5.34
+    },
+    "Záhorská Bystrica": {
+     "dlh": 2634512,
+     "prijmy": 6700333,
+     "pomer": 39.32,
+     "dlhova_sluzba": 6.34
+    },
+    "Čunovo": {
+     "dlh": 104851,
+     "prijmy": 1437327,
+     "pomer": 7.29,
+     "dlhova_sluzba": 3.52
+    },
+    "Jarovce": {
+     "dlh": 595004,
+     "prijmy": 3161374,
+     "pomer": 18.82,
+     "dlhova_sluzba": 5.36
+    },
+    "Petržalka": {
+     "dlh": 2161976,
+     "prijmy": 79183561,
+     "pomer": 2.73,
+     "dlhova_sluzba": 1.18
+    },
+    "Rusovce": {
+     "dlh": 982259,
+     "prijmy": 4146495,
+     "pomer": 23.69,
+     "dlhova_sluzba": 3.45
+    },
+    "Hlavné mesto": {
+     "dlh": 244861250,
+     "prijmy": 505743392,
+     "pomer": 48.42,
+     "dlhova_sluzba": 5.11
+    }
    }
   },
   "zdroj": {
@@ -696,5 +916,5 @@
   },
   "popis": "Dlh podľa zákona o rozpočtových pravidlách územnej samosprávy (bez úverov ŠFRB na nájomné byty). Pomer = dlh / bežné príjmy predchádzajúceho roka v %; zákonný limit 60 %. Dlhová služba = splátky istín a úrokov / bežné príjmy; limit 25 %."
  },
- "aktualizovane": "2026-10-15T15:46:25+00:00"
+ "aktualizovane": "2026-12-14T20:45:46+00:00"
 }
