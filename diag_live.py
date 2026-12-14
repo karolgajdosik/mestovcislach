@@ -98,7 +98,7 @@ with sync_playwright() as p:
     # 4. rýchlosť na mobile
     rych = {}
     mctx = b.new_context(viewport={'width': 390, 'height': 844}, user_agent=UA + ' Mobile', is_mobile=True, has_touch=True, device_scale_factor=3)
-    for u in ['/', stranky[9]]:
+    for u in ['/']:
         casy = []
         for k in range(3):
             pg = mctx.new_page(); t0 = time.time()
