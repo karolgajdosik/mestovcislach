@@ -19,6 +19,7 @@ stranky = ['/', '/bratislava/', '/kosice/', '/presov/', '/zilina/', '/banska-bys
 stranky += [o[2] if o[2].endswith('/') else o[2] + '/' for o in rnd.sample(obce, 10)]
 stranky += rnd.sample(casti, 3)
 stranky += ['/videozona/', '/mapa-obci/', '/rebricky/', '/stav-dat/']
+stranky = ['/']  # opakovanie len úvodu (pri prvom behu chyba v skripte pri SVG odkazoch)
 print('obce v indexe:', len(obce), '| mestské časti vo videozóne:', len(casti))
 
 INIT = """window.__csp=[];document.addEventListener('securitypolicyviolation',e=>window.__csp.push(e.violatedDirective+' '+(e.blockedURI||'')));"""
@@ -45,7 +46,7 @@ with sync_playwright() as p:
             pg.wait_for_timeout(2500)
             zle_img = pg.evaluate("()=>[...document.images].filter(i=>i.complete&&i.naturalWidth===0&&i.src&&i.loading!=='lazy').map(i=>i.src.slice(0,150))")
             csp = pg.evaluate('()=>window.__csp')
-            for h in pg.evaluate("()=>[...document.querySelectorAll('a[href]')].map(a=>a.href)"):
+            for h in pg.evaluate("()=>[...document.querySelectorAll('a[href]')].map(a=>new URL(a.getAttribute('href'),location.href).href)"):
                 if h.startswith(W + '/'): odkazy.setdefault(h.split('#')[0], u)
             vysledky[u] = {'stav': stav, 'pageerror': ch['pageerror'], 'console': ch['console'][:10], 'csp': csp[:10],
                            'obrazky_http': ch['obrazky'], 'obrazky_dom': zle_img, 'zlyhane_poziadavky': [z for z in ch['zlyhane'] if 'ERR_ABORTED' not in z][:10]}
