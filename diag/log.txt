@@ -1,30 +1,5 @@
 obce v indexe: 2887 | mestské časti vo videozóne: 39
-/ None pageerror 0 console 0 csp 0 img 0 'dict' object has no attribute 'startswith'
-/bratislava/ 200 pageerror 0 console 0 csp 0 img 0 
-/kosice/ 200 pageerror 0 console 0 csp 0 img 0 
-/presov/ 200 pageerror 0 console 0 csp 0 img 0 
-/zilina/ 200 pageerror 0 console 0 csp 0 img 0 
-/banska-bystrica/ 200 pageerror 0 console 0 csp 0 img 0 
-/nitra/ 200 pageerror 0 console 0 csp 0 img 0 
-/trnava/ 200 pageerror 0 console 0 csp 0 img 0 
-/trencin/ 200 pageerror 0 console 0 csp 0 img 0 
-/kosicky-kraj/kosice-okolie/nizna-mysla/ 200 pageerror 0 console 0 csp 0 img 0 
-/zilinsky-kraj/tvrdosin/trstena/ 200 pageerror 0 console 0 csp 0 img 0 
-/nitriansky-kraj/sala/hajske/ 200 pageerror 0 console 0 csp 0 img 0 
-/presovsky-kraj/sabinov/jakubova-vola/ 200 pageerror 0 console 0 csp 0 img 0 
-/zilinsky-kraj/ruzomberok/lubochna/ 200 pageerror 0 console 0 csp 0 img 0 
-/trnavsky-kraj/dunajska-streda/trhova-hradska/ 200 pageerror 0 console 0 csp 0 img 0 
-/banskobystricky-kraj/lucenec/lupoc/ 200 pageerror 0 console 0 csp 0 img 0 
-/nitriansky-kraj/levice/bielovce/ 200 pageerror 0 console 0 csp 0 img 0 
-/kosicky-kraj/trebisov/lastovce/ 200 pageerror 0 console 0 csp 0 img 0 
-/presovsky-kraj/humenne/ohradzany/ 200 pageerror 0 console 0 csp 0 img 0 
-/bratislava/mestske-casti/cunovo/ 200 pageerror 0 console 0 csp 0 img 0 
-/kosice/mestske-casti/nad-jazerom/ 200 pageerror 0 console 0 csp 0 img 0 
-/bratislava/mestske-casti/lamac/ 200 pageerror 0 console 0 csp 0 img 0 
-/videozona/ 200 pageerror 0 console 0 csp 0 img 0 
-/mapa-obci/ 200 pageerror 0 console 0 csp 0 img 0 
-/rebricky/ 200 pageerror 0 console 0 csp 0 img 0 
-/stav-dat/ 200 pageerror 0 console 0 csp 0 img 0 
+/ 200 pageerror 0 console 0 csp 0 img 0 
 VIDEOZONA {
  "navrh": "Bojnice\nmesto · okres Prievidza\n🏛 5 pamiatok",
  "nadpis": "Bojnice všetky čísla →",
@@ -33,14 +8,16 @@ VIDEOZONA {
  "video_canvas": "1280x720",
  "prelet_tlacidlo": true,
  "prelet_okno": true,
- "prelet_titulok": "5 048 obyvateľov+3,5 % za 10 rokov",
+ "prelet_titulok": "Bojnický zámokBojnický zámok (iné názvy: Bojnický hrad, Bojnice; je romantický zámok s čiastočne ponechaným pôvodne goti",
  "prelet_canvas": 1,
- "datove_mesto": "Prehliadka: Služby a vybavenosť",
+ "datove_mesto": "Prehliadka: Vzdelanie a spoločnosť",
  "datove_mesto_canvas": 1,
  "pageerror": [],
  "console": [],
  "csp": []
 }
-RYCHLOST {"/": [{"ttfb": 84, "dcl": 343, "load": 365, "kb": 393, "wall_s": 0.37}, {"ttfb": 110, "dcl": 195, "load": 220, "kb": 23, "wall_s": 0.22}, {"ttfb": 74, "dcl": 200, "load": 227, "kb": 169, "wall_s": 0.23}], "/kosicky-kraj/kosice-okolie/nizna-mysla/": [{"ttfb": 55, "dcl": 262, "load": 268, "kb": 160, "wall_s": 0.27}, {"ttfb": 56, "dcl": 147, "load": 151, "kb": 117, "wall_s": 0.15}, {"ttfb": 66, "dcl": 159, "load": 165, "kb": 117, "wall_s": 0.17}]}
-ODKAZY overené: 389 nefunkčné: 0
-HOTOVO
+Traceback (most recent call last):
+  File "/home/runner/work/mestovcislach/mestovcislach/diag_live.py", line 101, in <module>
+    for u in ['/', stranky[9]]:
+                   ~~~~~~~^^^
+IndexError: list index out of range
