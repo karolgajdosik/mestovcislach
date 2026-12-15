@@ -1,21 +1,6 @@
-obce v indexe: 2887 | mestské časti vo videozóne: 39
-/ 200 pageerror 0 console 0 csp 0 img 0 
-VIDEOZONA {
- "navrh": "Bojnice\nmesto · okres Prievidza\n🏛 5 pamiatok",
- "nadpis": "Bojnice všetky čísla →",
- "video_tlacidlo": true,
- "video_stav": "Video sa skladá v prehliadači z údajov tejto stránky (32 s), s hudbou vytvorenou tiež v prehliadači. Môžete ho stiahnuť ",
- "video_canvas": "1280x720",
- "prelet_tlacidlo": true,
- "prelet_okno": true,
- "prelet_titulok": "5 048 obyvateľov+3,5 % za 10 rokov",
- "prelet_canvas": 1,
- "datove_mesto": "Prehliadka: Služby a vybavenosť",
- "datove_mesto_canvas": 1,
- "pageerror": [],
- "console": [],
- "csp": []
-}
-RYCHLOST {"/": [{"ttfb": 90, "dcl": 411, "load": 439, "kb": 393, "wall_s": 0.44}, {"ttfb": 102, "dcl": 195, "load": 219, "kb": 23, "wall_s": 0.22}, {"ttfb": 57, "dcl": 189, "load": 213, "kb": 169, "wall_s": 0.22}]}
-ODKAZY overené: 49 nefunkčné: 0
-HOTOVO
+sha256 f9aa5e8c36b9559cc42c3003265aeb77107ad3386d2c656036c9cddee4c97640
+riadkov 3351 stlpcov 7
+stlpec_adresa False stlpec_podpisal False
+rodne_cisla 0
+riadky_typ list
+odstranene_stlpce 2 vynechane_riadky 2381
