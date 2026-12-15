@@ -1072,7 +1072,7 @@
    "popis": "Dataset obsahuje namerané údaje z cyklosčítačov v oblasti Košíc.",
    "jazyk": "sk-sk",
    "licencia": "Creative Commons Attribution 4.0 International License",
-   "velkost": 35446784,
+   "velkost": 35569664,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -1091,7 +1091,7 @@
      "nazov": "KE_pocitadla",
      "druh": "vrstva",
      "geometria": "esriGeometryPoint",
-     "pocet": 184658,
+     "pocet": 185330,
      "polia": [
       [
        "OBJECTID",
@@ -1199,7 +1199,7 @@
    "popis": "Dataset obsahuje namerané hodnoty prašnosti PM2,5 v µg/m³.",
    "jazyk": "en-gb",
    "licencia": "Creative Commons Attribution 4.0 International License",
-   "velkost": 64225280,
+   "velkost": 64389120,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -1219,7 +1219,7 @@
      "nazov": "KE_pocitadla_dustiness",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 389740,
+     "pocet": 390699,
      "polia": [
       [
        "OBJECTID",
@@ -1380,7 +1380,7 @@
    "kategorie": [
     "/Categories/Samospráva/Zmluvy, faktúry, objednávky"
    ],
-   "upravene": 1796695583000,
+   "upravene": 1797300350000,
    "popis": "Dataset obsahuje denne aktualizovaný zoznam dodávateľských faktúr.",
    "jazyk": "",
    "licencia": "Creative Commons Attribution 4.0 International License",
@@ -1397,7 +1397,7 @@
     "Hosted Service",
     "View Service"
    ],
-   "upravene_ms": 1796695583000,
+   "upravene_ms": 1797300350000,
    "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/Dodávateľské_faktúry_Mesta_Košice/FeatureServer",
    "vrstvy": [
     {
@@ -1405,7 +1405,7 @@
      "nazov": "dodavatelske_faktury",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 90484,
+     "pocet": 90676,
      "polia": [
       [
        "organizacia_ICO",
@@ -5660,7 +5660,7 @@
      "nazov": "meteostanice_ce_climate",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 774508,
+     "pocet": 788535,
      "polia": [
       [
        "OBJECTID",
@@ -5752,7 +5752,7 @@
    "kategorie": [
     "/Categories/Samospráva/Zmluvy, faktúry, objednávky"
    ],
-   "upravene": 1796695685000,
+   "upravene": 1797300421000,
    "popis": "Dataset obsahuje denne aktualizovaný zoznam objednávok.",
    "jazyk": "",
    "licencia": "Creative Commons Attribution 4.0 International License",
@@ -5769,7 +5769,7 @@
     "Hosted Service",
     "View Service"
    ],
-   "upravene_ms": 1796695685000,
+   "upravene_ms": 1797300421000,
    "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/objednavky_zobrazenie/FeatureServer",
    "vrstvy": [
     {
@@ -5777,7 +5777,7 @@
      "nazov": "objednavky",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 24539,
+     "pocet": 24556,
      "polia": [
       [
        "organizacia_ICO",
@@ -10117,7 +10117,7 @@
    "kategorie": [
     "/Categories/Samospráva/Zmluvy, faktúry, objednávky"
    ],
-   "upravene": 1796695796000,
+   "upravene": 1797300781000,
    "popis": "Dataset obsahuje denne aktualizovaný zoznam zmlúv.",
    "jazyk": "",
    "licencia": "Creative Commons Attribution 4.0 International License",
@@ -10134,7 +10134,7 @@
     "Hosted Service",
     "View Service"
    ],
-   "upravene_ms": 1796695796000,
+   "upravene_ms": 1797300781000,
    "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/zmluvy_zobrazenie/FeatureServer",
    "vrstvy": [
     {
@@ -10142,7 +10142,7 @@
      "nazov": "zmluvy",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 47394,
+     "pocet": 47457,
      "polia": [
       [
        "organizacia_ICO",
@@ -11124,7 +11124,7 @@
      "nazov": "uradna_tabula",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 81,
+     "pocet": 79,
      "polia": [
       [
        "OBJECTID",
@@ -11318,5 +11318,5 @@
    ]
   }
  ],
- "aktualizovane": "2026-12-08T15:43:46+00:00"
+ "aktualizovane": "2026-12-15T08:58:57+00:00"
 }

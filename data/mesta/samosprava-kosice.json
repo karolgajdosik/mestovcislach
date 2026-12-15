@@ -1163,8 +1163,8 @@
   {
    "typ": "zmluvy",
    "zdroj": "https://opendata.kosice.sk/datasets/6b66219049674794b462b90512081220",
-   "zaznamov": 47394,
-   "skryte_fyzicke_osoby": 7247,
+   "zaznamov": 47457,
+   "skryte_fyzicke_osoby": 7250,
    "roky": {
     "2010": {
      "pocet": 2,
@@ -1263,10 +1263,10 @@
      "fo_suma": 80771190
     },
     "2026": {
-     "pocet": 1211,
-     "suma": 248119998,
-     "fo_pocet": 559,
-     "fo_suma": 97747481
+     "pocet": 1217,
+     "suma": 250749738,
+     "fo_pocet": 562,
+     "fo_suma": 97875756
     }
    },
    "dodavatelia_posledne_3_roky": [
@@ -1278,8 +1278,8 @@
     },
     {
      "ico": "50349287",
-     "pocet": 36,
-     "suma": 44680668,
+     "pocet": 37,
+     "suma": 47180668,
      "nazov": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky"
     },
     {
@@ -1407,13 +1407,6 @@
      "popis": "Zmluva o poskytnutí NFP, kód projektu: 401301G285 - Most č. M5850 na ceste II/547 a lávka, Hlinkova ul., Košice"
     },
     {
-     "datum": "2025-12-09",
-     "dodavatel": "Slovenská sporiteľňa, a.s.",
-     "ico": "00151653",
-     "suma": 10000000,
-     "popis": "Zmluva o úvere č. 1488/CC/25"
-    },
-    {
      "datum": "2025-12-18",
      "dodavatel": "Všeobecná úverová banka, a.s.",
      "ico": "31320155",
@@ -1496,14 +1489,21 @@
      "ico": "44886021",
      "suma": 3156132.35,
      "popis": "Zmluva o dielo - \"Zníženie energetickej náročnosti CVČ Domino, Košice\""
+    },
+    {
+     "datum": "2026-10-27",
+     "dodavatel": "BETPRES s.r.o.",
+     "ico": "31684343",
+     "suma": 3122211.4,
+     "popis": "Dodatok č. 2 k zmluve o dielo č. 2026000345"
     }
    ]
   },
   {
    "typ": "faktúry",
    "zdroj": "https://opendata.kosice.sk/datasets/f3fae948601148c9a458e375a572c84c",
-   "zaznamov": 90484,
-   "skryte_fyzicke_osoby": 15202,
+   "zaznamov": 90676,
+   "skryte_fyzicke_osoby": 15227,
    "roky": {
     "2010": {
      "pocet": 2,
@@ -1602,47 +1602,47 @@
      "fo_suma": 3347717
     },
     "2026": {
-     "pocet": 5815,
-     "suma": 108342330,
-     "fo_pocet": 703,
-     "fo_suma": 3025694
+     "pocet": 6007,
+     "suma": 110900620,
+     "fo_pocet": 728,
+     "fo_suma": 3067013
     }
    },
    "dodavatelia_posledne_3_roky": [
     {
      "ico": "36205214",
-     "pocet": 532,
-     "suma": 69154448,
+     "pocet": 533,
+     "suma": 69155077,
      "nazov": "KOSIT a.s."
     },
     {
      "ico": "31651518",
-     "pocet": 28,
-     "suma": 59689488,
+     "pocet": 29,
+     "suma": 59784392,
      "nazov": "EUROVIA SK, a.s."
     },
     {
      "ico": "44518684",
-     "pocet": 2412,
-     "suma": 15749724,
+     "pocet": 2433,
+     "suma": 15917094,
      "nazov": "Bytový podnik mesta Košice, s.r.o."
     },
     {
      "ico": "31701914",
-     "pocet": 169,
-     "suma": 10490520,
+     "pocet": 170,
+     "suma": 10490863,
      "nazov": "Dopravný podnik mesta Košice, akciová spoločnosť"
     },
     {
      "ico": "31651402",
-     "pocet": 82,
-     "suma": 9839461,
+     "pocet": 87,
+     "suma": 10218942,
      "nazov": "COLAS Slovakia, a.s."
     },
     {
      "ico": "36570460",
-     "pocet": 360,
-     "suma": 7871275,
+     "pocet": 363,
+     "suma": 8155279,
      "nazov": "Východoslovenská vodárenská spoločnosť, a.s."
     },
     {
@@ -1653,20 +1653,20 @@
     },
     {
      "ico": "46057196",
-     "pocet": 37,
-     "suma": 3221910,
+     "pocet": 38,
+     "suma": 3417918,
      "nazov": "LED SOLAR Service, a. s."
     },
     {
      "ico": "31684343",
-     "pocet": 17,
-     "suma": 2507011,
+     "pocet": 18,
+     "suma": 2823204,
      "nazov": "BETPRES s.r.o."
     },
     {
      "ico": "36631124",
-     "pocet": 255,
-     "suma": 1825425,
+     "pocet": 257,
+     "suma": 1825877,
      "nazov": "Slovenská pošta, a.s."
     },
     {
@@ -1689,21 +1689,21 @@
     },
     {
      "ico": "44483767",
-     "pocet": 1640,
-     "suma": 1420837,
+     "pocet": 1641,
+     "suma": 1421138,
      "nazov": "Energetika Slovensko, a. s."
     },
     {
-     "ico": "17078202",
-     "pocet": 637,
-     "suma": 1274674,
-     "nazov": "Správa mestskej zelene v Košiciach"
+     "ico": "35871113",
+     "pocet": 195,
+     "suma": 1304910,
+     "nazov": "EEI s. r. o."
     },
     {
-     "ico": "35871113",
-     "pocet": 193,
-     "suma": 1269449,
-     "nazov": "EEI s. r. o."
+     "ico": "17078202",
+     "pocet": 642,
+     "suma": 1292173,
+     "nazov": "Správa mestskej zelene v Košiciach"
     },
     {
      "ico": "46320610",
@@ -1719,14 +1719,14 @@
     },
     {
      "ico": "35697270",
-     "pocet": 413,
-     "suma": 1040153,
+     "pocet": 422,
+     "suma": 1065782,
      "nazov": "Orange Slovensko, a.s."
     },
     {
      "ico": "45965838",
-     "pocet": 33,
-     "suma": 950376,
+     "pocet": 35,
+     "suma": 959203,
      "nazov": "MP KANAL service s.r.o."
     }
    ],
@@ -1802,13 +1802,6 @@
      "popis": "Modernizácia električkových tratí MET, 2.etapa"
     },
     {
-     "datum": "2025-12-11",
-     "dodavatel": "EUROVIA SK, a.s.",
-     "ico": "31651518",
-     "suma": 1824495.81,
-     "popis": "Stavebné práce - Modernizácia el. tratí MET 2. etapa 11/2025"
-    },
-    {
      "datum": "2026-02-11",
      "dodavatel": "EUROVIA SK, a.s.",
      "ico": "31651518",
@@ -1835,14 +1828,21 @@
      "ico": "36205214",
      "suma": 860485.39,
      "popis": "Zimná údržba 12/2025"
+    },
+    {
+     "datum": "2026-11-05",
+     "dodavatel": "Dopravný podnik mesta Košice, akciová spoločnosť",
+     "ico": "31701914",
+     "suma": 763887.6,
+     "popis": "Odplata - prevádzka a údržba VO za III. stvrťrok 2026"
     }
    ]
   },
   {
    "typ": "objednávky",
    "zdroj": "https://opendata.kosice.sk/datasets/06d4cb2866c54b43bb1997f7edf86f4d",
-   "zaznamov": 24539,
-   "skryte_fyzicke_osoby": 5245,
+   "zaznamov": 24556,
+   "skryte_fyzicke_osoby": 5248,
    "roky": {
     "2011": {
      "pocet": 991,
@@ -1935,10 +1935,10 @@
      "fo_suma": 532883
     },
     "2026": {
-     "pocet": 1901,
-     "suma": 12523373,
-     "fo_pocet": 245,
-     "fo_suma": 463335
+     "pocet": 1918,
+     "suma": 12595007,
+     "fo_pocet": 248,
+     "fo_suma": 467326
     }
    },
    "dodavatelia_posledne_3_roky": [
@@ -1950,14 +1950,14 @@
     },
     {
      "ico": "44518684",
-     "pocet": 475,
-     "suma": 7280300,
+     "pocet": 476,
+     "suma": 7280965,
      "nazov": "Bytový podnik mesta Košice, s.r.o."
     },
     {
      "ico": "17078202",
-     "pocet": 605,
-     "suma": 1503739,
+     "pocet": 607,
+     "suma": 1504669,
      "nazov": "Správa mestskej zelene v Košiciach"
     },
     {
@@ -1974,9 +1974,9 @@
     },
     {
      "ico": "36396222",
-     "pocet": 47,
-     "suma": 396090,
-     "nazov": "AUTOCONT s.r.o."
+     "pocet": 48,
+     "suma": 449902,
+     "nazov": "Aricoma Systems s.r.o."
     },
     {
      "ico": "45331324",
@@ -2172,5 +2172,5 @@
    ]
   }
  ],
- "aktualizovane": "2026-12-08T15:46:00+00:00"
+ "aktualizovane": "2026-12-15T09:00:43+00:00"
 }

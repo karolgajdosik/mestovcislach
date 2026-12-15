@@ -4,7 +4,7 @@
   "katalog": 603,
   "osobitne": 34,
   "vynechane": 22,
-  "na_webe": 29
+  "na_webe": 26
  },
  "datasety": [
   {
@@ -2380,7 +2380,7 @@
    "id": "aba12fd2cbac4843bc7406151bc66106",
    "nazov": "Cestovné poriadky MHD vo formáte GTFS",
    "kategoria": "Doprava a komunikácie",
-   "upravene": 1796360443000,
+   "upravene": 1797138043000,
    "riadkov": null,
    "stav": "na_webe",
    "kde": "/bratislava/doprava",
@@ -2583,61 +2583,31 @@
    "stlpcov": 5
   },
   {
-   "id": "84ba9f28423e4a52aae97c8cfb7d58e6",
+   "id": "0ac2a371f77346aca6080da8a2f090de",
    "nazov": "Počet prechádzajúcich chodcov podľa sčítačov za hodinu",
    "kategoria": "Doprava a komunikácie",
-   "upravene": 1771492980000,
-   "riadkov": 879223,
-   "stav": "na_webe",
-   "kde": "/bratislava/doprava#premavka",
-   "pozn": "Sčítače chodcov"
-  },
-  {
-   "id": "0ac2a371f77346aca6080da8a2f090de",
-   "nazov": "Počet prechádzajúcich chodcov podľa sčítačov za hodinu - test",
-   "kategoria": "Doprava a komunikácie",
-   "upravene": 1796633169000,
-   "riadkov": 879775,
+   "upravene": 1796818774000,
+   "riadkov": 883087,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (879775 riadkov) – vyžaduje osobitné spracovanie."
-  },
-  {
-   "id": "097b7c8bc4b94560a7e34c9e64139a5e",
-   "nazov": "Počet prejazdov cyklistov podľa sčítačov za hodinu",
-   "kategoria": "Doprava a komunikácie",
-   "upravene": 1771492966000,
-   "riadkov": 879223,
-   "stav": "na_webe",
-   "kde": "/bratislava/doprava#premavka",
-   "pozn": "Sčítače cyklistov"
+   "dovod": "Príliš veľký na všeobecný import (883087 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "a31e2011f8f84af2941eaec4a9b1a98f",
-   "nazov": "Počet prejazdov cyklistov podľa sčítačov za hodinu - test",
+   "nazov": "Počet prejazdov cyklistov podľa sčítačov za hodinu",
    "kategoria": "Doprava a komunikácie",
-   "upravene": 1796642190000,
-   "riadkov": 879775,
+   "upravene": 1796818604000,
+   "riadkov": 883087,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (879775 riadkov) – vyžaduje osobitné spracovanie."
-  },
-  {
-   "id": "7b5628f9234a461e8becfa37665290b3",
-   "nazov": "Počet prejazdov vozidiel podľa sčítačov za hodinu",
-   "kategoria": "Doprava a komunikácie",
-   "upravene": 1771492972000,
-   "riadkov": 510010,
-   "stav": "na_webe",
-   "kde": "/bratislava/doprava#premavka",
-   "pozn": "Sčítače áut"
+   "dovod": "Príliš veľký na všeobecný import (883087 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "083eee637f50442c8eab2776591be209",
-   "nazov": "Počet prejazdov vozidiel podľa sčítačov za hodinu - test",
+   "nazov": "Počet prejazdov vozidiel podľa sčítačov za hodinu",
    "kategoria": "Doprava a komunikácie",
-   "upravene": 1796633768000,
-   "riadkov": 510466,
+   "upravene": 1796818711000,
+   "riadkov": 513202,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (510466 riadkov) – vyžaduje osobitné spracovanie."
+   "dovod": "Príliš veľký na všeobecný import (513202 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "34a7ec013dcd4ba4a1bd6f7051e13a78",
@@ -4039,7 +4009,7 @@
    "nazov": "Faktúry Magistrátu hlavného mesta SR Bratislava od roku 2011",
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778151953000,
-   "riadkov": 151809,
+   "riadkov": 152044,
    "stav": "osobitne",
    "kde": "/bratislava/financie#faktury",
    "pozn": "Faktúry magistrátu"
@@ -4059,7 +4029,7 @@
    "nazov": "Faktúry Odvozu a likvidácie odpadu Bratislava (OLO)",
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778137107000,
-   "riadkov": 28214,
+   "riadkov": 28330,
    "stav": "osobitne",
    "kde": "/bratislava/financie#faktury",
    "pozn": "Faktúry OLO"
@@ -4069,7 +4039,7 @@
    "nazov": "Faktúry Pohrebníctva mesta Bratislava - MARIANUM",
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778142878000,
-   "riadkov": 17274,
+   "riadkov": 17561,
    "stav": "osobitne",
    "kde": "/bratislava/financie#faktury",
    "pozn": "Faktúry Marianum"
@@ -4218,7 +4188,7 @@
    "nazov": "Objednávky Magistrátu hlavného mesta SR Bratislava od roku 2011",
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778151897000,
-   "riadkov": 66151,
+   "riadkov": 66296,
    "stav": "osobitne",
    "kde": "/bratislava/financie#faktury",
    "pozn": "Objednávky magistrátu"
@@ -4228,7 +4198,7 @@
    "nazov": "Objednávky Odvozu a likvidácie odpadu Bratislava (OLO)",
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778136568000,
-   "riadkov": 12525,
+   "riadkov": 12566,
    "stav": "osobitne",
    "kde": "/bratislava/financie#faktury",
    "pozn": "Objednávky OLO"
@@ -4238,10 +4208,10 @@
    "nazov": "Objednávky Pohrebníctva mesta Bratislava - MARIANUM",
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778142871000,
-   "riadkov": 5732,
+   "riadkov": 3446,
    "stav": "katalog",
    "kde": "/bratislava/katalog/81abdb9566e84d00aaad5ffd953d791a",
-   "stlpcov": 9
+   "stlpcov": 7
   },
   {
    "id": "287e27b4174642369028a693db613320",
@@ -4845,7 +4815,7 @@
    "nazov": "Zmluvy Magistrátu hlavného mesta SR Bratislava zverejnené od júla 2022",
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778151852000,
-   "riadkov": 13494,
+   "riadkov": 13586,
    "stav": "na_webe",
    "kde": "/bratislava/financie",
    "pozn": "Zmluvy magistrátu"
@@ -4865,7 +4835,7 @@
    "nazov": "Zmluvy Odvozu a likvidácie odpadu Bratislava (OLO)",
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778136780000,
-   "riadkov": 1952,
+   "riadkov": 1963,
    "stav": "osobitne",
    "kde": "/bratislava/financie#faktury",
    "pozn": "Zmluvy OLO"
@@ -4875,7 +4845,7 @@
    "nazov": "Zmluvy Pohrebníctva mesta Bratislava - MARIANUM",
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778142886000,
-   "riadkov": 7681,
+   "riadkov": 7690,
    "stav": "osobitne",
    "kde": "/bratislava/financie#faktury",
    "pozn": "Zmluvy Marianum"
@@ -6864,5 +6834,5 @@
    "stlpcov": 7
   }
  ],
- "aktualizovane": "2026-12-08T15:41:31+00:00"
+ "aktualizovane": "2026-12-15T08:56:50+00:00"
 }
