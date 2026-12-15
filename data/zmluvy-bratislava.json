@@ -6,7 +6,7 @@
   "url": "https://data.bratislava.sk/datasets/dec22cd06721435d81161b9067556c3a",
   "upravene": "2026-05-07"
  },
- "pocet_spolu": 12193,
+ "pocet_spolu": 12213,
  "po_rokoch": {
   "2022": {
    "pocet": 1395,
@@ -25,12 +25,12 @@
    "suma": 272587537.89
   },
   "2026": {
-   "pocet": 2580,
-   "suma": 425302978.5
+   "pocet": 2600,
+   "suma": 444202686.21
   }
  },
  "posledny_rok": {
-  "od": "2025-12-14",
+  "od": "2025-12-15",
   "suma_bez_ico": 37277.43,
   "dodavatelia": [
    {
@@ -44,6 +44,12 @@
     "nazov": "zares, spol. s r.o.",
     "pocet": 2,
     "suma": 38499999.98
+   },
+   {
+    "ico": "00681300",
+    "nazov": "Odvoz a likvidácia odpadu a.s. v skratke: OLO a.s.",
+    "pocet": 1,
+    "suma": 18871737.25
    },
    {
     "ico": "36302031",
@@ -60,8 +66,8 @@
    {
     "ico": "17317282",
     "nazov": "STRABAG s.r.o.",
-    "pocet": 7,
-    "suma": 7963459.55
+    "pocet": 8,
+    "suma": 7974930.01
    },
    {
     "ico": "36740519",
@@ -96,8 +102,8 @@
    {
     "ico": "31651518",
     "nazov": "EUROVIA SK, a.s.",
-    "pocet": 7,
-    "suma": 2850404.58
+    "pocet": 6,
+    "suma": 2789597.81
    },
    {
     "ico": "45860637",
@@ -116,12 +122,6 @@
     "nazov": "H B H , a.s.",
     "pocet": 1,
     "suma": 1621088.91
-   },
-   {
-    "ico": "35763418",
-    "nazov": "Mediatex s.r.o.",
-    "pocet": 1,
-    "suma": 1500000.0
    }
   ],
   "najvacsie": [
@@ -142,6 +142,15 @@
     "suma": 34999999.99,
     "dodatok": false,
     "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZBR2600029"
+   },
+   {
+    "datum": "2026-12-15",
+    "dodavatel": "Odvoz a likvidácia odpadu a.s. v skratke: OLO a.s.",
+    "ico": "00681300",
+    "predmet": "Dodatok č. 6 k Zmluve o zabezpečení služieb v odpadovom hospodárstve",
+    "suma": 18871737.25,
+    "dodatok": false,
+    "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZD2600188"
    },
    {
     "datum": "2026-05-26",
@@ -295,17 +304,8 @@
     "suma": 884985.0,
     "dodatok": false,
     "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZBR2600207"
-   },
-   {
-    "datum": "2026-06-12",
-    "dodavatel": "ENERGA s.r.o.",
-    "ico": "50778501",
-    "predmet": "Dodatok č.3 TT Patronka Riviera naviac práce",
-    "suma": 858767.6,
-    "dodatok": false,
-    "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZD2600066"
    }
   ]
  },
- "aktualizovane": "2026-12-14T17:53:56+00:00"
+ "aktualizovane": "2026-12-15T22:02:40+00:00"
 }
