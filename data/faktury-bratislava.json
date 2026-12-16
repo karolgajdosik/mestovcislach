@@ -4,8 +4,8 @@
    "organizacia": "Magistrát",
    "typ": "faktúry",
    "zdroj": "https://data.bratislava.sk/datasets/7f719a610a7b401fac526b15d0682534",
-   "zaznamov": 152044,
-   "vynechane_bez_ico": 498,
+   "zaznamov": 152137,
+   "vynechane_bez_ico": 500,
    "roky": {
     "2005": {
      "pocet": 11,
@@ -88,8 +88,8 @@
      "suma": 152797993
     },
     "2026": {
-     "pocet": 10274,
-     "suma": 137089886
+     "pocet": 10365,
+     "suma": 137391380
     }
    },
    "dodavatelia_posledne_3_roky": [
@@ -120,8 +120,8 @@
     {
      "ico": "44298170",
      "nazov": "HOCHTIEF SK s.r.o.",
-     "pocet": 335,
-     "suma": 16665119
+     "pocet": 336,
+     "suma": 16712566
     },
     {
      "ico": "17317282",
@@ -150,8 +150,8 @@
     {
      "ico": "35850370",
      "nazov": "Bratislavská vodárenská spoločnosť, a.s.",
-     "pocet": 2679,
-     "suma": 9377654
+     "pocet": 2682,
+     "suma": 9377823
     },
     {
      "ico": "35943301",
@@ -338,15 +338,15 @@
     "2023": 19,
     "2024": 20.0,
     "2025": 21.0,
-    "2026": 21
+    "2026": 21.0
    }
   },
   {
    "organizacia": "Magistrát",
    "typ": "objednávky",
    "zdroj": "https://data.bratislava.sk/datasets/e3a9501c0fb64dbf9ff6de81847e3b9a",
-   "zaznamov": 66296,
-   "vynechane_bez_ico": 656,
+   "zaznamov": 66310,
+   "vynechane_bez_ico": 657,
    "roky": {
     "2011": {
      "pocet": 3665,
@@ -409,8 +409,8 @@
      "suma": 48507149
     },
     "2026": {
-     "pocet": 4789,
-     "suma": 60246379
+     "pocet": 4802,
+     "suma": 60628856
     }
    },
    "dodavatelia_posledne_3_roky": [
@@ -465,8 +465,8 @@
     {
      "ico": "51806576",
      "nazov": "RETAN, s. r. o.",
-     "pocet": 1860,
-     "suma": 3819653
+     "pocet": 1863,
+     "suma": 3845202
     },
     {
      "ico": "44547234",
@@ -648,7 +648,7 @@
    "organizacia": "OLO",
    "typ": "faktúry",
    "zdroj": "https://data.bratislava.sk/datasets/6b2c70340b634aa4b08bb784b9e6bbf8",
-   "zaznamov": 28330,
+   "zaznamov": 28483,
    "vynechane_bez_ico": 419,
    "roky": {
     "2019": {
@@ -680,16 +680,16 @@
      "suma": 19684952
     },
     "2026": {
-     "pocet": 3556,
-     "suma": 20356320
+     "pocet": 3710,
+     "suma": 21055031
     }
    },
    "dodavatelia_posledne_3_roky": [
     {
      "ico": "31318762",
      "nazov": "FCC SLOVENSKO,S.R.O.",
-     "pocet": 60,
-     "suma": 5322372
+     "pocet": 62,
+     "suma": 5497090
     },
     {
      "ico": "36522457",
@@ -700,8 +700,8 @@
     {
      "ico": "34140425",
      "nazov": "T A M TRANS SPEDITION,S.R.O.",
-     "pocet": 200,
-     "suma": 3156005
+     "pocet": 201,
+     "suma": 3168754
     },
     {
      "ico": "28625528",
@@ -712,8 +712,8 @@
     {
      "ico": "31376134",
      "nazov": "EBA,S.R.O",
-     "pocet": 60,
-     "suma": 2112137
+     "pocet": 61,
+     "suma": 2172627
     },
     {
      "ico": "35900008",
@@ -736,8 +736,8 @@
     {
      "ico": "36249297",
      "nazov": "HANES SLOVAKIA, S.R.O.",
-     "pocet": 127,
-     "suma": 1243340
+     "pocet": 132,
+     "suma": 1247319
     },
     {
      "ico": "36696439",
@@ -748,8 +748,14 @@
     {
      "ico": "53528654",
      "nazov": "UP DEJEUNER,S.R.O.",
-     "pocet": 49,
-     "suma": 1015076
+     "pocet": 50,
+     "suma": 1040153
+    },
+    {
+     "ico": "45510393",
+     "nazov": "BINS S.R.O.",
+     "pocet": 45,
+     "suma": 929765
     },
     {
      "ico": "50522272",
@@ -760,44 +766,38 @@
     {
      "ico": "36208922",
      "nazov": "SHIELD,S.R.O.",
-     "pocet": 36,
-     "suma": 881329
-    },
-    {
-     "ico": "45510393",
-     "nazov": "BINS S.R.O.",
-     "pocet": 44,
-     "suma": 874426
+     "pocet": 37,
+     "suma": 906046
     },
     {
      "ico": "45966265",
      "nazov": "P13 RETAIL PARK, S.R.O.",
-     "pocet": 85,
-     "suma": 758199
+     "pocet": 86,
+     "suma": 759243
     },
     {
      "ico": "45196940",
      "nazov": "Vápenka Vitošov s.r.o.",
-     "pocet": 147,
-     "suma": 743724
+     "pocet": 148,
+     "suma": 749170
     },
     {
      "ico": "50460137",
      "nazov": "ZDROJE ZEME,A.S.",
-     "pocet": 43,
-     "suma": 728023
+     "pocet": 44,
+     "suma": 740809
     },
     {
      "ico": "52008398",
      "nazov": "MARI CARS S.R.O.",
-     "pocet": 300,
-     "suma": 695133
+     "pocet": 304,
+     "suma": 706363
     },
     {
      "ico": "53115775",
      "nazov": "BEFTE, S.R.O.",
-     "pocet": 28,
-     "suma": 650914
+     "pocet": 29,
+     "suma": 676388
     },
     {
      "ico": "47552549",
@@ -919,7 +919,7 @@
    "organizacia": "OLO",
    "typ": "objednávky",
    "zdroj": "https://data.bratislava.sk/datasets/cb90eb5328e0418eaa7db5103a494ee9",
-   "zaznamov": 12566,
+   "zaznamov": 12608,
    "vynechane_bez_ico": 77,
    "roky": {
     "2019": {
@@ -951,8 +951,8 @@
      "suma": 5127717
     },
     "2026": {
-     "pocet": 1137,
-     "suma": 4372892
+     "pocet": 1179,
+     "suma": 4482821
     }
    },
    "dodavatelia_posledne_3_roky": [
@@ -982,9 +982,9 @@
     },
     {
      "ico": "36785512",
-     "nazov": "SOFTIP,A.S.",
-     "pocet": 35,
-     "suma": 366420
+     "nazov": "SOFTIP, a. s.",
+     "pocet": 45,
+     "suma": 422020
     },
     {
      "ico": "36851264",
@@ -1055,8 +1055,8 @@
     {
      "ico": "35924608",
      "nazov": "VÚMZ SK, s.r.o.",
-     "pocet": 54,
-     "suma": 174598
+     "pocet": 55,
+     "suma": 174948
     },
     {
      "ico": "36396222",
@@ -1101,7 +1101,7 @@
     },
     {
      "datum": "2026-11-08",
-     "dodavatel": "SOFTIP,A.S.",
+     "dodavatel": "SOFTIP, a. s.",
      "ico": "36785512",
      "suma": 90400.0,
      "popis": "Digitalizacia Obchodnych zmlúv FAZA1+2"
@@ -1157,7 +1157,7 @@
     },
     {
      "datum": "2026-11-08",
-     "dodavatel": "SOFTIP,A.S.",
+     "dodavatel": "SOFTIP, a. s.",
      "ico": "36785512",
      "suma": 49600.0,
      "popis": "API Scalis"
@@ -1190,7 +1190,7 @@
    "organizacia": "OLO",
    "typ": "zmluvy",
    "zdroj": "https://data.bratislava.sk/datasets/a5068dd4455b4df292f2c22e614c2484",
-   "zaznamov": 1963,
+   "zaznamov": 1970,
    "vynechane_bez_ico": 347,
    "roky": {
     "2015": {
@@ -1226,20 +1226,20 @@
      "suma": 175611587
     },
     "2023": {
-     "pocet": 128,
-     "suma": 12322115
+     "pocet": 129,
+     "suma": 12590715
     },
     "2024": {
      "pocet": 98,
      "suma": 21368243
     },
     "2025": {
-     "pocet": 154,
-     "suma": 271951320
+     "pocet": 155,
+     "suma": 271952740
     },
     "2026": {
-     "pocet": 160,
-     "suma": 38983959
+     "pocet": 161,
+     "suma": 38983960
     }
    },
    "dodavatelia_posledne_3_roky": [
@@ -1477,7 +1477,7 @@
    "organizacia": "Marianum",
    "typ": "faktúry",
    "zdroj": "https://data.bratislava.sk/datasets/bd9ee647db7445ad9b33bf525c41908c",
-   "zaznamov": 17561,
+   "zaznamov": 17587,
    "vynechane_bez_ico": 904,
    "roky": {
     "2021": {
@@ -1497,26 +1497,26 @@
      "suma": 4133159
     },
     "2025": {
-     "pocet": 3811,
-     "suma": 6415068
+     "pocet": 3834,
+     "suma": 6446070
     },
     "2026": {
-     "pocet": 2750,
-     "suma": 5110671
+     "pocet": 2753,
+     "suma": 5114918
     }
    },
    "dodavatelia_posledne_3_roky": [
     {
      "ico": "50635310",
      "nazov": "K-T-S SLOVAKIA PLUS, s.r.o.",
-     "pocet": 205,
-     "suma": 2744283
+     "pocet": 206,
+     "suma": 2755577
     },
     {
      "ico": "53992288",
      "nazov": "Storge Sk s.r.o.",
-     "pocet": 717,
-     "suma": 1584205
+     "pocet": 720,
+     "suma": 1586723
     },
     {
      "ico": "31450911",
@@ -1533,8 +1533,8 @@
     {
      "ico": "36836842",
      "nazov": "Čopák & partners s.r.o.",
-     "pocet": 37,
-     "suma": 478058
+     "pocet": 38,
+     "suma": 491121
     },
     {
      "ico": "00681300",
@@ -1587,8 +1587,8 @@
     {
      "ico": "44483767",
      "nazov": "Energetika Slovensko, a.s.",
-     "pocet": 137,
-     "suma": 259497
+     "pocet": 138,
+     "suma": 259326
     },
     {
      "ico": "00604381",
@@ -1611,8 +1611,8 @@
     {
      "ico": "35850370",
      "nazov": "Bratislavská vodárenská spoločnosť, a.s.",
-     "pocet": 1697,
-     "suma": 167629
+     "pocet": 1699,
+     "suma": 167738
     },
     {
      "ico": "34718761",
@@ -1740,7 +1740,7 @@
    "organizacia": "Marianum",
    "typ": "objednávky",
    "zdroj": "https://data.bratislava.sk/datasets/81abdb9566e84d00aaad5ffd953d791a",
-   "zaznamov": 5828,
+   "zaznamov": 5843,
    "vynechane_bez_ico": 2379,
    "roky": {
     "2022": {
@@ -1756,20 +1756,20 @@
      "suma": 6032399
     },
     "2025": {
-     "pocet": 1087,
-     "suma": 11183201
+     "pocet": 1096,
+     "suma": 11359576
     },
     "2026": {
-     "pocet": 826,
-     "suma": 7133732
+     "pocet": 832,
+     "suma": 7140389
     }
    },
    "dodavatelia_posledne_3_roky": [
     {
      "ico": "40231551",
      "nazov": "Vladimír Novák",
-     "pocet": 45,
-     "suma": 6366867
+     "pocet": 46,
+     "suma": 6534417
     },
     {
      "ico": "50635310",
@@ -1804,8 +1804,8 @@
     {
      "ico": "35778806",
      "nazov": "zares, spol. s r.o.",
-     "pocet": 60,
-     "suma": 657993
+     "pocet": 61,
+     "suma": 658534
     },
     {
      "ico": "53992288",
@@ -1863,9 +1863,9 @@
     },
     {
      "ico": "44921730",
-     "nazov": "Humania spol. s r. o. pracovisko Poliklinika",
-     "pocet": 48,
-     "suma": 159369
+     "nazov": "Humania spol. s r.o.",
+     "pocet": 49,
+     "suma": 163059
     },
     {
      "ico": "36783102",
@@ -2019,5 +2019,5 @@
  "chyby": [
   "Marianum zmluvy: Marianum zmluvy: žiadne použiteľné riadky"
  ],
- "aktualizovane": "2026-12-16T00:34:21+00:00"
+ "aktualizovane": "2026-12-16T07:54:18+00:00"
 }

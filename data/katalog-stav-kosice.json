@@ -10,9 +10,9 @@
    "nazov": "Cyklosčítače Košice - prašnosť",
    "kategoria": "Bezpečnosť, zdravie",
    "upravene": 1764683916000,
-   "riadkov": 390699,
+   "riadkov": 390836,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (390699 riadkov) – vyžaduje osobitné spracovanie."
+   "dovod": "Príliš veľký na všeobecný import (390836 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "6323640be4234b479f760435a2654c78",
@@ -136,7 +136,7 @@
    "nazov": "Cyklosčítače Košice - pohyb",
    "kategoria": "Doprava, parkovanie",
    "upravene": 1764684099000,
-   "riadkov": 185330,
+   "riadkov": 185426,
    "stav": "vynechane",
    "dovod": "Mapová vrstva bez pravidla na spracovanie – doplniť do osobitného zberu."
   },
@@ -672,7 +672,7 @@
    "id": "f3fae948601148c9a458e375a572c84c",
    "nazov": "Dodávateľské faktúry mesta Košice",
    "kategoria": "Zmluvy, faktúry, objednávky",
-   "upravene": 1797300350000,
+   "upravene": 1797386722000,
    "riadkov": 90676,
    "stav": "vynechane",
    "dovod": "Príliš veľký na všeobecný import (90676 riadkov) – vyžaduje osobitné spracovanie."
@@ -681,19 +681,19 @@
    "id": "06d4cb2866c54b43bb1997f7edf86f4d",
    "nazov": "Objednávky mesta Košice",
    "kategoria": "Zmluvy, faktúry, objednávky",
-   "upravene": 1797300421000,
-   "riadkov": 24556,
+   "upravene": 1797386815000,
+   "riadkov": 24567,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (24556 riadkov) – vyžaduje osobitné spracovanie."
+   "dovod": "Príliš veľký na všeobecný import (24567 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "6b66219049674794b462b90512081220",
    "nazov": "Zmluvy mesta Košice",
    "kategoria": "Zmluvy, faktúry, objednávky",
-   "upravene": 1797300781000,
-   "riadkov": 47457,
+   "upravene": 1797386933000,
+   "riadkov": 47471,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (47457 riadkov) – vyžaduje osobitné spracovanie."
+   "dovod": "Príliš veľký na všeobecný import (47471 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "9961c8a9cd8e461d8bee1414833746b9",
@@ -792,9 +792,9 @@
    "nazov": "Meteostanice na vybraných ZŠ mesta Košice",
    "kategoria": "Životné prostredie a klíma",
    "upravene": 1795680496000,
-   "riadkov": 788535,
+   "riadkov": 790533,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (788535 riadkov) – vyžaduje osobitné spracovanie."
+   "dovod": "Príliš veľký na všeobecný import (790533 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "975951e6113543768e960c96bbc75f3b",
@@ -845,5 +845,5 @@
    "dovod": "Mapová vrstva bez pravidla na spracovanie – doplniť do osobitného zberu."
   }
  ],
- "aktualizovane": "2026-12-16T00:35:58+00:00"
+ "aktualizovane": "2026-12-16T07:56:47+00:00"
 }
