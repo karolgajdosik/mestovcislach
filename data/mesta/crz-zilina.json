@@ -2,15 +2,15 @@
  "mesto": "zilina",
  "ico": "00321796",
  "od": "2022-01-01",
- "do": "2026-12-13",
+ "do": "2026-12-15",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 8642,
-  "skryte_fyzicke_osoby": 3895,
+  "zaznamov": 8653,
+  "skryte_fyzicke_osoby": 3900,
   "roky": {
    "2022": {
     "pocet": 1084,
@@ -37,10 +37,10 @@
     "fo_suma": 5442968
    },
    "2026": {
-    "pocet": 1948,
-    "suma": 146401895,
-    "fo_pocet": 995,
-    "fo_suma": 4751304
+    "pocet": 1959,
+    "suma": 146955233,
+    "fo_pocet": 1000,
+    "fo_suma": 4801120
    }
   },
   "dodavatelia_posledne_3_roky": [
@@ -81,16 +81,16 @@
     "suma": 9209198
    },
    {
+    "ico": "46282041",
+    "nazov": "PAMARCH, s.r.o.",
+    "pocet": 3,
+    "suma": 5100344
+   },
+   {
     "ico": "00681156",
     "nazov": "Ministerstvo práce, sociálnych vecí a rodiny SR",
     "pocet": 13,
     "suma": 5080970
-   },
-   {
-    "ico": "46282041",
-    "nazov": "PAMARCH, s.r.o.",
-    "pocet": 2,
-    "suma": 5040514
    },
    {
     "ico": "31588506",
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-14T22:57:13+00:00"
+ "aktualizovane": "2026-12-16T01:22:41+00:00"
 }

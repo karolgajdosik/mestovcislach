@@ -5,10 +5,10 @@
   "licencia": "verejné údaje podľa zákona č. 211/2000 Z. z."
  },
  "od": "2022-01-01",
- "do": "2026-12-13",
+ "do": "2026-12-15",
  "mestske_casti": {
   "Devín": {
-   "zmluv": 561,
+   "zmluv": 562,
    "suma": 1751153,
    "roky": {
     "2022": [
@@ -28,7 +28,7 @@
      598785
     ],
     "2026": [
-     95,
+     96,
      129907
     ]
    },
@@ -212,7 +212,7 @@
    ]
   },
   "Devínska Nová Ves": {
-   "zmluv": 1462,
+   "zmluv": 1465,
    "suma": 65191334,
    "roky": {
     "2022": [
@@ -232,7 +232,7 @@
      19516095
     ],
     "2026": [
-     266,
+     269,
      7090547
     ]
    },
@@ -416,8 +416,8 @@
    ]
   },
   "Dúbravka": {
-   "zmluv": 2581,
-   "suma": 45674978,
+   "zmluv": 2583,
+   "suma": 45675328,
    "roky": {
     "2022": [
      443,
@@ -436,8 +436,8 @@
      9938981
     ],
     "2026": [
-     482,
-     16147575
+     484,
+     16147925
     ]
    },
    "fyzicke_osoby": {
@@ -620,8 +620,8 @@
    ]
   },
   "Hlavné mesto": {
-   "zmluv": 15063,
-   "suma": 2716036227,
+   "zmluv": 15106,
+   "suma": 2735361797,
    "roky": {
     "2022": [
      2618,
@@ -640,13 +640,13 @@
      334776233
     ],
     "2026": [
-     2905,
-     626740912
+     2948,
+     646066481
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 6588,
-    "suma": 79509318
+    "zmluv": 6607,
+    "suma": 79521662
    },
    "najvacsi_partneri": [
     {
@@ -656,16 +656,16 @@
      "suma": 473991183
     },
     {
+     "nazov": "Odvoz a likvidácia odpadu a.s. v skratke: OLO a.s.",
+     "ico": "00681300",
+     "zmluv": 41,
+     "suma": 159871667
+    },
+    {
      "nazov": "Dopravný podnik Bratislava, akciová spoločnosť",
      "ico": "00492736",
      "zmluv": 101,
      "suma": 154253249
-    },
-    {
-     "nazov": "Odvoz a likvidácia odpadu a.s. v skratke: OLO a.s.",
-     "ico": "00681300",
-     "zmluv": 39,
-     "suma": 140999929
     },
     {
      "nazov": "Československá obchodná banka, a.s.",
@@ -676,8 +676,8 @@
     {
      "nazov": "STRABAG s.r.o.",
      "ico": "17317282",
-     "zmluv": 15,
-     "suma": 132448629
+     "zmluv": 16,
+     "suma": 132460100
     },
     {
      "nazov": "Všeobecná úverová banka, a.s.",
@@ -824,8 +824,8 @@
    ]
   },
   "Jarovce": {
-   "zmluv": 939,
-   "suma": 9820469,
+   "zmluv": 940,
+   "suma": 9820559,
    "roky": {
     "2022": [
      86,
@@ -844,8 +844,8 @@
      1756731
     ],
     "2026": [
-     95,
-     2814914
+     96,
+     2815004
     ]
    },
    "fyzicke_osoby": {
@@ -1028,8 +1028,8 @@
    ]
   },
   "Karlova Ves": {
-   "zmluv": 2524,
-   "suma": 73269181,
+   "zmluv": 2543,
+   "suma": 73283891,
    "roky": {
     "2022": [
      564,
@@ -1048,13 +1048,13 @@
      8212235
     ],
     "2026": [
-     413,
-     23321192
+     432,
+     23335902
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 1027,
-    "suma": 3926673
+    "zmluv": 1034,
+    "suma": 3930323
    },
    "najvacsi_partneri": [
     {
@@ -1232,8 +1232,8 @@
    ]
   },
   "Lamač": {
-   "zmluv": 1362,
-   "suma": 35197264,
+   "zmluv": 1364,
+   "suma": 35197300,
    "roky": {
     "2022": [
      493,
@@ -1252,8 +1252,8 @@
      4758500
     ],
     "2026": [
-     188,
-     6649138
+     190,
+     6649175
     ]
    },
    "fyzicke_osoby": {
@@ -1436,8 +1436,8 @@
    ]
   },
   "Nové Mesto": {
-   "zmluv": 1812,
-   "suma": 123410880,
+   "zmluv": 1814,
+   "suma": 123413880,
    "roky": {
     "2022": [
      277,
@@ -1456,13 +1456,13 @@
      10986412
     ],
     "2026": [
-     504,
-     22264854
+     506,
+     22267854
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 630,
-    "suma": 5316387
+    "zmluv": 631,
+    "suma": 5317387
    },
    "najvacsi_partneri": [
     {
@@ -1640,8 +1640,8 @@
    ]
   },
   "Petržalka": {
-   "zmluv": 5194,
-   "suma": 216901860,
+   "zmluv": 5201,
+   "suma": 216922852,
    "roky": {
     "2022": [
      753,
@@ -1660,13 +1660,13 @@
      66104103
     ],
     "2026": [
-     983,
-     61058938
+     990,
+     61079931
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 2524,
-    "suma": 7489260
+    "zmluv": 2528,
+    "suma": 7489671
    },
    "najvacsi_partneri": [
     {
@@ -1844,8 +1844,8 @@
    ]
   },
   "Podunajské Biskupice": {
-   "zmluv": 1866,
-   "suma": 51193648,
+   "zmluv": 1877,
+   "suma": 51193878,
    "roky": {
     "2022": [
      234,
@@ -1864,13 +1864,13 @@
      11397075
     ],
     "2026": [
-     341,
-     18115645
+     352,
+     18115875
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 1001,
-    "suma": 1323448
+    "zmluv": 1012,
+    "suma": 1323678
    },
    "najvacsi_partneri": [
     {
@@ -2048,8 +2048,8 @@
    ]
   },
   "Rača": {
-   "zmluv": 3286,
-   "suma": 54655944,
+   "zmluv": 3289,
+   "suma": 54657264,
    "roky": {
     "2022": [
      568,
@@ -2068,8 +2068,8 @@
      11753305
     ],
     "2026": [
-     730,
-     10136165
+     733,
+     10137485
     ]
    },
    "fyzicke_osoby": {
@@ -2252,8 +2252,8 @@
    ]
   },
   "Rusovce": {
-   "zmluv": 892,
-   "suma": 35787239,
+   "zmluv": 898,
+   "suma": 35789160,
    "roky": {
     "2022": [
      177,
@@ -2272,13 +2272,13 @@
      4654019
     ],
     "2026": [
-     163,
-     2455779
+     169,
+     2457701
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 434,
-    "suma": 1523695
+    "zmluv": 437,
+    "suma": 1524626
    },
    "najvacsi_partneri": [
     {
@@ -2456,8 +2456,8 @@
    ]
   },
   "Ružinov": {
-   "zmluv": 2739,
-   "suma": 177890258,
+   "zmluv": 2744,
+   "suma": 177890493,
    "roky": {
     "2022": [
      334,
@@ -2476,13 +2476,13 @@
      27813497
     ],
     "2026": [
-     533,
-     71358721
+     538,
+     71358956
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 1533,
-    "suma": 2912382
+    "zmluv": 1534,
+    "suma": 2912461
    },
    "najvacsi_partneri": [
     {
@@ -2660,8 +2660,8 @@
    ]
   },
   "Staré Mesto": {
-   "zmluv": 2565,
-   "suma": 117879616,
+   "zmluv": 2579,
+   "suma": 117951063,
    "roky": {
     "2022": [
      459,
@@ -2680,13 +2680,13 @@
      20943521
     ],
     "2026": [
-     583,
-     37748633
+     597,
+     37820080
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 1122,
-    "suma": 10385774
+    "zmluv": 1129,
+    "suma": 10387024
    },
    "najvacsi_partneri": [
     {
@@ -3272,8 +3272,8 @@
    ]
   },
   "Záhorská Bystrica": {
-   "zmluv": 888,
-   "suma": 17949051,
+   "zmluv": 889,
+   "suma": 17952051,
    "roky": {
     "2022": [
      143,
@@ -3292,13 +3292,13 @@
      5900080
     ],
     "2026": [
-     178,
-     6425984
+     179,
+     6428984
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 478,
-    "suma": 3858449
+    "zmluv": 479,
+    "suma": 3861449
    },
    "najvacsi_partneri": [
     {
@@ -3884,8 +3884,8 @@
   },
   "Hlavné mesto": {
    "poskytnute": {
-    "zmluv": 579,
-    "suma": 12167855,
+    "zmluv": 580,
+    "suma": 12170815,
     "prijimatelia": [
      {
       "nazov": "Mestská časť Bratislava - Nové Mesto",
@@ -4032,8 +4032,8 @@
   },
   "Karlova Ves": {
    "poskytnute": {
-    "zmluv": 160,
-    "suma": 237530,
+    "zmluv": 164,
+    "suma": 243140,
     "prijimatelia": [
      {
       "nazov": "Futbalový klub mládeže Karlova Ves Bratislava",
@@ -4056,16 +4056,16 @@
       "suma": 11365
      },
      {
+      "nazov": "Vodácky klub Tatran Karlova Ves - Bratislava, o.z.",
+      "suma": 10995
+     },
+     {
       "nazov": "Klub vodného slalomu Karlova Ves",
       "suma": 10629
      },
      {
       "nazov": "Rodinné centrum Klbko",
       "suma": 10380
-     },
-     {
-      "nazov": "Vodácky klub Tatran Karlova Ves - Bratislava, o.z.",
-      "suma": 8420
      },
      {
       "nazov": "Klub vodných športov OCEÁN Bratislava",
@@ -4242,8 +4242,8 @@
     ]
    },
    "prijate": {
-    "zmluv": 16,
-    "suma": 635882,
+    "zmluv": 17,
+    "suma": 637882,
     "poskytovatelia": [
      {
       "nazov": "Environmentálny fond",
@@ -4264,6 +4264,10 @@
      {
       "nazov": "Nadácia Cvernovka",
       "suma": 5000
+     },
+     {
+      "nazov": "Pavol Peschl - Agentúra Zanzara art",
+      "suma": 2000
      },
      {
       "nazov": "Nadácia Pontis",
@@ -4684,8 +4688,8 @@
   },
   "Staré Mesto": {
    "poskytnute": {
-    "zmluv": 183,
-    "suma": 279977,
+    "zmluv": 185,
+    "suma": 283977,
     "prijimatelia": [
      {
       "nazov": "Občianske združenie Odyseus",
@@ -4693,6 +4697,10 @@
      },
      {
       "nazov": "Divadlo bez domova",
+      "suma": 9500
+     },
+     {
+      "nazov": "Klub LUNA Senior Friendly",
       "suma": 9500
      },
      {
@@ -4722,10 +4730,6 @@
      {
       "nazov": "Divadelné združenie GUnaGU",
       "suma": 5800
-     },
-     {
-      "nazov": "ALBRECHT FORUM, o.z.",
-      "suma": 5700
      }
     ]
    },
@@ -5000,5 +5004,5 @@
    }
   }
  },
- "aktualizovane": "2026-12-14T22:57:12+00:00"
+ "aktualizovane": "2026-12-16T01:22:38+00:00"
 }

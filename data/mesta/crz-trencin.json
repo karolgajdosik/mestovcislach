@@ -2,15 +2,15 @@
  "mesto": "trencin",
  "ico": "00312037",
  "od": "2022-01-01",
- "do": "2026-12-13",
+ "do": "2026-12-15",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 12740,
-  "skryte_fyzicke_osoby": 7002,
+  "zaznamov": 12760,
+  "skryte_fyzicke_osoby": 7009,
   "roky": {
    "2022": {
     "pocet": 1819,
@@ -37,18 +37,18 @@
     "fo_suma": 9669829
    },
    "2026": {
-    "pocet": 2481,
-    "suma": 105755030,
-    "fo_pocet": 1244,
-    "fo_suma": 2611755
+    "pocet": 2501,
+    "suma": 108528111,
+    "fo_pocet": 1251,
+    "fo_suma": 2616748
    }
   },
   "dodavatelia_posledne_3_roky": [
    {
     "ico": "50349287",
     "nazov": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky",
-    "pocet": 60,
-    "suma": 124969550
+    "pocet": 61,
+    "suma": 125818175
    },
    {
     "ico": "30416094",
@@ -59,8 +59,8 @@
    {
     "ico": "46715894",
     "nazov": "Adifex a.s.",
-    "pocet": 21,
-    "suma": 30873703
+    "pocet": 22,
+    "suma": 31043084
    },
    {
     "ico": "37920413",
@@ -83,7 +83,7 @@
    {
     "ico": "54345987",
     "nazov": "Kreatívny inštitút Trenčín,n.o. Anglická verzia názvu je: Creative Institute Trenčín, n.o.",
-    "pocet": 282,
+    "pocet": 283,
     "suma": 7524246
    },
    {
@@ -153,16 +153,16 @@
     "suma": 2187842
    },
    {
+    "ico": "31612989",
+    "nazov": "CORA GEO, s.r.o.",
+    "pocet": 4,
+    "suma": 1793639
+   },
+   {
     "ico": "36833380",
     "nazov": "M - SILNICE SK s.r.o.",
     "pocet": 3,
     "suma": 1583600
-   },
-   {
-    "ico": "52846059",
-    "nazov": "Fond na podporu športu",
-    "pocet": 2,
-    "suma": 1415260
    }
   ],
   "najvacsie_12_mesiacov": [
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-14T22:57:13+00:00"
+ "aktualizovane": "2026-12-16T01:22:41+00:00"
 }
