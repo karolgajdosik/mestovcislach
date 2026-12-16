@@ -2587,27 +2587,27 @@
    "nazov": "Počet prechádzajúcich chodcov podľa sčítačov za hodinu",
    "kategoria": "Doprava a komunikácie",
    "upravene": 1796818774000,
-   "riadkov": 883087,
+   "riadkov": 883639,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (883087 riadkov) – vyžaduje osobitné spracovanie."
+   "dovod": "Príliš veľký na všeobecný import (883639 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "a31e2011f8f84af2941eaec4a9b1a98f",
    "nazov": "Počet prejazdov cyklistov podľa sčítačov za hodinu",
    "kategoria": "Doprava a komunikácie",
    "upravene": 1796818604000,
-   "riadkov": 883087,
+   "riadkov": 883639,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (883087 riadkov) – vyžaduje osobitné spracovanie."
+   "dovod": "Príliš veľký na všeobecný import (883639 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "083eee637f50442c8eab2776591be209",
    "nazov": "Počet prejazdov vozidiel podľa sčítačov za hodinu",
    "kategoria": "Doprava a komunikácie",
    "upravene": 1796818711000,
-   "riadkov": 513202,
+   "riadkov": 513658,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (513202 riadkov) – vyžaduje osobitné spracovanie."
+   "dovod": "Príliš veľký na všeobecný import (513658 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "34a7ec013dcd4ba4a1bd6f7051e13a78",
@@ -6799,7 +6799,7 @@
    "nazov": "Zameranie verejnej zelene v Bratislave ",
    "kategoria": "Životné prostredie",
    "upravene": 1778142450000,
-   "riadkov": 436266,
+   "riadkov": 436131,
    "stav": "vynechane",
    "dovod": "Zameranie verejnej zelene – 302 tisíc bodov (jednotlivé stromy a kry) je pre web príliš veľa; na mape ukazujeme výsadbu od 2019 a ošetrované dreviny."
   },
@@ -6834,5 +6834,5 @@
    "stlpcov": 7
   }
  ],
- "aktualizovane": "2026-12-15T08:56:50+00:00"
+ "aktualizovane": "2026-12-16T00:33:04+00:00"
 }

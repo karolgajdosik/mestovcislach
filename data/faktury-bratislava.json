@@ -1629,13 +1629,6 @@
    ],
    "najvacsie_12_mesiacov": [
     {
-     "datum": "2025-12-15",
-     "dodavatel": "Storge Sk s.r.o.",
-     "ico": "53992288",
-     "suma": 953019.0,
-     "popis": "rezané kvety"
-    },
-    {
      "datum": "2026-09-03",
      "dodavatel": "PKI - Teplotechna Brno spol. s.r.o.",
      "ico": "46905308",
@@ -1732,6 +1725,13 @@
      "ico": "40231551",
      "suma": 42802.77,
      "popis": "arboristické práce"
+    },
+    {
+     "datum": "2026-03-16",
+     "dodavatel": "K-T-S SLOVAKIA PLUS, s.r.o.",
+     "ico": "50635310",
+     "suma": 42508.8,
+     "popis": "dodávka pohrebných truhiel a pohrebné doplnky"
     }
    ],
    "median_dni_uhrady": null
@@ -2019,5 +2019,5 @@
  "chyby": [
   "Marianum zmluvy: Marianum zmluvy: žiadne použiteľné riadky"
  ],
- "aktualizovane": "2026-12-15T08:57:48+00:00"
+ "aktualizovane": "2026-12-16T00:34:21+00:00"
 }
