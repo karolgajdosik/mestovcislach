@@ -2,15 +2,15 @@
  "mesto": "banska-bystrica",
  "ico": "00313271",
  "od": "2022-01-01",
- "do": "2026-12-15",
+ "do": "2026-12-16",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 8340,
-  "skryte_fyzicke_osoby": 4180,
+  "zaznamov": 8347,
+  "skryte_fyzicke_osoby": 4183,
   "roky": {
    "2022": {
     "pocet": 1257,
@@ -37,18 +37,18 @@
     "fo_suma": 4197336
    },
    "2026": {
-    "pocet": 2030,
-    "suma": 103763572,
-    "fo_pocet": 1105,
-    "fo_suma": 5694689
+    "pocet": 2037,
+    "suma": 108453843,
+    "fo_pocet": 1108,
+    "fo_suma": 5768943
    }
   },
   "dodavatelia_posledne_3_roky": [
    {
     "ico": "50349287",
     "nazov": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky",
-    "pocet": 47,
-    "suma": 52747674
+    "pocet": 49,
+    "suma": 57283592
    },
    {
     "ico": "36854140",
@@ -279,12 +279,12 @@
     "url": "https://www.crz.gov.sk/zmluva/12433510/"
    },
    {
-    "datum": "2025-12-19",
-    "dodavatel": "PERLA GASTRO, s.r.o",
-    "ico": "36780979",
-    "suma": 1988627.5,
-    "popis": "Dodatok č. 2 k Rámcovej zmluve o poskytovaní stravovacích služieb č. 1438/2024/OSV-SDS",
-    "url": "https://www.crz.gov.sk/zmluva/11917608/"
+    "datum": "2026-12-15",
+    "dodavatel": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky",
+    "ico": "50349287",
+    "suma": 2267958.65,
+    "popis": "ZMLUVA O POSKYTNUTÍ NENÁVRATNÉHO FINANČNÉHO PRÍSPEVKU kód projektu: 401203I641",
+    "url": "https://www.crz.gov.sk/zmluva/13229338/"
    }
   ],
   "dotacie_poskytnute": [
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-16T01:22:41+00:00"
+ "aktualizovane": "2026-12-17T11:46:53+00:00"
 }

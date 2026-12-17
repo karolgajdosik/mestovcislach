@@ -2,15 +2,15 @@
  "mesto": "trencin",
  "ico": "00312037",
  "od": "2022-01-01",
- "do": "2026-12-15",
+ "do": "2026-12-16",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 12760,
-  "skryte_fyzicke_osoby": 7009,
+  "zaznamov": 12768,
+  "skryte_fyzicke_osoby": 7013,
   "roky": {
    "2022": {
     "pocet": 1819,
@@ -37,10 +37,10 @@
     "fo_suma": 9669829
    },
    "2026": {
-    "pocet": 2501,
-    "suma": 108528111,
-    "fo_pocet": 1251,
-    "fo_suma": 2616748
+    "pocet": 2509,
+    "suma": 109153818,
+    "fo_pocet": 1255,
+    "fo_suma": 2621748
    }
   },
   "dodavatelia_posledne_3_roky": [
@@ -77,8 +77,8 @@
    {
     "ico": "00681156",
     "nazov": "Ministerstvo práce, sociálnych vecí a rodiny SR",
-    "pocet": 14,
-    "suma": 7743894
+    "pocet": 15,
+    "suma": 8343761
    },
    {
     "ico": "54345987",
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-16T01:22:41+00:00"
+ "aktualizovane": "2026-12-17T11:46:53+00:00"
 }

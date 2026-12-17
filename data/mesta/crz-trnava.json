@@ -2,15 +2,15 @@
  "mesto": "trnava",
  "ico": "00313114",
  "od": "2022-01-01",
- "do": "2026-12-15",
+ "do": "2026-12-16",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 4731,
-  "skryte_fyzicke_osoby": 1423,
+  "zaznamov": 4737,
+  "skryte_fyzicke_osoby": 1426,
   "roky": {
    "2022": {
     "pocet": 720,
@@ -37,10 +37,10 @@
     "fo_suma": 3426023
    },
    "2026": {
-    "pocet": 965,
-    "suma": 64970716,
-    "fo_pocet": 286,
-    "fo_suma": 3937364
+    "pocet": 971,
+    "suma": 65708614,
+    "fo_pocet": 289,
+    "fo_suma": 4546527
    }
   },
   "dodavatelia_posledne_3_roky": [
@@ -239,14 +239,6 @@
     "url": "https://www.crz.gov.sk/zmluva/13216821/"
    },
    {
-    "datum": "2025-12-16",
-    "dodavatel": "Služby Cífer s.r.o.",
-    "ico": "47843942",
-    "suma": 2581617.43,
-    "popis": "\"Revitalizácia verejných priestranstiev v rámci obytného súboru Tehelná\"",
-    "url": "https://www.crz.gov.sk/zmluva/11760257/"
-   },
-   {
     "datum": "2026-09-24",
     "dodavatel": "CS, s.r.o.",
     "ico": "44101937",
@@ -285,6 +277,14 @@
     "suma": 1715984.21,
     "popis": "Dodatok č.3 k Zmluve o PPM na podporu obnovy a odolnosti č.044_02I02_29_V0_12024 zo dňa 12.03.2024 _ PRACHÁREŇ",
     "url": "https://www.crz.gov.sk/zmluva/12615191/"
+   },
+   {
+    "datum": "2026-02-11",
+    "dodavatel": "Ministerstvo práce, sociálnych vecí a rodiny SR",
+    "ico": "00681156",
+    "suma": 1638600.0,
+    "popis": "Zmluva o poskytnutí finančného príspevku na poskytovanie sociálnej služby v zariadeniach podmienených odkázanosťou podľa § 78a ods. 1 písm. a) a b) zákona č. 448/2008 Z.z. o sociálnych službách na roz",
+    "url": "https://www.crz.gov.sk/zmluva/11997262/"
    }
   ],
   "dotacie_poskytnute": [
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-16T01:22:41+00:00"
+ "aktualizovane": "2026-12-17T11:46:53+00:00"
 }
