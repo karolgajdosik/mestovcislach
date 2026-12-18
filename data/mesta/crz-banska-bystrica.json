@@ -2,15 +2,15 @@
  "mesto": "banska-bystrica",
  "ico": "00313271",
  "od": "2022-01-01",
- "do": "2026-12-16",
+ "do": "2026-12-17",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 8347,
-  "skryte_fyzicke_osoby": 4183,
+  "zaznamov": 8350,
+  "skryte_fyzicke_osoby": 4186,
   "roky": {
    "2022": {
     "pocet": 1257,
@@ -37,9 +37,9 @@
     "fo_suma": 4197336
    },
    "2026": {
-    "pocet": 2037,
+    "pocet": 2040,
     "suma": 108453843,
-    "fo_pocet": 1108,
+    "fo_pocet": 1111,
     "fo_suma": 5768943
    }
   },
@@ -279,7 +279,7 @@
     "url": "https://www.crz.gov.sk/zmluva/12433510/"
    },
    {
-    "datum": "2026-12-15",
+    "datum": "2026-12-14",
     "dodavatel": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky",
     "ico": "50349287",
     "suma": 2267958.65,
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-17T11:46:53+00:00"
+ "aktualizovane": "2026-12-18T11:27:59+00:00"
 }

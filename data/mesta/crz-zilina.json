@@ -2,15 +2,15 @@
  "mesto": "zilina",
  "ico": "00321796",
  "od": "2022-01-01",
- "do": "2026-12-16",
+ "do": "2026-12-17",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 8655,
-  "skryte_fyzicke_osoby": 3900,
+  "zaznamov": 8665,
+  "skryte_fyzicke_osoby": 3905,
   "roky": {
    "2022": {
     "pocet": 1084,
@@ -37,10 +37,10 @@
     "fo_suma": 5442968
    },
    "2026": {
-    "pocet": 1961,
-    "suma": 147022900,
-    "fo_pocet": 1000,
-    "fo_suma": 4801120
+    "pocet": 1971,
+    "suma": 148423420,
+    "fo_pocet": 1005,
+    "fo_suma": 4801640
    }
   },
   "dodavatelia_posledne_3_roky": [
@@ -53,8 +53,8 @@
    {
     "ico": "50349287",
     "nazov": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky",
-    "pocet": 58,
-    "suma": 56945416
+    "pocet": 59,
+    "suma": 58345416
    },
    {
     "ico": "00682420",
@@ -279,12 +279,12 @@
     "url": "https://www.crz.gov.sk/zmluva/13164284/"
    },
    {
-    "datum": "2026-09-14",
+    "datum": "2026-11-25",
     "dodavatel": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky",
     "ico": "50349287",
-    "suma": 1333681.4,
-    "popis": "ZMLUVA O POSKYTNUTÍ NENÁVRATNÉHO FINANČNÉHO PRÍSPEVKU kód projektu: 401202G541",
-    "url": "https://www.crz.gov.sk/zmluva/12811631/"
+    "suma": 1400000.0,
+    "popis": "Zmluva o poskytnutí nenávratného finančného príspevku č. 1133/2026 (kód projektu: 401501H137)",
+    "url": "https://www.crz.gov.sk/zmluva/13235691/"
    }
   ],
   "dotacie_poskytnute": [
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-17T11:46:53+00:00"
+ "aktualizovane": "2026-12-18T11:27:59+00:00"
 }

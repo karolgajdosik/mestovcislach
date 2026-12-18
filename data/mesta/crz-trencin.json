@@ -2,14 +2,14 @@
  "mesto": "trencin",
  "ico": "00312037",
  "od": "2022-01-01",
- "do": "2026-12-16",
+ "do": "2026-12-17",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 12768,
+  "zaznamov": 12772,
   "skryte_fyzicke_osoby": 7013,
   "roky": {
    "2022": {
@@ -37,8 +37,8 @@
     "fo_suma": 9669829
    },
    "2026": {
-    "pocet": 2509,
-    "suma": 109153818,
+    "pocet": 2513,
+    "suma": 109185770,
     "fo_pocet": 1255,
     "fo_suma": 2621748
    }
@@ -107,8 +107,8 @@
    {
     "ico": "31651402",
     "nazov": "COLAS Slovakia, a.s.",
-    "pocet": 40,
-    "suma": 4862411
+    "pocet": 42,
+    "suma": 4881333
    },
    {
     "ico": "34115901",
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-17T11:46:53+00:00"
+ "aktualizovane": "2026-12-18T11:27:59+00:00"
 }
