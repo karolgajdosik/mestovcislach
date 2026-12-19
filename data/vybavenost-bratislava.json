@@ -13,7 +13,7 @@
  },
  "mesto": {
   "lekarne": 234,
-  "ambulancie": 330,
+  "ambulancie": 331,
   "nemocnice": 93,
   "nabijanie": 185,
   "nabijacie_miesta": 515,
@@ -112,14 +112,14 @@
    "nazov": "Nové Mesto",
    "obyvatelia": 45966,
    "lekarne": 30,
-   "ambulancie": 28,
+   "ambulancie": 29,
    "nemocnice": 14,
    "nabijanie": 22,
    "nabijacie_miesta": 69,
    "pamiatky": 14,
    "stromy": 0,
    "lekarne_na_10000": 6.5,
-   "ambulancie_na_10000": 6.1
+   "ambulancie_na_10000": 6.3
   },
   {
    "kod_obce": "529460",
@@ -262,5 +262,5 @@
    "ambulancie_na_10000": 0.0
   }
  ],
- "aktualizovane": "2026-12-16T08:00:18+00:00"
+ "aktualizovane": "2026-12-19T22:15:27+00:00"
 }
