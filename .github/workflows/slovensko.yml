@@ -33,9 +33,9 @@ jobs:
   slovensko:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -46,7 +46,7 @@ jobs:
       - name: OSM výrez Slovenska (osmium, Geofabrik – namiesto verejného Overpass)
         uses: ./.github/actions/osm
       - name: Cache registra adries MV SR (záloha pri výpadku rageo.minv.sk)
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .cache/adresy
           key: adresy-mv-${{ github.run_id }}

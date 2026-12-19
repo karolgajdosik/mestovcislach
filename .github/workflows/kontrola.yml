@@ -26,9 +26,9 @@ jobs:
       STATISTIKY_EMAIL: ${{ secrets.STATISTIKY_EMAIL }}
       BEH_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
