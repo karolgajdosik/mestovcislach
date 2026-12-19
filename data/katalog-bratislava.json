@@ -1473,17 +1473,17 @@
    "kategorie": [
     "/Categories/Doprava a komunikácie"
    ],
-   "upravene": 1797138043000,
+   "upravene": 1797656436000,
    "popis": "Cestovné poriadky MHD vo formáte GTFS",
    "jazyk": "sk",
    "licencia": "CC BY 4.0",
-   "velkost": 6526548,
+   "velkost": 6528205,
    "typove_slova": [
     "CSV Collection",
     "Metadata",
     "zip"
    ],
-   "upravene_ms": 1797138043000
+   "upravene_ms": 1797656436000
   },
   {
    "id": "4a8eab30e596432486f494649840c694",
@@ -6799,7 +6799,7 @@
    "popis": "Dataset všetkých faktúr Magistrátu hlavného mesta SR Bratislava od roku 2011. Dataset je aktualizovaný v nočných hodinách. V prípade výpadku, čí chýbajúcej aktualizácii nás prosím kontaktujte na data@bratislava.sk.",
    "jazyk": "en-gb",
    "licencia": "CC BY-NC 4.0",
-   "velkost": 116768768,
+   "velkost": 116899840,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -6819,7 +6819,7 @@
      "nazov": "Faktúry_Magistrátu_hlavného_mesta_SR_Bratislava_od_roku_2011",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 152137,
+     "pocet": 152329,
      "polia": [
       [
        "IDENTIFIKÁTOR_FAKTÚRY",
@@ -12179,7 +12179,7 @@
    "popis": "Dataset všetkých objednávok Magistrátu hlavného mesta SR Bratislava od roku 2011. Dataset je aktualizovaný v nočných hodinách. V prípade výpadku, čí chýbajúcej aktualizácii nás prosím kontaktujte na data@bratislava.sk.",
    "jazyk": "en-gb",
    "licencia": "CC BY-NC 4.0",
-   "velkost": 52338688,
+   "velkost": 52371456,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -12197,7 +12197,7 @@
      "nazov": "Objednávky_Magistrátu_hlavného_mesta_SR_Bratislava_od_roku_2011",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 66310,
+     "pocet": 66349,
      "polia": [
       [
        "IDENTIFIKÁTOR_OBJEDNÁVKY",
@@ -19083,7 +19083,7 @@
   },
   {
    "id": "b59e2af55d4e4b96978fc6763384671a",
-   "nazov": "Počet nevybavených žiadostí do MŠ v Bratislave podľa typu zriaďovateľa v rokoch 2003 - 2021",
+   "nazov": "Počet nevybavených žiadostí do MŠ v Bratislave podľa typu zriaďovateľa v rokoch 2003  2021",
    "typ": "Feature Service",
    "url": "https://services8.arcgis.com/pRlN1m0su5BYaFAS/arcgis/rest/services/Počet_nevybavených_žiadostí_do_MŠ_v_Bratislave_podľa_typu_zriaďovateľa_v_rokoch_2003_2021/FeatureServer",
    "tagy": [
@@ -23879,7 +23879,7 @@
    "popis": "Dáta môžu byť spätne upravované (maximálne do dvoch mesiacov spätne), kvôli výpadkom sčítačov, ku ktorým môže prísť z dôvodu vplyvov počasia, prípadne z iných dôvodov. V prípade chybnej kalibrácie prístroja nie je možné dáta spätne dopočítať.",
    "jazyk": "sk-sk",
    "licencia": "CC BY 4.0",
-   "velkost": 152444928,
+   "velkost": 152821760,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -23899,7 +23899,7 @@
      "nazov": "data",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 883639,
+     "pocet": 885847,
      "polia": [
       [
        "NAZOV",
@@ -23965,7 +23965,7 @@
    "popis": "Dáta môžu byť spätne upravované (maximálne do dvoch mesiacov spätne), kvôli výpadkom sčítačov, ku ktorým môže prísť z dôvodu vplyvov počasia, prípadne z iných dôvodov. V prípade chybnej kalibrácie prístroja nie je možné dáta spätne dopočítať.",
    "jazyk": "sk-sk",
    "licencia": "CC BY 4.0",
-   "velkost": 152444928,
+   "velkost": 152821760,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -23985,7 +23985,7 @@
      "nazov": "data",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 883639,
+     "pocet": 885847,
      "polia": [
       [
        "NAZOV",
@@ -24051,7 +24051,7 @@
    "popis": "Dáta môžu byť spätne upravované (maximálne do dvoch mesiacov spätne), kvôli výpadkom sčítačov, ku ktorým môže prísť z dôvodu vplyvov počasia, prípadne z iných dôvodov. V prípade chybnej kalibrácie prístroja nie je možné dáta spätne dopočítať.",
    "jazyk": "sk-sk",
    "licencia": "CC BY 4.0",
-   "velkost": 82051072,
+   "velkost": 82354176,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -24071,7 +24071,7 @@
      "nazov": "data",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 513658,
+     "pocet": 515482,
      "polia": [
       [
        "NAZOV",
@@ -47305,7 +47305,7 @@
    "popis": "Zameranie zelene v Bratislave",
    "jazyk": "sk-sk",
    "licencia": "CC BY 4.0",
-   "velkost": 261586944,
+   "velkost": 261636096,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -47324,7 +47324,7 @@
      "nazov": "pasport_stromy_all_fin",
      "druh": "vrstva",
      "geometria": "esriGeometryPoint",
-     "pocet": 302469,
+     "pocet": 302439,
      "polia": [
       [
        "OBJECTID",
@@ -48662,7 +48662,7 @@
    "popis": "Dataset všetkých zmlúv Magistrátu hlavného mesta SR Bratislava zverejnených od júla 2022. Dataset je aktualizovaný v nočných hodinách. V prípade výpadku, čí chýbajúcej aktualizácii nás prosím kontaktujte na data@bratislava.sk.",
    "jazyk": "en-gb",
    "licencia": "CC BY-NC 4.0",
-   "velkost": 13582336,
+   "velkost": 13639680,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -48682,7 +48682,7 @@
      "nazov": "Zmluvy_Magistrátu_hlavného_mesta_SR_Bratislava_zverejnené_od_júla_2022",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 13603,
+     "pocet": 13676,
      "polia": [
       [
        "IČO_SAMOSPRÁVY",
@@ -54481,5 +54481,5 @@
    ]
   }
  ],
- "aktualizovane": "2026-12-16T07:52:59+00:00"
+ "aktualizovane": "2026-12-19T22:14:18+00:00"
 }

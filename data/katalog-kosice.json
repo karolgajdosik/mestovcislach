@@ -1,6 +1,6 @@
 {
  "zdroj": "https://opendata.kosice.sk",
- "pocet": 89,
+ "pocet": 90,
  "datasety": [
   {
    "id": "3d46429c163244a4aaac4a654e692167",
@@ -990,7 +990,7 @@
     "/Categories/Infraštruktúra/Doprava, parkovanie",
     "/Categories/Infraštruktúra/Priestorové údaje"
    ],
-   "upravene": 1733142184000,
+   "upravene": 1764767128000,
    "popis": "Dataset obsahuje dáta cyklistickej infraštruktúry na území mesta Košice.",
    "jazyk": "sk-sk",
    "licencia": "Creative Commons Attribution 4.0 International License",
@@ -1072,7 +1072,7 @@
    "popis": "Dataset obsahuje namerané údaje z cyklosčítačov v oblasti Košíc.",
    "jazyk": "sk-sk",
    "licencia": "Creative Commons Attribution 4.0 International License",
-   "velkost": 35594240,
+   "velkost": 35643392,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -1091,7 +1091,7 @@
      "nazov": "KE_pocitadla",
      "druh": "vrstva",
      "geometria": "esriGeometryPoint",
-     "pocet": 185426,
+     "pocet": 185714,
      "polia": [
       [
        "OBJECTID",
@@ -1199,7 +1199,7 @@
    "popis": "Dataset obsahuje namerané hodnoty prašnosti PM2,5 v µg/m³.",
    "jazyk": "en-gb",
    "licencia": "Creative Commons Attribution 4.0 International License",
-   "velkost": 64405504,
+   "velkost": 64479232,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -1219,7 +1219,7 @@
      "nazov": "KE_pocitadla_dustiness",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 390836,
+     "pocet": 391247,
      "polia": [
       [
        "OBJECTID",
@@ -1380,7 +1380,7 @@
    "kategorie": [
     "/Categories/Samospráva/Zmluvy, faktúry, objednávky"
    ],
-   "upravene": 1797386722000,
+   "upravene": 1797645870000,
    "popis": "Dataset obsahuje denne aktualizovaný zoznam dodávateľských faktúr.",
    "jazyk": "",
    "licencia": "Creative Commons Attribution 4.0 International License",
@@ -1397,7 +1397,7 @@
     "Hosted Service",
     "View Service"
    ],
-   "upravene_ms": 1797386722000,
+   "upravene_ms": 1797645870000,
    "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/Dodávateľské_faktúry_Mesta_Košice/FeatureServer",
    "vrstvy": [
     {
@@ -5660,7 +5660,7 @@
      "nazov": "meteostanice_ce_climate",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 790533,
+     "pocet": 796560,
      "polia": [
       [
        "OBJECTID",
@@ -5752,7 +5752,7 @@
    "kategorie": [
     "/Categories/Samospráva/Zmluvy, faktúry, objednávky"
    ],
-   "upravene": 1797386815000,
+   "upravene": 1797645933000,
    "popis": "Dataset obsahuje denne aktualizovaný zoznam objednávok.",
    "jazyk": "",
    "licencia": "Creative Commons Attribution 4.0 International License",
@@ -5769,7 +5769,7 @@
     "Hosted Service",
     "View Service"
    ],
-   "upravene_ms": 1797386815000,
+   "upravene_ms": 1797645933000,
    "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/objednavky_zobrazenie/FeatureServer",
    "vrstvy": [
     {
@@ -5777,7 +5777,7 @@
      "nazov": "objednavky",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 24567,
+     "pocet": 24594,
      "polia": [
       [
        "organizacia_ICO",
@@ -5881,7 +5881,7 @@
       ],
       [
        "datum_zverejnenia",
-       "Date",
+       "String",
        "datum_zverejnenia"
       ],
       [
@@ -5896,7 +5896,7 @@
       ],
       [
        "datum_aktualizacie",
-       "Date",
+       "String",
        "datum_aktualizacie"
       ],
       [
@@ -6354,7 +6354,7 @@
    "popis": "Dataset obsahuje menný zoznam poslancov za príslušné volebné obdobie, aj s informáciou o ich získanom akademickom titule a politickú príslušnosť.",
    "jazyk": "sk",
    "licencia": "Creative Commons Attribution 4.0 International License",
-   "velkost": 49152,
+   "velkost": 73728,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -6475,6 +6475,194 @@
        "volebny_obvod_lokalita",
        "String",
        "volebny_obvod_lokalita"
+      ],
+      [
+       "datum_zvolenie_poslanca",
+       "String",
+       "datum_zvolenie_poslanca"
+      ],
+      [
+       "datum_nastupenie_nahradnika",
+       "String",
+       "datum_nastupenie_nahradnika"
+      ],
+      [
+       "zaciatok_funkcneho_obdobia",
+       "String",
+       "zaciatok_funkcneho_obdobia"
+      ],
+      [
+       "koniec_funkcneho_obdobia",
+       "String",
+       "koniec_funkcneho_obdobia"
+      ],
+      [
+       "zanik_mandatu_dovod",
+       "String",
+       "zanik_mandatu_dovod"
+      ],
+      [
+       "zverejnil",
+       "String",
+       "zverejnil"
+      ],
+      [
+       "datum_poslednej_aktualizacie",
+       "String",
+       "datum_poslednej_aktualizacie"
+      ],
+      [
+       "datum_zverejnenia",
+       "String",
+       "datum_zverejnenia"
+      ],
+      [
+       "ObjectId",
+       "OID",
+       "ObjectId"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "60e2e6efd9d54536833f3f186bb6aedd",
+   "nazov": "Poslanci mestského zastupiteľstva - volebné obdobie 2026 - 2030",
+   "typ": "Feature Service",
+   "url": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/poslanci_MZ_2026_2030/FeatureServer",
+   "tagy": [
+    "poslanec",
+    "volebne obdobie",
+    "mestske zastupitelstvo"
+   ],
+   "kategorie": [
+    "/Categories/Samospráva/Politika, voľby, orgány"
+   ],
+   "upravene": 1797499442000,
+   "popis": "Dataset obsahuje menný zoznam poslancov za príslušné volebné obdobie, aj s informáciou o ich získanom akademickom titule a politickú príslušnosť.",
+   "jazyk": "sk",
+   "licencia": "Creative Commons Attribution 4.0 International License",
+   "velkost": 57344,
+   "typove_slova": [
+    "ArcGIS Server",
+    "Data",
+    "Feature Access",
+    "Feature Service",
+    "Metadata",
+    "Service",
+    "Singlelayer",
+    "Table",
+    "Hosted Service"
+   ],
+   "upravene_ms": 1797499442000,
+   "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/poslanci_MZ_2026_2030/FeatureServer",
+   "vrstvy": [
+    {
+     "id": 0,
+     "nazov": "poslanci_MZ_2026_2030",
+     "druh": "tabulka",
+     "geometria": null,
+     "pocet": 52,
+     "polia": [
+      [
+       "organizacia_ICO",
+       "String",
+       "organizacia_ICO"
+      ],
+      [
+       "organizacia_nazov",
+       "String",
+       "organizacia_nazov"
+      ],
+      [
+       "organizacia_adresa_ulica",
+       "String",
+       "organizacia_adresa_ulica"
+      ],
+      [
+       "organizacia_adresa_supisne_cislo",
+       "String",
+       "organizacia_adresa_supisne_cislo"
+      ],
+      [
+       "organizacia_adresa_orientacne_cislo",
+       "String",
+       "organizacia_adresa_orientacne_cislo"
+      ],
+      [
+       "organizacia_adresa_PSC",
+       "String",
+       "organizacia_adresa_PSC"
+      ],
+      [
+       "organizacia_adresa_mesto",
+       "String",
+       "organizacia_adresa_mesto"
+      ],
+      [
+       "organ_samospravy",
+       "String",
+       "organ_samospravy"
+      ],
+      [
+       "volebne_obdobie",
+       "String",
+       "volebne_obdobie"
+      ],
+      [
+       "titul_pred_menom_kandidatna_listina",
+       "String",
+       "titul_pred_menom_kandidatna_listina"
+      ],
+      [
+       "titul_pred_menom_aktualizacia",
+       "String",
+       "titul_pred_menom_aktualizacia"
+      ],
+      [
+       "krstne_meno",
+       "String",
+       "krstne_meno"
+      ],
+      [
+       "priezvisko",
+       "String",
+       "priezvisko"
+      ],
+      [
+       "titul_za_menom_kandidatna_listina",
+       "String",
+       "titul_za_menom_kandidatna_listina"
+      ],
+      [
+       "titul_za_menom_aktualizacia",
+       "String",
+       "titul_za_menom_aktualizacia"
+      ],
+      [
+       "pohlavie",
+       "String",
+       "pohlavie"
+      ],
+      [
+       "kandidoval_za_typ",
+       "String",
+       "kandidoval_za_typ"
+      ],
+      [
+       "kandidoval_za_nazov",
+       "String",
+       "kandidoval_za_nazov"
+      ],
+      [
+       "volebny_obvod_cislo",
+       "String",
+       "volebny_obvod_cislo"
+      ],
+      [
+       "vymedzenie_volebneho_obvodu",
+       "String",
+       "vymedzenie_volebneho_obvodu"
       ],
       [
        "datum_zvolenie_poslanca",
@@ -10117,7 +10305,7 @@
    "kategorie": [
     "/Categories/Samospráva/Zmluvy, faktúry, objednávky"
    ],
-   "upravene": 1797386933000,
+   "upravene": 1797646249000,
    "popis": "Dataset obsahuje denne aktualizovaný zoznam zmlúv.",
    "jazyk": "",
    "licencia": "Creative Commons Attribution 4.0 International License",
@@ -10134,7 +10322,7 @@
     "Hosted Service",
     "View Service"
    ],
-   "upravene_ms": 1797386933000,
+   "upravene_ms": 1797646249000,
    "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/zmluvy_zobrazenie/FeatureServer",
    "vrstvy": [
     {
@@ -10142,7 +10330,7 @@
      "nazov": "zmluvy",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 47471,
+     "pocet": 47497,
      "polia": [
       [
        "organizacia_ICO",
@@ -11124,7 +11312,7 @@
      "nazov": "uradna_tabula",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 80,
+     "pocet": 81,
      "polia": [
       [
        "OBJECTID",
@@ -11318,5 +11506,5 @@
    ]
   }
  ],
- "aktualizovane": "2026-12-16T07:56:38+00:00"
+ "aktualizovane": "2026-12-19T22:17:05+00:00"
 }

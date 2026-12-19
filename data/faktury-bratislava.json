@@ -4,7 +4,7 @@
    "organizacia": "Magistrát",
    "typ": "faktúry",
    "zdroj": "https://data.bratislava.sk/datasets/7f719a610a7b401fac526b15d0682534",
-   "zaznamov": 152137,
+   "zaznamov": 152329,
    "vynechane_bez_ico": 500,
    "roky": {
     "2005": {
@@ -88,16 +88,16 @@
      "suma": 152797993
     },
     "2026": {
-     "pocet": 10365,
-     "suma": 137391380
+     "pocet": 10557,
+     "suma": 142047658
     }
    },
    "dodavatelia_posledne_3_roky": [
     {
      "ico": "00681300",
      "nazov": "Odvoz a likvidácia odpadu a.s. v skratke: OLO a.s.",
-     "pocet": 126,
-     "suma": 100182611
+     "pocet": 127,
+     "suma": 103107730
     },
     {
      "ico": "50614339",
@@ -108,8 +108,8 @@
     {
      "ico": "54302102",
      "nazov": "Technické siete Bratislava, a.s.",
-     "pocet": 116,
-     "suma": 24509338
+     "pocet": 117,
+     "suma": 24511620
     },
     {
      "ico": "35943653",
@@ -120,20 +120,20 @@
     {
      "ico": "44298170",
      "nazov": "HOCHTIEF SK s.r.o.",
-     "pocet": 336,
-     "suma": 16712566
+     "pocet": 339,
+     "suma": 16867342
     },
     {
      "ico": "17317282",
      "nazov": "STRABAG s.r.o.",
-     "pocet": 111,
-     "suma": 15256748
+     "pocet": 112,
+     "suma": 15254148
     },
     {
      "ico": "45917833",
      "nazov": "A.I.I. Technické služby s. r. o.",
-     "pocet": 501,
-     "suma": 13787193
+     "pocet": 505,
+     "suma": 13863804
     },
     {
      "ico": "35738880",
@@ -150,8 +150,8 @@
     {
      "ico": "35850370",
      "nazov": "Bratislavská vodárenská spoločnosť, a.s.",
-     "pocet": 2682,
-     "suma": 9377823
+     "pocet": 2700,
+     "suma": 9389570
     },
     {
      "ico": "35943301",
@@ -162,8 +162,8 @@
     {
      "ico": "35778806",
      "nazov": "zares, spol. s r.o.",
-     "pocet": 1309,
-     "suma": 7465669
+     "pocet": 1324,
+     "suma": 7556021
     },
     {
      "ico": "00688967",
@@ -174,8 +174,8 @@
     {
      "ico": "35732881",
      "nazov": "METRO Bratislava a.s.",
-     "pocet": 399,
-     "suma": 5372551
+     "pocet": 401,
+     "suma": 5419335
     },
     {
      "ico": "47758970",
@@ -192,8 +192,8 @@
     {
      "ico": "53684141",
      "nazov": "Yunex, s. r. o.",
-     "pocet": 266,
-     "suma": 3953516
+     "pocet": 270,
+     "suma": 3974599
     },
     {
      "ico": "44723024",
@@ -204,8 +204,8 @@
     {
      "ico": "51806576",
      "nazov": "RETAN, s. r. o.",
-     "pocet": 1726,
-     "suma": 2879504
+     "pocet": 1743,
+     "suma": 2944915
     },
     {
      "ico": "31651518",
@@ -286,6 +286,13 @@
      "popis": "Odvoz komunálneho odpadu 10/2026"
     },
     {
+     "datum": "2026-12-03",
+     "dodavatel": "Odvoz a likvidácia odpadu a.s. v skratke: OLO a.s.",
+     "ico": "00681300",
+     "suma": 2925119.27,
+     "popis": "Odvoz komunálneho odpadu 11/2026"
+    },
+    {
      "datum": "2026-01-12",
      "dodavatel": "Odvoz a likvidácia odpadu a.s. v skratke: OLO a.s.",
      "ico": "00681300",
@@ -312,13 +319,6 @@
      "ico": "50778501",
      "suma": 1585136.96,
      "popis": "stavebné práce na stavbe TT Patronka Riviera v zmysle ZoD MAGZBR2500230 5/2026"
-    },
-    {
-     "datum": "2026-02-10",
-     "dodavatel": "ENERGA s.r.o.",
-     "ico": "50778501",
-     "suma": 1428807.59,
-     "popis": "Nová TT Patrónka-Riviéra 01/2026"
     }
    ],
    "median_dni_uhrady": {
@@ -345,7 +345,7 @@
    "organizacia": "Magistrát",
    "typ": "objednávky",
    "zdroj": "https://data.bratislava.sk/datasets/e3a9501c0fb64dbf9ff6de81847e3b9a",
-   "zaznamov": 66310,
+   "zaznamov": 66349,
    "vynechane_bez_ico": 657,
    "roky": {
     "2011": {
@@ -409,8 +409,8 @@
      "suma": 48507149
     },
     "2026": {
-     "pocet": 4802,
-     "suma": 60628856
+     "pocet": 4841,
+     "suma": 61332693
     }
    },
    "dodavatelia_posledne_3_roky": [
@@ -447,8 +447,8 @@
     {
      "ico": "35738880",
      "nazov": "PAAS s.r.o.",
-     "pocet": 19,
-     "suma": 7855025
+     "pocet": 21,
+     "suma": 7876555
     },
     {
      "ico": "53684141",
@@ -465,8 +465,8 @@
     {
      "ico": "51806576",
      "nazov": "RETAN, s. r. o.",
-     "pocet": 1863,
-     "suma": 3845202
+     "pocet": 1869,
+     "suma": 3866555
     },
     {
      "ico": "44547234",
@@ -483,8 +483,8 @@
     {
      "ico": "45917833",
      "nazov": "A.I.I. Technické služby s. r. o.",
-     "pocet": 129,
-     "suma": 1851145
+     "pocet": 130,
+     "suma": 1872632
     },
     {
      "ico": "44101937",
@@ -2019,5 +2019,5 @@
  "chyby": [
   "Marianum zmluvy: Marianum zmluvy: žiadne použiteľné riadky"
  ],
- "aktualizovane": "2026-12-16T07:54:18+00:00"
+ "aktualizovane": "2026-12-19T22:15:42+00:00"
 }

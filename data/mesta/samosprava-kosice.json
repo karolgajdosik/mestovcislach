@@ -1163,8 +1163,8 @@
   {
    "typ": "zmluvy",
    "zdroj": "https://opendata.kosice.sk/datasets/6b66219049674794b462b90512081220",
-   "zaznamov": 47457,
-   "skryte_fyzicke_osoby": 7250,
+   "zaznamov": 47497,
+   "skryte_fyzicke_osoby": 7251,
    "roky": {
     "2010": {
      "pocet": 2,
@@ -1263,10 +1263,10 @@
      "fo_suma": 80771190
     },
     "2026": {
-     "pocet": 1217,
-     "suma": 250749738,
-     "fo_pocet": 562,
-     "fo_suma": 97875756
+     "pocet": 1222,
+     "suma": 250963925,
+     "fo_pocet": 563,
+     "fo_suma": 97877649
     }
    },
    "dodavatelia_posledne_3_roky": [
@@ -1308,8 +1308,8 @@
     },
     {
      "ico": "31651402",
-     "pocet": 13,
-     "suma": 15242400,
+     "pocet": 14,
+     "suma": 15451413,
      "nazov": "COLAS Slovakia, a.s."
     },
     {
@@ -1407,13 +1407,6 @@
      "popis": "Zmluva o poskytnutí NFP, kód projektu: 401301G285 - Most č. M5850 na ceste II/547 a lávka, Hlinkova ul., Košice"
     },
     {
-     "datum": "2025-12-18",
-     "dodavatel": "Všeobecná úverová banka, a.s.",
-     "ico": "31320155",
-     "suma": 10000000,
-     "popis": "Zmluva o termínovanom úvere č. 892/2025/UZ"
-    },
-    {
      "datum": "2026-05-24",
      "dodavatel": "CESTY KOŠICE s.r.o.",
      "ico": "46897992",
@@ -1496,6 +1489,13 @@
      "ico": "31684343",
      "suma": 3122211.4,
      "popis": "Dodatok č. 2 k zmluve o dielo č. 2026000345"
+    },
+    {
+     "datum": "2026-06-04",
+     "dodavatel": "Ministerstvo práce, sociálnych vecí a rodiny Slovenskej republiky",
+     "ico": "00681156",
+     "suma": 3121000,
+     "popis": "ZMLUVA O POSKYTNUTÍ NFP č. Z401405I326 - vybudovanie centra služieb pre seniorov Gerlachovská 10 Košice"
     }
    ]
   },
@@ -1809,13 +1809,6 @@
      "popis": "Stavebné práce - Modernizácia električkových tratí, 2.etapa"
     },
     {
-     "datum": "2025-12-18",
-     "dodavatel": "KOSIT a.s.",
-     "ico": "36205214",
-     "suma": 1313560.98,
-     "popis": "Zimná údržba 11/2025"
-    },
-    {
      "datum": "2026-03-11",
      "dodavatel": "KOSIT a.s.",
      "ico": "36205214",
@@ -1835,14 +1828,21 @@
      "ico": "31701914",
      "suma": 763887.6,
      "popis": "Odplata - prevádzka a údržba VO za III. stvrťrok 2026"
+    },
+    {
+     "datum": "2026-09-13",
+     "dodavatel": "Dopravný podnik mesta Košice, akciová spoločnosť",
+     "ico": "31701914",
+     "suma": 644955.94,
+     "popis": "Zámena nehnuteľností"
     }
    ]
   },
   {
    "typ": "objednávky",
    "zdroj": "https://opendata.kosice.sk/datasets/06d4cb2866c54b43bb1997f7edf86f4d",
-   "zaznamov": 24556,
-   "skryte_fyzicke_osoby": 5248,
+   "zaznamov": 24594,
+   "skryte_fyzicke_osoby": 5258,
    "roky": {
     "2011": {
      "pocet": 991,
@@ -1935,10 +1935,10 @@
      "fo_suma": 532883
     },
     "2026": {
-     "pocet": 1918,
-     "suma": 12595007,
-     "fo_pocet": 248,
-     "fo_suma": 467326
+     "pocet": 1956,
+     "suma": 12656427,
+     "fo_pocet": 258,
+     "fo_suma": 470389
     }
    },
    "dodavatelia_posledne_3_roky": [
@@ -1950,14 +1950,14 @@
     },
     {
      "ico": "44518684",
-     "pocet": 476,
-     "suma": 7280965,
+     "pocet": 477,
+     "suma": 7296505,
      "nazov": "Bytový podnik mesta Košice, s.r.o."
     },
     {
      "ico": "17078202",
-     "pocet": 607,
-     "suma": 1504669,
+     "pocet": 609,
+     "suma": 1502723,
      "nazov": "Správa mestskej zelene v Košiciach"
     },
     {
@@ -1976,7 +1976,7 @@
      "ico": "36396222",
      "pocet": 48,
      "suma": 449902,
-     "nazov": "Aricoma Systems s.r.o."
+     "nazov": "AUTOCONT s.r.o."
     },
     {
      "ico": "45331324",
@@ -2010,8 +2010,8 @@
     },
     {
      "ico": "35871113",
-     "pocet": 51,
-     "suma": 305234,
+     "pocet": 53,
+     "suma": 312614,
      "nazov": "EEI s. r. o."
     },
     {
@@ -2172,5 +2172,5 @@
    ]
   }
  ],
- "aktualizovane": "2026-12-15T09:00:43+00:00"
+ "aktualizovane": "2026-12-19T22:19:18+00:00"
 }
