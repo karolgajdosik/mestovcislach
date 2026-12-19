@@ -2,15 +2,15 @@
  "mesto": "banska-bystrica",
  "ico": "00313271",
  "od": "2022-01-01",
- "do": "2026-12-17",
+ "do": "2026-12-18",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 8350,
-  "skryte_fyzicke_osoby": 4186,
+  "zaznamov": 8352,
+  "skryte_fyzicke_osoby": 4187,
   "roky": {
    "2022": {
     "pocet": 1257,
@@ -37,10 +37,10 @@
     "fo_suma": 4197336
    },
    "2026": {
-    "pocet": 2040,
-    "suma": 108453843,
-    "fo_pocet": 1111,
-    "fo_suma": 5768943
+    "pocet": 2042,
+    "suma": 108459654,
+    "fo_pocet": 1112,
+    "fo_suma": 5774754
    }
   },
   "dodavatelia_posledne_3_roky": [
@@ -53,7 +53,7 @@
    {
     "ico": "36854140",
     "nazov": "Československá obchodná banka, a. s.",
-    "pocet": 46,
+    "pocet": 47,
     "suma": 19008372
    },
    {
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-18T11:27:59+00:00"
+ "aktualizovane": "2026-12-19T10:53:01+00:00"
 }
