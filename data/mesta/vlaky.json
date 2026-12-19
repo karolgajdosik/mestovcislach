@@ -8,7 +8,7 @@
   "2026-12-13",
   "2027-12-11"
  ],
- "vlakov_v_den": 2101,
+ "vlakov_v_den": 2098,
  "mesta": {
   "bratislava": {
    "stanice": [
@@ -24,13 +24,13 @@
     "Bratislava-Železná studienka"
    ],
    "hlavna": "Bratislava hl.st.",
-   "odchodov": 870,
-   "odchodov_hlavna": 218,
+   "odchodov": 874,
+   "odchodov_hlavna": 219,
    "dopravcovia": {
     "Železničná spoločnosť Slovensko": 699,
     "Leo Express Slovensko s.r.o.": 164,
     "RegioJet": 6,
-    "Leo Express s.r.o.": 1
+    "Leo Express s.r.o.": 5
    },
    "spojenia": {
     "trnava": {
@@ -191,12 +191,12 @@
     "Žilina-zariečie"
    ],
    "hlavna": "Žilina",
-   "odchodov": 298,
-   "odchodov_hlavna": 176,
+   "odchodov": 295,
+   "odchodov_hlavna": 173,
    "dopravcovia": {
     "Železničná spoločnosť Slovensko": 287,
     "RegioJet": 7,
-    "Leo Express s.r.o.": 4
+    "Leo Express s.r.o.": 1
    },
    "spojenia": {
     "trencin": {
@@ -230,10 +230,10 @@
      "posledny": "20:50"
     },
     "presov": {
-     "vlakov": 2,
-     "najrychlejsie_min": 177,
+     "vlakov": 1,
+     "najrychlejsie_min": 239,
      "prvy": "16:39",
-     "posledny": "0:36"
+     "posledny": "16:39"
     }
    }
   },
@@ -269,19 +269,12 @@
     "Prešov mesto"
    ],
    "hlavna": "Prešov",
-   "odchodov": 118,
-   "odchodov_hlavna": 79,
+   "odchodov": 116,
+   "odchodov_hlavna": 77,
    "dopravcovia": {
-    "Železničná spoločnosť Slovensko": 116,
-    "Leo Express s.r.o.": 2
+    "Železničná spoločnosť Slovensko": 116
    },
    "spojenia": {
-    "zilina": {
-     "vlakov": 2,
-     "najrychlejsie_min": 179,
-     "prvy": "5:50",
-     "posledny": "22:38"
-    },
     "kosice": {
      "vlakov": 34,
      "najrychlejsie_min": 36,
@@ -336,5 +329,5 @@
    }
   }
  },
- "aktualizovane": "2026-12-14T20:26:44+00:00"
+ "aktualizovane": "2026-12-19T22:22:59+00:00"
 }
