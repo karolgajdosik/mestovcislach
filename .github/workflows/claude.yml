@@ -39,7 +39,7 @@ jobs:
         # stačí jeden z nich: CLAUDE_CODE_OAUTH_TOKEN (predplatné, `claude setup-token`) alebo ANTHROPIC_API_KEY (Claude Console, platí sa podľa použitia)
         run: |
           if [ -z "$T" ] && [ -z "$K" ]; then echo "::notice::Chýba secret CLAUDE_CODE_OAUTH_TOKEN alebo ANTHROPIC_API_KEY – @claude zatiaľ nie je zapnutý."; echo "ok=0" >> "$GITHUB_OUTPUT"; else echo "ok=1" >> "$GITHUB_OUTPUT"; fi
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         if: steps.token.outputs.ok == '1'
         with:
           fetch-depth: 1
