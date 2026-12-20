@@ -39,7 +39,7 @@ def _cislo(x: str) -> float | None:
 def riadky(kocka: str) -> list[dict]:
     if kocka in _cache:
         return _cache[kocka]
-    r = _s.get(URL.format(kocka), timeout=600)
+    r = _s.get(URL.format(kocka), timeout=(60, 600))  # spojenie do minúty, sťahovanie až 10 min
     r.raise_for_status()
     if r.content[:2] != b"PK":
         raise RuntimeError(f"STATdata {kocka}: nečakaná odpoveď ({r.content[:120]!r})")

@@ -17,6 +17,7 @@ import csv
 import io
 import json
 import re
+import time
 from datetime import datetime, timezone
 
 from spolocne import DATA, s, spusti, zapis_ak_zmena
@@ -43,13 +44,23 @@ def rok(d: str) -> int | None:
     return int(m.group(1)) if m else None
 
 
+def stiahni(url: str, pokusy: int = 4):
+    """Kohesio (CDN Európskej komisie) z GitHub Actions občas vráti 403, o chvíľu už súbor dá – skúsime znova s pauzou."""
+    for i in range(1, pokusy + 1):
+        r = s.get(url, timeout=(60, 600))
+        if r.status_code != 403 or i == pokusy:
+            r.raise_for_status()
+            return r
+        print(f"Kohesio vrátilo 403, pokus {i}/{pokusy} – skúsim znova o {90 * i} s", flush=True)
+        time.sleep(90 * i)
+
+
 def main() -> int:
     ico_obci = json.loads((DATA / "obce" / "ico.json").read_text(encoding="utf-8"))
     obce: dict[str, dict] = {}
     spolu_projektov = 0
     for obdobie, url in ZDROJE.items():
-        r = s.get(url, timeout=600)
-        r.raise_for_status()
+        r = stiahni(url)
         riadky = list(csv.DictReader(io.StringIO(r.content.decode("utf-8-sig"))))
         print(f"{obdobie}: {len(riadky)} projektov", flush=True)
         if len(riadky) < MIN_PROJEKTOV[obdobie]:

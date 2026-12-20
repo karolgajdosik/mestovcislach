@@ -54,7 +54,7 @@ def riadky(kocka: str, vyber: dict[str, str]) -> list[dict]:
     rows = [f"{a},ASC,{sel}" for a, sel in spec if a != ctx]
     ctx_sel = dict(spec)[ctx]
     url = f"{B}/opendata/cube/dataset/{kocka}/rows/" + "~".join(rows) + f"/columns/{cas},ASC,all/context/{ctx},ASC,{ctx_sel}"
-    r = s.get(url, params={"type": "CSV", "lang": "SK"}, timeout=600)
+    r = s.get(url, params={"type": "CSV", "lang": "SK"}, timeout=(60, 600))
     r.raise_for_status()
     c = r.content
     if c[:2] == b"PK":
