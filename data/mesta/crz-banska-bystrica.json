@@ -2,7 +2,7 @@
  "mesto": "banska-bystrica",
  "ico": "00313271",
  "od": "2022-01-01",
- "do": "2026-12-18",
+ "do": "2026-12-19",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
@@ -167,14 +167,6 @@
   ],
   "najvacsie_12_mesiacov": [
    {
-    "datum": "2025-12-19",
-    "dodavatel": "Československá obchodná banka, a. s.",
-    "ico": "36854140",
-    "suma": 10000000.0,
-    "popis": "Zmluva o účelovom úvere č. 1089/25/08720",
-    "url": "https://www.crz.gov.sk/zmluva/11786242/"
-   },
-   {
     "datum": "2026-11-16",
     "dodavatel": "Slovenská inovačná a energetická agentúra",
     "ico": "00002801",
@@ -213,14 +205,6 @@
     "suma": 3007132.92,
     "popis": "Dodatok č. 1 k Zmluve o poskytnutí nenávratného finančného príspevku č. PSK-SIEA-002-2023-DV-EFRR/FDP3",
     "url": "https://www.crz.gov.sk/zmluva/12986983/"
-   },
-   {
-    "datum": "2025-12-19",
-    "dodavatel": "Československá obchodná banka, a. s.",
-    "ico": "36854140",
-    "suma": 3000000.0,
-    "popis": "Zmluva o účelovom úvere č. 1090/25/08720",
-    "url": "https://www.crz.gov.sk/zmluva/11786244/"
    },
    {
     "datum": "2026-03-02",
@@ -285,6 +269,22 @@
     "suma": 2267958.65,
     "popis": "ZMLUVA O POSKYTNUTÍ NENÁVRATNÉHO FINANČNÉHO PRÍSPEVKU kód projektu: 401203I641",
     "url": "https://www.crz.gov.sk/zmluva/13229338/"
+   },
+   {
+    "datum": "2026-12-14",
+    "dodavatel": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky",
+    "ico": "50349287",
+    "suma": 2267958.65,
+    "popis": "ZMLUVA O POSKYTNUTÍ NENÁVRATNÉHO FINANČNÉHO PRÍSPEVKU kód projektu: 401203I641",
+    "url": "https://www.crz.gov.sk/zmluva/13233491/"
+   },
+   {
+    "datum": "2026-12-02",
+    "dodavatel": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky",
+    "ico": "50349287",
+    "suma": 1907662.37,
+    "popis": "ZMLUVA O POSKYTNUTÍ NENÁVRATNÉHO FINANČNÉHO PRÍSPEVKU kód projektu: 401202F927",
+    "url": "https://www.crz.gov.sk/zmluva/13170538/"
    }
   ],
   "dotacie_poskytnute": [
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-19T10:53:01+00:00"
+ "aktualizovane": "2026-12-20T10:56:15+00:00"
 }
