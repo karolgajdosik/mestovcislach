@@ -119,7 +119,7 @@ SCITANIE = {
 def scitanie() -> dict:
     vysl: dict[str, dict] = defaultdict(dict)
     for tema, (kocka, stlpec) in SCITANIE.items():
-        r = s.get(STATDATA.format(kocka), timeout=600)
+        r = s.get(STATDATA.format(kocka), timeout=(60, 600))
         r.raise_for_status()
         z = zipfile.ZipFile(io.BytesIO(r.content))
         riadky = [x for x in csv.DictReader(io.StringIO(z.read(z.namelist()[0]).decode("utf-8-sig", errors="replace"))) if x.get("e_year") == "2021"]

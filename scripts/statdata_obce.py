@@ -51,7 +51,7 @@ def riadky_obce(kocka: str, rokov: int | None = None, vyber: dict[str, list[str]
             filt[d["acronym"]] = ",".join(akr)
     url = (f"{B}/opendata/cube/dataset/{kocka}/rows/" + "~".join(f"{a},ASC,{filt.get(a, 'all')}" for a in rows)
            + f"/columns/{cas},ASC,{casy}/context/{ctx['acronym']},ASC,all")
-    r = s.get(url, params={"type": "CSV", "lang": "SK"}, timeout=900)
+    r = s.get(url, params={"type": "CSV", "lang": "SK"}, timeout=(60, 900))
     r.raise_for_status()
     c = r.content
     if c[:2] == b"PK":

@@ -246,7 +246,7 @@ NETRIEDENE = ("200301", "200307", "200303")  # zmesový, objemný, uličné smet
 
 
 def odpad() -> None:
-    r = s.get(ODPAD_URL, params={"type": "CSV", "lang": "SK"}, timeout=900)
+    r = s.get(ODPAD_URL, params={"type": "CSV", "lang": "SK"}, timeout=(60, 900))
     r.raise_for_status()
     c = r.content
     if c[:2] == b"PK":
