@@ -649,10 +649,10 @@
   ]
  },
  "zaujem_ss": {
-  "skol": 78,
-  "plan": 7184,
-  "zaujem1": 5957,
-  "zaujem12": 10392,
+  "skol": 76,
+  "plan": 7054,
+  "zaujem1": 6488,
+  "zaujem12": 11437,
   "zapisani": 0,
   "najzaujimavejsie": [
    {
@@ -660,50 +660,60 @@
     "adresa": "Záhradnícka 44",
     "mc": "Ružinov",
     "plan": 154,
-    "zaujem1": 280,
-    "zaujem12": 467,
+    "zaujem1": 314,
+    "zaujem12": 528,
     "zapisani": 0,
-    "zaujem_na_miesto": 1.82
+    "zaujem_na_miesto": 2.04
    },
    {
     "nazov": "Gymnázium",
     "adresa": "Bilíkova 24",
     "mc": "Dúbravka",
     "plan": 212,
-    "zaujem1": 278,
-    "zaujem12": 407,
+    "zaujem1": 297,
+    "zaujem12": 446,
     "zapisani": 0,
-    "zaujem_na_miesto": 1.31
+    "zaujem_na_miesto": 1.4
    },
    {
     "nazov": "Gymnázium",
     "adresa": "Metodova 2",
     "mc": "Ružinov",
     "plan": 213,
-    "zaujem1": 239,
-    "zaujem12": 459,
+    "zaujem1": 274,
+    "zaujem12": 532,
     "zapisani": 0,
-    "zaujem_na_miesto": 1.12
-   },
-   {
-    "nazov": "Gymnázium Ladislava Novomeského",
-    "adresa": "Tomášikova 2",
-    "mc": "Ružinov",
-    "plan": 122,
-    "zaujem1": 235,
-    "zaujem12": 444,
-    "zapisani": 0,
-    "zaujem_na_miesto": 1.93
+    "zaujem_na_miesto": 1.29
    },
    {
     "nazov": "Stredná priemyselná škola elektrotechnická",
     "adresa": "Hálova 16",
     "mc": "Petržalka",
     "plan": 150,
-    "zaujem1": 235,
-    "zaujem12": 421,
+    "zaujem1": 262,
+    "zaujem12": 462,
     "zapisani": 0,
-    "zaujem_na_miesto": 1.57
+    "zaujem_na_miesto": 1.75
+   },
+   {
+    "nazov": "Gymnázium Ladislava Novomeského",
+    "adresa": "Tomášikova 2",
+    "mc": "Ružinov",
+    "plan": 122,
+    "zaujem1": 256,
+    "zaujem12": 500,
+    "zapisani": 0,
+    "zaujem_na_miesto": 2.1
+   },
+   {
+    "nazov": "Gymnázium Jána Papánka",
+    "adresa": "Vazovova 6",
+    "mc": "Staré Mesto",
+    "plan": 150,
+    "zaujem1": 243,
+    "zaujem12": 437,
+    "zapisani": 0,
+    "zaujem_na_miesto": 1.62
    },
    {
     "nazov": "Stredná odborná škola beauty služieb",
@@ -716,96 +726,86 @@
     "zaujem_na_miesto": 0.97
    },
    {
-    "nazov": "Gymnázium Jána Papánka",
-    "adresa": "Vazovova 6",
-    "mc": "Staré Mesto",
-    "plan": 150,
-    "zaujem1": 214,
-    "zaujem12": 375,
-    "zapisani": 0,
-    "zaujem_na_miesto": 1.43
-   },
-   {
     "nazov": "Obchodná akadémia",
     "adresa": "Dudova 4",
     "mc": "Petržalka",
     "plan": 155,
-    "zaujem1": 206,
-    "zaujem12": 331,
+    "zaujem1": 211,
+    "zaujem12": 343,
     "zapisani": 0,
-    "zaujem_na_miesto": 1.33
-   },
-   {
-    "nazov": "Gymnázium",
-    "adresa": "Ladislava Sáru 1",
-    "mc": "Karlova Ves",
-    "plan": 126,
-    "zaujem1": 181,
-    "zaujem12": 362,
-    "zapisani": 0,
-    "zaujem_na_miesto": 1.44
+    "zaujem_na_miesto": 1.36
    },
    {
     "nazov": "Gymnázium Jura Hronca, ako organizačná zložka Spojenej školy",
     "adresa": "Novohradská 3",
     "mc": "Ružinov",
     "plan": 120,
-    "zaujem1": 173,
-    "zaujem12": 265,
+    "zaujem1": 202,
+    "zaujem12": 319,
     "zapisani": 0,
-    "zaujem_na_miesto": 1.44
+    "zaujem_na_miesto": 1.68
+   },
+   {
+    "nazov": "Gymnázium",
+    "adresa": "Ladislava Sáru 1",
+    "mc": "Karlova Ves",
+    "plan": 126,
+    "zaujem1": 201,
+    "zaujem12": 395,
+    "zapisani": 0,
+    "zaujem_na_miesto": 1.6
    },
    {
     "nazov": "Stredná odborná škola masmediálnych a informačných štúdií",
     "adresa": "Kadnárova 7",
     "mc": "Rača",
     "plan": 90,
-    "zaujem1": 172,
-    "zaujem12": 293,
+    "zaujem1": 197,
+    "zaujem12": 330,
     "zapisani": 0,
-    "zaujem_na_miesto": 1.91
-   },
-   {
-    "nazov": "Hotelová akadémia",
-    "adresa": "Mikovíniho 1",
-    "mc": "Nové Mesto",
-    "plan": 153,
-    "zaujem1": 166,
-    "zaujem12": 286,
-    "zapisani": 0,
-    "zaujem_na_miesto": 1.08
+    "zaujem_na_miesto": 2.19
    },
    {
     "nazov": "Stredná priemyselná škola elektrotechnická",
     "adresa": "Zochova 9",
     "mc": "Staré Mesto",
     "plan": 140,
-    "zaujem1": 164,
-    "zaujem12": 336,
+    "zaujem1": 182,
+    "zaujem12": 375,
     "zapisani": 0,
-    "zaujem_na_miesto": 1.17
+    "zaujem_na_miesto": 1.3
    },
    {
     "nazov": "Stredná zdravotnícka škola",
     "adresa": "Strečnianska 20",
     "mc": "Petržalka",
     "plan": 204,
-    "zaujem1": 160,
-    "zaujem12": 271,
+    "zaujem1": 174,
+    "zaujem12": 297,
     "zapisani": 0,
-    "zaujem_na_miesto": 0.78
+    "zaujem_na_miesto": 0.85
+   },
+   {
+    "nazov": "Hotelová akadémia",
+    "adresa": "Mikovíniho 1",
+    "mc": "Nové Mesto",
+    "plan": 153,
+    "zaujem1": 168,
+    "zaujem12": 306,
+    "zapisani": 0,
+    "zaujem_na_miesto": 1.1
    },
    {
     "nazov": "Gymnázium Matky Alexie",
     "adresa": "Jesenského 4/A",
     "mc": "Staré Mesto",
     "plan": 90,
-    "zaujem1": 132,
-    "zaujem12": 218,
+    "zaujem1": 143,
+    "zaujem12": 235,
     "zapisani": 0,
-    "zaujem_na_miesto": 1.47
+    "zaujem_na_miesto": 1.59
    }
   ]
  },
- "aktualizovane": "2026-12-19T22:14:40+00:00"
+ "aktualizovane": "2026-12-21T11:45:03+00:00"
 }
