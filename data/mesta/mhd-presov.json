@@ -5,14 +5,14 @@
  },
  "den": "2026-12-21",
  "platnost": [
-  "20261213",
-  "20261231"
+  "20261219",
+  "20270331"
  ],
  "spolu": {
-  "spojov": 1648,
-  "liniek": 54,
-  "zastavok": 264,
-  "odchodov": 25064,
+  "spojov": 1642,
+  "liniek": 53,
+  "zastavok": 265,
+  "odchodov": 25007,
   "trolejbusovych": 7
  },
  "hodiny": [
@@ -21,22 +21,22 @@
   57,
   103,
   298,
-  1725,
-  1994,
-  1988,
-  1333,
-  1282,
-  1247,
-  1245,
-  1271,
-  1784,
-  2040,
-  1930,
-  1766,
-  1488,
-  1312,
-  1202,
-  993,
+  1721,
+  1990,
+  1975,
+  1324,
+  1284,
+  1243,
+  1242,
+  1268,
+  1781,
+  2037,
+  1927,
+  1763,
+  1484,
+  1308,
+  1199,
+  991,
   682,
   652,
   145
@@ -44,325 +44,319 @@
  "linky": [
   {
    "linka": "1",
-   "nazov": "",
+   "nazov": "ŠEBASTOVÁ-SOLIVAR",
    "typ": "trolejbus",
    "spojov": 122
   },
   {
    "linka": "2",
-   "nazov": "",
+   "nazov": "BUDOVATEĽSKÁ-OBRANCOV MIERU",
    "typ": "trolejbus",
    "spojov": 65
   },
   {
    "linka": "4",
-   "nazov": "",
+   "nazov": "SÍDLISKO III-POD ŠALGOVIKOM",
    "typ": "trolejbus",
    "spojov": 112
   },
   {
    "linka": "5",
-   "nazov": "",
+   "nazov": "OBRANCOV MIERU-BAJKALSKÁ",
    "typ": "trolejbus",
    "spojov": 63
   },
   {
    "linka": "7",
-   "nazov": "",
+   "nazov": "BUDOVATEĽSKÁ-ŠIRPO",
    "typ": "trolejbus",
    "spojov": 47
   },
   {
    "linka": "8",
-   "nazov": "",
+   "nazov": "SÍDLISKO III-SIBÍRSKA",
    "typ": "trolejbus",
    "spojov": 114
   },
   {
    "linka": "10",
-   "nazov": "",
+   "nazov": "SIBÍRSKA-NEMOCNICA",
    "typ": "autobus",
    "spojov": 32
   },
   {
    "linka": "11",
-   "nazov": "",
+   "nazov": "NA RÚRKACH-SOLIVAR",
    "typ": "autobus",
    "spojov": 34
   },
   {
    "linka": "12",
-   "nazov": "",
+   "nazov": "SIBÍRSKA-DÚBRAVSKÁ",
    "typ": "autobus",
    "spojov": 29
   },
   {
    "linka": "13",
-   "nazov": "",
+   "nazov": "VEĽKÁ POŠTA - PODHRADÍK",
    "typ": "autobus",
    "spojov": 41
   },
   {
    "linka": "14",
-   "nazov": "",
+   "nazov": "ZÁBORSKÉ-KANAŠ",
    "typ": "autobus",
    "spojov": 52
   },
   {
    "linka": "15",
-   "nazov": "",
+   "nazov": "ZA KALVÁRIOU-NEMOCNICA",
    "typ": "autobus",
    "spojov": 34
   },
   {
    "linka": "17",
-   "nazov": "",
+   "nazov": "SÍDLISKO III-ŠIRPO",
    "typ": "autobus",
    "spojov": 6
   },
   {
    "linka": "18",
-   "nazov": "",
+   "nazov": "BZENOV-VEĽKÁ POŠTA",
    "typ": "autobus",
    "spojov": 36
   },
   {
    "linka": "19",
-   "nazov": "",
+   "nazov": "SOLIVAR-NEMOCNICA",
    "typ": "autobus",
    "spojov": 30
   },
   {
    "linka": "21",
-   "nazov": "",
+   "nazov": "FINTICE-TROJICA",
    "typ": "autobus",
    "spojov": 51
   },
   {
    "linka": "22",
-   "nazov": "",
+   "nazov": "ŠIDLOVEC-ŠALGOVÍK-TERIAKOVCE",
    "typ": "autobus",
    "spojov": 75
   },
   {
    "linka": "23",
-   "nazov": "",
+   "nazov": "MALÝ ŠARIŠ-TROJICA",
    "typ": "autobus",
    "spojov": 50
   },
   {
    "linka": "24",
-   "nazov": "",
+   "nazov": "HANISKA-KOLLÁROVA",
    "typ": "autobus",
    "spojov": 28
   },
   {
    "linka": "26",
-   "nazov": "",
+   "nazov": "VEĽKÁ POŠTA-SPINEA ZÁTURECKÁ",
    "typ": "autobus",
    "spojov": 14
   },
   {
    "linka": "27",
-   "nazov": "",
+   "nazov": "TERCHOVSKÁ-HVIEZDNA",
    "typ": "autobus",
-   "spojov": 37
+   "spojov": 32
   },
   {
    "linka": "28",
-   "nazov": "",
+   "nazov": "DELŇA-ĽUBOTICE",
    "typ": "autobus",
    "spojov": 54
   },
   {
    "linka": "29",
-   "nazov": "",
+   "nazov": "SÍDLISKO III-NEMOCNICA",
    "typ": "autobus",
    "spojov": 29
   },
   {
    "linka": "30",
-   "nazov": "",
+   "nazov": "STANICA-JIL-PC-STANICA",
    "typ": "autobus",
    "spojov": 11
   },
   {
    "linka": "32",
-   "nazov": "",
+   "nazov": "TROJICA-SIBÍRSKA",
    "typ": "autobus",
    "spojov": 63
   },
   {
    "linka": "33",
-   "nazov": "",
+   "nazov": "DELŇA-ŠIRPO",
    "typ": "autobus",
    "spojov": 15
   },
   {
    "linka": "34",
-   "nazov": "",
+   "nazov": "POD ŠALGOVIKOM-SÍDLISKO III",
    "typ": "autobus",
    "spojov": 27
   },
   {
    "linka": "35",
-   "nazov": "",
+   "nazov": "DELŇA-ŠIRPO",
    "typ": "autobus",
    "spojov": 2
   },
   {
    "linka": "36",
-   "nazov": "",
+   "nazov": "POD ŠALGOVIKOM-TROJICA",
    "typ": "autobus",
    "spojov": 25
   },
   {
    "linka": "37",
-   "nazov": "",
+   "nazov": "ŽEL.STANICA-ŠEBASTOVÁ",
    "typ": "autobus",
    "spojov": 3
   },
   {
    "linka": "38",
-   "nazov": "",
+   "nazov": "SÍDLISKO III-SIBÍRSKA",
    "typ": "trolejbus",
    "spojov": 112
   },
   {
    "linka": "39",
-   "nazov": "",
+   "nazov": "SÍDLISKO III-ŠVÁBSKA",
    "typ": "autobus",
    "spojov": 47
   },
   {
    "linka": "41",
-   "nazov": "",
+   "nazov": "SURDOK-VEĽKÁ POŠTA",
    "typ": "autobus",
    "spojov": 34
   },
   {
    "linka": "42",
-   "nazov": "",
+   "nazov": "VEĽKÁ POŠTA-BORKÚT",
    "typ": "autobus",
    "spojov": 14
   },
   {
    "linka": "43",
-   "nazov": "",
+   "nazov": "ST-KOLLÁROVA-NEMOCNICA-VP",
    "typ": "autobus",
    "spojov": 3
   },
   {
    "linka": "44",
-   "nazov": "",
+   "nazov": "VEĽKÁ POŠTA-DULOVA VES",
    "typ": "autobus",
    "spojov": 17
   },
   {
    "linka": "45",
-   "nazov": "",
+   "nazov": "VEĽKÝ ŠARIŠ-DELŇA",
    "typ": "autobus",
    "spojov": 55
   },
   {
    "linka": "46",
-   "nazov": "",
+   "nazov": "VEĽKÁ POŠTA-RUSKÁ NOVÁ VES",
    "typ": "autobus",
    "spojov": 28
   },
   {
    "linka": "A",
-   "nazov": "",
+   "nazov": "ZA KALVARIOU-OM-Vranovská",
    "typ": "autobus",
    "spojov": 1
   },
   {
    "linka": "C",
-   "nazov": "",
+   "nazov": "Karpatská-Záborské",
    "typ": "autobus",
    "spojov": 1
   },
   {
    "linka": "D",
-   "nazov": "",
+   "nazov": "Záborské-Pod Šalgovíkom",
    "typ": "autobus",
    "spojov": 1
   },
   {
    "linka": "E",
-   "nazov": "",
+   "nazov": "NJKolarčíka-Sib-Vaj-Lev-S3",
    "typ": "autobus",
    "spojov": 1
   },
   {
    "linka": "F",
-   "nazov": "",
+   "nazov": "Teriakovce-Solivarská-Pod Šalgovíkom",
    "typ": "autobus",
    "spojov": 1
   },
   {
    "linka": "H",
-   "nazov": "",
+   "nazov": "Potočná-ZŠ Ľubotice-Sibírska",
    "typ": "autobus",
    "spojov": 1
   },
   {
    "linka": "J",
-   "nazov": "",
+   "nazov": "Jur-ZŠ Ľubotice-Fintická",
    "typ": "autobus",
    "spojov": 2
   },
   {
    "linka": "K",
-   "nazov": "",
+   "nazov": "Pod Šalgovíkom-Okružná-Duklianska-DP",
    "typ": "autobus",
    "spojov": 1
   },
   {
    "linka": "M",
-   "nazov": "",
+   "nazov": "Haniska-Košická-Okružná-Poliklinika",
    "typ": "autobus",
    "spojov": 1
   },
   {
    "linka": "N1",
-   "nazov": "",
+   "nazov": "SÍDLISKO III-SOLIVAR-POD ŠALGOVÍKOM",
    "typ": "autobus",
    "spojov": 9
   },
   {
    "linka": "N2",
-   "nazov": "",
+   "nazov": "N.ŠEBASTOVÁ-SIBÍRSKA-SÍDLISKO III",
    "typ": "autobus",
    "spojov": 10
   },
   {
    "linka": "P",
-   "nazov": "",
-   "typ": "autobus",
-   "spojov": 1
-  },
-  {
-   "linka": "R",
-   "nazov": "",
+   "nazov": "Sibírska-LN-Solá-Šváby-Pod K-OM-ZŠ Prost",
    "typ": "autobus",
    "spojov": 1
   },
   {
    "linka": "S",
-   "nazov": "",
+   "nazov": "Veľký Šariš-Sídlisko III",
    "typ": "autobus",
    "spojov": 1
   },
   {
    "linka": "T",
-   "nazov": "",
+   "nazov": "VP-Solivarská-Šalgovík-Teriakovce",
    "typ": "autobus",
    "spojov": 2
   },
   {
    "linka": "V",
-   "nazov": "",
+   "nazov": "Solivar-Čergov-VD-Solivar",
    "typ": "autobus",
    "spojov": 3
   }
@@ -404,7 +398,7 @@
    "nazov": "Čierny most",
    "lat": 48.98976,
    "lon": 21.24677,
-   "odchody": 1052,
+   "odchody": 1051,
    "linky": [
     "1",
     "2",
@@ -432,7 +426,6 @@
     "M",
     "N1",
     "N2",
-    "R",
     "T"
    ]
   },
@@ -472,7 +465,7 @@
    "nazov": "Železničná stanica",
    "lat": 48.98364,
    "lon": 21.2499,
-   "odchody": 793,
+   "odchody": 792,
    "linky": [
     "1",
     "4",
@@ -485,7 +478,6 @@
     "26",
     "28",
     "30",
-    "34",
     "37",
     "38",
     "39",
@@ -496,7 +488,7 @@
     "M",
     "N1",
     "N2",
-    "R",
+    "P",
     "T"
    ]
   },
@@ -522,7 +514,7 @@
    "nazov": "Veľká pošta",
    "lat": 48.99153,
    "lon": 21.24534,
-   "odchody": 549,
+   "odchody": 548,
    "linky": [
     "1",
     "2",
@@ -971,6 +963,21 @@
    ]
   },
   {
+   "nazov": "Škultétyho",
+   "lat": 48.98653,
+   "lon": 21.24166,
+   "odchody": 231,
+   "linky": [
+    "5",
+    "27",
+    "34",
+    "38",
+    "43",
+    "N1",
+    "P"
+   ]
+  },
+  {
    "nazov": "Obrancov mieru",
    "lat": 48.99747,
    "lon": 21.22822,
@@ -1103,7 +1110,7 @@
    "nazov": "Nový Solivar  *",
    "lat": 48.97865,
    "lon": 21.25116,
-   "odchody": 202,
+   "odchody": 200,
    "linky": [
     "10",
     "14",
@@ -1111,26 +1118,12 @@
     "24",
     "26",
     "30",
-    "34",
     "37",
     "39",
     "42",
     "M",
     "N1",
-    "N2",
-    "R"
-   ]
-  },
-  {
-   "nazov": "Škultétyho",
-   "lat": 48.98653,
-   "lon": 21.24166,
-   "odchody": 196,
-   "linky": [
-    "5",
-    "34",
-    "38",
-    "N1"
+    "N2"
    ]
   },
   {
@@ -1169,7 +1162,8 @@
     "39",
     "M",
     "N1",
-    "N2"
+    "N2",
+    "P"
    ]
   },
   {
@@ -1184,36 +1178,6 @@
     "32",
     "35",
     "44"
-   ]
-  },
-  {
-   "nazov": "Pekárne  *",
-   "lat": 48.97912,
-   "lon": 21.24411,
-   "odchody": 187,
-   "linky": [
-    "2",
-    "7",
-    "27",
-    "30",
-    "34",
-    "42",
-    "43"
-   ]
-  },
-  {
-   "nazov": "Priemyselné centrum  *",
-   "lat": 48.98238,
-   "lon": 21.2435,
-   "odchody": 187,
-   "linky": [
-    "2",
-    "7",
-    "27",
-    "30",
-    "34",
-    "42",
-    "43"
    ]
   },
   {
@@ -1242,21 +1206,6 @@
     "A",
     "E",
     "N2"
-   ]
-  },
-  {
-   "nazov": "Štúrova  *",
-   "lat": 48.98574,
-   "lon": 21.24291,
-   "odchody": 174,
-   "linky": [
-    "2",
-    "7",
-    "27",
-    "30",
-    "34",
-    "42",
-    "43"
    ]
   },
   {
@@ -1330,6 +1279,32 @@
    ]
   },
   {
+   "nazov": "Priemyselné centrum  *",
+   "lat": 48.98238,
+   "lon": 21.2435,
+   "odchody": 154,
+   "linky": [
+    "2",
+    "7",
+    "30",
+    "34",
+    "42"
+   ]
+  },
+  {
+   "nazov": "Pekárne  *",
+   "lat": 48.97912,
+   "lon": 21.24411,
+   "odchody": 154,
+   "linky": [
+    "2",
+    "7",
+    "30",
+    "34",
+    "42"
+   ]
+  },
+  {
    "nazov": "Pod Šalgovíkom",
    "lat": 48.99345,
    "lon": 21.2754,
@@ -1346,6 +1321,19 @@
     "K",
     "N1",
     "T"
+   ]
+  },
+  {
+   "nazov": "Štúrova  *",
+   "lat": 48.98574,
+   "lon": 21.24291,
+   "odchody": 140,
+   "linky": [
+    "2",
+    "7",
+    "30",
+    "34",
+    "42"
    ]
   },
   {
@@ -1368,7 +1356,7 @@
   {
    "nazov": "Fakultná nemocnica",
    "lat": 48.99637,
-   "lon": 21.25259,
+   "lon": 21.25262,
    "odchody": 121,
    "linky": [
     "10",
@@ -1384,8 +1372,8 @@
   },
   {
    "nazov": "Detská nemocnica",
-   "lat": 48.99846,
-   "lon": 21.25093,
+   "lat": 48.99839,
+   "lon": 21.25096,
    "odchody": 118,
    "linky": [
     "10",
@@ -1454,19 +1442,6 @@
    ]
   },
   {
-   "nazov": "Budovateľská",
-   "lat": 48.97678,
-   "lon": 21.24446,
-   "odchody": 91,
-   "linky": [
-    "2",
-    "7",
-    "27",
-    "34",
-    "42"
-   ]
-  },
-  {
    "nazov": "Jelšová  *",
    "lat": 48.96268,
    "lon": 21.2586,
@@ -1527,8 +1502,7 @@
     "15",
     "19",
     "21",
-    "29",
-    "R"
+    "29"
    ]
   },
   {
@@ -1575,6 +1549,18 @@
     "13",
     "28",
     "J"
+   ]
+  },
+  {
+   "nazov": "Budovateľská",
+   "lat": 48.97678,
+   "lon": 21.24446,
+   "odchody": 76,
+   "linky": [
+    "2",
+    "7",
+    "34",
+    "42"
    ]
   },
   {
@@ -2109,19 +2095,6 @@
    ]
   },
   {
-   "nazov": "Zimný štadión  *",
-   "lat": 48.98767,
-   "lon": 21.22939,
-   "odchody": 40,
-   "linky": [
-    "15",
-    "43",
-    "A",
-    "P",
-    "R"
-   ]
-  },
-  {
    "nazov": "Ľubotice  *",
    "lat": 49.0117,
    "lon": 21.27357,
@@ -2172,6 +2145,18 @@
    ]
   },
   {
+   "nazov": "Zimný štadión  *",
+   "lat": 48.98767,
+   "lon": 21.22939,
+   "odchody": 39,
+   "linky": [
+    "15",
+    "43",
+    "A",
+    "P"
+   ]
+  },
+  {
    "nazov": "Šalgovík  *",
    "lat": 48.99649,
    "lon": 21.28754,
@@ -2179,18 +2164,6 @@
    "linky": [
     "22",
     "T"
-   ]
-  },
-  {
-   "nazov": "Pod Kamennou baňou  *",
-   "lat": 48.98349,
-   "lon": 21.2334,
-   "odchody": 36,
-   "linky": [
-    "27",
-    "43",
-    "P",
-    "R"
    ]
   },
   {
@@ -2310,6 +2283,28 @@
    ]
   },
   {
+   "nazov": "Mestská hala  *",
+   "lat": 48.98502,
+   "lon": 21.23759,
+   "odchody": 35,
+   "linky": [
+    "27",
+    "43",
+    "P"
+   ]
+  },
+  {
+   "nazov": "Pod Kamennou baňou  *",
+   "lat": 48.98349,
+   "lon": 21.2334,
+   "odchody": 35,
+   "linky": [
+    "27",
+    "43",
+    "P"
+   ]
+  },
+  {
    "nazov": "K Surdoku  *",
    "lat": 49.00865,
    "lon": 21.24822,
@@ -2410,17 +2405,6 @@
    ]
   },
   {
-   "nazov": "Šafárikova, cintorín  *",
-   "lat": 49.0043,
-   "lon": 21.2464,
-   "odchody": 32,
-   "linky": [
-    "12",
-    "27",
-    "43"
-   ]
-  },
-  {
    "nazov": "Sordok  *",
    "lat": 49.04432,
    "lon": 21.21657,
@@ -2481,12 +2465,24 @@
    ]
   },
   {
-   "nazov": "Súľovská  *",
-   "lat": 48.98846,
-   "lon": 21.22168,
+   "nazov": "Šafárikova, cintorín  *",
+   "lat": 49.0043,
+   "lon": 21.2464,
+   "odchody": 32,
+   "linky": [
+    "12",
+    "27",
+    "43"
+   ]
+  },
+  {
+   "nazov": "Rázcestie Kanaš  *",
+   "lat": 49.0434,
+   "lon": 21.21088,
    "odchody": 31,
    "linky": [
-    "27"
+    "14",
+    "45"
    ]
   },
   {
@@ -2499,13 +2495,12 @@
    ]
   },
   {
-   "nazov": "Rázcestie Kanaš  *",
-   "lat": 49.0434,
-   "lon": 21.21088,
+   "nazov": "Súľovská  *",
+   "lat": 48.98846,
+   "lon": 21.22168,
    "odchody": 31,
    "linky": [
-    "14",
-    "45"
+    "27"
    ]
   },
   {
@@ -2576,15 +2571,6 @@
    ]
   },
   {
-   "nazov": "Vodárenská  *",
-   "lat": 49.0024,
-   "lon": 21.24914,
-   "odchody": 30,
-   "linky": [
-    "27"
-   ]
-  },
-  {
    "nazov": "OcÚ Teriakovce  *",
    "lat": 48.9906,
    "lon": 21.3088,
@@ -2629,6 +2615,15 @@
    ]
   },
   {
+   "nazov": "Vodárenská  *",
+   "lat": 49.0024,
+   "lon": 21.24914,
+   "odchody": 30,
+   "linky": [
+    "27"
+   ]
+  },
+  {
    "nazov": "Rázc. Teriakovce  *",
    "lat": 48.99107,
    "lon": 21.30192,
@@ -2659,18 +2654,6 @@
    ]
   },
   {
-   "nazov": "Jilemnického  *",
-   "lat": 48.97631,
-   "lon": 21.24573,
-   "odchody": 29,
-   "linky": [
-    "30",
-    "34",
-    "42",
-    "R"
-   ]
-  },
-  {
    "nazov": "Vajanského  *",
    "lat": 49.00164,
    "lon": 21.24275,
@@ -2692,13 +2675,14 @@
    ]
   },
   {
-   "nazov": "Kúpeľná  *",
-   "lat": 48.99198,
-   "lon": 21.23721,
+   "nazov": "Jilemnického  *",
+   "lat": 48.97631,
+   "lon": 21.24573,
    "odchody": 28,
    "linky": [
-    "12",
-    "R"
+    "30",
+    "34",
+    "42"
    ]
   },
   {
@@ -2824,6 +2808,15 @@
    ]
   },
   {
+   "nazov": "Kúpeľná  *",
+   "lat": 48.99198,
+   "lon": 21.23721,
+   "odchody": 27,
+   "linky": [
+    "12"
+   ]
+  },
+  {
    "nazov": "Šebastovská  *",
    "lat": 49.01992,
    "lon": 21.27683,
@@ -2939,25 +2932,24 @@
    ]
   },
   {
-   "nazov": "Pod Kalváriou  *",
-   "lat": 48.99096,
-   "lon": 21.22968,
-   "odchody": 23,
-   "linky": [
-    "15",
-    "43",
-    "A",
-    "P",
-    "R"
-   ]
-  },
-  {
    "nazov": "Kamenná  *",
    "lat": 48.99648,
    "lon": 21.28469,
    "odchody": 23,
    "linky": [
     "22"
+   ]
+  },
+  {
+   "nazov": "Pod Kalváriou  *",
+   "lat": 48.99096,
+   "lon": 21.22968,
+   "odchody": 22,
+   "linky": [
+    "15",
+    "43",
+    "A",
+    "P"
    ]
   },
   {
@@ -3037,15 +3029,6 @@
    ]
   },
   {
-   "nazov": "Terchovská",
-   "lat": 48.98869,
-   "lon": 21.21565,
-   "odchody": 16,
-   "linky": [
-    "27"
-   ]
-  },
-  {
    "nazov": "Suvorovova  *",
    "lat": 48.97633,
    "lon": 21.26604,
@@ -3092,24 +3075,12 @@
    ]
   },
   {
-   "nazov": "Hviezdna",
-   "lat": 49.00252,
-   "lon": 21.25233,
-   "odchody": 15,
+   "nazov": "Terchovská",
+   "lat": 48.98869,
+   "lon": 21.21565,
+   "odchody": 16,
    "linky": [
     "27"
-   ]
-  },
-  {
-   "nazov": "Ostrovček  *",
-   "lat": 48.99367,
-   "lon": 21.23031,
-   "odchody": 15,
-   "linky": [
-    "15",
-    "A",
-    "P",
-    "R"
    ]
   },
   {
@@ -3135,13 +3106,60 @@
    ]
   },
   {
+   "nazov": "Hviezdna",
+   "lat": 49.00252,
+   "lon": 21.25233,
+   "odchody": 15,
+   "linky": [
+    "27"
+   ]
+  },
+  {
+   "nazov": "Ostrovček  *",
+   "lat": 48.99367,
+   "lon": 21.23031,
+   "odchody": 14,
+   "linky": [
+    "15",
+    "A",
+    "P"
+   ]
+  },
+  {
+   "nazov": "Plzenská *",
+   "lat": 48.9912,
+   "lon": 21.2487,
+   "odchody": 14,
+   "linky": [
+    "36"
+   ]
+  },
+  {
+   "nazov": "Haniska",
+   "lat": 48.95329,
+   "lon": 21.24123,
+   "odchody": 14,
+   "linky": [
+    "24",
+    "M"
+   ]
+  },
+  {
    "nazov": "Malá stanica *",
    "lat": 48.99502,
    "lon": 21.23365,
-   "odchody": 15,
+   "odchody": 14,
    "linky": [
-    "12",
-    "R"
+    "12"
+   ]
+  },
+  {
+   "nazov": "Ruská Nová Ves",
+   "lat": 48.97811,
+   "lon": 21.33347,
+   "odchody": 14,
+   "linky": [
+    "46"
    ]
   },
   {
@@ -3169,34 +3187,6 @@
    "odchody": 14,
    "linky": [
     "42"
-   ]
-  },
-  {
-   "nazov": "Plzenská *",
-   "lat": 48.9912,
-   "lon": 21.2487,
-   "odchody": 14,
-   "linky": [
-    "36"
-   ]
-  },
-  {
-   "nazov": "Haniska",
-   "lat": 48.95329,
-   "lon": 21.24123,
-   "odchody": 14,
-   "linky": [
-    "24",
-    "M"
-   ]
-  },
-  {
-   "nazov": "Ruská Nová Ves",
-   "lat": 48.97811,
-   "lon": 21.33347,
-   "odchody": 14,
-   "linky": [
-    "46"
    ]
   },
   {
@@ -3544,5 +3534,5 @@
    ]
   }
  ],
- "aktualizovane": "2026-12-19T22:23:00+00:00"
+ "aktualizovane": "2026-12-21T11:23:09+00:00"
 }
