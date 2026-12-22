@@ -6,7 +6,7 @@
   "url": "https://data.bratislava.sk/datasets/dec22cd06721435d81161b9067556c3a",
   "upravene": "2026-05-07"
  },
- "pocet_spolu": 12297,
+ "pocet_spolu": 12334,
  "po_rokoch": {
   "2022": {
    "pocet": 1395,
@@ -25,12 +25,12 @@
    "suma": 272587537.89
   },
   "2026": {
-   "pocet": 2684,
-   "suma": 450564429.89
+   "pocet": 2721,
+   "suma": 456396809.89
   }
  },
  "posledny_rok": {
-  "od": "2025-12-21",
+  "od": "2025-12-22",
   "suma_bez_ico": 38766.45,
   "dodavatelia": [
    {
@@ -68,6 +68,12 @@
     "nazov": "STRABAG s.r.o.",
     "pocet": 9,
     "suma": 8141482.64
+   },
+   {
+    "ico": "00492736",
+    "nazov": "Dopravný podnik Bratislava, akciová spoločnosť",
+    "pocet": 7,
+    "suma": 5825840.0
    },
    {
     "ico": "36740519",
@@ -116,12 +122,6 @@
     "nazov": "Bratislavský samosprávny kraj",
     "pocet": 6,
     "suma": 1778922.09
-   },
-   {
-    "ico": "31617913",
-    "nazov": "H B H , a.s.",
-    "pocet": 1,
-    "suma": 1621088.91
    }
   ],
   "najvacsie": [
@@ -216,6 +216,15 @@
     "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZBR2600116"
    },
    {
+    "datum": "2026-12-21",
+    "dodavatel": "Dopravný podnik Bratislava, akciová spoločnosť",
+    "ico": "00492736",
+    "predmet": "ZMLUVA O POSKYTNUTÍ FINANČNÝCH PROSTRIEDKOV ZO ŠTÁTNEHO ROZPOČTU pre DPB, a.s.",
+    "suma": 3495504.0,
+    "dodatok": false,
+    "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGDG2600307"
+   },
+   {
     "datum": "2026-01-14",
     "dodavatel": "SAROUTE s.r.o.",
     "ico": "31606458",
@@ -223,6 +232,15 @@
     "suma": 3318016.02,
     "dodatok": false,
     "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZBR2500394"
+   },
+   {
+    "datum": "2026-12-21",
+    "dodavatel": "Dopravný podnik Bratislava, akciová spoločnosť",
+    "ico": "00492736",
+    "predmet": "ZMLUVA O POSKYTNUTÍ FINANČNÝCH PROSTRIEDKOV ZO ŠTÁTNEHO ROZPOČTU pre DPB",
+    "suma": 2330336.0,
+    "dodatok": false,
+    "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGDG2600308"
    },
    {
     "datum": "2026-11-26",
@@ -286,26 +304,8 @@
     "suma": 977415.0,
     "dodatok": false,
     "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZD2600034"
-   },
-   {
-    "datum": "2026-05-04",
-    "dodavatel": "Hydrograss-company, s.r.o.",
-    "ico": "50968874",
-    "predmet": "Zmluva o odbornej a komplexnej starostlivosti o plochy zelene na Dúbravsko - Karloveskej radiále",
-    "suma": 969663.71,
-    "dodatok": false,
-    "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZBR2600067"
-   },
-   {
-    "datum": "2026-09-22",
-    "dodavatel": "CITY STONE DESIGN s.r.o.",
-    "ico": "47978929",
-    "predmet": "RD MAGZBR2600207 - Výroba a dodávka bratislavskej dlažby",
-    "suma": 884985.0,
-    "dodatok": false,
-    "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZBR2600207"
    }
   ]
  },
- "aktualizovane": "2026-12-21T09:25:32+00:00"
+ "aktualizovane": "2026-12-22T09:23:51+00:00"
 }
