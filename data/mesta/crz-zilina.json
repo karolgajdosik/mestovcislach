@@ -2,15 +2,15 @@
  "mesto": "zilina",
  "ico": "00321796",
  "od": "2022-01-01",
- "do": "2026-12-20",
+ "do": "2026-12-21",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 8672,
-  "skryte_fyzicke_osoby": 3910,
+  "zaznamov": 8687,
+  "skryte_fyzicke_osoby": 3914,
   "roky": {
    "2022": {
     "pocet": 1084,
@@ -37,10 +37,10 @@
     "fo_suma": 5442968
    },
    "2026": {
-    "pocet": 1978,
-    "suma": 148423982,
-    "fo_pocet": 1010,
-    "fo_suma": 4802202
+    "pocet": 1993,
+    "suma": 149329301,
+    "fo_pocet": 1014,
+    "fo_suma": 4820652
    }
   },
   "dodavatelia_posledne_3_roky": [
@@ -71,7 +71,7 @@
    {
     "ico": "31320155",
     "nazov": "Všeobecná úverová banka, a.s.",
-    "pocet": 7,
+    "pocet": 8,
     "suma": 13870000
    },
    {
@@ -111,6 +111,12 @@
     "suma": 3292415
    },
    {
+    "ico": "50131711",
+    "nazov": "G&E Trading, a.s.",
+    "pocet": 5,
+    "suma": 3014199
+   },
+   {
     "ico": "31612989",
     "nazov": "CORA GEO, s. r. o.",
     "pocet": 4,
@@ -133,12 +139,6 @@
     "nazov": "Ministerstvo životného prostredia SR",
     "pocet": 2,
     "suma": 2343449
-   },
-   {
-    "ico": "50131711",
-    "nazov": "G&E Trading, a.s.",
-    "pocet": 4,
-    "suma": 2283277
    },
    {
     "ico": "36373869",
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-21T13:15:24+00:00"
+ "aktualizovane": "2026-12-22T12:50:02+00:00"
 }

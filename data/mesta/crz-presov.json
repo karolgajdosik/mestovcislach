@@ -2,15 +2,15 @@
  "mesto": "presov",
  "ico": "00327646",
  "od": "2022-01-01",
- "do": "2026-12-20",
+ "do": "2026-12-21",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 6378,
-  "skryte_fyzicke_osoby": 1605,
+  "zaznamov": 6394,
+  "skryte_fyzicke_osoby": 1609,
   "roky": {
    "2022": {
     "pocet": 1140,
@@ -37,18 +37,18 @@
     "fo_suma": 8470220
    },
    "2026": {
-    "pocet": 1226,
-    "suma": 80401720,
-    "fo_pocet": 331,
-    "fo_suma": 1906619
+    "pocet": 1242,
+    "suma": 82952598,
+    "fo_pocet": 335,
+    "fo_suma": 1915956
    }
   },
   "dodavatelia_posledne_3_roky": [
    {
     "ico": "50349287",
     "nazov": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky",
-    "pocet": 81,
-    "suma": 62000653
+    "pocet": 82,
+    "suma": 63206111
    },
    {
     "ico": "36205214",
@@ -143,8 +143,8 @@
    {
     "ico": "00164381",
     "nazov": "Ministerstvo školstva, výskumu, vývoja a mládeže Slovenskej republiky",
-    "pocet": 5,
-    "suma": 3268945
+    "pocet": 6,
+    "suma": 3278945
    },
    {
     "ico": "36469149",
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-21T13:15:24+00:00"
+ "aktualizovane": "2026-12-22T12:50:02+00:00"
 }

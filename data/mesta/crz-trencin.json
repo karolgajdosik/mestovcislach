@@ -2,15 +2,15 @@
  "mesto": "trencin",
  "ico": "00312037",
  "od": "2022-01-01",
- "do": "2026-12-20",
+ "do": "2026-12-21",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 12812,
-  "skryte_fyzicke_osoby": 7045,
+  "zaznamov": 12818,
+  "skryte_fyzicke_osoby": 7046,
   "roky": {
    "2022": {
     "pocet": 1819,
@@ -37,9 +37,9 @@
     "fo_suma": 9669829
    },
    "2026": {
-    "pocet": 2553,
-    "suma": 109191085,
-    "fo_pocet": 1287,
+    "pocet": 2559,
+    "suma": 109240269,
+    "fo_pocet": 1288,
     "fo_suma": 2622128
    }
   },
@@ -83,8 +83,8 @@
    {
     "ico": "54345987",
     "nazov": "Kreatívny inštitút Trenčín,n.o. Anglická verzia názvu je: Creative Institute Trenčín, n.o.",
-    "pocet": 283,
-    "suma": 7524246
+    "pocet": 285,
+    "suma": 7524546
    },
    {
     "ico": "30796491",
@@ -107,8 +107,8 @@
    {
     "ico": "31651402",
     "nazov": "COLAS Slovakia, a.s.",
-    "pocet": 42,
-    "suma": 4881333
+    "pocet": 43,
+    "suma": 4930217
    },
    {
     "ico": "34115901",
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-21T13:15:24+00:00"
+ "aktualizovane": "2026-12-22T12:50:02+00:00"
 }

@@ -5,11 +5,11 @@
   "licencia": "verejné údaje podľa zákona č. 211/2000 Z. z."
  },
  "od": "2022-01-01",
- "do": "2026-12-20",
+ "do": "2026-12-21",
  "mestske_casti": {
   "Devín": {
-   "zmluv": 563,
-   "suma": 1751153,
+   "zmluv": 564,
+   "suma": 1751453,
    "roky": {
     "2022": [
      63,
@@ -28,13 +28,13 @@
      598785
     ],
     "2026": [
-     97,
-     129907
+     98,
+     130207
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 361,
-    "suma": 139655
+    "zmluv": 362,
+    "suma": 139955
    },
    "najvacsi_partneri": [
     {
@@ -416,8 +416,8 @@
    ]
   },
   "Dúbravka": {
-   "zmluv": 2590,
-   "suma": 45687078,
+   "zmluv": 2605,
+   "suma": 45691523,
    "roky": {
     "2022": [
      443,
@@ -436,13 +436,13 @@
      9938981
     ],
     "2026": [
-     491,
-     16159675
+     506,
+     16164120
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 1088,
-    "suma": 3390192
+    "zmluv": 1096,
+    "suma": 3393062
    },
    "najvacsi_partneri": [
     {
@@ -620,8 +620,8 @@
    ]
   },
   "Hlavné mesto": {
-   "zmluv": 15145,
-   "suma": 2737307845,
+   "zmluv": 15193,
+   "suma": 2747642857,
    "roky": {
     "2022": [
      2618,
@@ -640,13 +640,13 @@
      334776233
     ],
     "2026": [
-     2987,
-     648012529
+     3035,
+     658347541
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 6620,
-    "suma": 79544584
+    "zmluv": 6643,
+    "suma": 79588256
    },
    "najvacsi_partneri": [
     {
@@ -656,16 +656,16 @@
      "suma": 473991183
     },
     {
+     "nazov": "Dopravný podnik Bratislava, akciová spoločnosť",
+     "ico": "00492736",
+     "zmluv": 103,
+     "suma": 160079089
+    },
+    {
      "nazov": "Odvoz a likvidácia odpadu a.s. v skratke: OLO a.s.",
      "ico": "00681300",
      "zmluv": 41,
      "suma": 159871667
-    },
-    {
-     "nazov": "Dopravný podnik Bratislava, akciová spoločnosť",
-     "ico": "00492736",
-     "zmluv": 101,
-     "suma": 154253249
     },
     {
      "nazov": "Československá obchodná banka, a.s.",
@@ -1028,8 +1028,8 @@
    ]
   },
   "Karlova Ves": {
-   "zmluv": 2548,
-   "suma": 73316426,
+   "zmluv": 2550,
+   "suma": 76189724,
    "roky": {
     "2022": [
      564,
@@ -1048,8 +1048,8 @@
      8212235
     ],
     "2026": [
-     437,
-     23368436
+     439,
+     26241734
     ]
    },
    "fyzicke_osoby": {
@@ -1076,6 +1076,12 @@
      "suma": 5964283
     },
     {
+     "nazov": "EURO-ŠTUKONZ a. s.",
+     "ico": "35972297",
+     "zmluv": 3,
+     "suma": 5199300
+    },
+    {
      "nazov": "VÚB, a.s.",
      "ico": "31320155",
      "zmluv": 7,
@@ -1088,16 +1094,16 @@
      "suma": 3809121
     },
     {
-     "nazov": "EURO-ŠTUKONZ a. s.",
-     "ico": "35972297",
-     "zmluv": 2,
-     "suma": 3454499
-    },
-    {
      "nazov": "BORMED, s.r.o.",
      "ico": "44366655",
      "zmluv": 2,
      "suma": 2880000
+    },
+    {
+     "nazov": "ESCO Integra, s.r.o.",
+     "ico": "35796944",
+     "zmluv": 4,
+     "suma": 2308456
     },
     {
      "nazov": "Pittel + Brausewetter s.r.o.",
@@ -1140,12 +1146,6 @@
      "ico": "30847435",
      "zmluv": 15,
      "suma": 1260085
-    },
-    {
-     "nazov": "ESCO Integra, s.r.o.",
-     "ico": "35796944",
-     "zmluv": 3,
-     "suma": 1179960
     }
    ],
    "najvacsie_zmluvy": [
@@ -1190,6 +1190,14 @@
      "s": 1862100.0
     },
     {
+     "id": "13264939",
+     "d": "2026-12-15",
+     "p": "EURO-ŠTUKONZ a. s.",
+     "ico": "35972297",
+     "pr": "Obnova budovy ZŠ Karloveská 61 z hľadiska zníženia energetickej náročnosti prevádzky školy.",
+     "s": 1744801.32
+    },
+    {
      "id": "12974211",
      "d": "2026-10-22",
      "p": "EURO-ŠTUKONZ a. s.",
@@ -1220,14 +1228,6 @@
      "ico": "",
      "pr": "Dodatok č.1 k Zmluve o poskytnutí NFP na realizáciu projektu Obnova budovy ZŠ Karloveská 61 z hľadiska zníženia energetickej náročnosti prevádzky",
      "s": 1609345.76
-    },
-    {
-     "id": "6431986",
-     "d": "2022-05-10",
-     "p": "BORMED, s.r.o.",
-     "ico": "44366655",
-     "pr": "Nájomná zmluva",
-     "s": 1440000.0
     }
    ]
   },
@@ -1436,8 +1436,8 @@
    ]
   },
   "Nové Mesto": {
-   "zmluv": 1821,
-   "suma": 123424929,
+   "zmluv": 1825,
+   "suma": 123432179,
    "roky": {
     "2022": [
      277,
@@ -1456,12 +1456,12 @@
      10986412
     ],
     "2026": [
-     513,
-     22278902
+     517,
+     22286152
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 635,
+    "zmluv": 636,
     "suma": 5317927
    },
    "najvacsi_partneri": [
@@ -1640,8 +1640,8 @@
    ]
   },
   "Petržalka": {
-   "zmluv": 5250,
-   "suma": 217322777,
+   "zmluv": 5260,
+   "suma": 217367731,
    "roky": {
     "2022": [
      753,
@@ -1660,13 +1660,13 @@
      66104103
     ],
     "2026": [
-     1039,
-     61479855
+     1049,
+     61524809
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 2572,
-    "suma": 7492100
+    "zmluv": 2578,
+    "suma": 7492638
    },
    "najvacsi_partneri": [
     {
@@ -2048,8 +2048,8 @@
    ]
   },
   "Rača": {
-   "zmluv": 3295,
-   "suma": 54699045,
+   "zmluv": 3300,
+   "suma": 54897577,
    "roky": {
     "2022": [
      568,
@@ -2068,8 +2068,8 @@
      11753305
     ],
     "2026": [
-     739,
-     10179266
+     744,
+     10377798
     ]
    },
    "fyzicke_osoby": {
@@ -2138,16 +2138,16 @@
      "suma": 804241
     },
     {
+     "nazov": "BBAU s.r.o.",
+     "ico": "51085097",
+     "zmluv": 5,
+     "suma": 742320
+    },
+    {
      "nazov": "AA PLUS SLOVAKIA, s.r.o",
      "ico": "43848435",
      "zmluv": 8,
      "suma": 732393
-    },
-    {
-     "nazov": "BBAU s.r.o.",
-     "ico": "51085097",
-     "zmluv": 4,
-     "suma": 684983
     },
     {
      "nazov": "CORA GEO, s.r.o.",
@@ -2252,7 +2252,7 @@
    ]
   },
   "Rusovce": {
-   "zmluv": 900,
+   "zmluv": 901,
    "suma": 35789660,
    "roky": {
     "2022": [
@@ -2272,7 +2272,7 @@
      4654019
     ],
     "2026": [
-     171,
+     172,
      2458201
     ]
    },
@@ -2456,8 +2456,8 @@
    ]
   },
   "Ružinov": {
-   "zmluv": 2751,
-   "suma": 180985056,
+   "zmluv": 2766,
+   "suma": 181025155,
    "roky": {
     "2022": [
      334,
@@ -2476,13 +2476,13 @@
      27813497
     ],
     "2026": [
-     545,
-     74453519
+     560,
+     74493618
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 1535,
-    "suma": 2912461
+    "zmluv": 1541,
+    "suma": 2912561
    },
    "najvacsi_partneri": [
     {
@@ -2660,7 +2660,7 @@
    ]
   },
   "Staré Mesto": {
-   "zmluv": 2593,
+   "zmluv": 2595,
    "suma": 117982236,
    "roky": {
     "2022": [
@@ -2680,7 +2680,7 @@
      20943521
     ],
     "2026": [
-     611,
+     613,
      37851253
     ]
    },
@@ -2864,8 +2864,8 @@
    ]
   },
   "Vajnory": {
-   "zmluv": 694,
-   "suma": 24274604,
+   "zmluv": 698,
+   "suma": 24285490,
    "roky": {
     "2022": [
      115,
@@ -2884,8 +2884,8 @@
      2552282
     ],
     "2026": [
-     178,
-     4203550
+     182,
+     4214435
     ]
    },
    "fyzicke_osoby": {
@@ -3068,7 +3068,7 @@
    ]
   },
   "Vrakuňa": {
-   "zmluv": 1138,
+   "zmluv": 1143,
    "suma": 27048706,
    "roky": {
     "2022": [
@@ -3088,12 +3088,12 @@
      6223199
     ],
     "2026": [
-     181,
+     186,
      5661767
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 465,
+    "zmluv": 467,
     "suma": 616622
    },
    "najvacsi_partneri": [
@@ -3476,8 +3476,8 @@
    ]
   },
   "Čunovo": {
-   "zmluv": 296,
-   "suma": 3510829,
+   "zmluv": 298,
+   "suma": 3511494,
    "roky": {
     "2022": [
      52,
@@ -3496,13 +3496,13 @@
      374844
     ],
     "2026": [
-     42,
-     1930699
+     44,
+     1931364
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 136,
-    "suma": 213367
+    "zmluv": 138,
+    "suma": 214032
    },
    "najvacsi_partneri": [
     {
@@ -5004,5 +5004,5 @@
    }
   }
  },
- "aktualizovane": "2026-12-21T13:15:23+00:00"
+ "aktualizovane": "2026-12-22T12:50:00+00:00"
 }

@@ -2,15 +2,15 @@
  "mesto": "nitra",
  "ico": "00308307",
  "od": "2022-01-01",
- "do": "2026-12-20",
+ "do": "2026-12-21",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 15606,
-  "skryte_fyzicke_osoby": 10194,
+  "zaznamov": 15614,
+  "skryte_fyzicke_osoby": 10198,
   "roky": {
    "2022": {
     "pocet": 2416,
@@ -37,10 +37,10 @@
     "fo_suma": 4260935
    },
    "2026": {
-    "pocet": 3877,
-    "suma": 55946609,
-    "fo_pocet": 2787,
-    "fo_suma": 4362288
+    "pocet": 3885,
+    "suma": 56435177,
+    "fo_pocet": 2791,
+    "fo_suma": 4629397
    }
   },
   "dodavatelia_posledne_3_roky": [
@@ -53,8 +53,8 @@
    {
     "ico": "47240768",
     "nazov": "BAUMANN Nitra s. r. o.",
-    "pocet": 30,
-    "suma": 8669066
+    "pocet": 31,
+    "suma": 8749625
    },
    {
     "ico": "00681156",
@@ -293,12 +293,12 @@
     "suma": 1373066
    },
    {
-    "nazov": "Telovýchovná jednota AC Nitra",
-    "suma": 470738
+    "nazov": "Futbalový klub Nitra",
+    "suma": 593083
    },
    {
-    "nazov": "Futbalový klub Nitra",
-    "suma": 452483
+    "nazov": "Telovýchovná jednota AC Nitra",
+    "suma": 470738
    },
    {
     "nazov": "Službyt Nitra, s.r.o",
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-21T13:15:24+00:00"
+ "aktualizovane": "2026-12-22T12:50:02+00:00"
 }
