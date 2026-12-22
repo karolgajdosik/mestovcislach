@@ -4,7 +4,7 @@
    "organizacia": "Magistrát",
    "typ": "faktúry",
    "zdroj": "https://data.bratislava.sk/datasets/7f719a610a7b401fac526b15d0682534",
-   "zaznamov": 152329,
+   "zaznamov": 152448,
    "vynechane_bez_ico": 500,
    "roky": {
     "2005": {
@@ -88,8 +88,8 @@
      "suma": 152797993
     },
     "2026": {
-     "pocet": 10557,
-     "suma": 142047658
+     "pocet": 10676,
+     "suma": 142645326
     }
    },
    "dodavatelia_posledne_3_roky": [
@@ -150,8 +150,8 @@
     {
      "ico": "35850370",
      "nazov": "Bratislavská vodárenská spoločnosť, a.s.",
-     "pocet": 2700,
-     "suma": 9389570
+     "pocet": 2702,
+     "suma": 9389750
     },
     {
      "ico": "35943301",
@@ -204,8 +204,8 @@
     {
      "ico": "51806576",
      "nazov": "RETAN, s. r. o.",
-     "pocet": 1743,
-     "suma": 2944915
+     "pocet": 1785,
+     "suma": 3038787
     },
     {
      "ico": "31651518",
@@ -338,14 +338,14 @@
     "2023": 19,
     "2024": 20.0,
     "2025": 21.0,
-    "2026": 21.0
+    "2026": 21
    }
   },
   {
    "organizacia": "Magistrát",
    "typ": "objednávky",
    "zdroj": "https://data.bratislava.sk/datasets/e3a9501c0fb64dbf9ff6de81847e3b9a",
-   "zaznamov": 66349,
+   "zaznamov": 66375,
    "vynechane_bez_ico": 657,
    "roky": {
     "2011": {
@@ -409,8 +409,8 @@
      "suma": 48507149
     },
     "2026": {
-     "pocet": 4841,
-     "suma": 61332693
+     "pocet": 4867,
+     "suma": 61427421
     }
    },
    "dodavatelia_posledne_3_roky": [
@@ -465,8 +465,8 @@
     {
      "ico": "51806576",
      "nazov": "RETAN, s. r. o.",
-     "pocet": 1869,
-     "suma": 3866555
+     "pocet": 1882,
+     "suma": 3943655
     },
     {
      "ico": "44547234",
@@ -483,8 +483,8 @@
     {
      "ico": "45917833",
      "nazov": "A.I.I. Technické služby s. r. o.",
-     "pocet": 130,
-     "suma": 1872632
+     "pocet": 131,
+     "suma": 1873001
     },
     {
      "ico": "44101937",
@@ -2019,5 +2019,5 @@
  "chyby": [
   "Marianum zmluvy: Marianum zmluvy: žiadne použiteľné riadky"
  ],
- "aktualizovane": "2026-12-19T22:15:42+00:00"
+ "aktualizovane": "2026-12-22T11:51:08+00:00"
 }

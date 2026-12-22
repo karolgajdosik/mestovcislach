@@ -1163,7 +1163,7 @@
   {
    "typ": "zmluvy",
    "zdroj": "https://opendata.kosice.sk/datasets/6b66219049674794b462b90512081220",
-   "zaznamov": 47497,
+   "zaznamov": 47508,
    "skryte_fyzicke_osoby": 7251,
    "roky": {
     "2010": {
@@ -1841,7 +1841,7 @@
   {
    "typ": "objednávky",
    "zdroj": "https://opendata.kosice.sk/datasets/06d4cb2866c54b43bb1997f7edf86f4d",
-   "zaznamov": 24594,
+   "zaznamov": 24597,
    "skryte_fyzicke_osoby": 5258,
    "roky": {
     "2011": {
@@ -1935,8 +1935,8 @@
      "fo_suma": 532883
     },
     "2026": {
-     "pocet": 1956,
-     "suma": 12656427,
+     "pocet": 1959,
+     "suma": 12731001,
      "fo_pocet": 258,
      "fo_suma": 470389
     }
@@ -1950,8 +1950,8 @@
     },
     {
      "ico": "44518684",
-     "pocet": 477,
-     "suma": 7296505,
+     "pocet": 478,
+     "suma": 7368659,
      "nazov": "Bytový podnik mesta Košice, s.r.o."
     },
     {
@@ -2172,5 +2172,5 @@
    ]
   }
  ],
- "aktualizovane": "2026-12-19T22:19:18+00:00"
+ "aktualizovane": "2026-12-22T11:57:16+00:00"
 }

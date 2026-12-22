@@ -2380,7 +2380,7 @@
    "id": "aba12fd2cbac4843bc7406151bc66106",
    "nazov": "Cestovné poriadky MHD vo formáte GTFS",
    "kategoria": "Doprava a komunikácie",
-   "upravene": 1797656436000,
+   "upravene": 1797915634000,
    "riadkov": null,
    "stav": "na_webe",
    "kde": "/bratislava/doprava",
@@ -2587,27 +2587,27 @@
    "nazov": "Počet prechádzajúcich chodcov podľa sčítačov za hodinu",
    "kategoria": "Doprava a komunikácie",
    "upravene": 1796818774000,
-   "riadkov": 885847,
+   "riadkov": 887503,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (885847 riadkov) – vyžaduje osobitné spracovanie."
+   "dovod": "Príliš veľký na všeobecný import (887503 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "a31e2011f8f84af2941eaec4a9b1a98f",
    "nazov": "Počet prejazdov cyklistov podľa sčítačov za hodinu",
    "kategoria": "Doprava a komunikácie",
    "upravene": 1796818604000,
-   "riadkov": 885847,
+   "riadkov": 887503,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (885847 riadkov) – vyžaduje osobitné spracovanie."
+   "dovod": "Príliš veľký na všeobecný import (887503 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "083eee637f50442c8eab2776591be209",
    "nazov": "Počet prejazdov vozidiel podľa sčítačov za hodinu",
    "kategoria": "Doprava a komunikácie",
    "upravene": 1796818711000,
-   "riadkov": 515482,
+   "riadkov": 516850,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (515482 riadkov) – vyžaduje osobitné spracovanie."
+   "dovod": "Príliš veľký na všeobecný import (516850 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "34a7ec013dcd4ba4a1bd6f7051e13a78",
@@ -4009,7 +4009,7 @@
    "nazov": "Faktúry Magistrátu hlavného mesta SR Bratislava od roku 2011",
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778151953000,
-   "riadkov": 152329,
+   "riadkov": 152448,
    "stav": "osobitne",
    "kde": "/bratislava/financie#faktury",
    "pozn": "Faktúry magistrátu"
@@ -4188,7 +4188,7 @@
    "nazov": "Objednávky Magistrátu hlavného mesta SR Bratislava od roku 2011",
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778151897000,
-   "riadkov": 66349,
+   "riadkov": 66375,
    "stav": "osobitne",
    "kde": "/bratislava/financie#faktury",
    "pozn": "Objednávky magistrátu"
@@ -4815,7 +4815,7 @@
    "nazov": "Zmluvy Magistrátu hlavného mesta SR Bratislava zverejnené od júla 2022",
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778151852000,
-   "riadkov": 13676,
+   "riadkov": 13720,
    "stav": "na_webe",
    "kde": "/bratislava/financie",
    "pozn": "Zmluvy magistrátu"
@@ -6834,5 +6834,5 @@
    "stlpcov": 7
   }
  ],
- "aktualizovane": "2026-12-19T22:14:36+00:00"
+ "aktualizovane": "2026-12-22T11:49:05+00:00"
 }
