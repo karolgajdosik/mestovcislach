@@ -1,5 +1,5 @@
 {
- "aktualizovane": "2026-11-30T16:06:09",
+ "aktualizovane": "2026-12-22T12:26:41",
  "obyvatelia": {
   "roky": {
    "1993": 86679,
@@ -790,7 +790,7 @@
   }
  },
  "praca": {
-  "obdobie": "2026-10",
+  "obdobie": "2026-11",
   "mesacne": {
    "2026-08": {
     "Nitra": {
@@ -841,6 +841,23 @@
      "uoz": 168736.0,
      "disp": 143564.0,
      "pdu": 3.99
+    }
+   },
+   "2026-11": {
+    "Nitra": {
+     "uoz": 1276.0,
+     "disp": 1147.0,
+     "pdu": 2.29
+    },
+    "Nitriansky kraj": {
+     "uoz": 15757.0,
+     "disp": 13888.0,
+     "pdu": 3.16
+    },
+    "Slovenská republika": {
+     "uoz": 168769.0,
+     "disp": 143248.0,
+     "pdu": 3.98
     }
    }
   }
