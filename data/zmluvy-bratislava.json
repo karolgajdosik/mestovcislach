@@ -6,7 +6,7 @@
   "url": "https://data.bratislava.sk/datasets/dec22cd06721435d81161b9067556c3a",
   "upravene": "2026-05-07"
  },
- "pocet_spolu": 12334,
+ "pocet_spolu": 12348,
  "po_rokoch": {
   "2022": {
    "pocet": 1395,
@@ -25,12 +25,12 @@
    "suma": 272587537.89
   },
   "2026": {
-   "pocet": 2721,
-   "suma": 456396809.89
+   "pocet": 2735,
+   "suma": 458649877.6
   }
  },
  "posledny_rok": {
-  "od": "2025-12-22",
+  "od": "2025-12-23",
   "suma_bez_ico": 38766.45,
   "dodavatelia": [
    {
@@ -82,6 +82,12 @@
     "suma": 5338751.38
    },
    {
+    "ico": "50614339",
+    "nazov": "ALDESA CONSTRUCCIONES POLSKA SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ, organizačná zložka",
+    "pocet": 8,
+    "suma": 5253277.23
+   },
+   {
     "ico": "45917833",
     "nazov": "A.I.I. Technické služby s. r. o.",
     "pocet": 1,
@@ -92,12 +98,6 @@
     "nazov": "XENEX, s.r.o.",
     "pocet": 1,
     "suma": 3920010.0
-   },
-   {
-    "ico": "50614339",
-    "nazov": "ALDESA CONSTRUCCIONES POLSKA SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ, organizačná zložka",
-    "pocet": 7,
-    "suma": 3778386.82
    },
    {
     "ico": "31606458",
@@ -279,6 +279,15 @@
     "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZBR2600113"
    },
    {
+    "datum": "2026-12-23",
+    "dodavatel": "ALDESA CONSTRUCCIONES POLSKA SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ, organizačná zložka",
+    "ico": "50614339",
+    "predmet": "Dodatok č.42 k ZoD NSMHD2-práce naviac",
+    "suma": 1474890.41,
+    "dodatok": false,
+    "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZD2600200"
+   },
+   {
     "datum": "2026-02-16",
     "dodavatel": "EUROVIA SK, a.s.",
     "ico": "31651518",
@@ -295,17 +304,8 @@
     "suma": 1055181.15,
     "dodatok": false,
     "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZBR2600121"
-   },
-   {
-    "datum": "2026-05-20",
-    "dodavatel": "Športový klub IAMES Bratislava",
-    "ico": "00688967",
-    "predmet": "Dodatok č. 2 k RD MAGZBR2500097-Oprava zvarov na Moste SNP M177",
-    "suma": 977415.0,
-    "dodatok": false,
-    "odkaz": "https://zverejnovanie.bratislava.sk/bratislava/zmluvy/MAGZD2600034"
    }
   ]
  },
- "aktualizovane": "2026-12-22T09:23:51+00:00"
+ "aktualizovane": "2026-12-23T09:02:30+00:00"
 }
