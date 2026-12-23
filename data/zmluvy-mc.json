@@ -5,11 +5,11 @@
   "licencia": "verejné údaje podľa zákona č. 211/2000 Z. z."
  },
  "od": "2022-01-01",
- "do": "2026-12-21",
+ "do": "2026-12-22",
  "mestske_casti": {
   "Devín": {
-   "zmluv": 564,
-   "suma": 1751453,
+   "zmluv": 567,
+   "suma": 1751621,
    "roky": {
     "2022": [
      63,
@@ -28,8 +28,8 @@
      598785
     ],
     "2026": [
-     98,
-     130207
+     101,
+     130375
     ]
    },
    "fyzicke_osoby": {
@@ -212,8 +212,8 @@
    ]
   },
   "Devínska Nová Ves": {
-   "zmluv": 1470,
-   "suma": 65414823,
+   "zmluv": 1472,
+   "suma": 65555842,
    "roky": {
     "2022": [
      250,
@@ -232,8 +232,8 @@
      19516095
     ],
     "2026": [
-     274,
-     7314036
+     276,
+     7455055
     ]
    },
    "fyzicke_osoby": {
@@ -416,8 +416,8 @@
    ]
   },
   "Dúbravka": {
-   "zmluv": 2605,
-   "suma": 45691523,
+   "zmluv": 2615,
+   "suma": 45694114,
    "roky": {
     "2022": [
      443,
@@ -436,13 +436,13 @@
      9938981
     ],
     "2026": [
-     506,
-     16164120
+     516,
+     16166711
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 1096,
-    "suma": 3393062
+    "zmluv": 1106,
+    "suma": 3395654
    },
    "najvacsi_partneri": [
     {
@@ -620,8 +620,8 @@
    ]
   },
   "Hlavné mesto": {
-   "zmluv": 15193,
-   "suma": 2747642857,
+   "zmluv": 15201,
+   "suma": 2753693680,
    "roky": {
     "2022": [
      2618,
@@ -640,8 +640,8 @@
      334776233
     ],
     "2026": [
-     3035,
-     658347541
+     3043,
+     664398365
     ]
    },
    "fyzicke_osoby": {
@@ -658,8 +658,8 @@
     {
      "nazov": "Dopravný podnik Bratislava, akciová spoločnosť",
      "ico": "00492736",
-     "zmluv": 103,
-     "suma": 160079089
+     "zmluv": 106,
+     "suma": 165904929
     },
     {
      "nazov": "Odvoz a likvidácia odpadu a.s. v skratke: OLO a.s.",
@@ -1028,8 +1028,8 @@
    ]
   },
   "Karlova Ves": {
-   "zmluv": 2550,
-   "suma": 76189724,
+   "zmluv": 2551,
+   "suma": 76196296,
    "roky": {
     "2022": [
      564,
@@ -1048,8 +1048,8 @@
      8212235
     ],
     "2026": [
-     439,
-     26241734
+     440,
+     26248306
     ]
    },
    "fyzicke_osoby": {
@@ -1436,8 +1436,8 @@
    ]
   },
   "Nové Mesto": {
-   "zmluv": 1825,
-   "suma": 123432179,
+   "zmluv": 1827,
+   "suma": 123512392,
    "roky": {
     "2022": [
      277,
@@ -1456,8 +1456,8 @@
      10986412
     ],
     "2026": [
-     517,
-     22286152
+     519,
+     22366366
     ]
    },
    "fyzicke_osoby": {
@@ -1640,8 +1640,8 @@
    ]
   },
   "Petržalka": {
-   "zmluv": 5260,
-   "suma": 217367731,
+   "zmluv": 5278,
+   "suma": 218327083,
    "roky": {
     "2022": [
      753,
@@ -1660,13 +1660,13 @@
      66104103
     ],
     "2026": [
-     1049,
-     61524809
+     1067,
+     62484162
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 2578,
-    "suma": 7492638
+    "zmluv": 2590,
+    "suma": 7493063
    },
    "najvacsi_partneri": [
     {
@@ -1748,16 +1748,16 @@
      "suma": 4856371
     },
     {
+     "nazov": "BeMiCon s.r.o.",
+     "ico": "50522272",
+     "zmluv": 7,
+     "suma": 4236203
+    },
+    {
      "nazov": "MIPE Invest, s.r.o.",
      "ico": "36837075",
      "zmluv": 2,
      "suma": 3617205
-    },
-    {
-     "nazov": "BeMiCon s.r.o.",
-     "ico": "50522272",
-     "zmluv": 6,
-     "suma": 3453240
     }
    ],
    "najvacsie_zmluvy": [
@@ -2456,8 +2456,8 @@
    ]
   },
   "Ružinov": {
-   "zmluv": 2766,
-   "suma": 181025155,
+   "zmluv": 2774,
+   "suma": 181353878,
    "roky": {
     "2022": [
      334,
@@ -2476,12 +2476,12 @@
      27813497
     ],
     "2026": [
-     560,
-     74493618
+     568,
+     74822341
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 1541,
+    "zmluv": 1543,
     "suma": 2912561
    },
    "najvacsi_partneri": [
@@ -2660,8 +2660,8 @@
    ]
   },
   "Staré Mesto": {
-   "zmluv": 2595,
-   "suma": 117982236,
+   "zmluv": 2607,
+   "suma": 118009471,
    "roky": {
     "2022": [
      459,
@@ -2680,13 +2680,13 @@
      20943521
     ],
     "2026": [
-     613,
-     37851253
+     625,
+     37878488
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 1137,
-    "suma": 10390480
+    "zmluv": 1143,
+    "suma": 10414634
    },
    "najvacsi_partneri": [
     {
@@ -2708,9 +2708,9 @@
      "suma": 7320000
     },
     {
-     "nazov": "VÚB,a.s.",
+     "nazov": "Všeobecná úverová banka, a.s.",
      "ico": "31320155",
-     "zmluv": 44,
+     "zmluv": 45,
      "suma": 6600010
     },
     {
@@ -2722,8 +2722,8 @@
     {
      "nazov": "Hlavné mesto Slovenskej republiky Bratislava",
      "ico": "00603481",
-     "zmluv": 72,
-     "suma": 4648556
+     "zmluv": 74,
+     "suma": 4648907
     },
     {
      "nazov": "ROKO gips, s.r.o.",
@@ -2864,8 +2864,8 @@
    ]
   },
   "Vajnory": {
-   "zmluv": 698,
-   "suma": 24285490,
+   "zmluv": 700,
+   "suma": 24285672,
    "roky": {
     "2022": [
      115,
@@ -2884,13 +2884,13 @@
      2552282
     ],
     "2026": [
-     182,
-     4214435
+     184,
+     4214617
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 230,
-    "suma": 147246
+    "zmluv": 231,
+    "suma": 147428
    },
    "najvacsi_partneri": [
     {
@@ -3068,8 +3068,8 @@
    ]
   },
   "Vrakuňa": {
-   "zmluv": 1143,
-   "suma": 27048706,
+   "zmluv": 1148,
+   "suma": 27074030,
    "roky": {
     "2022": [
      153,
@@ -3088,13 +3088,13 @@
      6223199
     ],
     "2026": [
-     186,
-     5661767
+     191,
+     5687091
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 467,
-    "suma": 616622
+    "zmluv": 469,
+    "suma": 619093
    },
    "najvacsi_partneri": [
     {
@@ -3272,8 +3272,8 @@
    ]
   },
   "Záhorská Bystrica": {
-   "zmluv": 892,
-   "suma": 17955368,
+   "zmluv": 893,
+   "suma": 17958584,
    "roky": {
     "2022": [
      143,
@@ -3292,8 +3292,8 @@
      5900080
     ],
     "2026": [
-     182,
-     6432301
+     183,
+     6435517
     ]
    },
    "fyzicke_osoby": {
@@ -3476,7 +3476,7 @@
    ]
   },
   "Čunovo": {
-   "zmluv": 298,
+   "zmluv": 299,
    "suma": 3511494,
    "roky": {
     "2022": [
@@ -3496,12 +3496,12 @@
      374844
     ],
     "2026": [
-     44,
+     45,
      1931364
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 138,
+    "zmluv": 139,
     "suma": 214032
    },
    "najvacsi_partneri": [
@@ -4242,8 +4242,8 @@
     ]
    },
    "prijate": {
-    "zmluv": 17,
-    "suma": 637882,
+    "zmluv": 18,
+    "suma": 680814,
     "poskytovatelia": [
      {
       "nazov": "Environmentálny fond",
@@ -4254,12 +4254,12 @@
       "suma": 170000
      },
      {
-      "nazov": "Nadácia BVS",
-      "suma": 20200
+      "nazov": "Ministerstvo školstva, výskumu, vývoja a mládeže Slovenskej republiky",
+      "suma": 61072
      },
      {
-      "nazov": "Ministerstvo školstva, výskumu, vývoja a mládeže Slovenskej republiky",
-      "suma": 18140
+      "nazov": "Nadácia BVS",
+      "suma": 20200
      },
      {
       "nazov": "Nadácia Cvernovka",
@@ -4648,8 +4648,8 @@
     ]
    },
    "prijate": {
-    "zmluv": 28,
-    "suma": 1114148,
+    "zmluv": 30,
+    "suma": 1314148,
     "poskytovatelia": [
      {
       "nazov": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky",
@@ -4658,6 +4658,10 @@
      {
       "nazov": "Hlavné mesto SR Bratislava",
       "suma": 203538
+     },
+     {
+      "nazov": "Ministerstvo školstva, výskumu, vývoja a mládeže Slovenskej republiky",
+      "suma": 200000
      },
      {
       "nazov": "Ministerstvo financií SR",
@@ -4678,10 +4682,6 @@
      {
       "nazov": "Bratislavský samosprávny kraj",
       "suma": 10208
-     },
-     {
-      "nazov": "Úrad vlády SR",
-      "suma": 10000
      }
     ]
    }
@@ -5004,5 +5004,5 @@
    }
   }
  },
- "aktualizovane": "2026-12-22T12:50:00+00:00"
+ "aktualizovane": "2026-12-23T12:29:12+00:00"
 }

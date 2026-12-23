@@ -2,15 +2,15 @@
  "mesto": "trnava",
  "ico": "00313114",
  "od": "2022-01-01",
- "do": "2026-12-21",
+ "do": "2026-12-22",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 4760,
-  "skryte_fyzicke_osoby": 1434,
+  "zaznamov": 4767,
+  "skryte_fyzicke_osoby": 1435,
   "roky": {
    "2022": {
     "pocet": 720,
@@ -37,10 +37,10 @@
     "fo_suma": 3426023
    },
    "2026": {
-    "pocet": 994,
-    "suma": 75760002,
-    "fo_pocet": 297,
-    "fo_suma": 5254570
+    "pocet": 1001,
+    "suma": 75874002,
+    "fo_pocet": 298,
+    "fo_suma": 5256570
    }
   },
   "dodavatelia_posledne_3_roky": [
@@ -82,8 +82,8 @@
    },
    {
     "ico": "45887675",
-    "nazov": "Mestské stavby Trnava s. r. o.",
-    "pocet": 9,
+    "nazov": "Mestské stavby Trnava s.r.o.",
+    "pocet": 11,
     "suma": 10000000
    },
    {
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-22T12:50:02+00:00"
+ "aktualizovane": "2026-12-23T12:29:14+00:00"
 }
