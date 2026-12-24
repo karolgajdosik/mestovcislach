@@ -2,15 +2,15 @@
  "mesto": "trencin",
  "ico": "00312037",
  "od": "2022-01-01",
- "do": "2026-12-22",
+ "do": "2026-12-23",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 12829,
-  "skryte_fyzicke_osoby": 7052,
+  "zaznamov": 12838,
+  "skryte_fyzicke_osoby": 7059,
   "roky": {
    "2022": {
     "pocet": 1819,
@@ -37,10 +37,10 @@
     "fo_suma": 9669829
    },
    "2026": {
-    "pocet": 2570,
-    "suma": 109259462,
-    "fo_pocet": 1294,
-    "fo_suma": 2634128
+    "pocet": 2579,
+    "suma": 109447561,
+    "fo_pocet": 1301,
+    "fo_suma": 2634269
    }
   },
   "dodavatelia_posledne_3_roky": [
@@ -125,8 +125,8 @@
    {
     "ico": "31322000",
     "nazov": "DOPRAVOPROJEKT, a.s.",
-    "pocet": 1,
-    "suma": 3182072
+    "pocet": 2,
+    "suma": 3370029
    },
    {
     "ico": "36460141",
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-23T12:29:14+00:00"
+ "aktualizovane": "2026-12-24T12:37:23+00:00"
 }

@@ -2,15 +2,15 @@
  "mesto": "presov",
  "ico": "00327646",
  "od": "2022-01-01",
- "do": "2026-12-22",
+ "do": "2026-12-23",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 6419,
-  "skryte_fyzicke_osoby": 1618,
+  "zaznamov": 6436,
+  "skryte_fyzicke_osoby": 1622,
   "roky": {
    "2022": {
     "pocet": 1140,
@@ -37,10 +37,10 @@
     "fo_suma": 8470220
    },
    "2026": {
-    "pocet": 1267,
-    "suma": 85405173,
-    "fo_pocet": 344,
-    "fo_suma": 2052831
+    "pocet": 1284,
+    "suma": 87678261,
+    "fo_pocet": 348,
+    "fo_suma": 3412358
    }
   },
   "dodavatelia_posledne_3_roky": [
@@ -89,8 +89,8 @@
    {
     "ico": "55472672",
     "nazov": "Mestský podnik služieb Prešov, s. r. o.",
-    "pocet": 56,
-    "suma": 10852567
+    "pocet": 57,
+    "suma": 11002623
    },
    {
     "ico": "00155764",
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-23T12:29:14+00:00"
+ "aktualizovane": "2026-12-24T12:37:23+00:00"
 }
