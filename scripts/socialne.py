@@ -29,12 +29,13 @@ class Web:
     nazov: str  # presný názov stránky na Facebooku
     adresa: str
     priecinok: Path
+    id: str  # rovnaké ako v Riadiacom centre
 
 
 WEBY = [
-    Web("Mesto v číslach", "mestovcislach.sk", KOREN / "socialne" / "prispevky"),
-    Web("doplatkyliekov.sk", "doplatkyliekov.sk", KOREN / "socialne" / "prispevky-doplatky"),
-    Web("Faktická poznámka", "faktickapoznamka.sk", KOREN / "socialne" / "prispevky-fakticka"),
+    Web("Mesto v číslach", "mestovcislach.sk", KOREN / "socialne" / "prispevky", "mesto"),
+    Web("doplatkyliekov.sk", "doplatkyliekov.sk", KOREN / "socialne" / "prispevky-doplatky", "doplatky"),
+    Web("Faktická poznámka", "faktickapoznamka.sk", KOREN / "socialne" / "prispevky-fakticka", "fakticka"),
 ]
 
 
