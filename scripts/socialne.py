@@ -1,7 +1,7 @@
 """Zverejňovanie schválených príspevkov na Facebook a Instagram (popis: socialne/README.md).
 
 python scripts/socialne.py kontrola   – overí kľúč, stránku a účet na Instagrame, nič nezverejní
-python scripts/socialne.py zverejni   – zverejní najviac jeden schválený príspevok na web, ktorého dátum už nastal
+python scripts/socialne.py zverejni   – zverejní na web najviac jeden schválený príspevok a jeden príbeh, ktorým už nastal dátum
 Prostredie: META_TOKEN, FB_STRANKA_ID (nepovinné, len Mesto v číslach; inak sa stránka nájde podľa názvu), GITHUB_REPOSITORY
 """
 from __future__ import annotations
@@ -12,7 +12,7 @@ import os
 import subprocess
 import sys
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -30,6 +30,11 @@ class Web:
     adresa: str
     priecinok: Path
     id: str  # rovnaké ako v Riadiacom centre
+    subor: str = "prispevok.json"
+
+    @property
+    def pribeh(self) -> bool:
+        return self.subor == "pribeh.json"
 
 
 WEBY = [
@@ -37,6 +42,8 @@ WEBY = [
     Web("doplatkyliekov.sk", "doplatkyliekov.sk", KOREN / "socialne" / "prispevky-doplatky", "doplatky"),
     Web("Faktická poznámka", "faktickapoznamka.sk", KOREN / "socialne" / "prispevky-fakticka", "fakticka"),
 ]
+# Príbehy majú vlastné priečinky (pribehy, pribehy-doplatky, pribehy-fakticka), inak sa schvaľujú a zverejňujú rovnako.
+PRIBEHY = [replace(w, priecinok=w.priecinok.with_name(w.priecinok.name.replace("prispevky", "pribehy")), subor="pribeh.json") for w in WEBY]
 
 
 class Chyba(Exception):
@@ -99,7 +106,27 @@ def na_instagram(u: dict, p: dict, obrazky: list[str]) -> str:
     return volaj("POST", f"{u['ig']}/media_publish", u["token"], creation_id=seria)["id"]
 
 
+def pribeh_na_facebook(u: dict, p: dict, obrazky: list[str]) -> list[str]:
+    foto = [volaj("POST", f"{u['fb']}/photos", u["token"], url=o, published="false")["id"] for o in obrazky]
+    return [str(volaj("POST", f"{u['fb']}/photo_stories", u["token"], photo_id=f)["post_id"]) for f in foto]
+
+
+def pribeh_na_instagram(u: dict, p: dict, obrazky: list[str]) -> list[str]:
+    casti = [volaj("POST", f"{u['ig']}/media", u["token"], image_url=o, media_type="STORIES")["id"] for o in obrazky]
+    for c in casti:  # najprv musia byť pripravené všetky, aby nevyšla otázka bez odpovede
+        pockaj(u, c)
+    return [volaj("POST", f"{u['ig']}/media_publish", u["token"], creation_id=c)["id"] for c in casti]
+
+
 SIETE = {"fb": na_facebook, "ig": na_instagram}
+SIETE_PRIBEHY = {"fb": pribeh_na_facebook, "ig": pribeh_na_instagram}
+
+
+def aktivne_pribehy(u: dict) -> None:
+    """Vypíše príbehy, ktoré sú práve vonku (po 24 hodinách zmiznú)."""
+    for siet, polia, odkaz in (("fb", "post_id,status,url", "url"), ("ig", "id,permalink", "permalink")):
+        data = [x for x in volaj("GET", f"{u[siet]}/stories", u["token"], fields=polia).get("data", []) if x.get("status", "PUBLISHED").upper() == "PUBLISHED"]
+        print(f"{siet} príbehy vonku: {len(data)}", *(x.get(odkaz) for x in data))
 
 
 def odkazy(u: dict, p: dict) -> None:
@@ -112,7 +139,7 @@ def odkazy(u: dict, p: dict) -> None:
 
 
 def nacitaj(w: Web) -> list[dict]:
-    return [json.loads(f.read_text(encoding="utf-8")) for f in sorted(w.priecinok.glob("*/prispevok.json"))]
+    return [json.loads(f.read_text(encoding="utf-8")) for f in sorted(w.priecinok.glob(f"*/{w.subor}"))]
 
 
 def vyber(vsetky: list[dict], dnes: dt.date) -> dict | None:
@@ -130,7 +157,7 @@ def git(*a: str) -> str:
 
 
 def uloz(w: Web, p: dict, popis: str) -> None:
-    f = w.priecinok / p["id"] / "prispevok.json"
+    f = w.priecinok / p["id"] / w.subor
     f.write_text(json.dumps(p, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     git("add", str(f))
     git("commit", "-q", "-m", f"Sociálne siete: {p['id']} – {popis}")
@@ -144,9 +171,9 @@ def uloz(w: Web, p: dict, popis: str) -> None:
     raise Chyba("Stav príspevku sa nepodarilo uložiť do repozitára")
 
 
-def zverejni(u: dict, p: dict, obrazky: list[str], ulozit) -> list[str]:
+def zverejni(u: dict, p: dict, obrazky: list[str], ulozit, siete: dict | None = None) -> list[str]:
     chyby = []
-    for siet, fn in SIETE.items():
+    for siet, fn in (siete or SIETE).items():
         if p[siet]:
             continue
         p[siet] = PREBIEHA
@@ -166,13 +193,17 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
     """Jeden web; vráti, či prebehol bez chyby."""
     if rezim == "kontrola":
         u = ucty(token, w, stranka)
+        if w.pribeh:
+            if u["ig"]:
+                aktivne_pribehy(u)
+            return bool(u["ig"])
         print(f"Stránka: {u['nazov']} | Instagram: {u['ig_meno'] or 'NEPREPOJENÝ'}")
         for p in nacitaj(w):
             odkazy(u, p)
         return bool(u["ig"])
     p = vyber(nacitaj(w), dt.datetime.now(ZoneInfo("Europe/Bratislava")).date())
     if not p:
-        print(f"{w.nazov}: dnes nie je čo zverejniť.")
+        print(f"{w.nazov}{', príbehy' if w.pribeh else ''}: dnes nie je čo zverejniť.")
         return True
     u = ucty(token, w, stranka)
     if not u["ig"]:
@@ -180,7 +211,8 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
     # Presný commit: obrázky sú presne tie, ktoré boli schválené.
     cesta = (w.priecinok / p["id"]).relative_to(KOREN).as_posix()
     zaklad = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{git('rev-parse', 'HEAD')}/{cesta}"
-    chyby = zverejni(u, p, [f"{zaklad}/{i + 1}.jpg" for i in range(len(p["popisy"]))], lambda q, popis: uloz(w, q, popis))
+    pocet = p["obrazkov"] if w.pribeh else len(p["popisy"])
+    chyby = zverejni(u, p, [f"{zaklad}/{i + 1}.jpg" for i in range(pocet)], lambda q, popis: uloz(w, q, popis), SIETE_PRIBEHY if w.pribeh else SIETE)
     for c in chyby:
         print(f"::error::{w.nazov}: {c}")
     return not chyby
@@ -193,10 +225,10 @@ def main() -> int:
         print("::notice::META_TOKEN nie je nastavený, nič sa nerobí.")
         return 1 if rezim == "kontrola" else 0
     ok = True
-    for i, w in enumerate(WEBY):
+    for w in WEBY + PRIBEHY:
         try:
-            ok &= spusti(w, rezim, token, stranka if i == 0 else "")
-        except Chyba as e:  # chyba jedného webu nezastaví druhý
+            ok &= spusti(w, rezim, token, stranka if w.id == "mesto" else "")
+        except Chyba as e:  # chyba jedného webu ani príbehu nezastaví ostatné
             print(f"::error::{w.nazov}: {e}")
             ok = False
     return 0 if ok else 1
