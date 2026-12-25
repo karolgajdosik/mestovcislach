@@ -20,10 +20,21 @@ const citaj = (...p: string[]) => {
 export const slugify = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 let _z: ObecZoznam[] | null = null;
-export const zoznam = (): ObecZoznam[] => (_z ??= citaj('data', 'obce', 'zoznam.json')?.obce ?? []);
+/** Roky počtu obyvateľov, ktoré už má historia.json (ŠÚ SR om7101rr), ale krajské súbory ešte nie – aby bol posledný rok všade rovnaký. */
+const novsieRoky = (kod: string, od: string): [string, number][] => {
+  const h = historiaInfo(), rad = h?.obce?.[kod] as (number | null)[] | undefined;
+  return rad ? (h.roky as string[]).map((r, i) => [r, rad[i]] as [string, number]).filter(([r, v]) => r > od && v != null) : [];
+};
+export const zoznam = (): ObecZoznam[] => (_z ??= (citaj('data', 'obce', 'zoznam.json')?.obce ?? []).map((o: ObecZoznam) => {
+  const n = o.obyvatelia != null ? novsieRoky(o.kod, '').pop() : undefined;
+  return n ? { ...o, obyvatelia: n[1] } : o;
+}));
 const _k = new Map<string, Obec[]>();
 export const obceKraja = (ks: string): Obec[] => {
-  if (!_k.has(ks)) _k.set(ks, citaj('data', 'obce', `${ks}.json`)?.obce ?? []);
+  if (!_k.has(ks)) _k.set(ks, (citaj('data', 'obce', `${ks}.json`)?.obce ?? []).map((o: Obec) => {
+    const od = posledne(o.obyvatelia)?.[0];
+    return od ? { ...o, obyvatelia: { ...o.obyvatelia, ...Object.fromEntries(novsieRoky(o.kod, od)) } } : o;
+  }));
   return _k.get(ks)!;
 };
 let _m: any;
