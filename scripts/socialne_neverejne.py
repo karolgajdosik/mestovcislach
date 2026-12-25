@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -94,6 +95,28 @@ def web(u: dict, von: dict, reels: list[dict], vonku: dict, pribehy: list[dict],
         if any(zive.values()):
             cisla[f"pribeh-{p['id']}"] = {k: pribeh(u, k, i, chyby) for k, i in zive.items() if i}
     return {"prispevky": cisla, "ucet": stranka(u, teraz, chyby), "chyby": sorted(set(chyby))}
+
+
+def odbery() -> int | None:
+    """Súčet odberov e-mailom v Brevo, len počet; kto odoberá, sa nečíta. Bez kľúča alebo pri výpadku None, nie nula."""
+    kluc = os.environ.get("BREVO_API_KEY", "").strip()
+    if not kluc:
+        return None
+    import requests
+    spolu, od = 0, 0
+    try:
+        while True:
+            r = requests.get("https://api.brevo.com/v3/contacts/lists", headers={"api-key": kluc, "accept": "application/json"}, params={"limit": 50, "offset": od}, timeout=30)
+            r.raise_for_status()
+            d = r.json()
+            zoznamy = d.get("lists") or []
+            spolu += sum(z.get("uniqueSubscribers", z.get("totalSubscribers", 0)) for z in zoznamy if z["name"].startswith("Upozornenia – "))
+            od += len(zoznamy)
+            if not zoznamy or od >= d.get("count", 0):
+                return spolu
+    except (requests.RequestException, ValueError, KeyError) as e:
+        print(f"::warning::Počet odberov sa nepodarilo prečítať: {type(e).__name__}")
+        return None
 
 
 def uloz(data: dict, ciel: Path) -> None:

@@ -51,6 +51,23 @@ class Cisla(unittest.TestCase):
         self.assertFalse([c for c, _ in volania if c.startswith("1_6")])
 
 
+class Odbery(unittest.TestCase):
+    def odpoved(self, d):
+        return mock.Mock(json=lambda: d, raise_for_status=lambda: None)
+
+    def test_spocita_vsetky_strany_a_len_nase_zoznamy(self):
+        z = [{"name": "Upozornenia – Nitra", "uniqueSubscribers": 3}, {"name": "Iné", "uniqueSubscribers": 90}]
+        with mock.patch.dict("os.environ", {"BREVO_API_KEY": "k"}), mock.patch("requests.get", side_effect=[self.odpoved({"count": 3, "lists": z}), self.odpoved({"count": 3, "lists": z[:1]})]):
+            self.assertEqual(n.odbery(), 6)
+
+    def test_bez_kluca_alebo_pri_vypadku_nie_je_nula(self):
+        import requests
+        with mock.patch.dict("os.environ", {"BREVO_API_KEY": ""}):
+            self.assertIsNone(n.odbery())
+        with mock.patch.dict("os.environ", {"BREVO_API_KEY": "k"}), mock.patch("requests.get", side_effect=requests.ConnectionError):
+            self.assertIsNone(n.odbery())
+
+
 class Sifra(unittest.TestCase):
     def test_na_disku_nie_je_citatelne(self):
         with tempfile.TemporaryDirectory() as d:
