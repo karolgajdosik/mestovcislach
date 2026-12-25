@@ -35,7 +35,7 @@ for (const id of chcem) {
     if (zle) { console.error(`${id}/${i + 1}: text presahuje obrázok`); process.exitCode = 1; }
     await p.screenshot({ path: path.join(dir, `${i + 1}.jpg`), type: 'jpeg', quality: 92 });
   }
-  fs.writeFileSync(subor, JSON.stringify({ id, datum: stary?.datum ?? null, schvalene: false, ...(pribehy ? { obrazkov: t.snimky.length } : { text: t.text, tagy: t.tagy, popisy: t.popisy }), fb: null, ig: null }, null, 2) + '\n');
+  fs.writeFileSync(subor, JSON.stringify({ id, datum: stary?.datum ?? null, schvalene: false, ...(pribehy ? { obrazkov: t.snimky.length } : { text: t.text, tagy: t.tagy, popisy: t.popisy, ...(stary?.anketa && { anketa: stary.anketa }) }), fb: null, ig: null }, null, 2) + '\n');
   console.log(id, 'hotovo');
 }
 await b.close();

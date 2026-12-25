@@ -1,6 +1,8 @@
 """Testy zverejňovania na sociálne siete (bez siete): python scripts/test_socialne.py"""
 import datetime as dt
+import json
 import unittest
+from pathlib import Path
 from unittest import mock
 
 import socialne as s
@@ -80,13 +82,81 @@ class Weby(unittest.TestCase):
             return True
         with mock.patch.object(s, "spusti", falosne), mock.patch.dict("os.environ", META_TOKEN="t", FB_STRANKA_ID="7"), mock.patch("sys.argv", ["x", "zverejni"]):
             self.assertEqual(s.main(), 1)
-        self.assertEqual(videne, [("Mesto v číslach", "7"), ("doplatkyliekov.sk", ""), ("Faktická poznámka", "")] * 2)
+        self.assertEqual(videne, [("Mesto v číslach", "7"), ("doplatkyliekov.sk", ""), ("Faktická poznámka", "")] * 3)
 
-    def test_adresa_webu_v_texte(self):
+    def test_na_facebooku_nie_je_odkaz(self):
         vol = []
         with mock.patch.object(s, "volaj", lambda m, c, t, **d: vol.append(d) or {"id": "1"}):
-            s.na_facebook({**U, "adresa": "doplatkyliekov.sk"}, p(), ["u1", "u2"])
-        self.assertTrue(vol[-1]["message"].endswith("Viac na doplatkyliekov.sk"))
+            s.na_facebook(U, p(text="Zdroj: nrsr.sk, výpočet doplatkyliekov.sk"), ["u1", "u2"])
+            self.assertEqual(vol[-1]["message"], "Zdroj: Národná rada SR, výpočet Doplatky liekov")
+            vol.clear()
+            with self.assertRaises(s.Chyba):
+                s.na_facebook(U, p(text="Viac na https://iny.example"), ["u1", "u2"])
+        self.assertEqual(vol, [])
+
+
+class Ankety(unittest.TestCase):
+    A = {"otazka": "Triedite?", "moznosti": ["Áno", "Nie"]}
+
+    def posli(self, chyba):
+        vol = []
+
+        def falosne(m, c, t, **d):
+            if chyba and "poll_attachment" in d:
+                raise s.Chyba("x")
+            vol.append(d)
+            return {"id": "1", "status_code": "FINISHED"}
+        with mock.patch.object(s, "volaj", falosne):
+            s.na_instagram(U, p(anketa=self.A), ["u1", "u2"])
+        return next(d for d in vol if d.get("media_type") == "CAROUSEL")
+
+    def test_anketa(self):
+        d = self.posli(False)
+        self.assertEqual(json.loads(d["poll_attachment"]), {"option_a": "Áno", "option_b": "Nie"})
+        self.assertIn("Triedite?", d["caption"])
+
+    def test_bez_ankety_ked_ju_meta_odmietne(self):
+        d = self.posli(True)
+        self.assertNotIn("poll_attachment", d)
+        self.assertNotIn("Triedite?", d["caption"])
+
+
+class Reels(unittest.TestCase):
+    Q = {"id": "v", "text": "T", "tagy": "#x", "nahlad_ms": 5000}
+
+    def posli(self, fn, stav):
+        vol = []
+
+        def falosne(m, c, t, **d):
+            vol.append((m, c, d))
+            return {"id": "k", "uri": "https://rupload.facebook.com/a", "video_id": "v1", "upload_url": "https://rupload.facebook.com/b", "status_code": "FINISHED", "status": stav}
+        with mock.patch.object(s, "volaj", falosne), mock.patch.object(s, "nahraj") as n:
+            return fn(U, self.Q, Path("v.mp4")), [c for m, c, _ in vol if m == "POST"], n.call_count
+
+    def test_facebook(self):
+        self.assertEqual(self.posli(s.reel_na_facebook, {"publishing_phase": {"status": "complete"}}), ("v1", ["1/video_reels", "1/video_reels"], 1))
+        with self.assertRaises(s.Chyba):
+            self.posli(s.reel_na_facebook, {"video_status": "error"})
+
+    def test_instagram(self):
+        self.assertEqual(self.posli(s.reel_na_instagram, {}), ("k", ["2/media", "2/media_publish"], 1))
+
+    def test_token_ide_len_mete(self):
+        with mock.patch.object(s.requests, "post") as post, self.assertRaises(s.Chyba):
+            s.nahraj("https://rupload.facebook.com.zle.example/x", "t", Path("v.mp4"))
+        post.assert_not_called()
+
+    def test_pripravene_videa(self):
+        for w in s.REELS:
+            for q in s.nacitaj(w):
+                d = w.priecinok / q["id"]
+                self.assertEqual(d.name, q["id"])
+                self.assertEqual((d / "video.mp4").read_bytes()[4:8], b"ftyp")
+                self.assertLess((d / "video.mp4").stat().st_size, 20_000_000)
+                s.bez_odkazov(q["text"])
+                self.assertLessEqual(q["tagy"].count("#"), 5)
+                if q["schvalene"]:
+                    dt.date.fromisoformat(q["datum"])
 
 
 class Pribehy(unittest.TestCase):
@@ -138,6 +208,11 @@ class Obsah(unittest.TestCase):
             self.assertEqual((d / f"{i + 1}.jpg").read_bytes()[:2], b"\xff\xd8")
         self.assertLessEqual(len(f"{q['text']}\n\n{q['tagy']}"), 2200)
         self.assertLessEqual(q["tagy"].count("#"), 5)
+        s.bez_odkazov(q["text"])
+        if a := q.get("anketa"):
+            self.assertTrue(2 <= len(a["moznosti"]) <= 4)
+            self.assertTrue(all(1 <= len(m) <= 25 for m in a["moznosti"]))
+            self.assertLessEqual(len(json.dumps({f"option_{k}": m for k, m in zip("abcd", a["moznosti"])}, ensure_ascii=False)), 200)
         if q["schvalene"]:
             dt.date.fromisoformat(q["datum"])
 
