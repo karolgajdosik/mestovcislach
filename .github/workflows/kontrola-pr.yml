@@ -29,8 +29,8 @@ jobs:
         run: python3 .github/automatizacia/test_zlucovanie.py
       - name: Python skripty sa dajú preložiť
         run: python -m compileall -q scripts
-      - name: Testy zverejňovania na sociálne siete
-        run: pip install -q "requests>=2.34.2" && python scripts/test_socialne.py
+      - name: Testy sociálnych sietí
+        run: pip install -q "requests>=2.34.2" && python scripts/test_socialne.py && python scripts/test_socialne_statistiky.py
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
