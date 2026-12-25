@@ -41,6 +41,7 @@ Obrázky si Meta sťahuje z verejného repozitára (raw.githubusercontent.com), 
 ## Čísla z príspevkov
 
 Workflow `socialne-statistiky.yml` každú hodinu spustí `scripts/socialne_statistiky.py` a uloží `siete.json` na vetvu `siete-data`
-(číta ju Riadiace centrum): naše príspevky vrátane naplánovaných, lajky, komentáre, zdieľania, sledovateľov a ich vývoj.
-Vetva je verejná, preto tam patria len verejné počty, nikdy nie mená ľudí ani texty komentárov. Dosah a zobrazenia
+(číta ju Riadiace centrum): naše príspevky, videá a príbehy vrátane naplánovaných, lajky, komentáre, zdieľania, preposlania, prehratia videí, výsledky ankiet,
+sledovateľov a ich vývoj. Obrázky príspevkov, ktoré pridal človek ručne, sú na tej istej vetve v `obr/`.
+Vetva je verejná, preto tam patria len verejné počty, nikdy nie mená ľudí ani texty komentárov. Dosah, uloženia a zobrazenia fotiek
 potrebujú ďalšie povolenia kľúča (`read_insights`, `instagram_manage_insights`) a na verejnú vetvu nepatria.
