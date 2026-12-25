@@ -1,7 +1,7 @@
 name: Sociálne siete – čísla
 
-# Každú hodinu prečíta naše príspevky a počty (lajky, komentáre, zdieľania, sledovatelia) pre Riadiace centrum.
-# Výsledok je siete.json na vetve siete-data (jeden commit, prepisuje sa). Nič nezverejňuje.
+# Každú hodinu prečíta naše príspevky a počty (lajky, komentáre, zdieľania, prehratia videí, ankety, sledovatelia) pre Riadiace centrum.
+# Výsledok je siete.json a obrázky ručne pridaných príspevkov (obr/) na vetve siete-data (jeden commit, prepisuje sa). Nič nezverejňuje.
 on:
   schedule:
     - cron: "25 * * * *"
@@ -42,13 +42,15 @@ jobs:
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
           FB_STRANKA_ID: ${{ secrets.FB_STRANKA_ID }}
-        run: python scripts/socialne_statistiky.py "$RUNNER_TEMP/predosle.json" "$RUNNER_TEMP/siete.json"
+        run: |
+          mkdir "$RUNNER_TEMP/von"
+          python scripts/socialne_statistiky.py "$RUNNER_TEMP/predosle.json" "$RUNNER_TEMP/von/siete.json"
       - name: Uložiť na vetvu siete-data
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir "$RUNNER_TEMP/von" && cp "$RUNNER_TEMP/siete.json" "$RUNNER_TEMP/von/" && cd "$RUNNER_TEMP/von"
+          cd "$RUNNER_TEMP/von"
           git init -q -b siete-data
-          git add siete.json
+          git add .
           git -c user.name="mestovcislach-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Čísla zo sietí"
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" siete-data
