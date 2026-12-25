@@ -12,5 +12,5 @@ Stav sietí je v poliach `fb` a `ig`: `null` = nezverejnené, `"prebieha"` = pok
 Pred každým pokusom sa zapíše a pushne `"prebieha"`, aby prerušený beh nikdy nezverejnil to isté dvakrát. Ak tam zostane,
 treba pozrieť stránku: keď príspevok na nej nie je, vrátiť `null`; keď je, zapísať jeho ID.
 
-Secrets repozitára: `META_TOKEN` (kľúč s právami na stránku a Instagram) a `FB_STRANKA_ID`. Účet na Instagrame sa nájde cez prepojenú stránku.
+Secrets repozitára: `META_TOKEN` (kľúč s právami na stránku a Instagram) a nepovinné `FB_STRANKA_ID` (inak sa stránka nájde podľa názvu). Účet na Instagrame sa nájde cez prepojenú stránku.
 Obrázky si Meta sťahuje z verejného repozitára (raw.githubusercontent.com), preto nezaberajú limit súborov Cloudflare Pages.

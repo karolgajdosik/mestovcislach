@@ -59,6 +59,16 @@ class Zverejnenie(unittest.TestCase):
         self.assertEqual(vol[4][2]["children"], "id1,id2")
 
 
+class Stranka(unittest.TestCase):
+    def test_najde_len_nasu_stranku(self):
+        ine = {"id": "9", "name": "Iná"}
+        with mock.patch.object(s, "volaj", return_value={"data": [ine, {"id": "5", "name": s.NAZOV}]}):
+            self.assertEqual(s.najdi_stranku("t"), "5")
+        with mock.patch.object(s, "volaj", return_value={"data": [ine]}), self.assertRaises(s.Chyba) as e:
+            s.najdi_stranku("t")
+        self.assertNotIn("Iná", str(e.exception))
+
+
 class Obsah(unittest.TestCase):
     def test_pripravene_prispevky(self):
         for q in s.nacitaj():

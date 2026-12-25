@@ -2,7 +2,7 @@
 
 python scripts/socialne.py kontrola   – overí kľúč, stránku a účet na Instagrame, nič nezverejní
 python scripts/socialne.py zverejni   – zverejní najviac jeden schválený príspevok, ktorého dátum už nastal
-Prostredie: META_TOKEN, FB_STRANKA_ID, GITHUB_REPOSITORY
+Prostredie: META_TOKEN, FB_STRANKA_ID (nepovinné, inak sa stránka nájde podľa názvu), GITHUB_REPOSITORY
 """
 from __future__ import annotations
 
@@ -21,6 +21,7 @@ API = "https://graph.facebook.com/v27.0"
 KOREN = Path(__file__).resolve().parent.parent
 PRISPEVKY = KOREN / "socialne" / "prispevky"
 PREBIEHA = "prebieha"
+NAZOV = "Mesto v číslach"
 MAX_ONESKORENIE = 14  # dní; starší nezverejnený príspevok sa už sám nepošle, dáta by mohli byť neaktuálne
 
 
@@ -42,7 +43,17 @@ def volaj(metoda: str, cesta: str, token: str, **data) -> dict:
     return telo
 
 
+def najdi_stranku(token: str) -> str:
+    """ID stránky podľa názvu, keď FB_STRANKA_ID nie je nastavené. Názvy iných stránok sa nevypisujú, logy sú verejné."""
+    stranky = volaj("GET", "me/accounts", token, fields="id,name", limit="100").get("data", [])
+    nase = [s["id"] for s in stranky if s.get("name", "").strip() == NAZOV]
+    if len(nase) != 1:
+        raise Chyba(f"Kľúč má prístup k {len(stranky)} stránkam, s názvom „{NAZOV}“ ich je {len(nase)} (má byť jedna)")
+    return nase[0]
+
+
 def ucty(token: str, stranka: str) -> dict:
+    stranka = stranka or najdi_stranku(token)
     s = volaj("GET", stranka, token, fields="name,access_token,instagram_business_account{id,username}")
     ig = s.get("instagram_business_account") or {}
     return {"fb": stranka, "nazov": s.get("name"), "token": s.get("access_token") or token, "ig": ig.get("id"), "ig_meno": ig.get("username")}
@@ -131,8 +142,8 @@ def zverejni(u: dict, p: dict, obrazky: list[str], ulozit=uloz) -> list[str]:
 def main() -> int:
     rezim = sys.argv[1] if len(sys.argv) > 1 else "kontrola"
     token, stranka = os.environ.get("META_TOKEN", "").strip(), os.environ.get("FB_STRANKA_ID", "").strip()
-    if not token or not stranka:
-        print("::notice::META_TOKEN alebo FB_STRANKA_ID nie je nastavené, nič sa nerobí.")
+    if not token:
+        print("::notice::META_TOKEN nie je nastavený, nič sa nerobí.")
         return 1 if rezim == "kontrola" else 0
     try:
         if rezim == "kontrola":
