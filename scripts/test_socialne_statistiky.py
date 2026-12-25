@@ -22,9 +22,14 @@ class Zber(unittest.TestCase):
 
     def test_bez_opravnenia_null_nie_nula(self):
         chyby = []
-        with mock.patch.object(s, "volaj", side_effect=[s.Chyba("x"), {"data": [{"id": "1_1"}]}]):
+
+        def falosne(m, c, tok, fields, limit):
+            if "comments" in fields:
+                raise s.Chyba("x")
+            return {"data": [{"id": "1_1", "reactions": sum_(0)}]}
+        with mock.patch.object(s, "volaj", falosne):
             p = t.z_facebooku(U, chyby)[0]
-        self.assertEqual((p["lajky"], p["komentare"], p["zdielania"]), (None, None, None))
+        self.assertEqual((p["lajky"], p["komentare"], p["zdielania"]), (0, None, 0))
         self.assertEqual(len(chyby), 1)
 
     def test_spojenie_podla_id(self):
