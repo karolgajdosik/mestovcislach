@@ -40,20 +40,30 @@ def cas(t: str | None) -> str | None:
 
 
 def z_facebooku(u: dict, chyby: list[str]) -> list[dict]:
-    zaklad = "id,message,created_time,permalink_url"
-    druhy = ",".join(f"reactions.type({r}).limit(0).summary(total_count).as(r_{r.lower()})" for r in REAKCIE)
-    cisla = f"shares,comments.limit(0).summary(total_count),reactions.limit(0).summary(total_count),{druhy}"
-
+    """Každé číslo má v Mete vlastné povolenie, preto sa číta osobitne: chýbajúce nezhodí ostatné."""
     def nacitaj(polia):
         return s.volaj("GET", f"{u['fb']}/published_posts", u["token"], fields=polia, limit="50").get("data", [])
-    data, s_cislami = skus(chyby, "Facebook, čísla", lambda: nacitaj(f"{zaklad},{cisla}")), True
-    if data is None:
-        data, s_cislami = skus(chyby, "Facebook, príspevky", lambda: nacitaj(zaklad)) or [], False
-    return [{"id": p["id"], "url": p.get("permalink_url"), "kedy": cas(p.get("created_time")), "text": p.get("message") or "",
-             "lajky": pocet(p.get("reactions")), "komentare": pocet(p.get("comments")),
-             # Meta pole shares pri nule vynecháva
-             "zdielania": (p.get("shares") or {}).get("count", 0) if s_cislami else None,
-             "druhy": {r.lower(): n for r in REAKCIE if (n := pocet(p.get(f"r_{r.lower()}")))}} for p in data]
+
+    def podla_id(co, polia):
+        data = skus(chyby, f"Facebook, {co}", lambda: nacitaj(f"id,{polia}"))
+        return None if data is None else {p["id"]: p for p in data}
+    zaklad = skus(chyby, "Facebook, príspevky", lambda: nacitaj("id,message,created_time,permalink_url"))
+    if not zaklad:
+        return []
+    druhy = ",".join(f"reactions.type({r}).limit(0).summary(total_count).as(r_{r.lower()})" for r in REAKCIE)
+    lajky = podla_id("lajky", f"reactions.limit(0).summary(total_count),{druhy}")
+    komentare = podla_id("komentáre", "comments.limit(0).summary(total_count)")
+    zdielania = podla_id("zdieľania", "shares")
+    von = []
+    for p in zaklad:
+        i = p["id"]
+        r = (lajky or {}).get(i, {})
+        von.append({"id": i, "url": p.get("permalink_url"), "kedy": cas(p.get("created_time")), "text": p.get("message") or "",
+                    "lajky": pocet(r.get("reactions")), "komentare": pocet((komentare or {}).get(i, {}).get("comments")),
+                    # Meta pole shares pri nule vynecháva
+                    "zdielania": (zdielania[i].get("shares") or {}).get("count", 0) if zdielania and i in zdielania else None,
+                    "druhy": {k.lower(): n for k in REAKCIE if (n := pocet(r.get(f"r_{k.lower()}")))}})
+    return von
 
 
 def z_instagramu(u: dict, chyby: list[str]) -> list[dict]:
