@@ -62,25 +62,50 @@ class Zverejnenie(unittest.TestCase):
 class Stranka(unittest.TestCase):
     def test_najde_len_nasu_stranku(self):
         ine = {"id": "9", "name": "Iná"}
-        with mock.patch.object(s, "volaj", return_value={"data": [ine, {"id": "5", "name": s.NAZOV}]}):
-            self.assertEqual(s.najdi_stranku("t"), "5")
+        with mock.patch.object(s, "volaj", return_value={"data": [ine, {"id": "5", "name": "doplatkyliekov.sk"}]}):
+            self.assertEqual(s.najdi_stranku("t", "doplatkyliekov.sk"), "5")
         with mock.patch.object(s, "volaj", return_value={"data": [ine]}), self.assertRaises(s.Chyba) as e:
-            s.najdi_stranku("t")
+            s.najdi_stranku("t", "doplatkyliekov.sk")
         self.assertNotIn("Iná", str(e.exception))
+
+
+class Weby(unittest.TestCase):
+    def test_chyba_jedneho_webu_nezastavi_druhy(self):
+        videne = []
+
+        def falosne(w, rezim, token, stranka):
+            videne.append((w.nazov, stranka))
+            if len(videne) == 1:
+                raise s.Chyba("x")
+            return True
+        with mock.patch.object(s, "spusti", falosne), mock.patch.dict("os.environ", META_TOKEN="t", FB_STRANKA_ID="7"), mock.patch("sys.argv", ["x", "zverejni"]):
+            self.assertEqual(s.main(), 1)
+        self.assertEqual(videne, [("Mesto v číslach", "7"), ("doplatkyliekov.sk", "")])
+
+    def test_adresa_webu_v_texte(self):
+        vol = []
+        with mock.patch.object(s, "volaj", lambda m, c, t, **d: vol.append(d) or {"id": "1"}):
+            s.na_facebook({**U, "adresa": "doplatkyliekov.sk"}, p(), ["u1", "u2"])
+        self.assertTrue(vol[-1]["message"].endswith("Viac na doplatkyliekov.sk"))
 
 
 class Obsah(unittest.TestCase):
     def test_pripravene_prispevky(self):
-        for q in s.nacitaj():
-            d = s.PRISPEVKY / q["id"]
-            self.assertEqual(d.name, q["id"])
-            self.assertTrue(2 <= len(q["popisy"]) <= 10)
-            for i in range(len(q["popisy"])):
-                self.assertEqual((d / f"{i + 1}.jpg").read_bytes()[:2], b"\xff\xd8")
-            self.assertLessEqual(len(f"{q['text']}\n\n{q['tagy']}"), 2200)
-            self.assertLessEqual(q["tagy"].count("#"), 5)
-            if q["schvalene"]:
-                dt.date.fromisoformat(q["datum"])
+        for w in s.WEBY:
+            self.assertTrue(s.nacitaj(w), w.nazov)
+            for q in s.nacitaj(w):
+                self.skontroluj(w, q)
+
+    def skontroluj(self, w, q):
+        d = w.priecinok / q["id"]
+        self.assertEqual(d.name, q["id"])
+        self.assertTrue(2 <= len(q["popisy"]) <= 10)
+        for i in range(len(q["popisy"])):
+            self.assertEqual((d / f"{i + 1}.jpg").read_bytes()[:2], b"\xff\xd8")
+        self.assertLessEqual(len(f"{q['text']}\n\n{q['tagy']}"), 2200)
+        self.assertLessEqual(q["tagy"].count("#"), 5)
+        if q["schvalene"]:
+            dt.date.fromisoformat(q["datum"])
 
 
 if __name__ == "__main__":

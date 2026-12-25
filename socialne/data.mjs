@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 export async function nacitaj(koren) {
+  process.chdir(koren); // webové moduly čítajú data/ podľa pracovného priečinka
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'socialne-'));
   const b = await rolldown({ input: path.join(koren, 'src/lib/ukazovatele-obci.ts'), platform: 'node', logLevel: 'silent' });
   await b.write({ file: path.join(dir, 'u.mjs'), format: 'esm' });
@@ -19,6 +20,7 @@ export async function nacitaj(koren) {
     if (!teraz) bezRoka.push(o.nazov);
     return { n: o.nazov, okr: o.okres, kraj, p: o.poloha ?? null, ...h, obyv: teraz ?? h.obyv, z10: teraz && pred ? Math.round((1000 * (teraz - pred)) / pred) / 10 : null };
   });
+  if (!obce.length) throw new Error('Nenačítala sa žiadna obec');
   // Pár obcí v historia.json chýba (dve k 12/2026): počet majú z krajského súboru, zmena za 10 rokov sa im nepočíta.
   if (bezRoka.length > 5) throw new Error(`Chýba počet obyvateľov: ${bezRoka.join(', ')}`);
   const mapa = JSON.parse(fs.readFileSync(path.join(koren, 'data/obce/mapa.json'), 'utf8'));
