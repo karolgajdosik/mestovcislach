@@ -18,7 +18,7 @@ export async function nacitaj(koren) {
   const obce = ukazovatele().map(({ o, kraj, h }) => {
     const rad = his.obce[o.kod], teraz = rad?.[p], pred = rad?.[p - 10];
     if (!teraz) bezRoka.push(o.nazov);
-    return { n: o.nazov, okr: o.okres, kraj, p: o.poloha ?? null, ...h, obyv: teraz ?? h.obyv, z10: teraz && pred ? Math.round((1000 * (teraz - pred)) / pred) / 10 : null };
+    return { kod: o.kod, n: o.nazov, okr: o.okres, kraj, p: o.poloha ?? null, ...h, obyv: teraz ?? h.obyv, z10: teraz && pred ? Math.round((1000 * (teraz - pred)) / pred) / 10 : null };
   });
   if (!obce.length) throw new Error('Nenačítala sa žiadna obec');
   // Pár obcí v historia.json chýba (dve k 12/2026): počet majú z krajského súboru, zmena za 10 rokov sa im nepočíta.

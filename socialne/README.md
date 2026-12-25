@@ -19,6 +19,16 @@ Výroba: `node socialne/vyrob.mjs [doplatky|fakticka] pribehy [téma …]`. Schv
 v `pribeh.json`), tým istým workflowom, najviac jeden denne na web. Po 24 hodinách zmiznú. API Mety nevie pridať klikateľný odkaz,
 anketu ani inú nálepku, tie sa dajú pridať len ručne v aplikácii.
 
+## Videá (reels)
+
+`reels/`, `reels-doplatky/`, `reels-fakticka/`: `video.mp4` (1080 × 1920), `obal.jpg` a `reel.json`. Výroba: `node socialne/vyrob-reels.mjs [web/téma …]`
+(potrebuje ffmpeg, `--nahlad` uloží len pár snímok do `/tmp`), obraz je v `reels.js`, texty v `temy-reels.mjs`. Hudbu počíta skript, nie je na ňu cudzia licencia.
+
+## Ankety a odkazy
+
+Príspevok môže mať pole `anketa` (`otazka` a 2 až 4 `moznosti` do 25 znakov); pridá sa len na Instagrame. Keď ju Meta odmietne, príspevok vyjde bez nej.
+Facebook stránkam bez predplatného obmedzuje počet odkazov, preto robot v texte pre Facebook nahrádza adresy webov ich názvami a text s iným odkazom nepošle.
+
 ## Stav a kľúč
 
 Stav sietí je v poliach `fb` a `ig`: `null` = nezverejnené, `"prebieha"` = pokus sa začal, inak ID príspevku (pri príbehu zoznam ID).

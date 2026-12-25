@@ -1,7 +1,7 @@
 """Zverejňovanie schválených príspevkov na Facebook a Instagram (popis: socialne/README.md).
 
 python scripts/socialne.py kontrola   – overí kľúč, stránku a účet na Instagrame, nič nezverejní
-python scripts/socialne.py zverejni   – zverejní na web najviac jeden schválený príspevok a jeden príbeh, ktorým už nastal dátum
+python scripts/socialne.py zverejni   – zverejní na web najviac jeden schválený príspevok, príbeh a video, ktorým už nastal dátum
 Prostredie: META_TOKEN, FB_STRANKA_ID (nepovinné, len Mesto v číslach; inak sa stránka nájde podľa názvu), GITHUB_REPOSITORY
 """
 from __future__ import annotations
@@ -9,6 +9,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -36,6 +37,10 @@ class Web:
     def pribeh(self) -> bool:
         return self.subor == "pribeh.json"
 
+    @property
+    def reel(self) -> bool:
+        return self.subor == "reel.json"
+
 
 WEBY = [
     Web("Mesto v číslach", "mestovcislach.sk", KOREN / "socialne" / "prispevky", "mesto"),
@@ -44,6 +49,10 @@ WEBY = [
 ]
 # Príbehy majú vlastné priečinky (pribehy, pribehy-doplatky, pribehy-fakticka), inak sa schvaľujú a zverejňujú rovnako.
 PRIBEHY = [replace(w, priecinok=w.priecinok.with_name(w.priecinok.name.replace("prispevky", "pribehy")), subor="pribeh.json") for w in WEBY]
+REELS = [replace(w, priecinok=w.priecinok.with_name(w.priecinok.name.replace("prispevky", "reels")), subor="reel.json") for w in WEBY]
+# Facebook stránkam bez predplatného obmedzuje počet odkazov, aj v popisoch. Adresu webu preto nahrádza názov.
+NAZVY_ADRIES = {"mestovcislach.sk": "Mesto v číslach", "doplatkyliekov.sk": "Doplatky liekov", "faktickapoznamka.sk": "Faktická poznámka", "nrsr.sk": "Národná rada SR"}
+ODKAZ = re.compile(r"https?://|\bwww\.|\b[a-z0-9-]+\.(?:sk|cz|eu|com|org|net)\b", re.I)
 
 
 class Chyba(Exception):
@@ -77,13 +86,36 @@ def ucty(token: str, w: Web, stranka: str = "") -> dict:
     stranka = stranka or najdi_stranku(token, w.nazov)
     s = volaj("GET", stranka, token, fields="name,access_token,instagram_business_account{id,username}")
     ig = s.get("instagram_business_account") or {}
-    return {"fb": stranka, "adresa": w.adresa, "nazov": s.get("name"), "token": s.get("access_token") or token, "ig": ig.get("id"), "ig_meno": ig.get("username")}
+    return {"fb": stranka, "nazov": s.get("name"), "token": s.get("access_token") or token, "ig": ig.get("id"), "ig_meno": ig.get("username")}
+
+
+def nahraj(adresa: str, token: str, video: Path) -> None:
+    """Nahrá video priamo z repozitára. Token ide len na server Mety, aj keď adresu poslala Meta v odpovedi."""
+    if not adresa.startswith("https://rupload.facebook.com/"):
+        raise Chyba("Neočakávaná adresa na nahratie videa")
+    data = video.read_bytes()
+    try:
+        r = requests.post(adresa, headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(data))}, data=data, timeout=300)
+        ok = r.ok and r.json().get("success")
+    except (requests.RequestException, ValueError) as e:
+        raise Chyba(f"nahratie videa: {type(e).__name__}") from None
+    if not ok:
+        raise Chyba(f"nahratie videa zlyhalo ({r.status_code})")
+
+
+def bez_odkazov(text: str) -> str:
+    for adresa, nazov in NAZVY_ADRIES.items():
+        text = text.replace(adresa, nazov)
+    if ODKAZ.search(text):
+        raise Chyba("V texte pre Facebook je odkaz")
+    return text
 
 
 def na_facebook(u: dict, p: dict, obrazky: list[str]) -> str:
+    text = bez_odkazov(p["text"])
     foto = [volaj("POST", f"{u['fb']}/photos", u["token"], url=o, published="false", alt_text_custom=a)["id"] for o, a in zip(obrazky, p["popisy"])]
     media = {f"attached_media[{i}]": json.dumps({"media_fbid": f}) for i, f in enumerate(foto)}
-    return volaj("POST", f"{u['fb']}/feed", u["token"], message=f"{p['text']}\n\nViac na {u['adresa']}", **media)["id"]
+    return volaj("POST", f"{u['fb']}/feed", u["token"], message=text, **media)["id"]
 
 
 def pockaj(u: dict, kontajner: str, pokusy: int = 20) -> None:
@@ -101,9 +133,22 @@ def na_instagram(u: dict, p: dict, obrazky: list[str]) -> str:
     deti = [volaj("POST", f"{u['ig']}/media", u["token"], image_url=o, is_carousel_item="true")["id"] for o in obrazky]
     for d in deti:
         pockaj(u, d)
-    seria = volaj("POST", f"{u['ig']}/media", u["token"], media_type="CAROUSEL", children=",".join(deti), caption=f"{p['text']}\n\n{p['tagy']}")["id"]
-    pockaj(u, seria)
-    return volaj("POST", f"{u['ig']}/media_publish", u["token"], creation_id=seria)["id"]
+    def seria(text: str, **navyse) -> str:
+        return volaj("POST", f"{u['ig']}/media", u["token"], media_type="CAROUSEL", children=",".join(deti), caption=f"{text}\n\n{p['tagy']}", **navyse)["id"]
+    a = p.get("anketa")
+    try:
+        k = seria(f"{p['text']}\n\n{a['otazka']}", poll_attachment=json.dumps(dict(zip(("option_a", "option_b", "option_c", "option_d"), a["moznosti"])), ensure_ascii=False)) if a else seria(p["text"])
+    except Chyba as e:
+        if not a:
+            raise
+        # Kontajner ešte nie je zverejnený, preto je bezpečné skúsiť to bez ankety.
+        print(f"::warning::{p['id']}: anketa sa nepridala: {e}")
+        k = seria(p["text"])
+    pockaj(u, k)
+    von = volaj("POST", f"{u['ig']}/media_publish", u["token"], creation_id=k)
+    if von.get("caption_add_on_attachment_status") == "POLL_CREATION_FAILURE":
+        print(f"::warning::{p['id']}: príspevok vyšiel bez ankety")
+    return von["id"]
 
 
 def pribeh_na_facebook(u: dict, p: dict, obrazky: list[str]) -> list[str]:
@@ -118,8 +163,31 @@ def pribeh_na_instagram(u: dict, p: dict, obrazky: list[str]) -> list[str]:
     return [volaj("POST", f"{u['ig']}/media_publish", u["token"], creation_id=c)["id"] for c in casti]
 
 
+def reel_na_facebook(u: dict, p: dict, video: Path) -> str:
+    text = bez_odkazov(p["text"])
+    v = volaj("POST", f"{u['fb']}/video_reels", u["token"], upload_phase="start")
+    nahraj(v["upload_url"], u["token"], video)
+    volaj("POST", f"{u['fb']}/video_reels", u["token"], upload_phase="finish", video_id=v["video_id"], video_state="PUBLISHED", description=text)
+    for _ in range(40):  # Meta prijme video hneď, ale spracuje ho až potom
+        stav = volaj("GET", v["video_id"], u["token"], fields="status").get("status", {})
+        if stav.get("publishing_phase", {}).get("status") == "complete":
+            return str(v["video_id"])
+        if "error" in (stav.get("video_status"), *(stav.get(f, {}).get("status") for f in ("uploading_phase", "processing_phase", "publishing_phase"))):
+            raise Chyba("Facebook nespracoval video")
+        time.sleep(15)
+    raise Chyba("Facebook nespracoval video včas")
+
+
+def reel_na_instagram(u: dict, p: dict, video: Path) -> str:
+    k = volaj("POST", f"{u['ig']}/media", u["token"], media_type="REELS", upload_type="resumable", caption=f"{p['text']}\n\n{p['tagy']}", share_to_feed="true", thumb_offset=str(p["nahlad_ms"]))
+    nahraj(k["uri"], u["token"], video)
+    pockaj(u, k["id"], 40)
+    return volaj("POST", f"{u['ig']}/media_publish", u["token"], creation_id=k["id"])["id"]
+
+
 SIETE = {"fb": na_facebook, "ig": na_instagram}
 SIETE_PRIBEHY = {"fb": pribeh_na_facebook, "ig": pribeh_na_instagram}
+SIETE_REELS = {"fb": reel_na_facebook, "ig": reel_na_instagram}
 
 
 def aktivne_pribehy(u: dict) -> None:
@@ -132,8 +200,9 @@ def aktivne_pribehy(u: dict) -> None:
 def odkazy(u: dict, p: dict) -> None:
     """Vypíše verejné odkazy na zverejnený príspevok; keď ho sieť nepozná, skončí chybou."""
     if p["fb"] and p["fb"] != PREBIEHA:
-        f = volaj("GET", p["fb"], u["token"], fields="permalink_url,is_published")
-        print(f"{p['id']}: fb {'verejný' if f.get('is_published') else 'NEZVEREJNENÝ'} {f.get('permalink_url')}")
+        f = volaj("GET", p["fb"], u["token"], fields="permalink_url,published" if "nahlad_ms" in p else "permalink_url,is_published")
+        odkaz = f.get("permalink_url") or ""
+        print(f"{p['id']}: fb {'verejný' if f.get('is_published', f.get('published')) else 'NEZVEREJNENÝ'} {'https://www.facebook.com' if odkaz.startswith('/') else ''}{odkaz}")
     if p["ig"] and p["ig"] != PREBIEHA:
         print(f"{p['id']}: ig {volaj('GET', p['ig'], u['token'], fields='permalink').get('permalink')}")
 
@@ -171,7 +240,7 @@ def uloz(w: Web, p: dict, popis: str) -> None:
     raise Chyba("Stav príspevku sa nepodarilo uložiť do repozitára")
 
 
-def zverejni(u: dict, p: dict, obrazky: list[str], ulozit, siete: dict | None = None) -> list[str]:
+def zverejni(u: dict, p: dict, obrazky: list[str] | Path, ulozit, siete: dict | None = None) -> list[str]:
     chyby = []
     for siet, fn in (siete or SIETE).items():
         if p[siet]:
@@ -197,17 +266,23 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
             if u["ig"]:
                 aktivne_pribehy(u)
             return bool(u["ig"])
-        print(f"Stránka: {u['nazov']} | Instagram: {u['ig_meno'] or 'NEPREPOJENÝ'}")
+        if not w.reel:
+            print(f"Stránka: {u['nazov']} | Instagram: {u['ig_meno'] or 'NEPREPOJENÝ'}")
         for p in nacitaj(w):
             odkazy(u, p)
         return bool(u["ig"])
     p = vyber(nacitaj(w), dt.datetime.now(ZoneInfo("Europe/Bratislava")).date())
     if not p:
-        print(f"{w.nazov}{', príbehy' if w.pribeh else ''}: dnes nie je čo zverejniť.")
+        print(f"{w.nazov}{', príbehy' if w.pribeh else ', videá' if w.reel else ''}: dnes nie je čo zverejniť.")
         return True
     u = ucty(token, w, stranka)
     if not u["ig"]:
         raise Chyba("K stránke nie je prepojený profesionálny účet na Instagrame")
+    if w.reel:
+        chyby = zverejni(u, p, w.priecinok / p["id"] / "video.mp4", lambda q, popis: uloz(w, q, popis), SIETE_REELS)
+        for c in chyby:
+            print(f"::error::{w.nazov}, videá: {c}")
+        return not chyby
     # Presný commit: obrázky sú presne tie, ktoré boli schválené.
     cesta = (w.priecinok / p["id"]).relative_to(KOREN).as_posix()
     zaklad = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{git('rev-parse', 'HEAD')}/{cesta}"
@@ -225,10 +300,10 @@ def main() -> int:
         print("::notice::META_TOKEN nie je nastavený, nič sa nerobí.")
         return 1 if rezim == "kontrola" else 0
     ok = True
-    for w in WEBY + PRIBEHY:
+    for w in WEBY + PRIBEHY + REELS:
         try:
             ok &= spusti(w, rezim, token, stranka if w.id == "mesto" else "")
-        except Chyba as e:  # chyba jedného webu ani príbehu nezastaví ostatné
+        except Chyba as e:  # chyba jedného webu, príbehu ani videa nezastaví ostatné
             print(f"::error::{w.nazov}: {e}")
             ok = False
     return 0 if ok else 1
