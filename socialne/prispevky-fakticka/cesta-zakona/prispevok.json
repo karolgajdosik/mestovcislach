@@ -10,5 +10,13 @@
     "Od októbra 2023 bolo schválených 371 zákonov."
   ],
   "fb": null,
-  "ig": null
+  "ig": null,
+  "anketa": {
+    "otazka": "Poznali ste cestu zákona?",
+    "moznosti": [
+      "Áno",
+      "Čiastočne",
+      "Nie"
+    ]
+  }
 }

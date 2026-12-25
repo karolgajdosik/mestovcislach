@@ -10,5 +10,12 @@
     "V najteplejších obciach je priemer 12,6 °C."
   ],
   "fb": null,
-  "ig": null
+  "ig": null,
+  "anketa": {
+    "otazka": "Kde by sa ti žilo lepšie?",
+    "moznosti": [
+      "Pod Tatrami",
+      "Na juhu"
+    ]
+  }
 }

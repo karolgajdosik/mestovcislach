@@ -10,5 +10,13 @@
     "Bratislava 39 %, Košice 36 %."
   ],
   "fb": null,
-  "ig": null
+  "ig": null,
+  "anketa": {
+    "otazka": "Triediš doma odpad?",
+    "moznosti": [
+      "Všetko",
+      "Len časť",
+      "Vôbec"
+    ]
+  }
 }

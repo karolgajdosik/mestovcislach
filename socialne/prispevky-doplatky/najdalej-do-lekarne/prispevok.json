@@ -10,5 +10,13 @@
     "1 010 obcí má lekáreň ďalej ako 5 km."
   ],
   "fb": null,
-  "ig": null
+  "ig": null,
+  "anketa": {
+    "otazka": "Ako ďaleko to máš do lekárne?",
+    "moznosti": [
+      "Do 1 km",
+      "1 až 5 km",
+      "Viac"
+    ]
+  }
 }
