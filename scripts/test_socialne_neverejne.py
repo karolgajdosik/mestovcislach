@@ -1,0 +1,70 @@
+"""Testy neverejných čísel (bez siete): python scripts/test_socialne_neverejne.py"""
+import datetime as dt
+import json
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+import socialne as s
+import socialne_neverejne as n
+
+U = {"fb": "1", "ig": "2", "token": "t"}
+
+
+def cislo(meno, v, **x):
+    return {"name": meno, "values": [{"value": v, **x}]}
+
+
+class Cisla(unittest.TestCase):
+    def test_denny_rad_a_chybajuce_nie_su_nula(self):
+        d = {"data": [cislo("reach", 5), cislo("views", 0, end_time="x"), {"name": "saved", "values": []}]}
+        self.assertEqual(n.hodnoty(d, n.IG_SPOLU), {"dosah": 5})
+
+    def test_pribeh_malo_divakov(self):
+        with mock.patch.object(s, "volaj", side_effect=s.Chyba("GET insights: (#10) Not enough viewers for the media")):
+            chyby = []
+            self.assertEqual(n.pribeh(U, "ig", ["1", "2"], chyby), {"malo": True})
+        self.assertEqual(chyby, [])
+
+    def test_pribeh_najvyssie_cislo_nie_sucet(self):
+        with mock.patch.object(s, "volaj", side_effect=[{"data": [cislo("reach", 9)]}, {"data": [cislo("reach", 7)]}]):
+            self.assertEqual(n.pribeh(U, "ig", ["1", "2"], []), {"dosah": 9})
+
+    def test_pribeh_fb_nula_pri_reakciach_je_neznama(self):
+        with mock.patch.object(s, "volaj", return_value={"data": [cislo("story_media_view", 0), cislo("story_interaction", 2)]}):
+            self.assertEqual(n.pribeh(U, "fb", ["1"], []), {"interakcie": 2})
+
+    def test_web_kluce_a_metriky(self):
+        volania = []
+
+        def falosne(m, cesta, tok, metric="", **x):
+            volania.append((cesta, metric))
+            return {"data": [cislo("post_video_avg_time_watched", 4000)] if "video_insights" in cesta else []}
+        von = {"prispevky": [{"id": "reel-r", "druh": "reel", "datum": "2027-01-11", "fb": {"id": "1_5"}, "ig": {"id": "8"}},
+                             {"id": "fb-x", "druh": "fotka", "datum": None, "fb": {"id": "1_6"}, "ig": None}]}
+        with mock.patch.object(s, "volaj", falosne):
+            w = n.web(U, von, [{"id": "r", "fb": "77"}], {}, [], dt.datetime(2027, 1, 12, tzinfo=dt.timezone.utc))
+        self.assertEqual(w["prispevky"], {"reel-r": {"fb": {"priemer_ms": 4000}, "ig": {}}})
+        self.assertIn("77/video_insights", [c for c, _ in volania])
+        self.assertFalse([c for c, _ in volania if c.startswith("1_6")])
+
+
+class Sifra(unittest.TestCase):
+    def test_na_disku_nie_je_citatelne(self):
+        with tempfile.TemporaryDirectory() as d:
+            k, c, f = (Path(d) / x for x in ("k.pem", "c.pem", "f.cms"))
+            subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-subj", "/CN=t", "-keyout", k, "-out", c], check=True, capture_output=True)
+            with mock.patch.object(n, "CERTIFIKAT", c):
+                n.uloz({"dosah": 12345}, f)
+            self.assertNotIn(b"12345", f.read_bytes())
+            r = subprocess.run(["openssl", "cms", "-decrypt", "-binary", "-inform", "DER", "-inkey", k, "-in", f], check=True, capture_output=True)
+            self.assertEqual(json.loads(r.stdout), {"dosah": 12345})
+
+    def test_certifikat_v_repozitari_je_len_verejny(self):
+        self.assertNotIn("PRIVATE", n.CERTIFIKAT.read_text())
+
+
+if __name__ == "__main__":
+    unittest.main()
