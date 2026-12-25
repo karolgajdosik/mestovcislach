@@ -9,8 +9,10 @@ robot jedným kľúčom. Každý má tri obrázky (1080 × 1350) a text.
    doplatkyliekov s vyrobenými stránkami (`data-doplatky.mjs`). Témy sú v `temy.mjs` a `temy-doplatky.mjs` (pravidlá o reklame liekov sú v hlavičke), vzhľad v `karusel.html`
    (A sklenené karty na rebríčky, B svietiaca mapa, C 3D čísla). Čísla sa počítajú z dát; keď veta s dátami nesedí, výroba skončí chybou.
 2. **Schválenie:** v `prispevky/<téma>/prispevok.json` nastaviť `datum` (RRRR-MM-DD) a `schvalene: true`, vždy až po súhlase majiteľa.
-3. **Zverejnenie:** workflow `socialne.yml` raz denne spustí `scripts/socialne.py zverejni`, ktorý zverejní najviac jeden schválený príspevok na web.
-   Ručne sa dá spustiť aj `kontrola`, ktorá len overí kľúč a nič nezverejní.
+   `--znova` prekreslí obrázky schválených príspevkov, ktoré ešte nevyšli (napr. pri zmene vzhľadu); text sa pritom zmeniť nesmie.
+3. **Zverejnenie:** workflow `socialne.yml` doobeda spustí `scripts/socialne.py prispevky` (na každý web jeden príspevok a príbeh)
+   a poobede `reels` (na každý web jedno video). Ručne sa dá spustiť aj `zverejni` (všetko naraz) a `kontrola`, ktorá len overí kľúč a nič nezverejní.
+   Na web a deň patrí najviac jeden príspevok, jeden príbeh a jedno video, kontroluje to test.
 
 ## Príbehy
 
@@ -22,12 +24,15 @@ anketu ani inú nálepku, tie sa dajú pridať len ručne v aplikácii.
 ## Videá (reels)
 
 `reels/`, `reels-doplatky/`, `reels-fakticka/`: `video.mp4` (1080 × 1920), `obal.jpg` a `reel.json`. Výroba: `node socialne/vyrob-reels.mjs [web/téma …]`
-(potrebuje ffmpeg, `--nahlad` uloží len pár snímok do `/tmp`), obraz je v `reels.js`, texty v `temy-reels.mjs`. Hudbu počíta skript, nie je na ňu cudzia licencia.
+(potrebuje ffmpeg, `--nahlad` uloží len pár snímok do `/tmp`), texty a údaje sú v `temy-reels.mjs`, obraz v `reels.js`. Pre bežnú tému stačí vyplniť pole `obraz`
+pre jednu zo šablón `rebricek`, `cislo`, `graf`, `kviz` alebo `mapa`. Hudbu počíta skript, nie je na ňu cudzia licencia.
 
 ## Ankety a odkazy
 
 Príspevok môže mať pole `anketa` (`otazka` a 2 až 4 `moznosti` do 25 znakov); pridá sa len na Instagrame. Keď ju Meta odmietne, príspevok vyjde bez nej.
-Facebook stránkam bez predplatného obmedzuje počet odkazov, preto robot v texte pre Facebook nahrádza adresy webov ich názvami a text s iným odkazom nepošle.
+Adresa webu je na každom obrázku a vo videu. Poslednú vetu s webom pridáva robot sám (`VYZVY`), do textov sa nepíše: na Instagrame s adresou a odkazom v profile,
+na Facebooku s klikateľným odkazom len pri príspevkoch a videách s `fb_odkaz: true`. Facebook stránkam bez predplatného dovolí dva odkazy mesačne (ráta aj videá
+a vlastné komentáre), preto robot tretí v mesiaci nepošle a adresy v ostatných textoch nahrádza názvami. Nepovinné pole `odkaz` určí konkrétnu stránku webu.
 
 ## Stav a kľúč
 

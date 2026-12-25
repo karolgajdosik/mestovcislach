@@ -30,8 +30,12 @@ function hudba(dlzka, posun) {
   return b;
 }
 
+// Naraz sa vyrábajú najviac tri videá, viac procesor nestíha.
+const cakaju = []; let bezi = 0;
+const volno = async () => { if (bezi >= 3) await new Promise((r) => cakaju.push(r)); else bezi++; };
+const dalsi = () => { const r = cakaju.shift(); if (r) r(); else bezi--; };
 const b = await chromium.launch(), data = {};
-await Promise.all(chcem.map(async (kluc, poradie) => {
+await Promise.all(chcem.map(async (kluc, poradie) => { await volno(); try {
   const [web, id] = kluc.split('/'), dir = path.join(tu, web === 'mesto' ? 'reels' : `reels-${web}`, id), subor = path.join(dir, 'reel.json');
   const stary = fs.existsSync(subor) ? JSON.parse(fs.readFileSync(subor, 'utf8')) : null;
   if (stary && (stary.schvalene || stary.fb || stary.ig)) { console.log(kluc, '– schválené alebo zverejnené, nechávam'); return; }
@@ -47,11 +51,11 @@ await Promise.all(chcem.map(async (kluc, poradie) => {
   p.on('pageerror', (e) => { console.error(kluc, e.message); process.exitCode = 1; });
   await p.goto(pathToFileURL(path.join(tu, 'karusel.html')).href);
   await p.addScriptTag({ path: path.join(tu, 'reels.js') });
-  const info = await p.evaluate(([k, x]) => window.priprav(k, x), [kluc, JSON.parse(JSON.stringify(d))]);
+  const info = await p.evaluate(([k, x]) => window.priprav(k, x), [kluc, JSON.parse(JSON.stringify(popis.obraz ? { kraje: d.kraje, obraz: popis.obraz } : d))]);
   fs.mkdirSync(dir, { recursive: true });
   const snimka = async (t) => { if (await p.evaluate((x) => window.snimka(x), t)) { console.error(`${kluc}: v čase ${t.toFixed(1)} s text presahuje`); process.exitCode = 1; } return p.screenshot({ type: 'jpeg', quality: 92 }); };
   if (nahlad) {
-    for (const [i, x] of [0.06, 0.25, 0.45, 0.65, 0.95].entries()) fs.writeFileSync(path.join(os.tmpdir(), `reel-${web}-${i}.jpg`), await snimka(info.dlzka * x));
+    for (const [i, x] of [0.06, 0.25, 0.45, 0.65, 0.95].entries()) fs.writeFileSync(path.join(os.tmpdir(), `reel-${web}-${id}-${i}.jpg`), await snimka(info.dlzka * x));
     return p.close();
   }
   fs.writeFileSync(path.join(dir, 'obal.jpg'), await snimka(info.nahlad));
@@ -64,8 +68,9 @@ await Promise.all(chcem.map(async (kluc, poradie) => {
   const [kod] = await once(ff, 'close');
   fs.rmSync(wav);
   if (kod) throw new Error(`${kluc}: ffmpeg skončil s kódom ${kod}`);
-  fs.writeFileSync(subor, JSON.stringify({ id, datum: stary?.datum ?? null, schvalene: false, nahlad_ms: Math.round(info.nahlad * 1000), text: popis.text, tagy: popis.tagy, fb: null, ig: null }, null, 2) + '\n');
+  fs.writeFileSync(subor, JSON.stringify({ id, datum: stary?.datum ?? null, schvalene: false, nahlad_ms: Math.round(info.nahlad * 1000), text: popis.text, tagy: popis.tagy, ...(stary?.fb_odkaz && { fb_odkaz: true }), fb: null, ig: null }, null, 2) + '\n');
   await p.close();
   console.log(kluc, 'hotovo');
+  } finally { dalsi(); }
 }));
 await b.close();

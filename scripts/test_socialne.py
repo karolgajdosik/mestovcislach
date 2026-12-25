@@ -8,7 +8,7 @@ from unittest import mock
 import socialne as s
 
 DNES = dt.date(2027, 1, 11)
-U = {"fb": "1", "ig": "2", "token": "t"}
+U = {"web": "mesto", "fb": "1", "ig": "2", "token": "t"}
 
 
 def p(id="a", **k):
@@ -88,11 +88,56 @@ class Weby(unittest.TestCase):
         vol = []
         with mock.patch.object(s, "volaj", lambda m, c, t, **d: vol.append(d) or {"id": "1"}):
             s.na_facebook(U, p(text="Zdroj: nrsr.sk, výpočet doplatkyliekov.sk"), ["u1", "u2"])
-            self.assertEqual(vol[-1]["message"], "Zdroj: Národná rada SR, výpočet Doplatky liekov")
+            self.assertEqual(vol[-1]["message"], "Zdroj: Národná rada SR, výpočet Doplatky liekov\n\nSvoju obec nájdeš na webe Mesto v číslach, adresu máš na obrázku aj v profile.")
             vol.clear()
             with self.assertRaises(s.Chyba):
                 s.na_facebook(U, p(text="Viac na https://iny.example"), ["u1", "u2"])
         self.assertEqual(vol, [])
+
+
+class Odkazy(unittest.TestCase):
+    def posli(self, u, chyba=None, **navyse):
+        spravy = []
+
+        def falosne(m, c, t, **d):
+            if "message" in d:
+                spravy.append(d["message"])
+                if chyba and "https://" in d["message"]:
+                    raise chyba
+            return {"id": "1"}
+        with mock.patch.object(s, "volaj", falosne):
+            s.na_facebook({**U, **u}, p(**navyse), ["u1", "u2"])
+        return spravy
+
+    def test_odkaz_len_ked_je_volny(self):
+        self.assertIn("https://mestovcislach.sk", self.posli({"odkaz_volny": True}, fb_odkaz=True)[-1])
+        self.assertIn("https://mestovcislach.sk/x/", self.posli({"odkaz_volny": True}, fb_odkaz=True, odkaz="https://mestovcislach.sk/x/")[-1])
+        for u, q in (({"odkaz_volny": False}, {"fb_odkaz": True}), ({"odkaz_volny": True}, {})):
+            self.assertNotRegex(self.posli(u, **q)[-1], s.ODKAZ)
+
+    def test_odmietnuty_odkaz_sa_posle_bez_neho(self):
+        spravy = self.posli({"odkaz_volny": True}, s.Odmietnute("x"), fb_odkaz=True)
+        self.assertEqual(len(spravy), 2)
+        self.assertNotRegex(spravy[1], s.ODKAZ)
+        with self.assertRaises(s.Chyba):  # pri výpadku spojenia nevieme, či príspevok nevznikol
+            self.posli({"odkaz_volny": True}, s.Chyba("x"), fb_odkaz=True)
+
+    def test_instagram_ma_vzdy_adresu(self):
+        for w in s.WEBY:
+            self.assertIn(w.adresa, s.text_instagram({"web": w.id}, p()))
+            s.text_facebook({"web": w.id}, p(nahlad_ms=1))
+
+    def test_najviac_dva_odkazy_za_mesiac(self):
+        for w in s.WEBY:
+            mesiace = [q["datum"][:7] for x in s.WEBY + s.REELS if x.id == w.id for q in s.nacitaj(x) if q.get("fb_odkaz") and q["datum"]]
+            self.assertTrue(all(mesiace.count(m) <= s.MAX_ODKAZOV for m in mesiace), w.id)
+
+
+class Kalendar(unittest.TestCase):
+    def test_jeden_denne(self):
+        for w in s.WEBY + s.REELS + s.PRIBEHY:
+            dni = [q["datum"] for q in s.nacitaj(w) if q["datum"] and not q["fb"]]
+            self.assertEqual(len(dni), len(set(dni)), f"{w.nazov} {w.subor}: dva v jeden deň")
 
 
 class Ankety(unittest.TestCase):
@@ -206,7 +251,7 @@ class Obsah(unittest.TestCase):
         self.assertTrue(2 <= len(q["popisy"]) <= 10)
         for i in range(len(q["popisy"])):
             self.assertEqual((d / f"{i + 1}.jpg").read_bytes()[:2], b"\xff\xd8")
-        self.assertLessEqual(len(f"{q['text']}\n\n{q['tagy']}"), 2200)
+        self.assertLessEqual(len(s.text_instagram({"web": w.id}, q, q.get("anketa", {}).get("otazka", ""))), 2200)
         self.assertLessEqual(q["tagy"].count("#"), 5)
         s.bez_odkazov(q["text"])
         if a := q.get("anketa"):

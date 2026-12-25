@@ -22,7 +22,18 @@ export async function nacitaj(koren) {
   const priemer = (a) => a.reduce((s, x) => s + x, 0) / a.length;
   const kosik = citaj('site/data/index-doplatkov.csv').trim().split('\n').pop().split(';');
   const mzda = Number(citaj('scripts/build_pages.py').match(/^ {4}2027: ([\d.]+),/m)[1]);
+  const lekari = json('data/lekari.json'), pohot = (re) => lekari.pohotovosti.filter((x) => re.test(x[5]) && !/do 31\.10\.2017/.test(x[5])).length;
+  const siet = json('data/nemocnice_extra.json').zzs, stanice = Object.values(Object.fromEntries(siet.filter((x) => x.g).map((x) => [x.obec, x.g])));
+  const riadky = citaj('site/data/index-doplatkov.csv').trim().split('\n').slice(1).map((r) => r.replace('\r', '').split(';')).filter((r) => !r[4]);
+  const KRAJ = { bsk: 'Bratislavský kraj', ttsk: 'Trnavský kraj', tsk: 'Trenčiansky kraj', nsk: 'Nitriansky kraj', zsk: 'Žilinský kraj', bbsk: 'Banskobystrický kraj', psk: 'Prešovský kraj', ksk: 'Košický kraj' };
+  const nove = json('data/nove_ambulancie.json'), odbory = {};
+  for (const x of nove.zaznamy) odbory[x[1]] = (odbory[x[1]] ?? 0) + 1;
   return {
+    vKraji: Object.entries(KRAJ).map(([k, n]) => { const l = lekarne.filter((x) => x.k === k).length, ludi = obce.filter((o) => o.kraj === n).reduce((s, o) => s + o.obyv, 0); return { n, l, na10: (10000 * l) / ludi }; }).sort((a, b) => b.na10 - a.na10),
+    pohotovosti: { dospeli: pohot(/dospel/), deti: pohot(/deti/), zuby: pohot(/zubno/) }, pohotovostiDen: den(lekari.datum),
+    zzs: siet.length, stanice, cakanie: json('data/nemocnice.json').cakanie,
+    kosikMesiace: riadky.map((r) => r[0].split('-').reverse().map(Number).join('/')), kosikPriemer: riadky.map((r) => Number(r[2].replace(',', '.'))),
+    nove: { pocet: nove.zaznamy.length, od: den(nove.od), do: den(nove.datum), odbory: Object.entries(odbory).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'sk')) },
     kraje, obce: obce.filter((o) => o.p).map((o) => ({ ...o, km: Math.min(...body.map((b) => km(o.p, b))) })),
     lekarni: lekarne.length, lekarneDen: den(reg.datum), zoznamDen: den(full.platnostIso), novyRok: json('data/novy_rok.json'),
     balenia: full.groups.reduce((s, g) => s + g.i.length, 0), bezDoplatku: balenia.filter((d) => d === 0).length, priemer: priemer(balenia), priemer2025: priemer(prvy),

@@ -1,5 +1,6 @@
 // Vyrobí príspevky: node socialne/vyrob.mjs [doplatky|fakticka] [téma …]  →  socialne/prispevky[-web]/<téma>/{1,2,3}.jpg + prispevok.json
 // Príbehy: node socialne/vyrob.mjs [doplatky|fakticka] pribehy [téma …]  →  socialne/pribehy[-web]/<téma>/{1,2}.jpg + pribeh.json
+// --znova prekreslí obrázky schválených, ešte nezverejnených (nový vzhľad); text musí ostať rovnaký, inak skončí chybou.
 // Už zverejnené alebo schválené príspevky neprepíše. Potrebuje `npm ci` a Playwright s Chromium.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,7 +16,8 @@ const posledny = (f, g) => Object.values(JSON.parse(fs.readFileSync(path.join(ko
 if (web === 'mesto') D.rokOdpad = posledny('odpad.json', (o) => Object.keys(o).sort().pop());
 if (web === 'mesto') D.rokVek = posledny('pohyb.json', (o) => o.vek_rok ?? '');
 
-let zadane = process.argv.slice(web === 'mesto' ? 2 : 3);
+const znova = process.argv.includes('--znova');
+let zadane = process.argv.slice(web === 'mesto' ? 2 : 3).filter((a) => a !== '--znova');
 const pribehy = zadane[0] === 'pribehy', temy = pribehy ? (await import('./temy-pribehy.mjs')).PRIBEHY[web] : TEMY;
 if (pribehy) zadane = zadane.slice(1);
 const chcem = zadane.length ? zadane : Object.keys(temy);
@@ -26,16 +28,18 @@ await p.evaluate((d) => { window.D = d; }, JSON.parse(JSON.stringify(D)));
 for (const id of chcem) {
   const dir = path.join(tu, `${pribehy ? 'pribehy' : 'prispevky'}${pripona}`, id), subor = path.join(dir, pribehy ? 'pribeh.json' : 'prispevok.json');
   const stary = fs.existsSync(subor) ? JSON.parse(fs.readFileSync(subor, 'utf8')) : null;
-  if (stary && (stary.schvalene || stary.fb || stary.ig)) { console.log(id, '– schválené alebo zverejnené, nechávam'); continue; }
+  if (stary && (stary.fb || stary.ig || (stary.schvalene && !znova))) { console.log(id, '– schválené alebo zverejnené, nechávam'); continue; }
   const t = temy[id](D);
   if (t.kontrola === false || JSON.stringify(t).match(/undefined|null|NaN/)) throw new Error(`${id}: dáta nesedia s textom príspevku`);
+  if (stary?.schvalene && !pribehy && (stary.text !== t.text || stary.popisy.join() !== t.popisy.join())) throw new Error(`${id}: text sa zmenil, treba nový súhlas`);
   fs.mkdirSync(dir, { recursive: true });
   for (const [i, s] of t.snimky.entries()) {
     const zle = await p.evaluate(([x, konc, w]) => window.kresli(x, window.D, konc, w), [s, i === t.snimky.length - 1, web]);
     if (zle) { console.error(`${id}/${i + 1}: text presahuje obrázok`); process.exitCode = 1; }
     await p.screenshot({ path: path.join(dir, `${i + 1}.jpg`), type: 'jpeg', quality: 92 });
   }
-  fs.writeFileSync(subor, JSON.stringify({ id, datum: stary?.datum ?? null, schvalene: false, ...(pribehy ? { obrazkov: t.snimky.length } : { text: t.text, tagy: t.tagy, popisy: t.popisy, ...(stary?.anketa && { anketa: stary.anketa }) }), fb: null, ig: null }, null, 2) + '\n');
+  if (stary?.schvalene) { console.log(id, 'prekreslené'); continue; }
+  fs.writeFileSync(subor, JSON.stringify({ id, datum: stary?.datum ?? null, schvalene: false, ...(pribehy ? { obrazkov: t.snimky.length } : { text: t.text, tagy: t.tagy, popisy: t.popisy, ...(stary?.anketa && { anketa: stary.anketa }), ...(stary?.fb_odkaz && { fb_odkaz: true }) }), fb: null, ig: null }, null, 2) + '\n');
   console.log(id, 'hotovo');
 }
 await b.close();

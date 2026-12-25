@@ -89,4 +89,47 @@ export const TEMY = {
       popisy: [`Bez doplatku je ${cis(D.bezDoplatku)} z ${cis(D.balenia)} balení.`, `${podiel} % balení je bez doplatku.`, `Priemerný doplatok bol ${eur(D.priemer2025)} v januári 2025 a teraz je ${eur(D.priemer)}.`],
     };
   },
+  pohotovosti: (D) => {
+    const p = D.pohotovosti, spolu = p.dospeli + p.deti + p.zuby, z = `Zdroj: e-VÚC, ${D.pohotovostiDen}`;
+    return {
+      snimky: [
+        { typ: 'cObal', nadpis: 'Ochorieš cez sviatky. Koľko ambulantných pohotovostí je na Slovensku?', cislo: cis(spolu), velkost: 420, otazka: 'Pre dospelých, pre deti a zubných spolu.', zdroj: z },
+        { typ: 'cRebricek', bezPoradia: true, nadpis: 'Ktorá je pre koho', cislo: cis(spolu), velkost: 210, riadky: [['Pre dospelých', cis(p.dospeli)], ['Pre deti a dorast', cis(p.deti)], ['Zubné', cis(p.zuby)]], zdroj: z },
+        { typ: 'cZaver', nadpis: 'Keď ide o život, volaj hneď', cislo: '155', velkost: 420, text: 'alebo 112. Pohotovosť je na problémy, ktoré nepočkajú do rána, ale život neohrozujú.', zdroj: z },
+      ],
+      kontrola: p.dospeli > p.deti && p.zuby > 0,
+      text: `Kam ísť, keď ochorieš cez sviatky alebo večer?\n\nNa Slovensku je ${cis(spolu)} ambulantných pohotovostí:\n• pre dospelých: ${cis(p.dospeli)}\n• pre deti a dorast: ${cis(p.deti)}\n• zubné: ${cis(p.zuby)}\n\nOrdinačné hodiny sa líšia, preto si ich pred cestou over. Keď ide o život, volaj hneď 155 alebo 112.\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.pohotovostiDen}`,
+      tagy: `${TAGY} #pohotovost #sviatky`,
+      popisy: [`Na Slovensku je ${cis(spolu)} ambulantných pohotovostí.`, `Pre dospelých ${p.dospeli}, pre deti ${p.deti}, zubných ${p.zuby}.`, 'Keď ide o život, volaj 155 alebo 112.'],
+    };
+  },
+  'cakanie-na-operacie': (D) => {
+    const c = D.cakanie, z = `Zdroj: ÚDZS, stav k ${c.k}`, N = { 'extrakcia a implantácia šošovky': 'Operácia sivého zákalu', 'totálna endoprotéza kolenného kĺbu': 'Umelý kolenný kĺb', 'terapeutické podanie látok do oka': 'Podanie lieku do oka', 'totálna endoprotéza bedrového kĺbu': 'Umelý bedrový kĺb', 'operácia hernie': 'Operácia prietrže' };
+    const t = c.sluzby.slice(0, 5);
+    return {
+      snimky: [
+        { typ: 'cObal', nadpis: 'Toľko ľudí čaká na plánovaný zákrok v nemocnici', cislo: cis(c.pacienti), velkost: 250, otazka: `Priemerne čakajú ${c.priemer} dní.`, zdroj: z },
+        { typ: 'aRebricek', nadpis: 'Na čo čaká najviac ľudí', riadky: t.map(([a, n]) => [N[a], 'počet návrhov', cis(n)]), zdroj: z },
+        { typ: 'aZaver', nadpis: 'Čakanie v číslach', karty: [[`${c.nad_lehotu_pct} %`, 'návrhov je po lehote'], [`${c.deti} dní`, 'priemer pri deťoch']], zdroj: z },
+      ],
+      kontrola: t.every(([a]) => N[a]),
+      text: `Na plánovaný zákrok v nemocnici čaká ${cis(c.pacienti)} ľudí, v priemere ${c.priemer} dní.\n\nNajviac návrhov je na tieto zákroky:\n${t.map(([a, n], i) => `${i + 1}. ${N[a]}: ${cis(n)}`).join('\n')}\n\nPo lehote je ${c.nad_lehotu_pct} % návrhov. Čakáš aj ty? Termín a poradie ti povie nemocnica alebo tvoja poisťovňa.\n\nZdroj: Úrad pre dohľad nad zdravotnou starostlivosťou, stav k ${c.k}`,
+      tagy: `${TAGY} #nemocnica #operacia`,
+      popisy: [`Na plánovaný zákrok čaká ${cis(c.pacienti)} ľudí.`, `Najviac návrhov: ${t.map(([a, n]) => `${N[a]} ${cis(n)}`).join(', ')}.`, `Po lehote je ${c.nad_lehotu_pct} % návrhov.`],
+    };
+  },
+  'nove-ambulancie': (D) => {
+    const n = D.nove, t = n.odbory.slice(0, 5), z = `Zdroj: e-VÚC, ${n.od} – ${n.do}`;
+    return {
+      snimky: [
+        { typ: 'cObal', nadpis: 'Toľko nových ambulancií pribudlo v registroch za mesiac', cislo: cis(n.pocet), velkost: 420, otazka: 'Je medzi nimi aj odbor, ktorý hľadáš?', zdroj: z },
+        { typ: 'aRebricek', nadpis: 'Ktorých odborov pribudlo najviac', riadky: t.map(([a, x]) => [a[0].toUpperCase() + a.slice(1), 'nové záznamy', cis(x)]), zdroj: z },
+        { typ: 'cZaver', nadpis: 'Hľadáš lekára?', cislo: 'Volaj', velkost: 300, text: 'Register neuvádza, či ambulancia prijíma nových pacientov. Over si to telefonicky.', zdroj: z },
+      ],
+      kontrola: t.length === 5 && t.every(([a]) => a.length <= 34),
+      text: `Od ${n.od} do ${n.do} pribudlo v registroch krajov ${cis(n.pocet)} nových ambulancií.\n\nNajviac v odboroch:\n${t.map(([a, x], i) => `${i + 1}. ${a}: ${x}`).join('\n')}\n\nPribúdajú aj ambulancie, ktoré sa len presťahovali alebo zmenili prevádzkovateľa. Či prijímajú nových pacientov, register neuvádza, over si to telefonicky.\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC)`,
+      tagy: `${TAGY} #lekar #ambulancia`,
+      popisy: [`Za mesiac pribudlo ${cis(n.pocet)} nových ambulancií.`, `Najviac: ${t.map(([a, x]) => `${a} ${x}`).join(', ')}.`, 'Či ambulancia prijíma pacientov, treba overiť telefonicky.'],
+    };
+  },
 };

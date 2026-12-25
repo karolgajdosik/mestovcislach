@@ -1,15 +1,19 @@
 name: Sociálne siete
 
-# Zverejní najviac jeden schválený príspevok denne (socialne/README.md). Bez kľúčov nerobí nič.
+# Doobeda zverejní na každý web jeden schválený príspevok, poobede jedno video (socialne/README.md). Bez kľúčov nerobí nič.
+# GitHub plánované behy občas vynechá, preto má každý čas o hodinu poistku. Čo už vyšlo, druhýkrát nevyjde.
 on:
   schedule:
-    - cron: "10 16 * * *"  # 17:10 SEČ / 18:10 SELČ
+    - cron: "23 8 * * *"  # príspevky 9:23 SEČ / 10:23 SELČ
+    - cron: "23 9 * * *"
+    - cron: "23 14 * * *"  # videá 15:23 SEČ / 16:23 SELČ
+    - cron: "23 15 * * *"
   workflow_dispatch:
     inputs:
       rezim:
-        description: "kontrola = len overí kľúč, zverejni = zverejní schválený príspevok, ktorému prišiel dátum"
+        description: "kontrola = len overí kľúč, ostatné zverejnia schválené, ktorým prišiel dátum (prispevky = aj príbehy)"
         type: choice
-        options: [kontrola, zverejni]
+        options: [kontrola, prispevky, reels, zverejni]
         default: kontrola
 
 permissions:
@@ -23,7 +27,7 @@ jobs:
   socialne:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -34,7 +38,7 @@ jobs:
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
           FB_STRANKA_ID: ${{ secrets.FB_STRANKA_ID }}
-          REZIM: ${{ github.event_name == 'schedule' && 'zverejni' || inputs.rezim }}
+          REZIM: ${{ inputs.rezim || (contains(github.event.schedule, ' 8 ') || contains(github.event.schedule, ' 9 ')) && 'prispevky' || 'reels' }}
         run: |
           git config user.name "mestovcislach-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

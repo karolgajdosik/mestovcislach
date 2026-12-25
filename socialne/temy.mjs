@@ -94,4 +94,18 @@ export const TEMY = {
       popisy: [`Najvyšší priemerný vek má mesto ${t[0].n}, ${f(t[0])} roka.`, `Rebríček: ${t.map((o) => `${o.n} ${f(o)}`).join(', ')}.`, `${t[0].n} ${f(t[0])}, ${mlad.n} ${f(mlad)}.`],
     };
   },
+  'turisticke-lozka': (D) => {
+    const t = top(D, 'lozka'), f = (o) => cis(o.lozka), z = `Zdroj: ŠÚ SR, ${D.rokLozok}`, spolu = D.obce.reduce((s, o) => s + (o.lozka ?? 0), 0), podiel = Math.round((100 * t.reduce((s, o) => s + o.lozka, 0)) / spolu);
+    return {
+      snimky: [
+        { typ: 'aObal', nadpis: 'Kde sa vyspí najviac turistov?', karty: t.slice(0, 3).map((o) => [o.n, okr(o), f(o)]), zdroj: z },
+        { typ: 'aRebricek', nadpis: 'Najviac lôžok v ubytovaní pre turistov', riadky: t.map((o) => [o.n, okr(o), f(o)]), zdroj: z },
+        { typ: 'aZaver', nadpis: 'Päť obcí a zvyšok Slovenska', karty: [[`${podiel} %`, 'lôžok je v týchto piatich'], [cis(spolu), 'lôžok spolu v obciach s údajmi']], zdroj: z },
+      ],
+      kontrola: t.every((o) => o.lozka > 3000),
+      text: `Kde na Slovensku prespí najviac turistov naraz?\n\nPočet lôžok v ubytovacích zariadeniach, rok ${D.rokLozok}:\n${zoznam(t, f)}\n\nV týchto piatich je ${podiel} % všetkých lôžok v obciach, za ktoré štatistický úrad údaj zverejňuje. Kde vítaš nový rok ty?\n\nZdroj: Štatistický úrad SR`,
+      tagy: `${TAGY} #silvester #dovolenka`,
+      popisy: [`Najviac turistických lôžok má ${t[0].n}, ${f(t[0])}.`, `Rebríček: ${t.map((o) => `${o.n} ${f(o)}`).join(', ')}.`, `V piatich obciach je ${podiel} % lôžok.`],
+    };
+  },
 };

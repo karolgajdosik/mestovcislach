@@ -5,6 +5,18 @@ import os from 'node:os';
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
+/** Ďalšie údaje obcí, ktoré nie sú v ukazovateľoch: lesy, vlaky, cyklotrasy, lôžka, narodení a zomretí. */
+export function doplnky(koren, obce) {
+  const json = (f) => JSON.parse(fs.readFileSync(path.join(koren, 'data/obce', f), 'utf8'));
+  const uz = json('uzemie.json'), vl = json('vlaky.json'), tr = json('trasy.json'), tu = json('turizmus.json'), po = json('pohyb.json');
+  const rokLozok = Object.values(tu.obce).flatMap((o) => Object.keys(o)).sort().pop(), den = (d) => d.split('-').reverse().map(Number).join('. ');
+  const sucet = (i) => po.roky.map((r) => Object.values(po.obce).reduce((s, o) => s + (o.rad[r]?.[i] ?? 0), 0));
+  return {
+    obce: obce.map((o) => ({ ...o, les: uz.obce[o.kod]?.p.les ?? null, ha: uz.obce[o.kod]?.ha ?? 0, vlak: Boolean(vl.obce[o.kod]?.length), cyklo: tr.obce[o.kod]?.[0] ?? null, lozka: tu.obce[o.kod]?.[rokLozok]?.lozok ?? null })),
+    rokUzemia: uz.rok, denVlaky: den(vl.den), denTrasy: den(tr.datum), rokLozok, rokyPohyb: po.roky, narodeni: sucet(0), zomreli: sucet(1),
+  };
+}
+
 export async function nacitaj(koren) {
   process.chdir(koren); // webové moduly čítajú data/ podľa pracovného priečinka
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'socialne-'));
@@ -26,5 +38,5 @@ export async function nacitaj(koren) {
   const mapa = JSON.parse(fs.readFileSync(path.join(koren, 'data/obce/mapa.json'), 'utf8'));
   const kraje = mapa.kraje.map((k) => ({ n: k.nazov, r: (k.geom.type === 'Polygon' ? [k.geom.coordinates] : k.geom.coordinates).map((p) => p[0]) }));
   fs.rmSync(dir, { recursive: true, force: true });
-  return { obce, kraje, roky: rokyUkazovatelov(), rokObyv: Number(his.roky[p]) };
+  return { ...doplnky(koren, obce), kraje, roky: rokyUkazovatelov(), rokObyv: Number(his.roky[p]) };
 }
