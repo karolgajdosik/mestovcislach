@@ -5,7 +5,8 @@ Prostredie: META_TOKEN, FB_STRANKA_ID (nepovinné)
 
 Výstup je na verejnej vetve siete-data, preto obsahuje len to, čo vidí každý návštevník stránky: texty našich
 príspevkov, počty a obrázky. Mená ľudí ani texty komentárov sa nečítajú. Číslo, ktoré Meta nedala, je null, nikdy
-nie 0. Čísla len pre majiteľa účtu (dosah, uloženia, reakcie na príbeh) sem nepatria.
+nie 0. Čísla len pre majiteľa účtu (dosah, uloženia, čas sledovania) idú
+vedľa zašifrované do neverejne.cms, viď socialne_neverejne.py.
 """
 from __future__ import annotations
 
@@ -19,6 +20,7 @@ from urllib.parse import urlsplit
 import requests
 
 import socialne as s
+import socialne_neverejne as neverejne
 
 REAKCIE = ("LIKE", "LOVE", "CARE", "HAHA", "WOW", "SAD", "ANGRY")
 MAX_BODOV = 500  # zmien na príspevok
@@ -188,7 +190,7 @@ def pribehy(w: s.Web, vonku: dict | None = None, predosle: list[dict] = ()) -> l
     return von
 
 
-def web(w: s.Web, token: str, stranka: str, predosle: dict | None = None) -> dict:
+def web(w: s.Web, token: str, stranka: str, predosle: dict | None = None, tajne: dict | None = None) -> dict:
     chyby: list[str] = []
     out = {"id": w.id, "nazov": w.nazov, "fb": None, "ig": None, "prispevky": [], "pribehy": [], "chyby": chyby}
     pribeh, reel = (next(x for x in zoznam if x.id == w.id) for zoznam in (s.PRIBEHY, s.REELS))
@@ -210,6 +212,8 @@ def web(w: s.Web, token: str, stranka: str, predosle: dict | None = None) -> dic
         if a := anketa(u, p, chyby):
             q["anketa"] = a
     out["pribehy"] = pribehy(pribeh, vonku, stare_pribehy)
+    if u and tajne is not None:
+        tajne[w.id] = neverejne.web(u, out, reels, vonku or {}, s.nacitaj(pribeh), dt.datetime.now(dt.timezone.utc))
     return out
 
 
@@ -255,12 +259,16 @@ def main() -> int:
         stare = {}
     teraz = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     minule = {w["id"]: w for w in stare.get("weby", [])}
-    weby = [web(w, token, stranka if i == 0 else "", minule.get(w.id)) for i, w in enumerate(s.WEBY)]
+    tajne: dict = {}
+    weby = [web(w, token, stranka if i == 0 else "", minule.get(w.id), tajne) for i, w in enumerate(s.WEBY)]
     for w in weby:
         obrazky(w, Path(sys.argv[2]).parent)
     Path(sys.argv[2]).write_text(json.dumps({"vygenerovane": teraz, "weby": weby, "historia": dopln_historiu(stare.get("historia") or {}, weby, teraz)},
                                             ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    neverejne.uloz({"vygenerovane": teraz, "weby": tajne}, Path(sys.argv[2]).with_name("neverejne.cms"))
     for w in weby:
+        for c in tajne.get(w["id"], {}).get("chyby", []):
+            print(f"::warning::{w['nazov']}, neverejné: {c}")
         von = [p for p in w["prispevky"] if p["fb"] or p["ig"]]
         print(f"{w['nazov']}: {len(von)} zverejnených, z toho videí {sum(p['druh'] == 'reel' for p in von)}, príbehov {sum(bool(p['fb'] or p['ig']) for p in w['pribehy'])}, sledovatelia FB {(w['fb'] or {}).get('sledovatelia')}, IG {(w['ig'] or {}).get('sledovatelia')}")
         for c in w["chyby"]:

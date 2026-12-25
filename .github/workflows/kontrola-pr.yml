@@ -30,7 +30,7 @@ jobs:
       - name: Python skripty sa dajú preložiť
         run: python -m compileall -q scripts
       - name: Testy sociálnych sietí
-        run: pip install -q "requests>=2.34.2" && python scripts/test_socialne.py && python scripts/test_socialne_statistiky.py
+        run: pip install -q "requests>=2.34.2" && python scripts/test_socialne.py && python scripts/test_socialne_statistiky.py && python scripts/test_socialne_neverejne.py
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
