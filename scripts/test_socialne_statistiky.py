@@ -41,6 +41,15 @@ class Zber(unittest.TestCase):
         self.assertEqual((von[2]["text"], von[2]["datum"]), ("ručný", "2027-01-10"))
 
 
+class Pribehy(unittest.TestCase):
+    def test_stav_a_obrazky(self):
+        p = {"id": "a", "datum": "2027-01-11", "schvalene": True, "obrazkov": 2, "fb": ["1", "2"], "ig": s.PREBIEHA}
+        with mock.patch.object(s, "nacitaj", return_value=[p]):
+            q = t.pribehy(s.PRIBEHY[0])[0]
+        self.assertEqual((q["id"], q["fb"], q["ig"]), ("pribeh-a", True, False))
+        self.assertEqual(q["obrazky"], ["socialne/pribehy/a/1.jpg", "socialne/pribehy/a/2.jpg"])
+
+
 class Historia(unittest.TestCase):
     def test_bod_len_pri_zmene(self):
         w = [{"id": "m", "fb": {"sledovatelia": 3}, "ig": None, "prispevky": [{"id": "a", "fb": {"lajky": 1}, "ig": None}]}]
