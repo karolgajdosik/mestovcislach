@@ -101,6 +101,15 @@ def na_instagram(u: dict, p: dict, obrazky: list[str]) -> str:
 SIETE = {"fb": na_facebook, "ig": na_instagram}
 
 
+def odkazy(u: dict, p: dict) -> None:
+    """Vypíše verejné odkazy na zverejnený príspevok; keď ho sieť nepozná, skončí chybou."""
+    if p["fb"] and p["fb"] != PREBIEHA:
+        f = volaj("GET", p["fb"], u["token"], fields="permalink_url,is_published")
+        print(f"{p['id']}: fb {'verejný' if f.get('is_published') else 'NEZVEREJNENÝ'} {f.get('permalink_url')}")
+    if p["ig"] and p["ig"] != PREBIEHA:
+        print(f"{p['id']}: ig {volaj('GET', p['ig'], u['token'], fields='permalink').get('permalink')}")
+
+
 def nacitaj(w: Web) -> list[dict]:
     return [json.loads(f.read_text(encoding="utf-8")) for f in sorted(w.priecinok.glob("*/prispevok.json"))]
 
@@ -157,6 +166,8 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
     if rezim == "kontrola":
         u = ucty(token, w, stranka)
         print(f"Stránka: {u['nazov']} | Instagram: {u['ig_meno'] or 'NEPREPOJENÝ'}")
+        for p in nacitaj(w):
+            odkazy(u, p)
         return bool(u["ig"])
     p = vyber(nacitaj(w), dt.datetime.now(ZoneInfo("Europe/Bratislava")).date())
     if not p:
