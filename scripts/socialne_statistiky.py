@@ -92,6 +92,13 @@ def spoj(nase: list[dict], fb: list[dict], ig: list[dict], cesta: str) -> list[d
     return von
 
 
+def pribehy(w: s.Web) -> list[dict]:
+    """Naše príbehy podľa súborov, bez volania Mety: na sieťach sú len 24 hodín, tu ostane, čo vyšlo a čo je naplánované."""
+    return [{"id": f"pribeh-{p['id']}", "datum": p["datum"], "schvalene": p["schvalene"] is True,
+             "obrazky": [f"{w.priecinok.relative_to(s.KOREN).as_posix()}/{p['id']}/{i + 1}.jpg" for i in range(p["obrazkov"])],
+             **{k: bool(p[k]) and p[k] != s.PREBIEHA for k in ("fb", "ig")}} for p in s.nacitaj(w)]
+
+
 def web(w: s.Web, token: str, stranka: str) -> dict:
     chyby: list[str] = []
     out = {"id": w.id, "nazov": w.nazov, "fb": None, "ig": None, "prispevky": [], "chyby": chyby}
@@ -140,6 +147,8 @@ def main() -> int:
         stare = {}
     teraz = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     weby = [web(w, token, stranka if i == 0 else "") for i, w in enumerate(s.WEBY)]
+    for w, p in zip(weby, s.PRIBEHY):
+        w["pribehy"] = pribehy(p)
     Path(sys.argv[2]).write_text(json.dumps({"vygenerovane": teraz, "weby": weby, "historia": dopln_historiu(stare.get("historia") or {}, weby, teraz)},
                                             ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     for w in weby:
