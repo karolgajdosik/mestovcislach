@@ -42,6 +42,7 @@ jobs:
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
           FB_STRANKA_ID: ${{ secrets.FB_STRANKA_ID }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}   # len počet odberov, ide do zašifrovaného súboru
         run: |
           mkdir "$RUNNER_TEMP/von"
           python scripts/socialne_statistiky.py "$RUNNER_TEMP/predosle.json" "$RUNNER_TEMP/von/siete.json"

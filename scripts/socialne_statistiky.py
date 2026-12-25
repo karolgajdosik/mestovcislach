@@ -265,7 +265,7 @@ def main() -> int:
         obrazky(w, Path(sys.argv[2]).parent)
     Path(sys.argv[2]).write_text(json.dumps({"vygenerovane": teraz, "weby": weby, "historia": dopln_historiu(stare.get("historia") or {}, weby, teraz)},
                                             ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    neverejne.uloz({"vygenerovane": teraz, "weby": tajne}, Path(sys.argv[2]).with_name("neverejne.cms"))
+    neverejne.uloz({"vygenerovane": teraz, "weby": tajne, "odbery": neverejne.odbery()}, Path(sys.argv[2]).with_name("neverejne.cms"))
     for w in weby:
         for c in tajne.get(w["id"], {}).get("chyby", []):
             print(f"::warning::{w['nazov']}, neverejné: {c}")
