@@ -10,5 +10,12 @@
     "Hranice pre nulový limit: dôchodok 972 € mesačne, príjem 2 916 € za štvrťrok."
   ],
   "fb": null,
-  "ig": null
+  "ig": null,
+  "anketa": {
+    "otazka": "Je limit na doplatky pre teba novinka?",
+    "moznosti": [
+      "Áno",
+      "Nie, poznám ho"
+    ]
+  }
 }

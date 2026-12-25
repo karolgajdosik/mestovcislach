@@ -10,5 +10,13 @@
     "Najviac hlasovaní za deň bolo 409, 8. 2. 2024."
   ],
   "fb": null,
-  "ig": null
+  "ig": null,
+  "anketa": {
+    "otazka": "Sledujete hlasovania v parlamente?",
+    "moznosti": [
+      "Pravidelne",
+      "Občas",
+      "Vôbec"
+    ]
+  }
 }
