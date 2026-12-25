@@ -148,7 +148,7 @@ def stiahni(url: str, ciel: Path) -> bool:
         r = requests.get(url, timeout=30)
     except requests.RequestException:
         return False
-    if not r.ok or not r.content.startswith(b"\xff\xd8") or len(r.content) > MAX_OBRAZOK:
+    if not r.ok or not r.content.startswith((b"\xff\xd8", b"\x89PNG", b"RIFF")) or len(r.content) > MAX_OBRAZOK:
         return False
     ciel.parent.mkdir(parents=True, exist_ok=True)
     ciel.write_bytes(r.content)
