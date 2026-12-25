@@ -33,7 +33,7 @@ class Web:
 
 WEBY = [
     Web("Mesto v číslach", "mestovcislach.sk", KOREN / "socialne" / "prispevky"),
-    Web("Doplatky liekov", "doplatkyliekov.sk", KOREN / "socialne" / "prispevky-doplatky"),
+    Web("doplatkyliekov.sk", "doplatkyliekov.sk", KOREN / "socialne" / "prispevky-doplatky"),
 ]
 
 

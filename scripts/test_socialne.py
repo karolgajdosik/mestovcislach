@@ -62,10 +62,10 @@ class Zverejnenie(unittest.TestCase):
 class Stranka(unittest.TestCase):
     def test_najde_len_nasu_stranku(self):
         ine = {"id": "9", "name": "Iná"}
-        with mock.patch.object(s, "volaj", return_value={"data": [ine, {"id": "5", "name": "Doplatky liekov"}]}):
-            self.assertEqual(s.najdi_stranku("t", "Doplatky liekov"), "5")
+        with mock.patch.object(s, "volaj", return_value={"data": [ine, {"id": "5", "name": "doplatkyliekov.sk"}]}):
+            self.assertEqual(s.najdi_stranku("t", "doplatkyliekov.sk"), "5")
         with mock.patch.object(s, "volaj", return_value={"data": [ine]}), self.assertRaises(s.Chyba) as e:
-            s.najdi_stranku("t", "Doplatky liekov")
+            s.najdi_stranku("t", "doplatkyliekov.sk")
         self.assertNotIn("Iná", str(e.exception))
 
 
@@ -80,7 +80,7 @@ class Weby(unittest.TestCase):
             return True
         with mock.patch.object(s, "spusti", falosne), mock.patch.dict("os.environ", META_TOKEN="t", FB_STRANKA_ID="7"), mock.patch("sys.argv", ["x", "zverejni"]):
             self.assertEqual(s.main(), 1)
-        self.assertEqual(videne, [("Mesto v číslach", "7"), ("Doplatky liekov", "")])
+        self.assertEqual(videne, [("Mesto v číslach", "7"), ("doplatkyliekov.sk", "")])
 
     def test_adresa_webu_v_texte(self):
         vol = []
