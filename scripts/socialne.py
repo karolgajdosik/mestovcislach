@@ -1,8 +1,8 @@
 """Zverejňovanie schválených príspevkov na Facebook a Instagram (popis: socialne/README.md).
 
 python scripts/socialne.py kontrola   – overí kľúč, stránku a účet na Instagrame, nič nezverejní
-python scripts/socialne.py zverejni   – zverejní najviac jeden schválený príspevok, ktorého dátum už nastal
-Prostredie: META_TOKEN, FB_STRANKA_ID (nepovinné, inak sa stránka nájde podľa názvu), GITHUB_REPOSITORY
+python scripts/socialne.py zverejni   – zverejní najviac jeden schválený príspevok na web, ktorého dátum už nastal
+Prostredie: META_TOKEN, FB_STRANKA_ID (nepovinné, len Mesto v číslach; inak sa stránka nájde podľa názvu), GITHUB_REPOSITORY
 """
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ import os
 import subprocess
 import sys
 import time
+from dataclasses import dataclass
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -19,10 +20,21 @@ import requests
 
 API = "https://graph.facebook.com/v27.0"
 KOREN = Path(__file__).resolve().parent.parent
-PRISPEVKY = KOREN / "socialne" / "prispevky"
 PREBIEHA = "prebieha"
-NAZOV = "Mesto v číslach"
 MAX_ONESKORENIE = 14  # dní; starší nezverejnený príspevok sa už sám nepošle, dáta by mohli byť neaktuálne
+
+
+@dataclass(frozen=True)
+class Web:
+    nazov: str  # presný názov stránky na Facebooku
+    adresa: str
+    priecinok: Path
+
+
+WEBY = [
+    Web("Mesto v číslach", "mestovcislach.sk", KOREN / "socialne" / "prispevky"),
+    Web("Doplatky liekov", "doplatkyliekov.sk", KOREN / "socialne" / "prispevky-doplatky"),
+]
 
 
 class Chyba(Exception):
@@ -43,26 +55,26 @@ def volaj(metoda: str, cesta: str, token: str, **data) -> dict:
     return telo
 
 
-def najdi_stranku(token: str) -> str:
+def najdi_stranku(token: str, nazov: str) -> str:
     """ID stránky podľa názvu, keď FB_STRANKA_ID nie je nastavené. Názvy iných stránok sa nevypisujú, logy sú verejné."""
     stranky = volaj("GET", "me/accounts", token, fields="id,name", limit="100").get("data", [])
-    nase = [s["id"] for s in stranky if s.get("name", "").strip() == NAZOV]
+    nase = [s["id"] for s in stranky if s.get("name", "").strip() == nazov]
     if len(nase) != 1:
-        raise Chyba(f"Kľúč má prístup k {len(stranky)} stránkam, s názvom „{NAZOV}“ ich je {len(nase)} (má byť jedna)")
+        raise Chyba(f"Kľúč má prístup k {len(stranky)} stránkam, s názvom „{nazov}“ ich je {len(nase)} (má byť jedna)")
     return nase[0]
 
 
-def ucty(token: str, stranka: str) -> dict:
-    stranka = stranka or najdi_stranku(token)
+def ucty(token: str, w: Web, stranka: str = "") -> dict:
+    stranka = stranka or najdi_stranku(token, w.nazov)
     s = volaj("GET", stranka, token, fields="name,access_token,instagram_business_account{id,username}")
     ig = s.get("instagram_business_account") or {}
-    return {"fb": stranka, "nazov": s.get("name"), "token": s.get("access_token") or token, "ig": ig.get("id"), "ig_meno": ig.get("username")}
+    return {"fb": stranka, "adresa": w.adresa, "nazov": s.get("name"), "token": s.get("access_token") or token, "ig": ig.get("id"), "ig_meno": ig.get("username")}
 
 
 def na_facebook(u: dict, p: dict, obrazky: list[str]) -> str:
     foto = [volaj("POST", f"{u['fb']}/photos", u["token"], url=o, published="false", alt_text_custom=a)["id"] for o, a in zip(obrazky, p["popisy"])]
     media = {f"attached_media[{i}]": json.dumps({"media_fbid": f}) for i, f in enumerate(foto)}
-    return volaj("POST", f"{u['fb']}/feed", u["token"], message=f"{p['text']}\n\nViac na mestovcislach.sk", **media)["id"]
+    return volaj("POST", f"{u['fb']}/feed", u["token"], message=f"{p['text']}\n\nViac na {u['adresa']}", **media)["id"]
 
 
 def pockaj(u: dict, kontajner: str, pokusy: int = 20) -> None:
@@ -88,8 +100,8 @@ def na_instagram(u: dict, p: dict, obrazky: list[str]) -> str:
 SIETE = {"fb": na_facebook, "ig": na_instagram}
 
 
-def nacitaj() -> list[dict]:
-    return [json.loads(f.read_text(encoding="utf-8")) for f in sorted(PRISPEVKY.glob("*/prispevok.json"))]
+def nacitaj(w: Web) -> list[dict]:
+    return [json.loads(f.read_text(encoding="utf-8")) for f in sorted(w.priecinok.glob("*/prispevok.json"))]
 
 
 def vyber(vsetky: list[dict], dnes: dt.date) -> dict | None:
@@ -106,8 +118,8 @@ def git(*a: str) -> str:
     return subprocess.run(["git", *a], cwd=KOREN, check=True, capture_output=True, text=True).stdout.strip()
 
 
-def uloz(p: dict, popis: str) -> None:
-    f = PRISPEVKY / p["id"] / "prispevok.json"
+def uloz(w: Web, p: dict, popis: str) -> None:
+    f = w.priecinok / p["id"] / "prispevok.json"
     f.write_text(json.dumps(p, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     git("add", str(f))
     git("commit", "-q", "-m", f"Sociálne siete: {p['id']} – {popis}")
@@ -121,7 +133,7 @@ def uloz(p: dict, popis: str) -> None:
     raise Chyba("Stav príspevku sa nepodarilo uložiť do repozitára")
 
 
-def zverejni(u: dict, p: dict, obrazky: list[str], ulozit=uloz) -> list[str]:
+def zverejni(u: dict, p: dict, obrazky: list[str], ulozit) -> list[str]:
     chyby = []
     for siet, fn in SIETE.items():
         if p[siet]:
@@ -139,33 +151,42 @@ def zverejni(u: dict, p: dict, obrazky: list[str], ulozit=uloz) -> list[str]:
     return chyby
 
 
+def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
+    """Jeden web; vráti, či prebehol bez chyby."""
+    if rezim == "kontrola":
+        u = ucty(token, w, stranka)
+        print(f"Stránka: {u['nazov']} | Instagram: {u['ig_meno'] or 'NEPREPOJENÝ'}")
+        return bool(u["ig"])
+    p = vyber(nacitaj(w), dt.datetime.now(ZoneInfo("Europe/Bratislava")).date())
+    if not p:
+        print(f"{w.nazov}: dnes nie je čo zverejniť.")
+        return True
+    u = ucty(token, w, stranka)
+    if not u["ig"]:
+        raise Chyba("K stránke nie je prepojený profesionálny účet na Instagrame")
+    # Presný commit: obrázky sú presne tie, ktoré boli schválené.
+    cesta = (w.priecinok / p["id"]).relative_to(KOREN).as_posix()
+    zaklad = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{git('rev-parse', 'HEAD')}/{cesta}"
+    chyby = zverejni(u, p, [f"{zaklad}/{i + 1}.jpg" for i in range(len(p["popisy"]))], lambda q, popis: uloz(w, q, popis))
+    for c in chyby:
+        print(f"::error::{w.nazov}: {c}")
+    return not chyby
+
+
 def main() -> int:
     rezim = sys.argv[1] if len(sys.argv) > 1 else "kontrola"
     token, stranka = os.environ.get("META_TOKEN", "").strip(), os.environ.get("FB_STRANKA_ID", "").strip()
     if not token:
         print("::notice::META_TOKEN nie je nastavený, nič sa nerobí.")
         return 1 if rezim == "kontrola" else 0
-    try:
-        if rezim == "kontrola":
-            u = ucty(token, stranka)
-            print(f"Stránka: {u['nazov']} | Instagram: {u['ig_meno'] or 'NEPREPOJENÝ'}")
-            return 0 if u["ig"] else 1
-        p = vyber(nacitaj(), dt.datetime.now(ZoneInfo("Europe/Bratislava")).date())
-        if not p:
-            print("Dnes nie je čo zverejniť.")
-            return 0
-        u = ucty(token, stranka)
-        if not u["ig"]:
-            raise Chyba("K stránke nie je prepojený profesionálny účet na Instagrame")
-        # Presný commit: obrázky sú presne tie, ktoré boli schválené.
-        zaklad = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{git('rev-parse', 'HEAD')}/socialne/prispevky/{p['id']}"
-        chyby = zverejni(u, p, [f"{zaklad}/{i + 1}.jpg" for i in range(len(p["popisy"]))])
-        for c in chyby:
-            print(f"::error::{c}")
-        return 1 if chyby else 0
-    except Chyba as e:
-        print(f"::error::{e}")
-        return 1
+    ok = True
+    for i, w in enumerate(WEBY):
+        try:
+            ok &= spusti(w, rezim, token, stranka if i == 0 else "")
+        except Chyba as e:  # chyba jedného webu nezastaví druhý
+            print(f"::error::{w.nazov}: {e}")
+            ok = False
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
