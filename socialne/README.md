@@ -12,7 +12,16 @@ robot jedným kľúčom. Každý má tri obrázky (1080 × 1350) a text.
 3. **Zverejnenie:** workflow `socialne.yml` raz denne spustí `scripts/socialne.py zverejni`, ktorý zverejní najviac jeden schválený príspevok na web.
    Ručne sa dá spustiť aj `kontrola`, ktorá len overí kľúč a nič nezverejní.
 
-Stav sietí je v poliach `fb` a `ig`: `null` = nezverejnené, `"prebieha"` = pokus sa začal, inak ID príspevku.
+## Príbehy
+
+Dvojica obrázkov 1080 × 1920 (otázka a odpoveď) v `pribehy/`, `pribehy-doplatky/` a `pribehy-fakticka/`, témy v `temy-pribehy.mjs`.
+Výroba: `node socialne/vyrob.mjs [doplatky|fakticka] pribehy [téma …]`. Schvaľujú a zverejňujú sa rovnako ako príspevky (`datum`, `schvalene`
+v `pribeh.json`), tým istým workflowom, najviac jeden denne na web. Po 24 hodinách zmiznú. API Mety nevie pridať klikateľný odkaz,
+anketu ani inú nálepku, tie sa dajú pridať len ručne v aplikácii.
+
+## Stav a kľúč
+
+Stav sietí je v poliach `fb` a `ig`: `null` = nezverejnené, `"prebieha"` = pokus sa začal, inak ID príspevku (pri príbehu zoznam ID).
 Pred každým pokusom sa zapíše a pushne `"prebieha"`, aby prerušený beh nikdy nezverejnil to isté dvakrát. Ak tam zostane,
 treba pozrieť stránku: keď príspevok na nej nie je, vrátiť `null`; keď je, zapísať jeho ID.
 
