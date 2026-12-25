@@ -1,0 +1,53 @@
+// Dáta pre príspevky Faktická poznámka: z repozitára faktickapoznamka (vedľajší priečinok alebo FAKTICKA_REPO).
+// Definície (prezentácie, vedenie schôdze, záverečné hlasovanie) sú rovnaké ako v jeho src/lib/data.ts, aby čísla sedeli s webom.
+import fs from 'node:fs';
+import path from 'node:path';
+import { nacitaj as nacitajObce } from './data.mjs';
+
+const CITANIE = /\s*[-–]\s*((?:prvé|druhé|tretie)(?:\s+a\s+(?:druhé|tretie))?)\s+čítanie\b.*$/is;
+const citanie = (v) => v.title.match(CITANIE)?.[1].toLowerCase().split(/\s+a\s+/).pop();
+const zaverecne = (v) => /celk|celok/i.test(v.detail ?? '') ? !/uznesen/i.test(v.detail)
+  : !v.detail && citanie(v) === 'tretie' && (!/pripomienk\S* prezident/i.test(v.title) || /celk|celok/i.test(v.title));
+
+export async function nacitaj(koren) {
+  const repo = path.join(process.env.FAKTICKA_REPO ?? path.join(path.dirname(koren), 'faktickapoznamka'), 'data');
+  const json = (f) => JSON.parse(fs.readFileSync(path.join(repo, f), 'utf8'));
+  const vsetky = (d) => fs.readdirSync(path.join(repo, d)).filter((f) => f.endsWith('.json')).map((f) => json(`${d}/${f}`));
+  const { obce, kraje } = await nacitajObce(koren);
+
+  const hlasovania = vsetky('votes').filter((v) => !/^prezentácia(\s+č\.\s*\d+)?\.?$/i.test(v.title.trim()))
+    .sort((a, b) => a.datetime.localeCompare(b.datetime) || a.id - b.id);
+  const reci = vsetky('speeches').flat(), VEDENIE = 'Vstup predsedajúceho', vedenie = {};
+  for (const x of reci) if (x.kind === VEDENIE) vedenie[x.speaker] = (vedenie[x.speaker] ?? 0) + 1;
+  const vystupenia = reci.filter((x) => !(x.kind === VEDENIE || (!x.kind && vedenie[x.speaker] >= 100)));
+  const druh = (re) => vystupenia.filter((x) => re.test(x.kind)).length;
+
+  const posledne = hlasovania.at(-1), teraz = new Date(posledne.datetime);
+  const poslanci = json('mps.json').filter((m) => m.id in posledne.votes);
+  const vek = (m) => { const n = new Date(m.born); return teraz.getUTCFullYear() - n.getUTCFullYear() - (teraz.toISOString().slice(5, 10) < m.born.slice(5) ? 1 : 0); };
+  const vekPresny = (m) => (teraz - new Date(m.born)) / (365.25 * 864e5);
+
+  // Bydlisko z profilu na nrsr.sk; časť mesta patrí k mestu, rovnaké názvy obcí rozlíši kraj.
+  const podlaObce = {}, nezaradene = [];
+  for (const m of poslanci) {
+    if (!m.city) continue;
+    const n = { 'Poprad- Spišská Sobota': 'Poprad', Poluvsie: 'Rajecké Teplice' }[m.city] ?? m.city, kraj = m.region?.replace(/ kraj$/, '');
+    const kandidati = obce.filter((o) => o.n === n), o = kandidati.find((x) => kraj && x.kraj.startsWith(kraj)) ?? (kandidati.length === 1 ? kandidati[0] : null);
+    if (o) podlaObce[o.n] = { n: o.n, p: o.p, kraj: o.kraj, pocet: (podlaObce[o.n]?.pocet ?? 0) + 1 }; else nezaradene.push(m.city);
+  }
+  if (nezaradene.length) throw new Error(`Bydlisko bez obce: ${nezaradene.join(', ')}`);
+  const obyvatelia = obce.reduce((s, o) => s + o.obyv, 0), bsk = obce.filter((o) => o.kraj === 'Bratislavský kraj').reduce((s, o) => s + o.obyv, 0);
+  const zakony = hlasovania.filter((v) => zaverecne(v) && v.passed);
+  const poHodinach = {}, poDnoch = {};
+  for (const v of hlasovania) { const h = v.datetime.slice(11, 13), d = v.datetime.slice(0, 10); poHodinach[h] = (poHodinach[h] ?? 0) + 1; poDnoch[d] = (poDnoch[d] ?? 0) + 1; }
+  return {
+    kraje, obce: obce.filter((o) => o.p).map(({ n, p, kraj }) => ({ n, p, posl: podlaObce[n]?.kraj === kraj ? podlaObce[n].pocet : 0 })),
+    stav: posledne.datetime.slice(0, 10).split('-').reverse().map(Number).join('. '),
+    hlasovani: hlasovania.length, poHodinach, poDnoch, neskoro: hlasovania.map((v) => v.datetime.slice(11, 16)).sort().pop(),
+    zakony: zakony.map((v) => ({ tlac: v.tlac, den: v.datetime.slice(0, 10), za: v.counts.Z })),
+    vystupeni: vystupenia.length, faktickych: druh(/faktick/i), vRozprave: druh(/^Vystúpenie v rozprave$/), procedurnych: druh(/procedurál/i),
+    poslancov: poslanci.length, veky: poslanci.filter((m) => m.born).map(vek).sort((a, b) => a - b), priemerVek: poslanci.filter((m) => m.born).reduce((s, m, _, a) => s + vekPresny(m) / a.length, 0),
+    bydliska: Object.values(podlaObce).sort((a, b) => b.pocet - a.pocet || a.n.localeCompare(b.n, 'sk')),
+    vBsk: poslanci.filter((m) => /^Bratislavsk/.test(m.region ?? '')).length, podielBsk: bsk / obyvatelia,
+  };
+}

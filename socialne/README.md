@@ -1,9 +1,11 @@
 # Facebook a Instagram
 
-Príspevky pre sociálne siete webov Mesto v číslach (`prispevky/`) a Doplatky liekov (`prispevky-doplatky/`). Oba weby obsluhuje tento
+Príspevky pre sociálne siete webov Mesto v číslach (`prispevky/`), Doplatky liekov (`prispevky-doplatky/`)
+a Faktická poznámka (`prispevky-fakticka/`). Všetky obsluhuje tento
 robot jedným kľúčom. Každý má tri obrázky (1080 × 1350) a text.
 
-1. **Výroba:** `node socialne/vyrob.mjs [doplatky] [téma …]` (potrebuje `npm ci` a Playwright s Chromium). Pre Doplatky treba vedľa repozitár
+1. **Výroba:** `node socialne/vyrob.mjs [doplatky|fakticka] [téma …]` (potrebuje `npm ci` a Playwright s Chromium). Pre Faktickú treba vedľa repozitár faktickapoznamka
+   (pravidlá nestrannosti sú v `temy-fakticka.mjs`). Pre Doplatky treba vedľa repozitár
    doplatkyliekov s vyrobenými stránkami (`data-doplatky.mjs`). Témy sú v `temy.mjs` a `temy-doplatky.mjs` (pravidlá o reklame liekov sú v hlavičke), vzhľad v `karusel.html`
    (A sklenené karty na rebríčky, B svietiaca mapa, C 3D čísla). Čísla sa počítajú z dát; keď veta s dátami nesedí, výroba skončí chybou.
 2. **Schválenie:** v `prispevky/<téma>/prispevok.json` nastaviť `datum` (RRRR-MM-DD) a `schvalene: true`, vždy až po súhlase majiteľa.

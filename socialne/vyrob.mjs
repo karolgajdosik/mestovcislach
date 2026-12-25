@@ -1,4 +1,4 @@
-// Vyrobí príspevky: node socialne/vyrob.mjs [doplatky] [téma …]  →  socialne/prispevky[-doplatky]/<téma>/{1,2,3}.jpg + prispevok.json
+// Vyrobí príspevky: node socialne/vyrob.mjs [doplatky|fakticka] [téma …]  →  socialne/prispevky[-web]/<téma>/{1,2,3}.jpg + prispevok.json
 // Už zverejnené alebo schválené príspevky neprepíše. Potrebuje `npm ci` a Playwright s Chromium.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const tu = import.meta.dirname, koren = path.dirname(tu);
-const web = process.argv[2] === 'doplatky' ? 'doplatky' : 'mesto', pripona = web === 'mesto' ? '' : `-${web}`;
+const web = ['doplatky', 'fakticka'].includes(process.argv[2]) ? process.argv[2] : 'mesto', pripona = web === 'mesto' ? '' : `-${web}`;
 const { nacitaj } = await import(`./data${pripona}.mjs`), { TEMY } = await import(`./temy${pripona}.mjs`);
 const D = await nacitaj(koren);
 const posledny = (f, g) => Object.values(JSON.parse(fs.readFileSync(path.join(koren, 'data/obce', f), 'utf8')).obce).map(g).sort().pop();

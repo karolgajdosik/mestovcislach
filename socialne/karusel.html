@@ -6,7 +6,9 @@
 :root{--akc:#7eeaff;--akc2:#ff8e99;--por:#ff6a78;--ziary:radial-gradient(700px 600px at 85% 25%,#c8102e99,#0000),radial-gradient(800px 700px at 10% 85%,#0e8fb088,#0000),radial-gradient(600px 500px at 90% 95%,#5b2bd077,#0000),#07090d;
 --c0:linear-gradient(155deg,#ff3b4e,#c8102e 55%,#7a0820);--c1:linear-gradient(155deg,#2ee0ff,#0a8fd0 55%,#0b3a8c);--c2:linear-gradient(155deg,#9b6bff,#5b2bd0 55%,#2a1070);--t0:#5e0517;--t1:#062a63;--t2:#1a084d}
 .doplatky{--akc:#3df5b0;--akc2:#ffb547;--por:#ffb547;--ziary:radial-gradient(700px 600px at 88% 22%,#0fae7a88,#0000),radial-gradient(800px 700px at 8% 88%,#6b5cff77,#0000),radial-gradient(600px 500px at 90% 98%,#ffb54733,#0000),#05070a;
---c0:linear-gradient(155deg,#14b981,#067a55 50%,#033d2c);--c1:linear-gradient(155deg,#8b7cff,#4f3fd0 55%,#20146e);--c2:linear-gradient(155deg,#f59a1f,#c25a08 55%,#6b2a02);--t0:#02271c;--t1:#140b4d;--t2:#451a00}body{font-family:SG;font-weight:500;color:#f3f6fa;width:1080px}
+--c0:linear-gradient(155deg,#14b981,#067a55 50%,#033d2c);--c1:linear-gradient(155deg,#8b7cff,#4f3fd0 55%,#20146e);--c2:linear-gradient(155deg,#f59a1f,#c25a08 55%,#6b2a02);--t0:#02271c;--t1:#140b4d;--t2:#451a00}
+.fakticka{--akc:#8ab4ff;--akc2:#f5b947;--por:#f5b947;--ziary:radial-gradient(800px 640px at 85% 20%,#2f62c999,#0000),radial-gradient(800px 700px at 8% 88%,#5a48c977,#0000),#0a0e18;
+--c0:linear-gradient(155deg,#4f86ee,#2450b8 52%,#0d1f55);--c1:linear-gradient(155deg,#8a78f0,#4c3bb8 55%,#1d1358);--c2:linear-gradient(155deg,#2fa5b8,#12667f 55%,#062b3c);--t0:#07133a;--t1:#120b42;--t2:#031b28}body{font-family:SG;font-weight:500;color:#f3f6fa;width:1080px}
 .s{position:relative;width:1080px;height:1350px;overflow:hidden}.s>*{position:absolute}
 .zn{left:72px;top:64px;display:flex;align-items:center;gap:18px;font-size:32px;font-weight:700}.zn svg{width:54px;height:54px}
 .zd{left:72px;bottom:58px;font:500 25px JB;opacity:.78}.sip{right:72px;bottom:46px;font-weight:700;font-size:32px}
@@ -28,6 +30,7 @@ canvas{left:0;top:0;width:1080px;height:1350px}
 const ZNACKY={
  mesto:{nazov:'Mesto v číslach',web:'mestovcislach.sk',logo:'<svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#c8102e"/><rect x="7" y="17" width="4" height="8" rx="1" fill="#fff"/><rect x="14" y="11" width="4" height="14" rx="1" fill="#fff"/><rect x="21" y="7" width="4" height="18" rx="1" fill="#fff"/></svg>'},
  doplatky:{nazov:'Doplatky liekov',web:'doplatkyliekov.sk',logo:'<svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0b1512" stroke="#3df5b055"/><rect x="4.500" y="10.250" width="23" height="11.500" rx="5.750" fill="#3df5b0"/><path d="M16 12h5.750a4 4 0 0 1 0 8H16z" fill="#1f6d53"/></svg>'},
+ fakticka:{nazov:'Faktická poznámka',web:'faktickapoznamka.sk',dalej:'Potiahnite →',logo:'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0c111d"/><g fill="#8ab4ff"><circle cx="12" cy="44" r="4.2"/><circle cx="16.5" cy="31" r="4.2"/><circle cx="25.5" cy="21.5" r="4.2"/><circle cx="38.5" cy="21.5" r="4.2"/><circle cx="47.5" cy="31" r="4.2"/><circle cx="52" cy="44" r="4.2"/><circle cx="24" cy="40" r="3.6" opacity=".6"/><circle cx="32" cy="33" r="3.6" opacity=".6"/><circle cx="40" cy="40" r="3.6" opacity=".6"/></g></svg>'},
 };
 const S=172.4,K=1/Math.cos(48.7*Math.PI/180),mx=l=>(l-16.8)*S,my=l=>(49.65-l)*S*K;
 const rgb=(a,b,t)=>a.map((x,i)=>Math.round(x+(b[i]-x)*t)).join(',');
@@ -35,6 +38,7 @@ const FARBY={
   zmena:o=>o.z10==null?null:[o.z10>0?'56,217,245':'255,59,78',Math.min(1,Math.abs(o.z10)/45)],
   teplota:o=>{if(o.tep==null)return null;const t=Math.max(0,Math.min(1,(o.tep-6)/6.5));return[t<.5?rgb([90,190,255],[190,110,255],t*2):rgb([190,110,255],[255,90,60],t*2-1),.3+Math.abs(t-.5)*.3]},
   lekaren:o=>{const t=Math.min(1,o.km/12);return[rgb([61,245,176],[255,150,50],Math.min(1,t*1.3)),.2+t*.5]},
+  poslanci:o=>o.posl?['138,180,255',Math.min(1,.45+Math.sqrt(o.posl)/8)]:['70,95,150',0],
 };
 function platno(){const c=document.createElement('canvas');c.width=1080;c.height=1350;document.querySelector('.s').prepend(c);return c.getContext('2d')}
 function mapa(g,D,farba,ox,oy,s,hr){g.lineJoin='round';
@@ -64,7 +68,7 @@ const T={
 window.kresli=async(sn,D,posledna,web='mesto')=>{
   await Promise.all(['700 20px SG','500 20px SG','700 20px JB','500 20px JB'].map(f=>document.fonts.load(f,'ľščťžý0')));
   const[tr,html,po]=T[sn.typ](sn),Z=ZNACKY[web];
-  document.body.innerHTML=`<div class="s ${tr} ${web}">${html}<div class="zn">${Z.logo}<span>${Z.nazov}</span></div><div class="zd">${sn.zdroj}</div><div class="sip">${posledna?Z.web:'Potiahni →'}</div></div>`;
+  document.body.innerHTML=`<div class="s ${tr} ${web}">${html}<div class="zn">${Z.logo}<span>${Z.nazov}</span></div><div class="zd">${sn.zdroj}</div><div class="sip">${posledna?Z.web:Z.dalej??'Potiahni →'}</div></div>`;
   if(po)po(D);
   // Kontrola, že text nepreteká mimo obrázka
   return[...document.querySelectorAll('.s>*:not(canvas)')].map(e=>e.getBoundingClientRect()).filter(r=>r.left<20||r.right>1062||r.bottom>1330).length+[...document.querySelectorAll('h1,h2')].filter(e=>e.scrollWidth>e.clientWidth+2).length;
