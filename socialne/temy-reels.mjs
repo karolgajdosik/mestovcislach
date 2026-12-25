@@ -1,4 +1,4 @@
-// Texty krátkych videí, obraz je v reels.js. Platia rovnaké pravidlá ako pre príspevky (pozri temy*.mjs). Bez adries webov, Facebook odkazy obmedzuje.
+// Texty krátkych videí, obraz je v reels.js. Platia rovnaké pravidlá ako pre príspevky (pozri temy*.mjs). Bez adries webov, vetu s webom pridáva robot.
 const cis = (v, d = 0) => v.toLocaleString('sk-SK', { minimumFractionDigits: d, maximumFractionDigits: d });
 
 export const REELS = {
@@ -20,5 +20,136 @@ export const REELS = {
   'fakticka/kolko-hlasov-treba': () => ({
     text: 'Koľko hlasov treba v Národnej rade?\n\n• Bežný zákon: väčšina prítomných. Poslancov musí byť prítomných aspoň 76, stačí teda najmenej 39 hlasov.\n• Zákon, ktorý vrátil prezident: aspoň 76 hlasov.\n• Zmena ústavy: aspoň 90 hlasov.\n\nZdroj: Ústava SR, čl. 84',
     tagy: '#slovensko #parlament #narodnarada #ustava',
+  }),
+
+  // Denné videá zo všeobecných šablón (SABLONY v reels.js)
+  'mesto/lesy': (D) => {
+    const t = D.obce.filter((o) => o.les > 50 && o.p), sr = Math.round(D.obce.reduce((s, o) => s + (o.les ?? 0) * o.ha, 0) / D.obce.reduce((s, o) => s + o.ha, 0));
+    return {
+      obraz: { typ: 'mapa', nadpis: 'Kde les pokrýva viac ako polovicu obce', farba: '70,235,130', body: t.map((o) => [...o.p, (o.les - 40) / 60]), bod: 14, veta: 'obcí má les na viac ako polovici územia', zaver: `Lesy pokrývajú ${sr} % Slovenska. Koľko ich je v tvojej obci?`, zdroj: `Zdroj: ŠÚ SR, ${D.rokUzemia}` },
+      text: `${cis(t.length)} slovenských obcí má les na viac ako polovici svojho územia. Celkovo lesné pozemky pokrývajú ${sr} % Slovenska.\n\nKoľko lesa je v tej tvojej?\n\nZdroj: Štatistický úrad SR, výmera územia ${D.rokUzemia}`,
+      tagy: '#slovensko #mestovcislach #les #priroda',
+    };
+  },
+  'mesto/tretie-mesto': (D) => {
+    const t = [...D.obce].sort((a, b) => b.obyv - a.obyv).slice(0, 6), m = ['Žilina', 'Prešov', 'Nitra'];
+    return {
+      kontrola: t[2].n === 'Prešov' && t[3].n === 'Žilina',
+      obraz: { typ: 'kviz', nadpis: 'Ktoré mesto je tretie najväčšie?', moznosti: m, spravna: 1, vysvetlenie: `Prešov má ${cis(t[2].obyv)} obyvateľov, Žilina o ${cis(t[2].obyv - t[3].obyv)} menej.`, zdroj: `Zdroj: ŠÚ SR, 31. 12. ${D.rokObyv}` },
+      text: `Bratislava je prvá, Košice druhé. A tretie najväčšie mesto na Slovensku?\n\nTipol si si správne? Napíš do komentára.\n\nZdroj: Štatistický úrad SR, stav k 31. 12. ${D.rokObyv}`,
+      tagy: '#slovensko #mestovcislach #presov #zilina #nitra',
+    };
+  },
+  'mesto/narodeni-a-zomreli': (D) => {
+    const n = D.narodeni, z = D.zomreli, r = D.rokyPohyb;
+    return {
+      kontrola: r.length === 10 && n[0] > z[0] && n.at(-1) < z.at(-1),
+      obraz: { typ: 'graf', nadpis: 'Rodí sa nás viac, alebo umiera?', roky: r, rady: [{ nazov: 'narodení', v: n }, { nazov: 'zomretí', v: z }], od: 35000, zaver: `V roku ${r.at(-1)} sa narodilo o ${cis(z.at(-1) - n.at(-1))} ľudí menej, ako zomrelo.`, zdroj: `Zdroj: ŠÚ SR, ${r[0]} – ${r.at(-1)}` },
+      text: `V roku ${r[0]} sa na Slovensku narodilo ${cis(n[0])} detí a zomrelo ${cis(z[0])} ľudí. V roku ${r.at(-1)} to bolo ${cis(n.at(-1))} narodených a ${cis(z.at(-1))} zomretých.\n\nAko je to u vás v obci?\n\nZdroj: Štatistický úrad SR, súčet za obce, ${r[0]} – ${r.at(-1)}`,
+      tagy: '#slovensko #mestovcislach #demografia',
+    };
+  },
+  'mesto/cyklotrasy': (D) => {
+    const t = D.obce.filter((o) => o.cyklo).sort((a, b) => b.cyklo - a.cyklo).slice(0, 5);
+    return {
+      obraz: { typ: 'rebricek', nadpis: 'Kde je najviac cyklotrás?', riadky: t.map((o) => [o.n, o.okr === o.n ? o.kraj : `okres ${o.okr}`, o.cyklo]), jednotka: 'km', zaver: 'Koľko kilometrov cyklotrás má tvoja obec?', zdroj: `Zdroj: OpenStreetMap, ${D.denTrasy}` },
+      text: `Kde na Slovensku vedie najviac kilometrov značených cyklotrás?\n\n${t.map((o, i) => `${i + 1}. ${o.n}: ${cis(o.cyklo)} km`).join('\n')}\n\nJazdíš aj v zime?\n\nZdroj: © prispievatelia OpenStreetMap, ${D.denTrasy}, trasy na území obce`,
+      tagy: '#slovensko #mestovcislach #cyklotrasy #bicykel',
+    };
+  },
+  'mesto/kam-ide-vlak': (D) => {
+    const t = D.obce.filter((o) => o.vlak && o.p), podiel = Math.round((100 * t.length) / D.obce.length);
+    return {
+      obraz: { typ: 'mapa', nadpis: 'Do ktorých obcí ide vlak?', farba: '255,190,80', body: t.map((o) => o.p), bod: 17, veta: `obcí má zastávku vlaku, teda ${podiel} % obcí`, zaver: 'Zastaví vlak aj v tvojej obci? Pozri si počet spojov.', zdroj: `Zdroj: ŽSR, grafikon k ${D.denVlaky}` },
+      text: `Osobný vlak zastavuje v ${cis(t.length)} slovenských obciach, to je ${podiel} % zo všetkých. Na mape vidno, kadiaľ vedú trate.\n\nZastaví aj v tej tvojej?\n\nZdroj: ŽSR, grafikon vlakovej dopravy k ${D.denVlaky}, výpočet Mesto v číslach`,
+      tagy: '#slovensko #mestovcislach #vlak #zeleznica',
+    };
+  },
+  'mesto/do-50-ludi': (D) => {
+    const n = D.obce.filter((o) => o.obyv < 50).length, sto = D.obce.filter((o) => o.obyv < 100).length;
+    return {
+      obraz: { typ: 'cislo', nadpis: 'V koľkých obciach žije menej ako 50 ľudí?', cislo: n, velkost: 420, veta: `z ${cis(D.obce.length)} slovenských obcí`, zaver: `Menej ako 100 ľudí má ${cis(sto)} obcí. Koľko vás je v tej tvojej?`, zdroj: `Zdroj: ŠÚ SR, 31. 12. ${D.rokObyv}`, pozadie: 'c1' },
+      text: `${cis(n)} slovenských obcí má menej ako 50 obyvateľov. Na silvestrovskej oslave by sa tam všetci zmestili do jednej sály.\n\nMenej ako 100 obyvateľov má ${cis(sto)} obcí. Koľko vás je v tej tvojej?\n\nZdroj: Štatistický úrad SR, stav k 31. 12. ${D.rokObyv}`,
+      tagy: '#slovensko #mestovcislach #silvester #dedina',
+    };
+  },
+  'doplatky/kosik-v-case': (D) => {
+    const v = D.kosikPriemer, m = D.kosikMesiace, e = (x) => `${cis(x, 2)} €`;
+    return {
+      kontrola: m[0] === '1/2025' && v.at(-1) < v[0],
+      obraz: { typ: 'graf', nadpis: 'Ako sa menia doplatky za bežné lieky', roky: m, rady: [{ nazov: '42 bežných liekov spolu', v }], miesta: 2, jednotka: '€', od: 80, zaver: `V januári 2025 to bolo ${e(v[0])}, v zozname od ${D.zoznamDen} už ${e(v.at(-1))}.`, zdroj: `Zdroj: MZ SR, výpočet webu, ${m[0]} – ${m.at(-1)}` },
+      text: `Zobrali sme 42 bežných liekov, z každého jedno balenie, a každý mesiac spočítali ich priemerné doplatky.\n\nV januári 2025 to bolo spolu ${e(v[0])}, v zozname od ${D.zoznamDen} je to ${e(v.at(-1))}. Pri jednotlivých liekoch sa doplatky vyvíjajú rôzne.\n\nZdroj: Ministerstvo zdravotníctva SR, vlastný výpočet. Ide o najvyššie možné doplatky.`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #lekaren #peniaze',
+    };
+  },
+  'doplatky/zachranky': (D) => ({
+    obraz: { typ: 'mapa', nadpis: 'Odkiaľ vyrážajú záchranky?', farba: '255,95,95', body: D.stanice, bod: 24, veta: `obcí a miest má záchranku, spolu ${cis(D.zzs)} posádok`, zaver: 'Pri ohrození života volaj 155 alebo 112.', zdroj: 'Zdroj: vyhláška č. 116/2025 Z. z.' },
+    text: `Sieť záchrannej služby má na Slovensku ${cis(D.zzs)} posádok v ${cis(D.stanice.length)} obciach a mestách.\n\nPri ohrození života volaj 155 alebo 112. Povedz, čo sa stalo, kde si a koľko ľudí potrebuje pomoc. Hovor neukončuj ako prvý.\n\nZdroj: vyhláška č. 116/2025 Z. z.`,
+    tagy: '#slovensko #doplatkyliekov #zdravie #zachranka #155',
+  }),
+  'doplatky/kolko-krat-k-zubarovi': () => ({
+    obraz: { typ: 'kviz', nadpis: 'Ako často máš nárok na preventívnu prehliadku u\u00a0zubára?', velkostNadpisu: 72, moznosti: ['Raz za rok', 'Raz za 2 roky', 'Raz za 5 rokov'], spravna: 0, vysvetlenie: 'Dospelí majú nárok na jednu prehliadku ročne. Platí ju poisťovňa u\u00a0zmluvného zubára.', zdroj: 'Zdroj: zákon č. 577/2004, § 2' },
+    text: 'Kedy si bol naposledy na preventívnej prehliadke u zubára?\n\nDospelý má nárok na jednu za rok. Platí ju poisťovňa u zubára, ktorý s ňou má zmluvu.\n\nPošli to niekomu, kto to stále odkladá.\n\nZdroj: zákon č. 577/2004 Z. z., § 2',
+    tagy: '#slovensko #doplatkyliekov #zdravie #zubar #prevencia',
+  }),
+  'doplatky/lekarne-v-krajoch': (D) => {
+    const t = D.vKraji.slice(0, 5), z = D.vKraji.at(-1);
+    return {
+      obraz: { typ: 'rebricek', nadpis: 'Ktorý kraj má najviac lekární na obyvateľa?', velkostNadpisu: 76, riadky: t.map((k) => [k.n, `${cis(k.l)} lekární a pobočiek`, k.na10]), miesta: 1, zaver: `Čísla sú na 10 000 ľudí. Najmenej má ${z.n}, ${cis(z.na10, 1)}.`, zdroj: `Zdroj: e-VÚC, ${D.lekarneDen}; ŠÚ SR` },
+      text: `V ktorom kraji je najviac lekární na 10 000 obyvateľov?\n\n${D.vKraji.map((k, i) => `${i + 1}. ${k.n}: ${cis(k.na10, 1)}`).join('\n')}\n\nSpolu je na Slovensku ${cis(D.lekarni)} lekární a ich pobočiek.\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.lekarneDen}, Štatistický úrad SR`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #lekaren',
+    };
+  },
+  'doplatky/kolko-baleni': (D) => {
+    const n = Math.round(D.balenia / 100) * 100;
+    return {
+      kontrola: n > 4000 && n < 5000,
+      obraz: { typ: 'kviz', nadpis: 'Koľko balení liekov hradí poisťovňa?', moznosti: [`Asi ${cis(1500)}`, `Asi ${cis(3000)}`, `Asi ${cis(n)}`], spravna: 2, vysvetlenie: `V zozname ich je ${cis(D.balenia)}. Bez doplatku je z nich ${cis(D.bezDoplatku)}.`, zdroj: `Zdroj: MZ SR, zoznam od ${D.zoznamDen}` },
+      text: `Zoznam hradených liekov vydáva ministerstvo každý mesiac. Koľko balení v ňom podľa teba je?\n\nV zozname od ${D.zoznamDen} ich je ${cis(D.balenia)}, bez doplatku ${cis(D.bezDoplatku)}.\n\nZdroj: Ministerstvo zdravotníctva SR`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #lekaren',
+    };
+  },
+  'doplatky/nulovy-limit-2027': (D) => ({
+    obraz: { typ: 'cislo', nadpis: 'Do akého dôchodku má dôchodca nulový limit na doplatky?', velkostNadpisu: 76, cislo: D.limitDochodok, jednotka: '€', velkost: 300, veta: `mesačne a všetky príjmy spolu do ${cis(D.limitPrijem)} € za štvrťrok`, zaver: 'Doplatky vráti poisťovňa sama, žiadať netreba. Pošli to rodičom.', zdroj: 'Zdroj: zákon č. 577/2004, § 87a, rok 2027', pozadie: 'c1' },
+    text: `Od januára 2027 má nulový limit na doplatky dôchodca s dôchodkom do ${cis(D.limitDochodok)} € mesačne, ak všetky jeho príjmy nie sú vyššie ako ${cis(D.limitPrijem)} € za štvrťrok.\n\nPočíta sa doplatok za najlacnejší náhradný liek. V lekárni ho zaplatí a poisťovňa mu ho po skončení štvrťroka vráti, do 90 dní a bez žiadosti.\n\nPošli to rodičom alebo starým rodičom.\n\nZdroj: zákon č. 577/2004 Z. z., § 87a`,
+    tagy: '#slovensko #doplatkyliekov #zdravie #dochodca #peniaze',
+  }),
+  'fakticka/vek-kandidata': () => ({
+    obraz: { typ: 'kviz', nadpis: 'Od koľkých rokov možno kandidovať za poslanca?', velkostNadpisu: 80, moznosti: ['Od 18 rokov', 'Od 21 rokov', 'Od 25 rokov'], spravna: 1, vysvetlenie: 'Kandidát musí mať 21 rokov, volebné právo a\u00a0trvalý pobyt na Slovensku.', zdroj: 'Zdroj: Ústava SR, čl. 74' },
+    text: 'Voliť možno od 18 rokov. Od koľkých rokov však možno za poslanca Národnej rady kandidovať?\n\nZa poslanca možno zvoliť občana, ktorý má volebné právo, dosiahol 21 rokov a má trvalý pobyt na Slovensku.\n\nZdroj: Ústava SR, čl. 74',
+    tagy: '#slovensko #parlament #narodnarada #ustava #volby',
+  }),
+  'fakticka/hlasovania-v-case': (D) => ({
+    obraz: { typ: 'graf', nadpis: 'Ako pribúdajú hlasovania v parlamente', roky: D.mesiace, rady: [{ nazov: 'hlasovaní spolu', v: D.kumulativne }], od: 0, zaver: `Od októbra 2023 ich bolo ${cis(D.hlasovani)}. Každé nájdete na našom webe.`, zdroj: `Zdroj: nrsr.sk, stav ${D.stav}` },
+    kontrola: D.kumulativne.at(-1) === D.hlasovani,
+    text: `Od začiatku volebného obdobia v októbri 2023 hlasoval parlament ${cis(D.hlasovani)}-krát.\n\nKrivka stojí v mesiacoch bez schôdze a rastie, keď poslanci hlasujú o viacerých zákonoch naraz.\n\nZdroj: nrsr.sk, stav ${D.stav}, bez prezentácií`,
+    tagy: '#slovensko #parlament #narodnarada #hlasovanie',
+  }),
+  'fakticka/kolko-navrhov-prejde': (D) => {
+    const p = Math.round((100 * D.schvalenych) / D.hlasovani);
+    return {
+      obraz: { typ: 'cislo', nadpis: 'Koľko hlasovaní v parlamente sa skončí schválením?', velkostNadpisu: 78, cislo: p, podiel: p, jednotka: '%', velkost: 300, veta: 'hlasovaní sa od októbra 2023 skončilo schválením', zaver: `Ráta sa všetkých ${cis(D.hlasovani)} hlasovaní, aj o programe a pozmeňujúcich návrhoch.`, zdroj: `Zdroj: nrsr.sk, stav ${D.stav}`, pozadie: 'c0' },
+      text: `Z ${cis(D.hlasovani)} hlasovaní od októbra 2023 sa ${p} % skončilo schválením.\n\nRátajú sa všetky hlasovania: o zákonoch, pozmeňujúcich návrhoch, programe schôdze aj o postupe pri rokovaní.\n\nZdroj: nrsr.sk, 25. 10. 2023 – ${D.stav}, bez prezentácií`,
+      tagy: '#slovensko #parlament #narodnarada #hlasovanie',
+    };
+  },
+  'fakticka/kto-vrati-zakon': () => ({
+    obraz: { typ: 'kviz', nadpis: 'Kto môže vrátiť schválený zákon parlamentu?', velkostNadpisu: 80, moznosti: ['Predseda vlády', 'Ústavný súd', 'Prezident'], spravna: 2, vysvetlenie: 'Prezident môže zákon vrátiť s\u00a0pripomienkami do 15 dní od doručenia.', zdroj: 'Zdroj: Ústava SR, čl. 102' },
+    text: 'Parlament schváli zákon. Kto ho môže vrátiť na opätovné prerokovanie?\n\nPrezident, a to s pripomienkami do 15 dní od doručenia. Parlament ho potom prerokuje znova a na schválenie potrebuje aspoň 76 hlasov.\n\nZdroj: Ústava SR, čl. 84 a čl. 102',
+    tagy: '#slovensko #parlament #narodnarada #ustava #zakony',
+  }),
+  'fakticka/v-ktory-den-sa-hlasuje': (D) => {
+    const dni = ['Pondelok', 'Utorok', 'Streda', 'Štvrtok', 'Piatok'].map((n, i) => [n, `${cis((100 * D.dniTyzdna[i + 1]) / D.hlasovani, 1)} % hlasovaní`, D.dniTyzdna[i + 1]]).sort((a, b) => b[2] - a[2]);
+    return {
+      kontrola: D.dniTyzdna[0] === 0 && D.dniTyzdna[6] === 0,
+      obraz: { typ: 'rebricek', nadpis: 'V ktorý deň sa v parlamente hlasuje najviac?', velkostNadpisu: 78, riadky: dni, zaver: `Najviac hlasovaní pripadá na ${{ Utorok: 'utorok', Streda: 'stredu', Štvrtok: 'štvrtok' }[dni[0][0]]}. Čo bolo naposledy, nájdete na webe.`, zdroj: `Zdroj: nrsr.sk, 25. 10. 2023 – ${D.stav}` },
+      text: `V ktorý deň týždňa hlasuje parlament najčastejšie?\n\n${dni.map((d, i) => `${i + 1}. ${d[0].toLowerCase()}: ${cis(d[2])}`).join('\n')}\n\nZdroj: nrsr.sk, 25. 10. 2023 – ${D.stav}, bez prezentácií`,
+      tagy: '#slovensko #parlament #narodnarada #hlasovanie',
+    };
+  },
+  'fakticka/kolko-vystupeni': (D) => ({
+    obraz: { typ: 'cislo', nadpis: 'Koľkokrát sa rečníci v parlamente ujali slova?', velkostNadpisu: 80, cislo: D.vystupeni, velkost: 260, veta: 'vystúpení zaznelo v tomto volebnom období', zaver: `Z toho ${cis(D.faktickych)} boli faktické poznámky. Prepisy nájdete na našom webe.`, zdroj: `Zdroj: nrsr.sk, stav ${D.stav}`, pozadie: 'c2' },
+    text: `Od októbra 2023 zaznelo v Národnej rade ${cis(D.vystupeni)} vystúpení poslancov, ministrov a ďalších rečníkov. Z toho ${cis(D.faktickych)} boli faktické poznámky.\n\nZdroj: nrsr.sk, 25. 10. 2023 – ${D.stav}, bez vedenia schôdze`,
+    tagy: '#slovensko #parlament #narodnarada',
   }),
 };

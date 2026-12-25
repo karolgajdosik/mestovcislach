@@ -10,7 +10,7 @@
 .fakticka{--akc:#8ab4ff;--akc2:#f5b947;--por:#f5b947;--ziary:radial-gradient(800px 640px at 85% 20%,#2f62c999,#0000),radial-gradient(800px 700px at 8% 88%,#5a48c977,#0000),#0a0e18;
 --c0:linear-gradient(155deg,#4f86ee,#2450b8 52%,#0d1f55);--c1:linear-gradient(155deg,#8a78f0,#4c3bb8 55%,#1d1358);--c2:linear-gradient(155deg,#2fa5b8,#12667f 55%,#062b3c);--t0:#07133a;--t1:#120b42;--t2:#031b28}body{font-family:SG;font-weight:500;color:#f3f6fa;width:1080px}
 .s{position:relative;width:1080px;height:1350px;overflow:hidden}.s>*{position:absolute}
-.zn{left:72px;top:64px;display:flex;align-items:center;gap:18px;font-size:32px;font-weight:700}.zn svg{width:54px;height:54px}
+.zn{left:72px;top:64px;display:flex;align-items:center;gap:18px;font-size:32px;font-weight:700}.zn svg{width:60px;height:60px}.zn span{line-height:1.12}.zn small{display:block;font:500 26px JB;letter-spacing:-.5px;opacity:.85}
 .zd{left:72px;bottom:58px;font:500 25px JB;opacity:.78}.sip{right:72px;bottom:46px;font-weight:700;font-size:32px}
 h1{left:72px;top:176px;width:940px;font-size:104px;line-height:1.03;letter-spacing:-4px;font-weight:700}
 h2{left:72px;top:172px;width:940px;font-size:66px;line-height:1.08;letter-spacing:-2px;font-weight:700}
@@ -29,6 +29,10 @@ canvas{left:0;top:0;width:1080px;height:1350px}
 .pr{height:1920px}.pr canvas{height:1920px}.pr .zn{top:270px}.pr h1{top:380px;font-size:96px}.pr .zd{bottom:360px}.pr .sip{left:72px;right:72px;bottom:430px;font-size:40px}
 .o{left:72px;right:72px;height:150px;border-radius:44px;display:flex;align-items:center;gap:36px;padding:0 44px;font-size:56px;font-weight:700}.o em{font:700 50px JB;color:var(--akc)}
 .pr .odp{left:72px;top:376px;font-size:44px;font-weight:700;padding:12px 30px;border-radius:99px;background:#ffffff2b;border:2px solid #ffffff66}
+/* Rebríček vo videu */
+.rr{left:72px;right:72px;height:138px;border-radius:36px;display:flex;align-items:center;gap:30px;padding:0 38px;overflow:hidden;background:#ffffff1a;border:2px solid #ffffff3d}.rr>*{position:relative}.rr .rv{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#ffffff14,color-mix(in srgb,var(--akc) 42%,#0000));}
+.rr em{font:700 48px JB;color:var(--por);min-width:32px}.rr em:empty{display:none}.rr>div:not(.rv){flex:1;min-width:0}.rr strong{font-size:44px;line-height:1.05;display:block}.rr small{font:500 25px JB;opacity:.85}.rr b{font:700 50px JB;letter-spacing:-3px;white-space:nowrap}
+.pr .k{backdrop-filter:none}#web{font-size:58px;letter-spacing:-1px;bottom:412px;width:max-content;right:auto;color:var(--akc)}.c0 #web,.c1 #web,.c2 #web{color:#fff}
 </style><body></body>
 <script>
 const ZNACKY={
@@ -36,6 +40,7 @@ const ZNACKY={
  doplatky:{nazov:'Doplatky liekov',web:'doplatkyliekov.sk',logo:'<svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0b1512" stroke="#3df5b055"/><rect x="4.500" y="10.250" width="23" height="11.500" rx="5.750" fill="#3df5b0"/><path d="M16 12h5.750a4 4 0 0 1 0 8H16z" fill="#1f6d53"/></svg>'},
  fakticka:{nazov:'Faktická poznámka',web:'faktickapoznamka.sk',dalej:'Potiahnite →',logo:'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0c111d"/><g fill="#8ab4ff"><circle cx="12" cy="44" r="4.2"/><circle cx="16.5" cy="31" r="4.2"/><circle cx="25.5" cy="21.5" r="4.2"/><circle cx="38.5" cy="21.5" r="4.2"/><circle cx="47.5" cy="31" r="4.2"/><circle cx="52" cy="44" r="4.2"/><circle cx="24" cy="40" r="3.6" opacity=".6"/><circle cx="32" cy="33" r="3.6" opacity=".6"/><circle cx="40" cy="40" r="3.6" opacity=".6"/></g></svg>'},
 };
+window.znacka=Z=>`<div class="zn">${Z.logo}<span>${Z.nazov}<small>${Z.web}</small></span></div>`;
 const S=172.4,K=1/Math.cos(48.7*Math.PI/180),mx=l=>(l-16.8)*S,my=l=>(49.65-l)*S*K;
 const rgb=(a,b,t)=>a.map((x,i)=>Math.round(x+(b[i]-x)*t)).join(',');
 const FARBY={
@@ -79,7 +84,7 @@ window.kresli=async(sn,D,posledna,web='mesto')=>{
   const pribeh=sn.typ[0]==='p';
   await Promise.all(['700 20px SG','500 20px SG','700 20px JB','500 20px JB'].map(f=>document.fonts.load(f,'ľščťžý0')));
   const[tr,html,po]=T[sn.typ](sn),Z=ZNACKY[web];
-  document.body.innerHTML=`<div class="s ${tr} ${web}">${html}<div class="zn">${Z.logo}<span>${Z.nazov}</span></div><div class="zd">${sn.zdroj}</div><div class="sip">${posledna?Z.web:pribeh?'Odpoveď je na ďalšom obrázku →':Z.dalej??'Potiahni →'}</div></div>`;
+  document.body.innerHTML=`<div class="s ${tr} ${web}">${html}${window.znacka(Z)}<div class="zd">${sn.zdroj}</div><div class="sip">${posledna?Z.web:pribeh?'Odpoveď je na ďalšom obrázku →':Z.dalej??'Potiahni →'}</div></div>`;
   if(po)po(D);
   // Kontrola, že text nepreteká mimo obrázka
   return[...document.querySelectorAll('.s>*:not(canvas)')].map(e=>e.getBoundingClientRect()).filter(r=>r.left<20||r.right>1062||r.bottom>(pribeh?1600:1330)).length+[...document.querySelectorAll('h1,h2')].filter(e=>e.scrollWidth>e.clientWidth+2).length;

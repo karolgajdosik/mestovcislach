@@ -93,4 +93,18 @@ export const TEMY = {
       popisy: ['Návrh zákona prechádza tromi čítaniami.', 'Kroky: prvé čítanie, výbory, druhé čítanie, tretie čítanie, prezident a Zbierka zákonov.', `Od októbra 2023 bolo schválených ${D.zakony.length} zákonov.`],
     };
   },
+  'rok-v-parlamente': (D) => {
+    const r = D.rok, z = `Zdroj: nrsr.sk, stav ${D.stav}`;
+    return {
+      snimky: [
+        { typ: 'cObal', nadpis: `Koľkokrát hlasoval parlament v roku ${r.rok}?`, cislo: cis(r.hlasovani), velkost: 290, otazka: `Hlasovalo sa počas ${r.dni} dní.`, zdroj: z },
+        { typ: 'aZaver', nadpis: `Rok ${r.rok} v Národnej rade`, karty: [[cis(r.zakonov), 'schválených zákonov'], [cis(r.dni), 'dní, keď sa hlasovalo']], zdroj: z },
+        { typ: 'cZaver', nadpis: 'V priemere za jeden hlasovací deň', cislo: cis(Math.round(r.hlasovani / r.dni)), velkost: 400, text: 'hlasovaní. Ako dopadlo každé z nich, nájdete na webe.', zdroj: z },
+      ],
+      kontrola: r.rok === '2026' && r.zakonov > 50,
+      text: `Rok ${r.rok} v Národnej rade v číslach:\n\n• ${cis(r.hlasovani)} hlasovaní\n• ${r.dni} dní, keď sa hlasovalo\n• ${r.zakonov} schválených zákonov\n\nNa jeden hlasovací deň pripadá v priemere ${Math.round(r.hlasovani / r.dni)} hlasovaní.\n\nZdroj: nrsr.sk, stav ${D.stav}, bez prezentácií. Schválený zákon znamená záverečné hlasovanie, v ktorom návrh prešiel.`,
+      tagy: `${TAGY} #rok2026`,
+      popisy: [`V roku ${r.rok} bolo ${cis(r.hlasovani)} hlasovaní.`, `Schválených zákonov bolo ${r.zakonov}, hlasovalo sa ${r.dni} dní.`, `Na hlasovací deň pripadá v priemere ${Math.round(r.hlasovani / r.dni)} hlasovaní.`],
+    };
+  },
 };

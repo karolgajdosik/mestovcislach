@@ -40,7 +40,13 @@ export async function nacitaj(koren) {
   const zakony = hlasovania.filter((v) => zaverecne(v) && v.passed);
   const poHodinach = {}, poDnoch = {};
   for (const v of hlasovania) { const h = v.datetime.slice(11, 13), d = v.datetime.slice(0, 10); poHodinach[h] = (poHodinach[h] ?? 0) + 1; poDnoch[d] = (poDnoch[d] ?? 0) + 1; }
+  const poMesiacoch = {}, dniTyzdna = Array(7).fill(0), rok = posledne.datetime.slice(0, 4), v = hlasovania.filter((x) => x.datetime.startsWith(rok));
+  for (const x of hlasovania) { const m = x.datetime.slice(0, 7); poMesiacoch[m] = (poMesiacoch[m] ?? 0) + 1; dniTyzdna[new Date(x.datetime.slice(0, 10)).getUTCDay()]++; }
+  const mesiace = []; for (let r = 2023, m = 10; `${r}-${String(m).padStart(2, '0')}` <= posledne.datetime.slice(0, 7); m === 12 ? (r++, m = 1) : m++) mesiace.push(`${r}-${String(m).padStart(2, '0')}`);
+  let spolu = 0;
   return {
+    mesiace: mesiace.map((m) => m.split('-').reverse().map(Number).join('/')), kumulativne: mesiace.map((m) => (spolu += poMesiacoch[m] ?? 0)), dniTyzdna, schvalenych: hlasovania.filter((x) => x.passed).length,
+    rok: { rok, hlasovani: v.length, dni: new Set(v.map((x) => x.datetime.slice(0, 10))).size, zakonov: zakony.filter((x) => x.datetime.startsWith(rok)).length },
     kraje, obce: obce.filter((o) => o.p).map(({ n, p, kraj }) => ({ n, p, posl: podlaObce[n]?.kraj === kraj ? podlaObce[n].pocet : 0 })),
     stav: posledne.datetime.slice(0, 10).split('-').reverse().map(Number).join('. '),
     hlasovani: hlasovania.length, poHodinach, poDnoch, neskoro: hlasovania.map((v) => v.datetime.slice(11, 16)).sort().pop(),
