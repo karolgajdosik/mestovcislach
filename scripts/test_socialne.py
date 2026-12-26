@@ -59,6 +59,18 @@ class Zverejnenie(unittest.TestCase):
             s.na_instagram(U, p(), ["u1", "u2"])
         self.assertEqual([c for m, c, _ in vol if m == "POST"], ["2/media", "2/media", "2/media", "2/media_publish"])
         self.assertEqual(vol[4][2]["children"], "id1,id2")
+        self.assertNotIn("collaborators", vol[4][2])
+
+    def test_spoluautori(self):
+        for obrazky, pocet in ((["u1"], 1), (["u1", "u2"], 3)):
+            vol = []
+            with mock.patch.object(s, "volaj", lambda m, c, t, **d: vol.append((m, c, d)) or {"id": "k", "status_code": "FINISHED"}):
+                s.na_instagram(U, p(spoluautori=["profil"]), obrazky)
+            media = [d for m, c, d in vol if c == "2/media"]
+            self.assertEqual(len(media), pocet)
+            self.assertEqual(json.loads(media[-1]["collaborators"]), ["profil"])
+            self.assertTrue(all("collaborators" not in d for d in media[:-1]))
+            self.assertEqual(media[-1].get("image_url"), "u1" if pocet == 1 else None)
 
 
 class Stranka(unittest.TestCase):
@@ -248,7 +260,10 @@ class Obsah(unittest.TestCase):
     def skontroluj(self, w, q):
         d = w.priecinok / q["id"]
         self.assertEqual(d.name, q["id"])
-        self.assertTrue(2 <= len(q["popisy"]) <= 10)
+        self.assertTrue((1 if q.get("spoluautori") else 2) <= len(q["popisy"]) <= 10)
+        self.assertLessEqual(len(q.get("spoluautori", [])), 3)
+        for meno in q.get("spoluautori", []):
+            self.assertRegex(meno, r"^[a-z0-9._]{1,30}$")
         for i in range(len(q["popisy"])):
             self.assertEqual((d / f"{i + 1}.jpg").read_bytes()[:2], b"\xff\xd8")
         self.assertLessEqual(len(s.text_instagram({"web": w.id}, q, q.get("anketa", {}).get("otazka", ""))), 2200)
