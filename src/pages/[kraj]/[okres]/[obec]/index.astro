@@ -762,7 +762,7 @@ const blok = (id: string) => obsah.find((x) => x.id === id);
       <h2>Podnebie {kliI.obdobie}</h2>
       <ul class="ob-cisla">
         <li><b>{des(kli[0], 1)} °C <Por x={kli[0]} r={kliI.sr?.[0]} kto="medián obcí SR" /></b><span>priemerná ročná teplota{kliI.sr ? ` (medián obcí SR ${des(kliI.sr[0], 1)} °C)` : ''}</span></li>
-        <li><b>{fmt(kli[1])} mm <Por x={kli[1]} r={kliI.sr?.[1]} kto="Slovensko" /></b><span>zrážok za rok{kliI.sr ? ` (SR ${fmt(Math.round(kliI.sr[1]))} mm)` : ''}</span></li>
+        <li><b>{fmt(kli[1])} mm <Por x={kli[1]} r={kliI.sr?.[1]} kto="medián obcí SR" /></b><span>zrážok za rok{kliI.sr ? ` (medián obcí SR ${fmt(Math.round(kliI.sr[1]))} mm)` : ''}</span></li>
         <li><b>{fmt(kli[2])}</b><span>mrazových dní ročne (minimum pod 0 °C)</span></li>
         <li><b>{fmt(kli[3])}</b><span>letných dní (aspoň 25 °C), z toho {des(kli[4], kli[4] < 10 ? 1 : 0)} tropických (aspoň 30 °C)</span></li>
         <li><b>{fmt(kli[5])}</b><span>dní ročne so snežením aspoň 1 cm</span></li>
