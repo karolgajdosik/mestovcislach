@@ -55,6 +55,14 @@ def test_den_zo_skupiny():
     assert z.den_zo_skupiny({"NAZOV": "x", "EXPR_1": "2026-03-09", "n": 1}, False) == "2026-03-09"
 
 
+def test_prepocitaju_sa_len_posledne_mesiace():
+    od = z.zaciatok_prepoctu(datetime(2027, 1, 5))
+    assert od == "2026-10-01"
+    stare = {"2026-08": 5, "2026-09": 6, "2026-10": 7, "2026-11": 8}
+    assert z.spoj_mesiace(stare, {"2026-10": 70, "2026-12": 90}, od) == {"2026-08": 5, "2026-09": 6, "2026-10": 70, "2026-12": 90}
+    assert z.spoj_mesiace(stare, {"2026-10": 70}, None) == {"2026-10": 70}
+
+
 if __name__ == "__main__":
     for nazov, f in list(globals().items()):
         if nazov.startswith("test_"):

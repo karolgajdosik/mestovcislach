@@ -44,6 +44,8 @@ KATEGORIE = {
 UA = "mestovcislach.sk (github.com/karolgajdosik/mestovcislach)"
 TZ = ZoneInfo("Europe/Bratislava")
 TYZDNE = 8
+MESIACE_SPAT = 3  # toľko minulých mesiacov prepočítame zakaždým (mesto opravuje údaje spätne až 2 mesiace)
+MESACNE_METODA = 2  # po zmene výpočtu mesačných priemerov zvýšiť, prepočíta sa celá história (trvá aj desať minút)
 MIN_HODIN = 20  # menej hodinových záznamov = neúplný deň
 MIN_CAKANE = 30  # nula je výpadok, len ak by za ten čas malo prejsť aspoň toľkoto (inak môže byť skutočná)
 
@@ -113,15 +115,16 @@ def stiahni(url: str, od: str, oid: str = "ObjectId", datum: bool = False) -> li
         offset += len(davka)
 
 
-def denne_sucty(url: str, oid: str = "ObjectId", datum: bool = False) -> dict[tuple[str, str], dict]:
-    """(sčítač, deň) -> počet prejazdov, záznamov a hodín s prejazdom za celé obdobie (agregácia na serveri)."""
+def denne_sucty(url: str, oid: str = "ObjectId", datum: bool = False, od: str | None = None) -> dict[tuple[str, str], dict]:
+    """(sčítač, deň) -> počet prejazdov, záznamov a hodín s prejazdom od dňa `od`, inak za celé obdobie (agregácia na serveri)."""
     stat = json.dumps([{"statisticType": "sum", "onStatisticField": "POCET_DO", "outStatisticFieldName": "do_"},
                        {"statisticType": "sum", "onStatisticField": "POCET_Z", "outStatisticFieldName": "z_"},
                        {"statisticType": "count", "onStatisticField": oid, "outStatisticFieldName": "n"}])
     skupina = ("NAZOV, EXTRACT(YEAR FROM DATUM_A_CAS), EXTRACT(MONTH FROM DATUM_A_CAS), EXTRACT(DAY FROM DATUM_A_CAS)" if datum
                else "NAZOV, SUBSTRING(DATUM_A_CAS, 1, 10)")
     dni: dict[tuple[str, str], dict] = {}
-    for podmienka, pole in (("1=1", "zaznamov"), ("POCET_DO > 0 OR POCET_Z > 0", "hodin")):
+    obdobie = "1=1" if not od else f"DATUM_A_CAS >= TIMESTAMP '{od} 00:00:00'" if datum else f"DATUM_A_CAS >= '{od}'"
+    for podmienka, pole in ((obdobie, "zaznamov"), (f"{obdobie} AND (POCET_DO > 0 OR POCET_Z > 0)", "hodin")):
         offset, videne = 0, set()
         while True:
             r = s.get(url + "/query", params={
@@ -191,6 +194,17 @@ def mesacne(denne: dict[str, dict[tuple[str, str], dict]]) -> dict[str, dict[str
                 trend[n][mesiac] = round(sum(platne) / len(platne))
         vysledok[kat] = dict(trend)
     return vysledok
+
+
+def zaciatok_prepoctu(dnes: datetime) -> str:
+    """Prvý deň mesiaca spred MESIACE_SPAT mesiacov."""
+    m = dnes.year * 12 + dnes.month - 1 - MESIACE_SPAT
+    return f"{m // 12}-{m % 12 + 1:02d}-01"
+
+
+def spoj_mesiace(stare: dict[str, int], nove: dict[str, int], od: str | None) -> dict[str, int]:
+    """Staršie mesiace z minulého zberu, od mesiaca `od` nové. Bez `od` je prepočítané všetko."""
+    return {**({m: v for m, v in stare.items() if m < od[:7]} if od else {}), **nove}
 
 
 def vypadky(surove: dict[str, list[dict]]) -> dict[str, set[tuple[str, int]]]:
@@ -306,6 +320,10 @@ def main() -> int:
     chyby, vsetky_datumy = [], set()
     # Výpadok sa pozná len podľa všetkých kategórií naraz, preto najprv stiahneme všetko a až potom počítame.
     zdroje, surove, denne = {}, {}, {}
+    # História po mesiacoch pre všetky sčítače, aj tie, čo práve nemerajú (inak by po návrate prišli o staršie mesiace).
+    historia = stary.get("mesacne_historia") or {}
+    historia = historia.get("kategorie", {}) if historia.get("metoda") == MESACNE_METODA else {}
+    prepocet_od = zaciatok_prepoctu(datetime.now(TZ))
     for kat, polozky in KATEGORIE.items():
         pokusy = []
         for item in polozky:
@@ -320,13 +338,17 @@ def main() -> int:
                 pokusy.append(f"{item}: {e}")
                 continue
             try:
-                denne[kat] = denne_sucty(url, oid, datum)
+                denne[kat] = denne_sucty(url, oid, datum, prepocet_od if kat in historia else None)
             except Exception as e:  # noqa: BLE001
                 print(f"::warning::Sčítače {kat}: mesačný vývoj ostáva z minula ({e})")
             break
         else:
             chyby.append(f"{kat}: {' | '.join(pokusy)}")
-    vypadok, trendy = vypadky(surove), mesacne(denne)
+    vypadok = vypadky(surove)
+    for kat, nove in mesacne(denne).items():
+        stare = historia.get(kat)
+        historia[kat] = {n: spoj_mesiace((stare or {}).get(n, {}), nove.get(n, {}), prepocet_od if stare is not None else None)
+                         for n in sorted({*(stare or {}), *nove})}
     for n, zle in sorted(vypadok.items()):
         if zle:
             print(f"Výpadok {n}: {len(zle)} hodín v {len({d for d, _ in zle})} dňoch")
@@ -336,10 +358,10 @@ def main() -> int:
             if kat not in surove:
                 raise LookupError
             zdroj = zdroje[kat]
-            scitace, datumy = spracuj(surove[kat], trendy.get(kat, {}), vypadok)
+            scitace, datumy = spracuj(surove[kat], historia.get(kat, {}), vypadok)
             if not scitace:
                 raise RuntimeError(f"žiadny sčítač s dátami ({len(surove[kat])} záznamov)")
-            if kat not in denne:
+            if kat not in historia:
                 stare = {(x["id"], x["nazov"]): x.get("mesacne", {}) for x in stary.get("kategorie", {}).get(kat, {}).get("scitace", [])}
                 for x in scitace:
                     x["mesacne"] = stare.get((x["id"], x["nazov"]), {})
@@ -358,7 +380,9 @@ def main() -> int:
     d = sorted(vsetky_datumy) or [stary.get("obdobie", {}).get("od"), stary.get("obdobie", {}).get("do")]
     vystup["obdobie"] = {"od": d[0], "do": d[-1], "tyzdne": TYZDNE}
 
-    if stary.get("obdobie") == vystup["obdobie"] and stary.get("kategorie") == vystup["kategorie"]:
+    vystup["mesacne_historia"] = {"metoda": MESACNE_METODA, "kategorie": historia}
+
+    if stary.get("mesacne_historia") == vystup["mesacne_historia"] and stary.get("obdobie") == vystup["obdobie"] and stary.get("kategorie") == vystup["kategorie"]:
         print("Sčítače: bez zmeny")
     else:
         vystup["aktualizovane"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
