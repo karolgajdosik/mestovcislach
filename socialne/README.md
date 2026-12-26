@@ -54,6 +54,6 @@ Obrázky si Meta sťahuje z verejného repozitára (raw.githubusercontent.com), 
 Workflow `socialne-statistiky.yml` každú hodinu spustí `scripts/socialne_statistiky.py` a uloží `siete.json` na vetvu `siete-data`
 (číta ju Riadiace centrum): naše príspevky, videá a príbehy vrátane naplánovaných, lajky, komentáre, zdieľania, preposlania, prehratia videí, výsledky ankiet,
 sledovateľov a ich vývoj. Obrázky príspevkov, ktoré pridal človek ručne, sú na tej istej vetve v `obr/`.
-Vetva je verejná, preto tam patria len verejné počty, nikdy nie mená ľudí ani texty komentárov. Dosah, zobrazenia, uloženia
-a čas sledovania vidí len majiteľ účtu, preto sú na vetve len zašifrované v `neverejne.cms` (`scripts/socialne_neverejne.py`). Verejná
+Vetva je verejná, preto tam patria len verejné počty, nikdy nie mená ľudí ani texty komentárov. Komentáre pod našimi príspevkami, dosah, zobrazenia, uloženia
+a čas sledovania sú len pre majiteľa účtu, preto sú na vetve len zašifrované v `neverejne.cms` (`scripts/socialne_neverejne.py`). Verejná
 polovica kľúča je `socialne/siete-data.pem`, súkromnú má len Riadiace centrum mimo repozitára. Hodnoty sa nesmú vypisovať do logu.
