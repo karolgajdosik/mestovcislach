@@ -25,6 +25,10 @@ canvas{left:0;top:0;width:1080px;height:1350px}
 /* C: 3D čísla */
 .c0{background:var(--c0)}.c1{background:var(--c1)}.c2{background:var(--c2)}
 .d{left:60px;font-weight:700;letter-spacing:.015em;line-height:.9;white-space:nowrap}
+/* G: 3D scéna z Blenderu (grafika/) s popismi nad ňou */
+.g{background:#030509}.g>.sc{left:0;top:0;width:1080px;height:1350px}.g h1,.g h2{text-shadow:0 2px 30px #030509,0 0 60px #030509}.g .tma{left:0;right:0;top:0;height:470px;background:linear-gradient(#030509e6,#03050900)}.g .tmd{left:0;right:0;bottom:0;height:200px;background:linear-gradient(#03050900,#030509e6)}
+.p{transform:translate(-50%,-50%);font-weight:700;white-space:nowrap;text-shadow:0 0 14px #030509,0 0 14px #030509,0 2px 6px #030509}.p.b{padding:10px 20px;border-radius:20px;background:#04060be0;border:2px solid var(--f,#ffffff55)}.p b{font:700 1.15em JB;letter-spacing:-.05em}
+.lg{left:72px;display:flex;flex-wrap:wrap;gap:16px 40px;font-size:36px;font-weight:700;width:936px}.lg i{display:inline-block;width:26px;height:26px;border-radius:8px;margin-right:14px;vertical-align:-2px}
 /* Príbehy 1080 × 1920: hore 260 px a dole 340 px prekrýva rozhranie siete, tam nič dôležité nepatrí */
 .pr{height:1920px}.pr canvas{height:1920px}.pr .zn{top:270px}.pr h1{top:380px;font-size:96px}.pr .zd{bottom:360px}.pr .sip{left:72px;right:72px;bottom:430px;font-size:40px}
 .o{left:72px;right:72px;height:150px;border-radius:44px;display:flex;align-items:center;gap:36px;padding:0 44px;font-size:56px;font-weight:700}.o em{font:700 50px JB;color:var(--akc)}
@@ -60,6 +64,8 @@ function mapa(g,D,farba,ox,oy,s,hr){g.lineJoin='round';
 const h3d=(c,n)=>'text-shadow:'+Array.from({length:n},(_,i)=>`${i+1}px ${i+1}px 0 ${c}`).join(',')+`,${n+14}px ${n+24}px 50px #0007`;
 const TIEN=['var(--t0)','var(--t1)','var(--t2)'];
 const T={
+ // obr: súbor v grafika/, pod: ďalšie obrázky [súbor, x, y, šírka], p: popisy [text, x, y, veľkosť, farba, s rámčekom], legenda [[text, farba]]
+ g:o=>['g',`${o.obr?`<img class="sc" src="${o.obr}">`:''}${(o.pod??[]).map(([f,x,y,w])=>`<img src="${f}" style="left:${x}px;top:${y}px;width:${w}px;mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000) intersect,linear-gradient(#0000,#000 14%,#000 80%,#0000)">`).join('')}<div class="tma"></div><div class="tmd"></div>${o.html??''}${o.nadpis?`<h2 style="font-size:${o.velkost??72}px">${o.nadpis}</h2>`:''}${(o.p??[]).map(([t,x,y,v,c,r])=>`<div class="p${r?' b':''}" style="left:${x}px;top:${y}px;font-size:${v??30}px;color:${c??'#fff'};--f:${c??'#fff'}77">${t}</div>`).join('')}${o.legenda?`<div class="lg" style="top:${o.legendaTop}px">${o.legenda.map(([t,c])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>`:''}`],
  aObal:o=>['a',`<h1>${o.nadpis}</h1>`+[2,1,0].map(i=>{const k=o.karty[i];return`<div class="k" style="width:690px;height:360px;left:${[72,190,318][i]}px;top:${[850,668,486][i]}px;transform:perspective(1800px) rotateY(-16deg) rotateX(8deg) rotate(${[-4,0,4][i]}deg)"><strong>${k[0]}</strong><small>${k[1]}</small>${i?'':`<b style="position:absolute;left:46px;bottom:34px">${k[2]}</b>`}</div>`}).join('')],
  aRebricek:o=>['a',`<h2>${o.nadpis}</h2>`+o.riadky.map((r,i)=>`<div class="k r" style="top:${352+i*182}px">${o.bezPoradia?'':`<em>${i+1}</em>`}<div><strong>${r[0]}</strong><small>${r[1]}</small></div><b>${r[2]}</b></div>`).join('')],
  aZaver:o=>['a',`<h1>${o.nadpis}</h1>`+o.karty.map((k,i)=>`<div class="k" style="left:72px;top:${[440,820][i]}px;width:936px;height:350px"><b style="font-size:150px;color:var(${['--akc','--akc2'][i]})">${k[0]}</b><strong style="display:block">${k[1]}</strong></div>`).join('')],
@@ -87,7 +93,8 @@ window.kresli=async(sn,D,posledna,web='mesto')=>{
   const[tr,html,po]=T[sn.typ](sn),Z=ZNACKY[web];
   document.body.innerHTML=`<div class="s ${tr} ${web}">${html}${window.znacka(Z)}<div class="zd">${sn.zdroj}</div><div class="sip">${posledna?Z.web:pribeh?'Odpoveď je na ďalšom obrázku →':Z.dalej??'Potiahni →'}</div></div>`;
   if(po)po(D);
+  await Promise.all([...document.images].map(i=>i.decode()));
   // Kontrola, že text nepreteká mimo obrázka
-  return[...document.querySelectorAll('.s>*:not(canvas)')].map(e=>e.getBoundingClientRect()).filter(r=>r.left<20||r.right>1062||r.bottom>(pribeh?1600:1330)).length+[...document.querySelectorAll('h1,h2')].filter(e=>e.scrollWidth>e.clientWidth+2).length;
+  return[...document.querySelectorAll('.s>*:not(canvas,img,.tma,.tmd)')].map(e=>e.getBoundingClientRect()).filter(r=>r.left<20||r.right>1062||r.bottom>(pribeh?1600:1330)).length+[...document.querySelectorAll('h1,h2')].filter(e=>e.scrollWidth>e.clientWidth+2).length;
 };
 </script></html>

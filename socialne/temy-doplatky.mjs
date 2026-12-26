@@ -5,6 +5,8 @@ const cis = (v, d = 0) => v.toLocaleString('sk-SK', { minimumFractionDigits: d, 
 const eur = (v) => `${cis(v, 2)} €`, eur0 = (v) => `${cis(v, Number.isInteger(v) ? 0 : 2)} €`;
 const TAGY = '#slovensko #doplatkyliekov #zdravie';
 
+import { obr, body } from './grafika.mjs';
+
 export const TEMY = {
   // Na pripnutie: platí dlhodobo, preto sa počet balení zaokrúhľuje nadol. Tvrdenia podľa stránok O nás a Ako počítame.
   'kto-sme': (D) => {
@@ -108,14 +110,14 @@ export const TEMY = {
     const p = D.pohotovosti, spolu = p.dospeli + p.deti + p.zuby, z = `Zdroj: e-VÚC, ${D.pohotovostiDen}`;
     return {
       snimky: [
-        { typ: 'cObal', nadpis: 'Ochorieš cez sviatky. Koľko ambulantných pohotovostí je na Slovensku?', cislo: cis(spolu), velkost: 420, otazka: 'Pre dospelých, pre deti a zubných spolu.', zdroj: z },
-        { typ: 'cRebricek', bezPoradia: true, nadpis: 'Ktorá je pre koho', cislo: cis(spolu), velkost: 210, riadky: [['Pre dospelých', cis(p.dospeli)], ['Pre deti a dorast', cis(p.deti)], ['Zubné', cis(p.zuby)]], zdroj: z },
-        { typ: 'cZaver', nadpis: 'Keď ide o život, volaj hneď', cislo: '155', velkost: 420, text: 'alebo 112. Pohotovosť je na problémy, ktoré nepočkajú do rána, ale život neohrozujú.', zdroj: z },
+        { typ: 'g', obr: obr('d27-1'), nadpis: 'Ochorieš cez sviatky?<br>Toto sú všetky pohotovosti', html: `<div style="left:72px;top:1010px;font:700 150px JB;letter-spacing:-9px">${cis(spolu)}</div><div style="left:372px;top:1046px;font-size:42px;line-height:1.15;font-weight:700">ambulantných pohotovostí<br>na celom Slovensku</div>`, legendaTop: 1196, legenda: [['pre dospelých', '#ffffff'], ['pre deti', '#ffb02e'], ['zubné', '#a08cff']], zdroj: `${z}. Terén: Copernicus` },
+        { typ: 'g', nadpis: 'Kde ktorú nájdeš', velkost: 66, pod: [['a', 240], ['b', 575], ['c', 910]].map(([x, y]) => [obr(`d27-2${x}`), 330, y, 750]), html: [[p.dospeli, 'pre dospelých', '#fff'], [p.deti, 'pre deti<br>a dorast', '#ffb02e'], [p.zuby, 'zubné', '#b3a2ff']].map(([n, t, c], i) => `<div style="left:72px;top:${330 + i * 330}px;color:${c}"><b style="font:700 130px/1 JB;letter-spacing:-8px">${n}</b><div style="font-size:40px;line-height:1.1;font-weight:700">${t}</div></div>`).join(''), zdroj: `${z}. Terén: Copernicus` },
+        { typ: 'g', obr: obr('d27-3'), nadpis: 'Keď ide o život,<br>volaj hneď', html: `<div style="left:72px;top:930px;font:700 230px/1 JB;letter-spacing:-14px;color:#fff;text-shadow:0 0 60px #2f7bff">155</div><div style="left:540px;top:985px;font-size:40px;line-height:1.2;font-weight:700;width:480px">alebo 112. Pohotovosť je na problémy, ktoré nepočkajú do rána, ale život neohrozujú.</div>`, zdroj: z },
       ],
       kontrola: p.dospeli > p.deti && p.zuby > 0,
       text: `Kam ísť, keď ochorieš cez sviatky alebo večer?\n\nNa Slovensku je ${cis(spolu)} ambulantných pohotovostí:\n• pre dospelých: ${cis(p.dospeli)}\n• pre deti a dorast: ${cis(p.deti)}\n• zubné: ${cis(p.zuby)}\n\nOrdinačné hodiny sa líšia, preto si ich pred cestou over. Keď ide o život, volaj hneď 155 alebo 112.\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.pohotovostiDen}`,
       tagy: `${TAGY} #pohotovost #sviatky`,
-      popisy: [`Na Slovensku je ${cis(spolu)} ambulantných pohotovostí.`, `Pre dospelých ${p.dospeli}, pre deti ${p.deti}, zubných ${p.zuby}.`, 'Keď ide o život, volaj 155 alebo 112.'],
+      popisy: [`3D mapa Slovenska s bodmi všetkých ${cis(spolu)} ambulantných pohotovostí.`, `Tri mapy Slovenska s pohotovosťami: pre dospelých ${p.dospeli}, pre deti ${p.deti}, zubných ${p.zuby}.`, 'Sanitka. Keď ide o život, volaj 155 alebo 112.'],
     };
   },
   'cakanie-na-operacie': (D) => {
