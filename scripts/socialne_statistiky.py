@@ -4,8 +4,8 @@ python scripts/socialne_statistiky.py <predošlý.json> <výstup.json>
 Prostredie: META_TOKEN, FB_STRANKA_ID (nepovinné)
 
 Výstup je na verejnej vetve siete-data, preto obsahuje len to, čo vidí každý návštevník stránky: texty našich
-príspevkov, počty a obrázky. Mená ľudí ani texty komentárov sa nečítajú. Číslo, ktoré Meta nedala, je null, nikdy
-nie 0. Čísla len pre majiteľa účtu (dosah, uloženia, čas sledovania) idú
+príspevkov, počty a obrázky. Mená ľudí ani texty komentárov v ňom nie sú. Číslo, ktoré Meta nedala, je null, nikdy
+nie 0. Čísla len pre majiteľa účtu (dosah, uloženia, čas sledovania) a komentáre idú
 vedľa zašifrované do neverejne.cms, viď socialne_neverejne.py.
 """
 from __future__ import annotations
@@ -272,6 +272,8 @@ def main() -> int:
         for c in tajne.get(w["id"], {}).get("chyby", []):
             print(f"::warning::{w['nazov']}, neverejné: {c}")
         von = [p for p in w["prispevky"] if p["fb"] or p["ig"]]
+        precitane = [k for p in tajne.get(w["id"], {}).get("komentare", {}).values() for k in p.values()]
+        print(f"{w['nazov']}: komentáre prečítané pri {len(precitane)} zverejneniach, spolu {sum(map(len, precitane))}")
         print(f"{w['nazov']}: {len(von)} zverejnených, z toho videí {sum(p['druh'] == 'reel' for p in von)}, príbehov {sum(bool(p['fb'] or p['ig']) for p in w['pribehy'])}, sledovatelia FB {(w['fb'] or {}).get('sledovatelia')}, IG {(w['ig'] or {}).get('sledovatelia')}")
         for c in w["chyby"]:
             print(f"::warning::{w['nazov']}: {c}")

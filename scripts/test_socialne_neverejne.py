@@ -48,7 +48,30 @@ class Cisla(unittest.TestCase):
             w = n.web(U, von, [{"id": "r", "fb": "77"}], {}, [], dt.datetime(2027, 1, 12, tzinfo=dt.timezone.utc))
         self.assertEqual(w["prispevky"], {"reel-r": {"fb": {"priemer_ms": 4000}, "ig": {}}})
         self.assertIn("77/video_insights", [c for c, _ in volania])
-        self.assertFalse([c for c, _ in volania if c.startswith("1_6")])
+        self.assertFalse([c for c, metriky in volania if c.startswith("1_6") and metriky])  # pri fotke len komentáre
+
+    def test_komentare(self):
+        u, volania = {**U, "ig_meno": "mesto"}, []
+
+        def falosne(m, cesta, tok, **x):
+            volania.append((cesta, x.get("after")))
+            if cesta == "1_5/comments" and not x.get("after"):
+                return {"data": [{"id": "5_1", "message": "Odkiaľ?", "created_time": "2027-01-01T10:00:00+0000", "from": {"id": "9", "name": "Jana"}}], "paging": {"next": "x", "cursors": {"after": "a"}}}
+            if cesta == "1_5/comments":
+                return {"data": [{"id": "5_2", "message": "Zo ŠÚ SR.", "created_time": "2027-01-01T11:00:00+0000", "from": {"id": "1", "name": "Mesto"}, "parent": {"id": "5_1"}}]}
+            if cesta == "8/comments":
+                return {"data": [{"id": "7", "text": "Super", "timestamp": "2027-01-01T10:00:00+0000", "username": "jano", "replies": {"data": [{"id": "71", "text": "Vďaka", "timestamp": "2027-01-01T10:05:00+0000", "username": "mesto"}]}}]}
+            raise s.Chyba("bez povolenia")
+        von = {"prispevky": [{"id": "a", "fb": {"id": "1_5", "kedy": "2027-01-02", "komentare": 2}, "ig": {"id": "8", "kedy": "2027-01-02", "komentare": 2}},
+                             {"id": "b", "fb": {"id": "1_4", "kedy": "2027-01-01", "komentare": 0}, "ig": {"id": "9", "kedy": "2027-01-01", "komentare": None}}]}
+        chyby = []
+        with mock.patch.object(s, "volaj", falosne):
+            k = n.komentare(u, von, chyby)
+        self.assertEqual([(x["text"], x["nas"], x["rodic"]) for x in k["a"]["fb"]], [("Odkiaľ?", False, None), ("Zo ŠÚ SR.", True, "5_1")])
+        self.assertEqual([(x["kto"], x["nas"], x["rodic"]) for x in k["a"]["ig"]], [("jano", False, None), ("mesto", True, "7")])
+        self.assertEqual(k["b"], {"fb": []})  # nula sa nečíta, neprečítané chýba
+        self.assertNotIn("1_4/comments", [c for c, _ in volania])
+        self.assertEqual(chyby, ["ig komentáre: bez povolenia"])
 
     def test_pozvanky_za_spoluautora(self):
         def falosne(m, cesta, tok, **x):
