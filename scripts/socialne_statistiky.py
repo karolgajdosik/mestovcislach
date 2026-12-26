@@ -211,6 +211,8 @@ def web(w: s.Web, token: str, stranka: str, predosle: dict | None = None, tajne:
     for p, q in zip(nase, out["prispevky"]):
         if a := anketa(u, p, chyby):
             q["anketa"] = a
+        if p.get("spoluautori"):
+            q["spoluautori"] = p["spoluautori"]
     out["pribehy"] = pribehy(pribeh, vonku, stare_pribehy)
     if u and tajne is not None:
         tajne[w.id] = neverejne.web(u, out, reels, vonku or {}, s.nacitaj(pribeh), dt.datetime.now(dt.timezone.utc))

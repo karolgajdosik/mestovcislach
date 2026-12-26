@@ -58,6 +58,17 @@ def pribeh(u: dict, siet: str, idcka: list[str], chyby: list[str]) -> dict:
     return von if siet == "ig" or von.get("zobrazenia") else {k: v for k, v in von.items() if v}
 
 
+def pozvanky(u: dict, ig: str, mena: list[str], chyby: list[str]) -> dict:
+    """Stav pozvánok za spoluautora: {profil: stav od Mety}. Keď ho Meta nedá, stav je None, nie „neprijaté“."""
+    try:
+        data = s.volaj("GET", f"{ig}/collaborators", u["token"], fields="username,invite_status").get("data", [])
+    except s.Chyba as e:
+        chyby.append(f"ig pozvánky: {e}")
+        return {}
+    stavy = {str(x.get("username", "")).lower(): x.get("invite_status") for x in data}
+    return {m: stavy.get(m.lower()) for m in mena}
+
+
 def stranka(u: dict, teraz: dt.datetime, chyby: list[str]) -> dict:
     """Súčty za posledných 7 dní; Facebook ich dáva po dňoch, Instagram rovno spolu."""
     obdobie = {"since": str(int((teraz - dt.timedelta(days=7)).timestamp())), "until": str(int(teraz.timestamp())), "period": "day"}
@@ -89,6 +100,8 @@ def web(u: dict, von: dict, reels: list[dict], vonku: dict, pribehy: list[dict],
                 q["fb"].update(precitaj(u, f"{videa[p['id']]}/video_insights", FB_VIDEO, chyby, "fb videá"))
         if p["ig"]:
             q["ig"] = precitaj(u, f"{p['ig']['id']}/insights", IG_REEL if p["druh"] == "reel" else IG_FEED, chyby, "ig príspevky")
+            if p.get("spoluautori") and (x := pozvanky(u, p["ig"]["id"], p["spoluautori"], chyby)):
+                q["ig"]["pozvanky"] = x
         cisla[p["id"]] = q
     for p in pribehy:
         zive = {k: [str(i) for i in p[k] if str(i) in vonku.get(k, {})] for k in ("fb", "ig") if isinstance(p[k], list)}

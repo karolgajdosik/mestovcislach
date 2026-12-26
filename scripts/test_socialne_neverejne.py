@@ -50,6 +50,21 @@ class Cisla(unittest.TestCase):
         self.assertIn("77/video_insights", [c for c, _ in volania])
         self.assertFalse([c for c, _ in volania if c.startswith("1_6")])
 
+    def test_pozvanky_za_spoluautora(self):
+        def falosne(m, cesta, tok, **x):
+            return {"data": [{"username": "Mesto.A", "invite_status": "Accepted"}] if cesta == "8/collaborators" else []}
+        von = {"prispevky": [{"id": "x", "druh": "prispevok", "datum": "2026-12-27", "fb": None, "ig": {"id": "8"}, "spoluautori": ["mesto.a", "mesto.b"]},
+                             {"id": "y", "druh": "prispevok", "datum": "2026-12-28", "fb": None, "ig": None, "spoluautori": ["mesto.c"]}]}
+        with mock.patch.object(s, "volaj", falosne):
+            w = n.web(U, von, [], {}, [], dt.datetime(2026, 12, 28, tzinfo=dt.timezone.utc))
+        self.assertEqual(w["prispevky"], {"x": {"fb": {}, "ig": {"pozvanky": {"mesto.a": "Accepted", "mesto.b": None}}}})
+
+    def test_pozvanky_pri_chybe_nie_su_neprijate(self):
+        chyby = []
+        with mock.patch.object(s, "volaj", side_effect=s.Chyba("x")):
+            self.assertEqual(n.pozvanky(U, "8", ["a"], chyby), {})
+        self.assertEqual(len(chyby), 1)
+
 
 class Odbery(unittest.TestCase):
     def odpoved(self, d):
