@@ -1,4 +1,5 @@
 // Štruktúrované údaje schema.org (JSON-LD) – pomáhajú vyhľadávačom (aj Google Dataset Search) pochopiť obsah stránok.
+import { SIETE } from './siete';
 const WEB = 'https://mestovcislach.sk';
 
 export const webSite = () => ({
@@ -8,6 +9,7 @@ export const webSite = () => ({
   url: WEB + '/',
   inLanguage: 'sk',
   description: 'Otvorené dáta o slovenských krajských mestách prehľadne a so zdrojmi.',
+  publisher: { '@type': 'Organization', name: 'mestovčíslach.sk', url: WEB + '/', sameAs: SIETE.map((s) => s.url) },
 });
 
 // skratky aj plné názvy („Creative Commons Attribution 4.0 International License“ z portálu Košíc)

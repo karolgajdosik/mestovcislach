@@ -1,0 +1,20 @@
+---
+// Odkazy na profily webu na Facebooku a Instagrame (pätička a menu na mobile)
+import { SIETE } from '../lib/siete';
+---
+<div class="siete">
+  <span class="siete-nadpis">Sledujte nás</span>
+  {SIETE.map((s) => (
+    <a href={s.url} rel="me noopener" target="_blank" translate="no"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={s.ikona} />{s.nazov}</a>
+  ))}
+</div>
+
+<style>
+  .siete { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 20px; }
+  .siete-nadpis { margin-right: 6px; font-family: var(--mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .siete a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px 0 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: border-color 0.15s; }
+  .siete a:hover { border-color: var(--accent); }
+  .siete svg { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 600px) { .siete-nadpis { flex-basis: 100%; margin: 0; } .siete a { flex: 1; justify-content: center; } }
+  :global(.menu-plne) .siete { margin: 22px 0 0; }
+</style>

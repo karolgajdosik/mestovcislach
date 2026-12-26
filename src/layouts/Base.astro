@@ -10,6 +10,7 @@ import { maMapu, maSamospravu } from '../lib/mapa';
 import { maZivot } from '../lib/temy';
 import FotoPas from '../components/FotoPas.astro';
 import Rozcestnik from '../components/Rozcestnik.astro';
+import Siete from '../components/Siete.astro';
 import CestaMesta from '../components/CestaMesta.astro';
 import { temyMesta, POPIS, klucStranky, NAVIGACIA } from '../lib/temy-mesta';
 import { zbery, vsetkyZdroje } from '../lib/synchronizacia';
@@ -284,6 +285,7 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|odtlacok-o
       </main>
     </div>
     <footer class="wrap foot">
+      <Siete />
       <p>
         mestovcislach.sk zbiera verejne dostupné otvorené dáta. Pri každom údaji je uvedený zdroj.
         Kód je otvorený na <a href="https://github.com/karolgajdosik/mestovcislach">GitHube</a>. Všetky datasety mesta a čo s nimi robíme: <a href="/bratislava/katalog">Katalóg dát</a>.
@@ -332,6 +334,7 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|odtlacok-o
           <p class="mp-dalsie"><a href="/hry/">Hry</a> · <a href="/o-datach/">O dátach</a> · <a href={`/${mesto.slug}/upozornenia`}>Upozornenia</a> · <a href="/sukromie">Ochrana súkromia</a></p>
         </>
       )}
+      <Siete />
     </dialog>
   </body>
 </html>
