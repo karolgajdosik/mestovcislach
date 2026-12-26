@@ -1,9 +1,9 @@
 ---
 // Rýchle odpovede na časté otázky o meste (to, čo ľudia píšu do vyhľadávača) – z rovnakých dát ako zvyšok webu.
 // Na stránke ako rozbaľovacie otázky; pre vyhľadávače aj ako FAQPage (JSON-LD v Base cez prop jsonld).
-import { otazkyMesta } from '../lib/odpovede';
-const { slug } = Astro.props as { slug: string };
-const otazky = otazkyMesta(slug);
+import { otazkyMesta, type Odpoved } from '../lib/odpovede';
+// krajské mesto cez slug, ostatné obce s hotovými otázkami (src/lib/odpovede-obce.ts)
+const { slug, otazky = slug ? otazkyMesta(slug) : [] } = Astro.props as { slug?: string; otazky?: Odpoved[] };
 ---
 {otazky.length > 0 && (
   <section class="card ro" id="rychle-odpovede" aria-labelledby="ro-h">

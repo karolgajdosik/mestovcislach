@@ -12,20 +12,20 @@ const { r } = Astro.props as { r: Rebricek };
 const p = poradie(r);
 const j = jednotka(r.k);
 const h = (x: number) => `${r.k === 'z10' && x > 0 ? '+' : ''}${x.toLocaleString('sk-SK', { minimumFractionDigits: r.desatiny, maximumFractionDigits: r.desatiny })}${j ? ` ${j}` : ''}`;
-const hore = p.slice(0, 25);
-const dole = p.slice(-25).reverse();
+const hore = p.slice(0, r.pocet ?? 25);
+const dole = p.slice(-(r.pocet ?? 25)).reverse();
 const kraje = [...new Set(p.map((x) => x.kraj))].sort((a, b) => a.localeCompare(b, 'sk')).map((k) => { const v = p.filter((x) => x.kraj === k); return { k, hore: v[0], dole: v[v.length - 1] }; });
 const median = p.length ? p[Math.floor(p.length / 2)].h[r.k]! : null;
 const jsonld = { '@context': 'https://schema.org', '@type': 'ItemList', name: `${r.hore} – obce Slovenska`, itemListOrder: 'https://schema.org/ItemListOrderDescending', numberOfItems: hore.length,
   itemListElement: hore.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.o.nazov, url: `https://mestovcislach.sk${x.url}/` })) };
 const ostatne = REBRICKY.filter((x) => x.slug !== r.slug);
 ---
-<Base title={`${r.nadpis} na Slovensku – rebríček obcí – mestovcislach.sk`} description={`${r.hore}: ${hore.slice(0, 3).map((x) => `${x.o.nazov} (${h(x.h[r.k]!)})`).join(', ')}. Rebríček ${p.length.toLocaleString('sk-SK')} obcí Slovenska so zdrojmi.`} jsonld={jsonld}
+<Base title={`${r.titulok ?? `${r.nadpis} na Slovensku – rebríček obcí`} – mestovcislach.sk`} description={`${r.hore}: ${hore.slice(0, 3).map((x) => `${x.o.nazov} (${h(x.h[r.k]!)})`).join(', ')}. Rebríček ${p.length.toLocaleString('sk-SK')} ${r.len === 'mesta' ? 'miest' : 'obcí'} Slovenska so zdrojmi.`} jsonld={jsonld}
   drobceky={[['Rebríčky obcí', '/rebricky'], [r.nadpis, `/rebricky/${r.slug}`]]}>
   <section class="hero">
     <p class="kicker"><a href="/rebricky/">Rebríčky obcí</a></p>
-    <h1>{r.nadpis}</h1>
-    <p class="lead">{r.popis} Porovnaných {p.length.toLocaleString('sk-SK')} obcí{r.min ? ` s aspoň ${r.min.toLocaleString('sk-SK')} obyvateľmi` : ''}; medián {median != null ? h(median) : '–'}{h(0).endsWith('.') ? '' : '.'}</p>
+    <h1>{r.titulok ?? r.nadpis}</h1>
+    <p class="lead">{r.popis} Porovnaných {p.length.toLocaleString('sk-SK')} {r.len === 'mesta' ? 'miest' : 'obcí'}{r.min ? ` s aspoň ${r.min.toLocaleString('sk-SK')} obyvateľmi` : ''}; medián {median != null ? h(median) : '–'}{h(0).endsWith('.') ? '' : '.'}</p>
   </section>
 
   <div class="rb-dva">

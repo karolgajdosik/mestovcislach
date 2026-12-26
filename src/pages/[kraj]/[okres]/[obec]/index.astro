@@ -16,6 +16,8 @@ import { POLIA, ukazovatele, medianSR } from '../../../../lib/ukazovatele-obci';
 import { pamiatkyPreletu } from '../../../../lib/obce';
 import { pamiatkyVidea } from '../../../../lib/video-data';
 import { umiestnenia } from '../../../../lib/rebricky';
+import RychleOdpovede from '../../../../components/RychleOdpovede.astro';
+import { titulokObce, popisObce, otazkyObce, obyvatelov, type UdajeObce } from '../../../../lib/odpovede-obce';
 
 export function getStaticPaths() {
   return kraje().flatMap((k) => obceKraja(k.slug).filter((o) => !webMesta(o.nazov))
@@ -259,7 +261,6 @@ const TYP_ST: Record<string, string> = { traffic: 'dopravnej', background: 'poza
 const nehI = (okresyInfo() as any)?.nehody;
 const neh = nehI?.okresy?.[o.okres] as number[] | undefined;
 const commons = (x: { s: string }) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x.s.replace(/ /g, '_'))}`;
-const popis = `${o.nazov} (okres ${o.okres}): ${p ? `${fmt(p[1])} obyvateľov` : ''}${z10 != null ? `, za 10 rokov ${z10 > 0 ? '+' : ''}${des(z10)} %` : ''}${st ? `. ${titulStarostu} 2026: ${bezTit(st.meno)}` : ''}. Sčítanie 2021, voľby a poslanci.`;
 // ---- rozloženie stránky: účasť v okrese, „V skratke“, obsah sekcií ----
 const ucasti = okresObce.map((x) => x.volby2026?.ucast?.ucast_pct).filter((x): x is number => x != null).sort((a_, b_) => a_ - b_);
 const ucOkr = ucasti.length >= 3 ? ucasti[Math.floor(ucasti.length / 2)] : null;
@@ -326,6 +327,16 @@ const dataObce = {
   zdroj: 'mestovcislach.sk – ŠÚ SR, ÚPSVaR, MF SR, SHMÚ/EEA, Open-Meteo a ďalšie (zdroje pri jednotlivých sekciách na stránke obce)',
   stiahnute: new Date().toISOString().slice(0, 10),
 };
+// titulok, popis a časté otázky pre vyhľadávače (src/lib/odpovede-obce.ts)
+const udaje: UdajeObce = {
+  nazov: o.nazov, okres: o.okres, kraj: o.kraj, mesto,
+  obyv: mes ?? p?.[1] ?? null, kuDnu: mes != null ? mesText : p ? `koncu roka ${p[0]}` : '', rok: mes != null ? mesI!.mesiac.slice(0, 4) : p?.[0] ?? '',
+  z10, rokZ10: p?.[0] ?? null,
+  starosta: st ? { meno: bezTit(st.meno), strany: st.strany, podiel: st.podiel } : null, jediny: v?.kandidatov === 1,
+  poslancov: v?.poslanci.length ?? 0, ucast: v?.ucast?.ucast_pct ?? null,
+  km2: uz ? uz.ha / 100 : null, vyska: wk?.[1] ?? null, zmienka: wk?.[0] ?? null,
+  nez: nez?.pdu ?? null, nezOkres, nezMesiac: nezI?.mesiac ? mesiacText(nezI.mesiac) : null, vek: ukz.vek ?? null,
+};
 const umiest = umiestnenia(o.kod, 20).sort((a_, b_) => a_.miesto - b_.miesto).slice(0, 4);
 // video „… v číslach“ (snímky) a titulky preletu – len z údajov, ktoré sú na stránke
 const obyvVid = mes ?? p?.[1] ?? null;
@@ -357,13 +368,13 @@ const BLOKY: [string, string, [string, string, unknown][]][] = [
 const obsah = BLOKY.map(([id, n, s_]) => ({ id, n, s: s_.filter(([, , ok]) => ok).map(([i, t_]) => ({ i, t: t_ })) })).filter((x) => x.s.length);
 const blok = (id: string) => obsah.find((x) => x.id === id);
 ---
-<Base title={`${o.nazov} – ${mesto ? 'mesto' : 'obec'} v číslach (okres ${o.okres}) – mestovcislach.sk`} description={popis} og={`/og/obec/${o.kod}.png`} jsonld={jsonld}
+<Base title={`${titulokObce(udaje)} – mestovcislach.sk`} description={popisObce(udaje)} og={`/og/obec/${o.kod}.png`} jsonld={jsonld}
   drobceky={[[o.kraj, `/${o.kraj_slug}`], [`Okres ${o.okres}`, `/${o.kraj_slug}/${o.okres_slug}`], [o.nazov, `/${o.kraj_slug}/${o.okres_slug}/${o.slug}`]]}>
   <section class={`hero ob-hero${obr?.foto ? ' s-fotkou' : ''}`} data-nazov={o.nazov} data-url={`/${o.kraj_slug}/${o.okres_slug}/${o.slug}`} data-okres={`okres ${o.okres}`} data-kraj={o.kraj} data-kod={o.kod} data-poloha={o.poloha ? JSON.stringify(o.poloha) : undefined}>
     <div class="ob-hero-text">
       <p class="ob-cesta"><a href="/">Slovensko</a> › <a href={`/${o.kraj_slug}`}>{o.kraj}</a> › <a href={`/${o.kraj_slug}/${o.okres_slug}`}>okres {o.okres}</a></p>
       <h1 translate="no" class={obr?.erb ? 'ob-s-erbom' : ''}>{obr?.erb && <img class="ob-erb" src={obr.erb.u} alt={`Erb ${mesto ? 'mesta' : 'obce'} ${o.nazov}`} width="56" height="64" loading="eager" decoding="async" />}{o.nazov}</h1>
-      <p class="lead">Obyvatelia, sčítanie 2021 a komunálne voľby 2026{st ? <> – {titulStarostu.toLowerCase()} <strong translate="no">{bezTit(st.meno)}</strong></> : ''}.</p>
+      <p class="lead">{mesto ? 'Mesto' : 'Obec'} v okrese {o.okres}{udaje.obyv != null ? <>, kde žije {obyvatelov(udaje.obyv)}</> : ''}.{st ? <> {titulStarostu} po voľbách 2026: <strong translate="no">{bezTit(st.meno)}</strong>.</> : ''}</p>
       <ul class="ob-cisla ob-hlavne">
         {mes != null ? <li><b>{fmt(mes)}</b><span>obyvateľov ku {mesText}</span></li> : p && <li><b>{fmt(p[1])}</b><span>obyvateľov k 31. 12. {p[0]}</span></li>}
         {z10 != null && <li><b>{z10 > 0 ? '+' : z10 < 0 ? '−' : ''}{des(Math.abs(z10))} %</b><span>obyvateľov za 10 rokov</span></li>}
@@ -579,7 +590,7 @@ const blok = (id: string) => obsah.find((x) => x.id === id);
   <div class="ob-dva" id="obyvatelia">
     {rad.length > 2 && (
       <section class="card">
-        <h2>Počet obyvateľov {rad[0][0]} – {rad[rad.length - 1][0]}</h2>
+        <h2>Počet obyvateľov <span translate="no">{o.nazov}</span> {rad[0][0]} – {rad[rad.length - 1][0]}</h2>
         <svg class="ob-graf" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Počet obyvateľov: ${rad[0][0]} ${fmt(rad[0][1])}, ${rad[rad.length - 1][0]} ${fmt(rad[rad.length - 1][1])}`}>
           <defs><linearGradient id="ob-plocha-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: var(--accent); stop-opacity: 0.32" /><stop offset="1" style="stop-color: var(--accent); stop-opacity: 0" /></linearGradient></defs>
           <line class="mriezka" x1={P} x2={W - P} y1={sy(maxV)} y2={sy(maxV)} /><line class="mriezka" x1={P} x2={W - P} y1={sy(minV)} y2={sy(minV)} />
@@ -589,6 +600,15 @@ const blok = (id: string) => obsah.find((x) => x.id === id);
           <text x={P} y={H - 6}>{rad[0][0]}</text><text x={W - P} y={H - 6} text-anchor="end">{rad[rad.length - 1][0]}</text>
           <text x={P} y={14}>{fmt(maxV)}</text><text x={P} y={H - P - 4}>{fmt(minV)}</text>
         </svg>
+        <details class="ob-roky">
+          <summary>Počet obyvateľov po rokoch</summary>
+          <div class="ob-obal">
+            <table class="ob-tab">
+              <thead><tr><th>Rok</th><th class="num">Obyvatelia</th><th class="num">Zmena</th></tr></thead>
+              <tbody>{rad.map(([r, x], i) => { const z = i ? x - rad[i - 1][1] : null; return <tr><td>{r}</td><td class="num">{fmt(x)}</td><td class="num">{z == null ? '–' : `${z > 0 ? '+' : z < 0 ? '−' : ''}${fmt(Math.abs(z))}`}</td></tr>; }).reverse()}</tbody>
+            </table>
+          </div>
+        </details>
         <details class="zdroj"><summary>Zdroj a poznámky</summary><p>Trvale bývajúci obyvatelia k 31. 12. Zdroj: ŠÚ SR – STATdata (om7101rr).</p></details>
       </section>
     )}
@@ -984,6 +1004,8 @@ const blok = (id: string) => obsah.find((x) => x.id === id);
       <details class="zdroj"><summary>Zdroj a poznámky</summary><p>Zdroj: Enviroportál MŽP SR / SAŽP – informačný systém EIA/SEA. Zámer sa posudzuje ešte pred stavebným povolením.</p></details>
     </section>
   )}
+
+  <RychleOdpovede otazky={otazkyObce(udaje)} />
 
   {okolie.length > 0 && (
     <section class="card ob-data" id="data-obce">

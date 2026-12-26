@@ -32,7 +32,7 @@ export function zbalovanie(): void {
 // Kotvy sekcií (#skoly) fungujú ďalej – otvoria kartu so sekciou; karta má vlastnú kotvu #k-<karta>.
 // Každá karta vedie do 3D Dátového štúdia na rovnakú tému (oblasť štúdia = index v /data/studio/obce.json).
 const KARTY: { id: string; n: string; sekcie: string[]; studio: string; studioN: string }[] = [
-  { id: 'prehlad', n: 'Prehľad', sekcie: ['video', 'pocasie', 'kalendar'], studio: '', studioN: 'Celá obec v 3D' },
+  { id: 'prehlad', n: 'Prehľad', sekcie: ['video', 'pocasie', 'kalendar', 'rychle-odpovede'], studio: '', studioN: 'Celá obec v 3D' },
   { id: 'ludia', n: 'Ľudia', sekcie: ['obyvatelia', 'pohyb', 'vek', 'vzdelanie', 'domacnosti'], studio: '&obl=0', studioN: 'Ľudia v 3D' },
   { id: 'zivot', n: 'Život a bývanie', sekcie: ['skoly', 'sluzby', 'odpad', 'pamiatky', 'byvanie', 'nezamestnanost', 'firmy', 'podnebie', 'kataster'], studio: '&obl=5', studioN: 'Služby v 3D' },
   { id: 'peniaze', n: 'Peniaze', sekcie: ['hospodarenie', 'eurofondy', 'zmluvy', 'eia'], studio: '&obl=3', studioN: 'Peniaze v 3D' },
