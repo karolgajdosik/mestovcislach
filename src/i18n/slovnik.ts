@@ -258,6 +258,7 @@ export const SLOVNIK: Record<string, [string, string, string, string]> = {
   'Súboj miest': ['City duel', 'Städteduell', 'Pojedynek miast', 'Városok párbaja'],
   'Sledovať dodávateľa miest': ['Track a city supplier', 'Lieferanten der Städte verfolgen', 'Śledź dostawcę miast', 'Városi beszállító követése'],
   'Sledovať dodávateľa': ['Track a supplier', 'Lieferanten verfolgen', 'Śledź dostawcę', 'Beszállító követése'],
+  'Sledujte nás': ['Follow us', 'Folgen Sie uns', 'Obserwuj nas', 'Kövessen minket'],
   'Upozornenia e-mailom': ['Email alerts', 'E-Mail-Benachrichtigungen', 'Powiadomienia e-mail', 'E-mail értesítések'],
   'Zabudnúť naposledy otvorené mesto': ['Forget the last opened city', 'Zuletzt geöffnete Stadt vergessen', 'Zapomnij ostatnio otwarte miasto', 'Utoljára megnyitott város elfelejtése'],
   'Kvíz': ['Quiz', 'Quiz', 'Quiz', 'Kvíz'],
