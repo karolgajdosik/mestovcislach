@@ -7,7 +7,7 @@ const karty = REBRICKY.map((r) => {
   const p = poradie(r);
   const j = jednotka(r.k);
   const h = (x: number) => `${r.k === 'z10' && x > 0 ? '+' : ''}${x.toLocaleString('sk-SK', { minimumFractionDigits: r.desatiny, maximumFractionDigits: r.desatiny })}${j ? ` ${j}` : ''}`;
-  return { r, top: p.slice(0, 3).map((x) => ({ n: x.o.nazov, v: h(x.h[r.k]!) })), n: p.length };
+  return { r, co: r.len === 'mesta' ? 'miest' : 'obcí', top: p.slice(0, 3).map((x) => ({ n: x.o.nazov, v: h(x.h[r.k]!) })), n: p.length };
 });
 ---
 <Base title="Rebríčky obcí Slovenska – mestovcislach.sk" description="Najmladšie a najstaršie obce, najrýchlejšie rastúce, najvyššia účasť vo voľbách, najteplejšie, najviac vysokoškolákov a ďalšie rebríčky všetkých obcí Slovenska." drobceky={[['Rebríčky obcí', '/rebricky']]}>
@@ -18,11 +18,11 @@ const karty = REBRICKY.map((r) => {
     <p class="pozn" style="margin-top:8px"><a href="/datove-studio/">Dátové štúdio</a> – každá obec ako 3D mesto z čísel: 11 oblastí, veža za každý ukazovateľ.</p>
   </section>
   <div class="rb-karty">
-    {karty.map(({ r, top, n }) => (
+    {karty.map(({ r, co, top, n }) => (
       <a class="card rb-karta" href={`/rebricky/${r.slug}/`}>
         <h2>{r.nadpis}</h2>
         <ol>{top.map((x) => <li><span translate="no">{x.n}</span> <b>{x.v}</b></li>)}</ol>
-        <span class="rb-viac">{n.toLocaleString('sk-SK')} obcí →</span>
+        <span class="rb-viac">{n.toLocaleString('sk-SK')} {co} →</span>
       </a>
     ))}
   </div>

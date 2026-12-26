@@ -61,7 +61,7 @@ if (pokles && pokles.zmena! < 0 && pokles !== rast) skratka.push(`Najviac ľudí
 if (ucMax && ucasti.length >= 3) skratka.push(`Najvyššia účasť v komunálnych voľbách 2026: ${ucMax.x.nazov} (${des(ucMax.ucast!)} %)`);
 if (nro) skratka.push('Patrí medzi najmenej rozvinuté okresy Slovenska');
 ---
-<Base title={`Okres ${o.nazov} – obce v číslach – mestovcislach.sk`} description={`Okres ${o.nazov} (${o.kraj}): ${o.obci} obcí, ${fmt(o.obyvatelia)} obyvateľov. Počet obyvateľov, vývoj za 10 rokov, starostovia zvolení v roku 2026 a účasť vo voľbách.`}
+<Base title={`Okres ${o.nazov} – zoznam obcí a počet obyvateľov – mestovcislach.sk`} description={`Okres ${o.nazov} (${o.kraj}): ${fmt(o.obyvatelia)} obyvateľov, počet obcí ${o.obci}. Všetky obce podľa počtu obyvateľov, vývoj za 10 rokov, starostovia zvolení v roku 2026 a účasť vo voľbách.`}
   drobceky={[[o.kraj, `/${o.kraj_slug}`], [`Okres ${o.nazov}`, `/${o.kraj_slug}/${o.slug}`]]}>
   <section class="hero">
     <p class="ob-cesta"><a href="/">Slovensko</a> › <a href={`/${o.kraj_slug}`}>{o.kraj}</a></p>

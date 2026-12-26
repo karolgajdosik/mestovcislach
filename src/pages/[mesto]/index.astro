@@ -94,7 +94,7 @@ const mcSlug = (n: string) => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 const kodMesta = ukazObci().find((x) => x.o.nazov === m.nazov)?.o.kod;
 const vid = kodMesta ? videoObce(kodMesta, `/${m.slug}`, 'mesto v číslach') : null;
 ---
-<Base jsonld={faqLd(m.slug) ?? undefined} title={`${m.nazov} v číslach – mestovcislach.sk`} description={`${m.nazov}: obyvatelia, sčítanie 2021, voľby, nezamestnanosť, výstavba bytov, ceny bývania a stavebné zámery z otvorených dát.`}>
+<Base jsonld={faqLd(m.slug) ?? undefined} title={`${m.nazov} – počet obyvateľov, primátor a mesto v číslach – mestovcislach.sk`} description={`${roky[posl] ? `${m.nazov} má ${fmt(roky[posl])} obyvateľov (31. 12. ${posl}). ` : `${m.nazov}: `}Vývoj obyvateľov, primátor a voľby 2026, nezamestnanosť, výstavba bytov, ceny bývania a stavebné zámery z otvorených dát.`}>
   <FotoMesta slug={m.slug} nazov={m.nazov}>
     <p class="kicker">{m.kraj}</p>
     <h1><span translate="no">{m.nazov}</span> v číslach</h1>
