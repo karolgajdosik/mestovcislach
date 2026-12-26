@@ -110,7 +110,7 @@ const obdobie = scitace ? `${new Date(scitace.obdobie.od).toLocaleDateString('sk
         </div>
         <p class="zdroj">
           Zdroj: {Object.entries(scitace.kategorie).map(([k, v]: [string, any], i) => <>{i > 0 && ', '}<a href={v.zdroj.url}>{v.zdroj.nazov}</a></>)};
-          data.bratislava.sk, licencia CC BY 4.0. Dni s výpadkom sčítača sú vynechané. Mesto môže údaje spätne opraviť (až 2 mesiace).
+          data.bratislava.sk, licencia CC BY 4.0. Hodiny bez prejazdu sa rátajú ako nula, dni s výpadkom sčítača sú vynechané. Mesto môže údaje spätne opraviť (až 2 mesiace).
         </p>
       </section>
       {csdCesty.length > 0 && (
