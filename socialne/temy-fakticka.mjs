@@ -5,6 +5,8 @@ const cis = (v, d = 0) => v.toLocaleString('sk-SK', { minimumFractionDigits: d, 
 const TAGY = '#slovensko #parlament #narodnarada';
 const OBD = 'od októbra 2023';
 
+import { obr, body } from './grafika.mjs';
+
 export const TEMY = {
   // Na pripnutie: platí dlhodobo, preto sa počet hlasovaní zaokrúhľuje nadol. Tvrdenia podľa stránok O projekte a Ochrana súkromia.
   'kto-sme': (D) => {
@@ -52,17 +54,18 @@ export const TEMY = {
   },
   'kedy-sa-hlasuje': (D) => {
     const z = `Zdroj: nrsr.sk, 25. 10. 2023 – ${D.stav}`, h = (x) => D.poHodinach[x], podiel = Math.round((100 * (h(11) + h(17))) / D.hlasovani);
+    const g1 = body('f27-1'), g2 = body('f27-2'), g3 = body('f27-3');
     const [naj, najPocet] = Object.entries(D.poDnoch).sort((a, b) => b[1] - a[1])[0], den = naj.split('-').reverse().map(Number).join('. ');
     return {
       snimky: [
-        { typ: 'cObal', nadpis: 'Kedy poslanci najčastejšie hlasujú?', cislo: '11 a 17', velkost: 270, otazka: `hodín. V týchto dvoch hodinách prebehlo ${podiel} % hlasovaní.`, zdroj: z },
-        { typ: 'cRebricek', bezPoradia: true, nadpis: 'Počet hlasovaní podľa hodiny', velkostNadpisu: 62, cislo: cis(D.hlasovani), velkost: 210, riadky: [['11.00 – 11.59', cis(h(11))], ['17.00 – 17.59', cis(h(17))], ['12.00 – 12.59', cis(h(12))], ['13.00 – 13.59', cis(h(13))]], zdroj: z },
-        { typ: 'cZaver', nadpis: 'Najviac hlasovaní za jeden deň', cislo: cis(najPocet), velkost: 400, text: `Bolo to ${den}. Najneskoršie hlasovanie sa začalo o ${D.neskoro.replace(':', '.')}.`, zdroj: `Zdroj: nrsr.sk, stav ${D.stav}` },
+        { typ: 'g', obr: obr('f27-1'), nadpis: 'Kedy poslanci<br>najčastejšie hlasujú?', p: [...[0, 3, 6, 9, 12, 15, 18, 21].map((i) => [`${i}.00`, ...g1[`h${i}`], 32]), ...[11, 17].map((i) => [`o ${i}. hodine`, g1[`t${i}`][0], g1[`t${i}`][1] - 40, 40, '#ffc04d', 1])], html: `<div style="left:72px;top:1200px;width:936px;font-size:42px;line-height:1.15;font-weight:700"><span style="color:#ffc04d">${podiel} % hlasovaní</span> v týchto dvoch hodinách</div>`, zdroj: z },
+        { typ: 'g', obr: obr('f27-2'), nadpis: 'Počet hlasovaní<br>podľa hodiny', p: [...[7, 9, 11, 13, 15, 17, 19, 21, 23].map((i) => [i, ...g2[`h${i}`], 34]), ...[11, 12, 13, 17, 18].map((i) => [cis(h(i)), g2[`t${i}`][0], g2[`t${i}`][1] - ([11, 17].includes(i) ? 44 : i === 12 ? 62 : 28), [11, 17].includes(i) ? 58 : 30, [11, 17].includes(i) ? '#ffc04d' : '#b9ceff'])], html: `<div style="left:72px;top:1030px;width:936px;font-size:40px;line-height:1.2;font-weight:700">Spolu ${cis(D.hlasovani)} hlasovaní ${OBD}. O&nbsp;11.&nbsp;a&nbsp;17.&nbsp;hodine sa hlasuje podľa rokovacieho poriadku.</div>`, zdroj: z },
+        { typ: 'g', obr: obr('f27-3'), nadpis: 'Každý stĺpec je<br>jeden deň hlasovania', velkost: 66, p: [[`${den}<br><b>${najPocet} hlasovaní</b>`, g3.naj[0] + 210, g3.naj[1] - 6, 34, '#ffc04d', 1], ...[2024, 2025, 2026].map((r) => [r, g3[`r${r}`][0] + 40, g3[`r${r}`][1] - 4, 38]), ...[1, 3, 5, 7, 9, 11].map((m) => [['jan', 'mar', 'máj', 'júl', 'sep', 'nov'][(m - 1) / 2], g3[`m2026-${m}`][0] + 20, g3[`m2026-${m}`][1] + 6, 28])], zdroj: `Zdroj: nrsr.sk, stav ${D.stav}` },
       ],
       kontrola: Object.entries(D.poHodinach).sort((a, b) => b[1] - a[1]).slice(0, 4).map((x) => x[0]).join() === '11,17,12,13',
       text: `Kedy sa v parlamente hlasuje? Spravidla o 11. a o 17. hodine, určuje to rokovací poriadok.\n\nPotvrdzujú to aj údaje. Z ${cis(D.hlasovani)} hlasovaní ${OBD} ich v týchto dvoch hodinách prebehlo ${podiel} %.\n\nNajviac hlasovaní za jeden deň bolo ${den}, a to ${najPocet}. Najneskoršie sa hlasovalo o ${D.neskoro.replace(':', '.')}.\n\nZdroj: nrsr.sk, 25. 10. 2023 – ${D.stav}, bez prezentácií`,
       tagy: `${TAGY} #hlasovanie`,
-      popisy: [`${podiel} % hlasovaní prebehlo medzi 11. a 12. alebo medzi 17. a 18. hodinou.`, `Hlasovania podľa hodiny: 11. hodina ${h(11)}, 17. hodina ${h(17)}, 12. hodina ${h(12)}, 13. hodina ${h(13)}.`, `Najviac hlasovaní za deň bolo ${najPocet}, ${den}.`],
+      popisy: [`Hodiny s počtom hlasovaní: ${podiel} % prebehlo medzi 11. a 12. alebo medzi 17. a 18. hodinou.`, `Hlasovania podľa hodiny: 11. hodina ${h(11)}, 17. hodina ${h(17)}, 12. hodina ${h(12)}, 13. hodina ${h(13)}.`, `Kalendár dní, keď sa hlasovalo. Najviac hlasovaní za deň bolo ${najPocet}, ${den}.`],
     };
   },
   'vek-poslancov': (D) => {
