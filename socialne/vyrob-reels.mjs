@@ -10,8 +10,8 @@ import { pathToFileURL } from 'node:url';
 import { REELS } from './temy-reels.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const tu = import.meta.dirname, koren = path.dirname(tu), FPS = 30, nahlad = process.argv.includes('--nahlad');
-const zadane = process.argv.slice(2).filter((a) => a !== '--nahlad'), chcem = zadane.length ? zadane : Object.keys(REELS);
+const tu = import.meta.dirname, koren = path.dirname(tu), FPS = 30, nahlad = process.argv.includes('--nahlad'), znova = process.argv.includes('--znova'); // --znova prekreslí aj schválené nezverejnené video, ak sa jeho text nezmenil
+const zadane = process.argv.slice(2).filter((a) => !['--nahlad', '--znova'].includes(a)), chcem = zadane.length ? zadane : Object.keys(REELS);
 
 /** Pokojný podklad: štyri akordy a tiché tóny, 48 kHz stereo WAV. */
 function hudba(dlzka, posun) {
@@ -38,7 +38,7 @@ const b = await chromium.launch(), data = {};
 await Promise.all(chcem.map(async (kluc, poradie) => { await volno(); try {
   const [web, id] = kluc.split('/'), dir = path.join(tu, web === 'mesto' ? 'reels' : `reels-${web}`, id), subor = path.join(dir, 'reel.json');
   const stary = fs.existsSync(subor) ? JSON.parse(fs.readFileSync(subor, 'utf8')) : null;
-  if (stary && (stary.schvalene || stary.fb || stary.ig)) { console.log(kluc, '– schválené alebo zverejnené, nechávam'); return; }
+  if (stary && (stary.fb || stary.ig || (stary.schvalene && !znova && !nahlad))) { console.log(kluc, '– schválené alebo zverejnené, nechávam'); return; }
   data[web] ??= import(`./data${web === 'mesto' ? '' : `-${web}`}.mjs`).then((m) => m.nacitaj(koren));
   const D = await data[web], d = { ...D };
   if (web === 'mesto') {
@@ -47,6 +47,7 @@ await Promise.all(chcem.map(async (kluc, poradie) => { await volno(); try {
   }
   const popis = REELS[kluc](d);
   if (popis.kontrola === false || JSON.stringify(popis).match(/undefined|null|NaN/)) throw new Error(`${kluc}: dáta nesedia s textom videa`);
+  if (stary?.schvalene && stary.text !== popis.text) throw new Error(`${kluc}: text sa zmenil, treba nový súhlas`);
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   p.on('pageerror', (e) => { console.error(kluc, e.message); process.exitCode = 1; });
   await p.goto(pathToFileURL(path.join(tu, 'karusel.html')).href);
@@ -68,7 +69,7 @@ await Promise.all(chcem.map(async (kluc, poradie) => { await volno(); try {
   const [kod] = await once(ff, 'close');
   fs.rmSync(wav);
   if (kod) throw new Error(`${kluc}: ffmpeg skončil s kódom ${kod}`);
-  fs.writeFileSync(subor, JSON.stringify({ id, datum: stary?.datum ?? null, schvalene: false, nahlad_ms: Math.round(info.nahlad * 1000), text: popis.text, tagy: popis.tagy, ...(stary?.fb_odkaz && { fb_odkaz: true }), fb: null, ig: null }, null, 2) + '\n');
+  fs.writeFileSync(subor, JSON.stringify({ id, datum: stary?.datum ?? null, schvalene: stary?.schvalene ?? false, nahlad_ms: Math.round(info.nahlad * 1000), text: popis.text, tagy: stary?.schvalene ? stary.tagy : popis.tagy, ...(stary?.fb_odkaz && { fb_odkaz: true }), fb: null, ig: null }, null, 2) + '\n');
   await p.close();
   console.log(kluc, 'hotovo');
   } finally { dalsi(); }

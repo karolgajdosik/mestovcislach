@@ -10,6 +10,10 @@ robot jedným kľúčom. Každý má tri obrázky (1080 × 1350) a text.
    (A sklenené karty na rebríčky, B svietiaca mapa, C 3D čísla). Čísla sa počítajú z dát; keď veta s dátami nesedí, výroba skončí chybou.
 2. **Schválenie:** v `prispevky/<téma>/prispevok.json` nastaviť `datum` (RRRR-MM-DD) a `schvalene: true`, vždy až po súhlase majiteľa.
    `--znova` prekreslí obrázky schválených príspevkov, ktoré ešte nevyšli (napr. pri zmene vzhľadu); text sa pritom zmeniť nesmie.
+   **Grafika má prednosť pred holými číslami** (pokyn majiteľa z 26. 12. 2026): mapa s číslami, 3D graf alebo predmet k téme. Snímka typu `g` má 3D pozadie z `grafika/<názov>.jpg`,
+   polohy bodov pre popisy sú v `grafika/<názov>.json` (body obcí sa volajú menom obce, nie poradím) a pomôcky `popisy`, `velke`, `veta` sú v `grafika.mjs`. Vo videách je to typ `scena`.
+   Výroba 3D pozadí (`pip install bpy numpy pillow`, pre sanitku aj `scikit-image scipy`, bez grafickej karty asi minúta na obrázok): `cd socialne/grafika/sceny`, `node data.mjs`, `python3 teren.py`,
+   `PCT=40 python3 mesto-prehliadky.py m29` (rýchly náhľad), potom bez `PCT` a `python3 vloz.py m29-1 m29-2 m29-3`. Pracovný priečinok je `$GRAFIKA` (inak `/tmp/grafika`).
 3. **Zverejnenie:** workflow `socialne.yml` o 9:23 (SEČ) spustí `scripts/socialne.py prispevky` (na každý web jeden príspevok a príbeh)
    a o 15:23 `reels` (na každý web jedno video). GitHub plánované behy spúšťa aj o hodiny neskôr, preto sa beh spustí s predstihom a na čas počká (`scripts/socialne_cas.py`). Ručne sa dá spustiť aj `zverejni` (všetko naraz) a `kontrola`, ktorá len overí kľúč a nič nezverejní.
    Na web a deň patrí najviac jeden príspevok, jeden príbeh a jedno video, kontroluje to test.
@@ -23,7 +27,7 @@ anketu ani inú nálepku, tie sa dajú pridať len ručne v aplikácii.
 
 ## Videá (reels)
 
-`reels/`, `reels-doplatky/`, `reels-fakticka/`: `video.mp4` (1080 × 1920), `obal.jpg` a `reel.json`. Výroba: `node socialne/vyrob-reels.mjs [web/téma …]`
+`reels/`, `reels-doplatky/`, `reels-fakticka/`: `video.mp4` (1080 × 1920), `obal.jpg` a `reel.json`. Výroba: `node socialne/vyrob-reels.mjs [web/téma …]` (`--nahlad` len päť snímok do dočasného priečinka, `--znova` aj schválené nezverejnené video s rovnakým textom)
 (potrebuje ffmpeg, `--nahlad` uloží len pár snímok do `/tmp`), texty a údaje sú v `temy-reels.mjs`, obraz v `reels.js`. Pre bežnú tému stačí vyplniť pole `obraz`
 pre jednu zo šablón `rebricek`, `cislo`, `graf`, `kviz` alebo `mapa`. Hudbu počíta skript, nie je na ňu cudzia licencia.
 

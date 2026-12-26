@@ -27,7 +27,7 @@ canvas{left:0;top:0;width:1080px;height:1350px}
 .d{left:60px;font-weight:700;letter-spacing:.015em;line-height:.9;white-space:nowrap}
 /* G: 3D scéna z Blenderu (grafika/) s popismi nad ňou */
 .g{background:#030509}.g>.sc{left:0;top:0;width:1080px;height:1350px}.g h1,.g h2{text-shadow:0 2px 30px #030509,0 0 60px #030509}.g .tma{left:0;right:0;top:0;height:470px;background:linear-gradient(#030509e6,#03050900)}.g .tmd{left:0;right:0;bottom:0;height:200px;background:linear-gradient(#03050900,#030509e6)}
-.p{transform:translate(-50%,-50%);font-weight:700;white-space:nowrap;text-shadow:0 0 14px #030509,0 0 14px #030509,0 2px 6px #030509}.p.b{padding:10px 20px;border-radius:20px;background:#04060be0;border:2px solid var(--f,#ffffff55)}.p b{font:700 1.15em JB;letter-spacing:-.05em}
+.p{transform:translate(-50%,-50%);font-weight:700;white-space:nowrap;text-shadow:0 0 14px #030509,0 0 14px #030509,0 2px 6px #030509}.p.b{padding:10px 20px;border-radius:20px;background:#04060b;border:2px solid var(--f,#ffffff55)}.p b{font:700 1.15em JB;letter-spacing:-.05em}
 .lg{left:72px;display:flex;flex-wrap:wrap;gap:16px 40px;font-size:36px;font-weight:700;width:936px}.lg i{display:inline-block;width:26px;height:26px;border-radius:8px;margin-right:14px;vertical-align:-2px}
 /* Príbehy 1080 × 1920: hore 260 px a dole 340 px prekrýva rozhranie siete, tam nič dôležité nepatrí */
 .pr{height:1920px}.pr canvas{height:1920px}.pr .zn{top:270px}.pr h1{top:380px;font-size:96px}.pr .zd{bottom:360px}.pr .sip{left:72px;right:72px;bottom:430px;font-size:40px}
@@ -95,6 +95,6 @@ window.kresli=async(sn,D,posledna,web='mesto')=>{
   if(po)po(D);
   await Promise.all([...document.images].map(i=>i.decode()));
   // Kontrola, že text nepreteká mimo obrázka
-  return[...document.querySelectorAll('.s>*:not(canvas,img,.tma,.tmd)')].map(e=>e.getBoundingClientRect()).filter(r=>r.left<20||r.right>1062||r.bottom>(pribeh?1600:1330)).length+[...document.querySelectorAll('h1,h2')].filter(e=>e.scrollWidth>e.clientWidth+2).length;
+  return[...document.querySelectorAll('.s>*:not(canvas,img,svg,.tma,.tmd)')].map(e=>e.getBoundingClientRect()).filter(r=>r.left<20||r.right>1062||r.bottom>(pribeh?1600:1330)).length+[...document.querySelectorAll('h1,h2')].filter(e=>e.scrollWidth>e.clientWidth+2).length;
 };
 </script></html>

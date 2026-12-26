@@ -5,7 +5,7 @@ const cis = (v, d = 0) => v.toLocaleString('sk-SK', { minimumFractionDigits: d, 
 const eur = (v) => `${cis(v, 2)} €`, eur0 = (v) => `${cis(v, Number.isInteger(v) ? 0 : 2)} €`;
 const TAGY = '#slovensko #doplatkyliekov #zdravie';
 
-import { obr, body } from './grafika.mjs';
+import { obr, body, popisy, velke, veta } from './grafika.mjs';
 
 export const TEMY = {
   // Na pripnutie: platí dlhodobo, preto sa počet balení zaokrúhľuje nadol. Tvrdenia podľa stránok O nás a Ako počítame.
@@ -53,12 +53,13 @@ export const TEMY = {
   },
   'najdalej-do-lekarne': (D) => {
     const t = [...D.obce].sort((a, b) => b.km - a.km).slice(0, 5), f = (o) => `${cis(o.km, 1)} km`, daleko = D.obce.filter((o) => o.km > 5), z = `Zdroj: e-VÚC, ${D.lekarneDen}`;
-    const posun = [[-330, -170], [-420, 40], [-330, -30], [70, 60], [90, 20]];
+    const posun = [[-330, 330], [-330, 90], [-250, -60], [120, 330], [180, 40]];
+    const b = body('d28-2');
     return {
       snimky: [
-        { typ: 'bObal', farba: 'lekaren', nadpis: 'Kde to majú najďalej do lekárne?', legenda: [['blízko', '#3df5b0'], ['ďaleko', '#ff9632']], zdroj: z },
-        { typ: 'bDetail', farba: 'lekaren', nadpis: 'Najďalej je to na východe', mierka: 5, stred: [560, 960], body: t.map((o, i) => ({ n: o.n, v: f(o), p: o.p, posun: posun[i] })), zdroj: 'e-VÚC, vzdušná vzdialenosť, výpočet webu' },
-        { typ: 'bZaver', farba: 'lekaren', cislo: cis(daleko.length), farbaCisla: '#ffb547', text: 'obcí má najbližšiu lekáreň viac ako 5 km vzdušnou čiarou. Aj tá tvoja?', zdroj: z },
+        { typ: 'g', obr: obr('d28-1'), nadpis: 'Kde to majú najďalej<br>do lekárne?', html: veta(`Mapa ukazuje, ako ďaleko je z každého miesta najbližšia z ${cis(D.lekarni)} lekární a pobočiek.`, 960), legendaTop: 1150, legenda: [['blízko', '#1fd894'], ['5 km', '#e8c02e'], ['8 km', '#ff8a1f'], ['ďaleko', '#ff3b2f']], zdroj: `${z}<br>Terén: Copernicus` },
+        { typ: 'g', obr: obr('d28-2'), nadpis: 'Najďalej je to na východe', ...popisy(t.map((o, i) => [`${o.n} <b>${f(o)}</b>`, b[o.n], ...posun[i]])), zdroj: 'e-VÚC, vzdušná vzdialenosť, výpočet webu<br>Terén: Copernicus' },
+        { typ: 'g', obr: obr('d28-3'), nadpis: 'Každý bod je obec,<br>z ktorej je to viac ako 5 km', velkost: 64, html: velke(cis(daleko.length), 'obcí má lekáreň ďalej ako 5 km vzdušnou čiarou. Aj tá tvoja?', { f: '#ffb547' }), zdroj: `${z}<br>Terén: Copernicus` },
       ],
       kontrola: t.every((o) => ['Prešovský kraj', 'Košický kraj'].includes(o.kraj)),
       text: `Na Slovensku je ${cis(D.lekarni)} lekární a ich pobočiek. Kde to k nim majú najďalej?\n\nVzdušná vzdialenosť od stredu obce k najbližšej lekárni:\n${t.map((o, i) => `${i + 1}. ${o.n} (okres ${o.okr}): ${f(o)}`).join('\n')}\n\nViac ako 5 km to má ${cis(daleko.length)} obcí. Po ceste je to ešte viac. Ako ďaleko to máš ty?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.lekarneDen}, výpočet doplatkyliekov.sk`,
@@ -81,11 +82,12 @@ export const TEMY = {
   },
   'prehliadky-zadarmo': () => {
     const z = 'Zdroj: zákon č. 577/2004, § 2; VšZP';
+    const b = body('d30-2'), d = body('d30-3');
     return {
       snimky: [
-        { typ: 'cObal', nadpis: 'Preventívne prehliadky platí poisťovňa. Kedy bola tvoja posledná?', cislo: '0 €', velkost: 470, otazka: 'u lekára, ktorý má zmluvu s tvojou poisťovňou', zdroj: z },
-        { typ: 'cRebricek', bezPoradia: true, nadpis: 'Na ktorú máš nárok ako dospelý', velkostNadpisu: 60, cislo: 'Raz za', velkost: 210, riadky: [['Zubár', '1 rok'], ['Gynekológ', '1 rok'], ['Všeobecný lekár', '2 roky'], ['Mamografia od 45 r.', '2 roky']], zdroj: z },
-        { typ: 'cZaver', nadpis: 'A po päťdesiatke pribudnú ďalšie', cislo: '50+', velkost: 400, text: 'Test na skryté krvácanie raz za 2 roky, kolonoskopia raz za 10 rokov, muži urológ raz za 3 roky.', zdroj: z },
+        { typ: 'g', obr: obr('d30-1'), nadpis: 'Preventívne prehliadky<br>platí poisťovňa', html: veta('Kedy bola tvoja posledná? Platí to u lekára so zmluvou s tvojou poisťovňou.', 1110), zdroj: z },
+        { typ: 'g', obr: obr('d30-2'), nadpis: 'Nárok máš ako dospelý', velkost: 70, p: [['Zubár', 'raz za rok'], ['Gynekológ', 'raz za rok'], ['Všeobecný lekár', 'raz za 2 roky'], ['Mamografia od 45 r.', 'raz za 2 roky']].map(([a, c], i) => [`<div style="position:static;text-align:center;line-height:1.2">${a}<br><span style="position:static;color:#2dffa6">${c}</span></div>`, b[`z${i}`][0], b[`z${i}`][1] + 62, 38]), zdroj: z },
+        { typ: 'g', obr: obr('d30-3'), nadpis: 'Po päťdesiatke<br>pribudnú ďalšie', p: [['Test na skryté<br>krvácanie', 'raz za 2 roky'], ['Kolonoskopia<br>nad 50 rokov', 'raz za 10 rokov'], ['Urológ<br>pre mužov', 'raz za 3 roky']].map(([a, c], i) => [`<div style="position:static;text-align:center;line-height:1.2">${a}<br><span style="position:static;color:#2dffa6">${c}</span></div>`, d[`z${i + 4}`][0], d[`z${i + 4}`][1] + 110, 38]), zdroj: z },
       ],
       text: 'Na ktoré preventívne prehliadky máš nárok zadarmo?\n\n• Zubár: raz za rok\n• Gynekológ: raz za rok\n• Všeobecný lekár: raz za 2 roky\n• Mamografia, ženy 45 – 74 rokov: raz za 2 roky\n• Test na skryté krvácanie, 50 – 75 rokov: raz za 2 roky\n• Kolonoskopia, nad 50 rokov: raz za 10 rokov\n• Urológ, muži nad 50 rokov: raz za 3 roky\n\nPlatí to u lekára, ktorý má zmluvu s tvojou poisťovňou. Ak máš ťažkosti, na prehliadku nečakaj.\n\nZdroj: zákon č. 577/2004 Z. z., § 2, a VšZP, overené 25. 12. 2026',
       tagy: `${TAGY} #prevencia #zubar`,
@@ -110,8 +112,8 @@ export const TEMY = {
     const p = D.pohotovosti, spolu = p.dospeli + p.deti + p.zuby, z = `Zdroj: e-VÚC, ${D.pohotovostiDen}`;
     return {
       snimky: [
-        { typ: 'g', obr: obr('d27-1'), nadpis: 'Ochorieš cez sviatky?<br>Toto sú všetky pohotovosti', html: `<div style="left:72px;top:1010px;font:700 150px JB;letter-spacing:-9px">${cis(spolu)}</div><div style="left:372px;top:1046px;font-size:42px;line-height:1.15;font-weight:700">ambulantných pohotovostí<br>na celom Slovensku</div>`, legendaTop: 1196, legenda: [['pre dospelých', '#ffffff'], ['pre deti', '#ffb02e'], ['zubné', '#a08cff']], zdroj: `${z}. Terén: Copernicus` },
-        { typ: 'g', nadpis: 'Kde ktorú nájdeš', velkost: 66, pod: [['a', 240], ['b', 575], ['c', 910]].map(([x, y]) => [obr(`d27-2${x}`), 330, y, 750]), html: [[p.dospeli, 'pre dospelých', '#fff'], [p.deti, 'pre deti<br>a dorast', '#ffb02e'], [p.zuby, 'zubné', '#b3a2ff']].map(([n, t, c], i) => `<div style="left:72px;top:${330 + i * 330}px;color:${c}"><b style="font:700 130px/1 JB;letter-spacing:-8px">${n}</b><div style="font-size:40px;line-height:1.1;font-weight:700">${t}</div></div>`).join(''), zdroj: `${z}. Terén: Copernicus` },
+        { typ: 'g', obr: obr('d27-1'), nadpis: 'Ochorieš cez sviatky?<br>Toto sú všetky pohotovosti', html: `<div style="left:72px;top:1010px;font:700 150px JB;letter-spacing:-9px">${cis(spolu)}</div><div style="left:372px;top:1046px;font-size:42px;line-height:1.15;font-weight:700">ambulantných pohotovostí<br>na celom Slovensku</div>`, legendaTop: 1196, legenda: [['pre dospelých', '#ffffff'], ['pre deti', '#ffb02e'], ['zubné', '#a08cff']], zdroj: `${z}<br>Terén: Copernicus` },
+        { typ: 'g', nadpis: 'Kde ktorú nájdeš', velkost: 66, pod: [['a', 240], ['b', 575], ['c', 910]].map(([x, y]) => [obr(`d27-2${x}`), 330, y, 750]), html: [[p.dospeli, 'pre dospelých', '#fff'], [p.deti, 'pre deti<br>a dorast', '#ffb02e'], [p.zuby, 'zubné', '#b3a2ff']].map(([n, t, c], i) => `<div style="left:72px;top:${330 + i * 330}px;color:${c}"><b style="font:700 130px/1 JB;letter-spacing:-8px">${n}</b><div style="font-size:40px;line-height:1.1;font-weight:700">${t}</div></div>`).join(''), zdroj: `${z}<br>Terén: Copernicus` },
         { typ: 'g', obr: obr('d27-3'), nadpis: 'Keď ide o život,<br>volaj hneď', html: `<div style="left:72px;top:930px;font:700 230px/1 JB;letter-spacing:-14px;color:#fff;text-shadow:0 0 60px #2f7bff">155</div><div style="left:540px;top:985px;font-size:40px;line-height:1.2;font-weight:700;width:480px">alebo 112. Pohotovosť je na problémy, ktoré nepočkajú do rána, ale život neohrozujú.</div>`, zdroj: z },
       ],
       kontrola: p.dospeli > p.deti && p.zuby > 0,
@@ -123,11 +125,12 @@ export const TEMY = {
   'cakanie-na-operacie': (D) => {
     const c = D.cakanie, z = `Zdroj: ÚDZS, stav k ${c.k}`, N = { 'extrakcia a implantácia šošovky': 'Operácia sivého zákalu', 'totálna endoprotéza kolenného kĺbu': 'Umelý kolenný kĺb', 'terapeutické podanie látok do oka': 'Podanie lieku do oka', 'totálna endoprotéza bedrového kĺbu': 'Umelý bedrový kĺb', 'operácia hernie': 'Operácia prietrže' };
     const t = c.sluzby.slice(0, 5);
+    const b = body('d29-2');
     return {
       snimky: [
-        { typ: 'cObal', nadpis: 'Toľko ľudí čaká na plánovaný zákrok v nemocnici', cislo: cis(c.pacienti), velkost: 250, otazka: `Priemerne čakajú ${c.priemer} dní.`, zdroj: z },
-        { typ: 'aRebricek', nadpis: 'Na čo čaká najviac ľudí', riadky: t.map(([a, n]) => [N[a], 'počet návrhov', cis(n)]), zdroj: z },
-        { typ: 'aZaver', nadpis: 'Čakanie v číslach', karty: [[`${c.nad_lehotu_pct} %`, 'návrhov je po lehote'], [`${c.deti} dní`, 'priemer pri deťoch']], zdroj: z },
+        { typ: 'g', obr: obr('d29-1'), nadpis: 'Toľko ľudí čaká na plánovaný zákrok v nemocnici', velkost: 62, html: velke(cis(c.pacienti), `Priemerne čakajú ${c.priemer} dní.<br><span style="color:#9fd8c0">1 figúrka = 100 ľudí</span>`), zdroj: z },
+        { typ: 'g', obr: obr('d29-2'), nadpis: 'Na čo čakajú', ...popisy([[0, b.oko2, -250, 130], [2, b.oko, 290, 130], [3, b.bedro, 230, -40], [4, b.prietrz, -270, -60], [1, b.koleno, -240, 60]].map(([i, bod, dx, dy]) => [`${N[t[i][0]].replace(/ (?=do oka|kĺb|zákalu|prietrže)/, '<br>')}<br><b>${cis(t[i][1])}</b>`, bod, dx, dy, 34, '#ffc04d'])), zdroj: `${z}, počet návrhov` },
+        { typ: 'g', obr: obr('d29-3'), nadpis: `Zo 100 návrhov je<br>${c.nad_lehotu_pct} po lehote`, html: velke(`${c.deti} dní`, 'čakajú v priemere deti. Termín povie nemocnica alebo poisťovňa.', { v: 130, y: 1050 }), zdroj: z },
       ],
       kontrola: t.every(([a]) => N[a]),
       text: `Na plánovaný zákrok v nemocnici čaká ${cis(c.pacienti)} ľudí, v priemere ${c.priemer} dní.\n\nNajviac návrhov je na tieto zákroky:\n${t.map(([a, n], i) => `${i + 1}. ${N[a]}: ${cis(n)}`).join('\n')}\n\nPo lehote je ${c.nad_lehotu_pct} % návrhov. Čakáš aj ty? Termín a poradie ti povie nemocnica alebo tvoja poisťovňa.\n\nZdroj: Úrad pre dohľad nad zdravotnou starostlivosťou, stav k ${c.k}`,
@@ -137,14 +140,15 @@ export const TEMY = {
   },
   'nove-ambulancie': (D) => {
     const n = D.nove, t = n.odbory.slice(0, 5), z = `Zdroj: e-VÚC, ${n.od} – ${n.do}`;
+    const b = body('d31-2');
     return {
       snimky: [
-        { typ: 'cObal', nadpis: 'Toľko nových ambulancií pribudlo v registroch za mesiac', cislo: cis(n.pocet), velkost: 420, otazka: 'Je medzi nimi aj odbor, ktorý hľadáš?', zdroj: z },
-        { typ: 'aRebricek', nadpis: 'Ktorých odborov pribudlo najviac', riadky: t.map(([a, x]) => [a[0].toUpperCase() + a.slice(1), 'nové záznamy', cis(x)]), zdroj: z },
-        { typ: 'cZaver', nadpis: 'Hľadáš lekára?', cislo: 'Volaj', velkost: 300, text: 'Register neuvádza, či ambulancia prijíma nových pacientov. Over si to telefonicky.', zdroj: z },
+        { typ: 'g', obr: obr('d31-1'), nadpis: 'Toľko nových ambulancií pribudlo za mesiac', velkost: 66, html: velke(cis(n.pocet), 'nových záznamov v registroch. Každý krížik je jedna ambulancia.'), zdroj: `${z}<br>Terén: Copernicus` },
+        { typ: 'g', obr: obr('d31-2'), nadpis: 'Ktorých odborov<br>pribudlo najviac', p: t.flatMap(([a, x], i) => [[`<b>${x}</b>`, b[`t${i}`][0], b[`t${i}`][1] - 46, 58], [a[0].toUpperCase() + a.slice(1).replace(' ', '<br>'), b[`d${i}`][0], b[`d${i}`][1] + 50, 29]]), zdroj: z },
+        { typ: 'g', obr: obr('d31-3'), nadpis: 'Hľadáš lekára?<br>Najprv zavolaj', html: veta('Register neuvádza, či ambulancia prijíma nových pacientov. Over si to telefonicky.', 1090), zdroj: z },
       ],
       kontrola: t.length === 5 && t.every(([a]) => a.length <= 34),
-      text: `Od ${n.od} do ${n.do} pribudlo v registroch krajov ${cis(n.pocet)} nových ambulancií.\n\nNajviac v odboroch:\n${t.map(([a, x], i) => `${i + 1}. ${a}: ${x}`).join('\n')}\n\nPribúdajú aj ambulancie, ktoré sa len presťahovali alebo zmenili prevádzkovateľa. Či prijímajú nových pacientov, register neuvádza, over si to telefonicky.\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC)`,
+      text: `Od ${n.od} do ${n.do} pribudlo v registroch krajov ${cis(n.pocet)} nových ambulancií.\n\nNajviac v odboroch:\n${t.map(([a, x], i) => `${i + 1}. ${a[0].toUpperCase() + a.slice(1)}: ${x}`).join('\n')}\n\nPribúdajú aj ambulancie, ktoré sa len presťahovali alebo zmenili prevádzkovateľa. Či prijímajú nových pacientov, register neuvádza, over si to telefonicky.\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC)`,
       tagy: `${TAGY} #lekar #ambulancia`,
       popisy: [`Za mesiac pribudlo ${cis(n.pocet)} nových ambulancií.`, `Najviac: ${t.map(([a, x]) => `${a} ${x}`).join(', ')}.`, 'Či ambulancia prijíma pacientov, treba overiť telefonicky.'],
     };

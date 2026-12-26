@@ -5,7 +5,7 @@ const cis = (v, d = 0) => v.toLocaleString('sk-SK', { minimumFractionDigits: d, 
 const TAGY = '#slovensko #parlament #narodnarada';
 const OBD = 'od októbra 2023';
 
-import { obr, body } from './grafika.mjs';
+import { obr, body, popisy, velke, veta } from './grafika.mjs';
 
 export const TEMY = {
   // Na pripnutie: platí dlhodobo, preto sa počet hlasovaní zaokrúhľuje nadol. Tvrdenia podľa stránok O projekte a Ochrana súkromia.
@@ -70,11 +70,12 @@ export const TEMY = {
   },
   'vek-poslancov': (D) => {
     const z = `Zdroj: nrsr.sk, ${D.stav}`, v = D.veky, p = (a, b) => v.filter((x) => x >= a && x < b).length, sk = [['do 40 rokov', p(0, 40)], ['40 – 49 rokov', p(40, 50)], ['50 – 59 rokov', p(50, 60)], ['60 – 69 rokov', p(60, 70)], ['od 70 rokov', p(70, 200)]];
+    const b = body('f28-2'), d = body('f28-3');
     return {
       snimky: [
-        { typ: 'aObal', nadpis: 'Koľko rokov majú poslanci?', karty: [['Priemerný vek', `${D.poslancov} poslancov`, `${cis(D.priemerVek)} r.`], ['Najstarší poslanec', 'potiahnite ďalej'], ['Najmladší poslanec', 'potiahnite ďalej']], zdroj: z },
-        { typ: 'aRebricek', bezPoradia: true, nadpis: 'Poslanci podľa veku', riadky: sk.map(([a, n]) => [a, `${cis((100 * n) / v.length)} % poslancov`, String(n)]), zdroj: z },
-        { typ: 'aZaver', nadpis: 'Najmladší a najstarší', karty: [[`${v[0]} r.`, 'najmladší poslanec'], [`${v.at(-1)} r.`, 'najstarší poslanec']], zdroj: z },
+        { typ: 'g', obr: obr('f28-1'), nadpis: 'Koľko rokov<br>majú poslanci?', html: `${velke(cis(D.priemerVek), `rokov je priemer. Každá guľôčka je jeden zo ${D.poslancov} poslancov.`)}`, legendaTop: 905, legenda: sk.map(([a], i) => [a.replace(' rokov', '').replace(/ – \d+/, '+').replace('od 70', '70+'), ['#3fd0ff', '#4f86ff', '#8f6bff', '#ff6fae', '#ffb52e'][i]]), zdroj: z },
+        { typ: 'g', obr: obr('f28-2'), nadpis: 'Koľko poslancov má<br>koľko rokov', p: [...[30, 40, 50, 60, 70, 80].map((r) => [r, b[`v${r}`][0], b[`v${r}`][1] + 34, 36])], html: `<div style="left:72px;top:950px;width:936px">${sk.map(([a, n], i) => `<div style="position:absolute;left:${(i % 3) * 312}px;top:${Math.floor(i / 3) * 120}px;width:310px;font-size:32px;font-weight:700;color:${['#3fd0ff', '#7ba4ff', '#ab8fff', '#ff8fc0', '#ffb52e'][i]}"><b style="position:static;font:700 58px/1 JB">${n}</b><br>${a}</div>`).join('')}</div>`, zdroj: z },
+        { typ: 'g', obr: obr('f28-3'), nadpis: 'Najmladší<br>a najstarší', velkost: 64, p: [[`<b>${v[0]}</b> rokov`, d.n25[0], d.n25[1] - 80, 60, '#7fe0ff'], [`<b>${v.at(-1)}</b> rokov`, d.n82[0], d.n82[1] - 62, 60, '#ffc04d']], html: veta('Jeden kotúč je jeden rok života. Kandidovať možno od 21 rokov.', 1090), zdroj: z },
       ],
       kontrola: v.length === D.poslancov && sk.reduce((s, x) => s + x[1], 0) === v.length,
       text: `Koľko rokov majú poslanci Národnej rady?\n\nPriemer je ${cis(D.priemerVek)} rokov. Najmladší poslanec má ${v[0]} a najstarší ${v.at(-1)} rokov.\n\nPočet poslancov podľa veku:\n${sk.map(([a, n]) => `• ${a}: ${n}`).join('\n')}\n\nZa poslanca môže kandidovať občan, ktorý má aspoň 21 rokov a trvalý pobyt na Slovensku.\n\nZdroj: nrsr.sk, ${D.poslancov} poslancov, ktorí boli v zozname pri hlasovaní ${D.stav}; Ústava SR, čl. 74`,
@@ -88,9 +89,9 @@ export const TEMY = {
     const t = [['Zbrane a strelivo', '1247'], ['Daň z elektriny', '411'], ['Právna pomoc', '582'], ['Náhradní rodičia', '653'], ['Práca cez platformy', '1332']].map(([nazov, tlac]) => [nazov, D.zakony.find((x) => x.tlac === tlac)]);
     return {
       snimky: [
-        { typ: 'aObal', nadpis: 'Na čom sa parlament zhodol?', karty: [['Aspoň 120 hlasov za', `z ${n} schválených zákonov`, cis(a)], ['150 poslancov', 'plný počet'], ['Schválené zákony', OBD]], zdroj: z },
-        { typ: 'aRebricek', bezPoradia: true, nadpis: 'Medzi zákonmi s najväčšou podporou', riadky: t.map(([nazov, x]) => [nazov, `tlač ${x.tlac}, ${x.den.split('-').reverse().map(Number).join('. ')}`, String(x.za)]), zdroj: 'nrsr.sk, počet hlasov za návrh ako celok' },
-        { typ: 'aZaver', nadpis: `Schválené zákony ${OBD}`, karty: [[cis(n), 'schválených zákonov'], [`${Math.round((100 * a) / n)} %`, 'malo aspoň 120 hlasov za']], zdroj: `Zdroj: nrsr.sk, stav ${D.stav}` },
+        { typ: 'g', obr: obr('f29-1'), nadpis: 'Na čom sa parlament<br>zhodol?', html: velke(cis(a), `z ${n} schválených zákonov podporilo aspoň 120 zo 150 poslancov.`), zdroj: z },
+        { typ: 'g', nadpis: 'Zákony s veľkou podporou', velkost: 66, pod: t.map(([, x], i) => [obr(`f29-${x.za}`), 40, 235 + i * 190, 330]), html: t.map(([nazov, x], i) => `<div style="left:400px;top:${262 + i * 190}px;width:610px"><div style="font-size:46px;font-weight:700">${nazov}</div><div style="top:60px;font-size:36px;width:610px;color:#a9c2ff"><b style="position:static;font:700 62px/1 JB;color:#fff">${x.za}</b> hlasov za, tlač ${x.tlac}</div></div>`).join(''), zdroj: 'nrsr.sk, počet hlasov za návrh ako celok' },
+        { typ: 'g', obr: obr('f29-3'), nadpis: `Všetky schválené zákony`, html: velke(`${Math.round((100 * a) / n)} %`, `z ${n} zákonov, tie oranžové, malo aspoň 120 hlasov za. Údaje sú ${OBD}.`, { v: 150, y: 1050, f: '#ffc04d' }), zdroj: `Zdroj: nrsr.sk, stav ${D.stav}` },
       ],
       kontrola: t.every(([, x]) => x && x.za >= 144),
       text: `Na čom sa parlament zhodne?\n\n${OBD[0].toUpperCase() + OBD.slice(1)} schválila Národná rada ${n} zákonov. Pri ${a} z nich hlasovalo za aspoň 120 zo 150 poslancov.\n\nMedzi zákonmi s najväčšou podporou sú:\n${t.map(([nazov, x]) => `• ${nazov.toLowerCase()} (tlač ${x.tlac}): ${x.za} hlasov za`).join('\n')}\n\nAko sa hlasovalo o ktoromkoľvek zákone, nájdete na webe.\n\nZdroj: nrsr.sk, záverečné hlasovania 25. 10. 2023 – ${D.stav}`,
@@ -100,11 +101,13 @@ export const TEMY = {
   },
   'cesta-zakona': (D) => {
     const z = 'Zdroj: zákon č. 350/1996, Ústava SR';
+    const b = body('f30-1'), d = body('f30-2'), FK = ['#3fd0ff', '#7ba4ff', '#ab8fff', '#d08fff', '#ffb52e'];
+    const KROKY = [['Prvé čítanie', 'pustiť návrh ďalej, alebo nie'], ['Výbory', 'posúdia návrh a navrhnú zmeny'], ['Druhé čítanie', 'hlasuje sa o zmenách'], ['Tretie čítanie', 'hlasuje sa o celom zákone'], ['Prezident a Zbierka zákonov', 'podpis, vyhlásenie']];
     return {
       snimky: [
-        { typ: 'aObal', nadpis: 'Ako sa z návrhu stane zákon?', karty: [['Prvé čítanie', 'má návrh pokračovať?', '1.'], ['Druhé čítanie', 'výbory a zmeny'], ['Tretie čítanie', 'hlasovanie o celku']], zdroj: z },
-        { typ: 'aRebricek', nadpis: 'Päť krokov', riadky: [['Prvé čítanie', 'pustiť návrh ďalej, alebo nie', ''], ['Výbory', 'posúdia návrh a navrhnú zmeny', ''], ['Druhé čítanie', 'hlasuje sa o zmenách', ''], ['Tretie čítanie', 'hlasuje sa o celom zákone', ''], ['Prezident a Zbierka zákonov', 'podpis a vyhlásenie', '']], zdroj: z },
-        { typ: 'aZaver', nadpis: 'Koľko ich došlo do konca?', karty: [[cis(D.zakony.length), `schválených ${OBD}`], [cis(D.hlasovani), 'hlasovaní dokopy']], zdroj: `Zdroj: nrsr.sk, stav ${D.stav}` },
+        { typ: 'g', obr: obr('f30-1'), nadpis: 'Ako vzniká zákon?', p: KROKY.map(([k], i) => [`<b>${i + 1}.</b> ${k}`, b[`k${i + 1}`][0] + [240, 190, 250, -290, 390][i], b[`k${i + 1}`][1] - [75, 5, 10, 10, -10][i], 38, '#fff', 1]), zdroj: z },
+        { typ: 'g', obr: obr('f30-2'), nadpis: 'Čo sa v ktorom<br>kroku rozhoduje', html: KROKY.map(([k, c], i) => `<div style="left:72px;top:${965 + i * 56}px;width:960px;font-size:35px;white-space:nowrap"><b style="position:static;color:${FK[i]}">${i + 1}. ${k}:</b> ${c}</div>`).join(''), p: [1, 2, 3, 4, 5].map((i) => [`<b>${i}</b>`, d[`d${i}`][0], d[`d${i}`][1] + (i === 1 ? 14 : 0), 54, FK[i - 1]]), zdroj: z },
+        { typ: 'g', obr: obr('f30-3'), nadpis: 'Koľko ich došlo do konca?', velkost: 66, html: velke(cis(D.zakony.length), `schválených zákonov ${OBD}. Každý hárok je jeden z nich.`), zdroj: `Zdroj: nrsr.sk, stav ${D.stav}` },
       ],
       text: `Ako sa z návrhu stane zákon?\n\n1. Prvé čítanie: poslanci rozhodnú, či sa návrhom budú ďalej zaoberať.\n2. Výbory návrh posúdia a môžu navrhnúť zmeny.\n3. Druhé čítanie: podrobná rozprava a hlasovanie o zmenách.\n4. Tretie čítanie: opravy chýb a hlasovanie o zákone ako o celku.\n5. Prezident zákon podpíše alebo vráti parlamentu. Platný je po vyhlásení v Zbierke zákonov.\n\n${OBD[0].toUpperCase() + OBD.slice(1)} takto parlament schválil ${D.zakony.length} zákonov.\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, Ústava SR, nrsr.sk k ${D.stav}`,
       tagy: `${TAGY} #zakony #vzdelavanie`,
@@ -113,11 +116,12 @@ export const TEMY = {
   },
   'rok-v-parlamente': (D) => {
     const r = D.rok, z = `Zdroj: nrsr.sk, stav ${D.stav}`;
+    const b = body('f31-1');
     return {
       snimky: [
-        { typ: 'cObal', nadpis: `Koľkokrát hlasoval parlament v roku ${r.rok}?`, cislo: cis(r.hlasovani), velkost: 290, otazka: `Hlasovalo sa počas ${r.dni} dní.`, zdroj: z },
-        { typ: 'aZaver', nadpis: `Rok ${r.rok} v Národnej rade`, karty: [[cis(r.zakonov), 'schválených zákonov'], [cis(r.dni), 'dní, keď sa hlasovalo']], zdroj: z },
-        { typ: 'cZaver', nadpis: 'V priemere za jeden hlasovací deň', cislo: cis(Math.round(r.hlasovani / r.dni)), velkost: 400, text: 'hlasovaní. Ako dopadlo každé z nich, nájdete na webe.', zdroj: z },
+        { typ: 'g', obr: obr('f31-1'), nadpis: `Kedy sa v roku ${r.rok} hlasovalo`, velkost: 66, p: [...['január', 'február', 'marec', 'apríl', 'máj', 'jún', 'júl', 'august', 'september', 'október', 'november', 'december'].map((m, i) => [m, b[`m${i + 1}`][0] + 70, b[`m${i + 1}`][1] - 4, 28, '#b9ceff'])], html: velke(cis(r.hlasovani), `hlasovaní počas ${r.dni} dní. Vyšší stĺpec znamená viac hlasovaní.`, { v: 130, y: 1080 }), zdroj: z },
+        { typ: 'g', obr: obr('f31-2'), nadpis: `Zákony schválené v roku ${r.rok}`, velkost: 62, html: velke(cis(r.zakonov), 'zákonov prešlo záverečným hlasovaním. Každý hárok je jeden z nich.'), zdroj: z },
+        { typ: 'g', obr: obr('f31-3'), nadpis: 'V priemere za jeden<br>hlasovací deň', html: velke(cis(Math.round(r.hlasovani / r.dni)), 'hlasovaní. Ako dopadlo každé z nich, nájdete na webe.'), zdroj: z },
       ],
       kontrola: r.rok === '2026' && r.zakonov > 50,
       text: `Rok ${r.rok} v Národnej rade v číslach:\n\n• ${cis(r.hlasovani)} hlasovaní\n• ${r.dni} dní, keď sa hlasovalo\n• ${r.zakonov} schválených zákonov\n\nNa jeden hlasovací deň pripadá v priemere ${Math.round(r.hlasovani / r.dni)} hlasovaní.\n\nZdroj: nrsr.sk, stav ${D.stav}, bez prezentácií. Schválený zákon znamená záverečné hlasovanie, v ktorom návrh prešiel.`,
