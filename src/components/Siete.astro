@@ -1,15 +1,31 @@
 ---
-// Odkazy na profily webu na Facebooku a Instagrame (pätička a menu na mobile)
+// Odkazy na profily webu na Facebooku a Instagrame: tlačidlá v pätičke a v menu na mobile, v hlavičke len ikonky (hlava)
 import { SIETE } from '../lib/siete';
+interface Props { hlava?: boolean }
+const { hlava = false } = Astro.props;
 ---
+{hlava ? (
+<div class="siete-hlava">
+  {SIETE.map((s) => (
+    <a href={s.url} rel="me noopener" target="_blank" translate="no" title={s.nazov} aria-label={s.nazov}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={s.ikona} /></a>
+  ))}
+</div>
+) : (
 <div class="siete">
   <span class="siete-nadpis">Sledujte nás</span>
   {SIETE.map((s) => (
     <a href={s.url} rel="me noopener" target="_blank" translate="no"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={s.ikona} />{s.nazov}</a>
   ))}
 </div>
+)}
 
 <style>
+  .siete-hlava { display: flex; flex-shrink: 0; margin: 0 0 0 -4px; }
+  .siete-hlava a { display: grid; place-items: center; width: 36px; height: 44px; color: var(--muted); transition: color 0.15s; }
+  .siete-hlava a:hover { color: var(--accent); }
+  .siete-hlava svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .siete-hlava a:first-child svg { fill: currentColor; stroke-width: 1; }
+  @media (max-width: 600px) { .siete-hlava a { width: 30px; } .siete-hlava svg { width: 19px; height: 19px; } }
   .siete { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 20px; }
   .siete-nadpis { margin-right: 6px; font-family: var(--mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
   .siete a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px 0 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: border-color 0.15s; }
