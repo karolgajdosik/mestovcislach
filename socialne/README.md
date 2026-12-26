@@ -37,6 +37,7 @@ a vlastné komentáre), preto robot tretí v mesiaci nepošle a adresy v ostatn�
 ## Spoločné príspevky
 
 Nepovinné pole `spoluautori` (najviac 3 mená profilov na Instagrame bez @) pošle týmto profilom pozvánku za spoluautora. Taký príspevok môže mať aj jediný obrázok.
+Pole `vykanie: true` dá vetu o webe do tvaru s vykaním, keď partner schválil taký text.
 Na Facebook ide ten istý príspevok bez pozvánky. `schvalene: true` sa nastaví až vtedy, keď oslovený profil súhlasil s konkrétnym obrázkom a textom.
 Keď Meta pozvánku odmietne, príspevok na Instagrame nevyjde a beh skončí chybou.
 
