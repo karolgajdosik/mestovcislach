@@ -163,6 +163,7 @@
 .s3-tab .s3-nahlas { margin: 0; }
 .s3-rebricek .s3-nahlas:hover, .s3-tab .s3-nahlas:hover { color: var(--accent); }
 .s3-tab .s3-zm { padding: 1px 5px; border-radius: 5px; font: 600 .62rem var(--mono); color: #0b0e14; background: #f5a524; }
+.s3-tab .s3-pozn { display: block; margin-top: 3px; font: 400 .76rem/1.4 var(--font); color: var(--muted); }
 html[data-vlozit] .s3-nahlas { display: none !important; }
 
 /* karta na tlač (vytvára ju datove-studio.astro tesne pred window.print) */
