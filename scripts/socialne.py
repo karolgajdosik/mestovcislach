@@ -250,6 +250,12 @@ def odkazy(u: dict, p: dict) -> None:
         print(f"{p['id']}: fb {'verejný' if f.get('is_published', f.get('published')) else 'NEZVEREJNENÝ'} {'https://www.facebook.com' if odkaz.startswith('/') else ''}{odkaz}")
     if p["ig"] and p["ig"] != PREBIEHA:
         print(f"{p['id']}: ig {volaj('GET', p['ig'], u['token'], fields='permalink').get('permalink')}")
+        if p.get("spoluautori"):
+            try:
+                pozvani = volaj("GET", f"{p['ig']}/collaborators", u["token"], fields="username,invite_status").get("data", [])
+                print(f"{p['id']}: spoluautori", ", ".join(f"{x.get('username')} {x.get('invite_status')}" for x in pozvani) or "žiadna pozvánka")
+            except Chyba as e:
+                print(f"::warning::{p['id']}: stav pozvánky sa nedá zistiť: {e}")
 
 
 def nacitaj(w: Web) -> list[dict]:

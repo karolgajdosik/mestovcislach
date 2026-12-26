@@ -73,6 +73,15 @@ class Zverejnenie(unittest.TestCase):
             self.assertEqual(media[-1].get("image_url"), "u1" if pocet == 1 else None)
 
 
+class Pozvanka(unittest.TestCase):
+    def test_kontrola_vypise_stav(self):
+        def falosne(m, c, t, **d):
+            return {"data": [{"username": "profil", "invite_status": "Pending"}]} if c == "9/collaborators" else {"permalink": "https://ig"}
+        with mock.patch.object(s, "volaj", falosne), mock.patch("builtins.print") as vypis:
+            s.odkazy(U, p(ig="9", spoluautori=["profil"]))
+        self.assertIn("profil Pending", str(vypis.call_args_list))
+
+
 class Stranka(unittest.TestCase):
     def test_najde_len_nasu_stranku(self):
         ine = {"id": "9", "name": "Iná"}
