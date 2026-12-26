@@ -6,6 +6,21 @@ const TAGY = '#slovensko #parlament #narodnarada';
 const OBD = 'od októbra 2023';
 
 export const TEMY = {
+  // Na pripnutie: platí dlhodobo, preto sa počet hlasovaní zaokrúhľuje nadol. Tvrdenia podľa stránok O projekte a Ochrana súkromia.
+  'kto-sme': (D) => {
+    const n = Math.floor(D.hlasovani / 100) * 100;
+    return {
+      snimky: [
+        { typ: 'cObal', nadpis: 'Kto sme<br>a odkiaľ máme údaje', cislo: `${cis(n)}+`, velkost: 262, otazka: 'hlasovaní Národnej rady na jednom mieste', zdroj: `Zdroj: nrsr.sk, 25. 10. 2023 – ${D.stav}` },
+        { typ: 'aRebricek', bezPoradia: true, nadpis: 'Odkiaľ sú naše údaje', riadky: [['Národná rada SR', 'hlasovania, rozprava, zákony', ''], ['Slov-Lex', 'pripravované zákony', ''], ['Rokovania vlády', 'program a materiály vlády', ''], ['Register partnerov', 'verejného sektora (RPVS)', ''], ['Centrálny register zmlúv', 'zmluvy firiem so štátom', '']], zdroj: 'Podrobne: stránka O projekte' },
+        { typ: 'cOnas', nadpis: 'Ako pracujeme', riadky: [['Bez strán a bez komentára', 'Nehodnotíme a nikoho nepodporujeme.'], ['Nie sme stránka parlamentu', 'Ak sa údaj líši, platí nrsr.sk.'], ['Našli ste chybu?', 'Napíšte na kontakt@faktickapoznamka.sk']], zdroj: 'IT Future s. r. o., IČO 52966593' },
+      ],
+      kontrola: n >= 4000,
+      text: `Kto sme a odkiaľ máme údaje?\n\nFaktická poznámka je nezávislý web o práci Národnej rady SR. Ukazujeme, ako poslanci hlasujú, o čom hovoria a čo sa deje so zákonmi.\n\nÚdaje berieme z oficiálnych zdrojov:\n• Národná rada SR: hlasovania, rozprava, zákony\n• Slov-Lex a rokovania vlády: pripravované zákony a materiály\n• Register partnerov verejného sektora\n• Centrálny register zmlúv\n\nNehodnotíme a nikoho nepodporujeme. Nemáme väzbu na parlament, vládu ani politické strany a nie sme oficiálna stránka parlamentu. Ak sa niektorý údaj líši, platí ten na stránke Národnej rady. Web prevádzkuje spoločnosť IT Future s. r. o.\n\nNašli ste chybu? Napíšte nám správu alebo e-mail, adresa je na poslednom obrázku.`,
+      tagy: `${TAGY} #faktickapoznamka`,
+      popisy: [`Kto sme a odkiaľ máme údaje. Na webe je viac ako ${cis(n)} hlasovaní Národnej rady.`, 'Zdroje: Národná rada SR, Slov-Lex, rokovania vlády, Register partnerov verejného sektora a Centrálny register zmlúv.', 'Nehodnotíme a nikoho nepodporujeme, nie sme stránka parlamentu, chyby nám napíšte na kontakt@faktickapoznamka.sk.'],
+    };
+  },
   'fakticke-poznamky': (D) => {
     const z = `Zdroj: nrsr.sk, 25. 10. 2023 – ${D.stav}`, podiel = Math.round((100 * D.faktickych) / D.vystupeni);
     return {

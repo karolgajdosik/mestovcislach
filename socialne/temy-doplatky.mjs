@@ -6,6 +6,21 @@ const eur = (v) => `${cis(v, 2)} €`, eur0 = (v) => `${cis(v, Number.isInteger(
 const TAGY = '#slovensko #doplatkyliekov #zdravie';
 
 export const TEMY = {
+  // Na pripnutie: platí dlhodobo, preto sa počet balení zaokrúhľuje nadol. Tvrdenia podľa stránok O nás a Ako počítame.
+  'kto-sme': (D) => {
+    const n = Math.floor(D.balenia / 500) * 500;
+    return {
+      snimky: [
+        { typ: 'cObal', nadpis: 'Kto sme<br>a odkiaľ máme údaje', cislo: `${cis(n)}+`, velkost: 262, otazka: 'balení liekov a doplatok ku každému z nich', zdroj: `Zdroj: MZ SR, zoznam od ${D.zoznamDen}` },
+        { typ: 'aRebricek', bezPoradia: true, nadpis: 'Odkiaľ sú naše údaje', riadky: [['Ministerstvo zdravotníctva', 'ceny a doplatky, každý mesiac', ''], ['ŠÚKL', 'výpadky a stiahnuté lieky', ''], ['Samosprávne kraje', 'lekárne a ambulancie', ''], ['Úrad pre dohľad (ÚDZS)', 'čakanie na operácie', ''], ['Zákon č. 577/2004', 'ochranný limit a vrátenie peňazí', '']], zdroj: 'Podrobne: stránka Ako počítame' },
+        { typ: 'cOnas', nadpis: 'Čo je dobré vedieť', riadky: [['Lieky nepredávame', 'Nepatríme lekárni, výrobcovi ani poisťovni.'], ['Pri liečbe neradíme', 'O zmene lieku sa poraď s lekárom alebo lekárnikom.'], ['Našiel si chybu?', 'Napíš na kontakt@doplatkyliekov.sk']], zdroj: 'IT Future s. r. o., IČO 52966593' },
+      ],
+      kontrola: n >= 4000,
+      text: `Kto sme a odkiaľ máme údaje?\n\nDoplatky liekov je web, na ktorom zistíš, koľko doplatíš v lekárni za lieky na recept. Úradné tabuľky prekladáme do zrozumiteľnej podoby.\n\nÚdaje berieme z úradných zdrojov:\n• Ministerstvo zdravotníctva SR: ceny a doplatky\n• Štátny ústav pre kontrolu liečiv: výpadky a stiahnuté lieky\n• samosprávne kraje: lekárne a ambulancie\n• Úrad pre dohľad nad zdravotnou starostlivosťou: čakanie na operácie\n\nDoplatok v zozname je najvyšší možný, lekáreň ho môže znížiť.\n\nLieky nepredávame a nepatríme žiadnej lekárni, výrobcovi ani poisťovni. Pri liečbe neradíme, to je vec lekára a lekárnika. Web prevádzkuje spoločnosť IT Future s. r. o.\n\nNašiel si chybu? Napíš nám správu alebo e-mail, adresa je na poslednom obrázku.`,
+      tagy: `${TAGY} #lekaren`,
+      popisy: [`Kto sme a odkiaľ máme údaje. Na webe je viac ako ${cis(n)} balení liekov s doplatkom.`, 'Zdroje: Ministerstvo zdravotníctva SR, ŠÚKL, samosprávne kraje, Úrad pre dohľad nad zdravotnou starostlivosťou a zákon č. 577/2004.', 'Lieky nepredávame, pri liečbe neradíme, chyby nám napíš na kontakt@doplatkyliekov.sk.'],
+    };
+  },
   'novy-rok': (D) => {
     const n = D.novyRok, z = `Zdroj: MZ SR, zoznam od 1. 1. ${n.rok}`;
     return {

@@ -9,6 +9,17 @@ const zoznam = (t, f) => t.map((o, i) => `${i + 1}. ${o.n}: ${f(o)}`).join('\n')
 const TAGY = '#slovensko #mestovcislach';
 
 export const TEMY = {
+  // Na pripnutie: platí dlhodobo, preto bez čísel, ktoré rýchlo starnú. Zdroje podľa src/lib/synchronizacia.ts.
+  'kto-sme': (D) => ({
+    snimky: [
+      { typ: 'cObal', nadpis: 'Kto sme<br>a odkiaľ máme čísla', cislo: cis(D.obce.length), velkost: 330, otazka: 'miest a obcí Slovenska na jednom webe. Aj tá tvoja.', zdroj: `Zdroj: ŠÚ SR, ${D.rokObyv}` },
+      { typ: 'aRebricek', bezPoradia: true, nadpis: 'Odkiaľ sú naše čísla', riadky: [['Štatistický úrad SR', 'obyvatelia, voľby, odpad, sčítanie', ''], ['Účtovné závierky obcí', 'hospodárenie a dlh', ''], ['Centrálny register zmlúv', 'na čo obce míňajú peniaze', ''], ['Úrady práce a ministerstvá', 'nezamestnanosť, školy, služby', ''], ['SHMÚ, ŽSR, OpenStreetMap', 'ovzdušie, vlaky, cyklotrasy', '']], zdroj: 'Celý zoznam: stránka O dátach' },
+      { typ: 'cOnas', nadpis: 'Ako pracujeme', riadky: [['Pri čísle je vždy zdroj', 'Na webe aj v každom príspevku.'], ['Našiel si chybu?', 'Napíš na info@mestovcislach.sk, preveríme ju.'], ['Kto web prevádzkuje', 'IT Future s. r. o., Bratislava. Nie sme úrad.']], zdroj: 'IČO 52966593' },
+    ],
+    text: `Kto sme a odkiaľ máme čísla?\n\nMesto v číslach je web o všetkých ${cis(D.obce.length)} mestách a obciach Slovenska. Ukazujeme, koľko ľudí v nich žije, ako hospodária, ako sa v nich volí a cestuje.\n\nČísla berieme z verejných zdrojov:\n• Štatistický úrad SR: obyvatelia, voľby, odpad\n• Register účtovných závierok: hospodárenie obcí\n• Centrálny register zmlúv: zmluvy obcí a miest\n• úrady práce, ministerstvá, SHMÚ, ŽSR a ďalšie\n\nZdroj uvádzame pri každom príspevku. Nie sme úrad, web prevádzkuje spoločnosť IT Future s. r. o.\n\nNašiel si chybu? Napíš nám správu alebo e-mail, adresa je na poslednom obrázku. Preveríme ju.`,
+    tagy: `${TAGY} #obec #mesto`,
+    popisy: [`Kto sme a odkiaľ máme čísla. Na webe je ${cis(D.obce.length)} miest a obcí Slovenska.`, 'Zdroje: Štatistický úrad SR, účtovné závierky obcí, Centrálny register zmlúv, úrady práce a ministerstvá, SHMÚ, ŽSR a OpenStreetMap.', 'Pri čísle je vždy zdroj, chyby preveríme, web prevádzkuje IT Future s. r. o.'],
+  }),
   'kde-pribuda-ludi': (D) => {
     const t = top(D, 'z10', { min: 2000 }), dole = D.obce.filter((o) => o.z10 < 0).length, hore = D.obce.filter((o) => o.z10 > 0).length;
     const posun = [[60, -30], [90, -190], [60, -30], [-210, -250], [60, 90]], r = `${D.rokObyv - 10} – ${D.rokObyv}`, z = `Zdroj: ŠÚ SR, ${r}`;
