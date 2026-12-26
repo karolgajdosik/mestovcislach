@@ -22,6 +22,7 @@ canvas{left:0;top:0;width:1080px;height:1350px}
 .r{left:72px;right:72px;height:162px;border-radius:40px;display:flex;align-items:center;gap:34px;padding:0 44px}.r em{font:700 52px JB;color:var(--por)}.r div{flex:1;min-width:0}.r strong{font-size:46px}.r b{font-size:54px;letter-spacing:-3px}
 /* B: svietiaca mapa */
 .b{background:#04060b}.b h1,.b h2{text-shadow:0 4px 40px #04060b}.m{font-weight:700;font-size:36px;white-space:nowrap;background:#04060be6;border:2px solid #38d9f577;border-radius:22px;padding:12px 22px}.m b{display:block;font:700 46px JB;letter-spacing:-2px;color:var(--akc)}
+.u{background:radial-gradient(760px 640px at 50% 58%,#0f3a4a88,#0000),#04060b}.um{font-size:29px;border-radius:16px;padding:7px 16px}.uc{display:flex;flex-direction:column;gap:12px}.uc div{display:flex;align-items:baseline;gap:20px;white-space:nowrap}.uc b{font:700 84px/1 JB;letter-spacing:-6px}.uc span{font-size:42px;font-weight:700}
 /* C: 3D čísla */
 .c0{background:var(--c0)}.c1{background:var(--c1)}.c2{background:var(--c2)}
 .d{left:60px;font-weight:700;letter-spacing:.015em;line-height:.9;white-space:nowrap}
@@ -47,6 +48,11 @@ const FARBY={
   zmena:o=>o.z10==null?null:[o.z10>0?'56,217,245':'255,59,78',Math.min(1,Math.abs(o.z10)/45)],
   teplota:o=>{if(o.tep==null)return null;const t=Math.max(0,Math.min(1,(o.tep-6)/6.5));return[t<.5?rgb([90,190,255],[190,110,255],t*2):rgb([190,110,255],[255,90,60],t*2-1),.3+Math.abs(t-.5)*.3]},
   lekaren:o=>{const t=Math.min(1,o.km/12);return[rgb([61,245,176],[255,150,50],Math.min(1,t*1.3)),.2+t*.5]},
+  male:o=>o.obyv<1000?['126,234,255',.16]:null,
+  maleRast:o=>o.obyv<1000&&o.z10!=null?(o.z10>0?['61,245,176',.3]:['120,130,160',.03]):null,
+  les:o=>o.les>0?['79,224,138',Math.min(1,(o.les/100)**2.2*.75)]:null,
+  ziadna:()=>null,
+  body:o=>[o.c??'126,234,255',.5],
   kraj:o=>['126,234,255',o.kraj==='Prešovský kraj'?.22:0],
   poslanci:o=>o.posl?['138,180,255',Math.min(1,.45+Math.sqrt(o.posl)/8)]:['70,95,150',0],
 };
@@ -65,12 +71,17 @@ const T={
  aZaver:o=>['a',`<h1>${o.nadpis}</h1>`+o.karty.map((k,i)=>`<div class="k" style="left:72px;top:${[440,820][i]}px;width:936px;height:350px"><b style="font-size:150px;color:var(${['--akc','--akc2'][i]})">${k[0]}</b><strong style="display:block">${k[1]}</strong></div>`).join('')],
  bObal:o=>['b',`<h1>${o.nadpis}</h1><div style="left:72px;bottom:130px;display:flex;gap:44px;font-size:34px;font-weight:700">${o.legenda.map(([t,c])=>`<span style="color:${c}">● ${t}</span>`).join('')}</div>`,D=>mapa(platno(),D,o.farba,24,600,1.045,1)],
  bDetail:o=>['b',`<h2>${o.nadpis}</h2>`+o.body.map((b,i)=>`<div class="m" id="m${i}">${b.n}<b>${b.v}</b></div>`).join(''),D=>{
-   const s=o.mierka,ox=o.stred[0]-mx(o.body[0].p[1])*s,oy=o.stred[1]-my(o.body[0].p[0])*s,g=platno();mapa(g,D,o.farba,ox,oy,s,3);
+   const s=o.mierka,ox=o.stred[0]-mx(o.body[0].p[1])*s,oy=o.stred[1]-my(o.body[0].p[0])*s,g=platno();mapa(g,D,o.farba,ox,oy,s,s<2?1:3);
    [[0,330,1],[1200,1350,0]].forEach(([a,b,hore])=>{const f=g.createLinearGradient(0,a,0,b);f.addColorStop(0,hore?'#04060b':'#04060b00');f.addColorStop(hore?.7:.6,hore?'#04060bdd':'#04060b');f.addColorStop(1,hore?'#04060b00':'#04060b');g.fillStyle=f;g.fillRect(0,a,1080,b-a)});
    g.strokeStyle='#e9eef5';g.fillStyle='#fff';g.lineWidth=3;
    o.body.forEach((b,i)=>{const x=ox+mx(b.p[1])*s,y=oy+my(b.p[0])*s,e=document.getElementById('m'+i);e.style.left=x+b.posun[0]+'px';e.style.top=y+b.posun[1]+'px';
      const w=e.offsetWidth,h=e.offsetHeight,l=x+b.posun[0],t=y+b.posun[1];g.beginPath();g.moveTo(x,y);g.lineTo(Math.max(l+12,Math.min(l+w-12,x)),Math.max(t+12,Math.min(t+h-12,y)));g.stroke();g.beginPath();g.arc(x,y,9,0,7);g.fill()})}],
- bZaver:o=>['b',`<div style="left:72px;top:190px;font:700 210px JB;letter-spacing:-14px;white-space:nowrap;color:${o.farbaCisla};text-shadow:0 0 70px ${o.farbaCisla}99">${o.cislo}</div><h2 style="top:450px">${o.text}</h2>`,D=>mapa(platno(),D,o.farba,24,690,1.045,1)],
+ // 3D mapa územia obce (obrázok a body vyrobí mapa3d.mjs). Čísla sú vždy z údajov, nie z mapy.
+ bUzemie:o=>['b u',`<img src="${o.mapa.src}" style="left:${o.mapa.x}px;top:${o.mapa.y}px;width:${o.mapa.w}px">${o.nadpis?`<h2>${o.nadpis}</h2>`:''}<div class="uc" style="${o.poz??'left:72px;bottom:150px'}">${o.cisla.map(([c,t,f])=>`<div><b style="color:${f};text-shadow:0 0 50px ${f}88">${c}</b><span>${t}</span></div>`).join('')}</div>`+(o.body??[]).map((b,i)=>`<div class="m um" id="m${i}">${b.n}</div>`).join(''),()=>{
+   const g=platno();document.querySelector('.s').insertBefore(g.canvas,document.querySelector('h2'));g.strokeStyle='#e9eef5';g.fillStyle='#fff';g.lineWidth=3;
+   (o.body??[]).forEach((b,i)=>{const k=o.mapa.w/o.mapa.sw,x=o.mapa.x+b.p[0]*k,y=o.mapa.y+b.p[1]*k,e=document.getElementById('m'+i),l=x+b.posun[0],t=y+b.posun[1];e.style.left=l+'px';e.style.top=t+'px';const w=e.offsetWidth,h=e.offsetHeight;
+     g.beginPath();g.moveTo(x,y);g.lineTo(Math.max(l+12,Math.min(l+w-12,x)),Math.max(t+4,Math.min(t+h-4,y)));g.stroke();g.beginPath();g.arc(x,y,8,0,7);g.fill()})}],
+ bZaver:o=>['b',`<div style="left:72px;top:190px;font:700 210px JB;letter-spacing:-14px;white-space:nowrap;color:${o.farbaCisla};text-shadow:0 0 70px ${o.farbaCisla}99">${o.cislo}</div><h2 style="top:450px">${o.text}</h2>`,D=>mapa(platno(),o.svetla?{...D,obce:o.svetla.map(([a,b,c])=>({p:[a,b],c}))}:D,o.farba,24,690,1.045,1)],
  cObal:o=>['c0',`<h2 style="font-size:76px">${o.nadpis}</h2><div class="d" style="top:610px;font-size:${o.velkost??360}px;transform:rotate(-7deg);${h3d(TIEN[0],44)}">${o.cislo}</div><h2 style="top:1085px;font-size:60px">${o.otazka}</h2>`],
  cRebricek:o=>['c1',`<h2 style="font-size:${o.velkostNadpisu??84}px">${o.nadpis}</h2><div class="d" style="top:330px;font-size:${o.velkost??190}px;${h3d(TIEN[1],30)}">${o.cislo}</div>`+o.riadky.map((r,i)=>`<div style="left:72px;right:72px;top:${610+i*150}px;display:flex;align-items:baseline;justify-content:space-between;border-top:4px solid #ffffff55;padding-top:26px"><strong style="font-size:54px">${o.bezPoradia?'':`${i+2}. `}${r[0]}</strong><b style="font:700 60px JB;letter-spacing:-3px">${r[1]}</b></div>`).join('')],
  cOnas:o=>['c2',`<h1>${o.nadpis}</h1>`+o.riadky.map((r,i)=>`<div style="left:72px;right:72px;top:${470+i*250}px;border-top:4px solid #ffffff55;padding-top:30px"><strong style="display:block;font-size:60px;line-height:1.08;letter-spacing:-1.5px">${r[0]}</strong><span style="display:block;margin-top:12px;font-size:38px;line-height:1.25;opacity:.9">${r[1]}</span></div>`).join('')],
@@ -88,6 +99,6 @@ window.kresli=async(sn,D,posledna,web='mesto')=>{
   document.body.innerHTML=`<div class="s ${tr} ${web}">${html}${window.znacka(Z)}<div class="zd">${sn.zdroj}</div><div class="sip">${posledna?Z.web:pribeh?'Odpoveď je na ďalšom obrázku →':Z.dalej??'Potiahni →'}</div></div>`;
   if(po)po(D);
   // Kontrola, že text nepreteká mimo obrázka
-  return[...document.querySelectorAll('.s>*:not(canvas)')].map(e=>e.getBoundingClientRect()).filter(r=>r.left<20||r.right>1062||r.bottom>(pribeh?1600:1330)).length+[...document.querySelectorAll('h1,h2')].filter(e=>e.scrollWidth>e.clientWidth+2).length;
+  return[...document.querySelectorAll('.s>*:not(canvas,img)')].map(e=>e.getBoundingClientRect()).filter(r=>r.left<20||r.right>1062||r.bottom>(pribeh?1600:1330)).length+[...document.querySelectorAll('h1,h2')].filter(e=>e.scrollWidth>e.clientWidth+2).length;
 };
 </script></html>
