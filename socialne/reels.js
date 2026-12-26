@@ -58,6 +58,16 @@ window.SABLONY={
   return{dlzka:kon+3.4,nahlad:kon-.3,zdroj:o.zdroj,pozadie:o.pozadie??'a',
    html:hlava(o)+o.riadky.map((r,i)=>`<div id="r${i}" class="rr" style="top:${652+i*156}px"><div id="v${i}" class="rv"></div><em>${o.bezPoradia?'':i+1}</em><div><strong>${r[0]}</strong><small>${r[1]}</small></div><b id="h${i}"></b></div>`).join(''),
    kresli(g,t){o.riadky.forEach((r,i)=>{const k=kedy(i),v=os(t,k,k+.4),h=os(t,k+.1,k+1);ukaz('r'+i,v);document.getElementById('v'+i).style.width=`${h*(12+88*r[2]/max)}%`;text('h'+i,hodnota(r[2]*h,o))});strih(t,kon)}}},
+ // Číslo nad 3D scénou: zhasnutá scéna sa zľava doprava rozsvieti a kamera sa pomaly blíži. scena = [zhasnutá, rozsvietená]
+ scena:o=>{
+  const[a,b]=o.scena.map(f=>{const i=new Image;i.src=`grafika/${f}.jpg`;return i});
+  return{dlzka:12,nahlad:7.5,zdroj:o.zdroj,pozadie:'g',cakaj:()=>Promise.all([a.decode(),b.decode()]),
+   html:hlava(o)+`<div id="r" style="left:66px;top:640px;font:700 ${o.velkost??170}px/1 JB;letter-spacing:-.06em;word-spacing:-.35em;color:var(--akc);white-space:nowrap;text-shadow:0 0 40px #030509"></div><div id="p" style="left:72px;top:1310px;width:936px;font-size:42px;line-height:1.18;font-weight:700;text-shadow:0 0 20px #030509,0 0 20px #030509">${pevne(o.veta)}</div>`,
+   kresli(g,t){const m=1+.07*t/12,x=1080*(1-m)/2,y=1920*(1-m)/2,q=os(t,1.4,o.naraz?2.4:5.2);g.drawImage(a,x,y,1080*m,1920*m);
+    if(o.naraz){g.globalAlpha=q;g.drawImage(b,x,y,1080*m,1920*m)}else if(q>0){const w=1080*q;g.save();g.beginPath();g.rect(0,0,w,1920);g.clip();g.drawImage(b,x,y,1080*m,1920*m);g.restore()}
+    g.globalAlpha=1;let z=g.createLinearGradient(0,0,0,820);z.addColorStop(0,'#030509f0');z.addColorStop(.6,'#030509b0');z.addColorStop(1,'#03050900');g.fillStyle=z;g.fillRect(0,0,1080,820);
+    z=g.createLinearGradient(0,1200,0,1920);z.addColorStop(0,'#03050900');z.addColorStop(.25,'#030509c0');g.fillStyle=z;g.fillRect(0,1200,1080,720);
+    text('r',hodnota(o.cislo*q,o).replace(/\u00a0/g,'\u2009'));ukaz('r',os(t,1.1,1.5));ukaz('p',os(t,2,2.6));strih(t,8.2)}}},
  // Jedno veľké číslo, voliteľne sto bodiek ako percentá
  cislo:o=>{
   return{dlzka:12,nahlad:7.5,zdroj:o.zdroj,pozadie:o.pozadie??'c0',
@@ -92,7 +102,7 @@ window.SABLONY={
 };
 let R,PL;
 window.priprav=async(kluc,D)=>{await Promise.all(['700 20px SG','500 20px SG','700 20px JB','500 20px JB'].map(f=>document.fonts.load(f,'ľščťžý0')));
-  R=D.obraz?window.SABLONY[D.obraz.typ](D.obraz,D):window.REELS[kluc](D);const web=kluc.split('/')[0],Z=ZNACKY[web];
+  R=D.obraz?window.SABLONY[D.obraz.typ](D.obraz,D):window.REELS[kluc](D);await R.cakaj?.();const web=kluc.split('/')[0],Z=ZNACKY[web];
   document.body.innerHTML=`<div class="s ${R.pozadie} pr ${web}">${R.html}${window.znacka(Z)}<div class="zd">${R.zdroj}</div><div class="sip" id="web">${Z.web}</div></div>`;PL=platno(1920);
   return{dlzka:R.dlzka,nahlad:R.nahlad}};
 window.snimka=t=>{PL.globalAlpha=1;PL.globalCompositeOperation='source-over';PL.clearRect(0,0,1080,1920);R.kresli(PL,t);

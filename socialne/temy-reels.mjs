@@ -68,7 +68,7 @@ export const REELS = {
   'mesto/do-50-ludi': (D) => {
     const n = D.obce.filter((o) => o.obyv < 50).length, sto = D.obce.filter((o) => o.obyv < 100).length;
     return {
-      obraz: { typ: 'cislo', nadpis: 'V koľkých obciach žije menej ako 50 ľudí?', cislo: n, velkost: 420, veta: `z ${cis(D.obce.length)} slovenských obcí`, zaver: `Menej ako 100 ľudí má ${cis(sto)} obcí. Koľko vás je v tej tvojej?`, zdroj: `Zdroj: ŠÚ SR, 31. 12. ${D.rokObyv}`, pozadie: 'c1' },
+      obraz: { typ: 'scena', scena: ['r-do50-0', 'r-do50-1'], nadpis: 'V koľkých obciach žije menej ako 50 ľudí?', cislo: n, veta: `z ${cis(D.obce.length)} slovenských obcí`, zaver: `Menej ako 100 ľudí má ${cis(sto)} obcí. Koľko vás je v tej tvojej?`, zdroj: `Zdroj: ŠÚ SR, 31. 12. ${D.rokObyv}` },
       text: `${cis(n)} slovenských obcí má menej ako 50 obyvateľov. Na silvestrovskej oslave by sa tam všetci zmestili do jednej sály.\n\nMenej ako 100 obyvateľov má ${cis(sto)} obcí. Koľko vás je v tej tvojej?\n\nZdroj: Štatistický úrad SR, stav k 31. 12. ${D.rokObyv}`,
       tagy: '#slovensko #mestovcislach #silvester #dedina',
     };
@@ -110,7 +110,7 @@ export const REELS = {
     };
   },
   'doplatky/nulovy-limit-2027': (D) => ({
-    obraz: { typ: 'cislo', nadpis: 'Do akého dôchodku má dôchodca nulový limit na doplatky?', velkostNadpisu: 76, cislo: D.limitDochodok, jednotka: '€', velkost: 300, veta: `mesačne a všetky príjmy spolu do ${cis(D.limitPrijem)} € za štvrťrok`, zaver: 'Doplatky vráti poisťovňa sama, žiadať netreba. Pošli to rodičom.', zdroj: 'Zdroj: zákon č. 577/2004, § 87a, rok 2027', pozadie: 'c1' },
+    obraz: { typ: 'scena', scena: ['r-limit-0', 'r-limit-1'], naraz: true, nadpis: 'Do akého dôchodku má dôchodca nulový limit na doplatky?', velkostNadpisu: 76, cislo: D.limitDochodok, jednotka: '€', veta: `mesačne a všetky príjmy spolu do ${cis(D.limitPrijem)} € za štvrťrok`, zaver: 'Doplatky vráti poisťovňa sama, žiadať netreba. Pošli to rodičom.', zdroj: 'Zdroj: zákon č. 577/2004, § 87a, rok 2027' },
     text: `Od januára 2027 má nulový limit na doplatky dôchodca s dôchodkom do ${cis(D.limitDochodok)} € mesačne, ak všetky jeho príjmy nie sú vyššie ako ${cis(D.limitPrijem)} € za štvrťrok.\n\nPočíta sa doplatok za najlacnejší náhradný liek. V lekárni ho zaplatí a poisťovňa mu ho po skončení štvrťroka vráti, do 90 dní a bez žiadosti.\n\nPošli to rodičom alebo starým rodičom.\n\nZdroj: zákon č. 577/2004 Z. z., § 87a`,
     tagy: '#slovensko #doplatkyliekov #zdravie #dochodca #peniaze',
   }),
@@ -128,7 +128,7 @@ export const REELS = {
   'fakticka/kolko-navrhov-prejde': (D) => {
     const p = Math.round((100 * D.schvalenych) / D.hlasovani);
     return {
-      obraz: { typ: 'cislo', nadpis: 'Koľko hlasovaní v parlamente sa skončí schválením?', velkostNadpisu: 78, cislo: p, podiel: p, jednotka: '%', velkost: 300, veta: 'hlasovaní sa od októbra 2023 skončilo schválením', zaver: `Ráta sa všetkých ${cis(D.hlasovani)} hlasovaní, aj o programe a pozmeňujúcich návrhoch.`, zdroj: `Zdroj: nrsr.sk, stav ${D.stav}`, pozadie: 'c0' },
+      obraz: { typ: 'scena', scena: ['r-prejde-0', 'r-prejde-1'], nadpis: 'Koľko hlasovaní v parlamente sa skončí schválením?', velkostNadpisu: 78, cislo: p, jednotka: '%', veta: 'hlasovaní sa od októbra 2023 skončilo schválením', zaver: `Ráta sa všetkých ${cis(D.hlasovani)} hlasovaní, aj o programe a pozmeňujúcich návrhoch.`, zdroj: `Zdroj: nrsr.sk, stav ${D.stav}` },
       text: `Z ${cis(D.hlasovani)} hlasovaní od októbra 2023 sa ${p} % skončilo schválením.\n\nRátajú sa všetky hlasovania: o zákonoch, pozmeňujúcich návrhoch, programe schôdze aj o postupe pri rokovaní.\n\nZdroj: nrsr.sk, 25. 10. 2023 – ${D.stav}, bez prezentácií`,
       tagy: '#slovensko #parlament #narodnarada #hlasovanie',
     };
@@ -148,7 +148,7 @@ export const REELS = {
     };
   },
   'fakticka/kolko-vystupeni': (D) => ({
-    obraz: { typ: 'cislo', nadpis: 'Koľkokrát sa rečníci v parlamente ujali slova?', velkostNadpisu: 80, cislo: D.vystupeni, velkost: 260, veta: 'vystúpení zaznelo v tomto volebnom období', zaver: `Z toho ${cis(D.faktickych)} boli faktické poznámky. Prepisy nájdete na našom webe.`, zdroj: `Zdroj: nrsr.sk, stav ${D.stav}`, pozadie: 'c2' },
+    obraz: { typ: 'scena', scena: ['r-slovo-0', 'r-slovo-1'], naraz: true, nadpis: 'Koľkokrát sa rečníci v parlamente ujali slova?', velkostNadpisu: 80, cislo: D.vystupeni, veta: 'vystúpení zaznelo v tomto volebnom období', zaver: `Z toho ${cis(D.faktickych)} boli faktické poznámky. Prepisy nájdete na našom webe.`, zdroj: `Zdroj: nrsr.sk, stav ${D.stav}` },
     text: `Od októbra 2023 zaznelo v Národnej rade ${cis(D.vystupeni)} vystúpení poslancov, ministrov a ďalších rečníkov. Z toho ${cis(D.faktickych)} boli faktické poznámky.\n\nZdroj: nrsr.sk, 25. 10. 2023 – ${D.stav}, bez vedenia schôdze`,
     tagy: '#slovensko #parlament #narodnarada',
   }),
