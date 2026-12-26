@@ -14,7 +14,7 @@ for zap in(0,1):
         p=round(100*F['schvalenych']/F['hlasovani']);print('p',p);s=S('fakticka',**R);s.floor();s.lights(.6,9);g=s.mat('#33405e',rough=.3);b=s.mat('#4f86ff',e=.55,rough=.3);k=s.mat('#15233f',rough=.35,coat=.4)
         for i in range(100):
             c,r=divmod(i,10);x,y=(c-4.5)*.8,(4.5-r)*.8;s.cyl((x,y,.04),.36,.08,k,.02,n=40);s.sph((x,y,.34),.29,b if zap and i<p else g)
-        s.cam((0,-10.5,13),(0,.1,0),30,shift=(0,.03))
+        s.cam((0,-10.5,13),(0,.1,0),25,shift=(0,.035))
     if W=='limit':
         import random;random.seed(5);s=S('doplatky',**R);s.floor();s.lights(.95,7);zl=s.mat('#e0a83a',metal=1,rough=.28,e=.0);st=s.mat('#cfd6da',metal=1,rough=.25)
         for x,y,n in((-1.6,.6,9),(-.45,1.0,14),(.75,.9,20),(1.75,.3,6),(-.9,-.7,5),(.35,-.6,8)):
@@ -34,5 +34,5 @@ for zap in(0,1):
             d=(Vector(pt[3])-Vector(pt[2])).normalized();r=d.to_track_quat('Z','Y').to_euler();c=Vector(pt[3])+d*.22;s.cyl(tuple(c),.17,.5,s.mat('#0c0f18',rough=.8),.08,rot=r);q=c-d*.27;s.cyl(tuple(q),.18,.06,s.mat('#ff4b4b',e=1.1) if zap else s.mat('#3a2030'),rot=r)
         if zap:
             for i in range(4):s.tor((0,-.4,3.75),.62+i*.3,.022,s.mat('#7ba4ff',e=1-.2*i),(math.pi/2-.2,0,0))
-        s.cam((0,-13,3.6),(0,0,2.35),34,shift=(0,.075))
+        s.cam((0,-13,3.6),(0,0,2.35),29,shift=(0,.085))
     s.render(f'r-{W}-{zap}',.5)
