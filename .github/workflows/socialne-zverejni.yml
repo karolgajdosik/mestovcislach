@@ -1,0 +1,37 @@
+name: Sociálne siete – zverejnenie
+
+# Volá ho len socialne.yml. Naraz beží najviac jedno zverejňovanie, aby nič nevyšlo dvakrát.
+on:
+  workflow_call:
+    inputs:
+      rezim:
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  zverejni:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    concurrency:
+      group: socialne-siete
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main  # najnovší stav, nie ten zo začiatku behu; medzitým mohol niečo zverejniť iný beh
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install "requests>=2.34.2"
+      - name: Spustiť
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          FB_STRANKA_ID: ${{ secrets.FB_STRANKA_ID }}
+          REZIM: ${{ inputs.rezim }}
+        run: |
+          git config user.name "mestovcislach-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/socialne.py "$REZIM"

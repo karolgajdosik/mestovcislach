@@ -1,45 +1,72 @@
 name: Sociálne siete
 
-# Doobeda zverejní na každý web jeden schválený príspevok, poobede jedno video (socialne/README.md). Bez kľúčov nerobí nič.
-# GitHub plánované behy občas vynechá, preto má každý čas o hodinu poistku. Čo už vyšlo, druhýkrát nevyjde.
+# O 9:23 zverejní na každý web jeden schválený príspevok, o 15:23 jedno video (socialne/README.md). Bez kľúčov nerobí nič.
+# GitHub spúšťa plánované behy aj o 7 hodín neskôr, preto sa ich spustí viac s predstihom a beh na presný čas počká
+# (scripts/socialne_cas.py). Čo už malo vyjsť, zverejní hneď. Čo už vyšlo, druhýkrát nevyjde.
 on:
-  schedule:
-    - cron: "23 8 * * *"  # príspevky 9:23 SEČ / 10:23 SELČ
-    - cron: "23 9 * * *"
-    - cron: "23 14 * * *"  # videá 15:23 SEČ / 16:23 SELČ
-    - cron: "23 15 * * *"
+  schedule:  # časy sú v UTC
+    - cron: "7 21 * * *"
+    - cron: "7 23 * * *"
+    - cron: "7 1 * * *"
+    - cron: "7 4 * * *"
+    - cron: "7 6 * * *"
+    - cron: "23 8 * * *"
+    - cron: "7 10 * * *"
+    - cron: "7 12 * * *"
+    - cron: "23 14 * * *"
   workflow_dispatch:
     inputs:
       rezim:
-        description: "kontrola = len overí kľúč, ostatné zverejnia schválené, ktorým prišiel dátum (prispevky = aj príbehy)"
+        description: "kontrola = len overí kľúč; podla-planu = ako plánovaný beh; ostatné hneď zverejnia schválené, ktorým prišiel dátum (prispevky = aj príbehy)"
         type: choice
-        options: [kontrola, prispevky, reels, zverejni]
+        options: [kontrola, podla-planu, prispevky, reels, zverejni]
         default: kontrola
 
 permissions:
   contents: write
 
-concurrency:
-  group: socialne-siete
-  cancel-in-progress: false
-
 jobs:
-  socialne:
+  cas:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 5
+    outputs:
+      hned: ${{ steps.plan.outputs.hned }}
+      potom: ${{ steps.plan.outputs.potom }}
+      kedy: ${{ steps.plan.outputs.kedy }}
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-      - run: pip install "requests>=2.34.2"
-      - name: Spustiť
+      - id: plan
         env:
-          META_TOKEN: ${{ secrets.META_TOKEN }}
-          FB_STRANKA_ID: ${{ secrets.FB_STRANKA_ID }}
-          REZIM: ${{ inputs.rezim || (contains(github.event.schedule, ' 8 ') || contains(github.event.schedule, ' 9 ')) && 'prispevky' || 'reels' }}
+          REZIM: ${{ inputs.rezim || 'podla-planu' }}
         run: |
-          git config user.name "mestovcislach-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python scripts/socialne.py "$REZIM"
+          if [ "$REZIM" = podla-planu ]; then python3 scripts/socialne_cas.py plan; else echo "hned=$REZIM"; fi | tee -a "$GITHUB_OUTPUT"
+
+  hned:
+    needs: cas
+    if: needs.cas.outputs.hned != ''
+    uses: ./.github/workflows/socialne-zverejni.yml
+    with:
+      rezim: ${{ needs.cas.outputs.hned }}
+    secrets: inherit
+
+  cakaj:
+    needs: cas
+    if: needs.cas.outputs.potom != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    concurrency:  # stačí, keď čaká jeden beh
+      group: socialne-cakanie
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/socialne_cas.py cakaj "$KEDY"
+        env:
+          KEDY: ${{ needs.cas.outputs.kedy }}
+
+  nacas:
+    needs: [cas, cakaj]
+    uses: ./.github/workflows/socialne-zverejni.yml
+    with:
+      rezim: ${{ needs.cas.outputs.potom }}
+    secrets: inherit

@@ -10,8 +10,8 @@ robot jedným kľúčom. Každý má tri obrázky (1080 × 1350) a text.
    (A sklenené karty na rebríčky, B svietiaca mapa, C 3D čísla). Čísla sa počítajú z dát; keď veta s dátami nesedí, výroba skončí chybou.
 2. **Schválenie:** v `prispevky/<téma>/prispevok.json` nastaviť `datum` (RRRR-MM-DD) a `schvalene: true`, vždy až po súhlase majiteľa.
    `--znova` prekreslí obrázky schválených príspevkov, ktoré ešte nevyšli (napr. pri zmene vzhľadu); text sa pritom zmeniť nesmie.
-3. **Zverejnenie:** workflow `socialne.yml` doobeda spustí `scripts/socialne.py prispevky` (na každý web jeden príspevok a príbeh)
-   a poobede `reels` (na každý web jedno video). Ručne sa dá spustiť aj `zverejni` (všetko naraz) a `kontrola`, ktorá len overí kľúč a nič nezverejní.
+3. **Zverejnenie:** workflow `socialne.yml` o 9:23 (SEČ) spustí `scripts/socialne.py prispevky` (na každý web jeden príspevok a príbeh)
+   a o 15:23 `reels` (na každý web jedno video). GitHub plánované behy spúšťa aj o hodiny neskôr, preto sa beh spustí s predstihom a na čas počká (`scripts/socialne_cas.py`). Ručne sa dá spustiť aj `zverejni` (všetko naraz) a `kontrola`, ktorá len overí kľúč a nič nezverejní.
    Na web a deň patrí najviac jeden príspevok, jeden príbeh a jedno video, kontroluje to test.
 
 ## Príbehy
