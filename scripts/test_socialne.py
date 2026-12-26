@@ -61,6 +61,12 @@ class Zverejnenie(unittest.TestCase):
         self.assertEqual(vol[4][2]["children"], "id1,id2")
         self.assertNotIn("collaborators", vol[4][2])
 
+    def test_vykanie_v_spolocnom_prispevku(self):
+        q = p(vykanie=True, tagy="")
+        self.assertTrue(s.text_instagram({"web": "mesto"}, q).endswith("Svoju obec nájdete na mestovcislach.sk, odkaz je v profile."))
+        self.assertIn("nájdete na webe Mesto v číslach, adresu máte", s.text_facebook({"web": "mesto"}, q))
+        self.assertIn("nájdeš", s.text_instagram({"web": "mesto"}, p()))
+
     def test_spoluautori(self):
         for obrazky, pocet in ((["u1"], 1), (["u1", "u2"], 3)):
             vol = []

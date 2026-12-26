@@ -125,8 +125,14 @@ def bez_odkazov(text: str) -> str:
     return text
 
 
-def text_facebook(u: dict, p: dict, odkaz: bool = False) -> str:
+def vyzva(u: dict, p: dict) -> tuple[str, str]:
+    """Veta s webom. Spoločný príspevok s vykaním ju má v tvare, aký videl a schválil partner."""
     veta, kde = VYZVY[u["web"]]
+    return (veta.replace("nájdeš", "nájdete"), kde.replace("máš", "máte")) if p.get("vykanie") else (veta, kde)
+
+
+def text_facebook(u: dict, p: dict, odkaz: bool = False) -> str:
+    veta, kde = vyzva(u, p)
     adresa = next(w.adresa for w in WEBY if w.id == u["web"])
     if odkaz:
         return f"{bez_odkazov(p['text'])}\n\n{veta.format(p.get('odkaz') or f'https://{adresa}')}"
@@ -135,7 +141,7 @@ def text_facebook(u: dict, p: dict, odkaz: bool = False) -> str:
 
 def text_instagram(u: dict, p: dict, navyse: str = "") -> str:
     adresa = next(w.adresa for w in WEBY if w.id == u["web"])
-    return f"{p['text']}{navyse}\n\n{VYZVY[u['web']][0].format(adresa)}, odkaz je v profile.\n\n{p['tagy']}"
+    return f"{p['text']}{navyse}\n\n{vyzva(u, p)[0].format(adresa)}, odkaz je v profile.\n\n{p['tagy']}".strip()
 
 
 def s_odkazom(u: dict, p: dict, posli) -> dict:
