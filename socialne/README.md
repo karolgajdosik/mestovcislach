@@ -11,11 +11,13 @@ robot jedným kľúčom. Každý má tri obrázky (1080 × 1350) a text.
 2. **Schválenie:** v `prispevky/<téma>/prispevok.json` nastaviť `datum` (RRRR-MM-DD) a `schvalene: true`, vždy až po súhlase majiteľa.
    `--znova` prekreslí obrázky schválených príspevkov, ktoré ešte nevyšli (napr. pri zmene vzhľadu); text sa pritom zmeniť nesmie.
    **Grafika má prednosť pred holými číslami** (pokyn majiteľa z 26. 12. 2026): mapa s číslami, 3D graf alebo predmet k téme. Snímka typu `g` má 3D pozadie z `grafika/<názov>.jpg`,
-   polohy bodov pre popisy sú v `grafika/<názov>.json` (body obcí sa volajú menom obce, nie poradím) a pomôcky `popisy`, `velke`, `veta` sú v `grafika.mjs`. Vo videách je to typ `scena`.
+   polohy bodov pre popisy sú v `grafika/<názov>.json` (body obcí sa volajú menom obce, nie poradím) a pomôcky `popisy`, `velke`, `veta` sú v `grafika.mjs`. Vo videách je to typ `scena` (zhasnutá a rozsvietená scéna, prípadne záverečný záber) a pri kvíze `kviz3d`; ich scény `r-*` robí `videa.py` a `videa-2.py`,
+   už schválené video prekreslí `node socialne/vyrob-reels.mjs --znova web/téma` (text sa meniť nesmie), kontrolné snímky dá `--nahlad`.
    Výroba 3D pozadí (`pip install bpy numpy pillow`, pre sanitku aj `scikit-image scipy`, bez grafickej karty asi minúta na obrázok): `cd socialne/grafika/sceny`, `node data.mjs`, `python3 teren.py`,
    `PCT=40 python3 mesto-prehliadky.py m29` (rýchly náhľad), potom bez `PCT` a `python3 vloz.py m29-1 m29-2 m29-3`. Pracovný priečinok je `$GRAFIKA` (inak `/tmp/grafika`).
 3. **Zverejnenie:** workflow `socialne.yml` o 9:23 (SEČ) spustí `scripts/socialne.py prispevky` (na každý web jeden príspevok a príbeh)
    a o 15:23 `reels` (na každý web jedno video). GitHub plánované behy spúšťa aj o hodiny neskôr, preto sa beh spustí s predstihom a na čas počká (`scripts/socialne_cas.py`). Ručne sa dá spustiť aj `zverejni` (všetko naraz) a `kontrola`, ktorá len overí kľúč a nič nezverejní.
+   Vecnú chybu v už zverejnenom popise na Facebooku opraví `oprav-popis` (v `prispevok.json` pole `oprava`: chybný a správny text); na Instagrame sa popis cez API meniť nedá.
    Na web a deň patrí najviac jeden príspevok, jeden príbeh a jedno video, kontroluje to test.
 
 ## Príbehy
