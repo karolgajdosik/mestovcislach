@@ -17,9 +17,9 @@ on:
   workflow_dispatch:
     inputs:
       rezim:
-        description: "kontrola = len overí kľúč; podla-planu = ako plánovaný beh; ostatné hneď zverejnia schválené, ktorým prišiel dátum (prispevky = aj príbehy)"
+        description: "kontrola = len overí kľúč; podla-planu = ako plánovaný beh; oprav-popis = opraví chybu v zverejnených popisoch na Facebooku (pole oprava); ostatné hneď zverejnia schválené, ktorým prišiel dátum (prispevky = aj príbehy)"
         type: choice
-        options: [kontrola, podla-planu, prispevky, reels, zverejni]
+        options: [kontrola, oprav-popis, podla-planu, prispevky, reels, zverejni]
         default: kontrola
 
 permissions:

@@ -51,7 +51,7 @@ WEBY = [
 # Príbehy majú vlastné priečinky (pribehy, pribehy-doplatky, pribehy-fakticka), inak sa schvaľujú a zverejňujú rovnako.
 PRIBEHY = [replace(w, priecinok=w.priecinok.with_name(w.priecinok.name.replace("prispevky", "pribehy")), subor="pribeh.json") for w in WEBY]
 REELS = [replace(w, priecinok=w.priecinok.with_name(w.priecinok.name.replace("prispevky", "reels")), subor="reel.json") for w in WEBY]
-REZIMY = {"kontrola": WEBY + PRIBEHY + REELS, "zverejni": WEBY + PRIBEHY + REELS, "prispevky": WEBY + PRIBEHY, "reels": REELS}
+REZIMY = {"kontrola": WEBY + PRIBEHY + REELS, "zverejni": WEBY + PRIBEHY + REELS, "prispevky": WEBY + PRIBEHY, "reels": REELS, "oprav-popis": WEBY}
 # Posledná veta každého textu vedie na web. Na Instagrame sa na adresu v texte nedá kliknúť, preto spomína aj profil.
 VYZVY = {
     "mesto": ("Svoju obec nájdeš na {}", "adresu máš na obrázku aj v profile"),
@@ -283,6 +283,20 @@ def vyber(vsetky: list[dict], dnes: dt.date) -> dict | None:
     return min(cakaju, key=lambda p: (p["datum"], p["id"]), default=None)
 
 
+def oprav_popis(u: dict, p: dict) -> None:
+    """Vecná chyba v zverejnenom popise na Facebooku: pole `oprava` = [chybné, správne]. Popis na Instagrame sa cez API meniť nedá."""
+    zle, dobre = p["oprava"]
+    popis = volaj("GET", p["fb"], u["token"], fields="message").get("message", "")
+    if zle not in popis:
+        print(f"{p['id']}: fb {'už opravené' if dobre in popis else 'chybný text sa nenašiel'}")
+        return
+    volaj("POST", p["fb"], u["token"], message=popis.replace(zle, dobre))
+    ok = zle not in volaj("GET", p["fb"], u["token"], fields="message").get("message", zle)
+    if not ok:
+        raise Chyba(f"{p['id']}: popis na Facebooku sa nezmenil")
+    print(f"{p['id']}: fb popis opravený")
+
+
 def git(*a: str) -> str:
     return subprocess.run(["git", *a], cwd=KOREN, check=True, capture_output=True, text=True).stdout.strip()
 
@@ -336,6 +350,13 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
         for p in nacitaj(w):
             odkazy(u, p)
         return bool(u["ig"])
+    if rezim == "oprav-popis":
+        u = None
+        for p in nacitaj(w):
+            if p.get("oprava") and p["fb"] and p["fb"] != PREBIEHA:
+                u = u or ucty(token, w, stranka)
+                oprav_popis(u, p)
+        return True
     dnes = dt.datetime.now(ZoneInfo("Europe/Bratislava")).date()
     p = vyber(nacitaj(w), dnes)
     if not p:

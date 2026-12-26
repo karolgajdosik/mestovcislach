@@ -2,7 +2,7 @@
   "id": "ochranny-limit",
   "datum": "2026-12-26",
   "schvalene": true,
-  "text": "Vieš, že časť doplatkov za lieky ti môže poisťovňa vrátiť, a to bez žiadosti?\n\nLimit za štvrťrok 2027:\n• deti do 6 rokov: 0 €\n• ľudia s preukazom ŤZP a invalidní dôchodcovia: 0 € alebo 12 €\n• starobní a predčasní dôchodcovia: 0 € alebo 30 €\n\nNulový limit platí pri dôchodku do 972 € mesačne a celkovom príjme do 2 916 € za štvrťrok.\n\nPočíta sa len doplatok za najlacnejší náhradný liek. Sumu nad limit vráti poisťovňa do 90 dní po skončení štvrťroka.\n\nPošli to rodičom alebo starým rodičom.\n\nZdroj: zákon č. 577/2004 Z. z., § 87a",
+  "text": "Vieš, že časť doplatkov za lieky ti môže poisťovňa vrátiť, a to bez žiadosti?\n\nLimit za štvrťrok 2027:\n• deti do 6 rokov: 0 €\n• ľudia s preukazom ŤZP a invalidní dôchodcovia: 0 € alebo 12 €\n• starobní a predčasní dôchodcovia: 0 € alebo 30 €\n\nNulový limit platí pri dôchodku do 972 € mesačne a celkovom príjme do 2 916 € za štvrťrok.\n\nPočíta sa len doplatok za najlacnejší náhradný liek. Sumu nad limit vráti poisťovňa do 90 dní po skončení štvrťroka.\n\nPošli to rodičom alebo starým rodičom.\n\nZdroj: zákon č. 363/2011 Z. z., § 87a",
   "tagy": "#slovensko #doplatkyliekov #zdravie #dochodca #peniaze",
   "popisy": [
     "Poisťovňa vracia doplatky deťom do 6 rokov, ľuďom s ŤZP a dôchodcom.",
@@ -18,5 +18,9 @@
       "Nie, poznám ho"
     ]
   },
-  "fb_odkaz": true
+  "fb_odkaz": true,
+  "oprava": [
+    "zákon č. 577/2004",
+    "zákon č. 363/2011"
+  ]
 }

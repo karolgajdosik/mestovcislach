@@ -67,7 +67,7 @@ export const TEMY = {
   },
   'najchladnejsie-obce': (D) => {
     const t = top(D, 'tep', { smer: -1 }), f = (o) => `${cis(o.tep, 1)} °C`, naj = top(D, 'tep', { n: 1 })[0], z = `Zdroj: ERA5 / Open-Meteo, ${D.roky.klima}`;
-    const posun = [[-190, 300], [-290, -16], [-75, -110], [136, 176], [100, 110]];
+    const posun = [[-176, 300], [-290, -16], [-75, -110], [136, 176], [100, 110]];
     const b = body('t2-2'), d = body('t2-3');
     return {
       snimky: [

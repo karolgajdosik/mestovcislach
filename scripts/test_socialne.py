@@ -88,6 +88,20 @@ class Pozvanka(unittest.TestCase):
         self.assertIn("profil Pending", str(vypis.call_args_list))
 
 
+class OpravaPopisu(unittest.TestCase):
+    def test_zmeni_len_chybny_text(self):
+        stav = {"message": "Zdroj: zlé\n\nhttps://web"}
+
+        def falosne(m, c, t, **d):
+            if m == "POST":
+                stav["message"] = d["message"]
+            return stav
+        with mock.patch.object(s, "volaj", falosne), mock.patch("builtins.print"):
+            for _ in range(2):  # druhý beh už nič nemení
+                s.oprav_popis({"token": "t"}, {"id": "a", "fb": "1", "oprava": ["zlé", "dobré"]})
+        self.assertEqual(stav["message"], "Zdroj: dobré\n\nhttps://web")
+
+
 class Stranka(unittest.TestCase):
     def test_najde_len_nasu_stranku(self):
         ine = {"id": "9", "name": "Iná"}

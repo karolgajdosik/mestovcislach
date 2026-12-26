@@ -14,13 +14,13 @@ export const TEMY = {
     return {
       snimky: [
         { typ: 'cObal', nadpis: 'Kto sme<br>a odkiaľ máme údaje', cislo: `${cis(n)}+`, velkost: 262, otazka: 'balení liekov a doplatok ku každému z nich', zdroj: `Zdroj: MZ SR, zoznam od ${D.zoznamDen}` },
-        { typ: 'aRebricek', bezPoradia: true, nadpis: 'Odkiaľ sú naše údaje', riadky: [['Ministerstvo zdravotníctva', 'ceny a doplatky, každý mesiac', ''], ['ŠÚKL', 'výpadky a stiahnuté lieky', ''], ['Samosprávne kraje', 'lekárne a ambulancie', ''], ['Úrad pre dohľad (ÚDZS)', 'čakanie na operácie', ''], ['Zákon č. 577/2004', 'ochranný limit a vrátenie peňazí', '']], zdroj: 'Podrobne: stránka Ako počítame' },
+        { typ: 'aRebricek', bezPoradia: true, nadpis: 'Odkiaľ sú naše údaje', riadky: [['Ministerstvo zdravotníctva', 'ceny a doplatky, každý mesiac', ''], ['ŠÚKL', 'výpadky a stiahnuté lieky', ''], ['Samosprávne kraje', 'lekárne a ambulancie', ''], ['Úrad pre dohľad (ÚDZS)', 'čakanie na operácie', ''], ['Zákon č. 363/2011', 'ochranný limit a vrátenie peňazí', '']], zdroj: 'Podrobne: stránka Ako počítame' },
         { typ: 'cOnas', nadpis: 'Čo je dobré vedieť', riadky: [['Lieky nepredávame', 'Nepatríme lekárni, výrobcovi ani poisťovni.'], ['Pri liečbe neradíme', 'O zmene lieku sa poraď s lekárom alebo lekárnikom.'], ['Našiel si chybu?', 'Napíš na kontakt@doplatkyliekov.sk']], zdroj: 'IT Future s. r. o., IČO 52966593' },
       ],
       kontrola: n >= 4000,
       text: `Kto sme a odkiaľ máme údaje?\n\nDoplatky liekov je web, na ktorom zistíš, koľko doplatíš v lekárni za lieky na recept. Úradné tabuľky prekladáme do zrozumiteľnej podoby.\n\nÚdaje berieme z úradných zdrojov:\n• Ministerstvo zdravotníctva SR: ceny a doplatky\n• Štátny ústav pre kontrolu liečiv: výpadky a stiahnuté lieky\n• samosprávne kraje: lekárne a ambulancie\n• Úrad pre dohľad nad zdravotnou starostlivosťou: čakanie na operácie\n\nDoplatok v zozname je najvyšší možný, lekáreň ho môže znížiť.\n\nLieky nepredávame a nepatríme žiadnej lekárni, výrobcovi ani poisťovni. Pri liečbe neradíme, to je vec lekára a lekárnika. Web prevádzkuje spoločnosť IT Future s. r. o.\n\nNašiel si chybu? Napíš nám správu alebo e-mail, adresa je na poslednom obrázku.`,
       tagy: `${TAGY} #lekaren`,
-      popisy: [`Kto sme a odkiaľ máme údaje. Na webe je viac ako ${cis(n)} balení liekov s doplatkom.`, 'Zdroje: Ministerstvo zdravotníctva SR, ŠÚKL, samosprávne kraje, Úrad pre dohľad nad zdravotnou starostlivosťou a zákon č. 577/2004.', 'Lieky nepredávame, pri liečbe neradíme, chyby nám napíš na kontakt@doplatkyliekov.sk.'],
+      popisy: [`Kto sme a odkiaľ máme údaje. Na webe je viac ako ${cis(n)} balení liekov s doplatkom.`, 'Zdroje: Ministerstvo zdravotníctva SR, ŠÚKL, samosprávne kraje, Úrad pre dohľad nad zdravotnou starostlivosťou a zákon č. 363/2011.', 'Lieky nepredávame, pri liečbe neradíme, chyby nám napíš na kontakt@doplatkyliekov.sk.'],
     };
   },
   'novy-rok': (D) => {
@@ -29,7 +29,7 @@ export const TEMY = {
       snimky: [
         { typ: 'cObal', nadpis: `Čo sa mení od 1. januára ${n.rok} pri doplatkoch za lieky`, cislo: cis(n.up + n.down), velkost: 420, otazka: 'balení liekov má od nového roka iný doplatok.', zdroj: z },
         { typ: 'cRebricek', bezPoradia: true, nadpis: 'Zdraženie je častejšie ako zlacnenie', velkostNadpisu: 64, cislo: `${n.up} : ${n.down}`, velkost: 210, riadky: [['Doplatok stúpne', n.up], ['Doplatok klesne', n.down], ['Pribudne v zozname', n.new], ['Vypadne zo zoznamu', n.gone]].map(([a, b]) => [a, String(b)]), zdroj: z },
-        { typ: 'cZaver', nadpis: 'Nová hranica pre nulový limit', cislo: eur0(D.limitDochodok), velkost: 270, text: `mesačný dôchodok. Príjem spolu môže byť najviac ${eur0(D.limitPrijem)} za štvrťrok.`, zdroj: 'Zdroj: zákon č. 577/2004, § 87a; ŠÚ SR' },
+        { typ: 'cZaver', nadpis: 'Nová hranica pre nulový limit', cislo: eur0(D.limitDochodok), velkost: 270, text: `mesačný dôchodok. Príjem spolu môže byť najviac ${eur0(D.limitPrijem)} za štvrťrok.`, zdroj: 'Zdroj: zákon č. 363/2011, § 87a; ŠÚ SR' },
       ],
       kontrola: n.rok === 2027 && n.up > n.down,
       text: `Od 1. januára ${n.rok} platí nový zoznam hradených liekov.\n\n• Doplatok stúpne pri ${n.up} baleniach\n• Doplatok klesne pri ${n.down} baleniach\n• Do zoznamu pribudne ${n.new} balení\n• Zo zoznamu vypadne ${n.gone} balení\n\nMení sa aj hranica, do ktorej majú dôchodcovia a ľudia s preukazom ŤZP nulový limit na doplatky: dôchodok do ${eur0(D.limitDochodok)} mesačne a celkový príjem do ${eur0(D.limitPrijem)} za štvrťrok.\n\nČi sa zmena týka aj teba, zistíš vo vyhľadávači na webe.\n\nZdroj: Ministerstvo zdravotníctva SR`,
@@ -68,14 +68,14 @@ export const TEMY = {
     };
   },
   'ochranny-limit': (D) => {
-    const z = 'Zdroj: zákon č. 577/2004, § 87a, rok 2027', m = eur0(D.limitDochodok), q = eur0(D.limitPrijem);
+    const z = 'Zdroj: zákon č. 363/2011, § 87a, rok 2027', m = eur0(D.limitDochodok), q = eur0(D.limitPrijem);
     return {
       snimky: [
         { typ: 'aObal', nadpis: 'Komu poisťovňa vracia doplatky?', karty: [['Deti do 6 rokov', 'limit za štvrťrok', '0 €'], ['Ľudia s ŤZP', 'a invalidní dôchodcovia'], ['Dôchodcovia', 'starobní a predčasní']], zdroj: z },
         { typ: 'aRebricek', bezPoradia: true, nadpis: 'Limit na doplatky za štvrťrok', riadky: [['Deti do 6 rokov', 'bez ohľadu na príjem', '0 €'], ['ŤZP a invalidní', 'nižší dôchodok aj príjem', '0 €'], ['Dôchodcovia', 'nižší dôchodok aj príjem', '0 €'], ['ŤZP a invalidní', 'vyšší dôchodok alebo príjem', '12 €'], ['Dôchodcovia', 'vyšší dôchodok alebo príjem', '30 €']], zdroj: z },
         { typ: 'aZaver', nadpis: 'Hranice pre 0 € v roku 2027', karty: [[m, 'dôchodok za mesiac'], [q, 'všetky príjmy za štvrťrok']], zdroj: z },
       ],
-      text: `Vieš, že časť doplatkov za lieky ti môže poisťovňa vrátiť, a to bez žiadosti?\n\nLimit za štvrťrok 2027:\n• deti do 6 rokov: 0 €\n• ľudia s preukazom ŤZP a invalidní dôchodcovia: 0 € alebo 12 €\n• starobní a predčasní dôchodcovia: 0 € alebo 30 €\n\nNulový limit platí pri dôchodku do ${m} mesačne a celkovom príjme do ${q} za štvrťrok.\n\nPočíta sa len doplatok za najlacnejší náhradný liek. Sumu nad limit vráti poisťovňa do 90 dní po skončení štvrťroka.\n\nPošli to rodičom alebo starým rodičom.\n\nZdroj: zákon č. 577/2004 Z. z., § 87a`,
+      text: `Vieš, že časť doplatkov za lieky ti môže poisťovňa vrátiť, a to bez žiadosti?\n\nLimit za štvrťrok 2027:\n• deti do 6 rokov: 0 €\n• ľudia s preukazom ŤZP a invalidní dôchodcovia: 0 € alebo 12 €\n• starobní a predčasní dôchodcovia: 0 € alebo 30 €\n\nNulový limit platí pri dôchodku do ${m} mesačne a celkovom príjme do ${q} za štvrťrok.\n\nPočíta sa len doplatok za najlacnejší náhradný liek. Sumu nad limit vráti poisťovňa do 90 dní po skončení štvrťroka.\n\nPošli to rodičom alebo starým rodičom.\n\nZdroj: zákon č. 363/2011 Z. z., § 87a`,
       tagy: `${TAGY} #dochodca #peniaze`,
       popisy: ['Poisťovňa vracia doplatky deťom do 6 rokov, ľuďom s ŤZP a dôchodcom.', 'Limity za štvrťrok sú 0 €, 12 € a 30 €.', `Hranice pre nulový limit: dôchodok ${m} mesačne, príjem ${q} za štvrťrok.`],
     };

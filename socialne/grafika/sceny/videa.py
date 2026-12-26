@@ -34,5 +34,5 @@ for zap in(0,1):
             d=(Vector(pt[3])-Vector(pt[2])).normalized();r=d.to_track_quat('Z','Y').to_euler();c=Vector(pt[3])+d*.22;s.cyl(tuple(c),.17,.5,s.mat('#0c0f18',rough=.8),.08,rot=r);q=c-d*.27;s.cyl(tuple(q),.18,.06,s.mat('#ff4b4b',e=1.1) if zap else s.mat('#3a2030'),rot=r)
         if zap:
             for i in range(4):s.tor((0,-.4,3.75),.62+i*.3,.022,s.mat('#7ba4ff',e=1-.2*i),(math.pi/2-.2,0,0))
-        s.cam((0,-13,3.6),(0,0,2.35),40,shift=(0,.075))
+        s.cam((0,-13,3.6),(0,0,2.35),34,shift=(0,.075))
     s.render(f'r-{W}-{zap}',.5)
