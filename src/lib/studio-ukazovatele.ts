@@ -4,6 +4,7 @@
 // obec, ktorá v ňom nie je, ich naozaj nemá (školy, pošty, lekári, vlaky, pamiatky, chránené územia).
 // GDPR: len súhrnné čísla za obec – žiadne mená ani údaje o fyzických osobách.
 import { ukazovatele } from './ukazovatele-obci';
+import { odclenenieObce } from './odclenene';
 import {
   posledne, nezamInfo, pohybInfo, obyvateliaInfo, vekInfo, historiaInfo, sodb2Info, byvanieInfo, firmyInfo, hospodarenieObce, rozpocetInfo,
   zmluvyInfo, uzemieInfo, wikiInfo, geologiaInfo, chraneneInfo, pamiatkyInfo, klimaInfo, ovzdusieInfo, odpadInfo, osmInfo, sluzbyInfo, skolyInfo,
@@ -305,7 +306,7 @@ export function riadkyStudia(): RiadokStudia[] {
 export const OPISY: Record<string, string> = {
   obyv: 'Počet ľudí s trvalým pobytom v obci k 31. decembru.',
   z10: 'O koľko percent sa zmenil počet obyvateľov za posledných 10 rokov. Kladné číslo = obec rastie.',
-  z93: 'Zmena počtu obyvateľov od vzniku Slovenskej republiky.',
+  z93: 'Zmena počtu obyvateľov od konca roka 1993. Ak sa od obce neskôr odčlenila iná obec (napríklad Banka od Piešťan), číslo z roku 1993 ju ešte zahŕňa a pokles vyzerá väčší. Zoznam: mestovcislach.sk/o-datach.',
   hus: 'Koľko obyvateľov pripadá na jeden kilometer štvorcový katastra obce.',
   vek: 'Priemerný vek všetkých obyvateľov obce.',
   vekz: 'O koľko rokov sa zvýšil (alebo znížil) priemerný vek za 10 rokov – ukazuje, ako rýchlo obec starne.',
@@ -491,4 +492,15 @@ export function casoveRady(): Rad[] {
   pridaj('vyuz', 'Využitie lôžok', '%', 1, 'ŠÚ SR', rt, (k, y) => num(tu[k]?.[y]?.vyuzitie));
   _rady = out;
   return out;
+}
+
+// ---------- Poznámky ku konkrétnym obciam: ukazovateľ → { poradie obce v riadkyStudia(): text } ----------
+export function poznamkyStudia(): Record<string, Record<number, string>> {
+  const rr = riadkyStudia(), meno = new Map(rr.map((x) => [x.kod, x.n])), z93: Record<number, string> = {};
+  const pc = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toLocaleString('sk-SK', { minimumFractionDigits: 1 })} %`;
+  rr.forEach((x, i) => {
+    const o = odclenenieObce(x.kod);
+    if (o) z93[i] = `číslo z roku 1993 zahŕňa aj neskôr odčlenené obce: ${o.nove.map((n) => `${meno.get(n.kod)} (${n.rok})`).join(', ')}; spolu s nimi je zmena ${pc(o.zmenaSpolu)}`;
+  });
+  return { z93 };
 }

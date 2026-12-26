@@ -14,6 +14,7 @@ import PozriObec from '../../../../components/PozriObec.astro';
 import type { Snimka } from '../../../../scripts/video-obce';
 import { POLIA, ukazovatele, medianSR } from '../../../../lib/ukazovatele-obci';
 import { pamiatkyPreletu } from '../../../../lib/obce';
+import { odclenenaOd, odclenenieObce, ODCLENENE_ZDROJ } from '../../../../lib/odclenene';
 import { pamiatkyVidea } from '../../../../lib/video-data';
 import { umiestnenia } from '../../../../lib/rebricky';
 import RychleOdpovede from '../../../../components/RychleOdpovede.astro';
@@ -242,6 +243,10 @@ const hisI = historiaInfo();
 const his = hisI?.obce?.[o.kod] ? hisI.roky.map((r, i) => [r, hisI.obce[o.kod][i]] as const).filter(([, x]) => x != null) as [string, number][] : [];
 const hisMax = his.length ? Math.max(...his.map(([, x]) => x)) : 0;
 const hisMin = his.length ? Math.min(...his.map(([, x]) => x)) : 0;
+const odcl = odclenenieObce(o.kod), odclOd = odclenenaOd(o.kod);
+const obecKod = (kod: string) => kraje().flatMap((k) => obceKraja(k.slug)).find((x) => x.kod === kod);
+const odclNove = odcl ? odcl.nove.map((n) => ({ ...n, o: obecKod(n.kod)! })) : [];
+const odclPovodna = odclOd ? obecKod(odclOd.od) : null;
 const st22 = starosta22Info()?.obce?.[o.kod] ?? null;
 const kliI = klimaInfo();
 const kli = kliI?.obce?.[o.kod] ?? null;
@@ -636,6 +641,8 @@ const blok = (id: string) => obsah.find((x) => x.id === id);
             {his.map(([r, x]) => <div title={`${r}: ${fmt(x)} obyvateľov`}><span style={`height:${Math.max(3, 100 * (x - hisMin * 0.9) / (hisMax - hisMin * 0.9 || 1))}%`}></span><small>{Number(r) % 5 === 0 ? `’${r.slice(2)}` : ''}</small></div>)}
           </div>
           <p class="pozn">Počet obyvateľov: {fmt(his[0][1])} v roku {his[0][0]} → {fmt(his[his.length - 1][1])} v roku {his[his.length - 1][0]} ({his[his.length - 1][1] >= his[0][1] ? '+' : '−'}{des(Math.abs(100 * (his[his.length - 1][1] - his[0][1]) / his[0][1]), 0)} %); najviac {fmt(hisMax)} ({his.find(([, x]) => x === hisMax)![0]}), najmenej {fmt(hisMin)} ({his.find(([, x]) => x === hisMin)![0]}).</p>
+          {odcl && <p class="pozn" id="odclenene">Číslo z roku {his[0][0]} zahŕňa aj {odclNove.length > 1 ? 'obce, ktoré sa odčlenili' : 'obec, ktorá sa odčlenila'} neskôr: {odclNove.map((n, i) => <>{i > 0 && ', '}<a href={odkaz({ nazov: n.o.nazov, url: urlObce(n.o) })} translate="no">{n.o.nazov}</a> ({n.rok})</>)}. Spolu s {odclNove.length > 1 ? 'nimi' : 'ňou'} tu dnes žije {fmt(odcl.spolu)} ľudí, zmena od roku {his[0][0]} je {odcl.zmenaSpolu >= 0 ? '+' : '−'}{des(Math.abs(odcl.zmenaSpolu))} % namiesto {odcl.zmena >= 0 ? '+' : '−'}{des(Math.abs(odcl.zmena))} %. <a href="/o-datach#odclenene">Viac o odčlenených obciach</a></p>}
+          {odclPovodna && <p class="pozn">Obec je samostatná od roku {odclOd!.rok}, predtým patrila pod {jeMesto(odclPovodna.kod) ? 'mesto' : 'obec'} {odclOd!.nazov ? <><span translate="no">{odclOd!.nazov}</span> (dnes aj <a href={odkaz({ nazov: odclPovodna.nazov, url: urlObce(odclPovodna) })} translate="no">{odclPovodna.nazov}</a>)</> : <a href={odkaz({ nazov: odclPovodna.nazov, url: urlObce(odclPovodna) })} translate="no">{odclPovodna.nazov}</a>}. Počet obyvateľov má Štatistický úrad SR samostatne od roku {his[0][0]}.</p>}
         </>
       )}
       <ul class="ob-cisla">
@@ -651,7 +658,7 @@ const blok = (id: string) => obsah.find((x) => x.id === id);
           </table>
         </div>
       )}
-      <details class="zdroj"><summary>Zdroj a poznámky</summary><p>Zdroj: ŠÚ SR – pohyb obyvateľstva a indexy vekového zloženia (STATdata om7103rr, om7052rr){his.length ? '; počet obyvateľov k 31. 12. (om7101rr), stĺpce začínajú od 90 % minima' : ''}.</p></details>
+      <details class="zdroj"><summary>Zdroj a poznámky</summary><p>Zdroj: ŠÚ SR – pohyb obyvateľstva a indexy vekového zloženia (STATdata om7103rr, om7052rr){his.length ? '; počet obyvateľov k 31. 12. (om7101rr), stĺpce začínajú od 90 % minima' : ''}{(odcl || odclOd) && <>; odčlenenie obcí: <a href={ODCLENENE_ZDROJ.url} rel="noopener">{ODCLENENE_ZDROJ.nazov}</a>, prepočet mestovcislach.sk</>}.</p></details>
     </section>
   )}
 

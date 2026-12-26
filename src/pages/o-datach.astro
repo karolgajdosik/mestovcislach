@@ -6,6 +6,8 @@ import '../styles/stranka.css';
 import { MESTA } from '../mesta';
 import fs from 'node:fs';
 import { zbery, vsetkyZdroje, ZIVE } from '../lib/synchronizacia';
+import { kraje, obceKraja, odkaz, urlObce, historiaInfo } from '../lib/obce';
+import { vsetkyOdclenenia, ODCLENENE_ZDROJ } from '../lib/odclenene';
 import { poslednaAktualizacia } from '../lib/aktualizacia';
 
 const mesta = MESTA.filter((m) => m.aktivne);
@@ -13,6 +15,13 @@ const katalogy = MESTA.filter((m: any) => m.aktivne && (m.plne || m.katalog));
 const Z = zbery(), zdroje = vsetkyZdroje();
 const suborov = ['data', 'data/obce', 'data/mesta'].reduce((s, d) => { try { return s + fs.readdirSync(d).filter((f) => f.endsWith('.json')).length; } catch { return s; } }, 0);
 const posledna = poslednaAktualizacia().toLocaleString('sk-SK', { day: 'numeric', month: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'Europe/Bratislava' });
+const podlaKodu = new Map(kraje().flatMap((k) => obceKraja(k.slug)).map((o) => [o.kod, o]));
+const odcl = vsetkyOdclenenia().map((x) => ({ ...x, o: podlaKodu.get(x.kod)!, n: x.nove.map((y) => ({ ...y, o: podlaKodu.get(y.kod)! })) })).sort((a, b) => b.pred - a.pred);
+const odclPocet = odcl.reduce((s, x) => s + x.nove.length, 0), odclOtocene = odcl.filter((x) => x.zmena < 0 && x.zmenaSpolu > 0).length;
+const odclRok = historiaInfo()?.roky?.at(-1);
+const cis = (v: number) => v.toLocaleString('sk-SK');
+const pc = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toLocaleString('sk-SK', { minimumFractionDigits: 1 })} %`;
+const odObec = (o: any) => odkaz({ nazov: o.nazov, url: urlObce(o) });
 const GH = 'https://github.com/karolgajdosik/mestovcislach';
 ---
 <Base title="O dátach – zdroje, stav, sťahovanie a odber – mestovcislach.sk" description="Odkiaľ sú čísla na mestovcislach.sk, kedy sa naposledy aktualizovali, ako si ich stiahnuť (CSV, katalóg) a ako dostávať upozornenia e-mailom.">
@@ -67,6 +76,26 @@ const GH = 'https://github.com/karolgajdosik/mestovcislach';
       <ul class="od-zoz">{mesta.map((m) => <li><a href={`/${m.slug}/upozornenia`} translate="no">{m.nazov}</a></li>)}</ul>
     </section>
   </div>
+  <section class="card od-sync" id="odclenene">
+    <h2>Obce, ktoré sa odčlenili po roku 1993</h2>
+    <p class="pozn">Po roku 1993 sa od {odcl.length} miest a obcí odčlenilo {odclPocet} obcí. Číslo z konca roka 1993 ich ešte zahŕňa, preto pri pôvodnej obci vyzerá pokles väčší alebo rast menší. V {odclOtocene} prípadoch by sa pokles po započítaní odčlenených obcí zmenil na rast. Na webe uvádzame oficiálne čísla Štatistického úradu SR, prepočet v poslednom stĺpci je náš.</p>
+    <div class="tabulka-obal" tabindex="0" role="region" aria-label="Obce odčlenené po roku 1993">
+      <table class="od-tab">
+        <thead><tr><th scope="col">Pôvodná obec</th><th scope="col">Odčlenené obce</th><th scope="col">1993</th><th scope="col">{odclRok}</th><th scope="col">Zmena</th><th scope="col">Zmena spolu s odčlenenými</th></tr></thead>
+        <tbody>
+          {odcl.map((x) => (
+            <tr>
+              <th scope="row"><a href={odObec(x.o)} translate="no">{x.o.nazov}</a></th>
+              <td>{x.n.map((y, i) => <>{i > 0 && ', '}<a href={odObec(y.o)} translate="no">{y.o.nazov}</a> ({y.rok})</>)}</td>
+              <td class="od-kedy">{cis(x.pred)}</td><td class="od-kedy">{cis(x.teraz)}</td><td class="od-kedy">{pc(x.zmena)}</td><td class="od-kedy">{pc(x.zmenaSpolu)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="pozn">Zdroj: <a href={ODCLENENE_ZDROJ.url} rel="noopener">{ODCLENENE_ZDROJ.nazov}</a>; počet obyvateľov k 31. 12. ŠÚ SR (om7101rr).</p>
+  </section>
+
   <section class="card od-sync" id="synchronizacia">
     <h2>Ako sa údaje synchronizujú</h2>
     <p class="pozn">Údaje sťahujú automatické zbery na GitHube podľa rozvrhu. Keď sa zdroj zmení, zber uloží nové údaje a web sa do pár minút znova zostaví. Ak zdroj neodpovedá, ostanú posledné platné údaje – polovičné údaje nezverejňujeme. Stav každého súboru je na stránke <a href="/stav-dat/">Stav dát</a>, každé 3 hodiny všetko preveruje automatická kontrola webu.</p>

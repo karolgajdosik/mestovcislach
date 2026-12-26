@@ -4,7 +4,7 @@ import type { Ukaz3D, Model3D } from './studio3d';
 
 export type Pole = { k: string; n: string; j: string; d: number; z?: string; opis?: string };
 export type Oblast = { id: string; n: string; polia: Pole[] };
-export type Obec = { kod: string; n: string; okres: string; kraj: string; u: string; mesto: boolean; lat: number | null; lon: number | null; h: Record<string, number | null> };
+export type Obec = { kod: string; n: string; okres: string; kraj: string; u: string; mesto: boolean; lat: number | null; lon: number | null; h: Record<string, number | null>; pozn?: Record<string, string> };
 export type Data = { OBLASTI: Oblast[]; OBCE: Obec[]; KRAJE: string[] };
 
 // počty, ktoré prirodzene rastú s veľkosťou obce – pri prepočte sa porovnávajú na 1 000 obyvateľov
@@ -18,8 +18,9 @@ export function nacitajData(): Promise<Data> {
   _data ??= (async () => {
     const d: { kraje: string[]; oblasti: Oblast[]; obce: (string | number | null)[][] } = await fetch('/data/studio/obce.json').then((r) => { if (!r.ok) throw new Error('obce'); return r.json(); });
     const OBCE: Obec[] = d.obce.map((r) => ({ kod: String(r[0]), n: String(r[1]), okres: String(r[2]), kraj: d.kraje[Number(r[3])] ?? '', u: String(r[4]), mesto: r[8] === 1, lat: typeof r[6] === 'number' ? r[6] : null, lon: typeof r[7] === 'number' ? r[7] : null, h: { obyv: typeof r[5] === 'number' ? r[5] : null } }));
-    await Promise.all(d.oblasti.map((o) => fetch(`/data/studio/${o.id}.json`).then((r) => r.json()).then((x: { h: Record<string, (number | null)[]> }) => {
+    await Promise.all(d.oblasti.map((o) => fetch(`/data/studio/${o.id}.json`).then((r) => r.json()).then((x: { h: Record<string, (number | null)[]>; pozn?: Record<string, Record<string, string>> }) => {
       for (const [k, arr] of Object.entries(x.h)) arr.forEach((v, i) => { if (OBCE[i]) OBCE[i].h[k] = v; });
+      for (const [k, m] of Object.entries(x.pozn ?? {})) for (const [i, t] of Object.entries(m)) { const o = OBCE[Number(i)]; if (o) (o.pozn ??= {})[k] = t; }
     })));
     return { OBLASTI: d.oblasti, OBCE, KRAJE: d.kraje };
   })();
@@ -78,7 +79,7 @@ export function ukazovatele(D: Data, j: Jednotka, prep: boolean, j2?: Jednotka |
     const x: Ukaz3D = {
       k: p.k, obl: oi, n: naObyv ? `${p.n} na 1 000 obyv.` : j.typ === 'obec' ? p.n : `${p.n} (medián obcí)`, j: p.j,
       v: zobraz(v, surova), p: percentilZ(a, v), pocet: a.length, opis: p.opis, z: p.z,
-      pozn: naObyv && j.typ === 'obec' ? `spolu ${formatuj(p, surova)}` : undefined,
+      pozn: j.typ !== 'obec' ? undefined : naObyv ? `spolu ${formatuj(p, surova)}` : D.OBCE[j.obce[0]].pozn?.[p.k],
     };
     if (j2) { const v2 = hodnotaJednotky(D, j2, p.k, prep); if (v2 != null) { x.p2 = percentilZ(a, v2); x.v2 = zobraz(v2, j2.typ === 'obec' ? D.OBCE[j2.obce[0]].h[p.k] : null); } }
     u.push(x);
