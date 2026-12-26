@@ -167,20 +167,28 @@ def pockaj(u: dict, kontajner: str, pokusy: int = 20) -> None:
 
 
 def na_instagram(u: dict, p: dict, obrazky: list[str]) -> str:
-    deti = [volaj("POST", f"{u['ig']}/media", u["token"], image_url=o, is_carousel_item="true")["id"] for o in obrazky]
-    for d in deti:
-        pockaj(u, d)
-    def seria(text: str, **navyse) -> str:
-        return volaj("POST", f"{u['ig']}/media", u["token"], media_type="CAROUSEL", children=",".join(deti), caption=text_instagram(u, p, text), **navyse)["id"]
+    if len(obrazky) == 1:
+        obsah = {"image_url": obrazky[0]}
+    else:
+        deti = [volaj("POST", f"{u['ig']}/media", u["token"], image_url=o, is_carousel_item="true")["id"] for o in obrazky]
+        for d in deti:
+            pockaj(u, d)
+        obsah = {"media_type": "CAROUSEL", "children": ",".join(deti)}
+    # Pozvaný profil dostane pozvánku za spoluautora. Keď ju Meta odmietne, príspevok nevyjde: bez partnera nemá zmysel.
+    if p.get("spoluautori"):
+        obsah["collaborators"] = json.dumps(p["spoluautori"])
+
+    def priprav(text: str, **navyse) -> str:
+        return volaj("POST", f"{u['ig']}/media", u["token"], caption=text_instagram(u, p, text), **obsah, **navyse)["id"]
     a = p.get("anketa")
     try:
-        k = seria(f"\n\n{a['otazka']}", poll_attachment=json.dumps(dict(zip(("option_a", "option_b", "option_c", "option_d"), a["moznosti"])), ensure_ascii=False)) if a else seria("")
+        k = priprav(f"\n\n{a['otazka']}", poll_attachment=json.dumps(dict(zip(("option_a", "option_b", "option_c", "option_d"), a["moznosti"])), ensure_ascii=False)) if a else priprav("")
     except Chyba as e:
         if not a:
             raise
         # Kontajner ešte nie je zverejnený, preto je bezpečné skúsiť to bez ankety.
         print(f"::warning::{p['id']}: anketa sa nepridala: {e}")
-        k = seria("")
+        k = priprav("")
     pockaj(u, k)
     von = volaj("POST", f"{u['ig']}/media_publish", u["token"], creation_id=k)
     if von.get("caption_add_on_attachment_status") == "POLL_CREATION_FAILURE":

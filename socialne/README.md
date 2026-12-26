@@ -34,6 +34,12 @@ Adresa webu je na každom obrázku a vo videu. Poslednú vetu s webom pridáva r
 na Facebooku s klikateľným odkazom len pri príspevkoch a videách s `fb_odkaz: true`. Facebook stránkam bez predplatného dovolí dva odkazy mesačne (ráta aj videá
 a vlastné komentáre), preto robot tretí v mesiaci nepošle a adresy v ostatných textoch nahrádza názvami. Nepovinné pole `odkaz` určí konkrétnu stránku webu.
 
+## Spoločné príspevky
+
+Nepovinné pole `spoluautori` (najviac 3 mená profilov na Instagrame bez @) pošle týmto profilom pozvánku za spoluautora. Taký príspevok môže mať aj jediný obrázok.
+Na Facebook ide ten istý príspevok bez pozvánky. `schvalene: true` sa nastaví až vtedy, keď oslovený profil súhlasil s konkrétnym obrázkom a textom.
+Keď Meta pozvánku odmietne, príspevok na Instagrame nevyjde a beh skončí chybou.
+
 ## Stav a kľúč
 
 Stav sietí je v poliach `fb` a `ig`: `null` = nezverejnené, `"prebieha"` = pokus sa začal, inak ID príspevku (pri príbehu zoznam ID).
