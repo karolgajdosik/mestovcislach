@@ -13,11 +13,11 @@ const { o } = Astro.props as { o: Obec };
 const otazky = kvizObce(o);
 const u = urlObce(o);
 ---
-<Base title={`Kvíz: poznáte ${o.nazov}? – mestovcislach.sk`} description={`${otazky.length} otázok o meste ${o.nazov}: obyvatelia, sčítanie, voľby 2026 a okolie. Otestujte sa a pošlite výsledok známym.`}
+<Base title={`Kvíz: ${o.nazov} – koľko trafíte? – mestovcislach.sk`} description={`${otazky.length} otázok o meste ${o.nazov}: obyvatelia, sčítanie, voľby 2026 a okolie. Otestujte sa a pošlite výsledok známym.`}
   drobceky={[[o.kraj, `/${o.kraj_slug}`], [`Okres ${o.okres}`, `/${o.kraj_slug}/${o.okres_slug}`], [o.nazov, u], ['Kvíz', `${u}/kviz`]]}>
   <section class="hero">
     <p class="ob-cesta"><a href={u}>{o.nazov}</a></p>
-    <h1>Poznáte <span translate="no">{o.nazov}</span>?</h1>
+    <h1>Kvíz: <span translate="no">{o.nazov}</span></h1>
     <p class="lead">{otazky.length} otázok z otvorených dát – koľko trafíte?</p>
   </section>
   <section class="card kv" id="kv" data-q={JSON.stringify(otazky)} aria-live="polite">
@@ -28,7 +28,7 @@ const u = urlObce(o);
     <button type="button" class="kv-d" id="kv-d" hidden>Ďalej</button>
     <div id="kv-k" hidden>
       <p class="kv-body"><b id="kv-b"></b> z {otazky.length}</p>
-      <p><PoslatZnamemu text={`Kvíz: poznáte ${o.nazov}?`} popis="Vyzvať známych" /></p>
+      <p><PoslatZnamemu text={`Kvíz: ${o.nazov} – koľko otázok trafíte?`} popis="Vyzvať známych" /></p>
       <p class="pozn"><a href={u}>Späť na {o.nazov} v číslach</a> · <a href="/hry/">Ďalšie hry</a></p>
     </div>
   </section>
