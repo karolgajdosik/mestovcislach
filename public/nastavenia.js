@@ -1,5 +1,8 @@
 // Zobrazenie (režim, písmo, slabozrakí) pred vykreslením – bez bliknutia; voľbu mení Zobrazenie.astro
 (function () {
+  // Cloudflare Web Analytics počíta aj zmenu adresy bez načítania stránky (filter, karta, #odkaz) ako nové zobrazenie.
+  // Tento súbor beží skôr než ich skript, preto mu udalosť zastaví; skutočné prechody medzi stránkami sa počítajú ďalej.
+  try { window.navigation&&navigation.addEventListener('navigate',function(e){if(e.destination.sameDocument)e.stopImmediatePropagation();});} catch (e) {}
   var d = document.documentElement, v = {};
   try { v = JSON.parse(localStorage.getItem('zobrazenie') || '{}'); } catch (e) {}
   // jazyk: ?lang=xx v odkaze má prednosť, inak uložená voľba
