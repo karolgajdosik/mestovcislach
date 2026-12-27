@@ -99,6 +99,9 @@ def importuj(p: dict) -> dict:
         prec |= {n for n, _, _ in polia if re.search(STLPCE_KONTAKT, n, re.I)}
     if not BA:
         prec |= {n for n, _, a in polia if re.search(STLPCE_OSOBNE, f"{n}|{a or ''}", re.I)}
+        # zoznamy poslancov, kandidátov a členov orgánov: okrem mena, strany/klubu a funkcie ani pohlavie
+        if re.search(r"kandid|poslan|komisi|mestská rada|zastupiteľ", p.get("nazov") or "", re.I):
+            prec |= {n for n, _, a in polia if re.search(r"(^|_)pohlav", f"{n}|{a or ''}", re.I)}
     polia = [x for x in polia if x[0] not in prec]
     # kandidáti vo voľbách: meno a strana sú verejné (ostatné osobné údaje sú preč vyššie)
     # kandidáti, poslanci a členovia orgánov mesta: meno a funkcia sú verejné (ostatné osobné údaje sú preč vyššie)
