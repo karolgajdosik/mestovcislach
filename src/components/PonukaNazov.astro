@@ -1,0 +1,26 @@
+---
+// Názov obce, mesta alebo kraja a hneď vedľa neho ponuka podkladov pre samosprávu (majiteľ 27. 12. 2026: „aby to bolo hneď na očiach“).
+// O cene sa tu zámerne nepíše. Do slotu patrí <h1>; keď sa ponuka vedľa názvu nezmestí, je hneď pod ním.
+// pre = čo sa predvyplní na stránke s ponukou (za #, aby nevznikali ďalšie adresy pre vyhľadávače)
+const { typ, pre } = Astro.props as { typ: 'obce' | 'mesta' | 'kraja'; pre: string };
+const komu = { obce: 'obecný úrad', mesta: 'mestský úrad', kraja: 'úrad kraja' }[typ];
+---
+<div class="pn">
+  <slot />
+  <a class="pn-ponuka" href={`/podklady-pre-samospravy/#pre=${encodeURIComponent(pre)}`}>
+    <svg viewBox="0 0 54 44" width="54" height="44" aria-hidden="true"><path fill="#fff1dc" d="M4 28h12v14H4zM21 19h12v23H21zM38 11h12v31H38z"/><path fill="#ff5468" d="M1 29l9-9 9 9zM18 20l9-9 9 9zM35 12l9-10 9 10z"/><path fill="#ffb52e" d="M8 32h4v4H8zM25 24h4v4h-4zM25 32h4v4h-4zM42 16h4v4h-4zM42 24h4v4h-4zM42 32h4v4h-4z"/></svg>
+    <span><b>Čísla {typ} v obraze</b><small>Podklady pre {komu}</small></span>
+  </a>
+</div>
+
+<style>
+  .pn { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin: 0 0 14px; }
+  .pn > :global(h1) { margin: 0 !important; min-width: 0; }
+  .pn-ponuka { display: inline-flex; align-items: center; gap: 14px; min-height: 60px; padding: 8px 20px 8px 14px; border-radius: 14px; background: linear-gradient(100deg, #3a1a78, #8a2d86 60%, #cf476f); color: #fff; line-height: 1.25; text-decoration: none; text-shadow: none; }
+  .pn-ponuka svg { flex: none; }
+  .pn-ponuka b { display: block; font-size: 1.06rem; }
+  .pn-ponuka small { display: block; font-size: .88rem; color: #f6e6ff; }
+  .pn-ponuka:hover { background: linear-gradient(100deg, #4a2494, #a0369a 60%, #e0557e); }
+  .pn-ponuka:focus-visible { outline: 3px solid #ffd76e; outline-offset: 3px; }
+  @media print { .pn-ponuka { display: none; } }
+</style>

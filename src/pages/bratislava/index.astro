@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import PozriObec from '../../components/PozriObec.astro';
 import { videoObce } from '../../lib/video-data';
 import FotoMesta from '../../components/FotoMesta.astro';
+import PonukaNazov from '../../components/PonukaNazov.astro';
 import PasPodklady from '../../components/PasPodklady.astro';
 import MapaCasti from '../../components/MapaCasti.astro';
 import DnesVBratislave from '../../components/DnesVBratislave.astro';
@@ -50,7 +51,7 @@ const vid = videoObce('582000', '/bratislava', 'hlavné mesto v číslach');
 <Base jsonld={faqLd('bratislava') ?? undefined} title="Bratislava – počet obyvateľov, mestské časti a mesto v číslach – mestovcislach.sk" description="Bratislava v otvorených dátach: obyvatelia mestských častí, doprava a MHD, rozpočet a zmluvy, výstavba, voľby, ovzdušie a živé údaje – prehľadne a so zdrojmi.">
   <FotoMesta slug="bratislava" nazov="Bratislava">
     <p class="kicker">Hlavné mesto SR</p>
-    <h1>Bratislava v číslach</h1>
+    <PonukaNazov typ="mesta" pre="Bratislava"><h1>Bratislava v číslach</h1></PonukaNazov>
   </FotoMesta>
   <section class="hero hero-pod">
     <p class="lead">Otvorené dáta o meste a jeho 17 mestských častiach, na jednom mieste a so zdrojmi.</p>
