@@ -10,6 +10,7 @@ import SutazPas from '../components/SutazPas.astro';
 import NajdiObec from '../components/NajdiObec.astro';
 import MojPrehlad from '../components/MojPrehlad.astro';
 import MojaObec from '../components/MojaObec.astro';
+import PasPodklady from '../components/PasPodklady.astro';
 import RadarMapa from '../components/RadarMapa.astro';
 import { VSETKY_POLIA } from '../lib/studio-ukazovatele';
 import fs from 'node:fs';
@@ -44,6 +45,7 @@ const aktualizovane = (() => { const d = poslednaAktualizacia(); return isNaN(+d
 const teraz = new Date();
 const volby = teraz >= new Date('2026-10-17') && teraz < new Date('2027-01-01');
 const rozpocty = teraz < new Date('2027-04-01');
+const ukazka = obceVsetky.find((o) => o.nazov === 'Miloslavov'); // príklad v páse pre samosprávy
 const pripravujeme = MESTA.filter((m) => !m.aktivne);
 ---
 <Base title="mestovčíslach.sk – slovenské mestá v číslach" description="Otvorené dáta o slovenských mestách prehľadne a so zdrojmi: obyvatelia, voľby, peniaze, doprava, výstavba a živé údaje." jsonld={webSite()}>
@@ -57,6 +59,7 @@ const pripravujeme = MESTA.filter((m) => !m.aktivne);
         {rozpocty && <a href="/rozpocty-2027" class="skuste-sezona">Rozpočty miest 2027</a>}
         <a href="/bratislava/dane">Kam idú moje dane</a>
         <a href="/datove-studio/">Porovnať obce v 3D</a>
+        <a href="/podklady-pre-samospravy/">Ponuka pre mestá a obce</a>
       </p>
       <dl class="pocitadla">
         <div><dt>obyvateľov</dt><dd class="mono">{spoluObyv.toLocaleString('sk-SK')}</dd></div>
@@ -77,6 +80,7 @@ const pripravujeme = MESTA.filter((m) => !m.aktivne);
 
   <MojaObec />
   <NajdiObec />
+  {ukazka && <PasPodklady uvod kod={ukazka.kod} nazov={ukazka.nazov} />}
   <MojPrehlad />
   <VolebnaNoc />
   <SutazPas />

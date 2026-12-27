@@ -92,6 +92,10 @@ import Base from '../layouts/Base.astro';
   fetch('/data/ulice.json').then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => {
     ({ roky, obce } = d);
     $<HTMLDataListElement>('pp-zoznam').replaceChildren(...obce.map((o) => { const e = document.createElement('option'); e.value = meno(o); return e; }));
+    // odkaz z názvu obce, mesta alebo kraja: hneď jeho ulica a predvyplnený dopyt
+    const pre = new URLSearchParams(location.hash.slice(1)).get('pre')?.slice(0, 120) ?? '', z = najdi(pre);
+    if (z) hladaj.value = meno(z);
+    if (pre && !pole.value) pole.value = z ? meno(z) : pre;
     ukaz(najdi(hladaj.value) ?? najdi('Miloslavov') ?? obce[0]);
   }).catch(() => { veta.textContent = 'Údaje sa nenačítali. Skúste obnoviť stránku.'; });
   hladaj.addEventListener('input', () => { const o = najdi(hladaj.value); if (o) { ukaz(o); pole.value = meno(o); } });
