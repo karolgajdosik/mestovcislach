@@ -1,87 +1,79 @@
 ---
-// Dátové štúdio = 3D model („obec ako mesto z čísel“). Od 1. 12. 2026 nahrádza pôvodné štúdio.
-// 12. 12. 2026: namiesto veží kvet (src/scripts/kvet3d.ts) – bubliny sa zoskupia do oblastí a rozvinú do lupeňov.
-// 12. 12. 2026: „Odkiaľ sú čísla“ = rieky dát (pramene inštitúcií → prúdy podľa veku údaja → kvet), src/scripts/studio-povod.ts;
-// „Susedia“ = lúka susedov (malé kvety na mape, podobnosť tvaru, porovnanie oblasti), src/scripts/studio-susedia.ts.
-// Obec, okres alebo kraj; porovnanie s druhým miestom (Zrkadlo); vývoj v čase; obrázok na zdieľanie;
-// kliknutie na vežu = krátke vysvetlenie od AI asistenta (/api/asistent, režim „vysvetli“).
-// 2. 12. 2026: podobné miesta, „oproti okresu“, poradie v okrese, odkaz na vežu (?u=), CSV, tabuľka, klávesnica, vek údajov.
-// 4. 12. 2026: pohľady podľa situácie (?l=), Susedia na mape, Rebríček okresu, vloženie na web (/vlozit/datove-studio?g=studio),
-// karta na tlač, „Tento údaj nesedí“ (/api/nahlasit), zmeny od poslednej návštevy (localStorage), zbalené „oproti okresu“
-// na mobile, anonymné počítadlo používania (/api/studio). Pohľad v adrese: ?v=povod|susedia|rebricek|tabulka.
-// Údaje: src/scripts/studio-data.ts (/data/studio/*.json) – žiadne súbory na obec. Model: src/scripts/studio3d.ts.
+// Dátové štúdio: dva pohľady na tie isté údaje, „Mesto“ (mestečko postavené z čísel) a „Mapa“ (terén Slovenska, obec = stĺp svetla).
+// Vybral majiteľ 27. 12. 2026, nahrádza kvet z 12. 12. 2026 (kvet ostáva v /odtlacok-obce/, model veží v Uhádni obec a Videozóne).
+// Obec, okres alebo kraj, porovnanie dvoch miest. Pri vybranom čísle: poradie v okrese, vývoj v čase, vysvetlenie od AI (/api/asistent), nahlásenie chyby.
+// Ďalšie pohľady na údaje: Susedia (studio-susedia.ts), Rebríček okresu, Tabuľka, Odkiaľ sú čísla (studio-povod.ts).
+// Adresa: ?o= miesto, ?s= porovnanie, ?u= ukazovateľ, ?obl= oblasť, ?l= pre koho, ?rok=, ?v=mapa|susedia|rebricek|tabulka|povod;
+// vloženie na web /vlozit/datove-studio?g=studio. Zmeny od poslednej návštevy (localStorage), anonymné počítadlo (/api/studio).
+// Údaje: src/scripts/studio-data.ts (/data/studio/*.json), žiadne súbory na obec. 3D: src/scripts/studio-svet*.ts, terén /data/studio-relief.json.
 import Base from '../layouts/Base.astro';
 import '../styles/studio3d.css';
+import '../styles/studio-svet.css';
 ---
-<Base title="Dátové štúdio – obec ako kvet z čísel – mestovcislach.sk" description="Každá obec, okres a kraj Slovenska ako dátový kvet: lupeň za každú oblasť, bublina za každý ukazovateľ, vzdialenosť od stredu podľa poradia. Pohľady pre rodiny, seniorov, podnikateľov a turistov, susedia na mape, rebríček okresu, porovnanie a karta na tlač.">
-  <!-- 12. 12. 2026: kompaktná hlavička – kvet je viditeľný hneď po otvorení; podobné miesta, zmeny a „oproti mediánu“ sú pod ním -->
-  <section class="s3-hlava">
-    <h1><span class="s3-kick">Dátové štúdio</span>Každá obec má vlastný tvar</h1>
-    <div class="s3-vyber">
-    <div class="s3-hladaj" data-pole="a">
-      <label for="s3-q" class="sr-only">Vyberte obec, okres alebo kraj</label>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
-      <input id="s3-q" type="search" placeholder="Obec, okres alebo kraj" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="s3-navrhy-a" />
-      <ul id="s3-navrhy-a" class="s3-navrhy" role="listbox" hidden></ul>
-    </div>
-    <div class="s3-hladaj s3-hladaj-b" data-pole="b">
-      <label for="s3-q2" class="sr-only">Porovnať s</label>
-      <span class="s3-vs" aria-hidden="true">vs</span>
-      <input id="s3-q2" type="search" placeholder="Porovnať s…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="s3-navrhy-b" />
-      <button type="button" id="s3-zrus2" class="s3-zrus" aria-label="Zrušiť porovnanie" hidden>✕</button>
-      <ul id="s3-navrhy-b" class="s3-navrhy" role="listbox" hidden></ul>
-    </div>
-    </div>
-  </section>
-  <div class="s3-lista">
-    <div class="s3-skup s3-pohlady" role="group" aria-label="Pohľad">
-      <button type="button" class="s3-tl" data-v="mesto" aria-pressed="true">Kvet</button>
-      <button type="button" class="s3-tl" data-v="povod" aria-pressed="false">Odkiaľ sú čísla</button>
-      <button type="button" class="s3-tl" data-v="susedia" aria-pressed="false">Susedia</button>
-      <button type="button" class="s3-tl" data-v="rebricek" aria-pressed="false">Rebríček</button>
-      <button type="button" class="s3-tl" data-v="tabulka" aria-pressed="false">Tabuľka</button>
-    </div>
-    <span class="s3-oddel" aria-hidden="true"></span>
-    <div class="s3-sosovky" role="group" aria-label="Pre koho">
-    <span class="s3-pod-n">Pre koho</span>
-    <button type="button" data-l="" aria-pressed="true">Všetko</button>
-    <button type="button" data-l="rodiny" aria-pressed="false">Rodiny</button>
-    <button type="button" data-l="seniori" aria-pressed="false">Seniori</button>
-    <button type="button" data-l="podnikatelia" aria-pressed="false">Podnikatelia</button>
-    <button type="button" data-l="turisti" aria-pressed="false">Turisti</button>
-    </div>
-    <button type="button" id="s3-vyvoj" class="s3-tl" aria-pressed="false">Vývoj v čase</button>
-    <details class="s3-viac">
-      <summary class="s3-tl">Viac</summary>
-      <div class="s3-viac-menu">
-        <label class="s3-prepocet"><input type="checkbox" id="s3-prepocet" checked /> Počty na 1 000 obyvateľov</label>
-        <div class="s3-skup" role="group" aria-label="Zdieľať a stiahnuť">
-      <button type="button" id="s3-odkaz" class="s3-tl s3-tl2">Kopírovať odkaz</button>
-      <button type="button" id="s3-vlozit" class="s3-tl s3-tl2" data-vlozit-otvor="studio">Vložiť na web</button>
-      <button type="button" id="s3-obrazok" class="s3-tl s3-tl2">Obrázok</button>
-      <button type="button" id="s3-csv" class="s3-tl s3-tl2">CSV</button>
-      <button type="button" id="s3-tlac" class="s3-tl s3-tl2">Karta na tlač</button>
-        </div>
-      </div>
-    </details>
-  </div>
-  <p class="s3-sos-opis" id="s3-sos-opis"></p>
-  <div class="s3-roky" id="s3-roky" hidden>
-    <button type="button" id="s3-hraj" class="s3-tl" aria-label="Prehrať vývoj">▶</button>
-    <input type="range" id="s3-rok" min="0" max="0" step="1" value="0" aria-label="Rok" />
-    <output id="s3-rok-text" for="s3-rok" class="mono"></output>
-    <span class="pozn">len ukazovatele s ročnými údajmi</span>
-  </div>
-
-  <section class="s3-karta" id="studio" aria-live="polite" data-vlozit-karta data-vlozit-vlastne data-vyska="780">
+<Base title="Dátové štúdio – každá obec ako mesto z čísel – mestovcislach.sk" description="Každá obec, okres a kraj Slovenska v 3D: mestečko postavené z údajov a mapa, na ktorej je každá obec stĺpom svetla. Viac než 100 ukazovateľov, porovnanie dvoch miest, susedia, rebríček okresu, vývoj v čase, pohľady pre rodiny, seniorov, podnikateľov a turistov.">
+  <section class="ds" id="studio" data-vlozit-karta data-vlozit-vlastne data-vyska="860">
     <h2 class="sr-only" id="s3-karta-nadpis">Dátové štúdio</h2>
-    <div id="s3-model"><p class="pozn">Načítavam obce a ukazovatele…</p></div>
+    <div class="ds-karta" id="ds-karta">
+      <div class="ds-javisko" id="ds-javisko">
+        <canvas tabindex="0" aria-label="3D scéna so skutočnými údajmi miesta. Rovnaké čísla sú v zozname vedľa. Šípkami vľavo a vpravo prepínate oblasti."></canvas>
+        <div class="ds-menovky" aria-hidden="true"></div>
+        <header class="ds-hlava">
+          <h1><span class="ds-kick">Dátové štúdio</span><span id="ds-nazov">Každá obec v číslach</span></h1>
+          <p id="ds-pod">Vyberte obec, okres alebo kraj Slovenska.</p>
+          <div class="ds-akcie">
+            <div class="ds-prep" role="group" aria-label="Pohľad"><button type="button" data-v="mesto" aria-pressed="true">Mesto</button><button type="button" data-v="mapa" aria-pressed="false">Mapa</button></div>
+            <button type="button" class="ds-tl ds-plny" id="ds-zmen" aria-expanded="false" aria-controls="ds-hladaj">Zmeniť obec</button>
+            <button type="button" class="ds-tl" id="ds-porovnaj" aria-expanded="false" aria-controls="ds-hladaj">Porovnať</button>
+            <button type="button" class="ds-tl" id="ds-celok">Celý pohľad</button>
+            <details class="ds-zdielat" id="ds-zdielat">
+              <summary class="ds-tl">Zdieľať</summary>
+              <div>
+                <button type="button" id="s3-odkaz">Kopírovať odkaz</button>
+                <button type="button" id="s3-obrazok">Stiahnuť obrázok</button>
+                <button type="button" id="s3-vlozit" data-vlozit-otvor="studio">Vložiť na svoj web</button>
+                <button type="button" id="s3-csv">Stiahnuť čísla (CSV)</button>
+                <button type="button" id="s3-tlac">Karta na tlač</button>
+              </div>
+            </details>
+          </div>
+          <div class="ds-hladaj" id="ds-hladaj" hidden>
+            <label for="s3-q" id="ds-qn">Ktoré miesto chcete vidieť?</label>
+            <input id="s3-q" type="search" placeholder="Obec, okres alebo kraj" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="s3-navrhy" />
+            <ul id="s3-navrhy" role="listbox" aria-label="Návrhy"></ul>
+          </div>
+        </header>
+        <p class="ds-legenda" id="ds-legenda"></p>
+        <p class="ds-nacitava" id="ds-nacitava" role="status">Načítavam obce a ukazovatele…</p>
+      </div>
+      <div class="ds-roky" id="s3-roky" hidden>
+        <button type="button" id="s3-hraj" class="ds-tl" aria-label="Prehrať vývoj">▶</button>
+        <output id="s3-rok-text" for="s3-rok"></output>
+        <div class="ds-ciara"><svg id="ds-graf" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" id="s3-rok" min="0" max="0" step="1" value="0" aria-label="Rok" /></div>
+        <button type="button" id="ds-roky-koniec" class="ds-tl">Späť na dnešok</button>
+      </div>
+      <div class="ds-lista">
+        <label class="ds-prekoho"><span class="sr-only">Pre koho</span><select id="ds-prekoho"><option value="">Pre všetkých</option><option value="rodiny">Pre rodiny</option><option value="seniori">Pre seniorov</option><option value="podnikatelia">Pre podnikateľov</option><option value="turisti">Pre turistov</option></select></label>
+        <div class="ds-oblasti" id="ds-oblasti" role="group" aria-label="Oblasť údajov"></div>
+      </div>
+      <aside class="ds-panel" id="ds-panel" aria-label="Čísla vybranej oblasti"></aside>
+    </div>
+    <div class="ds-iny" id="ds-iny" hidden>
+      <div class="ds-iny-hlava"><h2 id="ds-iny-nazov"></h2><button type="button" class="ds-tl" id="ds-spat">Späť do 3D</button></div>
+      <div id="s3-model"></div>
+    </div>
   </section>
+
+  <nav class="ds-dalej" id="ds-dalej" aria-label="Ďalšie pohľady na údaje">
+    <button type="button" data-v="susedia" aria-pressed="false"><b>Susedia</b><span>okolité obce vedľa seba</span></button>
+    <button type="button" data-v="rebricek" aria-pressed="false"><b>Rebríček okresu</b><span>poradie podľa vybraného čísla</span></button>
+    <button type="button" data-v="tabulka" aria-pressed="false"><b>Tabuľka</b><span>všetky čísla naraz</span></button>
+    <button type="button" data-v="povod" aria-pressed="false"><b>Odkiaľ sú čísla</b><span>zdroje a vek údajov</span></button>
+  </nav>
 
   <div class="s3-zmeny" id="s3-zmeny" role="status" hidden></div>
   <div class="s3-podobne" id="s3-podobne" hidden></div>
   <details class="s3-okolie" id="s3-okolie" open hidden></details>
-  <p class="pozn s3-zdroj">Lupeň = oblasť, bublina = ukazovateľ. Vzdialenosť bubliny od stredu = koľko percent porovnávaných miest má nižšiu hodnotu (nehodnotí, či je to dobre alebo zle). Okres a kraj = medián ich obcí. Pri voľbách len účasť, nie výsledky strán. Podobné miesta sa počítajú bez volieb. Používanie štúdia počítame anonymne, bez cookies (len súčty, napr. koľkokrát sa otvorili Susedia). Zdroje: ŠÚ SR, ÚPSVaR, sčítanie 2021 a ďalšie; všetky čísla aj ako <a href="/data/obce-ukazovatele.csv">CSV</a>. Rovnaké čísla ako animovaný kvet: <a href="/odtlacok-obce/">Odtlačok obce</a>.</p>
+  <p class="pozn s3-zdroj">Mesto: každá štvrť je jedna oblasť, každá vec v nej jedno číslo a jej veľkosť hovorí, koľko percent porovnávaných miest má nižšiu hodnotu (nehodnotí, či je to dobre alebo zle). Mapa: výška stĺpa je hodnota v obci, pri počtoch prepočítaná na obyvateľa. Okres a kraj = medián ich obcí. Pri voľbách len účasť, nie výsledky strán. Podobné miesta sa počítajú bez volieb. Používanie štúdia počítame anonymne, bez cookies (len súčty, napr. koľkokrát sa otvorili Susedia). Zdroje: ŠÚ SR, ÚPSVaR, sčítanie 2021 a ďalšie; všetky čísla aj ako <a href="/data/obce-ukazovatele.csv">CSV</a>. Terén: Terrain Tiles (AWS), hranice © prispievatelia OpenStreetMap. Rovnaké čísla ako animovaný kvet: <a href="/odtlacok-obce/">Odtlačok obce</a>.</p>
 
   <dialog class="s3-nahlas-dialog" id="s3-nahlas">
     <form method="dialog" id="s3-nahlas-form">
@@ -102,34 +94,40 @@ import '../styles/studio3d.css';
 </Base>
 
 <script>
-  import { nacitajData, nacitajRady, rokyVyvoja, model, ukazovateleRok, jednotky, SLOVO, podobne, oprotiOkoliu, rebricek, hodnotaMiesta, naObyvatela, vekUdaja, nadradeny, zobrazHodnotu, percentilMiesta, susedia, SOSOVKY, sosovka, KARTA, type Data, type Jednotka } from '../scripts/studio-data';
-  import type { Ovladac, Ukaz3D, Rezim } from '../scripts/studio3d';
+  import { nacitajData, nacitajRady, model, jednotky, SLOVO, RADY, podobne, oprotiOkoliu, rebricek, hodnotaMiesta, naObyvatela, vekUdaja, nadradeny, zobrazHodnotu, formatuj, percentilMiesta, stred, susedia, SOSOVKY, sosovka, KARTA, type Data, type Jednotka, type Pole } from '../scripts/studio-data';
+  import type { Ukaz3D } from '../scripts/studio3d';
+  import type { Ovladanie, Miesto, RadObci, Stav, Zmena } from '../scripts/studio-svet';
   const $ = (id: string) => document.getElementById(id)!;
   const esc = (t: string) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
   const norm = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  type Pohlad = 'mesto' | 'povod' | 'susedia' | 'rebricek' | 'tabulka';
-  const POHLADY: Pohlad[] = ['mesto', 'povod', 'susedia', 'rebricek', 'tabulka'];
+  type Pohlad = 'mesto' | 'mapa' | 'povod' | 'susedia' | 'rebricek' | 'tabulka';
+  const POHLADY: Pohlad[] = ['mesto', 'mapa', 'povod', 'susedia', 'rebricek', 'tabulka'];
+  const FARBY = ['#ff8a5c', '#b98cff', '#ffd166', '#5fe3a1', '#4fa8ff', '#ff6fae', '#8fdc4b', '#6fd3ff', '#ffa94d', '#aebbd6', '#3fd6c6'];
+  const KRATKO = ['Obyvatelia', 'Vzdelanie', 'Práca', 'Peniaze', 'Bývanie', 'Služby', 'Príroda', 'Klíma', 'Odpad', 'Voľby', 'Turizmus'];
+  const HLAVNY = ['obyv', 'vs', 'firmy', 'inv', 'm2', 'jedlo', 'les', 'tep', 'tri', 'uc', 'lozka'];
+  const VYSLEDKY_STRAN = /^(n23|ep24|p24)/;
   const vlozene = document.documentElement.hasAttribute('data-vlozit');
-  let D: Data, A: Jednotka, B: Jednotka | null = null, ov: Ovladac | null = null;
-  const rezim: Rezim = 'zrkadlo'; // porovnanie dvoch miest: zrkadlo (vybral majiteľ 1. 12. 2026)
-  let mod: typeof import('../scripts/studio3d') | null = null;
+  let D: Data, A: Jednotka, B: Jednotka | null = null, svet: Ovladanie | null = null, svetP: Promise<Ovladanie> | null = null;
   let pmod: typeof import('../scripts/studio-povod') | null = null;
   let smod: typeof import('../scripts/studio-susedia') | null = null;
   // 3D modul (three.js) sa začne sťahovať hneď, súbežne s údajmi – rýchlejšie prvé zobrazenie
-  let mod3dP: Promise<typeof import('../scripts/studio3d')> | null = null;
-  const nacitaj3D = () => (mod3dP ??= import('../scripts/studio3d'));
+  const mod3d = () => import('../scripts/studio-svet');
   const p0 = new URLSearchParams(location.search);
   let pohlad: Pohlad = (POHLADY as string[]).includes(p0.get('v') ?? '') ? (p0.get('v') as Pohlad) : p0.get('p') === '1' ? 'povod' : p0.get('t') === '1' ? 'tabulka' : 'mesto';
-  if (pohlad === 'mesto') nacitaj3D().catch(() => (mod3dP = null));
+  const je3d = () => pohlad === 'mesto' || pohlad === 'mapa';
+  let posl3d: 'mesto' | 'mapa' = pohlad === 'mapa' ? 'mapa' : 'mesto'; // kam vedie „Späť do 3D“
+  if (je3d()) mod3d().catch(() => {});
   let sos = SOSOVKY[p0.get('l') ?? ''] ? (p0.get('l') as string) : '';
   let rozsah: 'okres' | 'kraj' = p0.get('r') === 'kraj' ? 'kraj' : 'okres', smer = p0.get('z') === 'vzostupne' ? -1 : 1;
   let vybranyK: string | null = null, vybranaObl: number | null = null, zmenene = new Set<string>();
-  let vyvoj = false, roky: string[] = [], rady: Awaited<ReturnType<typeof nacitajRady>> = [];
-  const prep = () => ($('s3-prepocet') as HTMLInputElement).checked;
+  let rady: Awaited<ReturnType<typeof nacitajRady>> = [], rokR: (typeof rady)[number] | null = null; // rokR = rad pri zapnutom vývoji v čase
+  let prepocet = true, rozbalene = false;
+  const prep = () => prepocet;
   const meno = (j: Jednotka) => (j.typ === 'okres' ? `okres ${j.n}` : j.n);
+  const rokTeraz = () => rokR?.roky[Number(rokEl.value)] ?? '';
   const kodJ = (j: Jednotka) => (j.typ === 'obec' ? D.OBCE[j.obce[0]].kod : `${j.typ}:${j.n}`);
   const slug = (j: Jednotka) => norm(meno(j)).replace(/[^a-z0-9]+/g, '-');
-  const porovnanieMozne = () => pohlad === 'mesto' || pohlad === 'tabulka';
+  const porovnanieMozne = () => je3d() || pohlad === 'tabulka';
 
   // ---------- anonymné počítadlo používania (functions/api/studio.ts): jeden súhrn za návštevu, bez cookies ----------
   const stopy = new Set<string>();
@@ -157,12 +155,12 @@ import '../styles/studio3d.css';
     if (B && porovnanieMozne()) p.set('s', kodJ(B));
     if (pohlad !== 'mesto') p.set('v', pohlad);
     if (sos) p.set('l', sos);
-    if (vyvoj) p.set('rok', roky[Number(($('s3-rok') as HTMLInputElement).value)] ?? '');
+    if (rokR) p.set('rok', rokTeraz());
     if (pohlad === 'rebricek' && rozsah === 'kraj' && A.typ === 'obec') p.set('r', 'kraj');
-    if (pohlad !== 'povod') { if (vybranyK) p.set('u', vybranyK); else if (vybranaObl != null && pohlad === 'mesto') p.set('obl', String(vybranaObl)); }
+    if (pohlad !== 'povod') { if (vybranyK) p.set('u', vybranyK); else if (vybranaObl != null && je3d()) p.set('obl', String(vybranaObl)); }
     if (vlozene) p.set('g', 'studio');
     history.replaceState(null, '', `${location.pathname}?${p}`);
-    const pr = { mesto: '', povod: ' – odkiaľ sú čísla', susedia: ' – susedia', rebricek: ' – rebríček', tabulka: ' – tabuľka' }[pohlad];
+    const pr = { mesto: '', mapa: ' – mapa', povod: ' – odkiaľ sú čísla', susedia: ' – susedia', rebricek: ' – rebríček', tabulka: ' – tabuľka' }[pohlad];
     document.title = `${meno(A)}${B && porovnanieMozne() ? ` vs ${meno(B)}` : pr} – Dátové štúdio – mestovcislach.sk`;
     $('s3-karta-nadpis').textContent = `${meno(A)}${pr} – Dátové štúdio`;
   }
@@ -175,76 +173,166 @@ import '../styles/studio3d.css';
     if (i < 0 && /^[a-z-]+$/.test(k)) i = D.OBCE.findIndex((o) => o.u.replace(/^https?:\/\/[^/]+/, '').replace(/\/$/, '') === `/${k}`);
     return i >= 0 ? { typ: 'obec', n: D.OBCE[i].n, obce: [i] } : null;
   }
-  const zrusVsetko = () => { mod?.zrus3D(); pmod?.zrusPovod(); smod?.zrusSusedov(); ov = null; };
+  const zrusIne = () => { pmod?.zrusPovod(); smod?.zrusSusedov(); $('s3-model').innerHTML = ''; };
 
+  // ---------- údaje pre 3D scénu ----------
+  const vsetkyPolia = () => new Map(D.OBLASTI.flatMap((o) => o.polia.map((p) => [p.k, p] as const)));
+  const vSosovke = (k: string) => !VYSLEDKY_STRAN.test(k) && (!sos || SOSOVKY[sos].k.includes(k));
+  const poliaOblasti = (o: number) => D.OBLASTI[o].polia.filter((p) => vSosovke(p.k));
+  const oblastUkaz = (k: string) => D.OBLASTI.findIndex((o) => o.polia.some((p) => p.k === k));
+  const miesta = new Map<string, Miesto>();
+  function miesto(j: Jednotka): Miesto {
+    const kl = `${kodJ(j)}|${prepocet}`; let m = miesta.get(kl);
+    if (!m) {
+      const h = new Map<string, number | null>(), p = new Map<string, number | null>(), s = stred(D, j);
+      const hod = (k: string) => { if (!h.has(k)) h.set(k, hodnotaMiesta(D, j, k, false)); return h.get(k)!; };
+      // nula je prázdny pruh aj vtedy, keď ju má väčšina obcí
+      const per = (k: string) => { if (!p.has(k)) p.set(k, hod(k) === 0 && jePocet(k) ? 0 : percentilMiesta(D, j, k, prepocet)); return p.get(k)!; };
+      m = { n: meno(j), cisteN: j.n, kod: kodJ(j), typ: j.typ, obce: j.obce, lat: s?.[0] ?? null, lon: s?.[1] ?? null, h: hod, p: per, t: (k) => zobrazHodnotu(D, k, hod(k), false) };
+      miesta.set(kl, m);
+    }
+    return m;
+  }
+  const nezaporne = new Map<string, boolean>();
+  const jePocet = (k: string) => { if (!nezaporne.has(k)) nezaporne.set(k, !D.OBCE.some((o) => (o.h[k] ?? 0) < 0)); return nezaporne.get(k)!; };
+  const hlavny = (o: number, M: Miesto) => { const z = poliaOblasti(o); return z.find((p) => p.k === HLAVNY[o] && M.h(p.k) != null)?.k ?? z.find((p) => M.h(p.k) != null)?.k ?? null; };
+  const stupnica = (v: (number | null)[]) => { const z = v.filter((x): x is number => x != null).sort((a, b) => a - b), q = (p: number) => z[Math.floor((z.length - 1) * p)] ?? 0; return { lo: q(0.02), hi: q(0.98), sikmy: q(0.98) - q(0.5) > 3 * (q(0.5) - q(0.02)) }; };
+  const med = (a: number[]) => { const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return !b.length ? null : b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+  const radHodnota = (r: (typeof rady)[number], j: { obce: number[] }, y: number) => med(j.obce.map((i) => r.h[i]?.[y]).filter((x): x is number => x != null));
+  const radC = new Map<string, RadObci>();
+  function radObci(k: string): RadObci {
+    if (rokR) { const r = rokR, y = Number(rokEl.value), st = radC.get('rok' + r.id) ?? { v: [], t: () => '', ...stupnica(r.h.flat()) }; radC.set('rok' + r.id, st); return { ...st, v: r.h.map((x) => x?.[y] ?? null), t: (i) => formatuj(r, r.h[i]?.[y]), miesto: (M) => `${formatuj(r, radHodnota(r, M, y))}` }; }
+    const kl = `${k}|${prepocet}`; let x = radC.get(kl);
+    if (!x) { const v = D.OBCE.map((o, i) => hodnotaMiesta(D, { typ: 'obec', n: o.n, obce: [i] }, k, prepocet)); x = { v, ...stupnica(v), t: (i) => zobrazHodnotu(D, k, D.OBCE[i].h[k] ?? null, false) }; radC.set(kl, x); }
+    return x;
+  }
+  /** Oblasť a číslo, ktoré sú práve na očiach (bez výberu hlavné číslo prvej oblasti). */
+  function akt(): { o: number; k: string } {
+    const M = miesto(A); if (vybranyK && vSosovke(vybranyK)) return { o: oblastUkaz(vybranyK), k: vybranyK };
+    const o = vybranaObl ?? D.OBLASTI.findIndex((_, i) => hlavny(i, M)); return { o, k: hlavny(o, M) ?? poliaOblasti(o)[0]?.k ?? 'obyv' };
+  }
+  const stav = (): Stav => { const { o, k } = akt(); return { A: miesto(A), B: B ? miesto(B) : null, o, k, sos: sos ? new Set(SOSOVKY[sos].k) : null, rad: radObci(k) }; };
+
+  async function zobraz3D(co: Zmena | 'pohlad') {
+    const st = stav(), m = pohlad as 'mesto' | 'mapa', detail = !!vybranyK || vybranaObl != null;
+    if (!svetP) {
+      svetP = mod3d().then((x) => x.vytvorSvet($('ds-javisko'), D, st, {
+        priObci: (i) => { nastavMiesto({ typ: 'obec', n: D.OBCE[i].n, obce: [i] }); stopa('akcia:skok'); kresli(); },
+        priOblasti: (o) => vyberOblast(o), priCisle: (k) => vyberCislo(k), legenda: (t) => { $('ds-legenda').textContent = t; $('ds-legenda').dataset.v = pohlad; }, hlavny,
+        bez3d: () => { $('ds-karta').classList.add('ds-bez3d'); if (pohlad === 'mesto') { nastavPohlad('mapa'); hlavicka(); adresa(); } },
+      }, m, detail));
+      svetP.catch(() => (svetP = null)); svet = await svetP; $('ds-nacitava').hidden = true;
+      if (import.meta.env.DEV || location.hostname === 'localhost') (window as unknown as { __svet: unknown }).__svet = svet; // skúšky v prehliadači
+      return;
+    }
+    svet = await svetP; svet.pauza(false);
+    if (co === 'pohlad') { svet.nastav(st, 'cislo'); svet.mod(m, detail); } else svet.nastav(st, co);
+  }
+
+  // ---------- hlavička, rad oblastí a panel s číslami ----------
+  function hlavicka() {
+    const o = D.OBCE[A.obce[0]];
+    $('ds-nazov').textContent = meno(A); $('ds-nazov').setAttribute('translate', 'no');
+    $('ds-pod').innerHTML = `${A.typ === 'obec' ? `okres ${esc(o.okres)}, ${esc(o.kraj)}` : `${A.obce.length} obcí, ${A.typ === 'okres' ? esc(o.kraj) + ', ' : ''}stredné hodnoty obcí`}${B ? `<br>v porovnaní s: <em translate="no">${esc(meno(B))}</em>` : ''}`;
+    $('ds-porovnaj').textContent = B ? 'Zrušiť porovnanie' : 'Porovnať';
+    document.querySelectorAll<HTMLButtonElement>('.ds-prep [data-v], .ds-dalej [data-v]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === pohlad)));
+    const a = akt(), M = miesto(A), box = $('ds-oblasti');
+    box.innerHTML = D.OBLASTI.map((_, i) => (hlavny(i, M) ? `<button type="button" data-o="${i}" aria-pressed="${i === a.o}" style="--c:${FARBY[i]}">${KRATKO[i]}</button>` : '')).join('');
+    const z = box.querySelector<HTMLElement>('[aria-pressed="true"]'), l = box.parentElement!; if (z && l.scrollWidth > l.clientWidth) l.scrollTo({ left: !z.previousElementSibling ? 0 : z.offsetLeft - l.clientWidth / 2 + z.offsetWidth / 2, behavior: 'smooth' });
+  }
+  const vekText = (p: Pole) => (vekUdaja(p.z).c === 'stare' ? ` (${vekUdaja(p.z).text})` : '');
+  function panel() {
+    const P = $('ds-panel'), { o, k } = akt(), M = miesto(A), N = B ? miesto(B) : null, p = vsetkyPolia().get(k)!, h = M.h(k), pc = M.p(k), slovo = SLOVO[A.typ];
+    P.style.setProperty('--o', FARBY[o]);
+    const zoz = P.querySelector('.ds-zoz'), st = P.dataset.o === String(o) ? (zoz?.scrollTop ?? 0) : 0; P.dataset.o = String(o);
+    const rok = rokR ? rokTeraz() : '', y = Number(rokEl.value), hodn = rokR ? formatuj(rokR, radHodnota(rokR, A, y)) : M.t(k), hodn2 = N ? (rokR ? formatuj(rokR, radHodnota(rokR, B!, y)) : N.t(k)) : '';
+    const r = rebricek(D, A, k, prepocet), nuly = h === 0 && jePocet(k);
+    const nulovych = () => { const js = jednotky(D, A.typ).map((j) => hodnotaMiesta(D, j, k, false)).filter((x) => x != null); return Math.max(1, Math.round((100 * js.filter((x) => x === 0).length) / js.length)); };
+    const veta = rok ? `Hodnota v roku ${rok}.` : h == null || pc == null ? 'Za toto miesto údaj nemáme.' : nuly ? `Nulu má ${nulovych()} % ${slovo} Slovenska.` : pc >= 100 ? 'Patrí medzi najvyššie hodnoty na Slovensku.' : pc <= 0 ? 'Patrí medzi najnižšie hodnoty na Slovensku.' : `Vyššie číslo ako ${pc} % ${slovo} Slovenska${naObyvatela(k, prepocet) ? ' (prepočítané na obyvateľa)' : ''}.`;
+    const pozn = A.typ === 'obec' ? D.OBCE[A.obce[0]].pozn?.[k] : undefined, ma = poliaOblasti(o).filter((x) => M.h(x.k) != null || N?.h(x.k) != null);
+    P.innerHTML = `<div class="ds-phl"><h3>${esc(p.n)}</h3><p class="ds-vel">${esc(hodn)}</p>${N ? `<p class="ds-dru"><span translate="no">${esc(N.n)}</span>: ${esc(hodn2)}</p>` : ''}
+        <p>${veta}${r && !rok ? ` ${esc(r.vSkupine[0].toUpperCase() + r.vSkupine.slice(1))} ${r.poradie}. najvyššia hodnota z ${r.pocet}.` : ''}${pozn ? ` ${esc(pozn)}` : ''}</p>
+        <p class="ds-zdr">Zdroj: ${esc(p.z ?? '')}${vekText(p)}${A.typ === 'obec' ? '' : ', stredná hodnota obcí'}</p>
+        <div class="ds-cin"><button type="button" data-c="ai">Vysvetliť</button>${RADY.includes(k) ? `<button type="button" data-c="rok" aria-pressed="${!!rok}">Vývoj v čase</button>` : ''}<button type="button" data-c="poradie" aria-expanded="${rozbalene}">Poradie</button><button type="button" data-nahlas="${esc(k)}">Nesedí?</button></div>
+        <div class="ds-ai" id="ds-ai" hidden></div>
+        ${rozbalene && r ? `<ol class="ds-por">${r.okolie.map((x) => `<li class="${x.ja ? 'ja' : ''}"><span>${x.poradie}.</span>${x.ja ? `<b translate="no">${esc(x.n)}</b>` : `<button type="button" data-skoc="${esc(x.kod)}" translate="no">${esc(x.n)}</button>`}<span>${esc(x.v)}</span></li>`).join('')}</ol><p class="ds-zdr">${naObyvatela(k, prepocet) ? 'Na 1 000 obyvateľov. ' : ''}<button type="button" data-c="rebricek">Celý rebríček</button></p>` : ''}
+      </div>
+      <div class="ds-zoz">${ma.map((x) => { const q = M.p(x.k), q2 = N?.p(x.k); return `<button type="button" data-k="${esc(x.k)}" aria-pressed="${x.k === k}"><span class="n">${esc(x.n)}${zmenene.has(x.k) ? ' <small>zmena</small>' : ''}</span><span class="v">${esc(M.t(x.k))}</span>${N ? `<span class="v2">${esc(N.t(x.k))}</span>` : ''}<span class="os"><i style="width:${q ?? 0}%"></i>${q2 != null ? `<u style="left:${q2}%"></u>` : ''}</span></button>`; }).join('') || '<p class="ds-zdr">Za túto oblasť nemáme údaje.</p>'}
+        <label class="ds-prepocet"><input type="checkbox" id="s3-prepocet"${prepocet ? ' checked' : ''} /> Počty porovnávať na 1 000 obyvateľov</label></div>`;
+    P.querySelector('.ds-zoz')!.scrollTop = st;
+  }
+  const obnov3D = (co: Zmena) => { hlavicka(); panel(); adresa(); if (je3d()) zobraz3D(co); };
+  function vyberCislo(k: string) { if (rokR && rokR.id !== k) vypniVyvoj(); const o0 = akt().o; vybranyK = k; vybranaObl = null; stopa(`ukaz:${k}`); obnov3D(akt().o === o0 ? 'cislo' : 'oblast'); }
+  function vyberOblast(o: number) { if (rokR) vypniVyvoj(); vybranyK = null; vybranaObl = o; obnov3D('oblast'); }
+  function nastavMiesto(j: Jednotka) { A = j; if (B && (B.typ !== A.typ || kodJ(B) === kodJ(A))) B = null; }
+  $('ds-oblasti').addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-o]'); if (b) vyberOblast(Number(b.dataset.o)); });
+  $('ds-panel').addEventListener('change', (e) => { const t = e.target as HTMLInputElement; if (t.id === 's3-prepocet') { prepocet = t.checked; kresli(); } });
+  $('ds-panel').addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>('button'); if (!t) return;
+    if (t.dataset.k) vyberCislo(t.dataset.k);
+    else if (t.dataset.nahlas) otvorNahlasenie(t.dataset.nahlas);
+    else if (t.dataset.skoc) { const j = zKodu(t.dataset.skoc); if (j) { vybranyK = akt().k; nastavMiesto(j); stopa('akcia:skok'); kresli(); } }
+    else if (t.dataset.c === 'poradie') { rozbalene = !rozbalene; panel(); $('ds-panel').querySelector<HTMLElement>('[data-c="poradie"]')?.focus(); }
+    else if (t.dataset.c === 'rebricek') { vybranyK = akt().k; nastavPohlad('rebricek'); kresli(); }
+    else if (t.dataset.c === 'rok') { if (rokR) { vypniVyvoj(); obnov3D('cislo'); } else zapniVyvoj(akt().k); }
+    else if (t.dataset.c === 'ai') ukazAI();
+  });
+  async function ukazAI() {
+    const k = akt().k, kod = kodJ(A), box = $('ds-ai'), x = model(D, A, prepocet, null).u.find((u) => u.k === k); if (!x) return;
+    box.hidden = false; box.textContent = 'Asistent píše vysvetlenie…';
+    let t = ''; try { t = await vysvetli(x); } catch (e) { t = (e as Error).message; }
+    const b = document.getElementById('ds-ai'); if (b && akt().k === k && kodJ(A) === kod) { b.hidden = false; b.textContent = t; const m = document.createElement('small'); m.textContent = 'Napísala umelá inteligencia, overte si to v zdroji.'; b.append(m); }
+  }
+
+  let kreslene = '';
   async function kresli() {
-    const el = $('s3-model');
+    const el = $('s3-model'), pred = kreslene; kreslene = `${pohlad}|${sos}`;
     try {
-      ukazPodobne(); ukazOkolie(); ukazZmeny();
-      ($('s3-q') as HTMLInputElement).placeholder = `${meno(A)} – vybrať iné miesto`;
-      const q2 = $('s3-q2') as HTMLInputElement;
-      q2.disabled = !porovnanieMozne(); $('s3-zrus2').hidden = !B || !porovnanieMozne();
-      q2.placeholder = !porovnanieMozne() ? 'Porovnanie je v 3D meste a v tabuľke' : B ? `vs ${meno(B)}` : 'Porovnať s…';
-      const pr = prep();
+      ukazPodobne(); ukazOkolie(); ukazZmeny(); hlavicka();
+      $('ds-karta').hidden = !je3d(); $('ds-iny').hidden = je3d(); $('ds-spat').hidden = false;
+      zrusIne();
+      if (je3d()) { panel(); adresa(); await zobraz3D(pred && pred.split('|')[0] !== pohlad ? 'pohlad' : 'miesto'); return; }
+      svet?.pauza(true);
+      const pr = prep(); $('ds-iny-nazov').textContent = `${{ povod: 'Odkiaľ sú čísla', susedia: 'Susedia', rebricek: 'Rebríček', tabulka: 'Všetky čísla' }[pohlad as 'povod']}: ${meno(A)}`;
       if (pohlad === 'povod') {
-        // „Odkiaľ sú čísla“: vrstvy obec → oblasti → ukazovatele → zdroje (len pre jedno miesto)
-        zrusVsetko();
         pmod ??= await import('../scripts/studio-povod');
         const m = model(D, A, pr, null);
         pmod.zobrazPovod(el, { nazov: m.nazov, podnazov: m.podnazov + (sos ? ` · ${SOSOVKY[sos].n.toLowerCase()}` : ''), oblasti: m.oblasti, u: sosovka(m.u, sos) });
       } else if (pohlad === 'susedia') {
-        zrusVsetko();
         smod ??= await import('../scripts/studio-susedia');
         kresliSusedov(el);
-      } else if (pohlad === 'rebricek') {
-        zrusVsetko();
-        kresliRebricek(el);
-      } else {
-        const m = model(D, A, pr, B);
-        if (vyvoj) { const rok = roky[Number(($('s3-rok') as HTMLInputElement).value)]; m.u = ukazovateleRok(D, rady, A, rok, B); m.podnazov = `${m.podnazov} · rok ${rok}`; }
-        m.u = sosovka(m.u, sos);
-        if (sos) m.podnazov += ` · ${SOSOVKY[sos].n.toLowerCase()}`;
-        if (pohlad === 'tabulka') { zrusVsetko(); el.innerHTML = tabulkaHtml(m); oznacRiadok(); }
-        else {
-          pmod?.zrusPovod(); smod?.zrusSusedov();
-          mod ??= await nacitaj3D();
-          m.rezim = rezim;
-          m.odkaz = location.origin + location.pathname + location.search;
-          ov = mod.zobraz3D(el, m, { vysvetli, priVybere, rebricek: vyvoj ? undefined : rebricekHtml, zmenene, kvet: true });
-          if (vybranyK || vybranaObl != null) ov.vyber(vybranyK, vybranaObl);
-        }
+      } else if (pohlad === 'rebricek') kresliRebricek(el);
+      else {
+        const m = model(D, A, pr, B); m.u = sosovka(m.u, sos); if (sos) m.podnazov += ` · ${SOSOVKY[sos].n.toLowerCase()}`;
+        el.innerHTML = tabulkaHtml(m); oznacRiadok();
       }
       adresa();
     } catch (e) {
-      el.innerHTML = `<p class="pozn">Model sa nepodarilo zobraziť (${esc(String((e as Error)?.message ?? e).slice(0, 120))}). Skúste obnoviť stránku.</p>`;
+      const t = `Pohľad sa nepodarilo zobraziť (${String((e as Error)?.message ?? e).slice(0, 120)}). Skúste obnoviť stránku.`;
+      if (je3d()) { $('ds-nacitava').hidden = false; $('ds-nacitava').textContent = t; } else el.innerHTML = `<p class="pozn">${esc(t)}</p>`;
     }
   }
-
-  // vybraná veža / štvrť → adresa (odkaz na konkrétnu vežu)
-  function priVybere(k: string | null, o: number | null) { vybranyK = k; vybranaObl = o; if (k) stopa(`ukaz:${k}`); adresa(); }
 
   // ---------- pohľady ----------
   function nastavPohlad(v: Pohlad) {
     if (v === pohlad) return;
-    pohlad = v; stopa(`pohlad:${v}`);
-    document.querySelectorAll<HTMLButtonElement>('.s3-pohlady [data-v]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
-    if (vyvoj && !porovnanieMozne()) vypniVyvoj();
-    ($('s3-vyvoj') as HTMLButtonElement).disabled = !porovnanieMozne();
-    ($('s3-obrazok') as HTMLButtonElement).disabled = v !== 'mesto';
+    if (rokR && v !== 'mapa') vypniVyvoj();
+    pohlad = v; stopa(`pohlad:${v}`); if (v === 'mesto' || v === 'mapa') posl3d = v;
   }
-  document.querySelectorAll<HTMLButtonElement>('.s3-pohlady [data-v]').forEach((b) => b.addEventListener('click', () => { nastavPohlad(b.dataset.v as Pohlad); kresli(); }));
+  const naPohlad = (e: Event) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-v]'); if (!b || b.dataset.v === pohlad) return; nastavPohlad(b.dataset.v as Pohlad); kresli(); if (!je3d()) $('studio').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  document.querySelector('.ds-prep')!.addEventListener('click', naPohlad); $('ds-dalej').addEventListener('click', naPohlad);
+  $('ds-spat').addEventListener('click', () => { nastavPohlad(posl3d); kresli(); });
+  $('ds-celok').addEventListener('click', () => svet?.celok());
 
   // ---------- pre koho (šošovky) ----------
   function nastavSosovku(l: string) {
     sos = l; if (l) stopa(`sosovka:${l}`);
-    document.querySelectorAll<HTMLButtonElement>('.s3-sosovky [data-l]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
-    $('s3-sos-opis').textContent = l ? SOSOVKY[l].opis : '';
+    ($('ds-prekoho') as HTMLSelectElement).value = l;
     if (vybranyK && l && !SOSOVKY[l].k.includes(vybranyK)) vybranyK = null;
-    vybranaObl = null;
+    if (vybranaObl != null && !hlavny(vybranaObl, miesto(A))) vybranaObl = null;
   }
-  document.querySelectorAll<HTMLButtonElement>('.s3-sosovky [data-l]').forEach((b) => b.addEventListener('click', () => { nastavSosovku(b.dataset.l ?? ''); kresli(); }));
-  // menu „Viac“ (prepočet, zdieľanie) sa zavrie kliknutím mimo neho
-  document.addEventListener('click', (e) => { const d = document.querySelector<HTMLDetailsElement>('.s3-viac'); if (d?.open && !d.contains(e.target as Node)) d.open = false; });
+  $('ds-prekoho').addEventListener('change', (e) => { if (rokR) vypniVyvoj(); nastavSosovku((e.target as HTMLSelectElement).value); kresli(); });
+  document.addEventListener('click', (e) => { const d = $('ds-zdielat') as HTMLDetailsElement; if (d.open && (!d.contains(e.target as Node) || (e.target as HTMLElement).closest('#s3-vlozit, #s3-csv, #s3-tlac, #s3-obrazok'))) d.open = false; });
 
   // ukazovatele pre Susedov a Rebríček (podľa šošovky), predvolený = vybraná veža, inak prvý v šošovke / počet obyvateľov
   function ukazovatelePohladu() {
@@ -277,7 +365,7 @@ import '../styles/studio3d.css';
       }),
     }, {
       otvor: (kod) => { const j = zKodu(kod); if (j) { A = j; B = null; stopa('akcia:sused'); kresli(); } },
-      porovnaj: (kod) => { const j = zKodu(kod); if (j) { B = j; stopa('akcia:porovnanie'); nastavPohlad('mesto'); kresli(); } },
+      porovnaj: (kod) => { const j = zKodu(kod); if (j) { B = j; stopa('akcia:porovnanie'); nastavPohlad(posl3d); kresli(); } },
     });
   }
 
@@ -319,16 +407,16 @@ import '../styles/studio3d.css';
   $('s3-podobne').addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-kod]'); if (!b) return;
     B = zKodu(b.dataset.kod!); stopa('akcia:podobne');
-    if (!porovnanieMozne()) nastavPohlad('mesto');
+    if (!porovnanieMozne()) nastavPohlad(posl3d);
     kresli();
-    $('s3-model').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    $('studio').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   // ---------- oproti okoliu (na mobile zbalené) ----------
   if (matchMedia('(max-width: 600px)').matches) $('s3-okolie').removeAttribute('open');
   function ukazOkolie() {
     const box = $('s3-okolie');
-    if (!porovnanieMozne() || vyvoj) { box.hidden = true; return; }
+    if (!porovnanieMozne() || rokR) { box.hidden = true; return; }
     const o = oprotiOkoliu(D, A, prep(), sosovka(model(D, A, prep(), null).u, sos));
     if (!o.nad.length && !o.pod.length) { box.hidden = true; return; }
     const stlpec = (t: string, zoz: typeof o.nad) => zoz.length ? `<div><h3>${t}</h3><ul>${zoz.map((r) => `<li><button type="button" data-k="${esc(r.x.k)}"><span class="n">${esc(r.x.n)}</span><span class="v">${esc(r.x.v)} <small>vs ${esc(r.vRef)}</small></span></button></li>`).join('')}</ul></div>` : '';
@@ -339,7 +427,7 @@ import '../styles/studio3d.css';
     const b = (e.target as HTMLElement).closest<HTMLElement>('button[data-k]'); if (!b) return;
     vybranyK = b.dataset.k!; stopa('akcia:okolie');
     if (pohlad === 'tabulka') { oznacRiadok(true); adresa(); return; }
-    ov?.vyber(vybranyK); $('s3-model').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    vyberCislo(vybranyK); $('studio').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   // ---------- zmeny od poslednej návštevy (len v tomto prehliadači) ----------
@@ -368,7 +456,7 @@ import '../styles/studio3d.css';
       zmenene = new Set(z.map(([k]) => k));
       const pole = new Map(D.OBLASTI.flatMap((o) => o.polia.map((p) => [p.k, p] as const)));
       const f = (k: string, v: number | null) => zobrazHodnotu(D, k, v, false);
-      box.innerHTML = z.length ? `<b>Od vašej návštevy ${esc(datum(od))} sa zmenilo ${z.length} ${z.length === 1 ? 'číslo' : z.length < 5 ? 'čísla' : 'čísel'}</b><ul>${z.slice(0, 8).map(([k, a, b]) => `<li><button type="button" data-k="${esc(k)}">${esc(pole.get(k)?.n ?? k)}</button> <span>${esc(f(k, a))} → <b>${esc(f(k, b))}</b></span></li>`).join('')}</ul>${z.length > 8 ? `<small>… a ďalšie (v zozname veží sú označené „zmena“)</small>` : ''}<button type="button" class="s3-zrus" data-zavriet aria-label="Skryť">✕</button>` : '';
+      box.innerHTML = z.length ? `<b>Od vašej návštevy ${esc(datum(od))} sa zmenilo ${z.length} ${z.length === 1 ? 'číslo' : z.length < 5 ? 'čísla' : 'čísel'}</b><ul>${z.slice(0, 8).map(([k, a, b]) => `<li><button type="button" data-k="${esc(k)}">${esc(pole.get(k)?.n ?? k)}</button> <span>${esc(f(k, a))} → <b>${esc(f(k, b))}</b></span></li>`).join('')}</ul>${z.length > 8 ? `<small>… a ďalšie (v zozname sú označené „zmena“)</small>` : ''}<button type="button" class="s3-zrus" data-zavriet aria-label="Skryť">✕</button>` : '';
       box.hidden = !z.length;
     }
   }
@@ -377,25 +465,11 @@ import '../styles/studio3d.css';
     if (t.closest('[data-zavriet]')) { $('s3-zmeny').hidden = true; return; }
     const b = t.closest<HTMLElement>('button[data-k]'); if (!b) return;
     vybranyK = b.dataset.k!; stopa('akcia:zmena');
-    if (pohlad === 'mesto' && ov) ov.vyber(vybranyK); else { if (!porovnanieMozne()) nastavPohlad('mesto'); kresli(); }
+    if (je3d()) vyberCislo(vybranyK); else { if (!porovnanieMozne()) nastavPohlad(posl3d); kresli(); }
   });
 
-  // ---------- poradie v okrese pre vybranú vežu + nahlásenie chyby ----------
-  function rebricekHtml(x: Ukaz3D): string {
-    const r = rebricek(D, A, x.k, prep());
-    const nahlas = `<button type="button" class="s3-nahlas" data-nahlas="${esc(x.k)}">Tento údaj nesedí?</button>`;
-    if (!r) return nahlas;
-    return `<b>Poradie ${esc(r.vSkupine)}</b><p>${r.poradie}. z ${r.pocet} ${SLOVO[A.typ]}${r.pocet < r.vsetkych ? ' s údajom' : ''} · 1. = najvyššia hodnota</p><ol>${r.okolie.map((o) => `<li class="${o.ja ? 'ja' : ''}"><span class="po">${o.poradie}.</span>${o.ja ? `<span translate="no">${esc(o.n)}</span>` : `<button type="button" data-skoc="${esc(o.kod)}" data-k="${esc(x.k)}" translate="no" title="Otvoriť ${esc(o.n)} na tomto ukazovateli">${esc(o.n)}</button>`}<span class="hv">${esc(o.v)}</span></li>`).join('')}</ol>${nahlas}`;
-  }
-  $('s3-model').addEventListener('click', (e) => {
-    const t = e.target as HTMLElement;
-    const n = t.closest<HTMLElement>('[data-nahlas]');
-    if (n) { otvorNahlasenie(n.dataset.nahlas!); return; }
-    const b = t.closest<HTMLElement>('[data-skoc]'); if (!b) return;
-    const j = zKodu(b.dataset.skoc!); if (!j) return;
-    A = j; vybranyK = b.dataset.k ?? null; if (B && (B.typ !== A.typ || kodJ(B) === kodJ(A))) B = null;
-    stopa('akcia:skok'); kresli();
-  });
+  // ---------- nahlásenie chyby ----------
+  $('s3-model').addEventListener('click', (e) => { const n = (e.target as HTMLElement).closest<HTMLElement>('[data-nahlas]'); if (n) otvorNahlasenie(n.dataset.nahlas!); });
   let nahlasK = '';
   function otvorNahlasenie(k: string) {
     nahlasK = k;
@@ -420,15 +494,15 @@ import '../styles/studio3d.css';
 
   // ---------- textový režim ----------
   function tabulkaHtml(m: ReturnType<typeof model>): string {
-    const slovo = SLOVO[A.typ], bezVyvoja = !vyvoj;
+    const slovo = SLOVO[A.typ];
     const sk = m.oblasti.map((n, oi) => ({ n, oi, zoz: m.u.filter((x) => x.obl === oi) })).filter((g) => g.zoz.length);
-    const stlpcov = 4 + (B ? 1 : 0) + (bezVyvoja ? 1 : 0);
+    const stlpcov = 4 + (B ? 1 : 0) + 1;
     const FARBY = ['#ff8a5c', '#c9a0ff', '#ffd166', '#6ee7a8', '#5cb8ff', '#ff7eb6', '#9be15d', '#7dd3fc', '#f5c26b', '#b8c2d2', '#4dd4c6'];
     return `<div class="s3-tab-obal"><table class="s3-tab"><caption>${esc(m.nazov)}${B ? ` vs ${esc(meno(B))}` : ''} · ${esc(m.podnazov)} · ${m.u.length} ukazovateľov. Poradie = koľko % ${slovo} má nižšiu hodnotu.</caption>
-      <thead><tr><th scope="col">Ukazovateľ</th><th scope="col" translate="no">${esc(m.nazov)}</th>${B ? `<th scope="col" translate="no">${esc(meno(B))}</th>` : ''}<th scope="col">Vyššie ako</th>${bezVyvoja ? `<th scope="col">Poradie ${esc(nadradeny(D, A).vSkupine)}</th>` : ''}<th scope="col">Zdroj</th></tr></thead>
+      <thead><tr><th scope="col">Ukazovateľ</th><th scope="col" translate="no">${esc(m.nazov)}</th>${B ? `<th scope="col" translate="no">${esc(meno(B))}</th>` : ''}<th scope="col">Vyššie ako</th><th scope="col">Poradie ${esc(nadradeny(D, A).vSkupine)}</th><th scope="col">Zdroj</th></tr></thead>
       ${sk.map((g) => `<tbody><tr><th scope="rowgroup" colspan="${stlpcov}" style="--f:${FARBY[g.oi % FARBY.length]}">${esc(g.n)}</th></tr>${g.zoz.map((x) => {
-        const rb = bezVyvoja ? rebricek(D, A, x.k, prep()) : null;
-        return `<tr data-k="${esc(x.k)}"${zmenene.has(x.k) ? ' class="zmena"' : ''}><th scope="row">${esc(x.n)}${zmenene.has(x.k) ? ' <small class="s3-zm">zmena</small>' : ''}${x.k === 'z93' && x.pozn ? `<small class="s3-pozn">${esc(x.pozn)}</small>` : ''}</th><td class="c">${esc(x.v)}</td>${B ? `<td class="c">${esc(x.v2 ?? '–')}</td>` : ''}<td class="c">${x.p} %${B && x.p2 != null ? ` / ${x.p2} %` : ''}</td>${bezVyvoja ? `<td class="c">${rb ? `${rb.poradie}. z ${rb.pocet}` : '–'}</td>` : ''}<td class="z">${esc(x.z ?? '')} <button type="button" class="s3-nahlas" data-nahlas="${esc(x.k)}" aria-label="Nahlásiť chybu: ${esc(x.n)}">nesedí?</button></td></tr>`;
+        const rb = rebricek(D, A, x.k, prep());
+        return `<tr data-k="${esc(x.k)}"${zmenene.has(x.k) ? ' class="zmena"' : ''}><th scope="row">${esc(x.n)}${zmenene.has(x.k) ? ' <small class="s3-zm">zmena</small>' : ''}${x.k === 'z93' && x.pozn ? `<small class="s3-pozn">${esc(x.pozn)}</small>` : ''}</th><td class="c">${esc(x.v)}</td>${B ? `<td class="c">${esc(x.v2 ?? '–')}</td>` : ''}<td class="c">${x.p} %${B && x.p2 != null ? ` / ${x.p2} %` : ''}</td><td class="c">${rb ? `${rb.poradie}. z ${rb.pocet}` : '–'}</td><td class="z">${esc(x.z ?? '')} <button type="button" class="s3-nahlas" data-nahlas="${esc(x.k)}" aria-label="Nahlásiť chybu: ${esc(x.n)}">nesedí?</button></td></tr>`;
       }).join('')}</tbody>`).join('')}</table></div>`;
   }
   function oznacRiadok(posun = false) {
@@ -441,34 +515,38 @@ import '../styles/studio3d.css';
   // ---------- vyhľadávanie: obce, okresy, kraje ----------
   type Polozka = { j: Jednotka; n: string; s: string; key: string; vaha: number };
   let POLOZKY: Polozka[] = [];
-  function zriadHladanie(pole: 'a' | 'b') {
-    const q = document.querySelector<HTMLInputElement>(`[data-pole="${pole}"] input`)!, ul = $(`s3-navrhy-${pole}`);
-    let vysl: Polozka[] = [], kurzor = 0;
-    const zatvor = () => { ul.hidden = true; q.setAttribute('aria-expanded', 'false'); };
-    const ukaz = () => {
-      const t = norm(q.value.trim()); if (!t) { zatvor(); return; }
-      vysl = POLOZKY.filter((p) => p.key.includes(t)).sort((a, b) => (a.key.startsWith(t) ? 0 : 1) - (b.key.startsWith(t) ? 0 : 1) || b.vaha - a.vaha).slice(0, 8);
-      kurzor = 0;
-      ul.innerHTML = vysl.length ? vysl.map((p, i) => `<li role="option" data-i="${i}" aria-selected="${i === 0}"><b translate="no">${esc(p.n)}</b><span translate="no">${esc(p.s)}</span></li>`).join('') : '<li class="s3-nic">Nič sme nenašli</li>';
-      ul.hidden = false; q.setAttribute('aria-expanded', 'true');
-    };
-    const vyber = (p: Polozka) => {
-      q.value = ''; zatvor();
-      if (pole === 'a') { A = p.j; stopa(`typ:${p.j.typ}`); } else { B = p.j; stopa('akcia:porovnanie'); }
-      if (B && B.typ !== A.typ) B = null; // porovnáva sa len rovnaký typ (obec s obcou…)
-      kresli();
-    };
-    q.addEventListener('input', ukaz);
-    q.addEventListener('keydown', (e) => {
-      if (ul.hidden || !vysl.length) return;
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); kurzor = (kurzor + (e.key === 'ArrowDown' ? 1 : vysl.length - 1)) % vysl.length; ul.querySelectorAll('li').forEach((li, j) => li.setAttribute('aria-selected', String(j === kurzor))); }
-      else if (e.key === 'Enter') { e.preventDefault(); vyber(vysl[kurzor]); }
-      else if (e.key === 'Escape') zatvor();
-    });
-    ul.addEventListener('mousedown', (e) => { const li = (e.target as HTMLElement).closest<HTMLElement>('li[data-i]'); if (li) { e.preventDefault(); vyber(vysl[Number(li.dataset.i)]); } });
-    q.addEventListener('blur', () => setTimeout(zatvor, 150));
+  let ciel: 'a' | 'b' = 'a';
+  const q = $('s3-q') as HTMLInputElement, ul = $('s3-navrhy');
+  let vysl: Polozka[] = [], kurzor = 0;
+  const zatvorHladanie = () => { $('ds-hladaj').hidden = true; q.setAttribute('aria-expanded', 'false'); $('ds-zmen').setAttribute('aria-expanded', 'false'); $('ds-porovnaj').setAttribute('aria-expanded', 'false'); };
+  function otvorHladanie(c: 'a' | 'b') {
+    ciel = c; $('ds-hladaj').hidden = false; $(c === 'a' ? 'ds-zmen' : 'ds-porovnaj').setAttribute('aria-expanded', 'true'); q.setAttribute('aria-expanded', 'true');
+    $('ds-qn').textContent = c === 'a' ? 'Ktoré miesto chcete vidieť?' : `S čím porovnať ${meno(A)}?`; q.placeholder = c === 'a' || A.typ === 'obec' ? 'Obec, okres alebo kraj' : A.typ === 'okres' ? 'Iný okres' : 'Iný kraj'; q.value = ''; navrhni(); q.focus({ preventScroll: true });
   }
-  $('s3-zrus2').addEventListener('click', () => { B = null; kresli(); });
+  const RYCHLE = ['Bratislava', 'Košice', 'Prešov', 'Žilina', 'Nitra', 'Banská Bystrica', 'Trnava', 'Trenčín'];
+  function navrhni() {
+    const t = norm(q.value.trim()), hod = (p: Polozka) => (ciel === 'a' || p.j.typ === A.typ) && kodJ(p.j) !== kodJ(A); // porovnáva sa len rovnaký typ (obec s obcou…)
+    if (t) vysl = POLOZKY.filter((p) => p.key.includes(t) && hod(p)).sort((a, b) => (a.key.startsWith(t) ? 0 : 1) - (b.key.startsWith(t) ? 0 : 1) || b.vaha - a.vaha).slice(0, 8);
+    else if (ciel === 'b' && A.typ !== 'obec') vysl = POLOZKY.filter(hod).slice(0, 7);
+    else vysl = RYCHLE.map((n) => POLOZKY.find((p) => p.j.typ === 'obec' && p.n === n)).filter((p): p is Polozka => !!p && hod(p)).slice(0, 7);
+    kurzor = 0;
+    ul.innerHTML = vysl.map((p, i) => `<li role="option" data-i="${i}" aria-selected="${i === 0}"><b translate="no">${esc(p.n)}</b><span translate="no">${esc(p.s)}</span></li>`).join('') || '<li class="nic">Také miesto nepoznáme, skúste časť názvu.</li>';
+  }
+  function vyberMiesto(p: Polozka) {
+    zatvorHladanie(); if (rokR) vypniVyvoj();
+    if (ciel === 'a') { nastavMiesto(p.j); stopa(`typ:${p.j.typ}`); } else { B = p.j; stopa('akcia:porovnanie'); }
+    kresli();
+  }
+  q.addEventListener('input', navrhni);
+  q.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (!vysl.length) return; e.preventDefault(); kurzor = (kurzor + (e.key === 'ArrowDown' ? 1 : vysl.length - 1)) % vysl.length; ul.querySelectorAll('li').forEach((li, j) => { li.setAttribute('aria-selected', String(j === kurzor)); if (j === kurzor) li.scrollIntoView({ block: 'nearest' }); }); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (vysl[kurzor]) vyberMiesto(vysl[kurzor]); }
+    else if (e.key === 'Escape') { zatvorHladanie(); $(ciel === 'a' ? 'ds-zmen' : 'ds-porovnaj').focus(); }
+  });
+  ul.addEventListener('click', (e) => { const li = (e.target as HTMLElement).closest<HTMLElement>('li[data-i]'); if (li) vyberMiesto(vysl[Number(li.dataset.i)]); });
+  $('ds-zmen').addEventListener('click', () => ($('ds-hladaj').hidden || ciel !== 'a' ? otvorHladanie('a') : zatvorHladanie()));
+  $('ds-porovnaj').addEventListener('click', () => { if (B) { B = null; zatvorHladanie(); kresli(); } else if ($('ds-hladaj').hidden || ciel !== 'b') otvorHladanie('b'); else zatvorHladanie(); });
+  document.addEventListener('pointerdown', (e) => { if (!$('ds-hladaj').hidden && !(e.target as HTMLElement).closest('#ds-hladaj, #ds-zmen, #ds-porovnaj')) zatvorHladanie(); });
 
   // ---------- zdieľanie a sťahovanie ----------
   $('s3-odkaz').addEventListener('click', async (e) => {
@@ -499,12 +577,11 @@ import '../styles/studio3d.css';
     a.download = `mestovcislach-${slug(A)}${B ? '-vs-' + slug(B) : ''}${sos ? '-' + sos : ''}.csv`;
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   });
-  $('s3-prepocet').addEventListener('change', () => kresli());
 
   // obrázok na zdieľanie
   $('s3-obrazok').addEventListener('click', async () => {
     stopa('akcia:obrazok');
-    const b = await ov?.obrazok(); if (!b) return;
+    const { k } = akt(), b = await svet?.obrazok({ nazov: meno(A), pod: [...$('ds-pod').childNodes].map((x) => x.nodeName === 'BR' ? '\n' : x.textContent).join(''), velke: rokR ? formatuj(rokR, radHodnota(rokR, A, Number(rokEl.value))) : miesto(A).t(k), popis: `${vsetkyPolia().get(k)?.n ?? ''}${rokR ? `, rok ${rokTeraz()}` : ''}`, adresa: 'mestovcislach.sk, Dátové štúdio' }); if (!b) return;
     const a = document.createElement('a'); a.href = URL.createObjectURL(b);
     a.download = `mestovcislach-${slug(A)}${B ? '-vs-' + slug(B) : ''}.png`;
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
@@ -536,41 +613,36 @@ import '../styles/studio3d.css';
     setTimeout(() => window.print(), 50);
   });
 
-  // ---------- vývoj v čase ----------
+  // ---------- vývoj v čase: vybrané číslo na mape rok po roku + čiara miesta ----------
   const rokEl = $('s3-rok') as HTMLInputElement;
   let hra = 0;
-  const zastavHru = () => { clearInterval(hra); hra = 0; $('s3-hraj').textContent = '▶'; };
-  function nastavRok() {
-    const rok = roky[Number(rokEl.value)]; $('s3-rok-text').textContent = rok;
-    ov?.aktualizuj(sosovka(ukazovateleRok(D, rady, A, rok, B), sos), `${model(D, A, prep(), null).podnazov} · rok ${rok}`);
-    adresa();
+  const zastavHru = () => { clearInterval(hra); hra = 0; $('s3-hraj').textContent = '▶'; $('s3-hraj').setAttribute('aria-label', 'Prehrať vývoj'); };
+  function graf() {
+    const r = rokR!, n = r.roky.length, rad = (j: Jednotka) => r.roky.map((_, y) => radHodnota(r, j, y)), a = rad(A), b = B ? rad(B) : [], z = [...a, ...b].filter((x): x is number => x != null), lo = Math.min(...z), hi = Math.max(...z);
+    const x = (i: number) => (n < 2 ? 300 : 6 + (i / (n - 1)) * 588), y = (v: number) => 54 - ((v - lo) / (hi - lo || 1)) * 46;
+    const cesta = (h: (number | null)[], f: string) => { let d = '', nova = true; h.forEach((v, i) => { if (v == null) { nova = true; return; } d += `${nova ? 'M' : 'L'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`; nova = false; }); return `<path d="${d}" fill="none" stroke="${f}" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`; };
+    const i = Number(rokEl.value); $('ds-graf').innerHTML = `<line x1="${x(i)}" x2="${x(i)}" y1="0" y2="60" stroke="#fff" stroke-opacity=".6" stroke-width="2" vector-effect="non-scaling-stroke"/>${cesta(b, '#ffb52e')}${cesta(a, '#ff5d6c')}`;
   }
-  function vypniVyvoj() {
-    vyvoj = false; zastavHru();
-    const b = $('s3-vyvoj'); b.setAttribute('aria-pressed', 'false');
-    $('s3-roky').hidden = true; ($('s3-prepocet') as HTMLInputElement).disabled = false;
+  function nastavRok() { $('s3-rok-text').textContent = rokTeraz(); graf(); panel(); adresa(); zobraz3D('rok'); }
+  function vypniVyvoj() { rokR = null; zastavHru(); $('s3-roky').hidden = true; ukazOkolie(); }
+  async function zapniVyvoj(k: string, rok = '') {
+    stopa('akcia:vyvoj'); const b = $('ds-panel').querySelector<HTMLElement>('[data-c="rok"]'); if (b) b.textContent = 'Načítavam…';
+    if (!rady.length) rady = await nacitajRady().catch(() => []);
+    const r = rady.find((x) => x.id === k); if (!r) { panel(); return; }
+    // roky bez jediného údaja vynechať
+    const ok = r.roky.map((_, y) => r.h.some((h) => h?.[y] != null)); rokR = ok.every(Boolean) ? r : { ...r, roky: r.roky.filter((_, y) => ok[y]), h: r.h.map((h) => (h ? h.filter((_, y) => ok[y]) : h)) };
+    vybranyK = k; vybranaObl = null; rokEl.max = String(rokR.roky.length - 1); rokEl.value = String(rok && rokR.roky.includes(rok) ? rokR.roky.indexOf(rok) : rokR.roky.length - 1);
+    $('s3-roky').hidden = false; $('s3-rok-text').textContent = rokTeraz(); graf();
+    if (pohlad !== 'mapa') { const x = rokR; pohlad = posl3d = 'mapa'; rokR = x; await kresli(); } else obnov3D('rok');
+    ukazOkolie();
   }
-  $('s3-vyvoj').addEventListener('click', async (e) => {
-    const b = e.currentTarget as HTMLButtonElement;
-    if (vyvoj) { vypniVyvoj(); kresli(); return; }
-    vyvoj = true; b.setAttribute('aria-pressed', 'true'); zastavHru(); stopa('akcia:vyvoj');
-    b.textContent = 'Načítavam…';
-    try { rady = await nacitajRady(); roky = rokyVyvoja(rady); } catch { rady = []; roky = []; }
-    b.textContent = 'Vývoj v čase';
-    if (!roky.length) { vypniVyvoj(); return; }
-    rokEl.max = String(roky.length - 1);
-    const chcem = new URLSearchParams(location.search).get('rok');
-    rokEl.value = String(chcem && roky.includes(chcem) ? roky.indexOf(chcem) : roky.length - 1);
-    $('s3-rok-text').textContent = roky[Number(rokEl.value)];
-    $('s3-roky').hidden = false; ($('s3-prepocet') as HTMLInputElement).disabled = true;
-    kresli();
-  });
   rokEl.addEventListener('input', () => { zastavHru(); nastavRok(); });
+  $('ds-roky-koniec').addEventListener('click', () => { vypniVyvoj(); obnov3D('cislo'); });
   $('s3-hraj').addEventListener('click', () => {
     if (hra) { zastavHru(); return; }
-    if (Number(rokEl.value) >= roky.length - 1) { rokEl.value = '0'; nastavRok(); }
-    $('s3-hraj').textContent = '❚❚';
-    hra = window.setInterval(() => { if (Number(rokEl.value) >= roky.length - 1) { zastavHru(); return; } rokEl.value = String(Number(rokEl.value) + 1); nastavRok(); }, 1400);
+    const max = Number(rokEl.max); if (Number(rokEl.value) >= max) { rokEl.value = '0'; nastavRok(); }
+    $('s3-hraj').textContent = '❚❚'; $('s3-hraj').setAttribute('aria-label', 'Zastaviť');
+    hra = window.setInterval(() => { if (Number(rokEl.value) >= max) { zastavHru(); return; } rokEl.value = String(Number(rokEl.value) + 1); nastavRok(); }, 1300);
   });
 
   // ---------- načítanie ----------
@@ -581,7 +653,6 @@ import '../styles/studio3d.css';
       ...jednotky(D, 'okres').map((j) => ({ j, n: `okres ${j.n}`, s: `${j.obce.length} obcí`, key: norm(`okres ${j.n} ${j.n}`), vaha: 2e6 })),
       ...jednotky(D, 'kraj').map((j) => ({ j, n: j.n, s: `${j.obce.length} obcí`, key: norm(`${j.n} kraj`), vaha: 3e6 })),
     ];
-    zriadHladanie('a'); zriadHladanie('b');
     const p = new URLSearchParams(location.search);
     // staré odkazy z Porovnaj dve obce / mestá (?a=…&b=…) – od 12/2026 presmerované sem
     if (!p.get('o') && p.get('a')) { p.set('o', p.get('a')!); if (p.get('b')) p.set('s', p.get('b')!); }
@@ -595,86 +666,28 @@ import '../styles/studio3d.css';
     }
     A = a; B = zKodu(p.get('s')); if (B && B.typ !== A.typ) B = null;
     vybranyK = p.get('u'); const ob = p.get('obl'); vybranaObl = ob != null && /^\d+$/.test(ob) ? Number(ob) : null;
-    // počiatočný stav tlačidiel podľa adresy
-    const v0 = pohlad; pohlad = 'mesto'; nastavPohlad(v0); stopy.clear();
+    if (vybranyK && (oblastUkaz(vybranyK) < 0 || VYSLEDKY_STRAN.test(vybranyK))) vybranyK = null;
+    if (vybranaObl != null && !D.OBLASTI[vybranaObl]) vybranaObl = null;
     nastavSosovku(sos); stopy.clear();
     if (vlozene) stopa('pohlad:' + pohlad);
-    if (p.get('rok') && porovnanieMozne()) $('s3-vyvoj').click(); else await kresli();
-  }).catch(() => { $('s3-model').innerHTML = '<p class="pozn">Údaje sa nepodarilo načítať. Skúste obnoviť stránku.</p>'; });
+    if (p.get('rok') && je3d()) { hlavicka(); panel(); await zapniVyvoj(vybranyK && RADY.includes(vybranyK) ? vybranyK : 'obyv', p.get('rok')!); if (!rokR) await kresli(); } else await kresli();
+  }).catch(() => { $('ds-nacitava').textContent = 'Údaje sa nepodarilo načítať. Skúste obnoviť stránku.'; });
 </script>
 
 <style>
-  /* kompaktná hlavička: nadpis + vyhľadávanie v jednom riadku, pod ním jedna lišta ovládania */
-  .s3-hlava { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 18px 0 10px; }
-  .s3-hlava h1 { margin: 0; font-size: clamp(1.3rem, 2.4vw, 1.9rem); line-height: 1.1; letter-spacing: -0.035em; font-weight: 700; }
-  .s3-kick { display: block; margin-bottom: 4px; font: 500 0.68rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--data); }
-  .s3-vyber { display: flex; gap: 8px; flex: 1 1 520px; max-width: 760px; }
-  .s3-hladaj { position: relative; flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
-  .s3-hladaj:focus-within { border-color: var(--data); }
-  .s3-hladaj svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
-  .s3-hladaj input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 1rem; outline: none; }
-  .s3-vs { font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; }
   .s3-zrus { border: 0; background: transparent; color: var(--muted); font-size: 1rem; cursor: pointer; min-width: 32px; min-height: 32px; border-radius: 8px; }
-  .s3-zrus:hover { color: var(--accent); }
-  .s3-navrhy { position: absolute; left: -1px; right: -1px; top: calc(100% + 6px); z-index: 20; margin: 0; padding: 6px; list-style: none; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 16px 40px rgb(0 0 0 / 0.35); }
-  .s3-navrhy li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 10px; border-radius: 9px; cursor: pointer; }
-  .s3-navrhy li span { color: var(--muted); font-size: 0.82rem; }
-  .s3-navrhy li[aria-selected='true'], .s3-navrhy li[data-i]:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
-  .s3-navrhy .s3-nic { color: var(--muted); cursor: default; }
-  .s3-hladaj-b { flex: 0.8 1 0; }
-  .s3-lista { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 12px; }
-  .s3-oddel { width: 1px; height: 26px; background: var(--line); }
-  .s3-viac { position: relative; }
-  .s3-viac summary { display: inline-flex; align-items: center; gap: 6px; list-style: none; }
-  .s3-viac summary::-webkit-details-marker { display: none; }
-  .s3-viac summary::after { content: '▾'; font-size: 0.7rem; color: var(--muted); }
-  .s3-viac[open] summary { border-color: var(--data); }
-  .s3-viac-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 25; width: min(300px, 86vw); display: grid; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: 0 16px 40px rgb(0 0 0 / 0.35); }
-  .s3-viac-menu .s3-skup { display: grid; grid-template-columns: 1fr 1fr; }
-  .s3-tl { min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
-  .s3-tl:hover:not(:disabled) { border-color: var(--data); }
-  .s3-tl:disabled { opacity: 0.45; cursor: not-allowed; }
-  .s3-hladaj:has(input:disabled) { opacity: 0.55; }
-  .s3-tl[aria-pressed='true'] { border-color: var(--data); color: var(--data); box-shadow: inset 0 0 0 1px var(--data); }
-  .s3-roky { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: -2px 0 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
-  .s3-roky input[type='range'] { flex: 1 1 200px; accent-color: var(--data); }
-  .s3-roky output { font-size: 1.3rem; font-weight: 600; min-width: 3.2em; }
-  .s3-roky .s3-tl { min-width: 44px; }
-  .s3-zdroj { margin-top: 14px; }
-  .s3-skup { display: flex; flex-wrap: wrap; gap: 6px; }
-  .s3-tl2 { font-weight: 500; color: var(--muted); min-height: 34px; font-size: 0.84rem; }
+  .s3-tl { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+  .s3-tl2 { font-weight: 500; color: var(--muted); }
   .s3-podobne { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: -2px 0 10px; }
   .s3-pod-n, .s3-podobne :global(.s3-pod-n) { font: 600 0.7rem var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-right: 2px; cursor: help; }
   .s3-podobne :global(.s3-chip) { display: inline-flex; align-items: baseline; gap: 6px; min-height: 34px; padding: 0 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
   .s3-podobne :global(.s3-chip span) { color: var(--muted); font-weight: 400; font-size: 0.75rem; }
   .s3-podobne :global(.s3-chip small) { font-family: var(--mono); color: var(--data); font-size: 0.72rem; }
   .s3-podobne :global(.s3-chip:hover) { border-color: #f5a524; }
-  .s3-sosovky { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  .s3-sosovky .s3-pod-n { cursor: default; }
-  .s3-sosovky button { min-height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
-  .s3-sosovky button:hover { border-color: var(--data); }
-  .s3-sosovky button[aria-pressed='true'] { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .s3-sos-opis { margin: -4px 0 10px; font-size: 0.8rem; color: var(--muted); }
-  .s3-sos-opis:empty { display: none; }
   .s3-podobne { margin: 14px 0 10px; }
   @media (max-width: 600px) {
-    .s3-hlava { padding: 12px 0 8px; gap: 8px; }
-    .s3-kick { display: none; }
-    .s3-vyber { flex-basis: 100%; }
-    .s3-hladaj { min-height: 42px; padding: 0 10px; gap: 6px; }
-    .s3-hladaj input { font-size: 0.95rem; }
-    .s3-hladaj svg { display: none; }
-    .s3-hladaj-b { flex: 0.6 1 0; }
-    /* jedna posúvateľná lišta namiesto štyroch riadkov */
-    .s3-lista, .s3-podobne { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
-    .s3-lista { margin-bottom: 8px; }
-    .s3-lista > *, .s3-lista .s3-skup, .s3-sosovky { flex: none; flex-wrap: nowrap; }
-    .s3-lista .s3-tl { min-height: 34px; padding: 0 11px; font-size: 0.84rem; white-space: nowrap; }
-    .s3-sosovky button { white-space: nowrap; }
+    .s3-podobne { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
     .s3-podobne :global(.s3-chip), .s3-podobne :global(.s3-pod-n) { flex: none; }
-    .s3-sos-opis { display: none; }
-    .s3-viac { position: static; }
-    .s3-viac-menu { position: fixed; left: 12px; right: 12px; top: auto; bottom: 90px; width: auto; }
   }
   .s3-zmeny { position: relative; margin: 0 0 12px; padding: 10px 44px 10px 14px; border: 1px solid #f5a524; border-radius: 14px; background: color-mix(in srgb, #f5a524 8%, var(--card)); font-size: 0.86rem; }
   .s3-zmeny :global(ul) { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 3px; }
