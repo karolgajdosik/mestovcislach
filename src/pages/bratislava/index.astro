@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import PozriObec from '../../components/PozriObec.astro';
 import { videoObce } from '../../lib/video-data';
 import FotoMesta from '../../components/FotoMesta.astro';
+import PasPodklady from '../../components/PasPodklady.astro';
 import MapaCasti from '../../components/MapaCasti.astro';
 import DnesVBratislave from '../../components/DnesVBratislave.astro';
 import RychleOdpovede from '../../components/RychleOdpovede.astro';
@@ -83,6 +84,7 @@ const vid = videoObce('582000', '/bratislava', 'hlavné mesto v číslach');
       <DnesVBratislave />
 
       <Kalendar kraj="Bratislavský kraj" />
+      <PasPodklady kod="582000" nazov="Bratislava" />
 
       <nav class="temy" aria-label="Témy">
         <a class="card tema" href="/bratislava/mestske-casti"><strong>Mestské časti</strong><span>Profil každej zo 17 častí: ľudia, voľby, peniaze, školy, bezpečnosť, klíma</span></a>

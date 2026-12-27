@@ -3,7 +3,8 @@
 import { radUlice, rokyUlice } from '../lib/ulica';
 import { odclenenieObce } from '../lib/odclenene';
 import { zoznam } from '../lib/obce';
-const { kod, nazov } = Astro.props as { kod: string; nazov: string };
+// uvod = pás na úvodnej stránke: oslovuje všetky samosprávy, ulica je len príklad jednej obce
+const { kod, nazov, uvod = false } = Astro.props as { kod: string; nazov: string; uvod?: boolean };
 const rad = radUlice(kod);
 // číslo za prvý rok zahŕňa aj obce, ktoré sa odčlenili neskôr
 const nove = (odclenenieObce(kod)?.nove ?? []).map((n) => zoznam().find((o) => o.kod === n.kod)?.nazov).filter(Boolean);
@@ -11,10 +12,20 @@ const nove = (odclenenieObce(kod)?.nove ?? []).map((n) => zoznam().find((o) => o
 {rad && (
   <section class="pas-pod" aria-labelledby="pas-pod-h">
     <div>
-      <h2 id="pas-pod-h"><span translate="no">{nazov}</span> v obraze</h2>
-      <p>Pracujete pre túto samosprávu? Pripravíme vám jej čísla ako obrázok, mapu alebo video.</p>
+      {uvod ? (
+        <>
+          <h2 id="pas-pod-h">Vaše mesto alebo obec v obraze</h2>
+          <p>Pracujete pre mesto, obec alebo kraj? Pripravíme vám vaše čísla ako obrázok, mapu alebo video.</p>
+          <p class="pas-pozn">Príklad: <span translate="no">{nazov}</span>, výška domu je počet obyvateľov v danom roku.</p>
+        </>
+      ) : (
+        <>
+          <h2 id="pas-pod-h"><span translate="no">{nazov}</span> v obraze</h2>
+          <p>Pracujete pre túto samosprávu? Pripravíme vám jej čísla ako obrázok, mapu alebo video.</p>
+        </>
+      )}
       {nove.length > 0 && <p class="pas-pozn">Číslo z roku {rokyUlice()[0]} zahŕňa aj neskôr odčlenené obce: {nove.join(', ')}.</p>}
-      <a href="/podklady-pre-samospravy/">Pozrieť ukážky</a>
+      <a href="/podklady-pre-samospravy/">{uvod ? 'Pozrieť ukážky a napísať nám' : 'Pozrieť ukážky'}</a>
     </div>
     <svg data-ulica={JSON.stringify([nazov, rad, rokyUlice()])}></svg>
   </section>

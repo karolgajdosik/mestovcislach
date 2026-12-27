@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import PozriObec from '../../components/PozriObec.astro';
 import { videoObce } from '../../lib/video-data';
 import { ukazovatele as ukazObci } from '../../lib/ukazovatele-obci';
+import PasPodklady from '../../components/PasPodklady.astro';
 import path from 'node:path';
 import { castiMesta } from '../../lib/casti-mesta';
 import Base from '../../layouts/Base.astro';
@@ -123,6 +124,7 @@ const vid = kodMesta ? videoObce(kodMesta, `/${m.slug}`, 'mesto v číslach') : 
   <Kalendar kraj={m.kraj} />
 
   {vid && <PozriObec nazov={m.nazov} nad="nad mestom" video={vid.video} prelet={vid.prelet} />}
+  {kodMesta && <PasPodklady kod={kodMesta} nazov={m.nazov} />}
 
   <section class="card" id="obyvatelia">
     <h2>Obyvatelia</h2>

@@ -33,7 +33,7 @@ function svg(rad: Rad, roky: string[], w: number, h: number): string {
         : `<rect x="${x + b * (0.14 + a * 0.27)}" y="${zem - (j + 1) * f + f * 0.28}" width="${b * 0.18}" height="${f * 0.46}" fill="${(i * 7 + j * 5 + a * 3) % 4 ? '#ffc94d' : '#5b5f93'}"/>`;
     }
     o += `<g class="ulica-dom" style="animation-delay:${i * 70}ms">${q}</g>`;
-    if (i === prvy || posl || (w > 620 && p === max)) o += `<text x="${Math.max(40, Math.min(w - 40, x + b / 2))}" y="${y - k - 11}" font-size="${maly ? 14 : 18}" font-weight="700">${cislo(p)}</text>`;
+    if (i === prvy || posl || (w > 620 && p === max && i - prvy > 1 && n - 1 - i > 1)) o += `<text x="${Math.max(40, Math.min(w - 40, x + b / 2))}" y="${y - k - 11}" font-size="${maly ? 14 : 18}" font-weight="700">${cislo(p)}</text>`;
   });
   return o;
 }
