@@ -143,6 +143,19 @@ def _adresy_mv_stiahni() -> list[dict]:
     return vysledok
 
 
+def over_server(url: str) -> None:
+    """Rýchle overenie, že server vôbec odpovedá (2 pokusy po 30 s); inak ConnectionError. Pri výpadku úradu tak zber
+    skončí do minúty – opakovania v „s“ by pri každej tabuľke čakali vyše 6 minút a beh by narazil na časový limit."""
+    for pokus in range(2):
+        try:
+            requests.get(url, headers={"User-Agent": UA}, timeout=30, stream=True).close()
+            return
+        except requests.RequestException as e:
+            if pokus:
+                raise ConnectionError(f"server neodpovedá: {url} ({type(e).__name__})") from e
+            time.sleep(5)
+
+
 def spusti(main: Callable[[], int], nazov: str) -> None:
     try:
         sys.exit(main())

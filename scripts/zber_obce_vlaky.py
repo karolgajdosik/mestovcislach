@@ -66,22 +66,36 @@ def citaj(z: zipfile.ZipFile, n: str) -> list[dict]:
 
 
 def den_prevadzky(z: zipfile.ZipFile) -> tuple[date, set[str]]:
-    """Najbližšia streda (bežný pracovný deň), v ktorú cestovný poriadok platí; množina service_id."""
+    """Najbližšia streda s bežnou prevádzkou; množina service_id.
+
+    Cez prázdniny a sviatky ide výrazne menej vlakov (30. 12. 2026 o pätinu), preto sa berie prvá streda, ktorej počet
+    vlakov sa od mediánu najbližších desiatich stried v platnosti cestovného poriadku líši najviac o 2 %."""
     cal = citaj(z, "calendar.txt")
-    dates = citaj(z, "calendar_dates.txt")
+    dates: dict[str, list[dict]] = defaultdict(list)
+    for x in citaj(z, "calendar_dates.txt"):
+        dates[x["date"]].append(x)
+    spojov: dict[str, int] = defaultdict(int)
+    for t in citaj(z, "trips.txt"):
+        spojov[t["service_id"]] += 1
     d = date.today()
+    stredy: list[tuple[date, set[str], int]] = []
     for _ in range(120):
         d += timedelta(days=1)
         if d.weekday() != 2:
             continue
         ds = d.strftime("%Y%m%d")
         sluzby = {c["service_id"] for c in cal if c.get("start_date", "") <= ds <= c.get("end_date", "") and c.get("wednesday") == "1"}
-        for x in dates:
-            if x["date"] == ds:
-                (sluzby.add if x["exception_type"] == "1" else sluzby.discard)(x["service_id"])
+        for x in dates[ds]:
+            (sluzby.add if x["exception_type"] == "1" else sluzby.discard)(x["service_id"])
         if len(sluzby) > 5:
-            return d, sluzby
-    raise RuntimeError("GTFS: nenašiel sa deň, v ktorý cestovný poriadok platí")
+            stredy.append((d, sluzby, sum(spojov[k] for k in sluzby)))
+        if len(stredy) == 10:
+            break
+    if not stredy:
+        raise RuntimeError("GTFS: nenašiel sa deň, v ktorý cestovný poriadok platí")
+    bezne = sorted(n for _, _, n in stredy)[len(stredy) // 2]
+    den, sluzby, _ = next(x for x in stredy if abs(x[2] - bezne) <= 0.02 * bezne)
+    return den, sluzby
 
 
 SKRATKY = [(r"\bn\.\s*", "nad "), (r"\bp\.\s*", "pod "), (r"\bN\.\s*", "Nová "), (r"\bSt\.\s*", "Stará "), (r"\bSv\.\s*", "Svätý "),

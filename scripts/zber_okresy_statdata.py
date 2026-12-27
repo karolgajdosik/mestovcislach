@@ -19,7 +19,7 @@ import zipfile
 from collections import defaultdict
 from datetime import datetime, timezone
 
-from spolocne import DATA, s, spusti, zapis_ak_zmena
+from spolocne import DATA, over_server, s, spusti, zapis_ak_zmena
 from statdata_obce import B, H, polozky
 from zber_obce_temy import OBCE, cislo
 
@@ -185,6 +185,7 @@ def nehody() -> dict:
 
 
 def main() -> int:
+    over_server(f"{B}/public/np3110rr/info")
     mz = mzdy()
     by = byty()
     f0 = DATA / "obce" / "okresy.json"

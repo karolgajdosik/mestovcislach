@@ -15,6 +15,9 @@ export type Pole = { k: string; n: string; j: string; d: number; z: string; p?: 
 export type Oblast = { id: string; n: string; popis: string; polia: Pole[] };
 
 // k = kľúč, n = názov, j = jednotka, d = desatinné miesta, z = zdroj (krátko, s rokom), p = poznámka
+// bežný pracovný deň, za ktorý sú vlaky spočítané (vyberá ho zber_obce_vlaky.py)
+const DEN_VLAKOV = String(vlakyInfo()?.den ?? '').split('-').reverse().map(Number).join('. ');
+
 export const OBLASTI: Oblast[] = [
   { id: 'obyvatelia', n: 'Obyvatelia', popis: 'počet, vek, narodení, sťahovanie', polia: [
     { k: 'obyv', n: 'Obyvatelia', j: '', d: 0, z: 'ŠÚ SR, 2025' },
@@ -105,7 +108,7 @@ export const OBLASTI: Oblast[] = [
     { k: 'zast', n: 'Zastávky verejnej dopravy', j: '', d: 0, z: 'OpenStreetMap, 2026' },
     { k: 'bankom', n: 'Bankomaty', j: '', d: 0, z: 'OpenStreetMap, 2026' },
     { k: 'nabij', n: 'Nabíjačky elektromobilov', j: '', d: 0, z: 'OpenStreetMap, 2026' },
-    { k: 'vlaky', n: 'Vlaky v pracovný deň', j: '', d: 0, z: 'ŽSR, november 2026', p: 'najvyťaženejšia stanica v obci' },
+    { k: 'vlaky', n: 'Vlaky v pracovný deň', j: '', d: 0, z: `ŽSR, cestovný poriadok k ${DEN_VLAKOV}`, p: 'najvyťaženejšia stanica v obci' },
     { k: 'cyklo', n: 'Cyklotrasy', j: 'km', d: 1, z: 'OpenStreetMap, 2026' },
     { k: 'turist', n: 'Turistické trasy', j: 'km', d: 1, z: 'OpenStreetMap, 2026' },
   ] },

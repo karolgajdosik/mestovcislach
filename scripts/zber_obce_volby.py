@@ -17,7 +17,7 @@ import re
 from collections import defaultdict
 from datetime import datetime, timezone
 
-from spolocne import DATA, s, spusti, zapis_ak_zmena
+from spolocne import DATA, over_server, s, spusti, zapis_ak_zmena
 from zber_obce_temy import OBCE, cislo
 
 URL = "https://volby.statistics.sk/opendata"
@@ -222,6 +222,11 @@ def starosta2022() -> None:
 
 
 def main() -> int:
+    try:
+        over_server(URL)
+    except ConnectionError as e:  # výsledky volieb sa nemenia – uložené dáta ostávajú v platnosti
+        print(f"::warning title=Voľby obcí::{e} – ponechané uložené výsledky")
+        return 0
     try:
         starosta2022()
     except Exception as e:  # noqa: BLE001
