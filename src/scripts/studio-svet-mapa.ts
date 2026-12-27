@@ -88,17 +88,18 @@ export function mapa(E: Svet): Scena {
       obluk = new T.Mesh(new T.TubeGeometry(new T.QuadraticBezierCurve3(a, c, b), 60, 0.025, 6), new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: { t: V.cas }, vertexShader: 'varying float x;void main(){x=uv.x;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying float x;uniform float t;void main(){float p=smoothstep(.12,0.,abs(fract(x-t*.35)-.5));gl_FragColor=vec4(mix(vec3(1.,.3,.37),vec3(1.,.7,.18),x)*(.8+p*3.),.55+p*.45);}' })); SC.add(obluk);
     }
   }
-  const celok = (ms?: number) => { const u = V.mobil; E.let(u ? new T.Vector3(-1, 60, 73) : new T.Vector3(-2.5, 32, 41), new T.Vector3(-0.8, 0, u ? -2 : 0.4), ms); };
+  const hranica = [0.1, 1.1].flatMap((y) => { const p: T.Vector3[] = []; for (let i = 0; i < r.hranica.length; i += 2 * Math.max(1, Math.round(r.hranica.length / 160))) p.push(new T.Vector3(X(r.hranica[i]), y, Z(r.hranica[i + 1]))); return p; });
+  const celok = (ms?: number) => E.zaber({ body: hranica, ciel: new T.Vector3(-0.8, 0, 0.2), az: -0.06, el: [36, 64], okraj: V.mobil ? { t: 40 } : { t: 34, l: 10, r: 10, b: 14 } }, ms);
   function kMiestu(ms?: number) {
-    const { A, B } = E.S, a = bod(A), u = V.mobil;
-    if (B) { const b = bod(B), c = a.clone().lerp(b, 0.5), d = Math.max(9, a.distanceTo(b) * (u ? 2.4 : 1.25)); E.let(c.clone().add(new T.Vector3(0, d * 0.75, d)), c.setY(1), ms); return; }
-    if (A.typ !== 'obec') { let R = 2; for (const i of A.obce) R = Math.max(R, Math.hypot(po.array[i * 3] - a.x, po.array[i * 3 + 2] - a.z)); const d = R * (u ? 4.6 : 2.7) + 3; E.let(a.clone().add(new T.Vector3(-d * 0.1, d * 0.72, d * 0.75)), a.clone().setY(0.6), ms); return; }
-    const d = u ? 1.35 : 1; E.let(a.clone().add(new T.Vector3(-2.5 * d, 6.2 * d, 10.5 * d)), a.clone().setY(1.1), ms);
+    const { A, B } = E.S, a = bod(A), v = (p: T.Vector3, x: number, y: number, z: number) => p.clone().add(new T.Vector3(x, y, z)), okolo = (p: T.Vector3, q: number) => [v(p, -q, 0, 0), v(p, q, 0, 0), v(p, 0, 0, q), v(p, 0, 0, -q)];
+    if (B) { const b = bod(B), c = a.clone().lerp(b, 0.5), h = (M: Miesto) => Math.max(1.5, vysk(podielM(M)) + 0.55); const cele = a.distanceTo(b) > 13; E.zaber({ body: [...(cele ? hranica : []), ...okolo(a, 2), ...okolo(b, 2), v(a, 0, h(A), 0), v(b, 0, h(B), 0), v(c, 0, 0.9 + a.distanceTo(b) * 0.18, 0)], ciel: c.setY(0.8), az: 0, el: [28, 56], okraj: { t: 52, l: V.mobil ? 34 : 70, r: V.mobil ? 34 : 70, b: 10 } }, ms); return; }
+    if (A.typ !== 'obec') { const body = A.obce.flatMap((i) => okolo(new T.Vector3(po.array[i * 3], po.array[i * 3 + 1], po.array[i * 3 + 2]), 0.7)); E.zaber({ body: [...body, v(a, 0, 1.6, 0)], ciel: a.clone().setY(0.4), az: -0.13, el: [38, 58], vedla: true, okraj: { t: 44, l: 20, r: 20, b: 14 } }, ms, true); return; }
+    E.zaber({ body: [...okolo(a, 3.6), v(a, 0, Math.max(1.5, vysk(podielM(A)) + 0.55), 0)], ciel: a.clone().setY(0.9), az: -0.23, el: [27, 34], vedla: true, okraj: { t: 50, b: 10 } }, ms, true);
   }
   let prvy = true;
   const najdi = (x: number, y: number) => { let n = -1, bd = 16 * 16; const p = new T.Vector3(); for (let i = 0; i < N; i++) { if (h1.array[i] <= 0) continue; const Hh = (0.03 + h1.array[i] ** 2 * 3.1); for (const q of [0.15, 1]) { p.set(po.array[i * 3], po.array[i * 3 + 1] + Hh * q, po.array[i * 3 + 2]); const [a, b, z] = E.naPlatno(p); if (z > 1) continue; const d = (a - x) ** 2 + (b - y) ** 2; if (d < bd) { bd = d; n = i; } } } return n; };
   return {
-    S: SC, dole: 0.05, ziara: 0.38, prah: 0.6, fov: 34, ov: { minDistance: 4, maxDistance: 120, maxPolarAngle: 1.36 },
+    S: SC, ziara: 0.38, prah: 0.6, fov: 34, ov: { minDistance: 4, maxDistance: 120, maxPolarAngle: 1.36 },
     legenda: () => `Každý stĺp je jedna obec. Čím vyšší a jasnejší, tým vyššia hodnota: ${E.nazov(E.S.k).toLowerCase()}. Kliknite na ľubovoľnú obec.`,
     ukaz() { vlna(); znacky(); if (prvy) { const u = V.mobil ? 1.5 : 1; E.kam.position.set(-10 * u, 40 * u, 46 * u); E.ov.target.set(0, 0, 0); if (E.S.A.typ === 'obec' && !E.S.B) celok(2600); else kMiestu(2600); prvy = false; } else if (E.S.B || E.S.A.typ !== 'obec') kMiestu(1); else celok(1); },
     stav(co) { znacky(); if (co === 'miesto') { vlna(true); kMiestu(); } else vlna(co === 'rok'); E.zrusMenovku(tip); tip = null; }, celok: () => celok(),

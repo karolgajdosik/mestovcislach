@@ -2,24 +2,25 @@
    Karta so scénou je tmavá v každej téme (nočná scéna), okolie stránky a ostatné pohľady majú farby témy. */
 .ds { margin: 14px 0 0; }
 @media (min-width: 1100px) { html:not([data-vlozit]) .ds, html:not([data-vlozit]) .ds-dalej { width: min(100vw - 48px, 1400px); margin-left: 50%; transform: translateX(-50%); } }
-.ds-karta { container: ds / inline-size; position: relative; color-scheme: dark; --bg: #070b16; --card: #0e1629; --text: #eef3fb; --muted: #a9b6cc; --line: #26334d; --data: #5cb8ff; background: #070b16; color: var(--text); border: 1px solid #26334d; border-radius: 20px; overflow: hidden; }
+.ds-scena { position: relative; }
+.ds-karta { --ds-h: clamp(320px, 100svh - 272px, 820px); container: ds / inline-size; display: flex; flex-direction: column; position: relative; color-scheme: dark; --bg: #070b16; --card: #0e1629; --text: #eef3fb; --muted: #a9b6cc; --line: #26334d; --data: #5cb8ff; background: #070b16; color: var(--text); border: 1px solid #26334d; border-radius: 20px; overflow: hidden; }
 .ds-karta [hidden], .ds [hidden] { display: none !important; }
 .ds-karta button, .ds-karta input, .ds-karta select, .ds-karta summary { font: inherit; color: inherit; }
 .ds-karta button, .ds-karta summary { cursor: pointer; }
 .ds-karta :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.ds-javisko { position: relative; height: clamp(540px, 100svh - 262px, 860px); overflow: hidden; background: #070b16; }
+.ds-javisko { position: relative; height: var(--ds-h); overflow: hidden; background: #070b16; }
 .ds-javisko canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
 .ds-javisko canvas:focus-visible { outline-offset: -4px; border-radius: 20px 20px 0 0; }
 .ds-javisko canvas:active { cursor: grabbing; }
 .ds-javisko canvas.ds-plocha { cursor: pointer; }
-.ds-javisko::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(620px 330px at 0 0, #070b16e0, #070b1600), radial-gradient(640px 150px at 0 100%, #070b16cc, #070b1600); }
+.ds-javisko::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#070b16d9, #070b1600 130px), radial-gradient(420px 260px at 0 100%, #070b16d9, #070b1600); }
 .ds-nacitava { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; margin: 0; padding: 20px; text-align: center; background: #070b16; color: var(--muted); }
 
-.ds-hlava { position: absolute; z-index: 4; left: 26px; top: 20px; max-width: min(720px, 100% - 470px); pointer-events: none; }
+.ds-hlava { position: absolute; z-index: 4; left: 26px; right: 26px; top: 16px; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 24px; pointer-events: none; }
 .ds-hlava > * { pointer-events: auto; }
-.ds-hlava h1 { width: fit-content; max-width: 100%; margin: 0; font-size: clamp(2rem, 4.2cqi, 3.6rem); line-height: 1.02; font-weight: 700; letter-spacing: -.035em; text-shadow: 0 2px 24px #070b16; overflow-wrap: anywhere; }
-.ds-kick { display: block; margin-bottom: 5px; font-size: .95rem; line-height: 1.2; font-weight: 500; letter-spacing: 0; color: var(--muted); }
-#ds-pod { width: fit-content; margin: 8px 0 13px; color: #c3cee1; text-shadow: 0 0 12px #070b16; }
+.ds-hlava h1 { width: fit-content; max-width: 100%; margin: 0; font-size: clamp(1.9rem, 3.1cqi, 2.9rem); line-height: 1.02; font-weight: 700; letter-spacing: -.035em; text-shadow: 0 2px 24px #070b16; overflow-wrap: anywhere; }
+.ds-kick { display: block; margin-bottom: 2px; font-size: .86rem; line-height: 1.2; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+#ds-pod { width: fit-content; margin: 5px 0 0; color: #c3cee1; text-shadow: 0 0 12px #070b16; }
 #ds-pod em { font-style: normal; font-weight: 700; color: #ffb52e; }
 .ds-akcie { display: flex; flex-wrap: wrap; gap: 8px; width: fit-content; }
 .ds-tl { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #3a4a6b; border-radius: 12px; background: #0e1629e0; font-weight: 500 !important; }
@@ -32,25 +33,28 @@
 .ds-zdielat { position: relative; }
 .ds-zdielat summary { list-style: none; }
 .ds-zdielat summary::-webkit-details-marker { display: none; }
-.ds-zdielat > div { position: absolute; left: 0; top: calc(100% + 6px); z-index: 6; width: 236px; display: grid; padding: 6px; border: 1px solid #3a4a6b; border-radius: 14px; background: #0e1629; box-shadow: 0 20px 60px #000a; }
+.ds-zdielat > div { position: absolute; right: 0; top: calc(100% + 6px); z-index: 6; width: 236px; display: grid; padding: 6px; border: 1px solid #3a4a6b; border-radius: 14px; background: #0e1629; box-shadow: 0 20px 60px #000a; }
 .ds-zdielat > div button { min-height: 44px; padding: 0 12px; border: 0; border-radius: 9px; background: none; text-align: left; }
 .ds-zdielat > div button:hover { background: #1b2742; }
-.ds-hladaj { position: relative; z-index: 6; margin-top: 10px; width: min(380px, 100%); padding: 14px; border: 1px solid #3a4a6b; border-radius: 16px; background: #0e1629; box-shadow: 0 20px 60px #000a; }
+.ds-hladaj { position: absolute; right: 0; top: 52px; z-index: 6; width: min(380px, 100%); padding: 14px; border: 1px solid #3a4a6b; border-radius: 16px; background: #0e1629; box-shadow: 0 20px 60px #000a; }
 .ds-hladaj label { display: block; margin-bottom: 8px; font-weight: 500; }
 .ds-hladaj input { width: 100%; height: 46px; padding: 0 13px; border: 1px solid #4a5c82; border-radius: 10px; background: #070b16; font-size: 16px; }
 .ds-hladaj ul { list-style: none; margin: 6px 0 0; padding: 0; max-height: 280px; overflow: auto; }
 .ds-hladaj li { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 42px; padding: 4px 10px; border-radius: 8px; cursor: pointer; }
 .ds-hladaj li span, .ds-hladaj li.nic { color: var(--muted); font-size: .86rem; cursor: default; }
 .ds-hladaj li[aria-selected='true'], .ds-hladaj li[data-i]:hover { background: #1b2742; }
-.ds-legenda { position: absolute; z-index: 2; left: 26px; bottom: 14px; max-width: min(520px, 100% - 470px); margin: 0; font-size: .88rem; line-height: 1.45; color: #c3cee1; text-shadow: 0 0 8px #070b16, 0 0 8px #070b16; pointer-events: none; }
-
-.ds-legenda[data-v='mesto'] { max-width: 300px; }
+.ds-legenda { position: absolute; z-index: 2; right: 26px; bottom: 16px; max-width: 250px; margin: 0; font-size: .84rem; line-height: 1.42; text-align: right; color: #b9c5da; text-shadow: 0 0 8px #070b16, 0 0 8px #070b16; pointer-events: none; }
+.ds-legenda:empty { display: none; }
+/* návrat na celok len vtedy, keď je pohľad priblížený alebo pootočený */
+#ds-celok { position: absolute; z-index: 4; right: 26px; bottom: 16px; display: none; }
+.ds-blizko #ds-celok { display: inline-flex; } .ds-blizko .ds-legenda { display: none; }
 
 .ds-menovky { position: absolute; z-index: 2; inset: 0; overflow: hidden; pointer-events: none; }
 .ds-mn { position: absolute; left: 0; top: 0; padding: 4px 9px 5px; border-radius: 9px; background: #070b16a8; white-space: nowrap; text-align: center; font-size: .86rem; line-height: 1.2; font-weight: 500; will-change: transform; }
 .ds-mn b { display: block; font-size: 1.16rem; font-weight: 700; letter-spacing: -.01em; }
 .ds-mn.ja, .ds-mn.on2 { padding: 6px 12px 7px; border-radius: 10px; background: #e8384a; color: #fff; }
 .ds-mn.on2 { background: #ffb52e; color: #181000; }
+.ds-mn.vel { padding: 5px 16px 7px; } .ds-mn.vel b { font-size: 1.7rem; line-height: 1.1; }
 .ds-mn.tip { background: #eef3fb; color: #0a1020; }
 .ds-mn.kl { pointer-events: auto; cursor: pointer; }
 .ds-mn.akt { background: #070b16e0; outline: 2px solid #fff; }
@@ -73,13 +77,26 @@
 .ds-ciara svg { display: block; width: 100%; height: 44px; }
 .ds-ciara input { display: block; width: 100%; margin: 4px 0 0; accent-color: #ff4d5e; }
 
-.ds-panel { position: absolute; z-index: 3; right: 20px; top: 20px; width: 392px; height: calc(clamp(540px, 100svh - 262px, 860px) - 40px); display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 18px; background: #0b1222ec; overflow: hidden; }
-.ds-phl { flex: none; max-height: 62%; overflow: auto; padding: 16px 20px 14px; background: linear-gradient(120deg, color-mix(in srgb, var(--o) 34%, #0b1222), #0b1222); }
-.ds-phl h3 { margin: 0; font-size: 1.05rem; font-weight: 500; line-height: 1.3; }
-.ds-phl p { margin: 5px 0 0; font-size: .92rem; line-height: 1.45; color: #d3dced; }
-.ds-phl .ds-vel { margin: 0; font-size: 2.6rem; line-height: 1.1; font-weight: 700; letter-spacing: -.03em; color: #fff; overflow-wrap: anywhere; }
-.ds-phl .ds-dru { margin: 0; font-size: 1.15rem; font-weight: 700; color: #ffb52e; }
-.ds-panel .ds-zdr { font-size: .84rem; color: var(--muted); }
+.ds-udaj { position: absolute; z-index: 3; left: 26px; bottom: 16px; width: 290px; max-height: calc(var(--ds-h) - 130px); overflow: auto; }
+.ds-udaj.viac { width: 350px; padding: 14px 16px; margin: 0 0 -4px -12px; border: 1px solid var(--line); border-radius: 16px; background: #0b1222f2; }
+.ds-udaj.dve:not(.viac) { width: 230px; }
+.ds-udaj h2 { margin: 0; font-size: 1.05rem; line-height: 1.25; font-weight: 500; color: #dfe7f5; }
+.ds-udaj p { margin: 4px 0 0; font-size: .9rem; line-height: 1.4; color: #c3cee1; }
+.ds-udaj .ds-vel { margin: 0; font-size: 3.4rem; line-height: 1.08; font-weight: 700; letter-spacing: -.035em; color: var(--o); overflow-wrap: anywhere; }
+.ds-udaj .ds-dve { display: none; }
+.ds-udaj.viac .ds-dve { display: grid; gap: 2px; font-size: 1.1rem; }
+/* otvorené podrobnosti: poradie alebo vysvetlenie nahradí vetu, karta ostane nízka */
+.ds-udaj.viac .ds-viac { position: absolute; top: 10px; right: 10px; margin: 0; }
+.ds-udaj.viac h2 { padding-right: 84px; }
+.ds-udaj.obsah .ds-pop { display: none; }
+.ds-udaj.obsah .ds-vel { font-size: 2.1rem; }
+/* priblížený pohľad siaha až k okraju, text vľavo preto dostane tmavý podklad */
+.ds-blizko.ds-javisko::after { background: linear-gradient(#070b16d9, #070b1600 130px), linear-gradient(90deg, #070b16 200px, #070b1600 440px); }
+.ds-dve b { color: #ff7582; } .ds-dve b + b { color: #ffb52e; }
+.ds-udaj.dve:not(.viac) .ds-pop { display: none; }
+.ds-karta .ds-zdr { font-size: .82rem; color: var(--muted); }
+.ds-udaj .ds-viac { min-height: 36px; margin-top: 8px; padding: 0 13px; border: 1px solid #3a4a6b; border-radius: 10px; background: #0e1629e0; font-size: .88rem; font-weight: 500; }
+.ds-udaj .ds-viac:hover { border-color: #8fa3c8; }
 .ds-cin { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .ds-cin button, .ds-zdr button { min-height: 36px; padding: 0 11px; border: 1px solid #ffffff38; border-radius: 10px; background: #070b1666; font-size: .86rem; font-weight: 500; }
 .ds-cin button:hover, .ds-zdr button:hover { border-color: #fff; }
@@ -91,55 +108,63 @@
 .ds-por li.ja { background: #ffffff24; }
 .ds-por li > span:first-child { color: var(--muted); }
 .ds-por button { min-height: 34px; padding: 0; border: 0; background: none; text-align: left; text-decoration: underline; text-decoration-color: #ffffff55; text-underline-offset: 3px; }
-.ds-zoz { flex: 1; min-height: 0; overflow: auto; padding: 6px 10px 12px; }
-.ds-zoz > button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 12px; align-items: baseline; width: 100%; padding: 9px 10px 11px; border: 0; border-radius: 12px; background: none; text-align: left; }
-.ds-zoz > button:hover { background: #16213a; }
-.ds-zoz > button:focus-visible { outline-offset: -2px; }
-.ds-zoz > [aria-pressed='true'] { background: #1b2947; }
-.ds-zoz .n { font-size: .94rem; line-height: 1.35; }
-.ds-zoz .n small { padding: 1px 6px; border-radius: 6px; background: #ffb52e; color: #181000; }
-.ds-zoz .v { font-size: 1.02rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.ds-zoz .v2 { grid-column: 2; font-size: .94rem; font-weight: 700; color: #ffb52e; text-align: right; }
-.ds-zoz .os { position: relative; grid-column: 1 / -1; height: 8px; margin-top: 6px; border-radius: 4px; background: #1d2944; }
-.ds-zoz .os i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--o); }
-.ds-zoz .os u { position: absolute; top: -4px; width: 4px; height: 16px; border-radius: 2px; background: #ffb52e; transform: translateX(-2px); box-shadow: 0 0 0 2px #0b1222; }
-.ds-prepocet { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 8px 10px 0; font-size: .86rem; color: var(--muted); cursor: pointer; }
-.ds-prepocet input { width: 18px; height: 18px; accent-color: #5cb8ff; }
+.ds-pas { position: relative; border-top: 1px solid var(--line); background: #0b1222; }
+.ds-cisla { display: flex; gap: 4px; padding: 7px 10px 9px; overflow-x: auto; scrollbar-width: none; }
+.ds-cisla::-webkit-scrollbar { display: none; }
+.ds-cisla > button { flex: 1 0 auto; display: grid; align-content: space-between; min-width: 132px; max-width: 270px; padding: 7px 11px 9px; border: 0; border-radius: 12px; background: none; text-align: left; }
+.ds-cisla > button:hover { background: #16213a; }
+.ds-cisla > button:focus-visible { outline-offset: -2px; }
+.ds-cisla > [aria-pressed='true'] { background: #1b2947; }
+.ds-cisla .n { font-size: .84rem; line-height: 1.3; color: var(--muted); white-space: nowrap; }
+.ds-cisla [aria-pressed='true'] .n { color: #fff; }
+.ds-cisla .n small { padding: 1px 6px; border-radius: 6px; background: #ffb52e; color: #181000; }
+.ds-cisla .v { font-size: 1.08rem; line-height: 1.35; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ds-cisla .v2 { margin-left: 6px; color: #ffb52e; }
+.ds-cisla .os { position: relative; height: 5px; margin-top: 5px; border-radius: 3px; background: #1d2944; }
+.ds-cisla .os i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--o); }
+.ds-cisla .os u { position: absolute; top: -3px; width: 4px; height: 11px; border-radius: 2px; background: #ffb52e; transform: translateX(-2px); box-shadow: 0 0 0 2px #0b1222; }
+.ds-prepocet { flex: none; display: flex; align-items: center; gap: 9px; width: 190px; padding: 0 10px; font-size: .84rem; line-height: 1.3; color: var(--muted); cursor: pointer; }
+.ds-prepocet input { flex: none; width: 18px; height: 18px; accent-color: #5cb8ff; }
+.ds-sip { position: absolute; z-index: 2; top: 0; bottom: 0; width: 46px; border: 0; background: linear-gradient(90deg, #0b1222 55%, #0b122200); font-size: 1.7rem !important; line-height: 1; }
+.ds-sip[data-sip='1'] { right: 0; background: linear-gradient(270deg, #0b1222 55%, #0b122200); }
+.ds-sip[data-sip='-1'] { left: 0; }
 
 /* bez 3D ostáva len plochá mapa, prepínač a pohyb kamery nemajú čo robiť */
 .ds-bez3d .ds-prep, .ds-bez3d #ds-celok { display: none; }
 
-@container ds (min-width: 861px) and (max-width: 1080px) {
-  .ds-panel { width: 330px; }
-  .ds-hlava { max-width: calc(100% - 400px); }
-  .ds-akcie { gap: 6px; }
-  .ds-tl { padding: 0 11px; font-size: .92rem !important; }
-  .ds-prep button { padding: 0 11px; font-size: .92rem; }
-}
+@container ds (min-width: 861px) and (max-width: 1080px) { .ds-udaj { width: 230px; } .ds-udaj .ds-vel { font-size: 2.6rem; } .ds-legenda { max-width: 180px; } }
 
-/* karta užšia ako 860 px (mobil, vložené na iný web): panel ide pod scénu */
+/* karta užšia ako 860 px (mobil, vložené na iný web): číslo ide pod scénu */
 @container ds (max-width: 860px) {
-  .ds-javisko { height: clamp(440px, 64svh, 620px); }
-  .ds-hlava { left: 16px; right: 16px; top: 13px; max-width: none; }
-  .ds-hlava h1 { font-size: 2.1rem; }
-  .ds-kick { font-size: .84rem; margin-bottom: 2px; }
+  .ds-javisko { height: clamp(400px, 58svh, 560px); }
+  .ds-hlava { display: block; left: 16px; right: 16px; top: 13px; }
+  .ds-hlava h1 { font-size: 2.1rem; max-width: calc(100% - 92px); }
   #ds-pod { margin: 4px 0 9px; font-size: .94rem; }
   .ds-akcie { gap: 6px; }
   .ds-tl { padding: 0 11px; font-size: .9rem !important; }
   .ds-prep button { padding: 0 12px; font-size: .9rem; }
-  #ds-celok { display: none; }
-  .ds-legenda, .ds-legenda[data-v='mesto'] { left: 16px; right: 16px; bottom: 9px; max-width: none; font-size: .8rem; }
-  .ds-mn { font-size: .78rem; } .ds-mn b { font-size: 1rem; } .ds-mn.akt b { font-size: 1.16rem; }
-  .ds-panel { position: static; width: auto; height: auto; border: 0; border-radius: 0; background: #0b1222; }
-  .ds-phl { max-height: none; padding: 16px 18px 14px; } .ds-zoz { overflow: visible; padding: 8px; }
-  .ds-lista { height: 56px; border-bottom: 1px solid var(--line); }
+  .ds-legenda { left: 16px; right: 16px; bottom: 9px; max-width: none; text-align: left; font-size: .8rem; }
+  #ds-celok { right: 12px; bottom: 10px; }
+  .ds-mn { font-size: .78rem; } .ds-mn b { font-size: 1rem; } .ds-mn.akt b { font-size: 1.16rem; } .ds-mn.vel { padding: 4px 10px 5px; } .ds-mn.vel b { font-size: 1.25rem; }
+  .ds-udaj, .ds-udaj.viac, .ds-udaj.dve:not(.viac) { position: static; width: auto; max-height: none; margin: 0; padding: 14px 16px 16px; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: #0b1222; }
+  .ds-udaj.dve:not(.viac) .ds-pop { display: block; } .ds-udaj .ds-dve { display: grid; gap: 2px; font-size: 1.15rem; } .ds-udaj .ds-vel { font-size: 2.7rem; }
+  .ds-scena { display: contents; } .ds-javisko { flex: none; } .ds-roky { order: 1; } .ds-lista { order: 2; } .ds-pas { order: 3; } .ds-udaj { order: 4; }
+  .ds-udaj.ds-udaj { position: relative; left: 0; bottom: 0; }
+  .ds-dlhe { display: none; } .ds-udaj.obsah .ds-pop { display: block; }
+  .ds-blizko.ds-javisko::after { background: linear-gradient(#070b16 90px, #070b1600 220px); }
+  .ds-lista { height: 56px; }
   .ds-hlava h1 { max-width: calc(100% - 92px); }
-  .ds-zdielat { position: absolute; right: 0; top: 0; } .ds-zdielat > div { left: auto; right: 0; }
-  .ds-hladaj { position: absolute; left: 0; right: 0; top: 0; width: auto; margin: 0; }
-  .ds-hladaj ul { max-height: 250px; }
+  .ds-zdielat { position: absolute; right: 0; top: 0; }
+  .ds-hladaj { left: 0; right: 0; top: 0; width: auto; }
+  .ds-hladaj ul { max-height: 210px; }
+  .ds-sip { display: none; }
   .ds-roky { flex-wrap: wrap; gap: 8px 12px; } .ds-ciara { order: 3; flex-basis: 100%; }
   #ds-roky-koniec { margin-left: auto; }
 }
+@container ds (max-width: 380px) { .ds-akcie { gap: 5px; } .ds-tl { padding: 0 8px; } .ds-prep button { padding: 0 9px; } }
+@media (min-width: 1100px) and (max-width: 1509px) { html:not([data-vlozit]) .ds-pas { padding-right: 50px; } html:not([data-vlozit]) .ds-sip[data-sip='1'] { right: 50px; } }
+/* na tejto stránke je pri nízkych oknách tlačidlo asistenta len ikona, aby nezakrývalo čísla */
+@media (min-width: 1100px) { html:not([data-vlozit]) .ai-tlacidlo { padding: 13px; } html:not([data-vlozit]) .ai-tlacidlo span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 
 .ds-iny { padding: 18px 0 4px; }
 .ds-iny-hlava { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-bottom: 14px; }
