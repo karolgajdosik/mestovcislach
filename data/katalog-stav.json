@@ -2587,27 +2587,27 @@
    "nazov": "Počet prechádzajúcich chodcov podľa sčítačov za hodinu",
    "kategoria": "Doprava a komunikácie",
    "upravene": 1796818774000,
-   "riadkov": 887503,
+   "riadkov": 890263,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (887503 riadkov) – vyžaduje osobitné spracovanie."
+   "dovod": "Príliš veľký na všeobecný import (890263 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "a31e2011f8f84af2941eaec4a9b1a98f",
    "nazov": "Počet prejazdov cyklistov podľa sčítačov za hodinu",
    "kategoria": "Doprava a komunikácie",
    "upravene": 1796818604000,
-   "riadkov": 887503,
+   "riadkov": 890263,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (887503 riadkov) – vyžaduje osobitné spracovanie."
+   "dovod": "Príliš veľký na všeobecný import (890263 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "083eee637f50442c8eab2776591be209",
    "nazov": "Počet prejazdov vozidiel podľa sčítačov za hodinu",
    "kategoria": "Doprava a komunikácie",
    "upravene": 1796818711000,
-   "riadkov": 516850,
+   "riadkov": 519130,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (516850 riadkov) – vyžaduje osobitné spracovanie."
+   "dovod": "Príliš veľký na všeobecný import (519130 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "34a7ec013dcd4ba4a1bd6f7051e13a78",
@@ -4009,7 +4009,7 @@
    "nazov": "Faktúry Magistrátu hlavného mesta SR Bratislava od roku 2011",
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778151953000,
-   "riadkov": 152448,
+   "riadkov": 152716,
    "stav": "osobitne",
    "kde": "/bratislava/financie#faktury",
    "pozn": "Faktúry magistrátu"
@@ -4039,7 +4039,7 @@
    "nazov": "Faktúry Pohrebníctva mesta Bratislava - MARIANUM",
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778142878000,
-   "riadkov": 17587,
+   "riadkov": 17613,
    "stav": "osobitne",
    "kde": "/bratislava/financie#faktury",
    "pozn": "Faktúry Marianum"
@@ -4188,7 +4188,7 @@
    "nazov": "Objednávky Magistrátu hlavného mesta SR Bratislava od roku 2011",
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778151897000,
-   "riadkov": 66375,
+   "riadkov": 66386,
    "stav": "osobitne",
    "kde": "/bratislava/financie#faktury",
    "pozn": "Objednávky magistrátu"
@@ -4198,7 +4198,7 @@
    "nazov": "Objednávky Odvozu a likvidácie odpadu Bratislava (OLO)",
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778136568000,
-   "riadkov": 12608,
+   "riadkov": 12620,
    "stav": "osobitne",
    "kde": "/bratislava/financie#faktury",
    "pozn": "Objednávky OLO"
@@ -4208,7 +4208,7 @@
    "nazov": "Objednávky Pohrebníctva mesta Bratislava - MARIANUM",
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778142871000,
-   "riadkov": 3461,
+   "riadkov": 3476,
    "stav": "katalog",
    "kde": "/bratislava/katalog/81abdb9566e84d00aaad5ffd953d791a",
    "stlpcov": 7
@@ -4815,7 +4815,7 @@
    "nazov": "Zmluvy Magistrátu hlavného mesta SR Bratislava zverejnené od júla 2022",
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778151852000,
-   "riadkov": 13720,
+   "riadkov": 13734,
    "stav": "na_webe",
    "kde": "/bratislava/financie",
    "pozn": "Zmluvy magistrátu"
@@ -4835,7 +4835,7 @@
    "nazov": "Zmluvy Odvozu a likvidácie odpadu Bratislava (OLO)",
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778136780000,
-   "riadkov": 1970,
+   "riadkov": 1973,
    "stav": "osobitne",
    "kde": "/bratislava/financie#faktury",
    "pozn": "Zmluvy OLO"
@@ -6834,5 +6834,5 @@
    "stlpcov": 7
   }
  ],
- "aktualizovane": "2026-12-22T11:49:05+00:00"
+ "aktualizovane": "2026-12-27T21:45:09+00:00"
 }

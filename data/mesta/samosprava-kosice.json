@@ -1163,8 +1163,8 @@
   {
    "typ": "zmluvy",
    "zdroj": "https://opendata.kosice.sk/datasets/6b66219049674794b462b90512081220",
-   "zaznamov": 47508,
-   "skryte_fyzicke_osoby": 7251,
+   "zaznamov": 47537,
+   "skryte_fyzicke_osoby": 7256,
    "roky": {
     "2010": {
      "pocet": 2,
@@ -1263,10 +1263,10 @@
      "fo_suma": 80771190
     },
     "2026": {
-     "pocet": 1222,
-     "suma": 250963925,
-     "fo_pocet": 563,
-     "fo_suma": 97877649
+     "pocet": 1229,
+     "suma": 251171254,
+     "fo_pocet": 568,
+     "fo_suma": 97884218
     }
    },
    "dodavatelia_posledne_3_roky": [
@@ -1502,8 +1502,8 @@
   {
    "typ": "faktúry",
    "zdroj": "https://opendata.kosice.sk/datasets/f3fae948601148c9a458e375a572c84c",
-   "zaznamov": 90676,
-   "skryte_fyzicke_osoby": 15227,
+   "zaznamov": 90920,
+   "skryte_fyzicke_osoby": 15258,
    "roky": {
     "2010": {
      "pocet": 2,
@@ -1602,47 +1602,47 @@
      "fo_suma": 3347717
     },
     "2026": {
-     "pocet": 6007,
-     "suma": 110900620,
-     "fo_pocet": 728,
-     "fo_suma": 3067013
+     "pocet": 6251,
+     "suma": 113544123,
+     "fo_pocet": 759,
+     "fo_suma": 3264200
     }
    },
    "dodavatelia_posledne_3_roky": [
     {
      "ico": "36205214",
-     "pocet": 533,
-     "suma": 69155077,
+     "pocet": 535,
+     "suma": 69156469,
      "nazov": "KOSIT a.s."
     },
     {
      "ico": "31651518",
-     "pocet": 29,
-     "suma": 59784392,
+     "pocet": 30,
+     "suma": 61192855,
      "nazov": "EUROVIA SK, a.s."
     },
     {
      "ico": "44518684",
-     "pocet": 2433,
-     "suma": 15917094,
+     "pocet": 2471,
+     "suma": 16233786,
      "nazov": "Bytový podnik mesta Košice, s.r.o."
     },
     {
      "ico": "31701914",
-     "pocet": 170,
-     "suma": 10490863,
+     "pocet": 171,
+     "suma": 10537015,
      "nazov": "Dopravný podnik mesta Košice, akciová spoločnosť"
     },
     {
      "ico": "31651402",
-     "pocet": 87,
-     "suma": 10218942,
+     "pocet": 89,
+     "suma": 10238704,
      "nazov": "COLAS Slovakia, a.s."
     },
     {
      "ico": "36570460",
-     "pocet": 363,
-     "suma": 8155279,
+     "pocet": 365,
+     "suma": 8177504,
      "nazov": "Východoslovenská vodárenská spoločnosť, a.s."
     },
     {
@@ -1665,9 +1665,15 @@
     },
     {
      "ico": "36631124",
-     "pocet": 257,
-     "suma": 1825877,
+     "pocet": 260,
+     "suma": 1825912,
      "nazov": "Slovenská pošta, a.s."
+    },
+    {
+     "ico": "50673289",
+     "pocet": 35,
+     "suma": 1722007,
+     "nazov": "Box Park, s.r.o."
     },
     {
      "ico": "31333320",
@@ -1676,10 +1682,10 @@
      "nazov": "Doprastav, a.s."
     },
     {
-     "ico": "50673289",
-     "pocet": 33,
-     "suma": 1504947,
-     "nazov": "Box Park, s.r.o."
+     "ico": "44483767",
+     "pocet": 1657,
+     "suma": 1460343,
+     "nazov": "Energetika Slovensko, a. s."
     },
     {
      "ico": "53684141",
@@ -1688,21 +1694,15 @@
      "nazov": "Yunex, s.r.o."
     },
     {
-     "ico": "44483767",
-     "pocet": 1641,
-     "suma": 1421138,
-     "nazov": "Energetika Slovensko, a. s."
-    },
-    {
      "ico": "35871113",
-     "pocet": 195,
-     "suma": 1304910,
+     "pocet": 198,
+     "suma": 1323217,
      "nazov": "EEI s. r. o."
     },
     {
      "ico": "17078202",
-     "pocet": 642,
-     "suma": 1292173,
+     "pocet": 651,
+     "suma": 1305720,
      "nazov": "Správa mestskej zelene v Košiciach"
     },
     {
@@ -1713,14 +1713,14 @@
     },
     {
      "ico": "47575832",
-     "pocet": 12,
-     "suma": 1158370,
+     "pocet": 13,
+     "suma": 1171113,
      "nazov": "USD Lučenec s.r.o."
     },
     {
      "ico": "35697270",
-     "pocet": 422,
-     "suma": 1065782,
+     "pocet": 426,
+     "suma": 1070176,
      "nazov": "Orange Slovensko, a.s."
     },
     {
@@ -1809,6 +1809,13 @@
      "popis": "Stavebné práce - Modernizácia električkových tratí, 2.etapa"
     },
     {
+     "datum": "2026-10-22",
+     "dodavatel": "EUROVIA SK, a.s.",
+     "ico": "31651518",
+     "suma": 1408463.1,
+     "popis": "Stavebné práce - Modernizácia električkových tratí MET, 2.etapa"
+    },
+    {
      "datum": "2026-03-11",
      "dodavatel": "KOSIT a.s.",
      "ico": "36205214",
@@ -1828,21 +1835,14 @@
      "ico": "31701914",
      "suma": 763887.6,
      "popis": "Odplata - prevádzka a údržba VO za III. stvrťrok 2026"
-    },
-    {
-     "datum": "2026-09-13",
-     "dodavatel": "Dopravný podnik mesta Košice, akciová spoločnosť",
-     "ico": "31701914",
-     "suma": 644955.94,
-     "popis": "Zámena nehnuteľností"
     }
    ]
   },
   {
    "typ": "objednávky",
    "zdroj": "https://opendata.kosice.sk/datasets/06d4cb2866c54b43bb1997f7edf86f4d",
-   "zaznamov": 24597,
-   "skryte_fyzicke_osoby": 5258,
+   "zaznamov": 24600,
+   "skryte_fyzicke_osoby": 5259,
    "roky": {
     "2011": {
      "pocet": 991,
@@ -1935,10 +1935,10 @@
      "fo_suma": 532883
     },
     "2026": {
-     "pocet": 1959,
-     "suma": 12731001,
-     "fo_pocet": 258,
-     "fo_suma": 470389
+     "pocet": 1962,
+     "suma": 12731855,
+     "fo_pocet": 259,
+     "fo_suma": 470569
     }
    },
    "dodavatelia_posledne_3_roky": [
@@ -2172,5 +2172,5 @@
    ]
   }
  ],
- "aktualizovane": "2026-12-22T11:57:16+00:00"
+ "aktualizovane": "2026-12-27T21:49:11+00:00"
 }

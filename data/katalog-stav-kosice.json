@@ -2,7 +2,7 @@
  "zdroj": "https://opendata.kosice.sk",
  "pocty": {
   "vynechane": 51,
-  "katalog": 39
+  "katalog": 40
  },
  "datasety": [
   {
@@ -10,9 +10,9 @@
    "nazov": "Cyklosčítače Košice - prašnosť",
    "kategoria": "Bezpečnosť, zdravie",
    "upravene": 1764683916000,
-   "riadkov": 391658,
+   "riadkov": 392343,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (391658 riadkov) – vyžaduje osobitné spracovanie."
+   "dovod": "Príliš veľký na všeobecný import (392343 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "6323640be4234b479f760435a2654c78",
@@ -136,7 +136,7 @@
    "nazov": "Cyklosčítače Košice - pohyb",
    "kategoria": "Doprava, parkovanie",
    "upravene": 1764684099000,
-   "riadkov": 186002,
+   "riadkov": 186482,
    "stav": "vynechane",
    "dovod": "Mapová vrstva bez pravidla na spracovanie – doplniť do osobitného zberu."
   },
@@ -269,11 +269,11 @@
    "id": "e88d914c920b44d99255e28011f112d0",
    "nazov": "Komisie Mestského zastupiteľstva v Košiciach",
    "kategoria": "Ostatné",
-   "upravene": 1764685488000,
-   "riadkov": 558,
+   "upravene": 1797950434000,
+   "riadkov": 111,
    "stav": "katalog",
    "kde": "/kosice/katalog/e88d914c920b44d99255e28011f112d0",
-   "stlpcov": 14
+   "stlpcov": 11
   },
   {
    "id": "85b4440eaf1041f8b654fd4d72ee8032",
@@ -289,11 +289,11 @@
    "id": "e14621b3e8ff40ebbddf065abfd20442",
    "nazov": "Mestská rada v Košiciach",
    "kategoria": "Ostatné",
-   "upravene": 1764598906000,
-   "riadkov": 53,
+   "upravene": 1797946741000,
+   "riadkov": 9,
    "stav": "katalog",
    "kde": "/kosice/katalog/e14621b3e8ff40ebbddf065abfd20442",
-   "stlpcov": 14
+   "stlpcov": 10
   },
   {
    "id": "0514d9e4151b420a855f4837c7a282ef",
@@ -383,6 +383,16 @@
    "dovod": "Príliš veľký na všeobecný import (85854 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
+   "id": "f891a2611f1f4eda99771cdde6602e45",
+   "nazov": "Hlasovanie poslancov mestského zastupiteľstva - volebné obdobie 2026 - 2030",
+   "kategoria": "Politika, voľby, orgány",
+   "upravene": 1797943384000,
+   "riadkov": 2550,
+   "stav": "katalog",
+   "kde": "/kosice/katalog/f891a2611f1f4eda99771cdde6602e45",
+   "stlpcov": 26
+  },
+  {
    "id": "33fc61f8fd924ff6b5795f091ff6a551",
    "nazov": "Komunálne voľby 2026 - volebné obvody",
    "kategoria": "Politika, voľby, orgány",
@@ -409,7 +419,7 @@
    "riadkov": 274,
    "stav": "katalog",
    "kde": "/kosice/katalog/45082ed67c8e48b284f5b8d76f4e460b",
-   "stlpcov": 11
+   "stlpcov": 10
   },
   {
    "id": "c7fb0cafb20c409da52971502f544974",
@@ -419,7 +429,7 @@
    "riadkov": 8,
    "stav": "katalog",
    "kde": "/kosice/katalog/c7fb0cafb20c409da52971502f544974",
-   "stlpcov": 10
+   "stlpcov": 9
   },
   {
    "id": "9f56d6b2f1e743f4bd5d3eea6f45df7e",
@@ -429,7 +439,7 @@
    "riadkov": 51,
    "stav": "katalog",
    "kde": "/kosice/katalog/9f56d6b2f1e743f4bd5d3eea6f45df7e",
-   "stlpcov": 15
+   "stlpcov": 14
   },
   {
    "id": "2a785f5c4dd14601a2ac284d56e83014",
@@ -439,7 +449,7 @@
    "riadkov": 44,
    "stav": "katalog",
    "kde": "/kosice/katalog/2a785f5c4dd14601a2ac284d56e83014",
-   "stlpcov": 15
+   "stlpcov": 14
   },
   {
    "id": "9dcf05e343c6481599fe96d03183777a",
@@ -449,7 +459,7 @@
    "riadkov": 43,
    "stav": "katalog",
    "kde": "/kosice/katalog/9dcf05e343c6481599fe96d03183777a",
-   "stlpcov": 15
+   "stlpcov": 14
   },
   {
    "id": "76717095010543fb9f28320ea010f1cd",
@@ -459,7 +469,7 @@
    "riadkov": 41,
    "stav": "katalog",
    "kde": "/kosice/katalog/76717095010543fb9f28320ea010f1cd",
-   "stlpcov": 23
+   "stlpcov": 22
   },
   {
    "id": "60e2e6efd9d54536833f3f186bb6aedd",
@@ -469,14 +479,14 @@
    "riadkov": 52,
    "stav": "katalog",
    "kde": "/kosice/katalog/60e2e6efd9d54536833f3f186bb6aedd",
-   "stlpcov": 24
+   "stlpcov": 23
   },
   {
    "id": "93a7751a8aa4437d8a366f093f98c8a3",
    "nazov": "Úradná tabuľa Mesta Košice",
    "kategoria": "Politika, voľby, orgány",
    "upravene": 1764750909000,
-   "riadkov": 82,
+   "riadkov": 77,
    "stav": "vynechane",
    "dovod": "Názvy dokumentov na úradnej tabuli môžu obsahovať mená fyzických osôb (napr. doručovanie písomností) – nezverejňujeme."
   },
@@ -682,28 +692,28 @@
    "id": "f3fae948601148c9a458e375a572c84c",
    "nazov": "Dodávateľské faktúry mesta Košice",
    "kategoria": "Zmluvy, faktúry, objednávky",
-   "upravene": 1797905593000,
-   "riadkov": 90676,
+   "upravene": 1798250744000,
+   "riadkov": 90920,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (90676 riadkov) – vyžaduje osobitné spracovanie."
+   "dovod": "Príliš veľký na všeobecný import (90920 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "06d4cb2866c54b43bb1997f7edf86f4d",
    "nazov": "Objednávky mesta Košice",
    "kategoria": "Zmluvy, faktúry, objednávky",
-   "upravene": 1797905658000,
-   "riadkov": 24597,
+   "upravene": 1798250808000,
+   "riadkov": 24600,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (24597 riadkov) – vyžaduje osobitné spracovanie."
+   "dovod": "Príliš veľký na všeobecný import (24600 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "6b66219049674794b462b90512081220",
    "nazov": "Zmluvy mesta Košice",
    "kategoria": "Zmluvy, faktúry, objednávky",
-   "upravene": 1797906113000,
-   "riadkov": 47508,
+   "upravene": 1798250903000,
+   "riadkov": 47537,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (47508 riadkov) – vyžaduje osobitné spracovanie."
+   "dovod": "Príliš veľký na všeobecný import (47537 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "9961c8a9cd8e461d8bee1414833746b9",
@@ -802,9 +812,9 @@
    "nazov": "Meteostanice na vybraných ZŠ mesta Košice",
    "kategoria": "Životné prostredie a klíma",
    "upravene": 1795680496000,
-   "riadkov": 802572,
+   "riadkov": 811523,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (802572 riadkov) – vyžaduje osobitné spracovanie."
+   "dovod": "Príliš veľký na všeobecný import (811523 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "975951e6113543768e960c96bbc75f3b",
@@ -855,5 +865,5 @@
    "dovod": "Mapová vrstva bez pravidla na spracovanie – doplniť do osobitného zberu."
   }
  ],
- "aktualizovane": "2026-12-22T11:53:40+00:00"
+ "aktualizovane": "2026-12-27T21:47:10+00:00"
 }

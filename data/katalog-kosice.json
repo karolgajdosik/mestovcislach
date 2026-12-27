@@ -1,6 +1,6 @@
 {
  "zdroj": "https://opendata.kosice.sk",
- "pocet": 90,
+ "pocet": 91,
  "datasety": [
   {
    "id": "3d46429c163244a4aaac4a654e692167",
@@ -1072,7 +1072,7 @@
    "popis": "Dataset obsahuje namerané údaje z cyklosčítačov v oblasti Košíc.",
    "jazyk": "sk-sk",
    "licencia": "Creative Commons Attribution 4.0 International License",
-   "velkost": 35700736,
+   "velkost": 35790848,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -1091,7 +1091,7 @@
      "nazov": "KE_pocitadla",
      "druh": "vrstva",
      "geometria": "esriGeometryPoint",
-     "pocet": 186002,
+     "pocet": 186482,
      "polia": [
       [
        "OBJECTID",
@@ -1199,7 +1199,7 @@
    "popis": "Dataset obsahuje namerané hodnoty prašnosti PM2,5 v µg/m³.",
    "jazyk": "en-gb",
    "licencia": "Creative Commons Attribution 4.0 International License",
-   "velkost": 64544768,
+   "velkost": 64659456,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -1219,7 +1219,7 @@
      "nazov": "KE_pocitadla_dustiness",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 391658,
+     "pocet": 392343,
      "polia": [
       [
        "OBJECTID",
@@ -1380,7 +1380,7 @@
    "kategorie": [
     "/Categories/Samospráva/Zmluvy, faktúry, objednávky"
    ],
-   "upravene": 1797905593000,
+   "upravene": 1798250744000,
    "popis": "Dataset obsahuje denne aktualizovaný zoznam dodávateľských faktúr.",
    "jazyk": "",
    "licencia": "Creative Commons Attribution 4.0 International License",
@@ -1397,7 +1397,7 @@
     "Hosted Service",
     "View Service"
    ],
-   "upravene_ms": 1797905593000,
+   "upravene_ms": 1798250744000,
    "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/Dodávateľské_faktúry_Mesta_Košice/FeatureServer",
    "vrstvy": [
     {
@@ -1405,7 +1405,7 @@
      "nazov": "dodavatelske_faktury",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 90676,
+     "pocet": 90920,
      "polia": [
       [
        "organizacia_ICO",
@@ -2850,6 +2850,195 @@
    ]
   },
   {
+   "id": "f891a2611f1f4eda99771cdde6602e45",
+   "nazov": "Hlasovanie poslancov mestského zastupiteľstva - volebné obdobie 2026 - 2030",
+   "typ": "Feature Service",
+   "url": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/hlasovanie_2026_2030/FeatureServer",
+   "tagy": [
+    "zastupitelstvo",
+    "mestske zastupitelstvo",
+    "poslanec",
+    "hlasovanie"
+   ],
+   "kategorie": [
+    "/Categories/Samospráva/Politika, voľby, orgány"
+   ],
+   "upravene": 1797943384000,
+   "popis": "Dataset obsahuje dáta z hlasovacieho systému Mestského zastupiteľstva v Košiciach.",
+   "jazyk": "sk",
+   "licencia": "Creative Commons Attribution 4.0 International License",
+   "velkost": 2187264,
+   "typove_slova": [
+    "ArcGIS Server",
+    "Data",
+    "Feature Access",
+    "Feature Service",
+    "Metadata",
+    "Service",
+    "Singlelayer",
+    "Table",
+    "Hosted Service"
+   ],
+   "upravene_ms": 1797943384000,
+   "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/hlasovanie_2026_2030/FeatureServer",
+   "vrstvy": [
+    {
+     "id": 0,
+     "nazov": "hlasovanie_2026_2030",
+     "druh": "tabulka",
+     "geometria": null,
+     "pocet": 2550,
+     "polia": [
+      [
+       "zastupitelstvo_nazov",
+       "String",
+       "zastupitelstvo_nazov"
+      ],
+      [
+       "volebne_obdobie",
+       "String",
+       "volebne_obdobie"
+      ],
+      [
+       "zasadnutie_cislo",
+       "String",
+       "zasadnutie_cislo"
+      ],
+      [
+       "zasadnutie_nazov",
+       "String",
+       "zasadnutie_nazov"
+      ],
+      [
+       "bod_cislo",
+       "String",
+       "bod_cislo"
+      ],
+      [
+       "bod_nazov",
+       "String",
+       "bod_nazov"
+      ],
+      [
+       "hlasovanie_cislo",
+       "String",
+       "hlasovanie_cislo"
+      ],
+      [
+       "hlasovanie_poznamka",
+       "String",
+       "hlasovanie_poznamka"
+      ],
+      [
+       "hlasovanie_kategoria",
+       "String",
+       "hlasovanie_kategoria"
+      ],
+      [
+       "hlasovanie_utajenie",
+       "String",
+       "hlasovanie_utajenie"
+      ],
+      [
+       "hlasovanie_datum",
+       "String",
+       "hlasovanie_datum"
+      ],
+      [
+       "hlasovanie_cas",
+       "String",
+       "hlasovanie_cas"
+      ],
+      [
+       "poslanec_titul_pred",
+       "String",
+       "poslanec_titul_pred"
+      ],
+      [
+       "poslanec_meno",
+       "String",
+       "poslanec_meno"
+      ],
+      [
+       "poslanec_priezvisko",
+       "String",
+       "poslanec_priezvisko"
+      ],
+      [
+       "poslanec_titul_za",
+       "String",
+       "poslanec_titul_za"
+      ],
+      [
+       "poslanec_klub",
+       "String",
+       "poslanec_klub"
+      ],
+      [
+       "poslanec_hlasoval",
+       "String",
+       "poslanec_hlasoval"
+      ],
+      [
+       "rucny_hlas",
+       "String",
+       "rucny_hlas"
+      ],
+      [
+       "pocet_poslancov",
+       "Integer",
+       "pocet_poslancov"
+      ],
+      [
+       "pocet_pritomnych",
+       "Integer",
+       "pocet_pritomnych"
+      ],
+      [
+       "pocet_nepritomnych",
+       "Integer",
+       "pocet_nepritomnych"
+      ],
+      [
+       "pocet_ZA",
+       "Integer",
+       "pocet_ZA"
+      ],
+      [
+       "pocet_proti",
+       "Integer",
+       "pocet_proti"
+      ],
+      [
+       "pocet_zdrzal_sa",
+       "Integer",
+       "pocet_zdrzal_sa"
+      ],
+      [
+       "pocet_nehlasoval",
+       "Integer",
+       "pocet_nehlasoval"
+      ],
+      [
+       "pocet_neplatny",
+       "Integer",
+       "pocet_neplatny"
+      ],
+      [
+       "datum_zverejnenia",
+       "String",
+       "datum_zverejnenia"
+      ],
+      [
+       "ObjectId",
+       "OID",
+       "ObjectId"
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "id": "41f5bd67fe28450cb4ab20d025505510",
    "nazov": "Hodnotenie zraniteľnosti mesta Košice - expozícia územia extrémnym teplotám",
    "typ": "Feature Service",
@@ -3860,11 +4049,11 @@
    "kategorie": [
     "/Categories/Samospráva/Ostatné"
    ],
-   "upravene": 1764685488000,
-   "popis": "Dataset obsahuje zoznam členov jednotlivých komisií Mestského zastupiteľstva v Košiciach.",
+   "upravene": 1797950434000,
+   "popis": "Dataset obsahuje zoznam členov komisií Mestského zastupiteľstva v Košiciach.",
    "jazyk": "sk",
    "licencia": "Creative Commons Attribution 4.0 International License",
-   "velkost": 253952,
+   "velkost": 65536,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -3876,15 +4065,15 @@
     "Table",
     "Hosted Service"
    ],
-   "upravene_ms": 1764685488000,
+   "upravene_ms": 1797950434000,
    "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/Komisie_2018_2022_final/FeatureServer",
    "vrstvy": [
     {
      "id": 0,
-     "nazov": "Komisie Mestského zastupiteľstva v Košiciach",
+     "nazov": "Komisie_2018_2022_final",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 558,
+     "pocet": 111,
      "polia": [
       [
        "organ_samospravy",
@@ -3942,7 +4131,7 @@
        "volba_uznesenie_mz_cislo"
       ],
       [
-       "volba_uznesenie_mz_datum_prijat",
+       "volba_uznesenie_mz_datum_prijatia",
        "String",
        "volba_uznesenie_mz_datum_prijatia"
       ],
@@ -3957,7 +4146,7 @@
        "odvolanie_uznesenie_mz_cislo"
       ],
       [
-       "odvolanie_uznesenie_mz_datum_pr",
+       "odvolanie_uznesenie_mz_datum_prijatia",
        "String",
        "odvolanie_uznesenie_mz_datum_prijatia"
       ],
@@ -5181,11 +5370,11 @@
     "/Categories/Samospráva/Ostatné",
     "/Categories/Samospráva/Politika, voľby, orgány"
    ],
-   "upravene": 1764598906000,
+   "upravene": 1797946741000,
    "popis": "Dataset obsahuje zoznam členov Mestskej rady v Košiciach.",
    "jazyk": "sk",
    "licencia": "Creative Commons Attribution 4.0 International License",
-   "velkost": 32768,
+   "velkost": 16384,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -5195,7 +5384,7 @@
     "Service",
     "Hosted Service"
    ],
-   "upravene_ms": 1764598906000,
+   "upravene_ms": 1797946741000,
    "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/Mestská_rada_v_Košiciach/FeatureServer",
    "vrstvy": [
     {
@@ -5203,7 +5392,7 @@
      "nazov": "Mestská_rada_v_Košiciach",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 53,
+     "pocet": 9,
      "polia": [
       [
        "organ_samospravy",
@@ -5266,7 +5455,7 @@
        "volba_uznesenie_mz_cislo"
       ],
       [
-       "volba_uznesenie_mz_datum_prijat",
+       "volba_uznesenie_mz_datum_prijatia",
        "String",
        "volba_uznesenie_mz_datum_prijatia"
       ],
@@ -5286,7 +5475,7 @@
        "odvolanie_uznesenie_mz_cislo"
       ],
       [
-       "odvolanie_uznesenie_mz_datum_pr",
+       "odvolanie_uznesenie_mz_datum_prijatia",
        "String",
        "odvolanie_uznesenie_mz_datum_prijatia"
       ],
@@ -5660,7 +5849,7 @@
      "nazov": "meteostanice_ce_climate",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 802572,
+     "pocet": 811523,
      "polia": [
       [
        "OBJECTID",
@@ -5752,7 +5941,7 @@
    "kategorie": [
     "/Categories/Samospráva/Zmluvy, faktúry, objednávky"
    ],
-   "upravene": 1797905658000,
+   "upravene": 1798250808000,
    "popis": "Dataset obsahuje denne aktualizovaný zoznam objednávok.",
    "jazyk": "",
    "licencia": "Creative Commons Attribution 4.0 International License",
@@ -5769,7 +5958,7 @@
     "Hosted Service",
     "View Service"
    ],
-   "upravene_ms": 1797905658000,
+   "upravene_ms": 1798250808000,
    "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/objednavky_zobrazenie/FeatureServer",
    "vrstvy": [
     {
@@ -5777,7 +5966,7 @@
      "nazov": "objednavky",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 24597,
+     "pocet": 24600,
      "polia": [
       [
        "organizacia_ICO",
@@ -5881,7 +6070,7 @@
       ],
       [
        "datum_zverejnenia",
-       "Date",
+       "String",
        "datum_zverejnenia"
       ],
       [
@@ -5896,7 +6085,7 @@
       ],
       [
        "datum_aktualizacie",
-       "Date",
+       "String",
        "datum_aktualizacie"
       ],
       [
@@ -10305,7 +10494,7 @@
    "kategorie": [
     "/Categories/Samospráva/Zmluvy, faktúry, objednávky"
    ],
-   "upravene": 1797906113000,
+   "upravene": 1798250903000,
    "popis": "Dataset obsahuje denne aktualizovaný zoznam zmlúv.",
    "jazyk": "",
    "licencia": "Creative Commons Attribution 4.0 International License",
@@ -10322,7 +10511,7 @@
     "Hosted Service",
     "View Service"
    ],
-   "upravene_ms": 1797906113000,
+   "upravene_ms": 1798250903000,
    "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/zmluvy_zobrazenie/FeatureServer",
    "vrstvy": [
     {
@@ -10330,7 +10519,7 @@
      "nazov": "zmluvy",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 47508,
+     "pocet": 47537,
      "polia": [
       [
        "organizacia_ICO",
@@ -11312,7 +11501,7 @@
      "nazov": "uradna_tabula",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 82,
+     "pocet": 77,
      "polia": [
       [
        "OBJECTID",
@@ -11506,5 +11695,5 @@
    ]
   }
  ],
- "aktualizovane": "2026-12-22T11:53:32+00:00"
+ "aktualizovane": "2026-12-27T21:47:06+00:00"
 }
