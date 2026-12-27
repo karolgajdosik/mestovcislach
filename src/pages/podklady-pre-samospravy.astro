@@ -1,0 +1,159 @@
+---
+// Ponuka grafických podkladov pre mestá, obce a kraje s dopytovým formulárom (functions/api/dopyt.ts).
+// O cene sa tu zámerne nepíše (rozhodnutie majiteľa 27. 12. 2026).
+import Base from '../layouts/Base.astro';
+---
+<Base title="Podklady pre mestá, obce a kraje – mestovcislach.sk" description="Mestám, obciam a krajom pripravíme podklady, ktoré ich čísla ukážu v obraze: obrázky, mapy a krátke videá na web, sociálne siete alebo do novín.">
+  <section class="pp-uvod">
+    <div class="pp-hore">
+      <div>
+        <h1>Aký príbeh má vaša obec?</h1>
+        <p>Mestám, obciam a krajom pripravíme podklady, ktoré ich čísla ukážu v obraze: obrázky, mapy a krátke videá na web, sociálne siete alebo do novín.</p>
+        <a class="pp-tl" href="#dopyt">Napísať o podklady</a>
+      </div>
+      <div>
+        <label for="pp-hladaj">Pozrite sa na svoju obec</label>
+        <input id="pp-hladaj" list="pp-zoznam" placeholder="Napríklad Miloslavov" autocomplete="off" />
+        <datalist id="pp-zoznam"></datalist>
+      </div>
+    </div>
+    <svg id="pp-ulica" data-ulica-hlavna></svg>
+    <div class="pp-popis"><p id="pp-veta" aria-live="polite">Načítavam údaje…</p><p id="pp-pozn"></p></div>
+  </section>
+
+  <section class="pp-sekcia">
+    <h2>Takto môžu podklady vyzerať</h2>
+    <p>Ukážky sme pripravili sami z verejných údajov.</p>
+    <div class="pp-ukazky">
+      <figure><img src="/img/podklady/levoca.jpg" alt="Priestorová mapa Levoče: 62,9 % územia sú lesy, v roku 2025 tu žilo 13 779 ľudí" width="1080" height="1350" loading="lazy" decoding="async" /><figcaption><b>Priestorová mapa</b>Územie obce s terénom, lesmi a zástavbou.</figcaption></figure>
+      <figure><video src="/img/podklady/ulica.mp4" poster="/img/podklady/ulica.jpg" width="1080" height="1920" controls playsinline preload="none" aria-label="Video: Miloslavov narástol zo 742 ľudí v roku 1993 na 7 005 v roku 2025"></video><figcaption><b>Krátke video</b>Obec rastie rok po roku, s hudbou.</figcaption></figure>
+      <figure><img src="/img/podklady/nitra.jpg" alt="Priestorová mapa Nitry s piatimi chránenými územiami" width="1080" height="1350" loading="lazy" decoding="async" /><figcaption><b>Mapa k jednej téme</b>Napríklad chránené územia, parky alebo školy.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pp-sekcia">
+    <h2>O čom môžu byť</h2>
+    <div class="pp-temy">
+      <div><h3>Ako sa obec menila</h3><p>Počet obyvateľov od roku 1993, narodení, zomrelí a sťahovanie.</p></div>
+      <div><h3>Kto v nej žije</h3><p>Vek, vzdelanie a domácnosti podľa sčítania.</p></div>
+      <div><h3>Ako hospodári</h3><p>Príjmy, výdavky a majetok obce zrozumiteľne pre obyvateľov.</p></div>
+      <div><h3>Čo ju obklopuje</h3><p>Lesy, polia, voda a chránené územia na mape.</p></div>
+      <div><h3>Ako triedi a stavia</h3><p>Odpad a nové byty po rokoch.</p></div>
+      <div><h3>Vaše vlastné údaje</h3><p>Výročie obce, dokončená cesta, návštevnosť knižnice či kúpaliska.</p></div>
+    </div>
+  </section>
+
+  <section class="pp-sekcia">
+    <h2>Ako to prebieha</h2>
+    <ol class="pp-kroky">
+      <li><h3>Napíšete nám</h3><p>Stačí názov obce a čo chcete ukázať.</p></li>
+      <li><h3>Pošleme návrh</h3><p>S číslami a ich zdrojom, aby ste si ich mohli overiť.</p></li>
+      <li><h3>Schválite ho</h3><p>Bez vášho súhlasu nič spoločné nezverejníme.</p></li>
+    </ol>
+  </section>
+
+  <section class="pp-dopyt" id="dopyt">
+    <div>
+      <h2>Napíšte nám o svojej obci</h2>
+      <p>Ozveme sa vám na e-mail, ktorý uvediete. Radšej píšete priamo? Sme na <!--email_off--><a href="mailto:info@mestovcislach.sk">info@mestovcislach.sk</a><!--/email_off-->.</p>
+    </div>
+    <form id="pp-form" novalidate>
+      <div><label for="pp-obec">Mesto, obec alebo kraj</label><input id="pp-obec" name="obec" list="pp-zoznam" maxlength="120" required autocomplete="off" /></div>
+      <div class="pp-dva">
+        <div><label for="pp-meno">Vaše meno (nepovinné)</label><input id="pp-meno" name="meno" maxlength="100" autocomplete="name" /></div>
+        <div><label for="pp-email">E-mail</label><input id="pp-email" name="email" type="email" maxlength="254" required autocomplete="email" inputmode="email" /></div>
+      </div>
+      <div><label for="pp-druh">Čo by sa vám hodilo</label>
+        <select id="pp-druh" name="druh"><option>Ešte neviem, poraďte mi</option><option>Obrázok na sociálne siete</option><option>Krátke video</option><option>Mapa obce</option><option>Podklady do novín alebo na web</option></select></div>
+      <div><label for="pp-sprava">Čo chcete ukázať (nepovinné)</label><textarea id="pp-sprava" name="sprava" rows="4" maxlength="2000" placeholder="Napríklad ako sa obec zmenila za posledných 30 rokov"></textarea></div>
+      <label class="pp-pasca" aria-hidden="true">Web <input name="web" tabindex="-1" autocomplete="off" /></label>
+      <button class="pp-tl" type="submit">Odoslať dopyt</button>
+      <p class="pp-stav" role="status" aria-live="polite"></p>
+      <p class="pp-male">Údaje použijeme len na odpoveď na váš dopyt. <a href="/sukromie#dopyt">Viac o ochrane súkromia</a>.</p>
+    </form>
+  </section>
+</Base>
+
+<script>
+  import { ulica, poschodie, cislo, type Rad } from '../scripts/ulica';
+  type Obec = [string, string, Rad, string[]];
+  const $ = <T extends Element>(id: string) => document.getElementById(id) as unknown as T;
+  const hladaj = $<HTMLInputElement>('pp-hladaj'), pole = $<HTMLInputElement>('pp-obec'), veta = $<HTMLElement>('pp-veta');
+  let obce: Obec[] = [], roky: string[] = [];
+  const meno = (o: Obec) => `${o[0]} (okres ${o[1]})`;
+  const najdi = (t: string) => { const q = t.trim().toLowerCase(); return obce.find((o) => meno(o).toLowerCase() === q) ?? obce.find((o) => o[0].toLowerCase() === q); };
+  const ludi = (n: number) => `${cislo(n)} ${n === 1 ? 'človek' : n < 5 ? 'ľudia' : 'ľudí'}`;
+  function ukaz(o: Obec) {
+    const i = o[2].findIndex(Boolean), P = poschodie(o[2]);
+    ulica($<SVGSVGElement>('pp-ulica'), o[0], o[2], roky);
+    veta.textContent = `${o[0]}: počet obyvateľov v roku ${roky[i]} bol ${cislo(o[2][i]!)}, v roku ${roky.at(-1)} ${cislo(o[2].at(-1)!)}.`;
+    $<HTMLElement>('pp-pozn').textContent = `Jedno poschodie je ${ludi(P)}. Obyvatelia k 31. 12.: ŠÚ SR.${o[3].length ? ` Číslo z roku ${roky[0]} zahŕňa aj neskôr odčlenené obce: ${o[3].join(', ')}.` : ''}`;
+  }
+  fetch('/data/ulice.json').then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => {
+    ({ roky, obce } = d);
+    $<HTMLDataListElement>('pp-zoznam').replaceChildren(...obce.map((o) => { const e = document.createElement('option'); e.value = meno(o); return e; }));
+    ukaz(najdi(hladaj.value) ?? najdi('Miloslavov') ?? obce[0]);
+  }).catch(() => { veta.textContent = 'Údaje sa nenačítali. Skúste obnoviť stránku.'; });
+  hladaj.addEventListener('input', () => { const o = najdi(hladaj.value); if (o) { ukaz(o); pole.value = meno(o); } });
+
+  const f = $<HTMLFormElement>('pp-form'), stav = f.querySelector('.pp-stav')!, tl = f.querySelector('button')!;
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries([...new FormData(f)].map(([k, v]) => [k, String(v).trim()]));
+    if (!d.obec) { stav.textContent = 'Doplňte názov mesta, obce alebo kraja.'; pole.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { stav.textContent = 'Skontrolujte e-mailovú adresu, aby sme vám mohli odpovedať.'; $<HTMLInputElement>('pp-email').focus(); return; }
+    tl.disabled = true;
+    stav.textContent = 'Odosielam…';
+    try {
+      const r = await fetch('/api/dopyt', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+      stav.textContent = (await r.json()).sprava;
+      if (r.ok) f.reset();
+    } catch {
+      stav.textContent = 'Dopyt sa neodoslal. Napíšte nám, prosím, na info@mestovcislach.sk.';
+    } finally {
+      tl.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  .pp-uvod { border-radius: 22px; overflow: hidden; color: #fff; background: linear-gradient(#1a1250, #5a2483 45%, #d1476f 82%, #ff9a5e); }
+  .pp-hore { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 24px 56px; align-items: end; padding: clamp(26px, 5vw, 52px) clamp(20px, 4vw, 48px) 0; }
+  .pp-uvod h1 { margin: 0; font-size: clamp(2.3rem, 5.6vw, 3.8rem); line-height: 1.05; letter-spacing: -.025em; color: #fff; text-wrap: balance; }
+  .pp-hore p { margin: 16px 0 22px; font-size: 1.12rem; }
+  .pp-uvod svg { display: block; width: 100%; height: clamp(300px, 40vw, 450px); margin-top: 20px; }
+  .pp-popis { padding: 6px clamp(20px, 4vw, 48px) 24px; background: #2b2350; }
+  .pp-popis p { margin: 0; } .pp-popis p + p { margin-top: 4px; font-size: .92rem; color: #d6ccf2; }
+  .pp-tl { display: inline-flex; align-items: center; justify-self: start; min-height: 50px; padding: 0 24px; border: 0; border-radius: 12px; background: #ffd76e; color: #1d1246; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+  .pp-tl:hover { background: #ffe59c; } .pp-tl:disabled { opacity: .6; cursor: wait; }
+  .pp-uvod :focus-visible, .pp-dopyt :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .pp-uvod label, .pp-dopyt label { display: block; margin-bottom: 8px; font-weight: 700; }
+  .pp-uvod input, .pp-dopyt input, .pp-dopyt textarea, .pp-dopyt select { box-sizing: border-box; width: 100%; min-height: 50px; padding: 11px 15px; border: 2px solid #8f7fc4; border-radius: 11px; background: #160f3c; color: #fff; font: inherit; font-size: 1rem; }
+  .pp-uvod input::placeholder, .pp-dopyt textarea::placeholder { color: #b9aedd; opacity: 1; }
+  .pp-sekcia { margin: clamp(44px, 6vw, 72px) 0; }
+  .pp-sekcia h2, .pp-dopyt h2 { margin: 0; font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.1; letter-spacing: -.02em; }
+  .pp-sekcia > p { margin: 10px 0 0; color: var(--muted); }
+  .pp-ukazky { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 26px; }
+  .pp-ukazky figure { margin: 0; }
+  .pp-ukazky img, .pp-ukazky video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; background: #1a1250; }
+  .pp-ukazky video { object-position: top; }
+  .pp-ukazky figcaption { margin-top: 12px; } .pp-ukazky b { display: block; }
+  .pp-temy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; margin-top: 22px; }
+  .pp-temy div { padding: 16px 0; border-top: 1px solid var(--line); }
+  .pp-sekcia h3 { margin: 0; font-size: 1.2rem; } .pp-sekcia h3 + p { margin: 5px 0 0; }
+  .pp-kroky { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 26px 0 0; padding: 0; list-style: none; counter-reset: krok; }
+  .pp-kroky li { counter-increment: krok; } .pp-kroky li::before { content: counter(krok); display: block; font: 700 2.6rem/1.2 var(--mono); color: var(--accent); }
+  .pp-dopyt { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 28px 56px; padding: clamp(26px, 5vw, 52px) clamp(20px, 4vw, 48px); border-radius: 22px; background: #241858; color: #fff; scroll-margin-top: 90px; }
+  .pp-dopyt h2 { color: #fff; } .pp-dopyt p { margin: 14px 0 0; } .pp-dopyt p a { color: #ffd76e; }
+  .pp-dopyt form { display: grid; gap: 18px; } .pp-dopyt form p { margin: 0; } .pp-dva { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .pp-stav { font-weight: 700; } .pp-stav:empty { display: none; } .pp-male { font-size: .9rem; color: #d6ccf2; }
+  .pp-dopyt .pp-pasca { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  @media (max-width: 800px) { .pp-hore, .pp-ukazky, .pp-temy, .pp-kroky, .pp-dopyt { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 480px) { .pp-dva { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<style is:global>
+  svg[data-ulica-hlavna] text { fill: #fff; text-anchor: middle; font-family: var(--mono); }
+  .ulica-dom { transform-box: fill-box; transform-origin: bottom; animation: ulica-rast .7s cubic-bezier(.2, .8, .3, 1) both; }
+  @keyframes ulica-rast { from { transform: scaleY(0); } }
+  @media (prefers-reduced-motion: reduce) { .ulica-dom { animation: none; } }
+</style>

@@ -1,0 +1,58 @@
+---
+// Ponuka grafických podkladov pre samosprávy na stránke obce (schválil majiteľ 27. 12. 2026). O cene sa tu zámerne nepíše.
+import { radUlice, rokyUlice } from '../lib/ulica';
+import { odclenenieObce } from '../lib/odclenene';
+import { zoznam } from '../lib/obce';
+const { kod, nazov } = Astro.props as { kod: string; nazov: string };
+const rad = radUlice(kod);
+// číslo za prvý rok zahŕňa aj obce, ktoré sa odčlenili neskôr
+const nove = (odclenenieObce(kod)?.nove ?? []).map((n) => zoznam().find((o) => o.kod === n.kod)?.nazov).filter(Boolean);
+---
+{rad && (
+  <section class="pas-pod" aria-labelledby="pas-pod-h">
+    <div>
+      <h2 id="pas-pod-h"><span translate="no">{nazov}</span> v obraze</h2>
+      <p>Pracujete pre túto samosprávu? Pripravíme vám jej čísla ako obrázok, mapu alebo video.</p>
+      {nove.length > 0 && <p class="pas-pozn">Číslo z roku {rokyUlice()[0]} zahŕňa aj neskôr odčlenené obce: {nove.join(', ')}.</p>}
+      <a href="/podklady-pre-samospravy/">Pozrieť ukážky</a>
+    </div>
+    <svg data-ulica={JSON.stringify([nazov, rad, rokyUlice()])}></svg>
+  </section>
+)}
+
+<script>
+  import { ulica } from '../scripts/ulica';
+  document.querySelectorAll<SVGSVGElement>('svg[data-ulica]').forEach((el) => {
+    // nakreslí sa, až keď sa pás blíži do okna
+    new IntersectionObserver((z, io) => {
+      if (!z.some((x) => x.isIntersecting)) return;
+      io.disconnect();
+      const [nazov, rad, roky] = JSON.parse(el.dataset.ulica!);
+      ulica(el, nazov, rad, roky);
+    }, { rootMargin: '200px' }).observe(el);
+  });
+</script>
+
+<style>
+  .pas-pod { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); margin: 16px 0; border-radius: 18px; overflow: hidden; color: #fff; background: linear-gradient(#24135c, #7d2b86 62%, #d64e70); }
+  .pas-pod div { display: grid; gap: 12px; align-content: center; justify-items: start; padding: 28px 0 28px 28px; }
+  .pas-pod h2 { margin: 0; font-size: 1.7rem; line-height: 1.1; color: #fff; }
+  .pas-pod p { margin: 0; }
+  .pas-pod .pas-pozn { font-size: .88rem; color: #e6dbfa; }
+  .pas-pod a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 12px; background: #ffd76e; color: #1d1246; font-weight: 700; text-decoration: none; }
+  .pas-pod a:hover { background: #ffe59c; }
+  .pas-pod a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .pas-pod svg { display: block; width: 100%; height: 100%; min-height: 236px; }
+  @media (max-width: 700px) {
+    .pas-pod { grid-template-columns: minmax(0, 1fr); }
+    .pas-pod div { padding: 24px 20px 6px; }
+    .pas-pod svg { height: 190px; min-height: 0; }
+  }
+  @media print { .pas-pod { display: none; } }
+</style>
+<style is:global>
+  svg[data-ulica] text { fill: #fff; text-anchor: middle; font-family: var(--mono); }
+  .ulica-dom { transform-box: fill-box; transform-origin: bottom; animation: ulica-rast .7s cubic-bezier(.2, .8, .3, 1) both; }
+  @keyframes ulica-rast { from { transform: scaleY(0); } }
+  @media (prefers-reduced-motion: reduce) { .ulica-dom { animation: none; } }
+</style>

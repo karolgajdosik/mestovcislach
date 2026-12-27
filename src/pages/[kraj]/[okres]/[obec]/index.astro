@@ -10,6 +10,7 @@ import { kraje, obceKraja, odkaz, posledne, zmena10, km, webMesta, jeVacsia, ids
 import { skrat, skratStrany } from '../../../../lib/zastupitelstvo';
 import Por from '../../../../components/Por.astro';
 import OdberEmail from '../../../../components/OdberEmail.astro';
+import PasPodklady from '../../../../components/PasPodklady.astro';
 import PozriObec from '../../../../components/PozriObec.astro';
 import type { Snimka } from '../../../../scripts/video-obce';
 import { POLIA, ukazovatele, medianSR } from '../../../../lib/ukazovatele-obci';
@@ -1021,6 +1022,8 @@ const blok = (id: string) => obsah.find((x) => x.id === id);
     <p class="ob-akcie"><button type="button" class="ob-akcia" data-stiahni="csv">Stiahnuť CSV</button><button type="button" class="ob-akcia" data-stiahni="json">Stiahnuť JSON</button><button type="button" class="ob-akcia" data-vlozit-otvor="obec-v-cislach">Vložiť na web obce</button></p>
     <script is:inline type="application/json" id="ob-data" set:html={JSON.stringify(dataObce).replace(/</g, '\\u003c')}></script>
   </section>
+
+  <PasPodklady kod={o.kod} nazov={o.nazov} />
 
   <OdberEmail kanal="obec" obec={o.kod} nadpis={`Upozornenia e-mailom – ${o.nazov}`} popis={`Nové stavebné zámery, väčšie zmluvy obce, eurofondy a mesačná nezamestnanosť v obci ${o.nazov}.`} />
 
