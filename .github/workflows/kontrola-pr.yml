@@ -33,6 +33,8 @@ jobs:
         run: pip install -q "requests>=2.34.2" && python scripts/test_socialne.py && python scripts/test_socialne_cas.py && python scripts/test_socialne_statistiky.py && python scripts/test_socialne_neverejne.py
       - name: Test výpočtu sčítačov dopravy
         run: python scripts/test_scitace.py
+      - name: Test výberu dňa pre počty vlakov
+        run: pip install -q -r scripts/requirements.txt && python scripts/test_vlaky.py
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc

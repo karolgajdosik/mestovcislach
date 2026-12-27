@@ -33,7 +33,9 @@ concurrency:
 jobs:
   temy:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    # Každý zber má vlastný limit a ich súčet je pod limitom úlohy – výpadok jedného úradu tak nezruší uloženie ostatných dát
+    # (25. 12. 2026 beh pri výpadku ŠÚ SR narazil na 240 min a stiahnuté dáta sa neuložili).
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v7
         with:
@@ -68,32 +70,38 @@ jobs:
           echo "plne=$plne" >> "$GITHUB_OUTPUT"
           [ $plne = 1 ] && echo "Plný beh" || echo "Týždenný beh – STATdata, voľby, vlaky a chránené územia sa preskočia"
 
+      - name: Vlaky v obciach (GTFS ŽSR)
+        if: (success() || failure()) && steps.plan.outputs.plne == '1'
+        timeout-minutes: 40
+        run: python scripts/zber_obce_vlaky.py
+
       - name: Nezamestnanosť (ÚPSVaR), komunálny odpad (ŠÚ SR), školy (MŠVVaM)
+        timeout-minutes: 40
         run: python scripts/zber_obce_temy.py
 
       - name: Pohyb obyvateľstva, bývanie (SODB 2021), firmy, služby, turizmus (ŠÚ SR)
         if: (success() || failure()) && steps.plan.outputs.plne == '1'
+        timeout-minutes: 130
         run: python scripts/zber_obce_statdata.py
 
       - name: Voľby NRSR 2023 a EP 2024 po obciach
         if: (success() || failure()) && steps.plan.outputs.plne == '1'
+        timeout-minutes: 20
         run: python scripts/zber_obce_volby.py
-
-      - name: Vlaky v obciach (GTFS ŽSR)
-        if: (success() || failure()) && steps.plan.outputs.plne == '1'
-        run: python scripts/zber_obce_vlaky.py
 
       - name: Chránené územia (ŠOP SR) vrátane Natura 2000 a chránených stromov
         if: (success() || failure()) && steps.plan.outputs.plne == '1'
+        timeout-minutes: 30
         run: python scripts/zber_obce_vrstvy.py
 
       - name: Okresy – mzdy a dokončené byty (ŠÚ SR)
         if: success() || failure()
+        timeout-minutes: 20
         run: python scripts/zber_okresy_statdata.py
 
       - name: Wikidata a OpenStreetMap (pamiatky, obchody, zastávky, trasy)
         if: success() || failure()
-        timeout-minutes: 60
+        timeout-minutes: 30
         run: python scripts/zber_obce_wiki_osm.py
 
       - name: Kvalita ovzdušia (SHMÚ cez EEA)
@@ -102,7 +110,7 @@ jobs:
         # výpadok servera EEA nemá zhodiť celý zber – ovzdušie ostane na posledných platných dátach
         # (zastarané dáta stráži Strážca dát / Kontrola webu podľa dátumu v súbore)
         continue-on-error: true
-        timeout-minutes: 30
+        timeout-minutes: 25
         run: python scripts/zber_obce_ovzdusie.py
 
       - name: Upozornenie na výpadok ovzdušia

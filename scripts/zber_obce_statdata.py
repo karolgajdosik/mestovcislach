@@ -23,8 +23,8 @@ import re
 from collections import defaultdict
 from datetime import datetime, timezone
 
-from spolocne import DATA, spusti, zapis_ak_zmena
-from statdata_obce import riadky_obce
+from spolocne import DATA, over_server, spusti, zapis_ak_zmena
+from statdata_obce import B, riadky_obce
 from zber_obce_temy import OBCE, cislo, kluc, median, najdi_obec
 
 OKRES: dict[str, str] = defaultdict(lambda: "_mc", {o["kod"]: o["okres"] for o in OBCE})  # mestské časti -> „_mc“ (nezapočítajú sa do okresov)
@@ -686,6 +686,7 @@ MODULY = {"historia": historia, "pohyb": pohyb, "byvanie": byvanie, "firmy": fir
 
 def main() -> int:
     vyber = sys.argv[1:] or list(MODULY)
+    over_server(f"{B}/public/om7101rr/info")
     chyby = 0
     for m in vyber:
         try:
