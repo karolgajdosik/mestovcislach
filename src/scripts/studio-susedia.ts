@@ -160,7 +160,7 @@ export function zobrazSusedov(el: HTMLElement, m: ModelSusedov, opt: Moznosti) {
     akcie.hidden = !x || x.ja;
     if (x && !x.ja) {
       const sil = x.av.map((v, oi) => [v ?? -1, oi] as const).sort((a, b) => b[0] - a[0])[0];
-      akcie.innerHTML = `<b translate="no">${esc(x.n)}</b><span>${km(x.km)}${x.pod != null ? ` · podobnosť ${x.pod} %` : ''}${sil && sil[0] >= 0 ? ` · najsilnejšie: ${esc(m.oblasti[sil[1]])} (${Math.round(sil[0])} %)` : ''}</span><div><button type="button" class="s3-tl" data-a="otvor">Prejsť sem</button><button type="button" class="s3-tl" data-a="porovnaj">Porovnať v kvete</button></div>`;
+      akcie.innerHTML = `<b translate="no">${esc(x.n)}</b><span>${km(x.km)}${x.pod != null ? ` · podobnosť ${x.pod} %` : ''}${sil && sil[0] >= 0 ? ` · najsilnejšie: ${esc(m.oblasti[sil[1]])} (${Math.round(sil[0])} %)` : ''}</span><div><button type="button" class="s3-tl" data-a="otvor">Prejsť sem</button><button type="button" class="s3-tl" data-a="porovnaj">Porovnať v 3D</button></div>`;
       akcie.querySelector('[data-a="otvor"]')!.addEventListener('click', () => opt.otvor(x.kod));
       akcie.querySelector('[data-a="porovnaj"]')!.addEventListener('click', () => opt.porovnaj(x.kod));
     }
