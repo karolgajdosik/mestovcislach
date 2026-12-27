@@ -143,7 +143,7 @@ export function mesto(E: Svet): Scena {
   SC.add(new T.HemisphereLight(0xb5ccff, 0x1a2036, 1.2)); const sl = new T.DirectionalLight(0xffe6c4, 2.7); sl.position.set(-13, 20, 12); sl.castShadow = true; sl.shadow.mapSize.set(V.mobil ? 1024 : 2048, V.mobil ? 1024 : 2048); Object.assign(sl.shadow.camera, { left: -14, right: 40, top: 16, bottom: -16, near: 1, far: 80 }); sl.shadow.bias = -0.0006; sl.shadow.normalBias = 0.03; sl.shadow.autoUpdate = false; SC.add(sl, sl.target);
   const v = new T.DirectionalLight(0x5f8cff, 1.4); v.position.set(14, 7, -14); SC.add(v);
   const more = new T.Mesh(new T.CircleGeometry(120, 64).rotateX(-Math.PI / 2), new T.ShaderMaterial({ transparent: true, uniforms: { t: V.cas }, vertexShader: 'varying vec2 p;void main(){p=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 p;uniform float t;void main(){float d=length(p);float v=sin(d*2.2-t*1.1)*.5+.5;vec3 c=mix(vec3(.006,.013,.04),vec3(.015,.05,.15),exp(-max(0.,d-11.)*.09));c+=vec3(.02,.06,.14)*pow(clamp(v,.0001,1.),14.)*exp(-max(0.,d-11.)*.13);gl_FragColor=vec4(c,1.-smoothstep(60.,118.,d));}' })); more.position.y = -1.15; SC.add(more);
-  const VZ = 27; let A: Mestecko | null = null, B: Mestecko | null = null, most: T.Group | null = null, t0 = 0, men: (Menovka & { src: T.Object3D; dy: number; vz?: number })[] = [], kA = '', kB = '', akt = false;
+  const VZ = 27; let A: Mestecko | null = null, B: Mestecko | null = null, most: T.Group | null = null, t0 = 0, men: (Menovka & { src: T.Object3D; dy: number; vz?: number; pred?: number })[] = [], kA = '', kB = '', akt = false;
   const zruz = (c: Mestecko | null) => { if (c) { SC.remove(c.G); c.zrus(); } };
   function prestav() {
     const s = E.S, l = s.sos ? [...s.sos].join() : '', na = s.A.kod + l, nb = s.B ? s.B.kod + l : '';
@@ -153,27 +153,42 @@ export function mesto(E: Svet): Scena {
   }
   function popis() {
     men.forEach(E.zrusMenovku); men = []; const S = E.S;
-    for (const [c, M] of [[A, S.A], [B, S.B]] as const) { if (!c || !M) continue; for (const s of c.st) {
+    // porovnanie: pod každým mestečkom jeho meno a vybrané číslo
+    if (B && S.B) { for (const [x, M, t] of [[0, S.A, 'ja'], [VZ, S.B, 'on2']] as const) { const m = E.menovka(`${esc(M.n)}<b>${esc(M.t(S.k))}</b>`, t + ' vel'); m.prio = 10; m.stred = new T.Vector3(x, -0.6, 0); m.pod = true; men.push(Object.assign(m, { src: SC, dy: -0.6, pred: x })); } return; }
+    if (!A) return; const M = S.A;
+    for (const s of A.st) {
       const z = s.o === S.o, pridaj = (m: Menovka, src: T.Object3D, dy: number, prio: number, vz?: number) => { m.prio = prio; men.push(Object.assign(m, { src, dy, vz })); };
-      if (z && akt && !B) for (const p of s.pr) pridaj(E.menovka(`${esc(E.nazov(p.k))}<b>${esc(M.t(p.k))}</b>`, p.k === S.k ? 'akt' : '', () => E.opt.priCisle(p.k)), p.g, p.y, p.k === S.k ? 9 : 6);
-      else if (!B || z) { const k = z && B && M.h(S.k) != null ? S.k : E.hlavny(s.o, M); if (k) pridaj(E.menovka(`${esc(E.kratky(k))}<b>${esc(M.t(k).replace('na 1 000 obyv.', ''))}</b>`, akt && !z ? 'tlm' : '', () => { akt = true; E.opt.priOblasti(s.o); }), s.g, 0.35, akt ? 1 : 4, 11.9); }
-    } }
+      if (z && akt) for (const p of s.pr) pridaj(E.menovka(`${esc(E.nazov(p.k))}<b>${esc(M.t(p.k))}</b>`, p.k === S.k ? 'akt' : '', () => E.opt.priCisle(p.k)), p.g, p.y, p.k === S.k ? 9 : 6);
+      else if (!akt && !z) { const k = E.hlavny(s.o, M); if (k) { const m = E.menovka(`${esc(E.kratky(k))}<b>${esc(M.t(k).replace('na 1 000 obyv.', ''))}</b>`, '', () => { akt = true; E.opt.priOblasti(s.o); }); m.stred = new T.Vector3(0, 0, 0); pridaj(m, s.g, 0, 4, 12.1); } }
+    }
   }
-  const U = (Math.PI * 2) / 11, n2 = new T.Vector3();
-  function celok(ms?: number) { akt = false; popis(); const m = V.mobil, x = B ? VZ / 2 : 0, f = B ? (m ? 3.8 : 2.15) : m ? 1.62 : 1; E.let(new T.Vector3(x + 3.5 * f, 19.5 * f, 28 * f), new T.Vector3(x, 0.4, B ? 0 : 0.8), ms); E.ov.autoRotate = !E.pokoj && !B; }
-  function kStvrti(ms?: number) { akt = true; popis(); E.ov.autoRotate = false; const a = E.S.o * U, m = V.mobil ? 1.18 : 1; if (B) { const f = V.mobil ? 3.7 : 1.95; E.let(new T.Vector3(VZ / 2 + Math.sin(a) * 26 * f, 17 * f, Math.cos(a) * 26 * f), new T.Vector3(VZ / 2, 0.5, 0), ms); return; } E.let(new T.Vector3(Math.sin(a) * 20 * m, 11 * m, Math.cos(a) * 20 * m), new T.Vector3(Math.sin(a) * 7.3, 1.15, Math.cos(a) * 7.3), ms); }
+  const U = (Math.PI * 2) / 11, n2 = new T.Vector3(), sm = new T.Vector3();
+  const kruh = (x: number, r: number, y: number, n = 28) => Array.from({ length: n }, (_, i) => new T.Vector3(x + Math.sin((i / n) * 6.2832) * r, y, Math.cos((i / n) * 6.2832) * r));
+  /** Najvyššia vec v mestečku (alebo v jednej štvrti), aby ju záber neodrezal. */
+  const vyska = (c: Mestecko, o?: number) => Math.max(2.4, ...c.st.filter((s) => o == null || s.o === o).flatMap((s) => s.pr.map((p) => p.y - 0.5)));
+  function obe(ms?: number) { E.ov.autoRotate = false; E.zaber({ body: [...kruh(0, 12.2, -0.6), ...kruh(VZ, 12.2, -0.6), ...kruh(0, 8.4, vyska(A!)), ...kruh(VZ, 8.4, vyska(B!))], ciel: new T.Vector3(VZ / 2, 0.4, 0), az: 0, el: [25, 58], okraj: { b: V.mobil ? 50 : 60 } }, ms); }
+  function celok(ms?: number) { akt = false; popis(); if (B) { obe(ms); return; } E.ov.autoRotate = false; E.zaber({ body: [...kruh(0, 12.2, -0.6), ...kruh(0, 8.4, vyska(A!))], ciel: new T.Vector3(0, 0.4, 0), az: 0.12, el: [27, 52], okraj: V.mobil ? { b: 40 } : { l: 130, r: 130, b: 40 } }, ms); E.ov.autoRotate = !E.pokoj; }
+  function kStvrti(ms?: number) {
+    akt = true; popis(); if (B) { obe(ms); return; } E.ov.autoRotate = false; const a = E.S.o * U, h = vyska(A!, E.S.o), body: T.Vector3[] = [];
+    for (const [r, y] of [[3.6, 0], [11.6, 0], [5.5, h], [9.2, h * 0.8]]) for (const d of [-0.5, -0.2, 0.2, 0.5]) body.push(new T.Vector3(Math.sin(a + d * U) * r, y, Math.cos(a + d * U) * r));
+    E.zaber({ body, ciel: new T.Vector3(Math.sin(a) * 7.3, 0.8, Math.cos(a) * 7.3), az: a, el: [24, 36], vedla: true, okraj: V.mobil ? { t: 44, l: 16, r: 16 } : { t: 46, l: 50, r: 50, b: 6 } }, ms, true);
+  }
   const luc = new T.Raycaster(); let prvy = true;
   return {
-    S: SC, dole: 0.06, ziara: 0.42, prah: 1.05, fov: 32, ov: { minDistance: 7, maxDistance: 140, maxPolarAngle: 1.42 },
-    legenda: () => (akt ? '' : V.mobil ? 'Kliknite na štvrť. Veľkosť vecí ukazuje, ako si miesto stojí na Slovensku.' : 'Mestečko je postavené z údajov: stromov je toľko, koľko je lesa, urna je plná podľa účasti. Kliknite na štvrť.'),
+    S: SC, ziara: 0.42, prah: 1.05, fov: 32, ov: { minDistance: 7, maxDistance: 140, maxPolarAngle: 1.42 },
+    legenda: () => (akt || E.S.B ? '' : V.w < 1000 ? 'Kliknite na štvrť.' : 'Mestečko je postavené z údajov: stromov je toľko, koľko je lesa, urna je plná podľa účasti. Kliknite na štvrť.'),
     ukaz(oblast) { prestav(); if (prvy) { E.kam.position.set(16, 34, 44); E.ov.target.set(0, 0, 0); } if (oblast) kStvrti(prvy ? 2400 : 1); else celok(prvy ? 2400 : 1); prvy = false; },
     stav(co) { prestav(); if (co === 'miesto') celok(); else if (co === 'oblast' || !akt) kStvrti(); else popis(); }, celok: () => celok(),
     klik(x, y) { luc.setFromCamera(new T.Vector2((x / V.w) * 2 - 1, 1 - (y / V.h) * 2), E.kam); const h = luc.intersectObjects([A?.G, B?.G].filter((g): g is T.Group => !!g), true)[0]; if (!h) return; const k = h.object.userData.k as string | undefined; let o = h.object.userData.o as number | undefined; if (k) o = [...A!.st, ...(B?.st ?? [])].find((s) => s.pr.some((p) => p.k === k))?.o; if (o == null) return; if (akt && E.S.o === o && k) E.opt.priCisle(k); else { akt = true; E.opt.priOblasti(o); } },
     krok(t) {
       const T_ = E.pokoj ? 99 : t - t0; let rastie = false;
-      for (const c of [A, B]) { if (!c) continue; c.hyb.forEach((f) => f(E.pokoj ? 1 : t)); for (const s of c.st) { const on = akt && E.S.o === s.o, ty = on ? 0.55 : 0; s.g.position.y += (ty - s.g.position.y) * (E.pokoj ? 1 : 0.1); if (Math.abs(ty - s.g.position.y) > 0.01) rastie = true; (s.ok.material as T.MeshStandardMaterial).emissiveIntensity = on ? 2.6 : akt ? 0.35 : 0.9; s.pr.forEach((p, i) => { const q = Math.min(1, Math.max(0, (T_ - 0.25 - s.o * 0.07 - i * 0.06) / 0.7)); if (q < 1) rastie = true; const e = 1 + 2.4 * (q - 1) ** 3 + 1.4 * (q - 1) ** 2, w = Math.min(1, q * 1.6) || 0.001; p.g.scale.set(w, Math.max(0.001, e), w); }); } }
+      for (const c of [A, B]) { if (!c) continue;
+        // pri porovnaní sa obe mestečká otočia vybranou štvrťou dopredu
+        const cr = B ? -E.S.o * U : 0, dr = Math.atan2(Math.sin(cr - c.G.rotation.y), Math.cos(cr - c.G.rotation.y)); if (Math.abs(dr) > 0.001) { c.G.rotation.y += dr * (E.pokoj ? 1 : 0.07); rastie = true; }
+        c.hyb.forEach((f) => f(E.pokoj ? 1 : t)); for (const s of c.st) { const on = akt && E.S.o === s.o, ty = on ? 0.55 : 0; s.g.position.y += (ty - s.g.position.y) * (E.pokoj ? 1 : 0.1); if (Math.abs(ty - s.g.position.y) > 0.01) rastie = true; (s.ok.material as T.MeshStandardMaterial).emissiveIntensity = on ? 2.6 : akt ? 0.35 : 0.9; s.pr.forEach((p, i) => { const q = Math.min(1, Math.max(0, (T_ - 0.25 - s.o * 0.07 - i * 0.06) / 0.7)); if (q < 1) rastie = true; const e = 1 + 2.4 * (q - 1) ** 3 + 1.4 * (q - 1) ** 2, w = Math.min(1, q * 1.6) || 0.001; p.g.scale.set(w, Math.max(0.001, e), w); }); } }
       if (rastie || T_ < 2.5) sl.shadow.needsUpdate = true;
-      for (const m of men) { n2.set(0, m.dy, m.vz ?? 0); m.src.localToWorld(n2); m.bod.copy(n2); }
+      sm.copy(E.kam.position).sub(E.ov.target).setY(0).normalize();
+      for (const m of men) { if (m.pred != null) { m.bod.set(m.pred + sm.x * 12.2, m.dy, sm.z * 12.2); continue; } n2.set(0, m.dy, m.vz ?? 0); m.src.localToWorld(n2); m.bod.copy(n2); if (m.stred) m.bod.y += Math.max(0, -(n2.x * sm.x + n2.z * sm.z) / 12) * 2.6; }
     },
   };
 }

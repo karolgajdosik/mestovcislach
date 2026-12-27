@@ -14,17 +14,19 @@ import '../styles/studio-svet.css';
   <section class="ds" id="studio" data-vlozit-karta data-vlozit-vlastne data-vyska="860">
     <h2 class="sr-only" id="s3-karta-nadpis">Dátové štúdio</h2>
     <div class="ds-karta" id="ds-karta">
+      <div class="ds-scena">
       <div class="ds-javisko" id="ds-javisko">
         <canvas tabindex="0" aria-label="3D scéna so skutočnými údajmi miesta. Rovnaké čísla sú v zozname vedľa. Šípkami vľavo a vpravo prepínate oblasti."></canvas>
         <div class="ds-menovky" aria-hidden="true"></div>
         <header class="ds-hlava">
+          <div class="ds-meno">
           <h1><span class="ds-kick">Dátové štúdio</span><span id="ds-nazov">Každá obec v číslach</span></h1>
           <p id="ds-pod">Vyberte obec, okres alebo kraj Slovenska.</p>
+          </div>
           <div class="ds-akcie">
             <div class="ds-prep" role="group" aria-label="Pohľad"><button type="button" data-v="mesto" aria-pressed="true">Mesto</button><button type="button" data-v="mapa" aria-pressed="false">Mapa</button></div>
             <button type="button" class="ds-tl ds-plny" id="ds-zmen" aria-expanded="false" aria-controls="ds-hladaj">Zmeniť obec</button>
             <button type="button" class="ds-tl" id="ds-porovnaj" aria-expanded="false" aria-controls="ds-hladaj">Porovnať</button>
-            <button type="button" class="ds-tl" id="ds-celok">Celý pohľad</button>
             <details class="ds-zdielat" id="ds-zdielat">
               <summary class="ds-tl">Zdieľať</summary>
               <div>
@@ -42,8 +44,11 @@ import '../styles/studio-svet.css';
             <ul id="s3-navrhy" role="listbox" aria-label="Návrhy"></ul>
           </div>
         </header>
+        <button type="button" class="ds-tl" id="ds-celok">Celý pohľad</button>
         <p class="ds-legenda" id="ds-legenda"></p>
         <p class="ds-nacitava" id="ds-nacitava" role="status">Načítavam obce a ukazovatele…</p>
+      </div>
+      <aside class="ds-udaj" id="ds-udaj" aria-label="Vybraný údaj"></aside>
       </div>
       <div class="ds-roky" id="s3-roky" hidden>
         <button type="button" id="s3-hraj" class="ds-tl" aria-label="Prehrať vývoj">▶</button>
@@ -55,7 +60,7 @@ import '../styles/studio-svet.css';
         <label class="ds-prekoho"><span class="sr-only">Pre koho</span><select id="ds-prekoho"><option value="">Pre všetkých</option><option value="rodiny">Pre rodiny</option><option value="seniori">Pre seniorov</option><option value="podnikatelia">Pre podnikateľov</option><option value="turisti">Pre turistov</option></select></label>
         <div class="ds-oblasti" id="ds-oblasti" role="group" aria-label="Oblasť údajov"></div>
       </div>
-      <aside class="ds-panel" id="ds-panel" aria-label="Čísla vybranej oblasti"></aside>
+      <div class="ds-pas"><button type="button" class="ds-sip" data-sip="-1" aria-label="Predchádzajúce čísla" hidden>‹</button><div class="ds-cisla" id="ds-cisla" role="group" aria-label="Čísla vybranej oblasti"></div><button type="button" class="ds-sip" data-sip="1" aria-label="Ďalšie čísla" hidden>›</button></div>
     </div>
     <div class="ds-iny" id="ds-iny" hidden>
       <div class="ds-iny-hlava"><h2 id="ds-iny-nazov"></h2><button type="button" class="ds-tl" id="ds-spat">Späť do 3D</button></div>
@@ -121,7 +126,7 @@ import '../styles/studio-svet.css';
   let rozsah: 'okres' | 'kraj' = p0.get('r') === 'kraj' ? 'kraj' : 'okres', smer = p0.get('z') === 'vzostupne' ? -1 : 1;
   let vybranyK: string | null = null, vybranaObl: number | null = null, zmenene = new Set<string>();
   let rady: Awaited<ReturnType<typeof nacitajRady>> = [], rokR: (typeof rady)[number] | null = null; // rokR = rad pri zapnutom vývoji v čase
-  let prepocet = true, rozbalene = false;
+  let prepocet = true, rozbalene = false, viac = false;
   const prep = () => prepocet;
   const meno = (j: Jednotka) => (j.typ === 'okres' ? `okres ${j.n}` : j.n);
   const rokTeraz = () => rokR?.roky[Number(rokEl.value)] ?? '';
@@ -233,8 +238,9 @@ import '../styles/studio-svet.css';
   function hlavicka() {
     const o = D.OBCE[A.obce[0]];
     $('ds-nazov').textContent = meno(A); $('ds-nazov').setAttribute('translate', 'no');
-    $('ds-pod').innerHTML = `${A.typ === 'obec' ? `okres ${esc(o.okres)}, ${esc(o.kraj)}` : `${A.obce.length} obcí, ${A.typ === 'okres' ? esc(o.kraj) + ', ' : ''}stredné hodnoty obcí`}${B ? `<br>v porovnaní s: <em translate="no">${esc(meno(B))}</em>` : ''}`;
-    $('ds-porovnaj').textContent = B ? 'Zrušiť porovnanie' : 'Porovnať';
+    $('ds-pod').innerHTML = `${A.typ === 'obec' ? `okres ${esc(o.okres)}, ${esc(o.kraj)}` : `${A.obce.length} obcí, ${A.typ === 'okres' ? esc(o.kraj) + ', ' : ''}stredné hodnoty obcí`}`;
+    if (B) $('ds-pod').innerHTML = `v porovnaní s: <em translate="no">${esc(meno(B))}</em>`;
+    $('ds-porovnaj').innerHTML = B ? 'Zrušiť<span class="ds-dlhe">&nbsp;porovnanie</span>' : 'Porovnať'; $('ds-porovnaj').setAttribute('aria-label', B ? 'Zrušiť porovnanie' : 'Porovnať s iným miestom');
     document.querySelectorAll<HTMLButtonElement>('.ds-prep [data-v], .ds-dalej [data-v]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === pohlad)));
     const a = akt(), M = miesto(A), box = $('ds-oblasti');
     box.innerHTML = D.OBLASTI.map((_, i) => (hlavny(i, M) ? `<button type="button" data-o="${i}" aria-pressed="${i === a.o}" style="--c:${FARBY[i]}">${KRATKO[i]}</button>` : '')).join('');
@@ -242,44 +248,56 @@ import '../styles/studio-svet.css';
   }
   const vekText = (p: Pole) => (vekUdaja(p.z).c === 'stare' ? ` (${vekUdaja(p.z).text})` : '');
   function panel() {
-    const P = $('ds-panel'), { o, k } = akt(), M = miesto(A), N = B ? miesto(B) : null, p = vsetkyPolia().get(k)!, h = M.h(k), pc = M.p(k), slovo = SLOVO[A.typ];
-    P.style.setProperty('--o', FARBY[o]);
-    const zoz = P.querySelector('.ds-zoz'), st = P.dataset.o === String(o) ? (zoz?.scrollTop ?? 0) : 0; P.dataset.o = String(o);
+    const P = $('ds-udaj'), C = $('ds-cisla'), { o, k } = akt(), M = miesto(A), N = B ? miesto(B) : null, p = vsetkyPolia().get(k)!, h = M.h(k), pc = M.p(k), slovo = SLOVO[A.typ];
+    $('ds-karta').style.setProperty('--o', FARBY[o]); P.classList.toggle('dve', !!N); P.classList.toggle('viac', viac); P.classList.toggle('obsah', viac && rozbalene);
+    const st = C.dataset.o === String(o) ? C.scrollLeft : 0; C.dataset.o = String(o);
     const rok = rokR ? rokTeraz() : '', y = Number(rokEl.value), hodn = rokR ? formatuj(rokR, radHodnota(rokR, A, y)) : M.t(k), hodn2 = N ? (rokR ? formatuj(rokR, radHodnota(rokR, B!, y)) : N.t(k)) : '';
     const r = rebricek(D, A, k, prepocet), nuly = h === 0 && jePocet(k);
     const nulovych = () => { const js = jednotky(D, A.typ).map((j) => hodnotaMiesta(D, j, k, false)).filter((x) => x != null); return Math.max(1, Math.round((100 * js.filter((x) => x === 0).length) / js.length)); };
     const veta = rok ? `Hodnota v roku ${rok}.` : h == null || pc == null ? 'Za toto miesto údaj nemáme.' : nuly ? `Nulu má ${nulovych()} % ${slovo} Slovenska.` : pc >= 100 ? 'Patrí medzi najvyššie hodnoty na Slovensku.' : pc <= 0 ? 'Patrí medzi najnižšie hodnoty na Slovensku.' : `Vyššie číslo ako ${pc} % ${slovo} Slovenska${naObyvatela(k, prepocet) ? ' (prepočítané na obyvateľa)' : ''}.`;
     const pozn = A.typ === 'obec' ? D.OBCE[A.obce[0]].pozn?.[k] : undefined, ma = poliaOblasti(o).filter((x) => M.h(x.k) != null || N?.h(x.k) != null);
-    P.innerHTML = `<div class="ds-phl"><h3>${esc(p.n)}</h3><p class="ds-vel">${esc(hodn)}</p>${N ? `<p class="ds-dru"><span translate="no">${esc(N.n)}</span>: ${esc(hodn2)}</p>` : ''}
-        <p>${veta}${r && !rok ? ` ${esc(r.vSkupine[0].toUpperCase() + r.vSkupine.slice(1))} ${r.poradie}. najvyššia hodnota z ${r.pocet}.` : ''}${pozn ? ` ${esc(pozn)}` : ''}</p>
-        <p class="ds-zdr">Zdroj: ${esc(p.z ?? '')}${vekText(p)}${A.typ === 'obec' ? '' : ', stredná hodnota obcí'}</p>
-        <div class="ds-cin"><button type="button" data-c="ai">Vysvetliť</button>${RADY.includes(k) ? `<button type="button" data-c="rok" aria-pressed="${!!rok}">Vývoj v čase</button>` : ''}<button type="button" data-c="poradie" aria-expanded="${rozbalene}">Poradie</button><button type="button" data-nahlas="${esc(k)}">Nesedí?</button></div>
+    P.innerHTML = `<h2>${esc(p.n)}${rok ? `, rok ${rok}` : ''}</h2>${N ? `<p class="ds-dve"><b translate="no">${esc(M.n)}: ${esc(hodn)}</b><b translate="no">${esc(N.n)}: ${esc(hodn2)}</b></p>` : `<p class="ds-vel">${esc(hodn)}</p>`}
+        <div class="ds-pop"><p>${veta}${r && !rok ? ` ${esc(r.vSkupine[0].toUpperCase() + r.vSkupine.slice(1))} ${r.poradie}. najvyššia hodnota z ${r.pocet}.` : ''}${pozn ? ` ${esc(pozn)}` : ''}</p>
+        <p class="ds-zdr">Zdroj: ${esc(p.z ?? '')}${vekText(p)}${A.typ === 'obec' ? '' : ', stredná hodnota obcí'}</p></div>
+        <button type="button" class="ds-viac" data-c="viac" aria-expanded="${viac}">${viac ? 'Zavrieť' : 'Viac o tomto čísle'}</button>
+        ${viac ? `<div class="ds-cin"><button type="button" data-c="ai">Vysvetliť</button>${RADY.includes(k) ? `<button type="button" data-c="rok" aria-pressed="${!!rok}">Vývoj v čase</button>` : ''}<button type="button" data-c="poradie" aria-expanded="${rozbalene}">Poradie</button><button type="button" data-nahlas="${esc(k)}">Nesedí?</button></div>
         <div class="ds-ai" id="ds-ai" hidden></div>
-        ${rozbalene && r ? `<ol class="ds-por">${r.okolie.map((x) => `<li class="${x.ja ? 'ja' : ''}"><span>${x.poradie}.</span>${x.ja ? `<b translate="no">${esc(x.n)}</b>` : `<button type="button" data-skoc="${esc(x.kod)}" translate="no">${esc(x.n)}</button>`}<span>${esc(x.v)}</span></li>`).join('')}</ol><p class="ds-zdr">${naObyvatela(k, prepocet) ? 'Na 1 000 obyvateľov. ' : ''}<button type="button" data-c="rebricek">Celý rebríček</button></p>` : ''}
-      </div>
-      <div class="ds-zoz">${ma.map((x) => { const q = M.p(x.k), q2 = N?.p(x.k); return `<button type="button" data-k="${esc(x.k)}" aria-pressed="${x.k === k}"><span class="n">${esc(x.n)}${zmenene.has(x.k) ? ' <small>zmena</small>' : ''}</span><span class="v">${esc(M.t(x.k))}</span>${N ? `<span class="v2">${esc(N.t(x.k))}</span>` : ''}<span class="os"><i style="width:${q ?? 0}%"></i>${q2 != null ? `<u style="left:${q2}%"></u>` : ''}</span></button>`; }).join('') || '<p class="ds-zdr">Za túto oblasť nemáme údaje.</p>'}
-        <label class="ds-prepocet"><input type="checkbox" id="s3-prepocet"${prepocet ? ' checked' : ''} /> Počty porovnávať na 1 000 obyvateľov</label></div>`;
-    P.querySelector('.ds-zoz')!.scrollTop = st;
+        ${rozbalene && r ? `<ol class="ds-por">${r.okolie.map((x) => `<li class="${x.ja ? 'ja' : ''}"><span>${x.poradie}.</span>${x.ja ? `<b translate="no">${esc(x.n)}</b>` : `<button type="button" data-skoc="${esc(x.kod)}" translate="no">${esc(x.n)}</button>`}<span>${esc(x.v)}</span></li>`).join('')}</ol><p class="ds-zdr">${naObyvatela(k, prepocet) ? 'Na 1 000 obyvateľov. ' : ''}<button type="button" data-c="rebricek">Celý rebríček</button></p>` : ''}` : ''}`;
+    C.innerHTML = `${ma.map((x) => { const q = M.p(x.k), q2 = N?.p(x.k); return `<button type="button" data-k="${esc(x.k)}" aria-pressed="${x.k === k}"><span class="n">${esc(x.n)}${zmenene.has(x.k) ? ' <small>zmena</small>' : ''}</span><span class="v">${esc(M.t(x.k))}${N ? ` <span class="v2">${esc(N.t(x.k))}</span>` : ''}</span><span class="os"><i style="width:${q ?? 0}%"></i>${q2 != null ? `<u style="left:${q2}%"></u>` : ''}</span></button>`; }).join('') || '<p class="ds-zdr">Za túto oblasť nemáme údaje.</p>'}
+        <label class="ds-prepocet"><input type="checkbox" id="s3-prepocet"${prepocet ? ' checked' : ''} /> Počty porovnávať na 1 000 obyvateľov</label>`;
+    C.scrollLeft = st; const vy = C.querySelector<HTMLElement>('[aria-pressed="true"]'); if (vy && (vy.offsetLeft < C.scrollLeft || vy.offsetLeft + vy.offsetWidth > C.scrollLeft + C.clientWidth)) C.scrollLeft = vy.offsetLeft - 50;
+    if (rokR) graf(); vyska();
   }
+  /** Celá karta sa má zmestiť do okna pod hlavičku webu: scéna dostane výšku, ktorá ostane. */
+  function vyska() {
+    const K = $('ds-karta'), C = $('ds-cisla'); if (K.hidden) return;
+    const dl = document.querySelector<HTMLElement>('.dolna-lista'), dole = dl && getComputedStyle(dl).display !== 'none' ? innerHeight - dl.getBoundingClientRect().top : 0;
+    if (!vlozene && K.clientWidth > 860) K.style.setProperty('--ds-h', `${Math.round(Math.min(820, Math.max(320, innerHeight - (K.getBoundingClientRect().top + scrollY) - (K.offsetHeight - $('ds-javisko').offsetHeight) - Math.max(10, dole + 6))))}px`); else K.style.removeProperty('--ds-h');
+    document.querySelectorAll<HTMLElement>('.ds-sip').forEach((b) => (b.hidden = b.dataset.sip === '1' ? C.scrollLeft + C.clientWidth > C.scrollWidth - 6 : C.scrollLeft < 6));
+  }
+  addEventListener('resize', vyska); $('ds-cisla').addEventListener('scroll', vyska, { passive: true });
+  document.querySelector('.ds-pas')!.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-sip]'); if (b) $('ds-cisla').scrollBy({ left: Number(b.dataset.sip) * $('ds-cisla').clientWidth * 0.8, behavior: 'smooth' }); });
   const obnov3D = (co: Zmena) => { hlavicka(); panel(); adresa(); if (je3d()) zobraz3D(co); };
   function vyberCislo(k: string) { if (rokR && rokR.id !== k) vypniVyvoj(); const o0 = akt().o; vybranyK = k; vybranaObl = null; stopa(`ukaz:${k}`); obnov3D(akt().o === o0 ? 'cislo' : 'oblast'); }
   function vyberOblast(o: number) { if (rokR) vypniVyvoj(); vybranyK = null; vybranaObl = o; obnov3D('oblast'); }
   function nastavMiesto(j: Jednotka) { A = j; if (B && (B.typ !== A.typ || kodJ(B) === kodJ(A))) B = null; }
   $('ds-oblasti').addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-o]'); if (b) vyberOblast(Number(b.dataset.o)); });
-  $('ds-panel').addEventListener('change', (e) => { const t = e.target as HTMLInputElement; if (t.id === 's3-prepocet') { prepocet = t.checked; kresli(); } });
-  $('ds-panel').addEventListener('click', (e) => {
+  $('ds-cisla').addEventListener('change', (e) => { const t = e.target as HTMLInputElement; if (t.id === 's3-prepocet') { prepocet = t.checked; kresli(); } });
+  const naCislo = (e: Event) => {
     const t = (e.target as HTMLElement).closest<HTMLElement>('button'); if (!t) return;
     if (t.dataset.k) vyberCislo(t.dataset.k);
+    else if (t.dataset.c === 'viac') { viac = !viac; if (!viac) rozbalene = false; panel(); $('ds-udaj').querySelector<HTMLElement>('[data-c="viac"]')?.focus(); }
     else if (t.dataset.nahlas) otvorNahlasenie(t.dataset.nahlas);
     else if (t.dataset.skoc) { const j = zKodu(t.dataset.skoc); if (j) { vybranyK = akt().k; nastavMiesto(j); stopa('akcia:skok'); kresli(); } }
-    else if (t.dataset.c === 'poradie') { rozbalene = !rozbalene; panel(); $('ds-panel').querySelector<HTMLElement>('[data-c="poradie"]')?.focus(); }
+    else if (t.dataset.c === 'poradie') { rozbalene = !rozbalene; panel(); $('ds-udaj').querySelector<HTMLElement>('[data-c="poradie"]')?.focus(); }
     else if (t.dataset.c === 'rebricek') { vybranyK = akt().k; nastavPohlad('rebricek'); kresli(); }
     else if (t.dataset.c === 'rok') { if (rokR) { vypniVyvoj(); obnov3D('cislo'); } else zapniVyvoj(akt().k); }
     else if (t.dataset.c === 'ai') ukazAI();
-  });
+  };
+  $('ds-udaj').addEventListener('click', naCislo); $('ds-cisla').addEventListener('click', naCislo);
   async function ukazAI() {
     const k = akt().k, kod = kodJ(A), box = $('ds-ai'), x = model(D, A, prepocet, null).u.find((u) => u.k === k); if (!x) return;
-    box.hidden = false; box.textContent = 'Asistent píše vysvetlenie…';
+    $('ds-udaj').classList.add('obsah'); box.hidden = false; box.textContent = 'Asistent píše vysvetlenie…';
     let t = ''; try { t = await vysvetli(x); } catch (e) { t = (e as Error).message; }
     const b = document.getElementById('ds-ai'); if (b && akt().k === k && kodJ(A) === kod) { b.hidden = false; b.textContent = t; const m = document.createElement('small'); m.textContent = 'Napísala umelá inteligencia, overte si to v zdroji.'; b.append(m); }
   }
@@ -624,15 +642,15 @@ import '../styles/studio-svet.css';
     const i = Number(rokEl.value); $('ds-graf').innerHTML = `<line x1="${x(i)}" x2="${x(i)}" y1="0" y2="60" stroke="#fff" stroke-opacity=".6" stroke-width="2" vector-effect="non-scaling-stroke"/>${cesta(b, '#ffb52e')}${cesta(a, '#ff5d6c')}`;
   }
   function nastavRok() { $('s3-rok-text').textContent = rokTeraz(); graf(); panel(); adresa(); zobraz3D('rok'); }
-  function vypniVyvoj() { rokR = null; zastavHru(); $('s3-roky').hidden = true; ukazOkolie(); }
+  function vypniVyvoj() { rokR = null; zastavHru(); $('s3-roky').hidden = true; vyska(); ukazOkolie(); }
   async function zapniVyvoj(k: string, rok = '') {
-    stopa('akcia:vyvoj'); const b = $('ds-panel').querySelector<HTMLElement>('[data-c="rok"]'); if (b) b.textContent = 'Načítavam…';
+    stopa('akcia:vyvoj'); const b = $('ds-udaj').querySelector<HTMLElement>('[data-c="rok"]'); if (b) b.textContent = 'Načítavam…';
     if (!rady.length) rady = await nacitajRady().catch(() => []);
     const r = rady.find((x) => x.id === k); if (!r) { panel(); return; }
     // roky bez jediného údaja vynechať
     const ok = r.roky.map((_, y) => r.h.some((h) => h?.[y] != null)); rokR = ok.every(Boolean) ? r : { ...r, roky: r.roky.filter((_, y) => ok[y]), h: r.h.map((h) => (h ? h.filter((_, y) => ok[y]) : h)) };
     vybranyK = k; vybranaObl = null; rokEl.max = String(rokR.roky.length - 1); rokEl.value = String(rok && rokR.roky.includes(rok) ? rokR.roky.indexOf(rok) : rokR.roky.length - 1);
-    $('s3-roky').hidden = false; $('s3-rok-text').textContent = rokTeraz(); graf();
+    $('s3-roky').hidden = false; $('s3-rok-text').textContent = rokTeraz(); graf(); vyska();
     if (pohlad !== 'mapa') { const x = rokR; pohlad = posl3d = 'mapa'; rokR = x; await kresli(); } else obnov3D('rok');
     ukazOkolie();
   }
