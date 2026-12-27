@@ -255,7 +255,7 @@ const obdobie = scitace ? `${new Date(scitace.obdobie.od).toLocaleDateString('sk
           </table>
         </div>
         <p class="zdroj">
-          {bajk && <>Stanice BAjk: <a href={bajk.zdroj.url}>{bajk.zdroj.nazov}</a>, data.bratislava.sk, CC BY 4.0. </>}Cyklotrasy: © <a href={cyklo.zdroj.url}>prispievatelia OpenStreetMap</a> (ODbL), stav {new Date(cyklo.zdroj.stav_osm).toLocaleDateString('sk-SK')}.
+          {bajk && <>Stanice BAjk: <a href={bajk.zdroj.url}>{bajk.zdroj.nazov}</a>, data.bratislava.sk, CC BY 4.0. </>}Cyklotrasy: © <a href={cyklo.zdroj.url}>prispievatelia OpenStreetMap</a> (ODbL), {cyklo.zdroj.stav_osm ? 'stav' : 'stiahnuté'} {new Date(cyklo.zdroj.stav_osm ?? cyklo.aktualizovane).toLocaleDateString('sk-SK')}.
           Nejde o oficiálnu evidenciu mesta – údaje závisia od toho, čo dobrovoľníci zmapovali. Obojsmerné trasy zakreslené dvakrát (po oboch stranách cesty) sa rátajú dvakrát.
         </p>
       </section>
