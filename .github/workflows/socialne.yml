@@ -70,3 +70,41 @@ jobs:
     with:
       rezim: ${{ needs.cas.outputs.potom }}
     secrets: inherit
+
+  # Po príspevkoch o 9:23 ten istý beh počká aj na videá o 15:23, aby nezáviseli od ďalšieho meškajúceho spustenia.
+  # Čakanie má dve časti, lebo jedna úloha smie trvať najviac 6 hodín.
+  cakaj-obed:
+    needs: [cas, cakaj, nacas]
+    if: ${{ !cancelled() && needs.cakaj.result == 'success' && needs.cas.outputs.potom == 'prispevky' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    concurrency:
+      group: socialne-cakanie
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/socialne_cas.py cakaj "$((KEDY + 3 * 3600))"
+        env:
+          KEDY: ${{ needs.cas.outputs.kedy }}
+
+  cakaj-reels:
+    needs: [cas, cakaj-obed]
+    if: ${{ !cancelled() && needs.cakaj-obed.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    concurrency:
+      group: socialne-cakanie
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/socialne_cas.py cakaj "$((KEDY + 6 * 3600))"
+        env:
+          KEDY: ${{ needs.cas.outputs.kedy }}
+
+  reels:
+    needs: cakaj-reels
+    if: ${{ !cancelled() && needs.cakaj-reels.result == 'success' }}
+    uses: ./.github/workflows/socialne-zverejni.yml
+    with:
+      rezim: reels
+    secrets: inherit
