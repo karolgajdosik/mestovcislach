@@ -22,6 +22,7 @@ import '../styles/studio3d.css';
 </Base>
 
 <script>
+  import { zapocitaj } from '../scripts/kviz-pocitadlo';
   import { nacitajData, model, type Data } from '../scripts/studio-data';
   const $ = (id: string) => document.getElementById(id)!;
   const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -32,6 +33,8 @@ import '../styles/studio3d.css';
   const ukazSkore = () => { $('ho-skore').textContent = skore.spolu ? `${skore.dobre} / ${skore.spolu} správne · séria ${skore.seria} · najlepšia ${skore.naj}` : 'Koľko uhádnete za sebou?'; };
   const nahodne = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
   let posledne: number[] = [];
+  // hra nemá koniec: do počítadla ide ako spustená pri prvom tipe a ako dohraná pri piatom (raz za návštevu)
+  let tipov = 0;
 
   async function kolo() {
     const mesta = D.OBCE.map((o, i) => [o, i] as const).filter(([o]) => o.mesto).map(([, i]) => i);
@@ -49,6 +52,9 @@ import '../styles/studio3d.css';
     box.innerHTML = moznosti.map((i) => `<button type="button" data-i="${i}" translate="no">${esc(D.OBCE[i].n)}</button>`).join('');
     box.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => {
       const ok = Number(b.dataset.i) === ciel;
+      tipov++;
+      if (tipov === 1) zapocitaj('start');
+      if (tipov === 5) zapocitaj('koniec');
       skore.spolu++; if (ok) { skore.dobre++; skore.seria++; skore.naj = Math.max(skore.naj, skore.seria); } else skore.seria = 0;
       uloz(); ukazSkore();
       box.querySelectorAll<HTMLButtonElement>('button').forEach((x) => { x.disabled = true; x.classList.toggle('ho-dobre', Number(x.dataset.i) === ciel); x.classList.toggle('ho-zle', x === b && !ok); });
