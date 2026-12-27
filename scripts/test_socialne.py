@@ -1,6 +1,7 @@
 """Testy zverejňovania na sociálne siete (bez siete): python scripts/test_socialne.py"""
 import datetime as dt
 import json
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -227,6 +228,24 @@ class Reels(unittest.TestCase):
     def test_instagram(self):
         self.assertEqual(self.posli(s.reel_na_instagram, {}), ("k", ["2/media", "2/media_publish"], 1))
 
+    def test_spoluautor_a_presny_text(self):
+        q = {**self.Q, "spoluautori": ["profil"], "presny_text": True}
+        for x, pozvani in ((q, '["profil"]'), (self.Q, None)):
+            vol = []
+            with mock.patch.object(s, "volaj", lambda m, c, t, **d: vol.append(d) or {"id": "k", "uri": "x", "status_code": "FINISHED"}), mock.patch.object(s, "nahraj"):
+                s.reel_na_instagram(U, x, Path("v.mp4"))
+            self.assertEqual(vol[0].get("collaborators"), pozvani)
+        self.assertEqual(s.text_instagram(U, q), "T")
+        self.assertEqual(s.text_facebook(U, q), "T")
+
+    def test_facebook_dostane_video_na_vysku(self):
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(s, "nahraj") as n, mock.patch.object(s, "volaj", return_value={"video_id": "v", "upload_url": "x", "status": {"publishing_phase": {"status": "complete"}}}):
+            v = Path(t) / "video.mp4"
+            s.reel_na_facebook(U, self.Q, v)
+            (Path(t) / "video-fb.mp4").touch()
+            s.reel_na_facebook(U, self.Q, v)
+        self.assertEqual([c.args[2].name for c in n.call_args_list], ["video.mp4", "video-fb.mp4"])
+
     def test_token_ide_len_mete(self):
         with mock.patch.object(s.requests, "post") as post, self.assertRaises(s.Chyba):
             s.nahraj("https://rupload.facebook.com.zle.example/x", "t", Path("v.mp4"))
@@ -241,6 +260,9 @@ class Reels(unittest.TestCase):
                 self.assertLess((d / "video.mp4").stat().st_size, 20_000_000)
                 s.bez_odkazov(q["text"])
                 self.assertLessEqual(q["tagy"].count("#"), 5)
+                self.assertLessEqual(len(q.get("spoluautori", [])), 3)
+                for meno in q.get("spoluautori", []):
+                    self.assertRegex(meno, r"^[a-z0-9._]{1,30}$")
                 if q["schvalene"]:
                     dt.date.fromisoformat(q["datum"])
 

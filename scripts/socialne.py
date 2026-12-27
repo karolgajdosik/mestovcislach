@@ -132,6 +132,8 @@ def vyzva(u: dict, p: dict) -> tuple[str, str]:
 
 
 def text_facebook(u: dict, p: dict, odkaz: bool = False) -> str:
+    if p.get("presny_text"):  # partner schválil celý text, nič sa k nemu nepridáva
+        return bez_odkazov(p["text"])
     veta, kde = vyzva(u, p)
     adresa = next(w.adresa for w in WEBY if w.id == u["web"])
     if odkaz:
@@ -140,6 +142,8 @@ def text_facebook(u: dict, p: dict, odkaz: bool = False) -> str:
 
 
 def text_instagram(u: dict, p: dict, navyse: str = "") -> str:
+    if p.get("presny_text"):
+        return p["text"]
     adresa = next(w.adresa for w in WEBY if w.id == u["web"])
     return f"{p['text']}{navyse}\n\n{vyzva(u, p)[0].format(adresa)}, odkaz je v profile.\n\n{p['tagy']}".strip()
 
@@ -216,6 +220,8 @@ def pribeh_na_instagram(u: dict, p: dict, obrazky: list[str]) -> list[str]:
 
 def reel_na_facebook(u: dict, p: dict, video: Path) -> str:
     text_facebook(u, p)
+    if (na_vysku := video.with_name("video-fb.mp4")).exists():  # Facebook berie len 9 : 16, Instagram aj 4 : 5
+        video = na_vysku
     v = volaj("POST", f"{u['fb']}/video_reels", u["token"], upload_phase="start")
     nahraj(v["upload_url"], u["token"], video)
     s_odkazom(u, p, lambda text: volaj("POST", f"{u['fb']}/video_reels", u["token"], upload_phase="finish", video_id=v["video_id"], video_state="PUBLISHED", description=text))
@@ -230,7 +236,8 @@ def reel_na_facebook(u: dict, p: dict, video: Path) -> str:
 
 
 def reel_na_instagram(u: dict, p: dict, video: Path) -> str:
-    k = volaj("POST", f"{u['ig']}/media", u["token"], media_type="REELS", upload_type="resumable", caption=text_instagram(u, p), share_to_feed="true", thumb_offset=str(p["nahlad_ms"]))
+    pozvani = {"collaborators": json.dumps(p["spoluautori"])} if p.get("spoluautori") else {}
+    k = volaj("POST", f"{u['ig']}/media", u["token"], media_type="REELS", upload_type="resumable", caption=text_instagram(u, p), share_to_feed="true", thumb_offset=str(p["nahlad_ms"]), **pozvani)
     nahraj(k["uri"], u["token"], video)
     pockaj(u, k["id"], 40)
     return volaj("POST", f"{u['ig']}/media_publish", u["token"], creation_id=k["id"])["id"]

@@ -208,7 +208,7 @@ def web(w: s.Web, token: str, stranka: str, predosle: dict | None = None, tajne:
             ig = z_instagramu(u, chyby)
         vonku = aktivne(u, chyby)
     out["prispevky"] = spoj(nase, fb, ig, cesty[0], reels, cesty[1])
-    for p, q in zip(nase, out["prispevky"]):
+    for p, q in zip(nase + reels, out["prispevky"]):
         if a := anketa(u, p, chyby):
             q["anketa"] = a
         if p.get("spoluautori"):
