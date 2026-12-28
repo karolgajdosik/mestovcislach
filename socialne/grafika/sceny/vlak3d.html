@@ -1,0 +1,77 @@
+<!doctype html><meta charset="utf-8"><title>Vlaky</title><script type="importmap">{"imports":{"three":"/three/three.module.js"}}</script>
+<script type="module">
+// Zimné Slovensko v noci: skutočný terén a trate (OpenStreetMap), vlaky idú po nich, zastávky sa rozsvietia od západu na východ.
+import * as T from 'three';
+const W=1080,V=1920,d=await(await fetch('/d/vlak.json')).json(),H=new Float32Array(await(await fetch('/d/teren.bin')).arrayBuffer()),M=new Uint8Array(await(await fetch('/d/maska.bin')).arrayBuffer());
+const os=(t,a,b)=>{const x=Math.max(0,Math.min(1,(t-a)/(b-a)));return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k;
+const cv=document.createElement('canvas'),r=new T.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});r.setSize(W,V,false);r.setClearColor(0x050a18,1);
+const s=new T.Scene(),ZV=new T.Group();s.add(ZV); // ZV = krajina, jej prevýšenie sa mení: zblízka miernejšie, na mape výraznejšie
+let ZK=1;const stromy=[];s.fog=new T.Fog(0x070f22,3,11);
+s.add(new T.HemisphereLight(0x9dc2ff,0x35486e,1.7));const me=new T.DirectionalLight(0xcfe2ff,2.1);me.position.set(-4,5,3.4);s.add(me);const te=new T.DirectionalLight(0xff8a7a,.22);te.position.set(6,-1,1.2);s.add(te);
+// terén
+{const{nx,ny,x0,y0,dx,dy}=d,ix=new Int32Array(nx*ny).fill(-1),P=[],C=[],F=[],c=new T.Color(),A=new T.Color('#3a6a5a'),B=new T.Color('#5f83a0'),S=new T.Color('#eef5ff'),N=new T.Color('#9db8d6');
+ for(let i=0;i<ny;i++)for(let j=0;j<nx;j++){const k=i*nx+j;if(!M[k])continue;ix[k]=P.length/3;const h=H[k],m=h/d.ZS;P.push(x0+j*dx,y0+i*dy,h);
+  const g=Math.hypot(H[Math.min(ny-1,i+1)*nx+j]-H[Math.max(0,i-1)*nx+j],H[k+1]-H[k-1])/(2*dx),sn=os(m,120,1300);c.copy(N).lerp(S,sn).lerp(A,Math.min(.8,os(g,.12,.5))*(1-os(m,1300,1800))*.9).lerp(B,.12);const u=.93+.14*(((i*7919+j*104729)%97)/97);C.push(c.r*u,c.g*u,c.b*u)}
+ for(let i=0;i<ny-1;i++)for(let j=0;j<nx-1;j++){const k=i*nx+j,a=ix[k],b=ix[k+1],e=ix[k+nx],f=ix[k+nx+1];if(a>=0&&b>=0&&e>=0&&f>=0)F.push(a,b,f,a,f,e)}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(F);g.computeVertexNormals();ZV.add(new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.85})))}
+// boky a svietiace hranice krajov
+const pas=(p,w,z,mat)=>{const v=[],f=[],n=p.length;for(let i=0;i<n;i++){const a=p[Math.max(0,i-1)],b=p[Math.min(n-1,i+1)],L=Math.hypot(b[0]-a[0],b[1]-a[1])||1,x=-(b[1]-a[1])/L*w/2,y=(b[0]-a[0])/L*w/2;v.push(p[i][0]+x,p[i][1]+y,p[i][2]+z,p[i][0]-x,p[i][1]-y,p[i][2]+z);if(i)f.push(2*i-2,2*i-1,2*i,2*i,2*i-1,2*i+1)}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setIndex(f);const m=new T.Mesh(g,mat);ZV.add(m);return m};
+const Mb=(c,o=1,x={})=>new T.MeshBasicMaterial({color:c,transparent:o<1,opacity:o,side:T.DoubleSide,depthWrite:o>=1,...x});
+const HR=Mb(0x6fd8ff,.55);
+{const bok=new T.MeshStandardMaterial({color:0x1c3552,roughness:.7,side:T.DoubleSide}),hr=HR;for(const p of d.kraje){const v=[],f=[];p.forEach(([x,y,z],i)=>{v.push(x,y,z+.004,x,y,-.32);if(i){const k=2*i;f.push(k-2,k-1,k,k,k-1,k+1)}});const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setIndex(f);g.computeVertexNormals();ZV.add(new T.Mesh(g,bok));pas(p,.011,.014,hr)}}
+{const k=document.createElement('canvas');k.width=k.height=256;const q=k.getContext('2d'),a=q.createRadialGradient(128,128,10,128,128,128);a.addColorStop(0,'#16406a');a.addColorStop(.5,'#0b1c36');a.addColorStop(1,'#050a18');q.fillStyle=a;q.fillRect(0,0,256,256);const t=new T.CanvasTexture(k);t.colorSpace=T.SRGBColorSpace;const m=new T.Mesh(new T.PlaneGeometry(26,18),new T.MeshBasicMaterial({map:t,fog:false}));m.position.z=-.5;s.add(m)}
+// trate: podvaly, koľajnice a žiara
+const zi=[Mb(0xff8a2e,.9),Mb(0xff7a1e,.16,{blending:T.AdditiveBlending})];
+for(const p of d.trate){pas(p,.034,.004,Mb(0x39475c));pas(p,.013,.0065,zi[0]);pas(p,.075,.009,zi[1])}
+// stromy
+{const n=d.stromy.length/4,g=new T.ConeGeometry(.017,.06,6);g.rotateX(Math.PI/2);g.translate(0,0,.026);const g2=new T.ConeGeometry(.0115,.036,6);g2.rotateX(Math.PI/2);g2.translate(0,0,.0405);
+ for(const[ge,c]of[[g,0x2a7552],[g2,0xe6f1ff]]){const im=new T.InstancedMesh(ge,new T.MeshStandardMaterial({color:c,roughness:.9}),n);im.frustumCulled=false;stromy.push(im);s.add(im)}}
+const lesy=vel=>{const m=new T.Matrix4(),D=d.stromy;for(const im of stromy){for(let i=0;i<D.length/4;i++){const q=D[i*4+3]*vel;im.setMatrixAt(i,m.makeScale(q,q,q).setPosition(D[i*4],D[i*4+1],D[i*4+2]*ZK))}im.instanceMatrix.needsUpdate=true}};let lesS='';
+// zastávky: malá stanica so svetlom a žiara
+const zast=d.zast.map(([x,y,z])=>({x,y,z:z+.004})).sort((a,b)=>a.x-b.x),nz=zast.length;
+const bodG=new T.SphereGeometry(.021,12,8),bodM=new T.InstancedMesh(bodG,Mb(0xffe27a),nz),ziG=new T.PlaneGeometry(.17,.17);
+const zt=(()=>{const k=document.createElement('canvas');k.width=k.height=64;const q=k.getContext('2d'),a=q.createRadialGradient(32,32,0,32,32,32);a.addColorStop(0,'rgba(255,220,120,1)');a.addColorStop(.3,'rgba(255,190,70,.38)');a.addColorStop(1,'rgba(255,170,40,0)');q.fillStyle=a;q.fillRect(0,0,64,64);return new T.CanvasTexture(k)})();
+const ziM=new T.InstancedMesh(ziG,new T.MeshBasicMaterial({map:zt,transparent:true,blending:T.AdditiveBlending,depthWrite:false,fog:false}),nz);bodM.frustumCulled=ziM.frustumCulled=false;s.add(bodM,ziM);
+// vlaky
+const FA=[0xe0243c,0x1f8fff,0xffc21f,0x23c9a0],K=.0125,kus=(c)=>{const g=new T.Group(),b=(x,y,z,l,w,h,m)=>{const e=new T.Mesh(new T.BoxGeometry(l,w,h),m);e.position.set(x,y,z);g.add(e)};return[g,b]};
+const biela=new T.MeshStandardMaterial({color:0xf4f7fb,roughness:.35}),tma=new T.MeshStandardMaterial({color:0x2b3950,roughness:.6}),okno=Mb(0xffdf8a),sv=Mb(0xfff6d8);
+const strechy=[];// na mape sa strechy zafarbia podľa vlaku, aby ho bolo vidno zhora
+const vozen=(f,typ)=>{const sm=new T.MeshStandardMaterial({color:0x2b3950,roughness:.6,emissive:f,emissiveIntensity:0});strechy.push([sm,new T.Color(f)]);const m=new T.MeshStandardMaterial({color:f,roughness:.35,emissive:f,emissiveIntensity:.12}),[g,b]=kus();b(0,0,1.0,8,2.5,.35,tma);b(0,0,1.85,8.2,2.7,1.4,m);b(0,0,3.05,8.2,2.7,1.0,biela);b(0,0,3.68,7.8,2.3,.3,sm);for(const y of[-1.38,1.38]){for(let i=-3;i<=3;i++)b(i*1.08,y,2.95,.74,.05,.62,okno)}for(const x of[-2.6,2.6])b(x,0,.55,1.9,2,.7,tma);
+ if(typ){const pr=(P,w,mt)=>{const e=new T.Mesh(new T.ExtrudeGeometry(new T.Shape(P.map(([a,c])=>new T.Vector2(a,c))),{depth:w,bevelEnabled:false}),mt);e.rotation.x=Math.PI/2;e.position.set(4.1,w/2,0);g.add(e)};
+  pr([[0,1.1],[2.5,1.1],[2.6,1.7],[1.75,2.5],[0,2.5]],2.7,m);pr([[0,2.5],[1.75,2.5],[.75,3.55],[0,3.55]],2.7,biela);pr([[1.0,2.62],[1.72,2.62],[.86,3.48],[.5,3.48]],2.3,tma);for(const y of[-.7,.7])b(6.68,y,1.55,.12,.5,.32,sv)}return g};
+const dlz=p=>{const D=[0];for(let i=1;i<p.length;i++)D.push(D[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));return D};
+const na=(v,u)=>{u=Math.max(0,Math.min(v.L-1e-6,u));let a=0,b=v.D.length-1;while(b-a>1){const m=a+b>>1;v.D[m]<=u?a=m:b=m}const f=(u-v.D[a])/(v.D[b]-v.D[a]||1),p=v.p[a],q=v.p[b];return[mix(p[0],q[0],f),mix(p[1],q[1],f),mix(p[2],q[2],f)*ZK]};
+const vl=[];d.vlaky.forEach((v,i)=>{const D=dlz(v.p),L=D.at(-1);if(L<.55)return;const n=L>2?2:1;for(let j=0;j<n;j++){const o={...v,D,L,poc:0,smer:(i+j)%2?-1:1,faza:(i*.37+j*.5)%1,v:.17,voz:[]};for(let k=0;k<(L>1.5?5:3);k++){const g=vozen(FA[(i+j)%4],k===0);g.scale.setScalar(K);s.add(g);o.voz.push(g)}const l=new T.Mesh(new T.PlaneGeometry(.34,.34),new T.MeshBasicMaterial({map:zt,transparent:true,blending:T.AdditiveBlending,depthWrite:false,fog:false}));s.add(l);o.l=l;vl.push(o)}});
+const HL=vl.find(v=>v.od==='Žilina'&&v.do==='Poprad');HL.smer=1;HL.v=.27;const DV=8.9*K,REF=(window.REF??.36)*HL.L;
+let ZT=1;const X=new T.Vector3,Y=new T.Vector3,Z=new T.Vector3,MM=new T.Matrix4;
+const postav=(v,t,kam)=>{const cyk=v.L+1,u0=v===HL?REF+v.v*t:((v.faza*cyk+v.v*t)%cyk)-.5;v.u=u0;v.voz.forEach((g,k)=>{const DW=DV*ZT,u=u0-k*DW,vid=u>.03&&u<v.L-.03;g.visible=vid;if(!vid)return;const f=q=>v.smer>0?q:v.L-q,a=na(v,f(u+DW*.36)),b=na(v,f(u-DW*.36));X.set(a[0]-b[0],a[1]-b[1],a[2]-b[2]).normalize();Y.set(-X.y,X.x,0).normalize();Z.crossVectors(X,Y);MM.makeBasis(X,Y,Z);g.quaternion.setFromRotationMatrix(MM);g.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2+.006+.0015*ZT);if(!k){v.l.position.copy(g.position).addScaledVector(X,.075*ZT).addScaledVector(Z,.03);v.X=X.clone()}});v.l.visible=v.voz[0].visible;v.l.quaternion.copy(kam.quaternion)};
+const sl=new T.PointLight(0xffc870,.55,1.3,1.6);s.add(sl);
+// sneženie okolo kamery pri zemi
+const sv0=(()=>{const k=document.createElement('canvas');k.width=k.height=32;const q=k.getContext('2d'),a=q.createRadialGradient(16,16,0,16,16,16);a.addColorStop(0,'#fff');a.addColorStop(.35,'#fffc');a.addColorStop(1,'#fff0');q.fillStyle=a;q.fillRect(0,0,32,32);return new T.CanvasTexture(k)})();
+const sn=(()=>{const n=900,p=new Float32Array(n*3),R=i=>{const x=Math.sin(i*127.1)*43758.5453;return x-Math.floor(x)};const o=[];for(let i=0;i<n;i++)o.push([R(i),R(i+5000),R(i+9000),R(i+300)]);const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));const m=new T.Points(g,new T.PointsMaterial({color:0xffffff,size:.016,transparent:true,opacity:.75,depthWrite:false,map:sv0}));m.frustumCulled=false;s.add(m);return{m,o,p,g}})();
+const kam=new T.PerspectiveCamera(46,W/V,.01,60);kam.up.set(0,0,1);
+const G=document.createElement('canvas');G.width=W;G.height=V;const q=G.getContext('2d'),mal=document.createElement('canvas');mal.width=W/4;mal.height=V/4;const mq=mal.getContext('2d');
+const m4=new T.Matrix4,QI=new T.Quaternion,sc=new T.Vector3,po=new T.Vector3;
+// pri trati hlavného vlaku je čistina, aby ho stromy nezakryli
+{const D=d.stromy,N=[];for(let i=0;i<D.length;i+=4){let m=9;for(let j=0;j<HL.p.length;j+=5)m=Math.min(m,(HL.p[j][0]-D[i])**2+(HL.p[j][1]-D[i+1])**2);if(m>.0225||(m>.008&&i%20===0))N.push(D[i],D[i+1],D[i+2],D[i+3])}d.stromy=N;for(const im of stromy)im.count=N.length/4}
+window.snimka=t=>{
+ const k=os(t,3.3,6.6),e=k*k*(3-2*k);ZK=mix(.3,1,k);ZT=mix(1.9,2.3,e);HR.opacity=.6*k;ZV.scale.z=ZK;for(const[m,c]of strechy){m.color.set(0x2b3950).lerp(c,e);m.emissiveIntensity=.55*e}const lk=[ZK,k].map(x=>x.toFixed(4)).join();if(lk!==lesS){lesS=lk;lesy(mix(.85,.24,k))}
+ // kamera: najprv pri vlaku, od 3,6 s stúpa nad celú mapu
+ const a=na(HL,REF+HL.v*t-.12),b=na(HL,REF+HL.v*t+.5),uh=Math.atan2(na(HL,REF+HL.v*t+.75)[1]-na(HL,REF+HL.v*t-.75)[1],na(HL,REF+HL.v*t+.75)[0]-na(HL,REF+HL.v*t-.75)[0]);
+ const bok=uh-.95+.16*t,R=1.12-.05*t,hh=.42;
+ const c1=[a[0]+Math.cos(bok)*R,a[1]+Math.sin(bok)*R,a[2]+hh],l1=[a[0],a[1],a[2]+.1];
+ const ot=.16*Math.sin((t-7)*.32),c2=[Math.sin(ot)*9.6,-Math.cos(ot)*10,21.6-.12*t],l2=[.02,.2,0];
+ const p=[0,1,2].map(i=>mix(c1[i],c2[i],i===2?Math.pow(k,1.5):e)),l=[0,1,2].map(i=>mix(l1[i],l2[i],os(t,3.3,6)));
+ kam.position.set(...p);kam.fov=mix(46,43,k);kam.updateProjectionMatrix();kam.lookAt(...l);kam.setViewOffset(W,V,0,mix(-60,-40,k),W,V);kam.updateMatrixWorld();s.fog.near=mix(1.6,30,k);s.fog.far=mix(7.5,60,k);
+ vl.forEach(v=>{v.voz.forEach(g=>g.scale.setScalar(K*ZT));postav(v,t,kam);v.l.scale.setScalar(mix(.55,1.1,e)*(1+.06*Math.sin(t*9+v.faza*6)))});
+ const h=HL.voz[0].position;sl.position.set(h.x,h.y,h.z+.13);sl.intensity=.22*(1-k);
+ // zastávky: pri vlaku svietia tie blízko, potom celé Slovensko od západu na východ
+ const cel=-6+12.2*os(t,4.3,7.2);zast.forEach((o,i)=>{const bl=1-os(Math.hypot(o.x-h.x,o.y-h.y),.6,1.5),zv=os(cel-o.x,0,.5),f=Math.max(bl,zv),pop=zv<1?1+1.3*Math.sin(Math.PI*zv):1,v=f*pop;po.set(o.x,o.y,o.z*ZK+.012);sc.setScalar(Math.max(1e-4,v*mix(.3,1.7,e)));bodM.setMatrixAt(i,m4.compose(po,QI,sc));sc.setScalar(Math.max(1e-4,v*mix(.6,1.15,e)*(1+.12*Math.sin(t*3+i))));ziM.setMatrixAt(i,m4.compose(po.setZ(o.z*ZK+.03),kam.quaternion,sc))});bodM.instanceMatrix.needsUpdate=ziM.instanceMatrix.needsUpdate=true;
+ zi[0].opacity=mix(.55,.95,e);zi[1].opacity=mix(.1,.1,e);
+ sn.m.visible=k<.75;sn.m.material.opacity=.8*(1-k/.75);sn.o.forEach(([x,y,z,u],i)=>{const B=2.2;sn.p[i*3]=p[0]+((x*B-p[0]+.12*t*(u-.3))%B+B)%B-B/2;sn.p[i*3+1]=p[1]+((y*B-p[1]+.05*t)%B+B)%B-B/2;sn.p[i*3+2]=p[2]+((z*B-p[2]-.32*t*(.7+u*.6))%B+B)%B-B/2});sn.g.attributes.position.needsUpdate=true;
+ r.render(s,kam);
+ q.globalCompositeOperation='source-over';q.globalAlpha=1;q.filter='none';q.drawImage(cv,0,0);mq.filter='brightness(1.25) contrast(2.8) blur(5px)';mq.globalCompositeOperation='copy';mq.drawImage(cv,0,0,W/4,V/4);q.globalCompositeOperation='screen';q.globalAlpha=.34;q.drawImage(mal,0,0,W,V);
+ return G.toDataURL('image/jpeg',.93)};
+window.ok=1;
+</script>

@@ -9,6 +9,7 @@ const kviz = (nadpis, moznosti, spravna, otazka, odpoved, zdroj) => ({
   ],
 });
 
+// Príbeh môže mať pole obr: 3D scénu z grafika/ na celý obrázok (skript grafika/sceny/dedina.py).
 export const PRIBEHY = {
   mesto: {
     'najviac-obci': (D) => {
@@ -24,8 +25,8 @@ export const PRIBEHY = {
       const male = D.obce.filter((o) => o.obyv < 1000), sucet = (t) => t.reduce((s, o) => s + o.obyv, 0);
       const podiel = Math.round((100 * male.length) / D.obce.length), ludia = Math.round((100 * sucet(male)) / sucet(D.obce));
       return {
-        ...kviz('Koľko slovenských obcí má menej ako 1\u00a0000 ľudí?', ['24 %', '44 %', `${podiel} %`], 2, { pozadie: 'c0' },
-          { pozadie: 'c0', cislo: `${podiel} %`, velkost: 340, top: 520, textTop: 960, text: `Žije v nich však len ${ludia} % obyvateľov Slovenska. Koľko ľudí má tvoja obec?` }, `Zdroj: ŠÚ SR, 31. 12. ${D.rokObyv}`),
+        ...kviz('Koľko slovenských obcí má menej ako 1\u00a0000\u00a0ľudí?', ['24 %', '44 %', `${podiel} %`], 2, { pozadie: 'c0', obr: 'grafika/p-obce-1.jpg' },
+          { pozadie: 'c0', obr: 'grafika/p-obce-2.jpg', cislo: `${podiel} %`, text: `Zo 100 obcí je ${podiel} malých. Žije v nich však len ${ludia} % obyvateľov Slovenska.` }, `Zdroj: ŠÚ SR, 31. 12. ${D.rokObyv}`),
         kontrola: podiel > 50,
       };
     },

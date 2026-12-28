@@ -62,7 +62,7 @@ await Promise.all(chcem.map(async (kluc, poradie) => { await volno(); try {
   fs.writeFileSync(path.join(dir, 'obal.jpg'), await snimka(info.nahlad));
   const wav = path.join(os.tmpdir(), `${web}-${id}.wav`);
   fs.writeFileSync(wav, hudba(info.dlzka, [0, 3, -2][poradie % 3]));
-  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', String(FPS), '-i', '-', '-i', wav, '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20',
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', String(FPS), '-i', '-', '-i', wav, '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', popis.obraz?.typ === 'film' ? '23' : '20',
     '-x264-params', 'keyint=60:open-gop=0', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', path.join(dir, 'video.mp4')], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let i = 0; i < info.dlzka * FPS; i++) if (!ff.stdin.write(await snimka(i / FPS))) await once(ff.stdin, 'drain');
   ff.stdin.end();

@@ -83,14 +83,12 @@ export const TEMY = {
   },
   'volebna-ucast': (D) => {
     const v = D.obce.filter((o) => o.uc === 100), t = top(D, 'uc', { min: 2000 }), f = (o) => `${cis(o.uc, 1)} %`, z = 'Zdroj: ŠÚ SR, komunálne voľby 2026', x = v[0];
-    const bx = body('m29-1'), bt = body('m29-2'), bk = body('m29-3'), KM = ['Bratislava', 'Trnava', 'Nitra', 'Trenčín', 'Žilina', 'Banská Bystrica', 'Prešov', 'Košice'];
-    const KP = [[42, -215], [-10, -75], [50, 270], [0, -70], [50, -112], [140, -66], [0, -86], [60, 220]];
-    const pk = popisy(KM.map((n, i) => [`${n === 'Banská Bystrica' ? 'B. Bystrica' : n}<br><b>${f(D.obce.find((o) => o.n === n))}</b>`, bk[n], ...KP[i], 30, i ? '#ffffff' : '#ffc04d']));
+    const bt = body('m29-2'), bk = body('v29-3'), km = Object.keys(bk).filter((n) => !n.endsWith('_d')).map((n) => D.obce.find((o) => o.n === n));
     return {
       snimky: [
-        { typ: 'g', obr: obr('m29-1'), nadpis: 'V jednej obci prišli<br>k voľbám všetci voliči', ...popisy([['<b>100 %</b>', bx.x, -190, -50, 56]]), html: popisy([['', bx.x, -190, -50]]).html + veta('Tipneš si, ktorá to je?', 960), legendaTop: 1060, legenda: [['nižšia účasť', '#1f6f9c'], ['stredná', '#23b39a'], ['vyššia', '#ff8a1f']], zdroj: `${z}<br>Terén: Copernicus` },
+        { typ: 'g', obr: obr('v29-1'), nadpis: 'V jednej obci prišli<br>k voľbám všetci voliči', html: velke('100 %', 'Takú účasť mala jediná obec na Slovensku. Ktorá?', { v: 150, y: 1110, f: '#ffc04d', tien: 70 }), hore: 130, zdroj: z },
         { typ: 'g', obr: obr('m29-2'), nadpis: `Je to ${x.n},<br>má ${x.obyv} obyvateľov`, ...popisy([[`${x.n} <b>100 %</b>`, bt.x, -20, -95, 38, '#ffd23e'], ...t.map((o, i) => [`${o.n} <b>${f(o)}</b>`, bt[o.n], ...[[-170, -75], [130, 200], [-30, 370], [-120, 290], [-120, 200]][i], 32])]), legendaTop: 1080, legenda: [['najvyššia účasť v obciach nad 2 000 ľudí', '#ffffff']], zdroj: 'ŠÚ SR, komunálne voľby 2026<br>Terén: Copernicus' },
-        { typ: 'g', obr: obr('m29-3'), nadpis: 'A čo krajské mestá?', ...pk, html: pk.html + veta(`V Bratislave prišlo ${f(D.obce.find((o) => o.n === 'Bratislava'))} voličov. Koľko ľudí prišlo v tvojej obci?`, 1090), zdroj: `${z}<br>Terén: Copernicus` },
+        { typ: 'g', obr: obr('v29-3'), nadpis: 'A čo krajské mestá?', p: km.map((o, i) => [`${o.n === 'Banská Bystrica' ? 'B. Bystrica' : o.n}<br><b>${f(o)}</b>`, bk[`${o.n}_d`][0], bk[`${o.n}_d`][1] + 46, 30, i ? '#ffffff' : '#ffc04d', 1]), html: veta('Jedna obálka je 1 % voličov. Koľko ľudí prišlo v tvojej obci?', 1130), zdroj: z },
       ],
       kontrola: v.length === 1,
       text: `V komunálnych voľbách 2026 mala jediná obec na Slovensku stopercentnú účasť: ${x.n} (okres ${x.okr}), ktorá má ${x.obyv} obyvateľov.\n\nZ obcí nad 2 000 obyvateľov bola účasť najvyššia tu:\n${zoznam(t, f)}\n\nAká bola u vás?\n\nZdroj: Štatistický úrad SR`,
