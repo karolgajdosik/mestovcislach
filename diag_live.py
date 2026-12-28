@@ -1,16 +1,131 @@
-# jednorazová kontrola po PR 117 (28. 12. 2026): stĺpec pohlavie v tabuľkách Košíc na živom webe – len počty, žiadne osobné údaje
-import json, urllib.request
-W = 'https://mestovcislach.sk/data/tabulky-kosice/'
-UA = 'mestovcislach.sk (info@mestovcislach.sk)'
-ids = "0514d9e4151b420a855f4837c7a282ef.json 13d091b46ddd4a31a5256a7697d8a977.json 19bbccd15de844ab818291605cdaadba.json 230ac1b997aa4784a6f5ddc3acbaf0a2.json 23ea6a21a1d648169722b37c21aa25f0.json 25267dab3e8a46d6b1fc24d365a28b95.json 2a785f5c4dd14601a2ac284d56e83014.json 33fc61f8fd924ff6b5795f091ff6a551.json 45082ed67c8e48b284f5b8d76f4e460b.json 4a4ea753ff1a4ea8949bb9c93c1e1034.json 52248c5a80b5437bbcbea3d955c77e78.json 5340daabbaa741a987cc208bee0c799b.json 53b6c55f625f463bbfc467760132c4f2.json 599eb4b7aa5f4773beefe1c577360b67.json 5d92585171ae4390ad98d0d73130b552.json 60e2e6efd9d54536833f3f186bb6aedd.json 7284816f927e464082c0fdadec9b9333.json 72fdc6dc7a7c498a885409c26c913185.json 73436738b703420f8f49878e30da4cf4.json 76717095010543fb9f28320ea010f1cd.json 85b4440eaf1041f8b654fd4d72ee8032.json 88b218a789ad4bc291cffc1470b23633.json 90efeec604a74e9aa4574f3757c9ad59.json 9961c8a9cd8e461d8bee1414833746b9.json 9980ed41b73047f2838d0844c855cd30.json 9dcf05e343c6481599fe96d03183777a.json 9f56d6b2f1e743f4bd5d3eea6f45df7e.json a449ba1b833d495db0e7cf2dbe340f3c.json ba744610f1454534ae82a01041507c4f.json bc9687a359444ca4a9e4222b39a38982.json c391763d5e964fcf8fdfab5d0f78bc72.json c4bd9bea786d4431a2001873db5dacff.json c7fb0cafb20c409da52971502f544974.json cf615272b9124fb69b35be94879f70b8.json d0869cf2b5784d91a1d4593ce2060ca4.json e14621b3e8ff40ebbddf065abfd20442.json e88d914c920b44d99255e28011f112d0.json f72240a1397f4321a95c0e12919cf88a.json fd2d30bc0ffe4059886f5cf33d884e3a.json ".split()
-s_pohlavim = chyby = 0
-for f in ids:
+# týždenná kontrola živého webu (21. 12. 2026) – len stavy, počty, cesty stránok a chybové hlášky; žiadne osobné údaje
+import subprocess, sys, json, random, time, re, urllib.request, urllib.error
+from concurrent.futures import ThreadPoolExecutor
+subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'playwright'], check=True)
+subprocess.run([sys.executable, '-m', 'playwright', 'install', '--with-deps', 'chromium'], check=True, capture_output=True)
+from playwright.sync_api import sync_playwright
+
+W = 'https://mestovcislach.sk'
+UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 mestovcislach-kontrola'
+
+def get_json(u):
+    return json.load(urllib.request.urlopen(urllib.request.Request(W + u, headers={'User-Agent': UA}), timeout=60))
+
+rnd = random.Random(time.strftime('%Y-%m-%d'))
+obce = get_json('/data/obce.json')['obce']
+vz = get_json('/data/videozona.json')
+casti = [r[2] for r in vz if r[1] == 2]
+stranky = ['/', '/bratislava/', '/kosice/', '/presov/', '/zilina/', '/banska-bystrica/', '/nitra/', '/trnava/', '/trencin/']
+stranky += [o[2] if o[2].endswith('/') else o[2] + '/' for o in rnd.sample(obce, 10)]
+stranky += rnd.sample(casti, 3)
+stranky += ['/videozona/', '/mapa-obci/', '/rebricky/', '/stav-dat/']
+print('obce v indexe:', len(obce), '| mestské časti vo videozóne:', len(casti))
+
+INIT = """window.__csp=[];document.addEventListener('securitypolicyviolation',e=>window.__csp.push(e.violatedDirective+' '+(e.blockedURI||'')));"""
+vysledky = {}
+odkazy = {}
+
+def zbieraj(pg, ch):
+    pg.on('pageerror', lambda e: ch['pageerror'].append(str(e)[:200]))
+    pg.on('console', lambda m: m.type == 'error' and ch['console'].append(m.text[:200]))
+    pg.on('response', lambda r: r.request.resource_type == 'image' and r.status >= 400 and ch['obrazky'].append(f'{r.status} {r.url[:150]}'))
+    pg.on('requestfailed', lambda r: ch['zlyhane'].append(f'{r.resource_type} {r.url[:150]} {r.failure}'))
+
+with sync_playwright() as p:
+    b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
+    ctx = b.new_context(viewport={'width': 1366, 'height': 900}, user_agent=UA)
+    ctx.add_init_script(INIT)
+    # 1. vzorka stránok
+    for u in stranky:
+        pg = ctx.new_page(); ch = {'pageerror': [], 'console': [], 'obrazky': [], 'zlyhane': []}; zbieraj(pg, ch)
+        try:
+            r = pg.goto(W + u, wait_until='load', timeout=60000)
+            stav = r.status if r else None
+            pg.evaluate('async()=>{for(let y=0;y<document.body.scrollHeight;y+=800){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}}')
+            pg.wait_for_timeout(2500)
+            zle_img = pg.evaluate("()=>[...document.images].filter(i=>i.complete&&i.naturalWidth===0&&i.src&&i.loading!=='lazy').map(i=>i.src.slice(0,150))")
+            csp = pg.evaluate('()=>window.__csp')
+            for h in pg.evaluate("()=>[...document.querySelectorAll('a[href]')].map(a=>new URL(a.getAttribute('href'),location.href).href)"):
+                if h.startswith(W + '/'): odkazy.setdefault(h.split('#')[0], u)
+            vysledky[u] = {'stav': stav, 'pageerror': ch['pageerror'], 'console': ch['console'][:10], 'csp': csp[:10],
+                           'obrazky_http': ch['obrazky'], 'obrazky_dom': zle_img, 'zlyhane_poziadavky': [z for z in ch['zlyhane'] if 'ERR_ABORTED' not in z][:10]}
+        except Exception as e:
+            vysledky[u] = {'chyba': str(e)[:200]}
+        pg.close()
+        v = vysledky[u]; print(u, v.get('stav'), 'pageerror', len(v.get('pageerror', [])), 'console', len(v.get('console', [])), 'csp', len(v.get('csp', [])), 'img', len(v.get('obrazky_http', [])) + len(v.get('obrazky_dom', [])), v.get('chyba', ''))
+
+    # 2. videozóna – vyhľadanie, video, 3D prelet, dátové mesto
+    vzr = {}
+    pg = ctx.new_page(); ch = {'pageerror': [], 'console': [], 'obrazky': [], 'zlyhane': []}; zbieraj(pg, ch)
     try:
-        d = json.load(urllib.request.urlopen(urllib.request.Request(W + f, headers={'User-Agent': UA}), timeout=60))
-        ma = any(c.get('k') == 'pohlavie' for c in d.get('stlpce', []))
-        s_pohlavim += ma
-        if ma: print('S POHLAVIM', f)
+        pg.goto(W + '/videozona/', wait_until='load')
+        pg.click('#vz-q'); pg.fill('#vz-q', 'Bojnice'); pg.wait_for_selector('#vz-navrhy li[data-i]', timeout=15000)
+        vzr['navrh'] = pg.inner_text('#vz-navrhy li[data-i]')[:80]
+        pg.click('#vz-navrhy li[data-i]')
+        pg.wait_for_selector('#video .pv-mriezka > *', timeout=30000)
+        vzr['nadpis'] = pg.inner_text('#video h2')[:80]
+        hraj = pg.query_selector('#video .pv-hraj') or pg.query_selector('#video [data-v="hraj"]')
+        vzr['video_tlacidlo'] = bool(hraj)
+        if hraj:
+            hraj.click(); pg.wait_for_timeout(10000)
+            vzr['video_stav'] = pg.evaluate("()=>document.querySelector('#video .pv-stav')?.textContent?.trim()?.slice(0,120)")
+            vzr['video_canvas'] = pg.evaluate("()=>{const c=document.querySelector('#video .pv-video canvas');return c?c.width+'x'+c.height:null}")
+            pg.screenshot(path='diag/vz-video.png')
+        st = pg.query_selector('#video .pr-start')
+        vzr['prelet_tlacidlo'] = bool(st)
+        if st:
+            st.click(); pg.wait_for_timeout(20000)
+            vzr['prelet_okno'] = pg.evaluate("()=>!document.querySelector('#video .pr-okno')?.hidden")
+            vzr['prelet_titulok'] = pg.evaluate("()=>document.querySelector('#video .pr-titulok')?.textContent?.trim()?.slice(0,120)")
+            vzr['prelet_canvas'] = pg.evaluate("()=>document.querySelectorAll('#video .pr canvas').length")
+            pg.screenshot(path='diag/vz-prelet.png')
+            z = pg.query_selector('#video .pr-okno:not([hidden]) [data-pr="zavriet"]')
+            if z: z.click()
+        if pg.query_selector('#vz-dm-hraj'):
+            pg.click('#vz-dm-hraj'); pg.wait_for_timeout(25000)
+            vzr['datove_mesto'] = pg.inner_text('#vz-dm-stav')[:120]
+            vzr['datove_mesto_canvas'] = pg.evaluate("()=>document.querySelectorAll('#vz-dm-model canvas').length")
+            pg.screenshot(path='diag/vz-datove-mesto.png')
     except Exception as e:
-        chyby += 1; print('CHYBA', f, type(e).__name__)
-print('suborov', len(ids), '| so stlpcom pohlavie', s_pohlavim, '| chyby', chyby)
+        vzr['chyba'] = str(e)[:300]
+        try: pg.screenshot(path='diag/vz-chyba.png')
+        except Exception: pass
+    vzr['pageerror'] = ch['pageerror']; vzr['console'] = ch['console'][:15]; vzr['csp'] = pg.evaluate('()=>window.__csp')[:10]
+    pg.close()
+    print('VIDEOZONA', json.dumps(vzr, ensure_ascii=False, indent=1))
+
+    # 4. rýchlosť na mobile
+    rych = {}
+    mctx = b.new_context(viewport={'width': 390, 'height': 844}, user_agent=UA + ' Mobile', is_mobile=True, has_touch=True, device_scale_factor=3)
+    for u in ['/', stranky[9]]:
+        casy = []
+        for k in range(3):
+            pg = mctx.new_page(); t0 = time.time()
+            pg.goto(W + u, wait_until='load', timeout=60000); t = time.time() - t0
+            nav = pg.evaluate("()=>{const n=performance.getEntriesByType('navigation')[0];return {ttfb:Math.round(n.responseStart),dcl:Math.round(n.domContentLoadedEventEnd),load:Math.round(n.loadEventEnd),kb:Math.round(performance.getEntriesByType('resource').reduce((s,r)=>s+(r.transferSize||0),n.transferSize||0)/1024)}}")
+            nav['wall_s'] = round(t, 2); casy.append(nav); pg.close()
+        rych[u] = casy
+    print('RYCHLOST', json.dumps(rych, ensure_ascii=False))
+    b.close()
+
+# 3. interné odkazy
+def over(u):
+    for m in ('HEAD', 'GET'):
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(u, method=m, headers={'User-Agent': UA}), timeout=30)
+            return u, r.status
+        except urllib.error.HTTPError as e:
+            if m == 'HEAD' and e.code in (405, 403): continue
+            return u, e.code
+        except Exception as e:
+            if m == 'GET': return u, str(e)[:80]
+    return u, 'nic'
+odk = sorted(odkazy)
+with ThreadPoolExecutor(8) as ex:
+    stavy = list(ex.map(over, odk))
+zle = [(u[len(W):], s, odkazy[u]) for u, s in stavy if s != 200]
+print('ODKAZY overené:', len(odk), 'nefunkčné:', len(zle))
+for u, s, z in zle: print('  ', s, u, '<- na', z)
+
+json.dump({'stranky': vysledky, 'videozona': vzr, 'rychlost': rych, 'odkazy_overene': len(odk), 'odkazy_zle': zle}, open('diag/kontrola.json', 'w'), ensure_ascii=False, indent=1)
 print('HOTOVO')
