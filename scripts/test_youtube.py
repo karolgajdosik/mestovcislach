@@ -18,6 +18,10 @@ class Vyber(unittest.TestCase):
             self.assertIsNone(y.vyber([p(**zle)]), zle)
         self.assertEqual(y.vyber([p("b"), p("c", datum="2027-01-09")])["id"], "c")
 
+    def test_najviac_jedno_denne(self):
+        self.assertIsNone(y.vyber([p(yt="v", yt_datum=y.dnes()), p("b")]))
+        self.assertEqual(y.vyber([p(yt="v", yt_datum="2026-01-01"), p("b")])["id"], "b")
+
     def test_preruseny_beh_zastavi(self):
         with self.assertRaises(s.Chyba):
             y.vyber([p(yt=s.PREBIEHA), p("b")])
@@ -37,6 +41,7 @@ class Texty(unittest.TestCase):
             if y.moze_ist(q):
                 self.assertLessEqual(len(y.udaje(q)["snippet"]["description"].encode()), 5000)
                 self.assertTrue((y.WEB.priecinok / q["id"] / "obal.jpg").exists())
+                self.assertTrue(q.get("tema"), f"{q['id']}: chýba pole tema, web a appka ho ukazujú pri videu")
 
 
 class Odpoved:
@@ -68,6 +73,7 @@ class Zverejnenie(unittest.TestCase):
                 y.zverejni({}, q, Path(t), lambda r, popis: kroky.append(r["yt"]))
             except s.Chyba as e:
                 chyba = e
+        self.assertEqual("yt_datum" in q, q["yt"] == "vid")
         return q["yt"], kroky, chyba
 
     def test_stav_sa_ulozi_pred_nahratim_a_chyba_obrazka_nevadi(self):
