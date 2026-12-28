@@ -48,6 +48,7 @@ Video v inom pomere než 9 : 16 potrebuje pre Facebook aj `video-fb.mp4` (1080 �
 Videá Mesta v číslach vie na kanál „Mesto v číslach“ nahrať `scripts/youtube.py` (workflow `youtube.yml`): každý deň po 16:41 najviac jedno, ručne `kontrola`, `video` s id alebo `dalsie`.
 Berie len schválené videá; `dalsie` vyberie najstaršie, ktoré už vyšlo na Facebooku aj Instagrame. Spoločné videá (`spoluautori`) nejdú, partner ich schválil len pre Instagram.
 Názov je prvá veta textu, iný sa dá zadať poľom `yt_nazov` (najviac 100 znakov). Stav je v poli `yt` rovnako ako `fb` a `ig`; keď YouTube nahratie odmietne hneď na začiatku, vráti sa `null`.
+Kreslené príbehy (po, st a pi o 15:23 na každom webe) sa vyrábajú v `kreslene/`, postup je v `kreslene/README.md`.
 Kreslené príbehy majú pole `kreslene: true` a na YouTube idú pred ostatnými. Vetu „Hlas: umelá inteligencia.“ v texte robot ohlási aj YouTube.
 Pole `tema` (jedno slovo, napr. Obyvatelia) je povinné, `yt_datum` zapíše robot. Z týchto polí vzniká pri zostavení webu `/data/videa.json`, z ktorého číta mobilná appka; Videozóna ukazuje tie isté videá (12 najnovších).
 Úvodný obrázok `obal.jpg` vyžaduje kanál overený telefónom. Secrets: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`. Robot pred každým nahratím overí, že kľúč patrí správnemu kanálu.

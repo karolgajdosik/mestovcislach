@@ -1,0 +1,29 @@
+import{T,PI,clamp,os,mix,R,pruz,mat,lesk,sv,kus,kv,gu,va,ka,svit,clovek,poza,izba,kam,pohlad,napis,riadok,titul,cislo,zdroj,adresa,film}from'stavebnica';
+import{navrh,sala,pult,mikrofon,obklad,chodba,DR,TD}from'../svet-fakticka.js';
+const Z='Zdroj: Ústava SR, čl. 84',ZE=0x5dff9e;
+// poradie kresiel: prvých 76 je prítomných, z nich prvých 39 je za, prvých 90 mení ústavu
+const PO=[...Array(150).keys()].sort((a,b)=>R(a*3+5)-R(b*3+5)),MI=[];PO.forEach((k,i)=>MI[k]=i);if(MI.length!==150)throw new Error('kresiel nie je 150');
+// A: otázka pri pulte
+const A=sala(),kA=kam(38),nA=navrh(),pA=pult();pA.position.set(0,0,2.6);mikrofon(pA,-.65,1.1,-.2,PI);nA.g.position.set(0,1.1,2.6);nA.g.scale.setScalar(1.05);A.s.add(pA,nA.g);
+// B: celá sála zhora, svetlá sú prítomní
+const B=sala(.1),kB=kam(42),nB=navrh();nB.g.position.set(.95,0,-.1);nB.g.scale.setScalar(1.15);B.s.add(nB.g);
+// C: misky váh, za a ostatní
+const C=izba({bg:['#0b1236','#2a3a78','#5468b4'],kon:0x86a8ff,R0:7}),kC=kam();obklad(C,-4.2);kus(C,new T.BoxGeometry(24,.1,24),mat(0x2f4f9a,{roughness:1}),0,-.05,2).castShadow=false;
+kus(C,va(1.1,1.3,.3,48),mat(TD,{roughness:.4}),0,.15,-.6);kus(C,va(.09,.13,3.6,24),lesk(0xf0bf45),0,2.05,-.6);kus(C,gu(.17),lesk(0xf0bf45),0,3.9,-.6);const ra=new T.Group();ra.position.set(0,3.65,-.6);C.add(ra);kus(ra,ka(.06,2.4),lesk(0xf0bf45),0,0,0,0,0,PI/2);
+const MIS=[-1,1].map(x=>{const g=new T.Group();for(const a of[0,2.1,4.2]){const e=kus(g,ka(.012,1.25),lesk(0xc9ccd2),Math.cos(a)*.3,-.62,Math.sin(a)*.3);e.rotation.set(-Math.sin(a)*.45,0,Math.cos(a)*.45)}kus(g,va(.66,.42,.16,40),lesk(0xf0bf45),0,-1.3,0);C.add(g);return g});
+// guľôčky ako hlasy: 6 za, 4 ostatní
+const HL=[[0,6,0x37c46b],[1,4,0x9aa6c4]].map(([m,n,c])=>[...Array(n)].map((_,i)=>{const e=kus(MIS[m],gu(.16),lesk(c));e.userData=[Math.cos(i*2.4)*(i%5?.3:0),-1.08+.2*Math.floor(i/5),Math.sin(i*2.4)*(i%5?.3:0)];return e}));
+napis(MIS[0],'ZA',0,-1.75,.5,.8,{v:120,f:'#0b3a2c',bg:'#6bf0a0',pomer:2.2});napis(MIS[1],'OSTATNÍ',0,-1.75,.5,1.15,{v:92,f:'#1c2c55',bg:'#d5dcf0',pomer:3.4});const nC=navrh();nC.g.position.set(0,0,1.5);nC.g.scale.setScalar(.95);C.add(nC.g);
+// D: 39 zo 76
+const D=sala(.1),kD=kam(42),nD=navrh();nD.g.position.set(-.95,0,-.1);nD.g.scale.setScalar(1.15);D.s.add(nD.g);
+// E: ústava na pulte, 90 svetiel
+const E=sala(.1),kE=kam(40),pE=pult();pE.position.set(0,0,2.6);const us=new T.Group();kus(us,kv(1.15,1.5,.3,.05),lesk(0x7c2f3c),0,.75,0);kus(us,kv(1.05,1.42,.24,.02),mat(0xf6efdc),.07,.75,0);kus(us,kv(.95,1.3,.32,.03),lesk(0x8f3645),-.02,.75,0);napis(us,'ÚSTAVA',0,1.0,.172,.92,{v:104,f:'#ffd76a',pomer:4});kus(us,new T.TorusGeometry(.16,.025,10,32),lesk(0xf0bf45),0,.55,.17);us.position.set(0,1.1,2.6);E.s.add(pE,us);
+// F: záver
+const F=chodba(),kF=kam(),nF=navrh(),LF=[clovek({tr:0x2f78e0,vl:0x4a2c1b}),clovek({tr:0xff7a45,typ:'dlhe',vl:0x7a3a1c,no:0x2f4a7a}),clovek({tr:0x3fbf7f,typ:'sedive',vl:0xc9ccd2,ok:true})];nF.g.scale.setScalar(1.45);F.add(nF.g);[[-1.6,.2],[1.6,.2],[-2.1,-1.2]].forEach(([x,z],i)=>{LF[i].g.position.set(x,0,z);LF[i].g.rotation.y=-x*.14;F.add(LF[i].g)});
+film('fakticka',[
+{kres:(t,d)=>{A.zap((i,k)=>.35+.35*Math.sin(t*4+i));nA.z(t);nA.g.rotation.y=.12*Math.sin(t*2);nA.g.position.y=1.1+.09*Math.abs(Math.sin(t*4));poza(nA,[.4,1.0+.2*Math.sin(t*5),.6],[.4,1.0-.2*Math.sin(t*5),.6]);const u=t/d;pohlad(kA,[mix(-1.4,1,u),3.4,mix(10.6,9.7,u)],[0,1.95,0],-190);return[A.s,kA]},text:t=>titul(t+1,['Koľko hlasov','treba na zákon?'],440,100)},
+{veta:1,kres:(t,d,v)=>{const z=d*.42;B.zap(i=>MI[i]<76?os(t,z+MI[i]*.02,z+.15+MI[i]*.02):0);nB.z(t);nB.g.position.y=.08*Math.abs(Math.sin(t*4.4));nB.g.rotation.y=-.35;poza(nB,[.7,2+.15*Math.sin(t*5)],[.3,.5]);const u=t/d;pohlad(kB,[mix(-1,1,u),mix(7.6,8.4,u),mix(9.4,9,u)],[0,.9,-3.3],-190);return[B.s,kB]},text:(t,d)=>{const z=d*.42;t<z?titul(t,['V parlamente je','150 poslancov.'],440,96):titul(t-z,['V sále ich musí','byť aspoň 76.'],440,96);zdroj(Z)}},
+{veta:2,kres:(t,d)=>{const n=[0,0];HL.forEach((r,m)=>r.forEach((e,i)=>{const z=.25+i*.28+m*.14,p=clamp((t-z)/.5),[x,y,q]=e.userData;e.visible=t>z;e.position.set(x,y+(1-p*p)*2.2,q);n[m]+=p}));const s=.22*clamp((n[0]-n[1])/2,-1,1)+.02*Math.sin(t*2.4);ra.rotation.z=s;MIS.forEach((g,i)=>{const x=(i?1:-1)*1.2;g.position.set(x*Math.cos(s),3.65+x*Math.sin(s),-.6)});nC.z(t);nC.g.position.y=.08*Math.abs(Math.sin(t*4.4));poza(nC,[.4,2.2+.15*Math.sin(t*5)],[.3,.5]);const u=t/d;pohlad(kC,[mix(1,-.8,u),2.6,mix(11.8,11,u)],[0,1.95,0],-190);return[C,kC]},text:t=>{titul(t,['Za je viac ako','polovica prítomných.'],440,84);zdroj(Z)}},
+{veta:3,kres:(t,d)=>{D.zap(i=>MI[i]<39?[1,t>.3+MI[i]*.02?ZE:0xffd76a]:MI[i]<76?.55:0);nD.z(t);nD.g.position.y=.08*Math.abs(Math.sin(t*4.4));nD.g.rotation.y=.35;poza(nD,[.3,.5],[.7,2+.15*Math.sin(t*5)]);const u=t/d;pohlad(kD,[mix(1,-.6,u),mix(8.4,7.4,u),mix(9,8.8,u)],[0,.9,-3.3],-190);return[D.s,kD]},text:t=>{cislo(t-.1,'39',590,220,'#6bf0a0');riadok('hlasov stačí, keď je v sále 76',64,668,48,'#fff',500,os(t,.4,.7));zdroj(Z)}},
+{veta:4,kres:(t,d)=>{E.zap(i=>MI[i]<90?[os(t,.4+MI[i]*.02,.6+MI[i]*.02),ZE]:0);us.rotation.y=.25*Math.sin(t*1.6);us.position.y=1.1+.05*Math.abs(Math.sin(t*3));const u=t/d;pohlad(kE,[mix(-1.2,.9,u),mix(4.9,5.5,u),10.8],[0,1.6,-.8],-190);return[E.s,kE]},text:t=>{cislo(t-.1,'90',590,220,'#6bf0a0');riadok('hlasov na zmenu ústavy',64,668,48,'#fff',500,os(t,.4,.7));zdroj(Z)}},
+{veta:5,kres:(t,d)=>{nF.z(t);nF.g.position.set(0,.18*Math.abs(Math.sin(t*3.8))*(1-.6*os(t,2,3)),.9);nF.g.rotation.y=.13*Math.sin(t*1.7);poza(nF,[.3,.4],[.3,2.4+.28*Math.sin(t*8),.15]);LF.forEach((p,i)=>{p.z(1,t,i);p.h.rotation.z=.07*Math.sin(t*3+i);const w=.25*Math.sin(t*8+i);poza(p,i%2?[.3,.3]:[.3,2.4+w,.1],i%2?[.3,2.4+w,.1]:[.3,.3])});const u=t/d;pohlad(kF,[mix(1,-1,u),2.6,mix(11.6,10.8,u)],[0,1.75,0],-110);return[F,kF]},text:t=>{titul(t,['Ako dopadli','hlasovania?'],440,104);adresa(t-1.5,'fakticka');zdroj('Hlas: umelá inteligencia',os(t,1.7,2))}}]);
