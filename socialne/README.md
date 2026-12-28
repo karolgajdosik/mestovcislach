@@ -16,7 +16,7 @@ robot jedným kľúčom. Každý má tri obrázky (1080 × 1350) a text.
    Výroba 3D pozadí (`pip install bpy numpy pillow`, pre sanitku aj `scikit-image scipy`, bez grafickej karty asi minúta na obrázok): `cd socialne/grafika/sceny`, `node data.mjs`, `python3 teren.py`,
    `PCT=40 python3 mesto-prehliadky.py m29` (rýchly náhľad), potom bez `PCT` a `python3 vloz.py m29-1 m29-2 m29-3`. Pracovný priečinok je `$GRAFIKA` (inak `/tmp/grafika`).
    Zasnežená dedina, volebné schránky, sto obcí a mesto s kontajnermi: `PCT=40 python3 dedina.py volby|schranky|dedina|sto|pezinok`, potom bez `PCT`. V príbehu ide obrázok do poľa `obr`, posun scény nahor je `hore`.
-   Video s vlakmi: `pip install osmium`, `python3 vlak3d.py <slovakia.osm.pbf>`, `node vlak3d.mjs` (snímky do `$VLAK/fr`), v `temy-reels.mjs` typ `film`. Číslo musí byť správne v každej snímke.
+   Video s vlakmi: `pip install osmium`, `python3 vlak3d.py <slovakia.osm.pbf>`, `node vlak3d.mjs` (snímky do `$VLAK/fr`), v `temy-reels.mjs` typ `film`. Silvester v dedine a ohňostroj nad obcami: `SCENA=silvester3d node vlak3d.mjs`. Číslo musí byť správne v každej snímke.
 3. **Zverejnenie:** workflow `socialne.yml` o 9:23 (SEČ) spustí `scripts/socialne.py prispevky` (na každý web jeden príspevok a príbeh)
    a o 15:23 `reels` (na každý web jedno video). GitHub plánované behy spúšťa aj o hodiny neskôr, preto sa beh spustí s predstihom a na čas počká (`scripts/socialne_cas.py`). Ručne sa dá spustiť aj `zverejni` (všetko naraz) a `kontrola`, ktorá len overí kľúč a nič nezverejní.
    Vecnú chybu v už zverejnenom popise na Facebooku opraví `oprav-popis` (v `prispevok.json` pole `oprava`: chybný a správny text); na Instagrame sa popis cez API meniť nedá.

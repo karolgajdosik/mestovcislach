@@ -74,7 +74,7 @@ export const REELS = {
   'mesto/do-50-ludi': (D) => {
     const n = D.obce.filter((o) => o.obyv < 50).length, sto = D.obce.filter((o) => o.obyv < 100).length;
     return {
-      obraz: { typ: 'scena', scena: ['r-do50-0', 'r-do50-1'], nadpis: 'V koľkých obciach žije menej ako 50 ľudí?', cislo: n, veta: `z ${cis(D.obce.length)} slovenských obcí`, zaver: `Menej ako 100 ľudí má ${cis(sto)} obcí. Koľko vás je v tej tvojej?`, zdroj: `Zdroj: ŠÚ SR, 31. 12. ${D.rokObyv}` },
+      obraz: { typ: 'film', nahlad: 3.5, tien: '58', film: { dir: `${process.env.VLAK ?? '/tmp/vlak'}/silvester3d`, n: 360 }, nadpis: 'V koľkých obciach žije menej ako 50 ľudí?', cislo: n, veta: `z ${cis(D.obce.length)} slovenských obcí`, zaver: `Menej ako 100 ľudí má ${cis(sto)} obcí. Koľko vás je v tej tvojej?`, zdroj: `Zdroj: ŠÚ SR, 31. 12. ${D.rokObyv}<br>Terén: Copernicus` },
       text: `${cis(n)} slovenských obcí má menej ako 50 obyvateľov. Na silvestrovskej oslave by sa tam všetci zmestili do jednej sály.\n\nMenej ako 100 obyvateľov má ${cis(sto)} obcí. Koľko vás je v tej tvojej?\n\nZdroj: Štatistický úrad SR, stav k 31. 12. ${D.rokObyv}`,
       tagy: '#slovensko #mestovcislach #silvester #dedina',
     };
