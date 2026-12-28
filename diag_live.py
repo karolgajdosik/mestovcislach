@@ -1,4 +1,4 @@
-# týždenná kontrola živého webu (21. 12. 2026) – len stavy, počty, cesty stránok a chybové hlášky; žiadne osobné údaje
+# týždenná kontrola živého webu (28. 12. 2026) – len stavy, počty, cesty stránok a chybové hlášky; žiadne osobné údaje
 import subprocess, sys, json, random, time, re, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'playwright'], check=True)
