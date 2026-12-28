@@ -3,12 +3,12 @@
   "nazov": "Železnice SR – grafikon vlakovej dopravy (GTFS), Národný katalóg otvorených dát",
   "url": "https://data.slovensko.sk/datasety/ebeeedf1-aca2-451a-bdc0-35d536714888"
  },
- "den": "2026-12-23",
+ "den": "2027-01-13",
  "platnost": [
   "2026-12-13",
   "2027-12-11"
  ],
- "vlakov_v_den": 2098,
+ "vlakov_v_den": 2069,
  "mesta": {
   "bratislava": {
    "stanice": [
@@ -24,13 +24,12 @@
     "Bratislava-Železná studienka"
    ],
    "hlavna": "Bratislava hl.st.",
-   "odchodov": 874,
-   "odchodov_hlavna": 219,
+   "odchodov": 868,
+   "odchodov_hlavna": 216,
    "dopravcovia": {
-    "Železničná spoločnosť Slovensko": 699,
+    "Železničná spoločnosť Slovensko": 698,
     "Leo Express Slovensko s.r.o.": 164,
-    "RegioJet": 6,
-    "Leo Express s.r.o.": 5
+    "RegioJet": 6
    },
    "spojenia": {
     "trnava": {
@@ -191,12 +190,11 @@
     "Žilina-zariečie"
    ],
    "hlavna": "Žilina",
-   "odchodov": 295,
-   "odchodov_hlavna": 173,
+   "odchodov": 294,
+   "odchodov_hlavna": 172,
    "dopravcovia": {
     "Železničná spoločnosť Slovensko": 287,
-    "RegioJet": 7,
-    "Leo Express s.r.o.": 1
+    "RegioJet": 7
    },
    "spojenia": {
     "trencin": {
@@ -228,12 +226,6 @@
      "najrychlejsie_min": 91,
      "prvy": "5:50",
      "posledny": "20:50"
-    },
-    "presov": {
-     "vlakov": 1,
-     "najrychlejsie_min": 239,
-     "prvy": "16:39",
-     "posledny": "16:39"
     }
    }
   },
@@ -329,5 +321,5 @@
    }
   }
  },
- "aktualizovane": "2026-12-19T22:22:59+00:00"
+ "aktualizovane": "2026-12-28T12:33:15+00:00"
 }

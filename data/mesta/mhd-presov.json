@@ -3,16 +3,16 @@
   "nazov": "Mesto Prešov – GTFS MHD Prešov (Dopravný podnik mesta Prešov), CC BY 4.0",
   "url": "https://www.arcgis.com/home/item.html?id=f1033ca6c2f4461d9aba285e1c7cb079"
  },
- "den": "2026-12-21",
+ "den": "2026-12-28",
  "platnost": [
   "20261219",
   "20270331"
  ],
  "spolu": {
-  "spojov": 1642,
-  "liniek": 53,
-  "zastavok": 265,
-  "odchodov": 25007,
+  "spojov": 1466,
+  "liniek": 40,
+  "zastavok": 254,
+  "odchodov": 22355,
   "trolejbusovych": 7
  },
  "hodiny": [
@@ -20,23 +20,23 @@
   75,
   57,
   103,
-  298,
-  1721,
-  1990,
-  1975,
-  1324,
-  1284,
-  1243,
-  1242,
-  1268,
-  1781,
-  2037,
-  1927,
-  1763,
-  1484,
-  1308,
-  1199,
-  991,
+  291,
+  1647,
+  1795,
+  1570,
+  1201,
+  1264,
+  1201,
+  1222,
+  1196,
+  1347,
+  1485,
+  1581,
+  1489,
+  1320,
+  1202,
+  1202,
+  994,
   682,
   652,
   145
@@ -46,7 +46,7 @@
    "linka": "1",
    "nazov": "ŠEBASTOVÁ-SOLIVAR",
    "typ": "trolejbus",
-   "spojov": 122
+   "spojov": 105
   },
   {
    "linka": "2",
@@ -58,13 +58,13 @@
    "linka": "4",
    "nazov": "SÍDLISKO III-POD ŠALGOVIKOM",
    "typ": "trolejbus",
-   "spojov": 112
+   "spojov": 104
   },
   {
    "linka": "5",
    "nazov": "OBRANCOV MIERU-BAJKALSKÁ",
    "typ": "trolejbus",
-   "spojov": 63
+   "spojov": 66
   },
   {
    "linka": "7",
@@ -76,7 +76,7 @@
    "linka": "8",
    "nazov": "SÍDLISKO III-SIBÍRSKA",
    "typ": "trolejbus",
-   "spojov": 114
+   "spojov": 106
   },
   {
    "linka": "10",
@@ -94,19 +94,19 @@
    "linka": "12",
    "nazov": "SIBÍRSKA-DÚBRAVSKÁ",
    "typ": "autobus",
-   "spojov": 29
+   "spojov": 19
   },
   {
    "linka": "13",
    "nazov": "VEĽKÁ POŠTA - PODHRADÍK",
    "typ": "autobus",
-   "spojov": 41
+   "spojov": 35
   },
   {
    "linka": "14",
    "nazov": "ZÁBORSKÉ-KANAŠ",
    "typ": "autobus",
-   "spojov": 52
+   "spojov": 46
   },
   {
    "linka": "15",
@@ -118,7 +118,7 @@
    "linka": "17",
    "nazov": "SÍDLISKO III-ŠIRPO",
    "typ": "autobus",
-   "spojov": 6
+   "spojov": 4
   },
   {
    "linka": "18",
@@ -136,19 +136,19 @@
    "linka": "21",
    "nazov": "FINTICE-TROJICA",
    "typ": "autobus",
-   "spojov": 51
+   "spojov": 42
   },
   {
    "linka": "22",
    "nazov": "ŠIDLOVEC-ŠALGOVÍK-TERIAKOVCE",
    "typ": "autobus",
-   "spojov": 75
+   "spojov": 62
   },
   {
    "linka": "23",
    "nazov": "MALÝ ŠARIŠ-TROJICA",
    "typ": "autobus",
-   "spojov": 50
+   "spojov": 42
   },
   {
    "linka": "24",
@@ -172,13 +172,13 @@
    "linka": "28",
    "nazov": "DELŇA-ĽUBOTICE",
    "typ": "autobus",
-   "spojov": 54
+   "spojov": 43
   },
   {
    "linka": "29",
    "nazov": "SÍDLISKO III-NEMOCNICA",
    "typ": "autobus",
-   "spojov": 29
+   "spojov": 28
   },
   {
    "linka": "30",
@@ -190,31 +190,31 @@
    "linka": "32",
    "nazov": "TROJICA-SIBÍRSKA",
    "typ": "autobus",
-   "spojov": 63
+   "spojov": 37
   },
   {
    "linka": "33",
    "nazov": "DELŇA-ŠIRPO",
    "typ": "autobus",
-   "spojov": 15
+   "spojov": 14
   },
   {
    "linka": "34",
    "nazov": "POD ŠALGOVIKOM-SÍDLISKO III",
    "typ": "autobus",
-   "spojov": 27
+   "spojov": 28
   },
   {
    "linka": "35",
    "nazov": "DELŇA-ŠIRPO",
    "typ": "autobus",
-   "spojov": 2
+   "spojov": 3
   },
   {
    "linka": "36",
    "nazov": "POD ŠALGOVIKOM-TROJICA",
    "typ": "autobus",
-   "spojov": 25
+   "spojov": 18
   },
   {
    "linka": "37",
@@ -226,19 +226,19 @@
    "linka": "38",
    "nazov": "SÍDLISKO III-SIBÍRSKA",
    "typ": "trolejbus",
-   "spojov": 112
+   "spojov": 104
   },
   {
    "linka": "39",
    "nazov": "SÍDLISKO III-ŠVÁBSKA",
    "typ": "autobus",
-   "spojov": 47
+   "spojov": 37
   },
   {
    "linka": "41",
    "nazov": "SURDOK-VEĽKÁ POŠTA",
    "typ": "autobus",
-   "spojov": 34
+   "spojov": 32
   },
   {
    "linka": "42",
@@ -256,73 +256,19 @@
    "linka": "44",
    "nazov": "VEĽKÁ POŠTA-DULOVA VES",
    "typ": "autobus",
-   "spojov": 17
+   "spojov": 15
   },
   {
    "linka": "45",
    "nazov": "VEĽKÝ ŠARIŠ-DELŇA",
    "typ": "autobus",
-   "spojov": 55
+   "spojov": 48
   },
   {
    "linka": "46",
    "nazov": "VEĽKÁ POŠTA-RUSKÁ NOVÁ VES",
    "typ": "autobus",
-   "spojov": 28
-  },
-  {
-   "linka": "A",
-   "nazov": "ZA KALVARIOU-OM-Vranovská",
-   "typ": "autobus",
-   "spojov": 1
-  },
-  {
-   "linka": "C",
-   "nazov": "Karpatská-Záborské",
-   "typ": "autobus",
-   "spojov": 1
-  },
-  {
-   "linka": "D",
-   "nazov": "Záborské-Pod Šalgovíkom",
-   "typ": "autobus",
-   "spojov": 1
-  },
-  {
-   "linka": "E",
-   "nazov": "NJKolarčíka-Sib-Vaj-Lev-S3",
-   "typ": "autobus",
-   "spojov": 1
-  },
-  {
-   "linka": "F",
-   "nazov": "Teriakovce-Solivarská-Pod Šalgovíkom",
-   "typ": "autobus",
-   "spojov": 1
-  },
-  {
-   "linka": "H",
-   "nazov": "Potočná-ZŠ Ľubotice-Sibírska",
-   "typ": "autobus",
-   "spojov": 1
-  },
-  {
-   "linka": "J",
-   "nazov": "Jur-ZŠ Ľubotice-Fintická",
-   "typ": "autobus",
-   "spojov": 2
-  },
-  {
-   "linka": "K",
-   "nazov": "Pod Šalgovíkom-Okružná-Duklianska-DP",
-   "typ": "autobus",
-   "spojov": 1
-  },
-  {
-   "linka": "M",
-   "nazov": "Haniska-Košická-Okružná-Poliklinika",
-   "typ": "autobus",
-   "spojov": 1
+   "spojov": 26
   },
   {
    "linka": "N1",
@@ -335,38 +281,47 @@
    "nazov": "N.ŠEBASTOVÁ-SIBÍRSKA-SÍDLISKO III",
    "typ": "autobus",
    "spojov": 10
-  },
-  {
-   "linka": "P",
-   "nazov": "Sibírska-LN-Solá-Šváby-Pod K-OM-ZŠ Prost",
-   "typ": "autobus",
-   "spojov": 1
-  },
-  {
-   "linka": "S",
-   "nazov": "Veľký Šariš-Sídlisko III",
-   "typ": "autobus",
-   "spojov": 1
-  },
-  {
-   "linka": "T",
-   "nazov": "VP-Solivarská-Šalgovík-Teriakovce",
-   "typ": "autobus",
-   "spojov": 2
-  },
-  {
-   "linka": "V",
-   "nazov": "Solivar-Čergov-VD-Solivar",
-   "typ": "autobus",
-   "spojov": 3
   }
  ],
  "zastavky": [
   {
+   "nazov": "Čierny most",
+   "lat": 48.98975,
+   "lon": 21.24683,
+   "odchody": 955,
+   "linky": [
+    "1",
+    "2",
+    "4",
+    "5",
+    "7",
+    "8",
+    "10",
+    "11",
+    "13",
+    "14",
+    "18",
+    "19",
+    "22",
+    "24",
+    "26",
+    "27",
+    "28",
+    "32",
+    "39",
+    "42",
+    "44",
+    "45",
+    "46",
+    "N1",
+    "N2"
+   ]
+  },
+  {
    "nazov": "Na Hlavnej",
-   "lat": 48.99539,
-   "lon": 21.24231,
-   "odchody": 1058,
+   "lat": 48.99531,
+   "lon": 21.24237,
+   "odchody": 944,
    "linky": [
     "1",
     "2",
@@ -395,45 +350,10 @@
    ]
   },
   {
-   "nazov": "Čierny most",
-   "lat": 48.98976,
-   "lon": 21.24677,
-   "odchody": 1051,
-   "linky": [
-    "1",
-    "2",
-    "4",
-    "5",
-    "7",
-    "8",
-    "10",
-    "11",
-    "13",
-    "14",
-    "18",
-    "19",
-    "22",
-    "24",
-    "26",
-    "27",
-    "28",
-    "32",
-    "39",
-    "42",
-    "44",
-    "45",
-    "46",
-    "M",
-    "N1",
-    "N2",
-    "T"
-   ]
-  },
-  {
    "nazov": "Trojica",
-   "lat": 48.99958,
-   "lon": 21.23959,
-   "odchody": 1050,
+   "lat": 48.99974,
+   "lon": 21.23952,
+   "odchody": 940,
    "linky": [
     "1",
     "2",
@@ -465,7 +385,7 @@
    "nazov": "Železničná stanica",
    "lat": 48.98364,
    "lon": 21.2499,
-   "odchody": 792,
+   "odchody": 730,
    "linky": [
     "1",
     "4",
@@ -485,18 +405,15 @@
     "43",
     "45",
     "46",
-    "M",
     "N1",
-    "N2",
-    "P",
-    "T"
+    "N2"
    ]
   },
   {
    "nazov": "Škára *",
    "lat": 48.98166,
    "lon": 21.25609,
-   "odchody": 586,
+   "odchody": 534,
    "linky": [
     "1",
     "4",
@@ -506,15 +423,14 @@
     "38",
     "39",
     "45",
-    "46",
-    "T"
+    "46"
    ]
   },
   {
    "nazov": "Veľká pošta",
    "lat": 48.99153,
    "lon": 21.24534,
-   "odchody": 548,
+   "odchody": 489,
    "linky": [
     "1",
     "2",
@@ -542,15 +458,14 @@
     "44",
     "45",
     "46",
-    "N2",
-    "T"
+    "N2"
    ]
   },
   {
    "nazov": "Poliklinika",
    "lat": 49.0005,
    "lon": 21.23481,
-   "odchody": 513,
+   "odchody": 470,
    "linky": [
     "2",
     "4",
@@ -563,10 +478,6 @@
     "24",
     "29",
     "32",
-    "A",
-    "E",
-    "K",
-    "M",
     "N2"
    ]
   },
@@ -574,7 +485,7 @@
    "nazov": "Divadlo J. Záborského",
    "lat": 48.99331,
    "lon": 21.2441,
-   "odchody": 508,
+   "odchody": 458,
    "linky": [
     "1",
     "2",
@@ -604,50 +515,10 @@
    ]
   },
   {
-   "nazov": "Prostějovská",
-   "lat": 49.02084,
-   "lon": 21.22462,
-   "odchody": 484,
-   "linky": [
-    "4",
-    "8",
-    "12",
-    "17",
-    "29",
-    "34",
-    "38",
-    "39",
-    "43",
-    "E",
-    "N1",
-    "N2"
-   ]
-  },
-  {
-   "nazov": "Centrum",
-   "lat": 49.01692,
-   "lon": 21.22335,
-   "odchody": 484,
-   "linky": [
-    "4",
-    "8",
-    "12",
-    "17",
-    "29",
-    "34",
-    "38",
-    "39",
-    "43",
-    "E",
-    "N1",
-    "N2"
-   ]
-  },
-  {
-   "nazov": "Lesnícka",
-   "lat": 48.9791,
-   "lon": 21.26386,
-   "odchody": 479,
+   "nazov": "Martina Benku",
+   "lat": 48.98712,
+   "lon": 21.26454,
+   "odchody": 454,
    "linky": [
     "4",
     "8",
@@ -659,8 +530,6 @@
     "35",
     "37",
     "38",
-    "D",
-    "F",
     "N1",
     "N2"
    ]
@@ -669,7 +538,7 @@
    "nazov": "Pavla Horova",
    "lat": 48.98377,
    "lon": 21.26371,
-   "odchody": 479,
+   "odchody": 454,
    "linky": [
     "4",
     "8",
@@ -681,17 +550,15 @@
     "35",
     "37",
     "38",
-    "D",
-    "F",
     "N1",
     "N2"
    ]
   },
   {
-   "nazov": "Martina Benku",
-   "lat": 48.98712,
-   "lon": 21.26454,
-   "odchody": 479,
+   "nazov": "Lesnícka",
+   "lat": 48.9791,
+   "lon": 21.26386,
+   "odchody": 454,
    "linky": [
     "4",
     "8",
@@ -703,17 +570,15 @@
     "35",
     "37",
     "38",
-    "D",
-    "F",
     "N1",
     "N2"
    ]
   },
   {
-   "nazov": "VUKOV",
-   "lat": 49.01136,
-   "lon": 21.22228,
-   "odchody": 461,
+   "nazov": "Centrum",
+   "lat": 49.01692,
+   "lon": 21.22335,
+   "odchody": 436,
    "linky": [
     "4",
     "8",
@@ -724,17 +589,53 @@
     "38",
     "39",
     "43",
-    "E",
     "N1",
-    "N2",
-    "P"
+    "N2"
+   ]
+  },
+  {
+   "nazov": "Prostějovská",
+   "lat": 49.02084,
+   "lon": 21.22462,
+   "odchody": 436,
+   "linky": [
+    "4",
+    "8",
+    "12",
+    "17",
+    "29",
+    "34",
+    "38",
+    "39",
+    "43",
+    "N1",
+    "N2"
+   ]
+  },
+  {
+   "nazov": "VUKOV",
+   "lat": 49.01136,
+   "lon": 21.22228,
+   "odchody": 417,
+   "linky": [
+    "4",
+    "8",
+    "12",
+    "17",
+    "29",
+    "34",
+    "38",
+    "39",
+    "43",
+    "N1",
+    "N2"
    ]
   },
   {
    "nazov": "Nám. Kráľ. pokoja",
    "lat": 49.00683,
    "lon": 21.22145,
-   "odchody": 440,
+   "odchody": 400,
    "linky": [
     "4",
     "8",
@@ -744,17 +645,15 @@
     "34",
     "38",
     "43",
-    "E",
     "N1",
-    "N2",
-    "P"
+    "N2"
    ]
   },
   {
    "nazov": "Volgogradská",
    "lat": 49.00387,
    "lon": 21.22086,
-   "odchody": 440,
+   "odchody": 400,
    "linky": [
     "4",
     "8",
@@ -764,61 +663,15 @@
     "34",
     "38",
     "43",
-    "E",
     "N1",
-    "N2",
-    "P"
-   ]
-  },
-  {
-   "nazov": "Jurkovičova",
-   "lat": 48.99415,
-   "lon": 21.26783,
-   "odchody": 408,
-   "linky": [
-    "8",
-    "10",
-    "12",
-    "13",
-    "32",
-    "33",
-    "34",
-    "37",
-    "38",
-    "C",
-    "E",
-    "J",
-    "N2",
-    "P"
-   ]
-  },
-  {
-   "nazov": "Karpatská",
-   "lat": 48.99671,
-   "lon": 21.26958,
-   "odchody": 408,
-   "linky": [
-    "8",
-    "10",
-    "12",
-    "13",
-    "32",
-    "33",
-    "34",
-    "37",
-    "38",
-    "C",
-    "E",
-    "J",
-    "N2",
-    "P"
+    "N2"
    ]
   },
   {
    "nazov": "Clementisova",
    "lat": 49.00168,
    "lon": 21.2242,
-   "odchody": 372,
+   "odchody": 349,
    "linky": [
     "4",
     "8",
@@ -830,10 +683,46 @@
    ]
   },
   {
+   "nazov": "Jurkovičova",
+   "lat": 48.99415,
+   "lon": 21.26783,
+   "odchody": 347,
+   "linky": [
+    "8",
+    "10",
+    "12",
+    "13",
+    "32",
+    "33",
+    "34",
+    "37",
+    "38",
+    "N2"
+   ]
+  },
+  {
+   "nazov": "Karpatská",
+   "lat": 48.99671,
+   "lon": 21.26958,
+   "odchody": 347,
+   "linky": [
+    "8",
+    "10",
+    "12",
+    "13",
+    "32",
+    "33",
+    "34",
+    "37",
+    "38",
+    "N2"
+   ]
+  },
+  {
    "nazov": "Duklianska  *",
    "lat": 49.00301,
    "lon": 21.2425,
-   "odchody": 330,
+   "odchody": 286,
    "linky": [
     "1",
     "7",
@@ -843,18 +732,14 @@
     "27",
     "28",
     "41",
-    "43",
-    "A",
-    "E",
-    "K",
-    "M"
+    "43"
    ]
   },
   {
    "nazov": "Laca Novomeského",
    "lat": 48.98992,
    "lon": 21.26715,
-   "odchody": 287,
+   "odchody": 256,
    "linky": [
     "4",
     "12",
@@ -863,19 +748,14 @@
     "34",
     "36",
     "44",
-    "C",
-    "D",
-    "F",
-    "K",
-    "N1",
-    "P"
+    "N1"
    ]
   },
   {
    "nazov": "Rázcestie Kúty  *",
    "lat": 49.00825,
    "lon": 21.24997,
-   "odchody": 276,
+   "odchody": 237,
    "linky": [
     "1",
     "7",
@@ -883,17 +763,28 @@
     "17",
     "21",
     "28",
-    "35",
-    "A",
-    "K",
-    "M"
+    "35"
+   ]
+  },
+  {
+   "nazov": "Škultétyho",
+   "lat": 48.98653,
+   "lon": 21.24166,
+   "odchody": 226,
+   "linky": [
+    "5",
+    "27",
+    "34",
+    "38",
+    "43",
+    "N1"
    ]
   },
   {
    "nazov": "Dopravný podnik  *",
    "lat": 49.01105,
    "lon": 21.25842,
-   "odchody": 262,
+   "odchody": 225,
    "linky": [
     "1",
     "7",
@@ -901,17 +792,48 @@
     "17",
     "21",
     "28",
+    "35"
+   ]
+  },
+  {
+   "nazov": "Obrancov mieru",
+   "lat": 48.99747,
+   "lon": 21.22822,
+   "odchody": 221,
+   "linky": [
+    "2",
+    "5",
+    "15",
+    "24",
+    "34",
+    "38",
+    "N1"
+   ]
+  },
+  {
+   "nazov": "Lomnická",
+   "lat": 48.97418,
+   "lon": 21.26194,
+   "odchody": 218,
+   "linky": [
+    "10",
+    "19",
+    "28",
+    "33",
+    "34",
     "35",
-    "A",
-    "K",
-    "M"
+    "37",
+    "39",
+    "45",
+    "N1",
+    "N2"
    ]
   },
   {
    "nazov": "Sídlisko III",
    "lat": 49.02343,
    "lon": 21.2287,
-   "odchody": 242,
+   "odchody": 217,
    "linky": [
     "4",
     "8",
@@ -921,38 +843,49 @@
     "34",
     "38",
     "39",
-    "E",
     "N1",
-    "N2",
-    "S"
+    "N2"
+   ]
+  },
+  {
+   "nazov": "Švábska",
+   "lat": 48.9713,
+   "lon": 21.25873,
+   "odchody": 216,
+   "linky": [
+    "10",
+    "19",
+    "28",
+    "33",
+    "34",
+    "35",
+    "37",
+    "39",
+    "45",
+    "N1",
+    "N2"
    ]
   },
   {
    "nazov": "Vansovej",
    "lat": 48.99194,
    "lon": 21.27121,
-   "odchody": 241,
+   "odchody": 211,
    "linky": [
     "4",
     "12",
     "22",
     "34",
     "36",
-    "C",
-    "D",
-    "F",
-    "K",
-    "N1",
-    "T"
+    "N1"
    ]
   },
   {
    "nazov": "Sabinovská, futbal aréna",
    "lat": 49.00611,
    "lon": 21.23833,
-   "odchody": 233,
+   "odchody": 206,
    "linky": [
-    "2",
     "5",
     "14",
     "22",
@@ -963,87 +896,54 @@
    ]
   },
   {
-   "nazov": "Škultétyho",
-   "lat": 48.98653,
-   "lon": 21.24166,
-   "odchody": 231,
+   "nazov": "Prešovská univerzita",
+   "lat": 48.9901,
+   "lon": 21.23554,
+   "odchody": 204,
    "linky": [
     "5",
-    "27",
     "34",
     "38",
-    "43",
-    "N1",
-    "P"
+    "N1"
    ]
   },
   {
-   "nazov": "Obrancov mieru",
-   "lat": 48.99747,
-   "lon": 21.22822,
-   "odchody": 230,
+   "nazov": "Duchnovičovo nám.",
+   "lat": 48.99357,
+   "lon": 21.23259,
+   "odchody": 204,
    "linky": [
-    "2",
     "5",
-    "15",
+    "34",
+    "38",
+    "N1"
+   ]
+  },
+  {
+   "nazov": "Nový Solivar  *",
+   "lat": 48.97865,
+   "lon": 21.25116,
+   "odchody": 192,
+   "linky": [
+    "10",
+    "14",
+    "19",
     "24",
-    "34",
-    "38",
-    "A",
-    "N1",
-    "P"
-   ]
-  },
-  {
-   "nazov": "Lomnická",
-   "lat": 48.97418,
-   "lon": 21.26194,
-   "odchody": 229,
-   "linky": [
-    "10",
-    "19",
-    "28",
-    "33",
-    "34",
-    "35",
+    "26",
+    "30",
     "37",
     "39",
-    "45",
-    "D",
+    "42",
     "N1",
-    "N2",
-    "P"
+    "N2"
    ]
   },
   {
-   "nazov": "Švábska",
-   "lat": 48.9713,
-   "lon": 21.25873,
-   "odchody": 228,
+   "nazov": "Mičurinova  *",
+   "lat": 49.01146,
+   "lon": 21.23682,
+   "odchody": 190,
    "linky": [
-    "10",
-    "19",
-    "28",
-    "33",
-    "34",
-    "35",
-    "37",
-    "39",
-    "45",
-    "C",
-    "D",
-    "N1",
-    "N2",
-    "P"
-   ]
-  },
-  {
-   "nazov": "Rázc. Šidlovec  *",
-   "lat": 49.02093,
-   "lon": 21.23555,
-   "odchody": 213,
-   "linky": [
-    "2",
     "5",
     "14",
     "22",
@@ -1056,9 +956,8 @@
    "nazov": "Pod Skalkou  *",
    "lat": 49.01522,
    "lon": 21.23661,
-   "odchody": 213,
+   "odchody": 190,
    "linky": [
-    "2",
     "5",
     "14",
     "22",
@@ -1068,12 +967,11 @@
    ]
   },
   {
-   "nazov": "Mičurinova  *",
-   "lat": 49.01146,
-   "lon": 21.23682,
-   "odchody": 213,
+   "nazov": "Rázc. Šidlovec  *",
+   "lat": 49.02093,
+   "lon": 21.23555,
+   "odchody": 190,
    "linky": [
-    "2",
     "5",
     "14",
     "22",
@@ -1083,45 +981,19 @@
    ]
   },
   {
-   "nazov": "Prešovská univerzita",
-   "lat": 48.9901,
-   "lon": 21.23554,
-   "odchody": 208,
-   "linky": [
-    "5",
-    "34",
-    "38",
-    "N1"
-   ]
-  },
-  {
-   "nazov": "Duchnovičovo nám.",
-   "lat": 48.99357,
-   "lon": 21.23259,
-   "odchody": 208,
-   "linky": [
-    "5",
-    "34",
-    "38",
-    "N1"
-   ]
-  },
-  {
-   "nazov": "Nový Solivar  *",
-   "lat": 48.97865,
-   "lon": 21.25116,
-   "odchody": 200,
+   "nazov": "Košická  *",
+   "lat": 48.97218,
+   "lon": 21.25277,
+   "odchody": 184,
    "linky": [
     "10",
     "14",
     "19",
     "24",
     "26",
-    "30",
+    "34",
     "37",
     "39",
-    "42",
-    "M",
     "N1",
     "N2"
    ]
@@ -1130,7 +1002,7 @@
    "nazov": "Sibírska",
    "lat": 49.00092,
    "lon": 21.27221,
-   "odchody": 196,
+   "odchody": 164,
    "linky": [
     "8",
     "10",
@@ -1139,58 +1011,44 @@
     "32",
     "34",
     "38",
-    "E",
-    "H",
-    "J",
-    "N2",
-    "P"
+    "N2"
    ]
   },
   {
-   "nazov": "Košická  *",
-   "lat": 48.97218,
-   "lon": 21.25277,
-   "odchody": 192,
+   "nazov": "Pekárne  *",
+   "lat": 48.97912,
+   "lon": 21.24411,
+   "odchody": 155,
    "linky": [
-    "10",
-    "14",
-    "19",
-    "24",
-    "26",
+    "2",
+    "7",
+    "30",
     "34",
-    "37",
-    "39",
-    "M",
-    "N1",
-    "N2",
-    "P"
+    "42"
    ]
   },
   {
-   "nazov": "Rusínska  *",
-   "lat": 48.99137,
-   "lon": 21.26172,
-   "odchody": 189,
+   "nazov": "Priemyselné centrum  *",
+   "lat": 48.98238,
+   "lon": 21.2435,
+   "odchody": 155,
    "linky": [
-    "11",
-    "13",
-    "22",
-    "32",
-    "35",
-    "44"
+    "2",
+    "7",
+    "30",
+    "34",
+    "42"
    ]
   },
   {
    "nazov": "Vranovská  *",
    "lat": 49.02119,
    "lon": 21.27625,
-   "odchody": 177,
+   "odchody": 152,
    "linky": [
     "1",
     "21",
     "37",
-    "A",
-    "E",
     "N2"
    ]
   },
@@ -1198,13 +1056,11 @@
    "nazov": "Šarišské Lúky  *",
    "lat": 49.01797,
    "lon": 21.27175,
-   "odchody": 175,
+   "odchody": 151,
    "linky": [
     "1",
     "21",
     "37",
-    "A",
-    "E",
     "N2"
    ]
   },
@@ -1212,7 +1068,7 @@
    "nazov": "Levočská",
    "lat": 49.00075,
    "lon": 21.22362,
-   "odchody": 159,
+   "odchody": 148,
    "linky": [
     "11",
     "17",
@@ -1220,107 +1076,21 @@
     "23",
     "24",
     "29",
-    "34",
-    "E"
+    "34"
    ]
   },
   {
-   "nazov": "Solivarská  *",
-   "lat": 48.9774,
-   "lon": 21.26587,
-   "odchody": 158,
+   "nazov": "Rusínska  *",
+   "lat": 48.99137,
+   "lon": 21.26172,
+   "odchody": 147,
    "linky": [
-    "1",
-    "46",
-    "C",
-    "F",
-    "N1",
-    "P",
-    "T"
-   ]
-  },
-  {
-   "nazov": "Bohúňova  *",
-   "lat": 48.97879,
-   "lon": 21.27123,
-   "odchody": 157,
-   "linky": [
-    "1",
-    "46",
-    "F",
-    "N1",
-    "P",
-    "T"
-   ]
-  },
-  {
-   "nazov": "Pažica  *",
-   "lat": 49.02333,
-   "lon": 21.28146,
-   "odchody": 156,
-   "linky": [
-    "1",
+    "11",
     "13",
-    "37",
-    "N2"
-   ]
-  },
-  {
-   "nazov": "Múzeum Solivar *",
-   "lat": 48.97948,
-   "lon": 21.27453,
-   "odchody": 156,
-   "linky": [
-    "1",
-    "46",
-    "F",
-    "N1",
-    "T"
-   ]
-  },
-  {
-   "nazov": "Priemyselné centrum  *",
-   "lat": 48.98238,
-   "lon": 21.2435,
-   "odchody": 154,
-   "linky": [
-    "2",
-    "7",
-    "30",
-    "34",
-    "42"
-   ]
-  },
-  {
-   "nazov": "Pekárne  *",
-   "lat": 48.97912,
-   "lon": 21.24411,
-   "odchody": 154,
-   "linky": [
-    "2",
-    "7",
-    "30",
-    "34",
-    "42"
-   ]
-  },
-  {
-   "nazov": "Pod Šalgovíkom",
-   "lat": 48.99345,
-   "lon": 21.2754,
-   "odchody": 152,
-   "linky": [
-    "4",
-    "12",
     "22",
-    "34",
-    "36",
-    "C",
-    "D",
-    "F",
-    "K",
-    "N1",
-    "T"
+    "32",
+    "35",
+    "44"
    ]
   },
   {
@@ -1337,27 +1107,97 @@
    ]
   },
   {
+   "nazov": "Solivarská  *",
+   "lat": 48.9774,
+   "lon": 21.26587,
+   "odchody": 136,
+   "linky": [
+    "1",
+    "46",
+    "N1"
+   ]
+  },
+  {
+   "nazov": "Bohúňova  *",
+   "lat": 48.97879,
+   "lon": 21.27123,
+   "odchody": 136,
+   "linky": [
+    "1",
+    "46",
+    "N1"
+   ]
+  },
+  {
+   "nazov": "Múzeum Solivar *",
+   "lat": 48.97948,
+   "lon": 21.27453,
+   "odchody": 136,
+   "linky": [
+    "1",
+    "46",
+    "N1"
+   ]
+  },
+  {
+   "nazov": "Pažica  *",
+   "lat": 49.02333,
+   "lon": 21.28146,
+   "odchody": 135,
+   "linky": [
+    "1",
+    "13",
+    "37",
+    "N2"
+   ]
+  },
+  {
+   "nazov": "Pod Šalgovíkom",
+   "lat": 48.99345,
+   "lon": 21.2754,
+   "odchody": 134,
+   "linky": [
+    "4",
+    "12",
+    "22",
+    "34",
+    "36",
+    "N1"
+   ]
+  },
+  {
    "nazov": "Chalupkova  *",
    "lat": 48.97051,
    "lon": 21.25527,
-   "odchody": 133,
+   "odchody": 127,
    "linky": [
     "10",
     "19",
     "34",
     "37",
     "39",
-    "D",
     "N1",
-    "N2",
-    "P"
+    "N2"
+   ]
+  },
+  {
+   "nazov": "Námestie mládeže  *",
+   "lat": 48.99549,
+   "lon": 21.22951,
+   "odchody": 111,
+   "linky": [
+    "5",
+    "15",
+    "34",
+    "38",
+    "N1"
    ]
   },
   {
    "nazov": "Fakultná nemocnica",
    "lat": 48.99637,
    "lon": 21.25262,
-   "odchody": 121,
+   "odchody": 107,
    "linky": [
     "10",
     "12",
@@ -1374,7 +1214,7 @@
    "nazov": "Detská nemocnica",
    "lat": 48.99839,
    "lon": 21.25096,
-   "odchody": 118,
+   "odchody": 104,
    "linky": [
     "10",
     "12",
@@ -1388,64 +1228,23 @@
    ]
   },
   {
-   "nazov": "Námestie mládeže  *",
-   "lat": 48.99549,
-   "lon": 21.22951,
-   "odchody": 112,
-   "linky": [
-    "5",
-    "15",
-    "34",
-    "38",
-    "A",
-    "N1"
-   ]
-  },
-  {
    "nazov": "Solivar",
    "lat": 48.97815,
    "lon": 21.27701,
-   "odchody": 104,
+   "odchody": 92,
    "linky": [
     "1",
     "11",
     "19",
     "44",
-    "46",
-    "N1",
-    "V"
-   ]
-  },
-  {
-   "nazov": "Hobby park *",
-   "lat": 48.99134,
-   "lon": 21.25606,
-   "odchody": 104,
-   "linky": [
-    "11",
-    "13",
-    "22",
-    "32",
-    "35",
-    "44"
-   ]
-  },
-  {
-   "nazov": "Nižná Šebastová",
-   "lat": 49.02482,
-   "lon": 21.28633,
-   "odchody": 93,
-   "linky": [
-    "1",
-    "13",
-    "N2"
+    "N1"
    ]
   },
   {
    "nazov": "Jelšová  *",
    "lat": 48.96268,
    "lon": 21.2586,
-   "odchody": 91,
+   "odchody": 86,
    "linky": [
     "28",
     "33",
@@ -1457,7 +1256,7 @@
    "nazov": "Jesenná  *",
    "lat": 48.96557,
    "lon": 21.25657,
-   "odchody": 91,
+   "odchody": 86,
    "linky": [
     "28",
     "33",
@@ -1469,7 +1268,7 @@
    "nazov": "Pionierska  *",
    "lat": 48.96895,
    "lon": 21.25691,
-   "odchody": 91,
+   "odchody": 86,
    "linky": [
     "28",
     "33",
@@ -1478,24 +1277,10 @@
    ]
   },
   {
-   "nazov": "Dilongova  *",
-   "lat": 48.99956,
-   "lon": 21.24794,
-   "odchody": 88,
-   "linky": [
-    "10",
-    "12",
-    "15",
-    "19",
-    "27",
-    "29"
-   ]
-  },
-  {
    "nazov": "Grešova  *",
    "lat": 48.99317,
    "lon": 21.24553,
-   "odchody": 87,
+   "odchody": 82,
    "linky": [
     "10",
     "13",
@@ -1506,56 +1291,59 @@
    ]
   },
   {
+   "nazov": "Dilongova  *",
+   "lat": 48.99956,
+   "lon": 21.24794,
+   "odchody": 82,
+   "linky": [
+    "10",
+    "12",
+    "15",
+    "19",
+    "27",
+    "29"
+   ]
+  },
+  {
+   "nazov": "Nižná Šebastová",
+   "lat": 49.02482,
+   "lon": 21.28633,
+   "odchody": 80,
+   "linky": [
+    "1",
+    "13",
+    "N2"
+   ]
+  },
+  {
+   "nazov": "Hobby park *",
+   "lat": 48.99134,
+   "lon": 21.25606,
+   "odchody": 79,
+   "linky": [
+    "11",
+    "13",
+    "22",
+    "32",
+    "35",
+    "44"
+   ]
+  },
+  {
    "nazov": "Mýto  *",
    "lat": 49.00241,
    "lon": 21.21449,
-   "odchody": 86,
+   "odchody": 78,
    "linky": [
     "18",
     "23"
    ]
   },
   {
-   "nazov": "Kalinčiakova  *",
-   "lat": 49.01213,
-   "lon": 21.27039,
-   "odchody": 83,
-   "linky": [
-    "13",
-    "28",
-    "J"
-   ]
-  },
-  {
-   "nazov": "Veterinárna nemocnica  *",
-   "lat": 49.02094,
-   "lon": 21.23183,
-   "odchody": 83,
-   "linky": [
-    "2",
-    "5",
-    "12",
-    "43",
-    "N2",
-    "S"
-   ]
-  },
-  {
-   "nazov": "Nižnianska  *",
-   "lat": 49.01165,
-   "lon": 21.26754,
-   "odchody": 80,
-   "linky": [
-    "13",
-    "28",
-    "J"
-   ]
-  },
-  {
    "nazov": "Budovateľská",
    "lat": 48.97678,
    "lon": 21.24446,
-   "odchody": 76,
+   "odchody": 77,
    "linky": [
     "2",
     "7",
@@ -1564,82 +1352,35 @@
    ]
   },
   {
-   "nazov": "Šidlovská  *",
-   "lat": 49.03011,
-   "lon": 21.24061,
-   "odchody": 76,
-   "linky": [
-    "12",
-    "22"
-   ]
-  },
-  {
-   "nazov": "Jánošíkova  *",
-   "lat": 49.0256,
-   "lon": 21.2378,
-   "odchody": 74,
-   "linky": [
-    "12",
-    "22"
-   ]
-  },
-  {
-   "nazov": "Dúbrava  *",
-   "lat": 49.0249,
-   "lon": 21.23213,
-   "odchody": 68,
+   "nazov": "Veterinárna nemocnica  *",
+   "lat": 49.02094,
+   "lon": 21.23183,
+   "odchody": 70,
    "linky": [
     "5",
-    "14",
-    "45"
+    "12",
+    "43",
+    "N2"
    ]
   },
   {
-   "nazov": "Okružná  *",
-   "lat": 48.99335,
-   "lon": 21.24011,
+   "nazov": "Kalinčiakova  *",
+   "lat": 49.01213,
+   "lon": 21.27039,
    "odchody": 64,
    "linky": [
-    "23",
-    "29",
-    "32",
-    "K",
-    "M"
+    "13",
+    "28"
    ]
   },
   {
-   "nazov": "Floriánova  *",
-   "lat": 48.99678,
-   "lon": 21.23653,
-   "odchody": 64,
+   "nazov": "Nižnianska  *",
+   "lat": 49.01165,
+   "lon": 21.26754,
+   "odchody": 63,
    "linky": [
-    "23",
-    "29",
-    "32",
-    "K",
-    "M"
-   ]
-  },
-  {
-   "nazov": "Pivovar  *",
-   "lat": 49.04339,
-   "lon": 21.20905,
-   "odchody": 64,
-   "linky": [
-    "14",
-    "45",
-    "S"
-   ]
-  },
-  {
-   "nazov": "Varoš  *",
-   "lat": 49.03956,
-   "lon": 21.19103,
-   "odchody": 60,
-   "linky": [
-    "23",
-    "45",
-    "S"
+    "13",
+    "28"
    ]
   },
   {
@@ -1667,82 +1408,24 @@
    ]
   },
   {
-   "nazov": "SOŠ lesnícka  *",
-   "lat": 48.99281,
-   "lon": 21.22899,
+   "nazov": "Šidlovská  *",
+   "lat": 49.03011,
+   "lon": 21.24061,
    "odchody": 60,
    "linky": [
     "12",
-    "15",
-    "24",
-    "43"
+    "22"
    ]
   },
   {
-   "nazov": "Kollárova  *",
-   "lat": 48.9923,
-   "lon": 21.2246,
-   "odchody": 60,
+   "nazov": "Dúbrava  *",
+   "lat": 49.0249,
+   "lon": 21.23213,
+   "odchody": 59,
    "linky": [
-    "12",
-    "15",
-    "24",
-    "43"
-   ]
-  },
-  {
-   "nazov": "Sázavského  *",
-   "lat": 48.99433,
-   "lon": 21.22348,
-   "odchody": 60,
-   "linky": [
-    "12",
-    "15",
-    "24",
-    "43"
-   ]
-  },
-  {
-   "nazov": "Staničná  *",
-   "lat": 49.04199,
-   "lon": 21.20396,
-   "odchody": 60,
-   "linky": [
+    "5",
     "14",
-    "45",
-    "S"
-   ]
-  },
-  {
-   "nazov": "Pod Táborom  *",
-   "lat": 48.99171,
-   "lon": 21.25202,
-   "odchody": 56,
-   "linky": [
-    "12",
-    "36",
-    "E",
-    "K"
-   ]
-  },
-  {
-   "nazov": "Nám. sv. Jakuba  *",
-   "lat": 49.03914,
-   "lon": 21.19396,
-   "odchody": 56,
-   "linky": [
-    "45",
-    "S"
-   ]
-  },
-  {
-   "nazov": "Medulienka   *",
-   "lat": 49.03919,
-   "lon": 21.19947,
-   "odchody": 56,
-   "linky": [
-    "45",
-    "S"
+    "45"
    ]
   },
   {
@@ -1756,28 +1439,6 @@
     "28",
     "33",
     "35"
-   ]
-  },
-  {
-   "nazov": "Nižné lúky  *",
-   "lat": 48.99309,
-   "lon": 21.25863,
-   "odchody": 55,
-   "linky": [
-    "12",
-    "36",
-    "K"
-   ]
-  },
-  {
-   "nazov": "Vyšné lúky  *",
-   "lat": 48.99311,
-   "lon": 21.26525,
-   "odchody": 54,
-   "linky": [
-    "12",
-    "36",
-    "K"
    ]
   },
   {
@@ -1807,188 +1468,132 @@
    ]
   },
   {
-   "nazov": "Nová  *",
-   "lat": 49.02582,
-   "lon": 21.27942,
+   "nazov": "Varoš  *",
+   "lat": 49.03956,
+   "lon": 21.19103,
    "odchody": 52,
    "linky": [
-    "21",
-    "E",
-    "H",
-    "J"
+    "23",
+    "45"
    ]
   },
   {
-   "nazov": "Hruny  *",
-   "lat": 48.99505,
-   "lon": 21.28287,
-   "odchody": 51,
+   "nazov": "Jánošíkova  *",
+   "lat": 49.0256,
+   "lon": 21.2378,
+   "odchody": 52,
    "linky": [
-    "22",
-    "T"
+    "12",
+    "22"
    ]
   },
   {
-   "nazov": "Šľachtiteľská stanica  *",
-   "lat": 49.01241,
-   "lon": 21.18569,
-   "odchody": 50,
-   "linky": [
-    "23"
-   ]
-  },
-  {
-   "nazov": "Nákupné stredisko  *",
-   "lat": 49.00978,
-   "lon": 21.18219,
-   "odchody": 50,
-   "linky": [
-    "23"
-   ]
-  },
-  {
-   "nazov": "OcÚ Malý Šariš  *",
-   "lat": 49.00801,
-   "lon": 21.17936,
-   "odchody": 50,
-   "linky": [
-    "23"
-   ]
-  },
-  {
-   "nazov": "Malý Šariš, rázc *",
-   "lat": 49.00519,
-   "lon": 21.18052,
-   "odchody": 50,
-   "linky": [
-    "23"
-   ]
-  },
-  {
-   "nazov": "Telekča  *",
-   "lat": 49.00174,
-   "lon": 21.19159,
-   "odchody": 50,
-   "linky": [
-    "23"
-   ]
-  },
-  {
-   "nazov": "Rázcestie Cemjata *",
-   "lat": 48.99855,
-   "lon": 21.20429,
-   "odchody": 50,
-   "linky": [
-    "23"
-   ]
-  },
-  {
-   "nazov": "Fintická  *",
-   "lat": 49.02849,
-   "lon": 21.27986,
-   "odchody": 50,
-   "linky": [
-    "21",
-    "E",
-    "H",
-    "J"
-   ]
-  },
-  {
-   "nazov": "Kysucká  *",
-   "lat": 48.98446,
-   "lon": 21.27291,
-   "odchody": 50,
-   "linky": [
-    "19",
-    "44",
-    "C",
-    "T"
-   ]
-  },
-  {
-   "nazov": "Nám. J. Kolarčíka *",
-   "lat": 49.05165,
-   "lon": 21.28665,
-   "odchody": 49,
-   "linky": [
-    "21",
-    "E"
-   ]
-  },
-  {
-   "nazov": "Červený mostík  *",
-   "lat": 49.04901,
-   "lon": 21.28502,
-   "odchody": 49,
-   "linky": [
-    "21",
-    "E"
-   ]
-  },
-  {
-   "nazov": "Gribľovec  *",
-   "lat": 49.04027,
-   "lon": 21.28349,
-   "odchody": 49,
-   "linky": [
-    "21",
-    "E"
-   ]
-  },
-  {
-   "nazov": "Za traťou  *",
-   "lat": 49.03702,
-   "lon": 21.28212,
-   "odchody": 49,
-   "linky": [
-    "21",
-    "E"
-   ]
-  },
-  {
-   "nazov": "Išľa  *",
-   "lat": 49.03191,
-   "lon": 21.2804,
-   "odchody": 49,
-   "linky": [
-    "21",
-    "E"
-   ]
-  },
-  {
-   "nazov": "Pri lipe  *",
-   "lat": 49.05815,
-   "lon": 21.28227,
+   "nazov": "Pivovar  *",
+   "lat": 49.04339,
+   "lon": 21.20905,
    "odchody": 48,
    "linky": [
-    "21"
+    "45"
    ]
   },
   {
-   "nazov": "V kopci  *",
-   "lat": 49.05513,
-   "lon": 21.28317,
+   "nazov": "Staničná  *",
+   "lat": 49.04199,
+   "lon": 21.20396,
    "odchody": 48,
    "linky": [
-    "21"
+    "45"
+   ]
+  },
+  {
+   "nazov": "Medulienka   *",
+   "lat": 49.03919,
+   "lon": 21.19947,
+   "odchody": 48,
+   "linky": [
+    "45"
+   ]
+  },
+  {
+   "nazov": "Nám. sv. Jakuba  *",
+   "lat": 49.03914,
+   "lon": 21.19396,
+   "odchody": 48,
+   "linky": [
+    "45"
+   ]
+  },
+  {
+   "nazov": "Floriánova  *",
+   "lat": 48.99678,
+   "lon": 21.23653,
+   "odchody": 47,
+   "linky": [
+    "23",
+    "29",
+    "32"
+   ]
+  },
+  {
+   "nazov": "Okružná  *",
+   "lat": 48.99335,
+   "lon": 21.24011,
+   "odchody": 47,
+   "linky": [
+    "23",
+    "29",
+    "32"
    ]
   },
   {
    "nazov": "Kukučínova  *",
    "lat": 48.98139,
    "lon": 21.27428,
-   "odchody": 47,
+   "odchody": 45,
    "linky": [
     "19",
     "44"
    ]
   },
   {
-   "nazov": "Odborárska  *",
-   "lat": 48.99685,
-   "lon": 21.22203,
-   "odchody": 47,
+   "nazov": "Kysucká  *",
+   "lat": 48.98446,
+   "lon": 21.27291,
+   "odchody": 45,
+   "linky": [
+    "19",
+    "44"
+   ]
+  },
+  {
+   "nazov": "SOŠ lesnícka  *",
+   "lat": 48.99281,
+   "lon": 21.22899,
+   "odchody": 45,
+   "linky": [
+    "12",
+    "15",
+    "24",
+    "43"
+   ]
+  },
+  {
+   "nazov": "Kollárova  *",
+   "lat": 48.9923,
+   "lon": 21.2246,
+   "odchody": 45,
+   "linky": [
+    "12",
+    "15",
+    "24",
+    "43"
+   ]
+  },
+  {
+   "nazov": "Sázavského  *",
+   "lat": 48.99433,
+   "lon": 21.22348,
+   "odchody": 45,
    "linky": [
     "12",
     "15",
@@ -2000,7 +1605,7 @@
    "nazov": "Delňa",
    "lat": 48.96064,
    "lon": 21.2602,
-   "odchody": 46,
+   "odchody": 44,
    "linky": [
     "28",
     "33",
@@ -2009,172 +1614,215 @@
    ]
   },
   {
-   "nazov": "Bardejovská  *",
-   "lat": 49.01789,
-   "lon": 21.27554,
-   "odchody": 45,
+   "nazov": "Hruny  *",
+   "lat": 48.99505,
+   "lon": 21.28287,
+   "odchody": 43,
    "linky": [
-    "13",
-    "28"
+    "22"
    ]
   },
   {
-   "nazov": "Domašská  *",
-   "lat": 49.01494,
-   "lon": 21.27122,
-   "odchody": 45,
-   "linky": [
-    "13",
-    "28"
-   ]
-  },
-  {
-   "nazov": "Mukačevská  *",
-   "lat": 49.01117,
-   "lon": 21.22536,
-   "odchody": 45,
-   "linky": [
-    "39"
-   ]
-  },
-  {
-   "nazov": "Jazdecká  *",
-   "lat": 49.00912,
-   "lon": 21.23323,
-   "odchody": 45,
-   "linky": [
-    "39"
-   ]
-  },
-  {
-   "nazov": "Lesík delostrelcov  *",
-   "lat": 48.99242,
-   "lon": 21.24958,
-   "odchody": 44,
-   "linky": [
-    "12",
-    "35",
-    "36",
-    "E",
-    "K"
-   ]
-  },
-  {
-   "nazov": "Marka Čulena  *",
-   "lat": 48.99958,
-   "lon": 21.22059,
+   "nazov": "Rázcestie Cemjata *",
+   "lat": 48.99855,
+   "lon": 21.20429,
    "odchody": 42,
    "linky": [
-    "12",
-    "23",
-    "24",
-    "43"
+    "23"
+   ]
+  },
+  {
+   "nazov": "Telekča  *",
+   "lat": 49.00174,
+   "lon": 21.19159,
+   "odchody": 42,
+   "linky": [
+    "23"
+   ]
+  },
+  {
+   "nazov": "Malý Šariš, rázc *",
+   "lat": 49.00519,
+   "lon": 21.18052,
+   "odchody": 42,
+   "linky": [
+    "23"
+   ]
+  },
+  {
+   "nazov": "OcÚ Malý Šariš  *",
+   "lat": 49.00801,
+   "lon": 21.17936,
+   "odchody": 42,
+   "linky": [
+    "23"
+   ]
+  },
+  {
+   "nazov": "Nákupné stredisko  *",
+   "lat": 49.00978,
+   "lon": 21.18219,
+   "odchody": 42,
+   "linky": [
+    "23"
+   ]
+  },
+  {
+   "nazov": "Šľachtiteľská stanica  *",
+   "lat": 49.01241,
+   "lon": 21.18569,
+   "odchody": 42,
+   "linky": [
+    "23"
+   ]
+  },
+  {
+   "nazov": "Nová  *",
+   "lat": 49.02582,
+   "lon": 21.27942,
+   "odchody": 40,
+   "linky": [
+    "21"
+   ]
+  },
+  {
+   "nazov": "Fintická  *",
+   "lat": 49.02849,
+   "lon": 21.27986,
+   "odchody": 40,
+   "linky": [
+    "21"
+   ]
+  },
+  {
+   "nazov": "Išľa  *",
+   "lat": 49.03191,
+   "lon": 21.2804,
+   "odchody": 40,
+   "linky": [
+    "21"
+   ]
+  },
+  {
+   "nazov": "Za traťou  *",
+   "lat": 49.03702,
+   "lon": 21.28212,
+   "odchody": 40,
+   "linky": [
+    "21"
+   ]
+  },
+  {
+   "nazov": "Gribľovec  *",
+   "lat": 49.04027,
+   "lon": 21.28349,
+   "odchody": 40,
+   "linky": [
+    "21"
+   ]
+  },
+  {
+   "nazov": "Červený mostík  *",
+   "lat": 49.04901,
+   "lon": 21.28502,
+   "odchody": 40,
+   "linky": [
+    "21"
+   ]
+  },
+  {
+   "nazov": "Nám. J. Kolarčíka *",
+   "lat": 49.05165,
+   "lon": 21.28665,
+   "odchody": 40,
+   "linky": [
+    "21"
+   ]
+  },
+  {
+   "nazov": "V kopci  *",
+   "lat": 49.05513,
+   "lon": 21.28317,
+   "odchody": 40,
+   "linky": [
+    "21"
+   ]
+  },
+  {
+   "nazov": "Pri lipe  *",
+   "lat": 49.05815,
+   "lon": 21.28227,
+   "odchody": 40,
+   "linky": [
+    "21"
    ]
   },
   {
    "nazov": "Petrovianska  *",
    "lat": 48.95716,
    "lon": 21.25719,
-   "odchody": 42,
+   "odchody": 39,
    "linky": [
     "14",
-    "26",
-    "C"
+    "26"
    ]
   },
   {
-   "nazov": "Bajkalská",
-   "lat": 49.02363,
-   "lon": 21.22987,
-   "odchody": 40,
+   "nazov": "Pod Táborom  *",
+   "lat": 48.99171,
+   "lon": 21.25202,
+   "odchody": 37,
    "linky": [
-    "2",
-    "5",
     "12",
-    "43"
+    "36"
    ]
   },
   {
-   "nazov": "Ľubotice  *",
-   "lat": 49.0117,
-   "lon": 21.27357,
-   "odchody": 39,
+   "nazov": "Nižné lúky  *",
+   "lat": 48.99309,
+   "lon": 21.25863,
+   "odchody": 37,
    "linky": [
-    "13",
-    "28"
+    "12",
+    "36"
    ]
   },
   {
-   "nazov": "Šalgovická  *",
-   "lat": 49.01204,
-   "lon": 21.27945,
-   "odchody": 39,
+   "nazov": "Vyšné lúky  *",
+   "lat": 48.99311,
+   "lon": 21.26525,
+   "odchody": 37,
    "linky": [
-    "13",
-    "28"
-   ]
-  },
-  {
-   "nazov": "Korabinského  *",
-   "lat": 49.01313,
-   "lon": 21.28083,
-   "odchody": 39,
-   "linky": [
-    "13",
-    "28"
-   ]
-  },
-  {
-   "nazov": "Jána Kostru  *",
-   "lat": 49.01345,
-   "lon": 21.27672,
-   "odchody": 39,
-   "linky": [
-    "13",
-    "28"
-   ]
-  },
-  {
-   "nazov": "Strážnická  *",
-   "lat": 49.01762,
-   "lon": 21.27741,
-   "odchody": 39,
-   "linky": [
-    "13",
-    "28"
+    "12",
+    "36"
    ]
   },
   {
    "nazov": "Zimný štadión  *",
    "lat": 48.98767,
    "lon": 21.22939,
-   "odchody": 39,
+   "odchody": 37,
    "linky": [
     "15",
-    "43",
-    "A",
-    "P"
+    "43"
    ]
   },
   {
-   "nazov": "Šalgovík  *",
-   "lat": 48.99649,
-   "lon": 21.28754,
-   "odchody": 38,
-   "linky": [
-    "22",
-    "T"
-   ]
-  },
-  {
-   "nazov": "Logistické centrum  *",
-   "lat": 48.95104,
-   "lon": 21.26225,
+   "nazov": "Jazdecká  *",
+   "lat": 49.00912,
+   "lon": 21.23323,
    "odchody": 36,
    "linky": [
-    "14",
-    "C",
-    "D"
+    "39"
+   ]
+  },
+  {
+   "nazov": "Mukačevská  *",
+   "lat": 49.01117,
+   "lon": 21.22536,
+   "odchody": 36,
+   "linky": [
+    "39"
    ]
   },
   {
@@ -2223,166 +1871,81 @@
    ]
   },
   {
-   "nazov": "Hôrka  *",
-   "lat": 48.98328,
-   "lon": 21.21767,
+   "nazov": "Bardejovská  *",
+   "lat": 49.01789,
+   "lon": 21.27554,
    "odchody": 35,
    "linky": [
-    "15",
-    "A"
+    "13",
+    "28"
    ]
   },
   {
-   "nazov": "Záhradkárska osada  *",
-   "lat": 48.98569,
-   "lon": 21.22111,
+   "nazov": "Domašská  *",
+   "lat": 49.01494,
+   "lon": 21.27122,
    "odchody": 35,
    "linky": [
-    "15",
-    "A"
-   ]
-  },
-  {
-   "nazov": "Horárska  *",
-   "lat": 48.98614,
-   "lon": 21.22611,
-   "odchody": 35,
-   "linky": [
-    "15",
-    "A"
-   ]
-  },
-  {
-   "nazov": "Jahodová  *",
-   "lat": 49.03208,
-   "lon": 21.24273,
-   "odchody": 35,
-   "linky": [
-    "12",
-    "22"
-   ]
-  },
-  {
-   "nazov": "Šidlovec  *",
-   "lat": 49.03288,
-   "lon": 21.24813,
-   "odchody": 35,
-   "linky": [
-    "12",
-    "22"
-   ]
-  },
-  {
-   "nazov": "Stavbárska  *",
-   "lat": 49.03306,
-   "lon": 21.24179,
-   "odchody": 35,
-   "linky": [
-    "12",
-    "22"
+    "13",
+    "28"
    ]
   },
   {
    "nazov": "Mestská hala  *",
    "lat": 48.98502,
    "lon": 21.23759,
-   "odchody": 35,
+   "odchody": 34,
    "linky": [
     "27",
-    "43",
-    "P"
+    "43"
    ]
   },
   {
    "nazov": "Pod Kamennou baňou  *",
    "lat": 48.98349,
    "lon": 21.2334,
-   "odchody": 35,
+   "odchody": 34,
    "linky": [
     "27",
-    "43",
-    "P"
+    "43"
    ]
   },
   {
-   "nazov": "K Surdoku  *",
-   "lat": 49.00865,
-   "lon": 21.24822,
+   "nazov": "Bajkalská",
+   "lat": 49.02363,
+   "lon": 21.22987,
    "odchody": 34,
    "linky": [
-    "41"
+    "5",
+    "12",
+    "43"
    ]
   },
   {
-   "nazov": "Pod Šibeňou  *",
-   "lat": 49.01069,
-   "lon": 21.24742,
+   "nazov": "Horárska  *",
+   "lat": 48.98614,
+   "lon": 21.22611,
    "odchody": 34,
    "linky": [
-    "41"
+    "15"
    ]
   },
   {
-   "nazov": "Koryto  *",
-   "lat": 49.01457,
-   "lon": 21.24795,
+   "nazov": "Záhradkárska osada  *",
+   "lat": 48.98569,
+   "lon": 21.22111,
    "odchody": 34,
    "linky": [
-    "41"
+    "15"
    ]
   },
   {
-   "nazov": "Rybníčky  *",
-   "lat": 49.01946,
-   "lon": 21.25034,
+   "nazov": "Hôrka  *",
+   "lat": 48.98328,
+   "lon": 21.21767,
    "odchody": 34,
    "linky": [
-    "41"
-   ]
-  },
-  {
-   "nazov": "Kúty  *",
-   "lat": 49.02244,
-   "lon": 21.25252,
-   "odchody": 34,
-   "linky": [
-    "41"
-   ]
-  },
-  {
-   "nazov": "Za Kútami  *",
-   "lat": 49.02565,
-   "lon": 21.2532,
-   "odchody": 34,
-   "linky": [
-    "41"
-   ]
-  },
-  {
-   "nazov": "Plachty  *",
-   "lat": 49.02697,
-   "lon": 21.25782,
-   "odchody": 34,
-   "linky": [
-    "41"
-   ]
-  },
-  {
-   "nazov": "Pred Surdokom  *",
-   "lat": 49.03092,
-   "lon": 21.2558,
-   "odchody": 34,
-   "linky": [
-    "41"
-   ]
-  },
-  {
-   "nazov": "Rázcestie Rúrky  *",
-   "lat": 49.00329,
-   "lon": 21.21632,
-   "odchody": 33,
-   "linky": [
-    "11"
+    "15"
    ]
   },
   {
@@ -2395,103 +1958,175 @@
    ]
   },
   {
-   "nazov": "Slávičia   *",
-   "lat": 48.9862,
-   "lon": 21.22731,
-   "odchody": 32,
+   "nazov": "Rázcestie Rúrky  *",
+   "lat": 49.00329,
+   "lon": 21.21632,
+   "odchody": 33,
    "linky": [
-    "27",
-    "A"
+    "11"
    ]
   },
   {
-   "nazov": "Sordok  *",
-   "lat": 49.04432,
-   "lon": 21.21657,
-   "odchody": 32,
+   "nazov": "Šalgovík  *",
+   "lat": 48.99649,
+   "lon": 21.28754,
+   "odchody": 33,
    "linky": [
-    "14",
-    "45"
+    "22"
    ]
   },
   {
-   "nazov": "Kozí rožok  *",
-   "lat": 49.04782,
-   "lon": 21.22415,
-   "odchody": 32,
+   "nazov": "Lesík delostrelcov  *",
+   "lat": 48.99242,
+   "lon": 21.24958,
+   "odchody": 33,
    "linky": [
-    "14",
-    "45"
+    "12",
+    "35",
+    "36"
    ]
   },
   {
-   "nazov": "Husí hrb  *",
-   "lat": 49.05328,
-   "lon": 21.23221,
+   "nazov": "Logistické centrum  *",
+   "lat": 48.95104,
+   "lon": 21.26225,
    "odchody": 32,
    "linky": [
-    "14",
-    "45"
+    "14"
    ]
   },
   {
-   "nazov": "Pri kostole  *",
-   "lat": 49.05675,
-   "lon": 21.23261,
-   "odchody": 32,
-   "linky": [
-    "14",
-    "45"
-   ]
-  },
-  {
-   "nazov": "Medzi jarkami  *",
-   "lat": 49.05826,
-   "lon": 21.23041,
-   "odchody": 32,
-   "linky": [
-    "14",
-    "45"
-   ]
-  },
-  {
-   "nazov": "Stará škola  *",
-   "lat": 49.06123,
-   "lon": 21.22811,
-   "odchody": 32,
-   "linky": [
-    "14",
-    "45"
-   ]
-  },
-  {
-   "nazov": "Šafárikova, cintorín  *",
-   "lat": 49.0043,
-   "lon": 21.2464,
+   "nazov": "Odborárska  *",
+   "lat": 48.99685,
+   "lon": 21.22203,
    "odchody": 32,
    "linky": [
     "12",
-    "27",
+    "15",
+    "24",
     "43"
    ]
   },
   {
-   "nazov": "Rázcestie Kanaš  *",
-   "lat": 49.0434,
-   "lon": 21.21088,
-   "odchody": 31,
+   "nazov": "K Surdoku  *",
+   "lat": 49.00865,
+   "lon": 21.24822,
+   "odchody": 32,
    "linky": [
-    "14",
-    "45"
+    "41"
    ]
   },
   {
-   "nazov": "Ku Brezinám  *",
-   "lat": 48.98716,
-   "lon": 21.2249,
+   "nazov": "Pod Šibeňou  *",
+   "lat": 49.01069,
+   "lon": 21.24742,
+   "odchody": 32,
+   "linky": [
+    "41"
+   ]
+  },
+  {
+   "nazov": "Koryto  *",
+   "lat": 49.01457,
+   "lon": 21.24795,
+   "odchody": 32,
+   "linky": [
+    "41"
+   ]
+  },
+  {
+   "nazov": "Rybníčky  *",
+   "lat": 49.01946,
+   "lon": 21.25034,
+   "odchody": 32,
+   "linky": [
+    "41"
+   ]
+  },
+  {
+   "nazov": "Kúty  *",
+   "lat": 49.02244,
+   "lon": 21.25252,
+   "odchody": 32,
+   "linky": [
+    "41"
+   ]
+  },
+  {
+   "nazov": "Za Kútami  *",
+   "lat": 49.02565,
+   "lon": 21.2532,
+   "odchody": 32,
+   "linky": [
+    "41"
+   ]
+  },
+  {
+   "nazov": "Plachty  *",
+   "lat": 49.02697,
+   "lon": 21.25782,
+   "odchody": 32,
+   "linky": [
+    "41"
+   ]
+  },
+  {
+   "nazov": "Pred Surdokom  *",
+   "lat": 49.03092,
+   "lon": 21.2558,
+   "odchody": 32,
+   "linky": [
+    "41"
+   ]
+  },
+  {
+   "nazov": "Ľubotice  *",
+   "lat": 49.0117,
+   "lon": 21.27357,
    "odchody": 31,
    "linky": [
-    "27"
+    "13",
+    "28"
+   ]
+  },
+  {
+   "nazov": "Šalgovická  *",
+   "lat": 49.01204,
+   "lon": 21.27945,
+   "odchody": 31,
+   "linky": [
+    "13",
+    "28"
+   ]
+  },
+  {
+   "nazov": "Korabinského  *",
+   "lat": 49.01313,
+   "lon": 21.28083,
+   "odchody": 31,
+   "linky": [
+    "13",
+    "28"
+   ]
+  },
+  {
+   "nazov": "Jána Kostru  *",
+   "lat": 49.01345,
+   "lon": 21.27672,
+   "odchody": 31,
+   "linky": [
+    "13",
+    "28"
+   ]
+  },
+  {
+   "nazov": "Strážnická  *",
+   "lat": 49.01762,
+   "lon": 21.27741,
+   "odchody": 31,
+   "linky": [
+    "13",
+    "28"
    ]
   },
   {
@@ -2504,114 +2139,51 @@
    ]
   },
   {
-   "nazov": "Gener. Ambruša *",
-   "lat": 49.02126,
-   "lon": 21.28818,
-   "odchody": 30,
+   "nazov": "Ku Brezinám  *",
+   "lat": 48.98716,
+   "lon": 21.2249,
+   "odchody": 31,
    "linky": [
-    "13"
+    "27"
    ]
   },
   {
-   "nazov": "Herlianska  *",
-   "lat": 49.01929,
-   "lon": 21.29344,
-   "odchody": 30,
+   "nazov": "Slávičia   *",
+   "lat": 48.9862,
+   "lon": 21.22731,
+   "odchody": 31,
    "linky": [
-    "13"
+    "27"
    ]
   },
   {
-   "nazov": "Briežky  *",
-   "lat": 49.01956,
-   "lon": 21.31298,
+   "nazov": "Jahodová  *",
+   "lat": 49.03208,
+   "lon": 21.24273,
    "odchody": 30,
    "linky": [
-    "13"
+    "12",
+    "22"
    ]
   },
   {
-   "nazov": "Kamence  *",
-   "lat": 49.01747,
-   "lon": 21.31704,
+   "nazov": "Šidlovec  *",
+   "lat": 49.03288,
+   "lon": 21.24813,
    "odchody": 30,
    "linky": [
-    "13"
+    "12",
+    "22"
    ]
   },
   {
-   "nazov": "Rázc. V. Šebastová *",
-   "lat": 49.01681,
-   "lon": 21.32041,
+   "nazov": "Stavbárska  *",
+   "lat": 49.03306,
+   "lon": 21.24179,
    "odchody": 30,
    "linky": [
-    "13"
-   ]
-  },
-  {
-   "nazov": "Veľký Šariš",
-   "lat": 49.04173,
-   "lon": 21.18918,
-   "odchody": 30,
-   "linky": [
-    "23",
-    "45",
-    "S"
-   ]
-  },
-  {
-   "nazov": "Valkovská  *",
-   "lat": 48.97535,
-   "lon": 21.27748,
-   "odchody": 30,
-   "linky": [
-    "11",
-    "44",
-    "V"
-   ]
-  },
-  {
-   "nazov": "OcÚ Teriakovce  *",
-   "lat": 48.9906,
-   "lon": 21.3088,
-   "odchody": 30,
-   "linky": [
-    "22",
-    "F",
-    "T"
-   ]
-  },
-  {
-   "nazov": "Na Kruhu  *",
-   "lat": 48.99083,
-   "lon": 21.30448,
-   "odchody": 30,
-   "linky": [
-    "22",
-    "F",
-    "T"
-   ]
-  },
-  {
-   "nazov": "Záborské, rázc. *",
-   "lat": 48.94705,
-   "lon": 21.2879,
-   "odchody": 30,
-   "linky": [
-    "14",
-    "C",
-    "D"
-   ]
-  },
-  {
-   "nazov": "Záborské, stred  *",
-   "lat": 48.94484,
-   "lon": 21.28936,
-   "odchody": 30,
-   "linky": [
-    "14",
-    "C",
-    "D"
+    "12",
+    "22"
    ]
   },
   {
@@ -2624,54 +2196,48 @@
    ]
   },
   {
-   "nazov": "Rázc. Teriakovce  *",
-   "lat": 48.99107,
-   "lon": 21.30192,
-   "odchody": 29,
-   "linky": [
-    "22",
-    "T"
-   ]
-  },
-  {
-   "nazov": "Šalgovia  *",
-   "lat": 48.99155,
-   "lon": 21.29198,
-   "odchody": 29,
-   "linky": [
-    "22",
-    "T"
-   ]
-  },
-  {
-   "nazov": "Labutia  *",
-   "lat": 48.99215,
-   "lon": 21.28853,
-   "odchody": 29,
-   "linky": [
-    "22",
-    "T"
-   ]
-  },
-  {
-   "nazov": "Vajanského  *",
-   "lat": 49.00164,
-   "lon": 21.24275,
-   "odchody": 29,
-   "linky": [
-    "12",
-    "27",
-    "E"
-   ]
-  },
-  {
-   "nazov": "Sekčovská  *",
-   "lat": 48.99403,
-   "lon": 21.27887,
+   "nazov": "ZVL  *",
+   "lat": 48.9686,
+   "lon": 21.2514,
    "odchody": 28,
    "linky": [
-    "22",
-    "T"
+    "24"
+   ]
+  },
+  {
+   "nazov": "Gemor  *",
+   "lat": 48.96729,
+   "lon": 21.24986,
+   "odchody": 28,
+   "linky": [
+    "24"
+   ]
+  },
+  {
+   "nazov": "Čistička  *",
+   "lat": 48.96499,
+   "lon": 21.24697,
+   "odchody": 28,
+   "linky": [
+    "24"
+   ]
+  },
+  {
+   "nazov": "Priecestie  *",
+   "lat": 48.9574,
+   "lon": 21.2411,
+   "odchody": 28,
+   "linky": [
+    "24"
+   ]
+  },
+  {
+   "nazov": "Lemešianska  *",
+   "lat": 48.95559,
+   "lon": 21.24073,
+   "odchody": 28,
+   "linky": [
+    "24"
    ]
   },
   {
@@ -2686,60 +2252,41 @@
    ]
   },
   {
-   "nazov": "Lemešianska  *",
-   "lat": 48.95559,
-   "lon": 21.24073,
-   "odchody": 28,
+   "nazov": "Šafárikova, cintorín  *",
+   "lat": 49.0043,
+   "lon": 21.2464,
+   "odchody": 27,
    "linky": [
-    "24",
-    "M"
+    "12",
+    "27",
+    "43"
    ]
   },
   {
-   "nazov": "Priecestie  *",
-   "lat": 48.9574,
-   "lon": 21.2411,
-   "odchody": 28,
+   "nazov": "Valkovská  *",
+   "lat": 48.97535,
+   "lon": 21.27748,
+   "odchody": 26,
    "linky": [
-    "24",
-    "M"
+    "11",
+    "44"
    ]
   },
   {
-   "nazov": "Čistička  *",
-   "lat": 48.96499,
-   "lon": 21.24697,
-   "odchody": 28,
+   "nazov": "Veľký Šariš",
+   "lat": 49.04173,
+   "lon": 21.18918,
+   "odchody": 26,
    "linky": [
-    "24",
-    "M"
-   ]
-  },
-  {
-   "nazov": "Gemor  *",
-   "lat": 48.96729,
-   "lon": 21.24986,
-   "odchody": 28,
-   "linky": [
-    "24",
-    "M"
-   ]
-  },
-  {
-   "nazov": "ZVL  *",
-   "lat": 48.9686,
-   "lon": 21.2514,
-   "odchody": 28,
-   "linky": [
-    "24",
-    "M"
+    "23",
+    "45"
    ]
   },
   {
    "nazov": "Soľnobanská *",
    "lat": 48.98209,
    "lon": 21.27973,
-   "odchody": 28,
+   "odchody": 26,
    "linky": [
     "46"
    ]
@@ -2748,7 +2295,7 @@
    "nazov": "Záhradky  *",
    "lat": 48.98133,
    "lon": 21.28873,
-   "odchody": 28,
+   "odchody": 26,
    "linky": [
     "46"
    ]
@@ -2757,7 +2304,7 @@
    "nazov": "Pri zámočku  *",
    "lat": 48.9778,
    "lon": 21.31916,
-   "odchody": 28,
+   "odchody": 26,
    "linky": [
     "46"
    ]
@@ -2766,7 +2313,7 @@
    "nazov": "Na Záhumní  *",
    "lat": 48.97781,
    "lon": 21.32417,
-   "odchody": 28,
+   "odchody": 26,
    "linky": [
     "46"
    ]
@@ -2775,116 +2322,16 @@
    "nazov": "Hulica  *",
    "lat": 48.97928,
    "lon": 21.32774,
-   "odchody": 28,
+   "odchody": 26,
    "linky": [
     "46"
-   ]
-  },
-  {
-   "nazov": "Malý Šariš",
-   "lat": 49.01486,
-   "lon": 21.18652,
-   "odchody": 27,
-   "linky": [
-    "23"
-   ]
-  },
-  {
-   "nazov": "Pappa Mia *",
-   "lat": 49.04093,
-   "lon": 21.21315,
-   "odchody": 27,
-   "linky": [
-    "14"
-   ]
-  },
-  {
-   "nazov": "Pavlovičovo nám.  *",
-   "lat": 48.99019,
-   "lon": 21.24087,
-   "odchody": 27,
-   "linky": [
-    "12"
-   ]
-  },
-  {
-   "nazov": "Kúpeľná  *",
-   "lat": 48.99198,
-   "lon": 21.23721,
-   "odchody": 27,
-   "linky": [
-    "12"
-   ]
-  },
-  {
-   "nazov": "Šebastovská  *",
-   "lat": 49.01992,
-   "lon": 21.27683,
-   "odchody": 26,
-   "linky": [
-    "13"
-   ]
-  },
-  {
-   "nazov": "OcÚ Vyšná Šebastová *",
-   "lat": 49.01473,
-   "lon": 21.32619,
-   "odchody": 26,
-   "linky": [
-    "13"
-   ]
-  },
-  {
-   "nazov": "Pod Maglovcom  *",
-   "lat": 49.01193,
-   "lon": 21.33147,
-   "odchody": 26,
-   "linky": [
-    "13"
-   ]
-  },
-  {
-   "nazov": "Športový areál *",
-   "lat": 49.01089,
-   "lon": 21.33376,
-   "odchody": 26,
-   "linky": [
-    "13"
-   ]
-  },
-  {
-   "nazov": "Vyšná Šebastová  *",
-   "lat": 49.00851,
-   "lon": 21.33757,
-   "odchody": 26,
-   "linky": [
-    "13"
-   ]
-  },
-  {
-   "nazov": "Nižný koniec  *",
-   "lat": 49.00512,
-   "lon": 21.34494,
-   "odchody": 26,
-   "linky": [
-    "13"
-   ]
-  },
-  {
-   "nazov": "Centrál  *",
-   "lat": 48.99803,
-   "lon": 21.22693,
-   "odchody": 26,
-   "linky": [
-    "15",
-    "23"
    ]
   },
   {
    "nazov": "Širpo",
    "lat": 49.02509,
    "lon": 21.26711,
-   "odchody": 25,
+   "odchody": 26,
    "linky": [
     "7",
     "17",
@@ -2894,12 +2341,136 @@
    ]
   },
   {
-   "nazov": "Fintice",
-   "lat": 49.06,
-   "lon": 21.28195,
+   "nazov": "Rázcestie Kanaš  *",
+   "lat": 49.0434,
+   "lon": 21.21088,
+   "odchody": 26,
+   "linky": [
+    "14",
+    "45"
+   ]
+  },
+  {
+   "nazov": "Sordok  *",
+   "lat": 49.04432,
+   "lon": 21.21657,
+   "odchody": 26,
+   "linky": [
+    "14",
+    "45"
+   ]
+  },
+  {
+   "nazov": "Kozí rožok  *",
+   "lat": 49.04782,
+   "lon": 21.22415,
+   "odchody": 26,
+   "linky": [
+    "14",
+    "45"
+   ]
+  },
+  {
+   "nazov": "Husí hrb  *",
+   "lat": 49.05328,
+   "lon": 21.23221,
+   "odchody": 26,
+   "linky": [
+    "14",
+    "45"
+   ]
+  },
+  {
+   "nazov": "Pri kostole  *",
+   "lat": 49.05675,
+   "lon": 21.23261,
+   "odchody": 26,
+   "linky": [
+    "14",
+    "45"
+   ]
+  },
+  {
+   "nazov": "Medzi jarkami  *",
+   "lat": 49.05826,
+   "lon": 21.23041,
+   "odchody": 26,
+   "linky": [
+    "14",
+    "45"
+   ]
+  },
+  {
+   "nazov": "Stará škola  *",
+   "lat": 49.06123,
+   "lon": 21.22811,
+   "odchody": 26,
+   "linky": [
+    "14",
+    "45"
+   ]
+  },
+  {
+   "nazov": "Záborské, rázc. *",
+   "lat": 48.94705,
+   "lon": 21.2879,
+   "odchody": 26,
+   "linky": [
+    "14"
+   ]
+  },
+  {
+   "nazov": "Záborské, stred  *",
+   "lat": 48.94484,
+   "lon": 21.28936,
+   "odchody": 26,
+   "linky": [
+    "14"
+   ]
+  },
+  {
+   "nazov": "Gener. Ambruša *",
+   "lat": 49.02126,
+   "lon": 21.28818,
    "odchody": 24,
    "linky": [
-    "21"
+    "13"
+   ]
+  },
+  {
+   "nazov": "Herlianska  *",
+   "lat": 49.01929,
+   "lon": 21.29344,
+   "odchody": 24,
+   "linky": [
+    "13"
+   ]
+  },
+  {
+   "nazov": "Briežky  *",
+   "lat": 49.01956,
+   "lon": 21.31298,
+   "odchody": 24,
+   "linky": [
+    "13"
+   ]
+  },
+  {
+   "nazov": "Kamence  *",
+   "lat": 49.01747,
+   "lon": 21.31704,
+   "odchody": 24,
+   "linky": [
+    "13"
+   ]
+  },
+  {
+   "nazov": "Rázc. V. Šebastová *",
+   "lat": 49.01681,
+   "lon": 21.32041,
+   "odchody": 24,
+   "linky": [
+    "13"
    ]
   },
   {
@@ -2912,30 +2483,166 @@
    ]
   },
   {
-   "nazov": "Futbal Tatran aréna  *",
-   "lat": 49.00623,
-   "lon": 21.2371,
+   "nazov": "Labutia  *",
+   "lat": 48.99215,
+   "lon": 21.28853,
    "odchody": 24,
    "linky": [
-    "39"
+    "22"
    ]
   },
   {
-   "nazov": "Vlčie doly  *",
-   "lat": 48.96256,
-   "lon": 21.285,
+   "nazov": "Šalgovia  *",
+   "lat": 48.99155,
+   "lon": 21.29198,
+   "odchody": 24,
+   "linky": [
+    "22"
+   ]
+  },
+  {
+   "nazov": "Rázc. Teriakovce  *",
+   "lat": 48.99107,
+   "lon": 21.30192,
+   "odchody": 24,
+   "linky": [
+    "22"
+   ]
+  },
+  {
+   "nazov": "Na Kruhu  *",
+   "lat": 48.99083,
+   "lon": 21.30448,
+   "odchody": 24,
+   "linky": [
+    "22"
+   ]
+  },
+  {
+   "nazov": "OcÚ Teriakovce  *",
+   "lat": 48.9906,
+   "lon": 21.3088,
+   "odchody": 24,
+   "linky": [
+    "22"
+   ]
+  },
+  {
+   "nazov": "Marka Čulena  *",
+   "lat": 48.99958,
+   "lon": 21.22059,
    "odchody": 23,
    "linky": [
-    "11",
-    "44",
-    "V"
+    "12",
+    "24",
+    "43"
+   ]
+  },
+  {
+   "nazov": "Malý Šariš",
+   "lat": 49.01486,
+   "lon": 21.18652,
+   "odchody": 23,
+   "linky": [
+    "23"
+   ]
+  },
+  {
+   "nazov": "Šebastovská  *",
+   "lat": 49.01992,
+   "lon": 21.27683,
+   "odchody": 22,
+   "linky": [
+    "13"
+   ]
+  },
+  {
+   "nazov": "OcÚ Vyšná Šebastová *",
+   "lat": 49.01473,
+   "lon": 21.32619,
+   "odchody": 22,
+   "linky": [
+    "13"
+   ]
+  },
+  {
+   "nazov": "Pod Maglovcom  *",
+   "lat": 49.01193,
+   "lon": 21.33147,
+   "odchody": 22,
+   "linky": [
+    "13"
+   ]
+  },
+  {
+   "nazov": "Športový areál *",
+   "lat": 49.01089,
+   "lon": 21.33376,
+   "odchody": 22,
+   "linky": [
+    "13"
+   ]
+  },
+  {
+   "nazov": "Vyšná Šebastová  *",
+   "lat": 49.00851,
+   "lon": 21.33757,
+   "odchody": 22,
+   "linky": [
+    "13"
+   ]
+  },
+  {
+   "nazov": "Nižný koniec  *",
+   "lat": 49.00512,
+   "lon": 21.34494,
+   "odchody": 22,
+   "linky": [
+    "13"
+   ]
+  },
+  {
+   "nazov": "Pappa Mia *",
+   "lat": 49.04093,
+   "lon": 21.21315,
+   "odchody": 22,
+   "linky": [
+    "14"
+   ]
+  },
+  {
+   "nazov": "Sekčovská  *",
+   "lat": 48.99403,
+   "lon": 21.27887,
+   "odchody": 22,
+   "linky": [
+    "22"
+   ]
+  },
+  {
+   "nazov": "Centrál  *",
+   "lat": 48.99803,
+   "lon": 21.22693,
+   "odchody": 22,
+   "linky": [
+    "15"
+   ]
+  },
+  {
+   "nazov": "Vajanského  *",
+   "lat": 49.00164,
+   "lon": 21.24275,
+   "odchody": 22,
+   "linky": [
+    "12",
+    "27"
    ]
   },
   {
    "nazov": "Kamenná  *",
    "lat": 48.99648,
    "lon": 21.28469,
-   "odchody": 23,
+   "odchody": 21,
    "linky": [
     "22"
    ]
@@ -2944,19 +2651,55 @@
    "nazov": "Pod Kalváriou  *",
    "lat": 48.99096,
    "lon": 21.22968,
-   "odchody": 22,
+   "odchody": 20,
    "linky": [
     "15",
-    "43",
-    "A",
-    "P"
+    "43"
+   ]
+  },
+  {
+   "nazov": "Fintice",
+   "lat": 49.06,
+   "lon": 21.28195,
+   "odchody": 20,
+   "linky": [
+    "21"
+   ]
+  },
+  {
+   "nazov": "Futbal Tatran aréna  *",
+   "lat": 49.00623,
+   "lon": 21.2371,
+   "odchody": 19,
+   "linky": [
+    "39"
+   ]
+  },
+  {
+   "nazov": "Vlčie doly  *",
+   "lat": 48.96256,
+   "lon": 21.285,
+   "odchody": 18,
+   "linky": [
+    "11",
+    "44"
+   ]
+  },
+  {
+   "nazov": "Dulova Ves, kostol *",
+   "lat": 48.95565,
+   "lon": 21.30051,
+   "odchody": 18,
+   "linky": [
+    "11",
+    "44"
    ]
   },
   {
    "nazov": "Gbolovky *",
    "lat": 49.01994,
    "lon": 21.32202,
-   "odchody": 20,
+   "odchody": 18,
    "linky": [
     "13"
    ]
@@ -2965,7 +2708,7 @@
    "nazov": "Kapanoš  *",
    "lat": 49.02305,
    "lon": 21.32849,
-   "odchody": 20,
+   "odchody": 18,
    "linky": [
     "13"
    ]
@@ -2974,39 +2717,9 @@
    "nazov": "Severná, kostol *",
    "lat": 49.02487,
    "lon": 21.33301,
-   "odchody": 20,
-   "linky": [
-    "13"
-   ]
-  },
-  {
-   "nazov": "Dulova Ves, kostol *",
-   "lat": 48.95565,
-   "lon": 21.30051,
-   "odchody": 20,
-   "linky": [
-    "11",
-    "44"
-   ]
-  },
-  {
-   "nazov": "Za Kalváriou",
-   "lat": 48.98128,
-   "lon": 21.21724,
    "odchody": 18,
    "linky": [
-    "15",
-    "A"
-   ]
-  },
-  {
-   "nazov": "Októbrová  *",
-   "lat": 48.99708,
-   "lon": 21.22295,
-   "odchody": 17,
-   "linky": [
-    "15",
-    "23"
+    "13"
    ]
   },
   {
@@ -3020,12 +2733,12 @@
    ]
   },
   {
-   "nazov": "Surdok",
-   "lat": 49.03444,
-   "lon": 21.25821,
+   "nazov": "Za Kalváriou",
+   "lat": 48.98128,
+   "lon": 21.21724,
    "odchody": 17,
    "linky": [
-    "41"
+    "15"
    ]
   },
   {
@@ -3065,16 +2778,6 @@
    ]
   },
   {
-   "nazov": "Kanaš-Stráže",
-   "lat": 49.06586,
-   "lon": 21.23026,
-   "odchody": 16,
-   "linky": [
-    "14",
-    "45"
-   ]
-  },
-  {
    "nazov": "Terchovská",
    "lat": 48.98869,
    "lon": 21.21565,
@@ -3084,25 +2787,12 @@
    ]
   },
   {
-   "nazov": "Teriakovce",
-   "lat": 48.98993,
-   "lon": 21.31177,
-   "odchody": 15,
+   "nazov": "Surdok",
+   "lat": 49.03444,
+   "lon": 21.25821,
+   "odchody": 16,
    "linky": [
-    "22",
-    "F",
-    "T"
-   ]
-  },
-  {
-   "nazov": "Záborské",
-   "lat": 48.94243,
-   "lon": 21.2878,
-   "odchody": 15,
-   "linky": [
-    "14",
-    "C",
-    "D"
+    "41"
    ]
   },
   {
@@ -3115,23 +2805,21 @@
    ]
   },
   {
-   "nazov": "Ostrovček  *",
-   "lat": 48.99367,
-   "lon": 21.23031,
-   "odchody": 14,
+   "nazov": "Kúpeľná  *",
+   "lat": 48.99198,
+   "lon": 21.23721,
+   "odchody": 15,
    "linky": [
-    "15",
-    "A",
-    "P"
+    "12"
    ]
   },
   {
-   "nazov": "Plzenská *",
-   "lat": 48.9912,
-   "lon": 21.2487,
-   "odchody": 14,
+   "nazov": "Pavlovičovo nám.  *",
+   "lat": 48.99019,
+   "lon": 21.24087,
+   "odchody": 15,
    "linky": [
-    "36"
+    "12"
    ]
   },
   {
@@ -3140,26 +2828,7 @@
    "lon": 21.24123,
    "odchody": 14,
    "linky": [
-    "24",
-    "M"
-   ]
-  },
-  {
-   "nazov": "Malá stanica *",
-   "lat": 48.99502,
-   "lon": 21.23365,
-   "odchody": 14,
-   "linky": [
-    "12"
-   ]
-  },
-  {
-   "nazov": "Ruská Nová Ves",
-   "lat": 48.97811,
-   "lon": 21.33347,
-   "odchody": 14,
-   "linky": [
-    "46"
+    "24"
    ]
   },
   {
@@ -3190,26 +2859,6 @@
    ]
   },
   {
-   "nazov": "Podhradík",
-   "lat": 49.00357,
-   "lon": 21.34877,
-   "odchody": 13,
-   "linky": [
-    "13"
-   ]
-  },
-  {
-   "nazov": "Zlatobanská  *",
-   "lat": 48.97025,
-   "lon": 21.27885,
-   "odchody": 13,
-   "linky": [
-    "11",
-    "44",
-    "V"
-   ]
-  },
-  {
    "nazov": "Eperia",
    "lat": 48.99007,
    "lon": 21.26319,
@@ -3220,12 +2869,40 @@
    ]
   },
   {
-   "nazov": "Gymnázium sv. Moniky *",
-   "lat": 48.99515,
-   "lon": 21.23526,
+   "nazov": "Ruská Nová Ves",
+   "lat": 48.97811,
+   "lon": 21.33347,
    "odchody": 13,
    "linky": [
-    "12"
+    "46"
+   ]
+  },
+  {
+   "nazov": "Kanaš-Stráže",
+   "lat": 49.06586,
+   "lon": 21.23026,
+   "odchody": 13,
+   "linky": [
+    "14",
+    "45"
+   ]
+  },
+  {
+   "nazov": "Záborské",
+   "lat": 48.94243,
+   "lon": 21.2878,
+   "odchody": 13,
+   "linky": [
+    "14"
+   ]
+  },
+  {
+   "nazov": "Októbrová  *",
+   "lat": 48.9971,
+   "lon": 21.22286,
+   "odchody": 13,
+   "linky": [
+    "15"
    ]
   },
   {
@@ -3265,6 +2942,33 @@
    ]
   },
   {
+   "nazov": "Teriakovce",
+   "lat": 48.98993,
+   "lon": 21.31177,
+   "odchody": 12,
+   "linky": [
+    "22"
+   ]
+  },
+  {
+   "nazov": "Ostrovček  *",
+   "lat": 48.99367,
+   "lon": 21.23031,
+   "odchody": 12,
+   "linky": [
+    "15"
+   ]
+  },
+  {
+   "nazov": "Podhradík",
+   "lat": 49.00357,
+   "lon": 21.34877,
+   "odchody": 11,
+   "linky": [
+    "13"
+   ]
+  },
+  {
    "nazov": "Kpt. Nálepku  *",
    "lat": 48.99262,
    "lon": 21.24686,
@@ -3283,25 +2987,6 @@
    ]
   },
   {
-   "nazov": "Severná",
-   "lat": 49.02418,
-   "lon": 21.33678,
-   "odchody": 10,
-   "linky": [
-    "13"
-   ]
-  },
-  {
-   "nazov": "Dulova Ves",
-   "lat": 48.9521,
-   "lon": 21.30618,
-   "odchody": 10,
-   "linky": [
-    "11",
-    "44"
-   ]
-  },
-  {
    "nazov": "Pod nadjazdom  *",
    "lat": 49.01264,
    "lon": 21.26696,
@@ -3310,6 +2995,44 @@
     "33",
     "37",
     "N2"
+   ]
+  },
+  {
+   "nazov": "Zlatobanská  *",
+   "lat": 48.97025,
+   "lon": 21.27885,
+   "odchody": 9,
+   "linky": [
+    "11",
+    "44"
+   ]
+  },
+  {
+   "nazov": "Dulova Ves",
+   "lat": 48.9521,
+   "lon": 21.30618,
+   "odchody": 9,
+   "linky": [
+    "11",
+    "44"
+   ]
+  },
+  {
+   "nazov": "Severná",
+   "lat": 49.02418,
+   "lon": 21.33678,
+   "odchody": 9,
+   "linky": [
+    "13"
+   ]
+  },
+  {
+   "nazov": "Garrett",
+   "lat": 48.95605,
+   "lon": 21.26792,
+   "odchody": 8,
+   "linky": [
+    "14"
    ]
   },
   {
@@ -3340,12 +3063,30 @@
    ]
   },
   {
-   "nazov": "Garrett",
-   "lat": 48.95605,
-   "lon": 21.26792,
+   "nazov": "Malá stanica *",
+   "lat": 48.99502,
+   "lon": 21.23365,
    "odchody": 8,
    "linky": [
-    "14"
+    "12"
+   ]
+  },
+  {
+   "nazov": "Plzenská *",
+   "lat": 48.9912,
+   "lon": 21.2487,
+   "odchody": 7,
+   "linky": [
+    "36"
+   ]
+  },
+  {
+   "nazov": "Gymnázium sv. Moniky *",
+   "lat": 48.99515,
+   "lon": 21.23526,
+   "odchody": 7,
+   "linky": [
+    "12"
    ]
   },
   {
@@ -3385,89 +3126,12 @@
    ]
   },
   {
-   "nazov": "ZŠ Ľubotice",
-   "lat": 49.01773,
-   "lon": 21.27927,
-   "odchody": 5,
-   "linky": [
-    "13",
-    "A",
-    "H",
-    "J"
-   ]
-  },
-  {
    "nazov": "Tulčícka  *",
    "lat": 49.03397,
    "lon": 21.1944,
    "odchody": 4,
    "linky": [
     "23"
-   ]
-  },
-  {
-   "nazov": "Andreja Sládkoviča *",
-   "lat": 49.04438,
-   "lon": 21.2026,
-   "odchody": 4,
-   "linky": [
-    "14"
-   ]
-  },
-  {
-   "nazov": "ZŠ Veľký Šariš",
-   "lat": 49.04165,
-   "lon": 21.20084,
-   "odchody": 4,
-   "linky": [
-    "14"
-   ]
-  },
-  {
-   "nazov": "Prvá *",
-   "lat": 48.96411,
-   "lon": 21.28227,
-   "odchody": 3,
-   "linky": [
-    "V"
-   ]
-  },
-  {
-   "nazov": "Čergov *",
-   "lat": 48.95925,
-   "lon": 21.28333,
-   "odchody": 3,
-   "linky": [
-    "V"
-   ]
-  },
-  {
-   "nazov": "Jarná *",
-   "lat": 48.96008,
-   "lon": 21.28871,
-   "odchody": 3,
-   "linky": [
-    "V"
-   ]
-  },
-  {
-   "nazov": "Potočná",
-   "lat": 49.02795,
-   "lon": 21.27845,
-   "odchody": 3,
-   "linky": [
-    "H",
-    "J"
-   ]
-  },
-  {
-   "nazov": "Vodná",
-   "lat": 49.03138,
-   "lon": 21.27985,
-   "odchody": 3,
-   "linky": [
-    "H",
-    "J"
    ]
   },
   {
@@ -3498,24 +3162,6 @@
    ]
   },
   {
-   "nazov": "Priečne  *",
-   "lat": 48.98939,
-   "lon": 21.30258,
-   "odchody": 1,
-   "linky": [
-    "F"
-   ]
-  },
-  {
-   "nazov": "Soľnobanská  *",
-   "lat": 48.9821,
-   "lon": 21.27962,
-   "odchody": 1,
-   "linky": [
-    "F"
-   ]
-  },
-  {
    "nazov": "Hinrichs",
    "lat": 49.00929,
    "lon": 21.2679,
@@ -3523,16 +3169,7 @@
    "linky": [
     "37"
    ]
-  },
-  {
-   "nazov": "ZŠ Prostějovská",
-   "lat": 49.01551,
-   "lon": 21.22408,
-   "odchody": 0,
-   "linky": [
-    "P"
-   ]
   }
  ],
- "aktualizovane": "2026-12-21T11:23:09+00:00"
+ "aktualizovane": "2026-12-28T12:33:17+00:00"
 }
