@@ -2,16 +2,18 @@
 
 python scripts/youtube.py kontrola    – overí kľúč a kanál, vypíše zverejnené videá, nič nezverejní
 python scripts/youtube.py video <id>  – zverejní jedno schválené video (napr. skúšobné)
-python scripts/youtube.py dalsie      – zverejní najstaršie schválené video, ktoré už vyšlo na Facebooku aj Instagrame
+python scripts/youtube.py dalsie      – zverejní najstaršie schválené video, ktoré už vyšlo na Facebooku aj Instagrame (najviac jedno denne)
 Prostredie: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
 """
 from __future__ import annotations
 
+import datetime as dt
 import os
 import re
 import sys
 import time
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -110,16 +112,22 @@ def moze_ist(p: dict) -> bool:
     return p["schvalene"] is True and not p.get("yt") and not p.get("spoluautori")
 
 
+def dnes() -> str:
+    return dt.datetime.now(ZoneInfo("Europe/Bratislava")).date().isoformat()
+
+
 def vyber(vsetky: list[dict]) -> dict | None:
     if zaseknute := [p["id"] for p in vsetky if p.get("yt") == s.PREBIEHA]:
         raise s.Chyba(f"Nejasný stav po prerušenom behu, treba skontrolovať kanál: {', '.join(zaseknute)}")
+    if any(p.get("yt") and p.get("yt_datum") == dnes() for p in vsetky):
+        return None  # plánovaných behov je denne viac, lebo GitHub ich spúšťa s meškaním
     vysli = [p for p in vsetky if moze_ist(p) and all(p[k] and p[k] != s.PREBIEHA for k in ("fb", "ig"))]
     return min(vysli, key=lambda p: (p["datum"], p["id"]), default=None)
 
 
 def zverejni(h: dict, p: dict, priecinok: Path, ulozit) -> str:
     video = (priecinok / "video.mp4").read_bytes()
-    udaje(p)  # nevyhovujúci názov zastaví skôr, než sa niečo zapíše
+    p["yt_nazov"] = nazov(p)  # web a appka ukazujú rovnaký názov; nevyhovujúci zastaví beh skôr, než sa niečo zapíše
     p["yt"] = s.PREBIEHA
     ulozit(p, "yt prebieha")  # keď toto zlyhá, nič sa nezverejní
     try:
@@ -129,6 +137,7 @@ def zverejni(h: dict, p: dict, priecinok: Path, ulozit) -> str:
         ulozit(p, "yt odmietnuté")
         raise
     p["yt"] = posli("PUT", adresa, headers={**h, "Content-Type": "video/mp4"}, data=video).json()["id"]
+    p["yt_datum"] = dnes()
     ulozit(p, "yt zverejnené")
     print(f"{p['id']}: https://www.youtube.com/shorts/{p['yt']}")
     pockaj(h, p["yt"])
@@ -148,7 +157,7 @@ def main() -> int:
         vsetky = s.nacitaj(WEB)
         if rezim == "kontrola":
             k = over_kanal(prihlas())
-            print(f"Kanál: {k['snippet']['title']} https://www.youtube.com/channel/{k['id']} | videí: {k['statistics'].get('videoCount')}")
+            print(f"Kanál: {k['snippet']['title']} https://www.youtube.com/channel/{k['id']} {k['snippet'].get('customUrl')} | videí: {k['statistics'].get('videoCount')}")
             for p in vsetky:
                 if p.get("yt"):
                     print(f"{p['id']}: {p['yt']}")

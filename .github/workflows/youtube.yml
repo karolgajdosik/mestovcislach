@@ -1,7 +1,12 @@
 name: YouTube
 
-# Videá Mesta v číslach na YouTube (socialne/README.md). Zatiaľ len ručne; po skúšobnom videu pribudne denné spúšťanie.
+# Videá Mesta v číslach na YouTube (socialne/README.md). Každý deň po videu na Facebooku a Instagrame (15:23) najviac jedno.
+# GitHub spúšťa plánované behy aj o hodiny neskôr alebo ich vynechá, preto sú tri; ďalšie v ten istý deň už nič nezverejní.
 on:
+  schedule:  # časy sú v UTC
+    - cron: "41 15 * * *"
+    - cron: "41 17 * * *"
+    - cron: "41 19 * * *"
   workflow_dispatch:
     inputs:
       rezim:
@@ -38,7 +43,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          REZIM: ${{ inputs.rezim }}
+          REZIM: ${{ inputs.rezim || 'dalsie' }}
           VIDEO: ${{ inputs.id }}
         run: |
           git config user.name "mestovcislach-bot"

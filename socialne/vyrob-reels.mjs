@@ -69,7 +69,7 @@ await Promise.all(chcem.map(async (kluc, poradie) => { await volno(); try {
   const [kod] = await once(ff, 'close');
   fs.rmSync(wav);
   if (kod) throw new Error(`${kluc}: ffmpeg skončil s kódom ${kod}`);
-  fs.writeFileSync(subor, JSON.stringify({ id, datum: stary?.datum ?? null, schvalene: stary?.schvalene ?? false, nahlad_ms: Math.round(info.nahlad * 1000), text: popis.text, tagy: stary?.schvalene ? stary.tagy : popis.tagy, ...(stary?.fb_odkaz && { fb_odkaz: true }), fb: null, ig: null }, null, 2) + '\n');
+  fs.writeFileSync(subor, JSON.stringify({ id, datum: stary?.datum ?? null, schvalene: stary?.schvalene ?? false, nahlad_ms: Math.round(info.nahlad * 1000), text: popis.text, tagy: stary?.schvalene ? stary.tagy : popis.tagy, ...(stary?.tema && { tema: stary.tema }), ...(stary?.yt_nazov && { yt_nazov: stary.yt_nazov }), ...(stary?.fb_odkaz && { fb_odkaz: true }), fb: null, ig: null }, null, 2) + '\n');
   await p.close();
   console.log(kluc, 'hotovo');
   } finally { dalsi(); }

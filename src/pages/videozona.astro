@@ -7,6 +7,7 @@ import PozriObec from '../components/PozriObec.astro';
 import { kraje, odkaz, pamiatkyPreletu } from '../lib/obce';
 import { pamiatkyMesta } from '../lib/video-data';
 import { MESTA } from '../mesta';
+import { KANAL, VIDEA } from '../lib/videa';
 import '../styles/stranka.css';
 import '../styles/studio3d.css';
 
@@ -80,6 +81,23 @@ const mesta = MESTA.filter((m) => m.aktivne).sort((a, b) => a.nazov.localeCompar
     <p class="vz-dm-stav pozn" id="vz-dm-stav" aria-live="polite"></p>
     <div id="vz-dm-model"></div>
   </section>
+
+  {VIDEA.length > 0 && (
+    <section class="vz-tipy" aria-labelledby="vz-yt-h">
+      <h2 id="vz-yt-h">Slovensko v krátkych videách</h2>
+      <ul class="vz-mriezka vz-yt">
+        {VIDEA.map((v) => (
+          <li>
+            <a class="vz-karta" href={`https://www.youtube.com/shorts/${v.id}`} rel="noopener" target="_blank">
+              <img src={v.obal} alt="" loading="lazy" decoding="async" width="480" height="853" />
+              <span class="vz-k-text"><b>{v.nazov}</b><small>{v.tema} · na YouTube</small></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="zdroj">Nové videá pribúdajú na <a href={KANAL} rel="me noopener" target="_blank">našom kanáli na YouTube</a>.</p>
+    </section>
+  )}
 
   {tipy.length > 0 && (
     <section class="vz-tipy" aria-labelledby="vz-tipy-h">
@@ -295,6 +313,8 @@ const mesta = MESTA.filter((m) => m.aktivne).sort((a, b) => a.nazov.localeCompar
   .vz-karta { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--card); color: var(--text); text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; }
   .vz-karta:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12); }
   .vz-karta img { width: 100%; height: 150px; object-fit: cover; background: #2a3142; }
+  .vz-yt { grid-template-columns: repeat(auto-fill, minmax(170px, 210px)); }
+  .vz-yt img { height: auto; aspect-ratio: 9 / 16; }
   .vz-k-text { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px 12px; }
   .vz-k-text small { color: var(--muted, #667); font-size: 0.8rem; }
   .vz-k-pam { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
