@@ -1,2 +1,46 @@
-suborov 39 | so stlpcom pohlavie 0 | chyby 0
+obce v indexe: 2887 | mestské časti vo videozóne: 39
+/ 200 pageerror 0 console 0 csp 0 img 0 
+/bratislava/ 200 pageerror 0 console 0 csp 0 img 0 
+/kosice/ 200 pageerror 0 console 0 csp 0 img 0 
+/presov/ 200 pageerror 0 console 0 csp 0 img 0 
+/zilina/ 200 pageerror 0 console 0 csp 0 img 0 
+/banska-bystrica/ 200 pageerror 0 console 0 csp 0 img 0 
+/nitra/ 200 pageerror 0 console 0 csp 0 img 0 
+/trnava/ 200 pageerror 0 console 0 csp 0 img 0 
+/trencin/ 200 pageerror 0 console 0 csp 0 img 0 
+/zilinsky-kraj/liptovsky-mikulas/ziar/ 200 pageerror 0 console 0 csp 0 img 0 
+/presovsky-kraj/snina/dlhe-nad-cirochou/ 200 pageerror 0 console 0 csp 0 img 0 
+/trenciansky-kraj/puchov/lednica/ 200 pageerror 0 console 0 csp 0 img 0 
+/banskobystricky-kraj/detva/dubravy/ 200 pageerror 0 console 0 csp 0 img 0 
+/zilinsky-kraj/bytca/bytca/ 200 pageerror 0 console 0 csp 0 img 0 
+/nitriansky-kraj/levice/plave-vozokany/ 200 pageerror 0 console 0 csp 0 img 0 
+/banskobystricky-kraj/rimavska-sobota/gemerske-dechtare/ 200 pageerror 0 console 0 csp 0 img 0 
+/trnavsky-kraj/senica/kuty/ 200 pageerror 0 console 0 csp 0 img 0 
+/banskobystricky-kraj/krupina/trpin/ 200 pageerror 0 console 0 csp 0 img 0 
+/zilinsky-kraj/kysucke-nove-mesto/lopusne-pazite/ 200 pageerror 0 console 0 csp 0 img 0 
+/bratislava/mestske-casti/raca/ 200 pageerror 0 console 0 csp 0 img 0 
+/kosice/mestske-casti/zapad/ 200 pageerror 0 console 0 csp 0 img 0 
+/bratislava/mestske-casti/lamac/ 200 pageerror 0 console 0 csp 0 img 0 
+/videozona/ 200 pageerror 0 console 0 csp 0 img 0 
+/mapa-obci/ 200 pageerror 0 console 0 csp 0 img 0 
+/rebricky/ 200 pageerror 0 console 0 csp 0 img 0 
+/stav-dat/ 200 pageerror 0 console 0 csp 0 img 0 
+VIDEOZONA {
+ "navrh": "Bojnice\nmesto · okres Prievidza\n🏛 5 pamiatok",
+ "nadpis": "Bojnice všetky čísla →",
+ "video_tlacidlo": true,
+ "video_stav": "Video sa skladá v prehliadači z údajov tejto stránky (28 s), s hudbou vytvorenou tiež v prehliadači. Môžete ho stiahnuť ",
+ "video_canvas": "1280x720",
+ "prelet_tlacidlo": true,
+ "prelet_okno": true,
+ "prelet_titulok": "Bojnický zámokBojnický zámok (iné názvy: Bojnický hrad, Bojnice; je romantický zámok s čiastočne ponechaným pôvodne goti",
+ "prelet_canvas": 1,
+ "datove_mesto": "Prehliadka: mestovcislach.sk",
+ "datove_mesto_canvas": 1,
+ "pageerror": [],
+ "console": [],
+ "csp": []
+}
+RYCHLOST {"/": [{"ttfb": 85, "dcl": 384, "load": 402, "kb": 173, "wall_s": 0.4}, {"ttfb": 113, "dcl": 210, "load": 226, "kb": 24, "wall_s": 0.23}, {"ttfb": 44, "dcl": 186, "load": 205, "kb": 173, "wall_s": 0.21}], "/zilinsky-kraj/liptovsky-mikulas/ziar/": [{"ttfb": 74, "dcl": 243, "load": 247, "kb": 154, "wall_s": 0.25}, {"ttfb": 57, "dcl": 115, "load": 119, "kb": 123, "wall_s": 0.12}, {"ttfb": 75, "dcl": 142, "load": 146, "kb": 123, "wall_s": 0.15}]}
+ODKAZY overené: 391 nefunkčné: 0
 HOTOVO
