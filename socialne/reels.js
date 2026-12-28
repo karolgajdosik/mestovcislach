@@ -8,6 +8,8 @@ const text=(id,v)=>{const e=document.getElementById(id);if(e.textContent!==v)e.t
 function podklad(D,oy){const c=document.createElement('canvas');c.width=1080;c.height=1920;const g=c.getContext('2d');g.lineJoin='round';
   D.kraje.forEach(k=>k.r.forEach(r=>{g.beginPath();r.forEach(([x,y])=>g.lineTo(24+mx(x)*1.045,oy+my(y)*1.045));g.closePath();g.fillStyle='#0c1420';g.fill();g.strokeStyle='#2a3c58';g.lineWidth=1.5;g.stroke()}));return c}
 const poloha=(o,oy)=>[24+mx(o.p[1])*1.045,oy+my(o.p[0])*1.045];
+// Číslo sa nikdy nedopočítava od nuly: Facebook si náhľad videa vyberie sám a medzistav by vyzeral ako hotové nesprávne číslo. Namiesto toho sa pri príchode rozžiari.
+const zableskni=(id,t)=>{const p=Math.sin(Math.PI*os(t,1.1,2.9)),e=document.getElementById(id);e.style.filter=p>.01?`brightness(${1+.6*p}) drop-shadow(0 0 ${46*p}px var(--akc))`:'none';e.style.transformOrigin='0 50%';e.style.scale=1+.06*p};
 const ziar=(g,s,x,y,r,a)=>{g.globalAlpha=a;g.drawImage(s,x-r,y-r,2*r,2*r)};
 
 window.REELS={
@@ -57,7 +59,7 @@ window.SABLONY={
   const n=o.riadky.length,max=Math.max(...o.riadky.map(r=>r[2])),kedy=i=>1.7+(n-1-i)*1.25,kon=kedy(0)+2.4;
   return{dlzka:kon+3.4,nahlad:kon-.3,zdroj:o.zdroj,pozadie:o.pozadie??'a',
    html:hlava(o)+o.riadky.map((r,i)=>`<div id="r${i}" class="rr" style="top:${652+i*156}px"><div id="v${i}" class="rv"></div><em>${o.bezPoradia?'':i+1}</em><div><strong>${r[0]}</strong><small>${r[1]}</small></div><b id="h${i}"></b></div>`).join(''),
-   kresli(g,t){o.riadky.forEach((r,i)=>{const k=kedy(i),v=os(t,k,k+.4),h=os(t,k+.1,k+1);ukaz('r'+i,v);document.getElementById('v'+i).style.width=`${h*(12+88*r[2]/max)}%`;text('h'+i,hodnota(r[2]*h,o))});strih(t,kon)}}},
+   kresli(g,t){o.riadky.forEach((r,i)=>{const k=kedy(i),v=os(t,k,k+.4),h=os(t,k+.1,k+1);ukaz('r'+i,v);document.getElementById('v'+i).style.width=`${h*(12+88*r[2]/max)}%`;text('h'+i,hodnota(r[2],o))});strih(t,kon)}}},
  // Číslo nad 3D scénou: zhasnutá scéna sa zľava doprava rozsvieti a kamera sa pomaly blíži. scena = [zhasnutá, rozsvietená, (záverečná)]
  // cislo = konečná hodnota, alebo rada {popisy, hodnoty} = počítadlo v čase; viac = [{nazov, v, farba}] vypíše pod popisom roka viac hodnôt; vy = výška vety; body = [[text, x, y, farba, [x, y] bodu pre vodiacu čiaru]] sú popisy, ktoré sa ukážu, keď k nim dôjde svetlo
  scena:o=>{
@@ -72,13 +74,13 @@ window.SABLONY={
     z=g.createLinearGradient(0,1200,0,1920);z.addColorStop(0,'#03050900');z.addColorStop(.25,'#030509c0');g.fillStyle=z;g.fillRect(0,1200,1080,720);
     body.forEach(([,bx,by],i)=>{const e=document.getElementById('b'+i),X=x+bx*m,v=(o.naraz?os(t,1.8+i*.35,2.2+i*.35):os(t,1.4+(k-1.4)*Math.max(.12,bx/1080)-.1,1.4+(k-1.4)*Math.max(.12,bx/1080)+.4))*(1-z3);e.style.left=X+'px';e.style.top=y+by*m+'px';e.style.opacity=v;e.style.scale=.8+.2*v;const K=body[i][4];if(K&&v){g.globalAlpha=v*.8;g.strokeStyle=body[i][3]??'#fff';g.lineWidth=3;g.beginPath();g.moveTo(x+K[0]*m,y+K[1]*m);g.lineTo(X,y+by*m);g.stroke();g.globalAlpha=1}});
     if(o.rada){const n=o.rada.popisy.length-1,j=Math.round(q*n);text('r',o.rada.hodnoty?hodnota(o.rada.hodnoty[j],o).replace(/\u00a0/g,'\u2009'):o.rada.popisy[j]);if(o.viac)o.viac.forEach((x,i)=>text('q'+i,fmt(x.v[j])))}
-    else if(o.cislo!=null)text('r',hodnota(o.cislo*q,o).replace(/\u00a0/g,'\u2009'));
+    else if(o.cislo!=null){text('r',hodnota(o.cislo,o).replace(/\u00a0/g,'\u2009'));zableskni('r',t)}
     ukaz('r',os(t,1.1,1.5)*(1-z3));ukaz('p',os(t,o.viac?1.3:2,o.viac?1.7:2.6)*(1-z3));strih(t,kon)}}},
  // Jedno veľké číslo, voliteľne sto bodiek ako percentá
  cislo:o=>{
   return{dlzka:12,nahlad:7.5,zdroj:o.zdroj,pozadie:o.pozadie??'c0',
    html:hlava(o)+`<div id="r" class="d" style="left:0;width:1080px;text-align:center;top:${o.podiel==null?800:730}px;font-size:${o.velkost??300}px;${h3d(TIEN[+(o.pozadie??'c0')[1]],36)}"></div><h2 id="p" style="top:${o.podiel==null?Math.round(870+(o.velkost??300)*.9):1275}px;font-size:50px;text-align:center">${pevne(o.veta)}</h2>`,
-   kresli(g,t){const v=os(t,1.4,4.2);text('r',hodnota(o.cislo*v,o));ukaz('r',os(t,1.1,1.5));ukaz('p',os(t,4.4,5));strih(t,8.2);
+   kresli(g,t){const v=os(t,1.4,4.2);text('r',hodnota(o.cislo,o));ukaz('r',os(t,1.1,1.5));ukaz('p',os(t,4.4,5));strih(t,8.2);
     if(o.podiel!=null)for(let i=0;i<100;i++){const a=os(t,1.1+i*.004,1.5+i*.004),x=150+(i%25)*32.5,y=1075+(i/25|0)*46;g.globalAlpha=a*(i<Math.round(o.podiel*v)?1:.25);g.fillStyle='#fff';g.beginPath();g.arc(x,y,11,0,7);g.fill()}}}},
  // Čiara rastúca v čase, jeden alebo dva rady
  graf:o=>{
@@ -103,15 +105,15 @@ window.SABLONY={
    html:`<h1 id="n" style="font-size:${o.velkostNadpisu??88}px">${pevne(o.nadpis)}</h1><h2 id="z" style="top:380px;font-size:60px">${pevne(o.vysvetlenie)}</h2>`+o.moznosti.map((m,i)=>`<div id="o${i}" class="k o" style="top:${815+i*180}px"><em>${'ABC'[i]}</em>${m}</div>`).join('')+`<div id="r" style="left:72px;top:690px;width:936px;height:26px;border-radius:13px;background:#ffffff2b;overflow:hidden"><i id="cas" style="display:block;height:100%;border-radius:13px;background:var(--akc)"></i></div>`,
    kresli(g,t){o.moznosti.forEach((m,i)=>{const e=document.getElementById('o'+i),k=os(t,6.4,6.8),dobra=i===o.spravna;ukaz('o'+i,os(t,.7+i*.25,1.1+i*.25)*(dobra?1:1-.72*k));e.style.background=dobra&&t>6.4?'var(--akc)':'';e.style.color=dobra&&t>6.4?'#06101c':'';e.firstChild.style.color=dobra&&t>6.4?'#06101c':'';e.style.scale=dobra?1+.05*Math.sin(Math.PI*os(t,6.4,7)):1});
     document.getElementById('cas').style.width=`${100*(1-Math.max(0,Math.min(1,(t-2)/4.4)))}%`;ukaz('r',os(t,1.6,2)*(1-os(t,6.3,6.6)));ukaz('n',os(t,0,.5)*(1-os(t,6.6,7)));ukaz('z',os(t,7,7.6))}}),
- // Mapa Slovenska, body sa rozsvecujú od západu na východ a počítadlo ráta
+ // Mapa Slovenska, body sa rozsvecujú od západu na východ
  mapa:(o,D)=>{
   const OY=790,map=podklad(D,OY),sv=bod(o.farba??'80,225,255'),body=o.body.map(b=>({b:poloha({p:b},OY),v:b[2]??1})).sort((a,b)=>a.b[0]-b.b[0]),n=body.length;
   return{dlzka:12,nahlad:7.8,zdroj:o.zdroj,pozadie:'b',
    html:hlava(o)+`<div id="r" style="left:66px;top:610px;font:700 150px JB;letter-spacing:-9px;color:var(--akc);white-space:nowrap"></div><div id="p" style="left:72px;top:1322px;width:936px;font-size:40px;line-height:1.15;font-weight:700">${pevne(o.veta)}</div>`,
-   kresli(g,t){const q=os(t,1.4,6.4),x0=-20+1110*q;g.drawImage(map,0,0);g.globalCompositeOperation='lighter';let a=0;
-    for(const c of body){const v=Math.max(0,Math.min(1,(x0-c.b[0])/70));if(v>0){a++;ziar(g,sv,...c.b,(o.bod??11)*(1+1.2*(v<1?1-v:0)),(.35+.5*c.v)*v)}}
+   kresli(g,t){const q=os(t,1.4,6.4),x0=-20+1110*q;g.drawImage(map,0,0);g.globalCompositeOperation='lighter';
+    for(const c of body){const v=Math.max(0,Math.min(1,(x0-c.b[0])/70));if(v>0)ziar(g,sv,...c.b,(o.bod??11)*(1+1.2*(v<1?1-v:0)),(.35+.5*c.v)*v)}
     if(q>0&&q<1){g.globalAlpha=.5;const z=g.createLinearGradient(x0-90,0,x0,0);z.addColorStop(0,'#0000');z.addColorStop(1,`rgba(${o.farba??'80,225,255'},.4)`);g.fillStyle=z;g.fillRect(x0-90,OY-20,90,560)}
-    text('r',fmt(q===1?o.cislo??n:Math.round((o.cislo??n)*a/n)));ukaz('r',os(t,1,1.4));ukaz('p',os(t,1.3,1.8));strih(t,8.4)}}},
+    text('r',fmt(o.cislo??n));zableskni('r',t);ukaz('r',os(t,1,1.4));ukaz('p',os(t,1.3,1.8));strih(t,8.4)}}},
 };
 let R,PL;
 window.priprav=async(kluc,D)=>{await Promise.all(['700 20px SG','500 20px SG','700 20px JB','500 20px JB'].map(f=>document.fonts.load(f,'ľščťžý0')));
