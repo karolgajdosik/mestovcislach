@@ -21,6 +21,8 @@ from scipy.signal import resample_poly
 TU = Path(__file__).resolve().parent
 CACHE = Path.home() / ".cache"
 GITHUB = "https://github.com/k2-fsa/sherpa-onnx/releases/download"
+MIX = ("[1]highpass=f=70,aresample=48000,aformat=channel_layouts=stereo,asplit[a][k];[2]volume=0.75[h];"
+       "[h][k]sidechaincompress=threshold=0.015:ratio=6:attack=60:release=500[d];[a][d]amix=2:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000[o]")
 MUZ, SR, MEDZERA, PRIZNANIE = 6, 44100, 0.2, "Hlas: umelá inteligencia."
 
 
@@ -75,6 +77,13 @@ def povedz(hlas, sluch, vyslovnost: str, cakam: str) -> np.ndarray:
     return naj[2] * (.09 / np.sqrt((naj[2][np.abs(naj[2]) > .01] ** 2).mean()))
 
 
+def hudba(kam, dlzka: float) -> None:
+    """Schválený hudobný podklad z vyrob-reels.mjs v danej dĺžke."""
+    js = ("const fs=require('fs'),s=fs.readFileSync(process.argv[1],'utf8'),f=s.slice(s.indexOf('function hudba'),s.indexOf('// Naraz sa'));"
+          "fs.writeFileSync(process.argv[2],new Function(f+';return hudba')()(+process.argv[3],0))")
+    subprocess.run(["node", "-e", js, str(TU / "vyrob-reels.mjs"), str(kam), str(dlzka)], check=True)
+
+
 def ozvuc(hlas, sluch, dir: Path, vety: list) -> None:
     udaje = json.loads((dir / "reel.json").read_text(encoding="utf-8"))
     if udaje["fb"] or udaje["ig"] or udaje.get("spoluautori"):
@@ -95,12 +104,8 @@ def ozvuc(hlas, sluch, dir: Path, vety: list) -> None:
     with tempfile.TemporaryDirectory() as tmp:
         rec, hud, von = f"{tmp}/rec.wav", f"{tmp}/hudba.wav", f"{tmp}/video.mp4"
         sf.write(rec, stopa, SR)
-        js = ("const fs=require('fs'),s=fs.readFileSync(process.argv[1],'utf8'),f=s.slice(s.indexOf('function hudba'),s.indexOf('// Naraz sa'));"
-              "fs.writeFileSync(process.argv[2],new Function(f+';return hudba')()(+process.argv[3],0))")
-        subprocess.run(["node", "-e", js, str(TU / "vyrob-reels.mjs"), hud, str(dlzka)], check=True)
-        mix = ("[1]highpass=f=70,aresample=48000,aformat=channel_layouts=stereo,asplit[a][k];[2]volume=0.75[h];"
-               "[h][k]sidechaincompress=threshold=0.015:ratio=6:attack=60:release=500[d];[a][d]amix=2:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000[o]")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", rec, "-i", hud, "-filter_complex", mix, "-map", "0:v:0", "-map", "[o]",
+        hudba(hud, dlzka)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", rec, "-i", hud, "-filter_complex", MIX, "-map", "0:v:0", "-map", "[o]",
                         "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-t", str(dlzka), "-movflags", "+faststart", von], check=True)
         x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", von, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
         print("   celé s hudbou:", prepis(sluch, x, 16000))
