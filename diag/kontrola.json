@@ -245,7 +245,7 @@
   "prelet_okno": true,
   "prelet_titulok": "Bojnický zámokBojnický zámok (iné názvy: Bojnický hrad, Bojnice; je romantický zámok s čiastočne ponechaným pôvodne goti",
   "prelet_canvas": 1,
-  "datove_mesto": "Prehliadka: mestovcislach.sk",
+  "datove_mesto": "Hotovo. Pokračovať môžete 3D preletom nad skutočnou obcou vyššie.",
   "datove_mesto_canvas": 1,
   "pageerror": [],
   "console": [],
@@ -254,48 +254,48 @@
  "rychlost": {
   "/": [
    {
-    "ttfb": 85,
-    "dcl": 384,
-    "load": 402,
+    "ttfb": 71,
+    "dcl": 265,
+    "load": 279,
     "kb": 173,
-    "wall_s": 0.4
+    "wall_s": 0.28
    },
    {
-    "ttfb": 113,
-    "dcl": 210,
-    "load": 226,
+    "ttfb": 104,
+    "dcl": 181,
+    "load": 194,
     "kb": 24,
-    "wall_s": 0.23
+    "wall_s": 0.2
    },
    {
-    "ttfb": 44,
-    "dcl": 186,
-    "load": 205,
+    "ttfb": 49,
+    "dcl": 155,
+    "load": 168,
     "kb": 173,
-    "wall_s": 0.21
+    "wall_s": 0.17
    }
   ],
   "/zilinsky-kraj/liptovsky-mikulas/ziar/": [
    {
-    "ttfb": 74,
-    "dcl": 243,
-    "load": 247,
+    "ttfb": 64,
+    "dcl": 216,
+    "load": 220,
     "kb": 154,
-    "wall_s": 0.25
+    "wall_s": 0.22
    },
    {
-    "ttfb": 57,
-    "dcl": 115,
-    "load": 119,
+    "ttfb": 37,
+    "dcl": 99,
+    "load": 102,
+    "kb": 123,
+    "wall_s": 0.1
+   },
+   {
+    "ttfb": 53,
+    "dcl": 109,
+    "load": 113,
     "kb": 123,
     "wall_s": 0.12
-   },
-   {
-    "ttfb": 75,
-    "dcl": 142,
-    "load": 146,
-    "kb": 123,
-    "wall_s": 0.15
    }
   ]
  },
