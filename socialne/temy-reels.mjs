@@ -63,9 +63,11 @@ export const REELS = {
   },
   'mesto/kam-ide-vlak': (D) => {
     const t = D.obce.filter((o) => o.vlak && o.p), podiel = Math.round((100 * t.length) / D.obce.length);
+    const den = '9. 12. 2026'; // schválený text; zastávky v tých istých 518 obciach má aj poriadok od 13. 12. 2026 (overené 28. 12.)
     return {
-      obraz: { typ: 'scena', scena: ['r-vlak-0', 'r-vlak-1'], nadpis: 'Do ktorých obcí ide vlak?', cislo: t.length, veta: `obcí má zastávku vlaku, teda ${podiel} % obcí`, zaver: 'Zastaví vlak aj v tvojej obci? Pozri si počet spojov.', zdroj: `Zdroj: ŽSR, grafikon k ${D.denVlaky}` },
-      text: `Osobný vlak zastavuje v ${cis(t.length)} slovenských obciach, to je ${podiel} % zo všetkých. Na mape vidno, kadiaľ vedú trate.\n\nZastaví aj v tej tvojej?\n\nZdroj: ŽSR, grafikon vlakovej dopravy k ${D.denVlaky}, výpočet Mesto v číslach`,
+      kontrola: t.length === 518,
+      obraz: { typ: 'film', film: { dir: `${process.env.VLAK ?? '/tmp/vlak'}/fr`, n: 360 }, nadpis: 'Do ktorých obcí ide vlak?', cislo: t.length, veta: `obcí má zastávku vlaku, teda ${podiel} % obcí`, zaver: 'Zastaví vlak aj v tvojej obci? Pozri si počet spojov.', zdroj: `Zdroj: ŽSR, grafikon k ${den}<br>Trate: © OpenStreetMap. Terén: Copernicus` },
+      text: `Osobný vlak zastavuje v ${cis(t.length)} slovenských obciach, to je ${podiel} % zo všetkých. Na mape vidno, kadiaľ vedú trate.\n\nZastaví aj v tej tvojej?\n\nZdroj: ŽSR, grafikon vlakovej dopravy k ${den}, výpočet Mesto v číslach`,
       tagy: '#slovensko #mestovcislach #vlak #zeleznica',
     };
   },

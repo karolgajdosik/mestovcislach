@@ -76,6 +76,13 @@ window.SABLONY={
     if(o.rada){const n=o.rada.popisy.length-1,j=Math.round(q*n);text('r',o.rada.hodnoty?hodnota(o.rada.hodnoty[j],o).replace(/\u00a0/g,'\u2009'):o.rada.popisy[j]);if(o.viac)o.viac.forEach((x,i)=>text('q'+i,fmt(x.v[j])))}
     else if(o.cislo!=null){text('r',hodnota(o.cislo,o).replace(/\u00a0/g,'\u2009'));zableskni('r',t)}
     ukaz('r',os(t,1.1,1.5)*(1-z3));ukaz('p',os(t,o.viac?1.3:2,o.viac?1.7:2.6)*(1-z3));strih(t,kon)}}},
+ // Text nad hotovým filmom z 3D scény: film = {dir, n}, snímky NNN.jpg po 30 za sekundu (nie sú v repozitári, vyrobí ich skript v grafika/sceny)
+ film:o=>{const kon=o.kon??8.6;let im;
+  return{dlzka:o.film.n/30,nahlad:o.nahlad??2.6,zdroj:o.zdroj,pozadie:'g',cakaj:async t=>{im=new Image;im.src=`file://${o.film.dir}/${String(Math.min(o.film.n-1,Math.round((t??0)*30))).padStart(3,'0')}.jpg`;await im.decode()},
+   html:'<style>.zd{line-height:1.25}#web{bottom:440px}</style>'+hlava(o)+`<div id="r" style="left:66px;top:${o.cy??590}px;font:700 ${o.velkost??170}px/1 JB;letter-spacing:-.06em;color:var(--akc);white-space:nowrap;text-shadow:0 0 40px #030509,0 0 14px #030509"></div><div id="p" style="left:72px;top:${o.vy??1290}px;width:936px;font-size:46px;line-height:1.18;font-weight:700;text-shadow:0 0 20px #030509,0 0 20px #030509">${pevne(o.veta)}</div>`,
+   kresli(g,t){g.drawImage(im,0,0,1080,1920);let z=g.createLinearGradient(0,0,0,900);z.addColorStop(0,'#030509d0');z.addColorStop(.55,'#03050990');z.addColorStop(1,'#03050900');g.fillStyle=z;g.fillRect(0,0,1080,900);
+    z=g.createLinearGradient(0,1180,0,1920);z.addColorStop(0,'#03050900');z.addColorStop(.3,'#030509b8');z.addColorStop(1,'#030509e0');g.fillStyle=z;g.fillRect(0,1180,1080,740);
+    text('r',hodnota(o.cislo,o));zableskni('r',t);ukaz('r',1-os(t,kon-.35,kon));ukaz('p',os(t,.5,1)*(1-os(t,kon-.35,kon)));strih(t,kon);ukaz('n',1-os(t,kon-.35,kon))}}},
  // Jedno veľké číslo, voliteľne sto bodiek ako percentá
  cislo:o=>{
   return{dlzka:12,nahlad:7.5,zdroj:o.zdroj,pozadie:o.pozadie??'c0',
@@ -120,6 +127,6 @@ window.priprav=async(kluc,D)=>{await Promise.all(['700 20px SG','500 20px SG','7
   R=D.obraz?window.SABLONY[D.obraz.typ](D.obraz,D):window.REELS[kluc](D);await R.cakaj?.();const web=kluc.split('/')[0],Z=ZNACKY[web];
   document.body.innerHTML=`<div class="s ${R.pozadie} pr ${web}">${R.html}${window.znacka(Z)}<div class="zd">${R.zdroj}</div><div class="sip" id="web">${Z.web}</div></div>`;PL=platno(1920);
   return{dlzka:R.dlzka,nahlad:R.nahlad}};
-window.snimka=t=>{PL.globalAlpha=1;PL.globalCompositeOperation='source-over';PL.clearRect(0,0,1080,1920);R.kresli(PL,t);
+window.snimka=async t=>{if(R.cakaj)await R.cakaj(t);PL.globalAlpha=1;PL.globalCompositeOperation='source-over';PL.clearRect(0,0,1080,1920);R.kresli(PL,t);
   const e=document.getElementById('web'),k=os(t,R.dlzka-3.2,R.dlzka-2.6);e.style.scale=1+.12*k;e.style.transformOrigin='left center'; // na konci sa adresa webu zvýrazní
   return[...document.querySelectorAll('.s>*:not(canvas)')].filter(e=>getComputedStyle(e).opacity>.5).map(e=>e.getBoundingClientRect()).filter(r=>r.left<0||r.right>1082||r.bottom>1610).length};
