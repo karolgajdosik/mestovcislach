@@ -36,6 +36,13 @@ pre jednu zo šablón `rebricek`, `cislo`, `graf`, `kviz` alebo `mapa`. Hudbu po
 Spoločné video s iným profilom má v `reel.json` pole `spoluautori` (ako pri príspevkoch), `presny_text: true` pošle text presne tak, ako ho partner schválil (bez vety s webom a značiek).
 Video v inom pomere než 9 : 16 potrebuje pre Facebook aj `video-fb.mp4` (1080 × 1920), Instagram dostane pôvodné.
 
+## YouTube
+
+Videá Mesta v číslach vie na kanál „Mesto v číslach“ nahrať `scripts/youtube.py` (workflow `youtube.yml`, zatiaľ len ručne: `kontrola`, `video` s id alebo `dalsie`).
+Berie len schválené videá; `dalsie` vyberie najstaršie, ktoré už vyšlo na Facebooku aj Instagrame. Spoločné videá (`spoluautori`) nejdú, partner ich schválil len pre Instagram.
+Názov je prvá veta textu, iný sa dá zadať poľom `yt_nazov` (najviac 100 znakov). Stav je v poli `yt` rovnako ako `fb` a `ig`; keď YouTube nahratie odmietne hneď na začiatku, vráti sa `null`.
+Úvodný obrázok `obal.jpg` vyžaduje kanál overený telefónom. Secrets: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`. Robot pred každým nahratím overí, že kľúč patrí správnemu kanálu.
+
 ## Ankety a odkazy
 
 Príspevok môže mať pole `anketa` (`otazka` a 2 až 4 `moznosti` do 25 znakov); pridá sa len na Instagrame. Keď ju Meta odmietne, príspevok vyjde bez nej.
