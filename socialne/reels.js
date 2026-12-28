@@ -80,7 +80,7 @@ window.SABLONY={
  film:o=>{const kon=o.kon??8.6;let im;
   return{dlzka:o.film.n/30,nahlad:o.nahlad??2.6,zdroj:o.zdroj,pozadie:'g',cakaj:async t=>{im=new Image;im.src=`file://${o.film.dir}/${String(Math.min(o.film.n-1,Math.round((t??0)*30))).padStart(3,'0')}.jpg`;await im.decode()},
    html:'<style>.zd{line-height:1.25}#web{bottom:440px}</style>'+hlava(o)+`<div id="r" style="left:66px;top:${o.cy??590}px;font:700 ${o.velkost??170}px/1 JB;letter-spacing:-.06em;color:var(--akc);white-space:nowrap;text-shadow:0 0 40px #030509,0 0 14px #030509"></div><div id="p" style="left:72px;top:${o.vy??1290}px;width:936px;font-size:46px;line-height:1.18;font-weight:700;text-shadow:0 0 20px #030509,0 0 20px #030509">${pevne(o.veta)}</div>`,
-   kresli(g,t){g.drawImage(im,0,0,1080,1920);let z=g.createLinearGradient(0,0,0,900);z.addColorStop(0,'#030509d0');z.addColorStop(.55,'#03050990');z.addColorStop(1,'#03050900');g.fillStyle=z;g.fillRect(0,0,1080,900);
+   kresli(g,t){g.drawImage(im,0,0,1080,1920);let z=g.createLinearGradient(0,0,0,900);z.addColorStop(0,'#030509'+(o.tien??'d0'));z.addColorStop(.55,'#030509'+(o.tien??'90'));z.addColorStop(1,'#03050900');g.fillStyle=z;g.fillRect(0,0,1080,900);
     z=g.createLinearGradient(0,1180,0,1920);z.addColorStop(0,'#03050900');z.addColorStop(.3,'#030509b8');z.addColorStop(1,'#030509e0');g.fillStyle=z;g.fillRect(0,1180,1080,740);
     text('r',hodnota(o.cislo,o));zableskni('r',t);ukaz('r',1-os(t,kon-.35,kon));ukaz('p',os(t,.5,1)*(1-os(t,kon-.35,kon)));strih(t,kon);ukaz('n',1-os(t,kon-.35,kon))}}},
  // Jedno veľké číslo, voliteľne sto bodiek ako percentá
