@@ -23,6 +23,8 @@ python3 vyrob.py <id> snimky 1.5 6 12    # kontrolné snímky, vždy ich pozri
 python3 vyrob.py <id> video              # celé video, asi 5 minút
 ```
 
+Po schválení videa Doplatkov alebo Faktickej spusti aj `python3 na_web.py <id>`, ktorý ho pripraví na úvod webu (zoznam `videa.json` vo vedľajšom repozitári).
+
 Video sa uloží do `socialne/reels[-web]/<id>/` ako neschválené a bez dátumu. Po schválení doplň v `reel.json` pole `datum` a `schvalene: true`.
 
 ## Pravidlá
