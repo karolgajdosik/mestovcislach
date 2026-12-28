@@ -1,0 +1,42 @@
+{
+  "reels/kam-ide-vlak": [
+    [0.3, "Do koľkých slovenských obcí ide vlak?", "Do koľkých slovenských obcí ide vlak?"],
+    [2.8, "Osobný vlak zastavuje v päťstoosemnástich. To je osemnásť percent všetkých obcí.", "Osobný vlak zastavuje v 518. To je 18 % všetkých obcí."],
+    [8.5, "Zastaví aj v tej tvojej?", "Zastaví aj v tej tvojej?"]
+  ],
+  "reels/do-50-ludi": [
+    [0.3, "V štyridsiatich dvoch slovenských obciach žije menej ako päťdesiat ľudí.", "V 42 slovenských obciach žije menej ako 50 ľudí."],
+    [4.6, "Na Silvestra by sa tam všetci zmestili do jednej sály.", "Na Silvestra by sa tam všetci zmestili do jednej sály."],
+    [8.8, "A koľko vás je v tej tvojej?", "A koľko vás je v tej tvojej?"]
+  ],
+  "reels-doplatky/lekarne-v-krajoch": [
+    [0.3, "Ktorý kraj má najviac lekární na obyvateľa?", "Ktorý kraj má najviac lekární na obyvateľa?"],
+    [3.0, "Bratislavský. Na desaťtisíc ľudí ich má štyri celé štyri.", "Bratislavský. Na 10 tisíc ľudí ich má 4,4."],
+    [8.5, "Najmenej ich má Prešovský kraj.", "Najmenej ich má Prešovský kraj."]
+  ],
+  "reels-doplatky/kolko-baleni": [
+    [0.3, "Koľko balení liekov hradí poisťovňa? Skús si tipnúť.", "Koľko balení liekov hradí poisťovňa? Skús si tipnúť."],
+    [6.6, "V zozname ich je štyritisíc päťsto tridsaťtri.", "V zozname ich je 4533."],
+    [9.6, "Mnohé z nich sú úplne bez doplatku.", "Mnohé z nich sú úplne bez doplatku."]
+  ],
+  "reels-doplatky/nulovy-limit-2027": [
+    [0.2, "Od januára má nulový limit na doplatky dôchodca s dôchodkom do deväťstosedemdesiatdva eur mesačne.", "Od januára má nulový limit na doplatky dôchodca s dôchodkom do 972 eur mesačne."],
+    [6.0, "Rozhodujú však všetky jeho príjmy spolu.", "Rozhodujú však všetky jeho príjmy spolu."],
+    [9.2, "Pošli to rodičom.", "Pošli to rodičom."]
+  ],
+  "reels-fakticka/kto-vrati-zakon": [
+    [0.3, "Kto môže vrátiť zákon, ktorý parlament schválil?", "Kto môže vrátiť zákon, ktorý parlament schválil?"],
+    [3.2, "Predseda vlády, Ústavný súd, alebo prezident?", "Predseda vlády, Ústavný súd, alebo prezident?"],
+    [6.9, "Je to prezident. Má na to pätnásť dní od doručenia.", "Je to prezident. Má na to 15 dní od doručenia."]
+  ],
+  "reels-fakticka/v-ktory-den-sa-hlasuje": [
+    [0.3, "V ktorý deň sa v parlamente hlasuje najviac?", "V ktorý deň sa v parlamente hlasuje najviac?"],
+    [3.0, "V utorok. V tomto volebnom období to bolo dvetisícstotri hlasovaní.", "V utorok. V tomto volebnom období to bolo 2103 hlasovaní."],
+    [8.5, "Čo bolo naposledy, nájdeš na našom webe.", "Čo bolo naposledy, nájdeš na našom webe."]
+  ],
+  "reels-fakticka/kolko-vystupeni": [
+    [0.3, "Koľkokrát sa rečníci v parlamente ujali slova?", "Koľkokrát sa rečníci v parlamente ujali slova?"],
+    [3.0, "V tomto volebnom období už tridsaťštyritisíc sedemstošesťdesiatšesť ráz.", "V tomto volebnom období už 34766 ráz."],
+    [8.0, "Viac ako polovica z toho boli faktické poznámky.", "Viac ako polovica z toho boli faktické poznámky."]
+  ]
+}

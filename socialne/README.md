@@ -37,6 +37,9 @@ anketu ani inú nálepku, tie sa dajú pridať len ručne v aplikácii.
 (potrebuje ffmpeg, `--nahlad` uloží len pár snímok do `/tmp`), texty a údaje sú v `temy-reels.mjs`, obraz v `reels.js`. Pre bežnú tému stačí vyplniť pole `obraz`
 pre jednu zo šablón `rebricek`, `cislo`, `graf`, `kviz` alebo `mapa`. Hudbu počíta skript, nie je na ňu cudzia licencia.
 
+Hovorené slovo: `python3 socialne/hlas.py [reels/téma …]` nahovorí hotové video mužským hlasom podľa viet v `hlasy.json`, overí výslovnosť a čísla prepisom a stíši pod ním hudbu.
+Obraz nemení. Spúšťa sa až po `vyrob-reels.mjs`; ten pri `--znova` vyrobí video opäť bez hlasu. Zverejnené a s partnermi dohodnuté videá odmietne.
+
 Spoločné video s iným profilom má v `reel.json` pole `spoluautori` (ako pri príspevkoch), `presny_text: true` pošle text presne tak, ako ho partner schválil (bez vety s webom a značiek).
 Video v inom pomere než 9 : 16 potrebuje pre Facebook aj `video-fb.mp4` (1080 × 1920), Instagram dostane pôvodné.
 
