@@ -40,7 +40,7 @@ for (const id of chcem) {
   }
   if (stary?.schvalene && !pribehy) fs.writeFileSync(subor, JSON.stringify({ ...stary, popisy: t.popisy }, null, 2) + '\n');
   if (stary?.schvalene) { console.log(id, 'prekreslené'); continue; }
-  fs.writeFileSync(subor, JSON.stringify({ id, datum: stary?.datum ?? null, schvalene: false, ...(pribehy ? { obrazkov: t.snimky.length } : { text: t.text, tagy: t.tagy, popisy: t.popisy, ...(stary?.anketa && { anketa: stary.anketa }), ...(stary?.fb_odkaz && { fb_odkaz: true }), ...(stary?.spoluautori && { spoluautori: stary.spoluautori }) }), fb: null, ig: null }, null, 2) + '\n');
+  fs.writeFileSync(subor, JSON.stringify({ id, datum: stary?.datum ?? null, schvalene: false, ...(pribehy ? { obrazkov: t.snimky.length } : { ...(t.vykanie && { vykanie: true }), text: t.text, tagy: t.tagy, popisy: t.popisy, ...(stary?.anketa && { anketa: stary.anketa }), ...(stary?.fb_odkaz && { fb_odkaz: true }), ...(stary?.spoluautori && { spoluautori: stary.spoluautori }) }), fb: null, ig: null }, null, 2) + '\n');
   console.log(id, 'hotovo');
 }
 await b.close();

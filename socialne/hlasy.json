@@ -38,5 +38,44 @@
     [0.3, "Koľkokrát sa rečníci v parlamente ujali slova?", "Koľkokrát sa rečníci v parlamente ujali slova?"],
     [3.0, "V tomto volebnom období už tridsaťštyritisíc sedemstošesťdesiatšesť ráz.", "V tomto volebnom období už 34766 ráz."],
     [8.0, "Viac ako polovica z toho boli faktické poznámky.", "Viac ako polovica z toho boli faktické poznámky."]
+  ],
+  "reels/turisticke-trasy": [
+    [0.3, "Cez koľko slovenských obcí vedie turistická trasa?", "Cez koľko slovenských obcí vedie turistická trasa?"],
+    [3.4, "Cez tisícsedemstopäťdesiatštyri. Najviac kilometrov majú Vysoké Tatry.", "Cez 1754. Najviac kilometrov majú Vysoké Tatry."],
+    [8.5, "Kam pôjdeš na prvú túru v novom roku?", "Kam pôjdeš na prvú túru v novom roku?"]
+  ],
+  "reels/kraj-s-mestami": [
+    [0.3, "Ktorý kraj má najviac miest?", "Ktorý kraj má najviac miest?"],
+    [2.4, "Prešovský, Banskobystrický, alebo Žilinský?", "Prešovský, Banskobystrický, alebo Žilinský?"],
+    [6.7, "Banskobystrický. Má ich dvadsaťštyri, o jedno viac ako Prešovský.", "Banskobystrický. Má ich 24, o jedno viac ako Prešovský."]
+  ],
+  "reels-doplatky/zmena-doplatkov": [
+    [0.3, "Od dnes platí nový zoznam liekov.", "Od dnes platí nový zoznam liekov."],
+    [2.8, "Doplatok stúpol pri šesťdesiatich ôsmich baleniach a klesol pri tridsiatich ôsmich.", "Doplatok stúpol pri 68 baleniach a klesol pri 38."],
+    [8.5, "Ten svoj si over ešte pred cestou do lekárne.", "Ten svoj si over ešte pred cestou do lekárne."]
+  ],
+  "reels-doplatky/lekarne-na-mape": [
+    [0.3, "Kde všade je na Slovensku lekáreň?", "Kde všade je na Slovensku lekáreň?"],
+    [2.9, "Každé svetielko je jedna z nich. Spolu ich je dvetisícstodvadsaťštyri.", "Každé svetielko je jedna z nich. Spolu ich je 2124."],
+    [8.5, "V noci hľadaj tú, ktorá má pohotovosť.", "V noci hľadaj tú, ktorá má pohotovosť."]
+  ],
+  "reels-doplatky/kolko-kupelov": [
+    [0.3, "Na koľkých miestach Slovenska sú kúpele? Skús si tipnúť.", "Na koľkých miestach Slovenska sú kúpele? Skús si tipnúť."],
+    [6.7, "Na dvadsiatich šiestich. Liečbu cez poisťovňu navrhuje lekár.", "Na 26. Liečbu cez poisťovňu navrhuje lekár."]
+  ],
+  "reels-fakticka/schodze": [
+    [0.3, "Koľko schôdzí parlamentu už bolo?", "Koľko schôdzí parlamentu už bolo?"],
+    [3.0, "Od októbra dvetisícdvadsaťtri sa hlasovalo na štyridsiatich štyroch.", "Od októbra 2023 sa hlasovalo na 44."],
+    [8.4, "Schôdzu si môže vyžiadať tridsať poslancov.", "Schôdzu si môže vyžiadať 30 poslancov."]
+  ],
+  "reels-fakticka/vybory": [
+    [0.3, "Koľko výborov má Národná rada?", "Koľko výborov má Národná rada?"],
+    [3.0, "Devätnásť. Posudzujú návrhy zákonov a každý má svoju oblasť.", "19. Posudzujú návrhy zákonov a každý má svoju oblasť."],
+    [8.5, "Najväčší má dvadsaťšesť členov.", "Najväčší má 26 členov."]
+  ],
+  "reels-fakticka/skratene-konanie": [
+    [0.3, "Koľkokrát schválil parlament skrátené legislatívne konanie?", "Koľkokrát schválil parlament skrátené legislatívne konanie?"],
+    [4.2, "Od októbra dvetisícdvadsaťtri šesťdesiatdeväťkrát.", "Od októbra 2023 69-krát."],
+    [8.5, "Navrhuje ho vláda a schvaľuje Národná rada.", "Navrhuje ho vláda a schvaľuje Národná rada."]
   ]
 }

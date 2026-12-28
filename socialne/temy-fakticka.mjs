@@ -7,6 +7,7 @@ const OBD = 'od októbra 2023';
 
 import { obr, body, popisy, velke, veta } from './grafika.mjs';
 
+const POSUN = { bezna: [250, 420], skratena: [250, 960] }; // popisy dráh v scéne j-skr-1
 export const TEMY = {
   // Na pripnutie: platí dlhodobo, preto sa počet hlasovaní zaokrúhľuje nadol. Tvrdenia podľa stránok O projekte a Ochrana súkromia.
   'kto-sme': (D) => {
@@ -127,6 +128,47 @@ export const TEMY = {
       text: `Rok ${r.rok} v Národnej rade v číslach:\n\n• ${cis(r.hlasovani)} hlasovaní\n• ${r.dni} dní, keď sa hlasovalo\n• ${r.zakonov} schválených zákonov\n\nNa jeden hlasovací deň pripadá v priemere ${Math.round(r.hlasovani / r.dni)} hlasovaní.\n\nZdroj: nrsr.sk, stav ${D.stav}, bez prezentácií. Schválený zákon znamená záverečné hlasovanie, v ktorom návrh prešiel.`,
       tagy: `${TAGY} #rok2026`,
       popisy: [`V roku ${r.rok} bolo ${cis(r.hlasovani)} hlasovaní.`, `Schválených zákonov bolo ${r.zakonov}, hlasovalo sa ${r.dni} dní.`, `Na hlasovací deň pripadá v priemere ${Math.round(r.hlasovani / r.dni)} hlasovaní.`],
+    };
+  },
+
+  // Január 2027, grafické príspevky (scény grafika/sceny/januar-1.py)
+  schodze: (D) => {
+    const n = D.schodze.length, posl = Math.max(...D.schodze.map((x) => x.c)), naj = Math.max(...D.schodze.map((x) => x.h)), z = `Zdroj: nrsr.sk, stav ${D.stav}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j-sch-1'), hore: 430, nadpis: 'Čo je schôdza parlamentu<br>a koľko ich už bolo?', velkost: 66, html: `<div class="tmd" style="height:470px"></div>${velke(n, `schôdzí, na ktorých sa ${OBD} hlasovalo. Poradové čísla schôdzí siahajú po ${posl}.`, { v: 170, y: 1050, f: '#ffc04d', tien: 90 })}`, zdroj: z },
+        { typ: 'g', obr: obr('j-sch-2'), nadpis: 'Kto schôdzu zvoláva?', html: veta('Zvoláva ju predseda Národnej rady. Musí to urobiť aj vtedy, keď o to písomne požiada aspoň <span style="position:static;color:#ffc04d">30 zo 150 poslancov</span>. Vtedy sa koná do siedmich dní.', 1010), zdroj: 'Zdroj: zákon č. 350/1996, § 17' },
+      ],
+      kontrola: n > 40 && posl >= 67,
+      text: `Čo je schôdza Národnej rady?\n\nJe to stretnutie všetkých poslancov, na ktorom sa rokuje a hlasuje. Zvoláva ju predseda Národnej rady. Ak o to písomne požiada aspoň pätina poslancov, teda 30, musí ju zvolať tak, aby sa konala do siedmich dní.\n\nVerejnosť môže schôdze sledovať, okrem neverejných častí.\n\n${OBD[0].toUpperCase() + OBD.slice(1)} sa hlasovalo na ${n} schôdzach. Najviac hlasovaní na jednej schôdzi bolo ${cis(naj)}.\n\nZdroj: zákon č. 350/1996 Z. z., § 17 a 18, nrsr.sk k ${D.stav}`,
+      tagy: `${TAGY} #vzdelavanie`,
+      popisy: [`Sála parlamentu so 150 poslancami. Hlasovalo sa na ${n} schôdzach.`, 'O zvolanie schôdze môže požiadať aspoň 30 zo 150 poslancov.'],
+    };
+  },
+  vybory: (D) => {
+    const V = D.vybory, max = V.reduce((a, b) => (b.c > a.c ? b : a)), min = Math.min(...V.map((x) => x.c)), z = `Zdroj: nrsr.sk, stav ${D.stav}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j-vyb-1'), hore: 430, nadpis: `Parlament má ${V.length} výborov.<br>Čo robia?`, velkost: 68, html: `<div class="tmd" style="height:400px"></div>${veta('Každý stôl je jeden výbor a pri ňom sedí toľko ľudí, koľko má členov.', 1130)}`, zdroj: z },
+        { typ: 'g', obr: obr('j-vyb-2'), nadpis: 'Čo je úlohou výborov', html: `<div class="tmd" style="height:640px;background:linear-gradient(#03050900,#030509e8 30%)"></div><div style="left:72px;top:905px;width:936px;font-size:38px;line-height:1.25;font-weight:700">${[['Posudzujú', 'návrhy zákonov a navrhujú ich zmeny.'], ['Majú svoju oblasť', 'ako financie, zdravotníctvo či kultúra.'], ['Kontrolujú', 'aj SIS, NBÚ a Vojenské spravodajstvo.'], ['Členov majú', `${min} až ${max.c}, najviac výbor pre európske záležitosti.`]].map(([a, b]) => `<div style="position:static;margin-bottom:14px"><span style="position:static;color:#ffc04d">${a}</span> ${b}</div>`).join('')}</div>`, zdroj: z },
+      ],
+      kontrola: V.length === 19 && /európske/.test(max.n), // toľko stolov je v scéne
+      text: `Národná rada má ${V.length} výborov. Čo robia?\n\n• posudzujú návrhy zákonov pred druhým čítaním a navrhujú zmeny,\n• každý má na starosti svoju oblasť, napríklad financie, zdravotníctvo alebo kultúru,\n• osobitné výbory kontrolujú SIS, NBÚ a Vojenské spravodajstvo.\n\nVýbory majú od ${min} do ${max.c} členov, najviac výbor pre európske záležitosti. Zloženie všetkých nájdete na našom webe.\n\nZdroj: nrsr.sk k ${D.stav}, zákon č. 350/1996 Z. z.`,
+      tagy: `${TAGY} #vzdelavanie`,
+      popisy: [`${V.length} okrúhlych stolov, každý je jeden výbor Národnej rady.`, `Výbory posudzujú návrhy zákonov, majú svoju oblasť, kontrolujú a majú ${min} až ${max.c} členov.`],
+    };
+  },
+  'skratene-konanie': (D) => {
+    const S = D.skratene, n = S.reduce((s, [, p]) => s + p, 0), b = body('j-skr-2'), z = `Zdroj: nrsr.sk, stav ${D.stav}`, H = 270;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j-skr-1'), nadpis: 'Čo je skrátené<br>legislatívne konanie?', html: veta('Zákon prejde parlamentom rýchlejšie, bez bežných lehôt. Navrhuje ho vláda a hlasuje o ňom Národná rada.', 1060), p: [['Bežná cesta', ...POSUN.bezna, 38, '#7ba4ff', 1], ['Skrátená cesta', ...POSUN.skratena, 38, '#ffc04d', 1]], zdroj: 'Zdroj: zákon č. 350/1996, § 89' },
+        { typ: 'g', obr: obr('j-skr-2'), hore: H, nadpis: `Parlament ho schválil<br>${n}-krát ${OBD}`, velkost: 68, p: S.flatMap(([r, p], i) => [[`<b>${p}</b>`, b[`h${i}`][0], b[`h${i}`][1] - H - 38, 50, ['#7fe0ff', '#ffc04d', '#b9a2ff', '#ff9fca'][i]], [r, b[`d${i}`][0], b[`d${i}`][1] - H + 62, 38]]), html: veta('Zákon ho dovoľuje pri mimoriadnych okolnostiach, napríklad keď štátu hrozia značné hospodárske škody.', 1085), zdroj: z },
+      ],
+      kontrola: S.length === 4 && n === 69, // toľko spisov je v scéne
+      text: `Čo je skrátené legislatívne konanie?\n\nJe to rýchlejšia cesta, pri ktorej pre návrh zákona neplatia bežné lehoty. Navrhuje ho vláda a rozhoduje o ňom hlasovaním Národná rada.\n\nZákon ho pripúšťa pri mimoriadnych okolnostiach: keď môžu byť ohrozené základné ľudské práva a slobody alebo bezpečnosť, alebo keď štátu hrozia značné hospodárske škody.\n\n${OBD[0].toUpperCase() + OBD.slice(1)} ho Národná rada schválila ${n}-krát: ${S.map(([r, p]) => `${r}: ${p}`).join(', ')}.\n\nZdroj: zákon č. 350/1996 Z. z., § 89, nrsr.sk k ${D.stav}`,
+      tagy: `${TAGY} #zakony #vzdelavanie`,
+      popisy: ['Dve dráhy: na bežnej čakajú návrhy na lehoty, skrátená je rýchlejšia.', `Skrátené konanie schválené po rokoch: ${S.map(([r, p]) => `${r}: ${p}`).join(', ')}.`],
     };
   },
 };

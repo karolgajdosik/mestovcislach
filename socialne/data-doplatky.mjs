@@ -26,6 +26,7 @@ export async function nacitaj(koren) {
   const siet = json('data/nemocnice_extra.json').zzs, stanice = Object.values(Object.fromEntries(siet.filter((x) => x.g).map((x) => [x.obec, x.g])));
   const riadky = citaj('site/data/index-doplatkov.csv').trim().split('\n').slice(1).map((r) => r.replace('\r', '').split(';')).filter((r) => !r[4]);
   const KRAJ = { bsk: 'Bratislavský kraj', ttsk: 'Trnavský kraj', tsk: 'Trenčiansky kraj', nsk: 'Nitriansky kraj', zsk: 'Žilinský kraj', bbsk: 'Banskobystrický kraj', psk: 'Prešovský kraj', ksk: 'Košický kraj' };
+  const kup = json('data/kupele.json');
   const nove = json('data/nove_ambulancie.json'), odbory = {};
   for (const x of nove.zaznamy) odbory[x[1]] = (odbory[x[1]] ?? 0) + 1;
   return {
@@ -38,6 +39,7 @@ export async function nacitaj(koren) {
     lekarni: lekarne.length, lekarneDen: den(reg.datum), zoznamDen: den(full.platnostIso), novyRok: json('data/novy_rok.json'),
     balenia: full.groups.reduce((s, g) => s + g.i.length, 0), bezDoplatku: balenia.filter((d) => d === 0).length, priemer: priemer(balenia), priemer2025: priemer(prvy),
     skupin: rozdiely.length, rozdielAspon: (eur) => rozdiely.filter((r) => r >= eur - 1e-9).length, kosik,
+    kupele: { den: den(kup.datum), zariadeni: kup.kupele.length, miesta: [...new Set(kup.kupele.map((x) => x.m))].sort((a, b) => a.localeCompare(b, 'sk')) },
     limitDochodok: mzda * 0.6, limitPrijem: mzda * 1.8,
   };
 }

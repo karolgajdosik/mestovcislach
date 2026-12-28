@@ -7,6 +7,9 @@ const TAGY = '#slovensko #doplatkyliekov #zdravie';
 
 import { obr, body, popisy, velke, veta } from './grafika.mjs';
 
+const STRED = (h) => `<div style="position:static;text-align:center;line-height:1.2">${h}</div>`;
+// Posuny popisov od bodov v scéne j-kup-2
+const POSUN = { Piešťany: [-60, 190], 'Trenčianske Teplice': [-40, -160], Bojnice: [30, 230], Dudince: [60, 200], 'Bardejovské Kúpele': [20, -90], Štós: [110, 180], Číž: [70, 160], Smrdáky: [0, -110], 'Vyšné Ružbachy': [-60, -170], 'Rajecké Teplice': [-70, -205] };
 export const TEMY = {
   // Na pripnutie: platí dlhodobo, preto sa počet balení zaokrúhľuje nadol. Tvrdenia podľa stránok O nás a Ako počítame.
   'kto-sme': (D) => {
@@ -151,6 +154,46 @@ export const TEMY = {
       text: `Od ${n.od} do ${n.do} pribudlo v registroch krajov ${cis(n.pocet)} nových ambulancií.\n\nNajviac v odboroch:\n${t.map(([a, x], i) => `${i + 1}. ${a[0].toUpperCase() + a.slice(1)}: ${x}`).join('\n')}\n\nPribúdajú aj ambulancie, ktoré sa len presťahovali alebo zmenili prevádzkovateľa. Či prijímajú nových pacientov, register neuvádza, over si to telefonicky.\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC)`,
       tagy: `${TAGY} #lekar #ambulancia`,
       popisy: [`Za mesiac pribudlo ${cis(n.pocet)} nových ambulancií.`, `Najviac: ${t.map(([a, x]) => `${a} ${x}`).join(', ')}.`, 'Či ambulancia prijíma pacientov, treba overiť telefonicky.'],
+    };
+  },
+
+  // Január 2027, grafické príspevky (scény grafika/sceny/januar-1.py)
+  'novy-zoznam': (D) => {
+    const n = D.novyRok, b = body('j-zoz-1'), c = body('j-zoz-2'), z = `Zdroj: MZ SR, zoznam od 1. 1. ${n.rok}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j-zoz-1'), hore: 330, nadpis: 'Od dnes platí nový zoznam.<br>Ako sa zmenili doplatky?', velkost: 64, p: [[STRED(`Stúpol<br><b>${n.up}</b>`), b.doluU[0], b.doluU[1] - 330 + 85, 46, '#ff9a8c'], [STRED(`Klesol<br><b>${n.down}</b>`), b.doluD[0], b.doluD[1] - 330 + 85, 46, '#7dffc0']], html: veta('Jedna škatuľka je jedno balenie lieku.', 1190), zdroj: z },
+        { typ: 'g', obr: obr('j-zoz-2'), nadpis: 'Čo pribudlo a čo vypadlo?', velkost: 66, p: [[`Nové balenia <b>${n.new}</b>`, c.new[0], c.new[1] - 72, 44, '#7dffc0'], [`Už nie sú v zozname <b>${n.gone}</b>`, c.gone[0], c.gone[1] + 85, 44, '#ffb09c']], html: veta('Svoj liek si over vo vyhľadávači na webe.', 1170), zdroj: z },
+      ],
+      kontrola: n.rok === 2027 && n.up === 68 && n.down === 38 && n.new === 25 && n.gone === 26, // počet škatuliek v scéne
+      text: `Od dnes platí nový zoznam hradených liekov.\n\n• Doplatok stúpol pri ${n.up} baleniach\n• Doplatok klesol pri ${n.down} baleniach\n• Pribudlo ${n.new} balení\n• Vypadlo ${n.gone} balení\n\nVäčšina zo ${cis(D.balenia)} balení má doplatok rovnaký ako v decembri. Ten svoj si over vo vyhľadávači skôr, ako pôjdeš do lekárne.\n\nZdroj: Ministerstvo zdravotníctva SR, zoznamy od 1. 12. 2026 a 1. 1. ${n.rok}, vlastný výpočet`,
+      tagy: `${TAGY} #novyrok #lekaren`,
+      popisy: [`Od 1. januára ${n.rok} doplatok stúpol pri ${n.up} baleniach a klesol pri ${n.down}.`, `V zozname pribudlo ${n.new} balení a vypadlo ${n.gone}.`],
+    };
+  },
+  'pohotovost-lekarni': (D) => {
+    const z = 'Zdroj: vyhláška č. 129/2012 Z. z.';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j-lek-1'), hore: 430, nadpis: 'Lekáreň v noci alebo<br>cez sviatok: ako ju nájsť', velkost: 66, html: `<div class="tmd" style="height:470px"></div><div style="left:72px;top:1010px;width:936px;font-size:40px;line-height:1.3;font-weight:700"><span style="position:static;color:#7dffc0">1.</span> Pozri si rozpis na stránke svojho kraja.<br><span style="position:static;color:#7dffc0">2.</span> Alebo príď k najbližšej lekárni. Pri vchode má byť napísané, ktorá má pohotovosť.</div>`, zdroj: z },
+        { typ: 'g', obr: obr('j-lek-2'), nadpis: 'Je zavreté, ale svieti?<br>Hľadaj zvonček', velkost: 68, html: `<div class="tmd" style="height:420px"></div>${veta('Počas pohotovosti môže lekáreň vydávať lieky len cez okienko so zvončekom.', 1130)}`, zdroj: z },
+      ],
+      text: 'Potrebuješ lekáreň v noci, cez víkend alebo cez sviatok?\n\n1. Rozpis lekárenskej pohotovosti zverejňujú samosprávne kraje na svojich stránkach alebo na portáli e-VÚC.\n2. Pri vchode do lekárne má byť informácia o najbližšej lekárni, ktorá má pohotovosť.\n3. Dvere môžu byť zavreté. Počas pohotovosti môže lekáreň vydávať lieky len cez okienko so zvončekom.\n\nPred cestou radšej zavolaj. Ulož si to, môže sa zísť.\n\nZdroj: vyhláška č. 129/2012 Z. z., § 32 a 35, portál e-VÚC',
+      tagy: `${TAGY} #lekaren #pohotovost`,
+      popisy: ['Rodina v noci pred lekárňou s okienkom. Rozpis pohotovosti je na stránke kraja a informácia má byť aj pri vchode.', 'Počas pohotovosti môže lekáreň vydávať lieky len cez okienko so zvončekom.'],
+    };
+  },
+  kupele: (D) => {
+    const K = D.kupele, b = body('j-kup-2'), z = `Zdroj: MZ SR, zoznam k ${K.den}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j-kup-1'), hore: 270, nadpis: 'Kto má nárok<br>na kúpele cez poisťovňu?', velkost: 66, html: `<div class="tmd" style="height:470px"></div><div style="left:72px;top:1005px;width:936px;font-size:39px;line-height:1.28;font-weight:700">Pobyt navrhuje lekár a schvaľuje poisťovňa.<br><span style="position:static;color:#7dffc0">Skupina A:</span> hradí liečbu, ubytovanie aj stravu.<br><span style="position:static;color:#ffc04d">Skupina B:</span> hradí len liečbu.</div>`, zdroj: 'Zdroj: VšZP, zákon č. 577/2004' },
+        { typ: 'g', obr: obr('j-kup-2'), nadpis: `Kúpele a liečebne<br>nájdeš na ${K.miesta.length} miestach`, velkost: 68, ...popisy(['Piešťany', 'Trenčianske Teplice', 'Bojnice', 'Dudince', 'Bardejovské Kúpele', 'Štós', 'Číž', 'Smrdáky', 'Vyšné Ružbachy', 'Rajecké Teplice'].map((n) => [n, b[n], ...POSUN[n], 29, '#9fefff'])), legendaTop: 1100, legenda: [[`${K.zariadeni} zariadení s povolením ministerstva`, '#35d6ff']], zdroj: `${z}<br>Terén: Copernicus` },
+      ],
+      kontrola: K.miesta.length === 26 && K.miesta.every((m) => b[m]),
+      text: `Kto má nárok na kúpele cez zdravotnú poisťovňu?\n\nLiečbu navrhuje lekár a schvaľuje ju poisťovňa. Závisí od choroby a od toho, do ktorej skupiny patrí:\n• skupina A: poisťovňa hradí liečbu, ubytovanie aj stravu,\n• skupina B: hradí len liečbu, pobyt si platíš.\n\nCestu a poplatky za pobyt si platíš v oboch prípadoch.\n\nPovolenie má ${K.zariadeni} kúpeľných zariadení na ${K.miesta.length} miestach. Ktoré máš najbližšie?\n\nZdroj: Ministerstvo zdravotníctva SR, zoznam k ${K.den}, VšZP`,
+      tagy: `${TAGY} #kupele #zdravotnapoistovna`,
+      popisy: ['Ľudia v kúpeľnom bazéne pred kolonádou. Pobyt navrhuje lekár a schvaľuje poisťovňa.', `Mapa Slovenska s ${K.miesta.length} miestami, kde sú kúpele a kúpeľné liečebne.`],
     };
   },
 };
