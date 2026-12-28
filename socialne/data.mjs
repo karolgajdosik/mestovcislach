@@ -12,9 +12,37 @@ export function doplnky(koren, obce) {
   const rokLozok = Object.values(tu.obce).flatMap((o) => Object.keys(o)).sort().pop(), den = (d) => d.split('-').reverse().map(Number).join('. ');
   const sucet = (i) => po.roky.map((r) => Object.values(po.obce).reduce((s, o) => s + (o.rad[r]?.[i] ?? 0), 0));
   return {
-    obce: obce.map((o) => ({ ...o, les: uz.obce[o.kod]?.p.les ?? null, ha: uz.obce[o.kod]?.ha ?? 0, vlak: Boolean(vl.obce[o.kod]?.length), cyklo: tr.obce[o.kod]?.[0] ?? null, lozka: tu.obce[o.kod]?.[rokLozok]?.lozok ?? null })),
+    obce: obce.map((o) => ({ ...o, les: uz.obce[o.kod]?.p.les ?? null, ha: uz.obce[o.kod]?.ha ?? 0, vlak: Boolean(vl.obce[o.kod]?.length), cyklo: tr.obce[o.kod]?.[0] ?? null, turist: tr.obce[o.kod]?.[1] ?? null, lozka: tu.obce[o.kod]?.[rokLozok]?.lozok ?? null })),
     rokUzemia: uz.rok, denVlaky: den(vl.den), denTrasy: den(tr.datum), rokLozok, rokyPohyb: po.roky, narodeni: sucet(0), zomreli: sucet(1),
   };
+}
+
+/** Zmena počtu obyvateľov okresov za 10 rokov (Bratislava a Košice ako jeden celok), obce podľa storočia prvej písomnej zmienky a počet miest v krajoch. */
+export function okresyAMesta(koren, obce) {
+  const json = (f) => JSON.parse(fs.readFileSync(path.join(koren, 'data/obce', f), 'utf8'));
+  const his = json('historia.json'), wiki = json('wiki.json').obce, mesta = new Set(json('mesta-statut.json').kody), n = his.roky.length - 1, okr = {}, storocia = {}, mestaKraje = {};
+  for (const o of obce) {
+    const r = his.obce[o.kod], z = wiki[o.kod]?.[0], k = o.okr.replace(/^(Bratislava|Košice) [IV]+$/, '$1');
+    if (r?.[n] && r?.[n - 10]) { okr[k] ??= [0, 0]; okr[k][0] += r[n - 10]; okr[k][1] += r[n]; }
+    if (z) storocia[Math.ceil(z / 100)] = (storocia[Math.ceil(z / 100)] ?? 0) + 1;
+    if (mesta.has(o.kod)) mestaKraje[o.kraj] = (mestaKraje[o.kraj] ?? 0) + 1;
+  }
+  return {
+    okresy: Object.entries(okr).map(([k, [a, b]]) => ({ n: k, pred: a, teraz: b, z: (100 * (b - a)) / a })).sort((a, b) => b.z - a.z),
+    zmienky: Object.entries(storocia).map(([s, p]) => ({ s: Number(s), p })), najstarsie: obce.filter((o) => wiki[o.kod]?.[0]).map((o) => ({ n: o.n, okr: o.okr, rok: wiki[o.kod][0] })).sort((a, b) => a.rok - b.rok || a.n.localeCompare(b.n, 'sk')),
+    mestaKraje: Object.entries(mestaKraje).map(([k, p]) => ({ n: k, p })).sort((a, b) => b.p - a.p), mestaDen: '31. 12. 2025',
+  };
+}
+
+/** Čísla pre sériu „Číslo pre samosprávu“: obce podľa počtu obyvateľov, uver = podiel obcí bez bankového úveru (%), odpad = medián zmesového odpadu na obyvateľa (kg). */
+export function samosprava(koren, obce) {
+  const json = (f) => JSON.parse(fs.readFileSync(path.join(koren, 'data/obce', f), 'utf8'));
+  const PASMA = [['do 500', 0, 500], ['500 až 999', 500, 1000], ['1 000 až 1 999', 1000, 2000], ['2 000 až 4 999', 2000, 5000], ['5 000 a viac', 5000, Infinity]];
+  const hos = json('hospodarenie.json').obce, odp = json('odpad.json'), rokUver = '2025', median = (a) => { const s = [...a].sort((x, y) => x - y), i = s.length >> 1; return s.length % 2 ? s[i] : (s[i - 1] + s[i]) / 2; };
+  const u = obce.map((o) => ({ o: o.obyv, v: hos[o.kod]?.roky?.[rokUver]?.bankove_uvery })).filter((x) => x.v != null), z = obce.map((o) => ({ o: o.obyv, v: odp.obce[o.kod]?.[odp.rok]?.kg_zmes })).filter((x) => x.v != null);
+  const pasma = (a, f) => PASMA.map(([n, od, po]) => { const s = a.filter((x) => x.o >= od && x.o < po); return { n, pocet: s.length, ...f(s) }; });
+  const bez = (s) => ({ bez: s.filter((x) => x.v === 0).length, p: (100 * s.filter((x) => x.v === 0).length) / s.length });
+  return { uver: { rok: rokUver, pocet: u.length, ...bez(u), pasma: pasma(u, bez) }, odpad: { rok: odp.rok, pocet: z.length, v: median(z.map((x) => x.v)), pasma: pasma(z, (s) => ({ v: median(s.map((x) => x.v)) })) } };
 }
 
 export async function nacitaj(koren) {
@@ -38,5 +66,5 @@ export async function nacitaj(koren) {
   const mapa = JSON.parse(fs.readFileSync(path.join(koren, 'data/obce/mapa.json'), 'utf8'));
   const kraje = mapa.kraje.map((k) => ({ n: k.nazov, r: (k.geom.type === 'Polygon' ? [k.geom.coordinates] : k.geom.coordinates).map((p) => p[0]) }));
   fs.rmSync(dir, { recursive: true, force: true });
-  return { ...doplnky(koren, obce), kraje, roky: rokyUkazovatelov(), rokObyv: Number(his.roky[p]) };
+  return { ...doplnky(koren, obce), samosprava: samosprava(koren, obce), ...okresyAMesta(koren, obce), kraje, roky: rokyUkazovatelov(), rokObyv: Number(his.roky[p]) };
 }

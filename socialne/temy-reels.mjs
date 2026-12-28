@@ -158,4 +158,75 @@ export const REELS = {
     text: `Od októbra 2023 zaznelo v Národnej rade ${cis(D.vystupeni)} vystúpení poslancov, ministrov a ďalších rečníkov. Z toho ${cis(D.faktickych)} boli faktické poznámky.\n\nZdroj: nrsr.sk, 25. 10. 2023 – ${D.stav}, bez vedenia schôdze`,
     tagy: '#slovensko #parlament #narodnarada',
   }),
+
+  // Január 2027 (scény grafika/sceny/januar-1.py, prvý obrázok s -0 je zhasnutá scéna)
+  'mesto/turisticke-trasy': (D) => {
+    const t = D.obce.filter((o) => o.turist > 0).sort((a, b) => b.turist - a.turist), b = body('j-trasy-2');
+    return {
+      kontrola: t[0].n === 'Vysoké Tatry' && t[1].n === 'Bratislava',
+      obraz: { typ: 'scena', scena: ['j-trasy-2-0', 'j-trasy-2', 'j-trasy-1'], nadpis: 'Cez koľko obcí vedie turistická trasa?', cislo: t.length, body: t.slice(0, 2).map((o, i) => [`${o.n}<br><b>${cis(o.turist)} km</b>`, ...popisBodu(b[o.n], { 'Vysoké Tatry': [120, -70], Bratislava: [60, -150] }[o.n], i ? '#ffffff' : '#ffc04d')]), veta: 'obcí má aspoň kúsok značeného chodníka', zaver: 'Kam pôjdeš na prvú túru v novom roku?', zdroj: `Zdroj: OpenStreetMap, ${D.denTrasy}` },
+      text: `Cez ${cis(t.length)} slovenských obcí vedie značená turistická trasa.\n\nNajviac kilometrov má mesto Vysoké Tatry (${cis(t[0].turist)} km), hneď za ním je Bratislava (${cis(t[1].turist)} km).\n\nKam pôjdeš na prvú túru v novom roku?\n\nZdroj: OpenStreetMap k ${D.denTrasy}, vlastný výpočet`,
+      tagy: '#slovensko #mestovcislach #turistika #hory #tatry',
+    };
+  },
+  'mesto/kraj-s-mestami': (D) => {
+    const [a, b] = D.mestaKraje, z = D.mestaKraje.at(-1), k = (x) => x.n.replace(' kraj', ''), spolu = D.mestaKraje.reduce((s, x) => s + x.p, 0);
+    return {
+      kontrola: k(a) === 'Banskobystrický' && k(b) === 'Prešovský' && a.p > b.p && spolu === 141,
+      obraz: { typ: 'kviz3d', scena: ['j-mesta-1-0', 'j-mesta-1'], nadpis: 'Ktorý kraj má najviac miest?', moznosti: ['Prešovský', 'Banskobystrický', 'Žilinský'], spravna: 1, vysvetlenie: `Má ich ${a.p}, Prešovský ${b.p}. Najmenej ich je v Bratislavskom, len ${z.p}.`, zdroj: `Zdroj: zoznam miest SR, ${D.mestaDen}` },
+      text: `Na Slovensku je ${spolu} miest. V ktorom kraji ich je najviac?\n\n${D.mestaKraje.map((x) => `• ${x.n}: ${x.p}`).join('\n')}\n\nTipol si správne?\n\nZdroj: zoznam miest Slovenska, stav k ${D.mestaDen}`,
+      tagy: '#slovensko #mestovcislach #kviz #mesto',
+    };
+  },
+  'doplatky/zmena-doplatkov': (D) => {
+    const n = D.novyRok, b = body('j-zoz-1');
+    return {
+      kontrola: n.rok === 2027 && n.up === 68 && n.down === 38,
+      obraz: { typ: 'scena', scena: ['j-zoz-1-0', 'j-zoz-1'], nadpis: 'Koľkým liekom sa dnes mení doplatok?', body: [[`Stúpol<br><b>${n.up}</b>`, b.doluU[0], b.doluU[1] - 240, '#ff9a8c'], [`Klesol<br><b>${n.down}</b>`, b.doluD[0], b.doluD[1] - 160, '#7dffc0']], vy: 1390, veta: 'Jedna škatuľka je jedno balenie lieku.', zaver: 'Svoj doplatok si over ešte pred cestou do lekárne.', zdroj: `Zdroj: MZ SR, zoznam od 1. 1. ${n.rok}` },
+      text: `Od 1. januára platí nový zoznam hradených liekov. Doplatok sa mení pri ${n.up + n.down} baleniach: pri ${n.up} stúpol a pri ${n.down} klesol.\n\nTen svoj si over ešte pred cestou do lekárne.\n\nZdroj: Ministerstvo zdravotníctva SR, zoznam od 1. 1. ${n.rok}, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #lekaren #novyrok',
+    };
+  },
+  'doplatky/lekarne-na-mape': (D) => ({
+    kontrola: D.lekarni > 2000,
+    obraz: { typ: 'scena', scena: ['j-lekmapa-1-0', 'j-lekmapa-1', 'j-lek-1'], nadpis: 'Kde všade je na Slovensku lekáreň?', cislo: D.lekarni, veta: 'lekární a pobočiek. Každé svetielko je jedna z nich.', zaver: 'V noci hľadaj lekáreň s pohotovosťou. Rozpis zverejňuje tvoj kraj.', zdroj: `Zdroj: e-VÚC, ${D.lekarneDen}` },
+    text: `Na Slovensku je ${cis(D.lekarni)} lekární a ich pobočiek. Na mape je každá z nich jedno svetielko.\n\nV noci a cez sviatky majú pohotovosť len niektoré. Rozpis zverejňujú samosprávne kraje a informácia má byť aj pri vchode do lekárne.\n\nKoľko ich máš v okolí ty?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.lekarneDen}, vyhláška č. 129/2012 Z. z.`,
+    tagy: '#slovensko #doplatkyliekov #zdravie #lekaren #pohotovost',
+  }),
+  'doplatky/kolko-kupelov': (D) => {
+    const K = D.kupele;
+    return {
+      kontrola: K.miesta.length === 26,
+      obraz: { typ: 'kviz3d', scena: ['j-kup-1-0', 'j-kup-1'], nadpis: 'Na koľkých miestach Slovenska sú kúpele?', velkostNadpisu: 80, moznosti: ['Na 12', `Na ${K.miesta.length}`, 'Na 45'], spravna: 1, vysvetlenie: `Je v nich ${K.zariadeni} kúpeľov a liečební s povolením ministerstva.`, zdroj: `Zdroj: MZ SR, zoznam k ${K.den}` },
+      text: `Na koľkých miestach Slovenska sú kúpele alebo kúpeľné liečebne?\n\nJe ich ${K.miesta.length} a pôsobí v nich ${K.zariadeni} zariadení s povolením ministerstva. Kúpeľnú liečbu cez poisťovňu navrhuje lekár a schvaľuje ju poisťovňa.\n\nV ktorých si bol naposledy?\n\nZdroj: Ministerstvo zdravotníctva SR, zoznam k ${K.den}`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #kupele #kviz',
+    };
+  },
+  'fakticka/schodze': (D) => {
+    const n = D.schodze.length, posl = Math.max(...D.schodze.map((x) => x.c));
+    return {
+      kontrola: n > 40 && posl >= 67,
+      obraz: { typ: 'scena', scena: ['j-sch-1-0', 'j-sch-1'], nadpis: 'Koľko schôdzí parlamentu už bolo?', cislo: n, veta: 'schôdzí, na ktorých sa od októbra 2023 hlasovalo', zaver: 'O zvolanie schôdze môže požiadať aj 30 poslancov.', zdroj: `Zdroj: nrsr.sk, stav ${D.stav}` },
+      text: `Na koľkých schôdzach sa v tomto volebnom období hlasovalo?\n\nOd októbra 2023 ich bolo ${n}. Poradové čísla schôdzí siahajú po ${posl}, na niektorých sa teda nehlasovalo.\n\nSchôdzu zvoláva predseda Národnej rady. Musí to urobiť aj vtedy, keď o to písomne požiada aspoň 30 poslancov.\n\nZdroj: nrsr.sk k ${D.stav}, zákon č. 350/1996 Z. z., § 17`,
+      tagy: '#slovensko #parlament #narodnarada',
+    };
+  },
+  'fakticka/vybory': (D) => {
+    const V = D.vybory, max = V.reduce((a, b) => (b.c > a.c ? b : a));
+    return {
+      kontrola: V.length === 19 && /európske/.test(max.n),
+      obraz: { typ: 'scena', scena: ['j-vyb-1-0', 'j-vyb-1'], nadpis: 'Koľko výborov má Národná rada?', cislo: V.length, vy: 1390, veta: 'Pri každom stole sedia členovia výboru.', zaver: `Najväčší je výbor pre európske záležitosti, má ${max.c} členov.`, zdroj: `Zdroj: nrsr.sk, stav ${D.stav}` },
+      text: `Národná rada má ${V.length} výborov. Posudzujú návrhy zákonov a každý má na starosti svoju oblasť, napríklad financie, zdravotníctvo alebo kultúru.\n\nNajväčší je výbor pre európske záležitosti, má ${max.c} členov. Zloženie všetkých nájdete na našom webe.\n\nZdroj: nrsr.sk, stav k ${D.stav}`,
+      tagy: '#slovensko #parlament #narodnarada',
+    };
+  },
+  'fakticka/skratene-konanie': (D) => {
+    const S = D.skratene, n = S.reduce((s, [, p]) => s + p, 0), b = body('j-skr-2');
+    return {
+      kontrola: S.length === 4 && n === 69,
+      obraz: { typ: 'scena', scena: ['j-skr-2-0', 'j-skr-2'], nadpis: 'Koľkokrát prešlo skrátené konanie?', body: S.map(([r, p], i) => [`${r}<br><b>${p}</b>`, b[`h${i}`][0], b[`h${i}`][1] + (i === 3 ? -55 : 45), ['#7fe0ff', '#ffc04d', '#b9a2ff', '#ff9fca'][i]]), vy: 1330, veta: `Spolu ${n}-krát od októbra 2023. Jeden spis je jedno schválenie.`, zaver: 'Skrátené konanie navrhuje vláda a schvaľuje parlament.', zdroj: `Zdroj: nrsr.sk, stav ${D.stav}` },
+      text: `Skrátené legislatívne konanie je rýchlejšia cesta, pri ktorej pre návrh zákona neplatia bežné lehoty. Navrhuje ho vláda a hlasuje o ňom Národná rada.\n\nOd októbra 2023 ho schválila ${n}-krát:\n${S.map(([r, p]) => `• ${r}: ${p}`).join('\n')}\n\nZdroj: nrsr.sk k ${D.stav}, zákon č. 350/1996 Z. z., § 89`,
+      tagy: '#slovensko #parlament #narodnarada #zakony',
+    };
+  },
 };
