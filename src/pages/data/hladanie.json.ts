@@ -65,6 +65,7 @@ const SEKCIE: [string, string, string, string][] = [
   ['/bratislava/katalog', 'Katalóg dát', 'všetky datasety Bratislavy', 'dáta datasety tabuľky csv'],
   ['/pristupnost', 'Vyhlásenie o prístupnosti', 'čítačky obrazovky, klávesnica, slabozrakí, WCAG', 'prístupnosť bezbariérový web wcag slabozraký nevidiaci'],
   ['/sukromie', 'Ochrana súkromia', 'cookies, osobné údaje, GDPR, kontakt', 'gdpr súkromie cookies osobné údaje kontakt'],
+  ['/podmienky-pouzivania', 'Podmienky používania', 'web a mobilná aplikácia', 'podmienky používania pravidlá zodpovednosť prevádzkovateľ'],
 ];
 
 // Kategórie miest, ktoré do vyhľadávania nedávame (veľa bodov s rovnakým názvom)
