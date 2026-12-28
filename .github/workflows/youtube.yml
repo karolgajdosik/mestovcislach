@@ -1,0 +1,46 @@
+name: YouTube
+
+# Videá Mesta v číslach na YouTube (socialne/README.md). Zatiaľ len ručne; po skúšobnom videu pribudne denné spúšťanie.
+on:
+  workflow_dispatch:
+    inputs:
+      rezim:
+        description: "kontrola = len overí kľúč a kanál; video = zverejní jedno schválené video podľa id; dalsie = zverejní ďalšie v poradí"
+        type: choice
+        options: [kontrola, video, dalsie]
+        default: kontrola
+      id:
+        description: "id videa (priečinok v socialne/reels), len pre režim video"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  youtube:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:  # spoločné s Facebookom a Instagramom, zapisujú do tých istých súborov
+      group: socialne-siete
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install "requests>=2.34.2"
+      - name: Spustiť
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          REZIM: ${{ inputs.rezim }}
+          VIDEO: ${{ inputs.id }}
+        run: |
+          git config user.name "mestovcislach-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/youtube.py "$REZIM" "$VIDEO"
