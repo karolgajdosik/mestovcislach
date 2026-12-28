@@ -44,12 +44,17 @@ export async function nacitaj(koren) {
   for (const x of hlasovania) { const m = x.datetime.slice(0, 7); poMesiacoch[m] = (poMesiacoch[m] ?? 0) + 1; dniTyzdna[new Date(x.datetime.slice(0, 10)).getUTCDay()]++; }
   const mesiace = []; for (let r = 2023, m = 10; `${r}-${String(m).padStart(2, '0')}` <= posledne.datetime.slice(0, 7); m === 12 ? (r++, m = 1) : m++) mesiace.push(`${r}-${String(m).padStart(2, '0')}`);
   let spolu = 0;
+  // Schôdze, na ktorých sa hlasovalo, výbory podľa počtu členov a návrhy vlády na skrátené konanie podľa roka schválenia
+  const schodze = {}, skratene = {};
+  for (const x of hlasovania) if (x.session) schodze[x.session] = (schodze[x.session] ?? 0) + 1;
+  for (const x of hlasovania) if (x.passed && /^Návrh vlády na skrátené legislatívne konanie/.test(x.title) && (!x.detail || /skráten/i.test(x.detail))) skratene[x.datetime.slice(0, 4)] = (skratene[x.datetime.slice(0, 4)] ?? 0) + 1;
   return {
     mesiace: mesiace.map((m) => m.split('-').reverse().map(Number).join('/')), kumulativne: mesiace.map((m) => (spolu += poMesiacoch[m] ?? 0)), dniTyzdna, schvalenych: hlasovania.filter((x) => x.passed).length,
     rok: { rok, hlasovani: v.length, dni: new Set(v.map((x) => x.datetime.slice(0, 10))).size, zakonov: zakony.filter((x) => x.datetime.startsWith(rok)).length },
     kraje, obce: obce.filter((o) => o.p).map(({ n, p, kraj }) => ({ n, p, posl: podlaObce[n]?.kraj === kraj ? podlaObce[n].pocet : 0 })),
     stav: posledne.datetime.slice(0, 10).split('-').reverse().map(Number).join('. '),
     hlasovani: hlasovania.length, poHodinach, poDnoch, neskoro: hlasovania.map((v) => v.datetime.slice(11, 16)).sort().pop(),
+    schodze: Object.entries(schodze).map(([c, h]) => ({ c: Number(c), h })), skratene: Object.entries(skratene).sort(), vybory: json('extra/committees.json').map((x) => ({ n: x.name.replace(/ NR SR/, ''), c: x.members.length })),
     zakony: zakony.map((v) => ({ tlac: v.tlac, den: v.datetime.slice(0, 10), za: v.counts.Z })),
     vystupeni: vystupenia.length, faktickych: druh(/faktick/i), vRozprave: druh(/^Vystúpenie v rozprave$/), procedurnych: druh(/procedurál/i),
     poslancov: poslanci.length, veky: poslanci.filter((m) => m.born).map(vek).sort((a, b) => a - b), priemerVek: poslanci.filter((m) => m.born).reduce((s, m, _, a) => s + vekPresny(m) / a.length, 0),

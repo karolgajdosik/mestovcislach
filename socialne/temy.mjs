@@ -9,6 +9,15 @@ const okr = (o) => (o.okr === o.n ? o.kraj : `okres ${o.okr}`);
 const zoznam = (t, f) => t.map((o, i) => `${i + 1}. ${o.n}: ${f(o)}`).join('\n');
 const TAGY = '#slovensko #mestovcislach';
 
+const SERIA = '<div style="left:72px;top:352px;font-size:34px;font-weight:700;padding:10px 24px;border-radius:99px;background:#ffc04d;color:#0b1424">Číslo pre samosprávu</div>';
+const STRED = (h) => `<div style="position:static;text-align:center;line-height:1.12">${h}</div>`;
+const PONUKA = { typ: 'g', obr: obr('p-obce-1'), hore: 280, nadpis: 'Chcete takýto obrázok<br>o svojej obci?', html: `<div class="tmd" style="height:560px;background:linear-gradient(#03050900,#030509e8 35%)"></div>${veta('Pripravíme vám grafiku s vašimi číslami a\u00a0porovnaním s\u00a0okolím. Na web, sociálne siete aj do novín.', 985)}<div style="left:72px;top:1175px;font-size:42px;font-weight:700;color:#ffc04d">Napíšte nám správu alebo e-mail</div>`, zdroj: 'info@mestovcislach.sk' };
+// Posuny popisov od bodov v scénach januar-1.py
+const POSUN = {
+  okresy: { Senec: [150, -230], Pezinok: [90, -130], Bratislava: [150, 240], 'Košice - okolie': [-270, 250], Medzilaborce: [-60, -210], Snina: [-90, 270] },
+  senec: [215, 420], medzilaborce: [850, 560],
+  trasy: { 'Vysoké Tatry': [190, -40], Bratislava: [130, 300], Ružomberok: [-60, -200], 'Banská Bystrica': [-30, 250], Košice: [20, 260], Terchová: [-190, -90] },
+};
 export const TEMY = {
   // Na pripnutie: platí dlhodobo, preto bez čísel, ktoré rýchlo starnú. Zdroje podľa src/lib/synchronizacia.ts.
   'kto-sme': (D) => ({
@@ -21,6 +30,37 @@ export const TEMY = {
     tagy: `${TAGY} #obec #mesto`,
     popisy: [`Kto sme a odkiaľ máme čísla. Na webe je ${cis(D.obce.length)} miest a obcí Slovenska.`, 'Zdroje: Štatistický úrad SR, účtovné závierky obcí, Centrálny register zmlúv, úrady práce a ministerstvá, SHMÚ, ŽSR a OpenStreetMap.', 'Pri čísle je vždy zdroj, chyby preveríme, web prevádzkuje IT Future s. r. o.'],
   }),
+  // Séria pre starostov a zastupiteľstvá (vykanie, posledná snímka ponúka podklady). Neutrálne: pásma podľa veľkosti, žiadna obec sa nemenuje ako horšia.
+  'samosprava-uver': (D) => {
+    const S = D.samosprava.uver, b = body('s-uver-2'), z = `Zdroj: Register účtovných závierok, ${S.rok}`;
+    return {
+      vykanie: true,
+      snimky: [
+        { typ: 'g', obr: obr('s-uver-1'), nadpis: 'Koľko obcí nemá<br>žiadny bankový úver?', html: SERIA + velke(`${cis(S.p)} %`, `Bez úveru je ${cis(S.bez)}<br>z ${cis(S.pocet)} obcí.`, { v: 170, y: 1085, f: '#ffc04d', tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr('s-uver-2'), nadpis: 'Podiel obcí bez úveru<br>podľa počtu obyvateľov', velkost: 68, p: S.pasma.flatMap((r, i) => [[`<b>${cis(r.p)} %</b>`, b[`h${i}`][0], b[`h${i}`][1] - [60, 40, 40, 40, 105][i], 46, '#ffd27a'], [STRED(r.n.replace(' až ', '<br>až ').replace(' a viac', '<br>a viac').replace('do ', 'do<br>')), b[`d${i}`][0], b[`d${i}`][1] + 62, 31]]), html: veta('Čím menšia obec, tým častejšie je bez úveru. Do ktorej skupiny patrí tá vaša?', 1100), zdroj: z },
+        PONUKA,
+      ],
+      kontrola: S.pocet > 2700 && S.pasma.every((r, i, a) => !i || r.p < a[i - 1].p),
+      text: `Číslo pre samosprávu: ${cis(S.p)} %\n\nToľko obcí malo na konci roka ${S.rok} v účtovnej závierke nulu v riadku bankové úvery. Je ich ${cis(S.bez)} z ${cis(S.pocet)}, ktorých závierky máme.\n\nPodiel obcí bez úveru podľa počtu obyvateľov:\n${S.pasma.map((r) => `• ${r.n}: ${cis(r.p)} %`).join('\n')}\n\nÚver sám osebe nie je dobrý ani zlý, často ním obec financuje školu, cestu alebo kanalizáciu. Iné záväzky v tomto čísle nie sú.\n\nPracujete pre obec alebo mesto? Pripravíme vám grafiku s vašimi číslami a porovnaním s okolím. Napíšte nám správu.\n\nZdroj: Register účtovných závierok, vlastný výpočet`,
+      tagy: `${TAGY} #samosprava #starosta #obec`,
+      popisy: [`${cis(S.p)} % obcí nemalo na konci roka ${S.rok} žiadny bankový úver.`, `Obce bez úveru podľa počtu obyvateľov: ${S.pasma.map((r) => `${r.n} ${cis(r.p)} %`).join(', ')}.`, 'Ponuka: pripravíme grafiku s číslami vašej obce.'],
+    };
+  },
+  'samosprava-odpad': (D) => {
+    const S = D.samosprava.odpad, a = body('s-odpad-1'), b = body('s-odpad-2'), z = `Zdroj: ŠÚ SR, ${S.rok}, medián obcí`, [m, v] = [S.pasma[0], S.pasma.at(-1)];
+    return {
+      vykanie: true,
+      snimky: [
+        { typ: 'g', obr: obr('s-odpad-1'), nadpis: 'Koľko zmesového odpadu<br>vyhodí jeden obyvateľ?', velkost: 70, html: SERIA + `<div class="tmd" style="height:330px"></div>` + [[m, 'k0', 'obce do 500 ľudí'], [v, 'k1', 'od 5 000 ľudí']].map(([r, k, n]) => `<div style="left:${a[k][0] - 230}px;width:460px;top:1080px;text-align:center"><b style="position:static;font:700 104px/1 JB;letter-spacing:-.06em;color:#ffc04d">${cis(r.v)}\u2009kg</b><div style="top:112px;left:0;width:460px;font-size:38px;font-weight:700">${n}</div></div>`).join(''), zdroj: z },
+        { typ: 'g', obr: obr('s-odpad-2'), nadpis: 'Kde je vaša obec?', html: veta('Zmesový odpad na obyvateľa za rok. Jedno vrece je asi 10 kg.', 1140), p: S.pasma.map((r, i) => [STRED(`<b>${cis(r.v)} kg</b><br>${r.n}`), b[`k${i}`][0], b[`k${i}`][1] + 58, 34, '#fff']), zdroj: z },
+        PONUKA,
+      ],
+      kontrola: S.pocet > 2700 && S.pasma.every((r, i, x) => !i || r.v > x[i - 1].v),
+      text: `Číslo pre samosprávu: ${cis(S.v)} kg\n\nToľko zmesového odpadu na obyvateľa mala v roku ${S.rok} prostredná obec na Slovensku: polovica obcí má menej, polovica viac.\n\nS veľkosťou obce množstvo rastie:\n${S.pasma.map((r) => `• ${r.n} obyvateľov: ${cis(r.v)} kg`).join('\n')}\n\nPorovnávajte sa preto s podobne veľkými obcami. Čísla vašej obce sú na jej stránke.\n\nPracujete pre obec alebo mesto? Pripravíme vám grafiku s vašimi číslami a porovnaním s okolím. Napíšte nám správu.\n\nZdroj: Štatistický úrad SR, medián ${cis(S.pocet)} obcí, vlastný výpočet`,
+      tagy: `${TAGY} #samosprava #starosta #odpad`,
+      popisy: [`V obciach do 500 ľudí pripadá na obyvateľa ${cis(m.v)} kg zmesového odpadu ročne, v obciach od 5 000 ľudí ${cis(v.v)} kg.`, `Podľa počtu obyvateľov: ${S.pasma.map((r) => `${r.n} ${cis(r.v)} kg`).join(', ')}.`, 'Ponuka: pripravíme grafiku s číslami vašej obce.'],
+    };
+  },
   'kde-pribuda-ludi': (D) => {
     const t = top(D, 'z10', { min: 2000 }), dole = D.obce.filter((o) => o.z10 < 0).length, hore = D.obce.filter((o) => o.z10 > 0).length;
     const posun = [[60, -30], [90, -190], [60, -30], [-210, -250], [60, 90]], r = `${D.rokObyv - 10} – ${D.rokObyv}`, z = `Zdroj: ŠÚ SR, ${r}`;
@@ -123,6 +163,47 @@ export const TEMY = {
       text: `Kde na Slovensku prespí najviac turistov naraz?\n\nPočet lôžok v ubytovacích zariadeniach, rok ${D.rokLozok}:\n${zoznam(t, f)}\n\nV týchto piatich je ${podiel} % všetkých lôžok v obciach, za ktoré štatistický úrad údaj zverejňuje. Kde vítaš nový rok ty?\n\nZdroj: Štatistický úrad SR`,
       tagy: `${TAGY} #silvester #dovolenka`,
       popisy: [`Najviac turistických lôžok má ${t[0].n}, ${f(t[0])}.`, `Rebríček: ${t.map((o) => `${o.n} ${f(o)}`).join(', ')}.`, `V piatich obciach je ${podiel} % lôžok.`],
+    };
+  },
+
+  // Január 2027, grafické príspevky (scény grafika/sceny/januar-1.py)
+  'okresy-rast': (D) => {
+    const o = D.okresy, hore = o.filter((x) => x.z > 0).length, a = o[0], b = o.at(-1), m = body('j-okr-1'), d = body('j-okr-2'), r = `${D.rokObyv - 10} – ${D.rokObyv}`, z = `Zdroj: ŠÚ SR, ${r}`, tis = (v) => cis(Math.round(v / 1000));
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j-okr-1'), nadpis: 'Ktoré okresy rastú<br>a ktoré sa zmenšujú?', ...popisy([a, ...o.slice(1, 3), o.find((x) => x.n === 'Košice - okolie'), b, o.at(-2)].map((x) => [`${x.n.replace(' - ', '-')} <b>${zn(x.z)}</b>`, m[x.n], ...POSUN.okresy[x.n], 32, x.z > 0 ? '#7eeaff' : '#ff9aa4'])), html: `${popisy([a, ...o.slice(1, 3), o.find((x) => x.n === 'Košice - okolie'), b, o.at(-2)].map((x) => ['', m[x.n], ...POSUN.okresy[x.n], 32, x.z > 0 ? '#7eeaff' : '#ff9aa4'])).html}${velke(`${hore} zo ${o.length}`, 'okresov má viac ľudí ako pred 10 rokmi', { v: 100, y: 1105, f: '#7eeaff', tien: 70 })}`, zdroj: z },
+        { typ: 'g', obr: obr('j-okr-2'), nadpis: 'Senec a Medzilaborce:<br>10 rokov rozdielu', velkost: 68, p: [[`${a.n}<br><b>${tis(a.pred)} → ${tis(a.teraz)} tisíc</b>`, ...POSUN.senec, 38, '#7eeaff', 1], [`${b.n}<br><b>${tis(b.pred)} → ${tis(b.teraz)} tisíc</b>`, ...POSUN.medzilaborce, 38, '#ff9aa4', 1]], html: veta('Jeden domček je tisíc ľudí. Žlté pribudli za 10 rokov, tmavý ubudol. Ako je na tom tvoj okres?', 1080), zdroj: z },
+      ],
+      kontrola: a.n === 'Senec' && b.n === 'Medzilaborce' && o.length === 72 && d.Senec != null,
+      text: `Ktoré okresy na Slovensku rastú a ktoré sa zmenšujú?\n\nZa 10 rokov pribudli ľudia v ${hore} zo ${o.length} okresov (Bratislavu a Košice berieme ako celok).\n\nNajviac rástli:\n${o.slice(0, 3).map((x) => `• ${x.n} ${zn(x.z)}`).join('\n')}\n\nNajviac sa zmenšili:\n${o.slice(-3).reverse().map((x) => `• ${x.n} ${zn(x.z)}`).join('\n')}\n\nAko je na tom ten tvoj?\n\nZdroj: Štatistický úrad SR, ${r}, vlastný výpočet. Časť zmeny môže súvisieť s prechodom na údaje zo sčítania 2021.`,
+      tagy: `${TAGY} #okres #byvanie`,
+      popisy: [`Mapa okresov: ľudí pribudlo v ${hore} zo ${o.length}. Najviac Senec ${zn(a.z)}, najviac ubudlo v okrese Medzilaborce ${zn(b.z)}.`, `Okres Senec má ${tis(a.teraz)} tisíc ľudí, pred 10 rokmi ${tis(a.pred)} tisíc. Medzilaborce ${tis(b.teraz)} tisíc, predtým ${tis(b.pred)} tisíc.`],
+    };
+  },
+  'turisticke-trasy': (D) => {
+    const t = top(D, 'turist', { n: 6 }), n = D.obce.filter((o) => o.turist > 0).length, b = body('j-trasy-2'), f = (o) => `${cis(o.turist)} km`, z = `Zdroj: OpenStreetMap, ${D.denTrasy}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j-trasy-1'), nadpis: 'Ktorá obec má najviac<br>turistických chodníkov?', velkost: 68, html: `<div class="tmd" style="height:480px"></div>${veta(`Značená turistická trasa vedie cez ${cis(n)} slovenských obcí. Tipneš si víťaza?`, 1110)}`, zdroj: z },
+        { typ: 'g', obr: obr('j-trasy-2'), hore: 280, nadpis: `Vysoké Tatry vyhrali<br>o necelé 3 kilometre`, ...popisy(t.map((o, i) => [`${o.n} <b>${f(o)}</b>`, [b[o.n][0], b[o.n][1] - 280], ...POSUN.trasy[o.n], 32, i ? '#ffffff' : '#ffd27a'])), zdroj: `OpenStreetMap, ${D.denTrasy}, značené trasy na území obce<br>Terén: Copernicus` },
+      ],
+      kontrola: t[0].n === 'Vysoké Tatry' && t[1].n === 'Bratislava' && t[0].turist - t[1].turist < 3,
+      text: `Ktorá obec má na svojom území najviac značených turistických trás?\n\n${zoznam(t, f)}\n\nMesto Vysoké Tatry má pred Bratislavou náskok necelé 3 kilometre. Trasa vedie cez ${cis(n)} obcí. Kam sa vyberieš na prvú túru v tomto roku?\n\nZdroj: OpenStreetMap k ${D.denTrasy}, vlastný výpočet. Mapu dopĺňajú dobrovoľníci, dĺžky sú preto približné.`,
+      tagy: `${TAGY} #turistika #tatry #hory`,
+      popisy: [`Turisti pri smerovníku pod horami. Značená trasa vedie cez ${cis(n)} obcí.`, `Najviac kilometrov trás: ${t.map((o) => `${o.n} ${f(o)}`).join(', ')}.`],
+    };
+  },
+  'prva-zmienka': (D) => {
+    const s = D.zmienky.filter((x) => x.s >= 11 && x.s <= 17), spolu = D.najstarsie.length, naj = s.reduce((a, b) => (b.p > a.p ? b : a)), t = D.najstarsie.slice(0, 4), b = body('j-zmien-2'), z = 'Zdroj: Wikidata, prvá písomná zmienka';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j-zmien-1'), nadpis: 'Kedy sa o tvojej obci<br>písalo prvý raz?', html: `<div class="tmd" style="height:480px"></div>${veta(`Najstaršie zmienky majú ${t[0].n} (${t[0].rok}) a ${t[1].n} (${t[1].rok}), potom ${t[2].n} a ${t[3].n} (${t[2].rok}).`, 1080)}`, zdroj: z },
+        { typ: 'g', obr: obr('j-zmien-2'), nadpis: 'Najviac obcí sa prvý raz<br>spomína v 13. storočí', velkost: 66, p: s.flatMap((x, i) => [[`<b>${cis(x.p)}</b>`, b[`h${i}`][0], b[`h${i}`][1] - 34, 42, x === naj ? '#ffc04d' : '#fff'], [STRED(`${x.s}.<br>storočie`), b[`d${i}`][0], b[`d${i}`][1] + 62, 28]]), html: veta('Počet obcí podľa storočia. Jeden zvitok je približne 20 obcí.', 1130), zdroj: z },
+      ],
+      kontrola: naj.s === 13 && t[0].n === 'Nitra' && t[2].rok === t[3].rok,
+      text: `Kedy sa o tvojej obci písalo prvý raz?\n\nNajstaršie písomné zmienky:\n${t.map((x) => `• ${x.n}: ${x.rok}`).join('\n')}\n\nNajviac obcí, ${cis(naj.p)}, sa prvý raz spomína v 13. storočí. Údaj máme pre ${cis(spolu)} obcí.\n\nZ ktorého roku je tá tvoja?\n\nZdroj: Wikidata. Pri niektorých obciach historici uvádzajú aj iný rok.`,
+      tagy: `${TAGY} #historia #obec #dejiny`,
+      popisy: [`Stredoveké mestečko s listinou. Najstaršie zmienky: ${t.map((x) => `${x.n} ${x.rok}`).join(', ')}.`, `Počet obcí podľa storočia prvej zmienky: ${s.map((x) => `${x.s}. storočie ${cis(x.p)}`).join(', ')}.`],
     };
   },
 };
