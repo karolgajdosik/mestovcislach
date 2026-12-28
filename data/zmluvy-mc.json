@@ -5,11 +5,11 @@
   "licencia": "verejné údaje podľa zákona č. 211/2000 Z. z."
  },
  "od": "2022-01-01",
- "do": "2026-12-26",
+ "do": "2026-12-27",
  "mestske_casti": {
   "Devín": {
-   "zmluv": 578,
-   "suma": 1794200,
+   "zmluv": 579,
+   "suma": 1829700,
    "roky": {
     "2022": [
      63,
@@ -28,8 +28,8 @@
      598785
     ],
     "2026": [
-     112,
-     172954
+     113,
+     208454
     ]
    },
    "fyzicke_osoby": {
@@ -98,6 +98,12 @@
      "suma": 70159
     },
     {
+     "nazov": "DADON, s.r.o.",
+     "ico": "45643679",
+     "zmluv": 3,
+     "suma": 54500
+    },
+    {
      "nazov": "PEVA Service s. r. o.",
      "ico": "53561261",
      "zmluv": 1,
@@ -108,12 +114,6 @@
      "ico": "36064645",
      "zmluv": 2,
      "suma": 25000
-    },
-    {
-     "nazov": "DADON, s.r.o.",
-     "ico": "45643679",
-     "zmluv": 2,
-     "suma": 19000
     },
     {
      "nazov": "CSAKOM spol. s r.o.",
@@ -5004,5 +5004,5 @@
    }
   }
  },
- "aktualizovane": "2026-12-27T11:54:46+00:00"
+ "aktualizovane": "2026-12-28T14:34:43+00:00"
 }
