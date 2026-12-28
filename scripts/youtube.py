@@ -2,7 +2,7 @@
 
 python scripts/youtube.py kontrola    – overí kľúč a kanál, vypíše zverejnené videá, nič nezverejní
 python scripts/youtube.py video <id>  – zverejní jedno schválené video (napr. skúšobné)
-python scripts/youtube.py dalsie      – zverejní najstaršie schválené video, ktoré už vyšlo na Facebooku aj Instagrame (najviac jedno denne)
+python scripts/youtube.py dalsie      – zverejní najstaršie schválené video (kreslené majú prednosť), ktoré už vyšlo na Facebooku aj Instagrame (najviac jedno denne)
 Prostredie: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
 """
 from __future__ import annotations
@@ -77,7 +77,7 @@ def udaje(p: dict) -> dict:
     popis = f"{p['text']}\n\nSvoju obec nájdeš na mestovcislach.sk, odkaz je v profile kanála.\n\n{p['tagy']}".strip()
     return {
         "snippet": {"title": nazov(p), "description": popis, "tags": [t.lstrip("#") for t in p["tagy"].split()], "categoryId": VZDELAVANIE, "defaultLanguage": "sk"},
-        "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False},
+        "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": "umelá inteligencia" in p["text"]},
     }
 
 
@@ -122,7 +122,7 @@ def vyber(vsetky: list[dict]) -> dict | None:
     if any(p.get("yt") and p.get("yt_datum") == dnes() for p in vsetky):
         return None  # plánovaných behov je denne viac, lebo GitHub ich spúšťa s meškaním
     vysli = [p for p in vsetky if moze_ist(p) and all(p[k] and p[k] != s.PREBIEHA for k in ("fb", "ig"))]
-    return min(vysli, key=lambda p: (p["datum"], p["id"]), default=None)
+    return min(vysli, key=lambda p: (not p.get("kreslene"), p["datum"], p["id"]), default=None)
 
 
 def zverejni(h: dict, p: dict, priecinok: Path, ulozit) -> str:

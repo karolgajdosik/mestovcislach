@@ -18,6 +18,9 @@ class Vyber(unittest.TestCase):
             self.assertIsNone(y.vyber([p(**zle)]), zle)
         self.assertEqual(y.vyber([p("b"), p("c", datum="2027-01-09")])["id"], "c")
 
+    def test_kreslene_ma_prednost(self):
+        self.assertEqual(y.vyber([p("b", datum="2027-01-02"), p("c", kreslene=True)])["id"], "c")
+
     def test_najviac_jedno_denne(self):
         self.assertIsNone(y.vyber([p(yt="v", yt_datum=y.dnes()), p("b")]))
         self.assertEqual(y.vyber([p(yt="v", yt_datum="2026-01-01"), p("b")])["id"], "b")
@@ -35,6 +38,10 @@ class Texty(unittest.TestCase):
         for zle in ("x" * 101, "a <b>"):
             with self.assertRaises(s.Chyba):
                 y.nazov(p(yt_nazov=zle))
+
+    def test_umely_hlas_sa_prizna(self):
+        self.assertFalse(y.udaje(p())["status"]["containsSyntheticMedia"])
+        self.assertTrue(y.udaje(p(text="Veta.\n\nHlas: umelá inteligencia."))["status"]["containsSyntheticMedia"])
 
     def test_pripravene_videa(self):
         for q in s.nacitaj(y.WEB):
