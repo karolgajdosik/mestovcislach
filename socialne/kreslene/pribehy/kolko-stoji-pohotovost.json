@@ -1,0 +1,34 @@
+{
+  "web": "doplatky",
+  "nazov": "Koľko sa platí na pohotovosti",
+  "tema": "Pohotovosť",
+  "nahlad": 2,
+  "vety": [
+    [
+      "Koľko zaplatíš na pohotovosti? Dve eurá, alebo desať?",
+      "Koľko zaplatíš na pohotovosti? 2 eurá, alebo 10?"
+    ],
+    [
+      "Na ambulantnej pohotovosti sú to dve eurá.",
+      "Na ambulantnej pohotovosti sú to 2 eurá."
+    ],
+    [
+      "Na urgente v nemocnici zvyčajne desať.",
+      "Na urgente v nemocnici zvyčajne 10."
+    ],
+    [
+      "Keď ťa tam pošlú z pohotovosti, zaplatíš spolu len dve eurá.",
+      "Keď ťa tam pošlú z pohotovosti, zaplatíš spolu len 2 eurá."
+    ],
+    [
+      "Hneď po úraze, alebo keď si ťa v nemocnici nechajú, neplatíš nič.",
+      "Hneď po úraze, alebo keď si ťa v nemocnici nechajú, neplatíš nič."
+    ],
+    [
+      "Najbližšiu pohotovosť nájdeš na webe Doplatky liekov.",
+      "Najbližšiu pohotovosť nájdeš na webe Doplatky liekov."
+    ]
+  ],
+  "text": "Koľko sa platí na pohotovosti?\n\n• ambulantná alebo zubná pohotovosť: 2 €\n• návšteva lekára pevnej pohotovosti u teba doma: 10 €\n• urgent v nemocnici: 10 €\n• urgent, keď ťa tam pošlú priamo z pohotovosti: spolu 2 €\n\nNeplatíš hneď po úraze (okrem úrazu po alkohole či drogách), keď ťa prijmú do nemocnice alebo keď ošetrenie na urgente trvá viac ako dve hodiny. V okresoch bez pohotovosti stojí urgent v určených hodinách 2 €.\n\nPri ohrození života volaj 155 alebo 112.\n\nZdroj: zákon č. 577/2004 Z. z., § 38 a § 38a, v znení od 1. 1. 2027.",
+  "tagy": "#doplatkyliekov #pohotovost #urgent #slovensko"
+}
