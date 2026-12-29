@@ -92,7 +92,7 @@ window.kresli=async(sn,D,posledna,web='mesto')=>{
   const pribeh=sn.typ[0]==='p';
   await Promise.all(['700 20px SG','500 20px SG','700 20px JB','500 20px JB'].map(f=>document.fonts.load(f,'ľščťžý0')));
   const[tr,html,po]=T[sn.typ](sn),Z=ZNACKY[web];
-  document.body.innerHTML=`<div class="s ${tr} ${web}">${html}${window.znacka(Z)}<div class="zd">${sn.zdroj}</div><div class="sip">${posledna?Z.web:pribeh?'Odpoveď je na ďalšom obrázku →':Z.dalej??'Potiahni →'}</div></div>`;
+  document.body.innerHTML=`<div class="s ${tr} ${web}">${html}${window.znacka(Z)}<div class="zd">${sn.zdroj}</div><div class="sip">${posledna?Z.web:pribeh?'Odpoveď je na ďalšom obrázku →':sn.dalej??Z.dalej??'Potiahni →'}</div></div>`;
   if(po)po(D);
   await Promise.all([...document.images].map(i=>i.decode()));
   // Kontrola, že text nepreteká mimo obrázka

@@ -274,4 +274,98 @@ export const TEMY = {
       popisy: [`Zubná ambulancia. V registroch krajov ich je ${cis(D.zubov)}.`, `Zubné ambulancie na 10-tisíc obyvateľov: ${K.map((x) => `${x.n} ${cis(x.na10, 1)}`).join(', ')}.`],
     };
   },
+  // Január 11. až 17., scény januar-3-doplatky.py
+  'hradene-pomocky': (D) => {
+    const P = D.pomocky, b = body('j3-pom-1'), c = body('j3-pom-2'), h = 330, x = (k) => P.skupiny.find((o) => o.k === k).p, z = 'Zdroj: MZ SR, zoznam od 1. 10. 2026';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j3-pom-1'), hore: h, nadpis: 'Poisťovňa nehradí<br>len lieky', velkost: 80, p: [['vozík', 0], ['ortéza', 1], ['barla', 2], ['okuliare', 3], ['načúvací prístroj', 4], ['obväz', 5]].map(([t, i]) => [t, b[`p${i}`][0], [440, 530, 530][i] ?? b[`p${i}`][1] - h + 30, 29, '#fff', 1]), html: velke(cis(P.spolu), 'zdravotníckych pomôcok bolo v zozname hradených pomôcok', { v: 150, y: 1060, f: '#7dffc0', tien: 80 }), zdroj: z },
+        { typ: 'g', obr: obr('j3-pom-2'), nadpis: 'Čoho je v zozname<br>najviac?', velkost: 80, p: [['A', 'obväzy<br>a náplasti'], ['J', 'ortézy<br>a protézy'], ['N', 'pomôcky<br>na sluch'], ['L', 'vozíky<br>a chodúľky'], ['D', 'pre ľudí<br>s cukrovkou']].map(([k, t], i) => [STRED(`<b style="font-size:46px;color:#7dffc0">${cis(x(k))}</b><br>${t}`), c[`d${i}`][0], c[`d${i}`][1] + 40, 29, '#fff']), html: veta('Predpisuje ich lekár na poukaz. Doplatok aj počet kusov určuje zoznam.', 1115), zdroj: z },
+      ],
+      kontrola: P.spolu > 4000 && x('A') > x('J') && x('J') > x('N') && x('N') > x('L') && x('L') > x('D'),
+      text: `Poisťovňa nehradí len lieky. Prispieva aj na zdravotnícke pomôcky.\n\nV zozname platnom od 1. októbra 2026 ich bolo ${cis(P.spolu)}. Napríklad:\n• obväzy, náplasti a pomôcky na podanie lieku: ${cis(x('A'))}\n• ortézy, protézy a príslušenstvo: ${cis(x('J'))}\n• načúvacie prístroje a príslušenstvo: ${cis(x('N'))}\n• vozíky, chodúľky a postele: ${cis(x('L'))}\n• pomôcky pre ľudí s cukrovkou: ${cis(x('D'))}\n\nPri každej je určené, koľko zaplatí poisťovňa a ako často na ňu máš nárok. Opýtaj sa na to svojho lekára.\n\nVedel si, že sú v zozname aj okuliare?\n\nZdroj: Ministerstvo zdravotníctva SR, zoznam kategorizovaných zdravotníckych pomôcok od 1. 10. 2026, vlastný výpočet`,
+      tagy: `${TAGY} #pomocky #poistovna`,
+      popisy: [`Vozík, ortéza, barla, okuliare, načúvací prístroj a obväz. V zozname bolo ${cis(P.spolu)} zdravotníckych pomôcok.`, `Počty: obväzy a náplasti ${cis(x('A'))}, ortézy a protézy ${cis(x('J'))}, pomôcky na sluch ${cis(x('N'))}, vozíky a chodúľky ${cis(x('L'))}, pre ľudí s cukrovkou ${cis(x('D'))}.`],
+    };
+  },
+  // Rozsah prehliadky: zákon č. 577/2004 Z. z., príloha č. 2, znenie od 1. 1. 2027
+  'co-zahrna-prehliadka': () => {
+    const b = body('j3-pre-2'), z = 'Zdroj: zákon č. 577/2004 Z. z., príloha 2';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j3-pre-1'), nadpis: 'Na čo máš nárok na<br>preventívnej prehliadke?', velkost: 70, html: velke('2', 'roky, tak často má na ňu dospelý nárok. Darca krvi každý rok.', { v: 180, y: 1040, f: '#7dffc0', tien: 100 }), zdroj: z },
+        { typ: 'g', obr: obr('j3-pre-2'), nadpis: 'Čo k nej patrí', velkost: 88, p: ['tlak a pulz', 'váha a výška', 'krv', 'moč', 'kontrola<br>očkovania', 'EKG<br>po štyridsiatke'].map((t, i) => [STRED(t), b[`p${i}`][0], [515, 440, 465][i] ?? b[`p${i}`][1] + 22, 36, i === 5 ? '#ffd27a' : '#fff']), html: veta('Po štyridsiatke pribúda aj cholesterol a tuky v krvi, od päťdesiatky test na skrytú krv v stolici.', 1070), zdroj: z },
+      ],
+      kontrola: true,
+      text: 'Kedy si bol naposledy na preventívnej prehliadke? Dospelý má na ňu u všeobecného lekára nárok raz za dva roky, darca krvi každý rok.\n\nPatrí k nej:\n• tlak a pulz,\n• hmotnosť a výška,\n• vyšetrenie krvi a moču,\n• kontrola očkovania.\n\nPo štyridsiatke pribúda EKG, cholesterol a tuky v krvi. Od 50 do 75 rokov aj test na skrytú krv v stolici, raz za dva roky.\n\nPlatí ju poisťovňa. Lekár môže podľa tvojho stavu odporučiť aj ďalšie vyšetrenia.\n\nPošli to niekomu, kto prehliadku odkladá.\n\nZdroj: zákon č. 577/2004 Z. z., príloha č. 2, znenie od 1. 1. 2027',
+      tagy: `${TAGY} #prevencia #prehliadka`,
+      popisy: ['Lekár meria pacientovi tlak v ambulancii. Nárok na prehliadku je raz za dva roky.', 'Šesť vyšetrení: tlak a pulz, váha a výška, krv, moč, kontrola očkovania, po štyridsiatke EKG.'],
+    };
+  },
+  'lekarne-v-sobotu': (D) => {
+    const H = D.hodiny, h = 330, z = `Zdroj: e-VÚC, ${D.lekarneDen}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j3-sob-1'), nadpis: 'Ktorá lekáreň má<br>v sobotu otvorené?', velkost: 78, html: velke('1 z 3', `Otvorených je ${cis(H.sobota)} z ${cis(H.spolu)} verejných lekární, ktoré uvádzajú hodiny`, { v: 150, y: 1060, f: '#7dffc0', tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr('j3-sob-2'), hore: h, nadpis: 'Po tretej popoludní<br>už len každá šiesta', velkost: 72, html: velke(cis(H.sobota15), 'lekární má v sobotu otvorené aj po 15.00', { v: 150, y: 1060, f: '#ffd27a', tien: 90 }), zdroj: z },
+      ],
+      kontrola: Math.round(H.spolu / H.sobota) === 3 && Math.round(H.spolu / H.sobota15) === 6,
+      text: `Potrebuješ lekáreň v sobotu? Radšej si vopred over hodiny.\n\nZ ${cis(H.spolu)} verejných lekární, ktoré majú v registri uvedené hodiny, má v sobotu otvorené ${cis(H.sobota)}, teda asi každá tretia. Po 15.00 ich je už len ${cis(H.sobota15)}, asi každá šiesta.\n\nKeď je zatvorené, pomôže lekáreň s pohotovostnou službou. Rozpis služieb zverejňuje kraj.\n\nMáš v okolí lekáreň, ktorá funguje aj v sobotu poobede?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.lekarneDen}, bežné otváracie hodiny bez pobočiek, vlastný výpočet`,
+      tagy: `${TAGY} #lekaren #sobota`,
+      popisy: [`Deväť lekární, svietia tri. V sobotu má otvorené ${cis(H.sobota)} z ${cis(H.spolu)} lekární.`, `Námestie o tretej popoludní, zo šiestich lekární svieti jedna. Po 15.00 je otvorených ${cis(H.sobota15)}.`],
+    };
+  },
+  'stiahnuty-liek': (D) => {
+    const S = D.stiahnute, h = 350, z = 'Zdroj: ŠÚKL, oznámenia 2026';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j3-sti-1'), hore: h, nadpis: 'Čo znamená, že liek<br>sťahujú z trhu?', velkost: 76, html: velke(cis(S.pocet), 'oznámení o stiahnutí z lekární zverejnil v roku 2026 Štátny ústav pre kontrolu liečiv', { v: 160, y: 1050, f: '#7dffc0', tien: 100 }), zdroj: z },
+        { typ: 'g', obr: obr('j3-sti-2'), nadpis: 'Väčšinou ide len<br>o niektoré šarže', velkost: 78, html: velke(`${S.sarze} zo ${S.pocet}`, 'oznámení sa týkalo len vybraných šarží. Číslo šarže je na krabičke.', { v: 118, y: 1060, f: '#ffd27a', tien: 90 }), zdroj: z },
+      ],
+      kontrola: S.pocet === 14 && S.sarze === 13,
+      text: `Čo znamená, že liek sťahujú z trhu?\n\nLekárne ho prestanú vydávať a vrátia ho dodávateľovi. V roku 2026 zverejnil Štátny ústav pre kontrolu liečiv ${S.pocet} takých oznámení. V ${S.sarze} z nich išlo len o vybrané šarže, nie o celý liek.\n\nŠarža je označenie výrobnej dávky. Nájdeš ju na krabičke, zvyčajne pri dátume použiteľnosti, a oznámenie vždy uvádza, ktorých šarží sa týka. Číslo na obrázku je vymyslené.\n\nMáš doma liek z oznámenia? Neprestaň ho užívať sám, najprv sa opýtaj lekárnika alebo lekára.\n\nVieš, kde má šaržu tvoja krabička?\n\nZdroj: Štátny ústav pre kontrolu liečiv, oznámenia o stiahnutí liekov z trhu, 2026`,
+      tagy: `${TAGY} #lieky #lekaren`,
+      popisy: [`Lekáreň a červený box na vrátené lieky. Oznámení o stiahnutí bolo ${S.pocet}.`, `Krabička pod lupou s vymysleným číslom šarže. ${S.sarze} zo ${S.pocet} oznámení sa týkalo vybraných šarží.`],
+    };
+  },
+  // Skríning podľa podmienok zdravotných poisťovní od 1. 7. 2026: 45 až 74 rokov, raz za 2 roky, na pozývací list
+  'mamografia-kedy': () => {
+    const b = body('j3-mam-2'), h = 270, z = 'Zdroj: zdravotné poisťovne, od 1. 7. 2026';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j3-mam-1'), hore: h, nadpis: 'Kedy má žena nárok<br>na mamografiu?', velkost: 78, html: velke('45 – 74', 'rokov, preventívne raz za dva roky', { v: 140, y: 1060, f: '#ffb0d0', tien: 80 }), zdroj: z },
+        { typ: 'g', obr: obr('j3-mam-2'), nadpis: 'Za ten čas je to<br>až 15 vyšetrení', velkost: 80, p: [['45', 'o0'], ['59', 'o1'], ['73', 'o2']].map(([t, k]) => [`<b>${t}</b>`, b[k][0], b[k][1] - 50, 42, '#ffb0d0', 1]), html: veta('Každá stužka je jedno vyšetrenie. Pozvánku posiela poisťovňa.', 1090), zdroj: z },
+      ],
+      kontrola: Object.keys(b).filter((k) => k[0] === 'k').length === 15,
+      text: 'Mama, sestra, kamarátka. Vedia, že majú nárok na preventívnu mamografiu?\n\nPoisťovňa ju ženám od 45 do 74 rokov hradí raz za dva roky. Pozývací list posiela zdravotná poisťovňa. Ak pozvánka neprišla, opýtaj sa svojej poisťovne alebo gynekológa.\n\nKto chodí na každé vyšetrenie od 45 rokov, absolvuje ich pätnásť.\n\nKeď si na prsníku niečo nahmatáš, nečakaj na pozvánku a choď k lekárovi hneď.\n\nPošli to žene, na ktorej ti záleží.\n\nZdroj: zdravotné poisťovne, podmienky skríningu prsníka od 1. 7. 2026',
+      tagy: `${TAGY} #mamografia #prevencia`,
+      popisy: ['Tri ženy a zdravotníčka pri mamografe. Nárok je od 45 do 74 rokov raz za dva roky.', 'Cesta s pätnástimi ružovými stužkami od 45 do 73 rokov.'],
+    };
+  },
+  'skrining-creva': () => {
+    const b = body('j3-cre-2'), z = 'Zdroj: zákon č. 577/2004 Z. z., príloha 2';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j3-cre-1'), nadpis: 'Vyšetrenie, ktoré<br>zvládneš aj doma', velkost: 80, html: velke('50 – 75', 'V tomto veku máš nárok na test na skrytú krv v stolici', { v: 140, y: 1060, f: '#7dffc0', tien: 80 }), zdroj: z },
+        { typ: 'g', obr: obr('j3-cre-2'), nadpis: 'Ako často?', velkost: 92, p: [['test zo stolice', '2 roky', 'd0', '#8fe0ff'], ['kolonoskopia', '10 rokov', 'd1', '#ffd27a']].map(([t, v, k, f]) => [STRED(`${t}<br><b>raz za ${v}</b>`), b[k][0], b[k][1] + 44, 40, f]), html: veta('Po negatívnej kolonoskopii sa test ďalších desať rokov nerobí.', 1120), zdroj: z },
+      ],
+      kontrola: true,
+      text: 'Test, ktorý vie zachytiť rakovinu čreva skôr, než sa ozve.\n\nTest na skrytú krv v stolici:\n• nárok od 50 do 75 rokov,\n• raz za dva roky,\n• vzorku odoberieš doma, na sadu sa opýtaj všeobecného lekára.\n\nDruhá možnosť je preventívna kolonoskopia, nad 50 rokov raz za desať rokov. Ak dopadla dobre, test sa ďalších desať rokov nerobí.\n\nObe vyšetrenia platí poisťovňa. Ktoré je vhodné pre teba, povie lekár. S krvou v stolici alebo dlhšími ťažkosťami choď k nemu hneď.\n\nPošli to rodičom.\n\nZdroj: zákon č. 577/2004 Z. z., príloha č. 2, znenie od 1. 1. 2027',
+      tagy: `${TAGY} #prevencia #skrining`,
+      popisy: ['Manželia pred domom, pri schránke leží testovacia sada. Nárok na test je od 50 do 75 rokov.', 'Test zo stolice raz za dva roky, kolonoskopia raz za desať rokov.'],
+    };
+  },
+  'lekaren-alebo-vydajna': (D) => {
+    const V = D.vydajne, b = body('j3-vyd-1'), c = body('j3-vyd-2'), z = `Zdroj: e-VÚC, ${D.lekarneDen}`, sp = V.zp + V.orto + V.audio;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j3-vyd-1'), nadpis: 'Lekáreň a výdajňa<br>nie sú to isté', velkost: 80, p: [], html: [['lek', 'lekární vydáva<br>lieky aj pomôcky', '#7dffc0', V.lekarne], ['vyd', 'výdajní vydáva<br>len pomôcky', '#8fb4ff', sp]].map(([k, t, f, v]) => `<div style="left:${b[k][0] - 240}px;width:480px;top:1010px;text-align:center;line-height:1.2;font-size:40px;font-weight:700"><b style="position:static;display:block;font:700 116px/1 JB;letter-spacing:-.06em;color:${f}">${cis(v).replace(/\s/g, '<span style="position:static;display:inline-block;width:.16em"></span>')}</b>${t}</div>`).join(''), zdroj: z },
+        { typ: 'g', obr: obr('j3-vyd-2'), nadpis: 'Tri druhy výdajní', velkost: 84, p: [['zdravotnícke<br>pomôcky', V.zp], ['ortopedické<br>pomôcky', V.orto], ['pomôcky<br>na sluch', V.audio]].map(([t, v], i) => [STRED(`<b style="font-size:64px;color:#8fb4ff">${v}</b><br>${t}`), c[`d${i}`][0], c[`d${i}`][1] + 50, 36, '#fff']), html: veta('S receptom na liek choď do lekárne, výdajňa ti ho nevydá.', 1125), zdroj: z },
+      ],
+      kontrola: V.lekarne > 1900 && V.zp > V.orto && V.orto > V.audio,
+      text: `Prišiel si s receptom do výdajne a poslali ťa preč? Tu je dôvod.\n\n• Verejná lekáreň vydáva lieky aj zdravotnícke pomôcky. Na Slovensku ich je ${cis(V.lekarne)}.\n• Výdajňa vydáva len pomôcky, napríklad vozíky, ortézy alebo načúvacie prístroje. Je ich ${cis(sp)}.\n\nVýdajne sú trojaké: zdravotníckych pomôcok (${V.zp}), ortopedicko-protetických pomôcok (${V.orto}) a audio-protetických pomôcok (${V.audio}).\n\nSlovo „lekáreň“ smú mať v názve len lekárne.\n\nStalo sa ti, že si si ich pomýlil?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.lekarneDen}, zákon č. 362/2011 Z. z.`,
+      tagy: `${TAGY} #lekaren #pomocky`,
+      popisy: [`Dva obchody vedľa seba. Lekární je ${cis(V.lekarne)}, výdajní pomôcok ${cis(sp)}.`, `Výdajne zdravotníckych pomôcok ${V.zp}, ortopedicko-protetických ${V.orto}, audio-protetických ${V.audio}.`],
+    };
+  },
 };

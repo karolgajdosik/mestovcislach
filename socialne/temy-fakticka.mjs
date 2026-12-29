@@ -261,4 +261,100 @@ export const TEMY = {
       popisy: ['Váhy v rovnováhe, na každej strane 75 hlasov.', 'Šesť skupín poslancov, v každej je jedno kreslo prázdne.'],
     };
   },
+  // Január 11. až 17., scény januar-3-fakticka.py
+  'pozmenujuci-navrh': (D) => {
+    const P = D.pozmenujuce, b = body('j3-poz-2'), h = 345, pc = ([a, c]) => Math.round((100 * c) / a), z = `Zdroj: nrsr.sk k ${D.stav}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j3-poz-1'), hore: h, nadpis: 'Čo je pozmeňujúci<br>návrh?', velkost: 84, html: `<div class="tmd" style="height:460px"></div>${veta('Mení text zákona pred záverečným hlasovaním. Hlasuje sa o ňom zvlášť.', 1095)}`, zdroj: 'Zdroj: zákon č. 350/1996 Z. z.' },
+        { typ: 'g', obr: obr('j3-poz-2'), nadpis: 'Koľko ich prejde<br>zo sto?', velkost: 84, p: [['z rozpravy', 'rozprava', '#8fb4ff'], ['z výborov', 'vybory', '#7dffc0']].map(([t, k, f]) => [STRED(`<b style="font-size:84px">${pc(P[k])}</b><br>${t}`), b[k][0], b[k][1] + 40, 42, f]), html: veta('Návrhy z výborov zhŕňa spoločná správa, o ktorej sa hlasuje po bodoch.', 1120), zdroj: z },
+      ],
+      kontrola: pc(P.rozprava) === 20 && pc(P.vybory) === 85, // toľko svetiel je v scéne
+      text: `Čo je pozmeňujúci návrh?\n\nZmena textu zákona, o ktorej sa hlasuje pred zákonom ako celkom. Poslanec ju podáva v rozprave písomne, ďalšie zmeny navrhujú výbory v spoločnej správe.\n\n${OBD[0].toUpperCase() + OBD.slice(1)} poslanci schválili:\n• ${cis(P.rozprava[1])} z ${cis(P.rozprava[0])} hlasovaní o návrhoch z rozpravy, teda ${pc(P.rozprava)} zo 100,\n• ${cis(P.vybory[1])} zo ${cis(P.vybory[0])} hlasovaní o návrhoch výborov, teda ${pc(P.vybory)} zo 100.\n\nJeden návrh môže mať viac hlasovaní, ak sa o jeho bodoch hlasuje oddelene.\n\nVedeli ste, že sa hlasuje aj o jednotlivých zmenách?\n\nZdroj: nrsr.sk k ${D.stav}, zákon č. 350/1996 Z. z., vlastný výpočet`,
+      tagy: `${TAGY} #zakony #vzdelavanie`,
+      popisy: ['Veľký list zákona, do ktorého ľudia na rebríkoch vkladajú nový riadok.', `Zo sto hlasovaní prejde ${pc(P.rozprava)} o návrhoch z rozpravy a ${pc(P.vybory)} o návrhoch z výborov.`],
+    };
+  },
+  // Ústava SR čl. 84 ods. 1, zákon č. 350/1996 Z. z.
+  'kedy-moze-rokovat': () => {
+    const b = body('j3-uzn-2'), h = 485, z = 'Zdroj: Ústava SR, čl. 84, zákon č. 350/1996';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j3-uzn-1'), hore: h, nadpis: 'Koľko poslancov<br>musí byť v sále?', velkost: 84, html: velke('76', 'zo 150. Bez nich sa nedá hlasovať ani začať schôdza.', { v: 180, y: 1040, f: '#ffc04d', tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr('j3-uzn-2'), nadpis: 'A keď neprídu?', velkost: 88, p: [['na začiatku', 'hodina', 'do hodiny', '#ffc04d'], ['počas schôdze', 'stvrt', 'do 15 minút', '#8fb4ff']].map(([t, k, v, f]) => [STRED(`${t}<br><b>${v}</b>`), b[k][0], b[k][1] + 52, 38, f, 1]), html: `<div class="tmd" style="height:420px"></div>${veta('Ak sa dovtedy nezíde 76 poslancov, schôdza sa odloží alebo preruší.', 1110)}`, zdroj: 'Zdroj: zákon č. 350/1996 Z. z.' },
+      ],
+      kontrola: true,
+      text: 'Koľko poslancov musí byť v sále, aby mohol parlament rozhodovať?\n\nNadpolovičná väčšina všetkých, teda aspoň 76 zo 150. Volá sa to uznášaniaschopnosť.\n\nKeď sa ich toľko nezíde:\n• do hodiny po začiatku schôdze, predsedajúci ju odloží na ďalší rokovací deň,\n• počas schôdze ani do 15 minút, predsedajúci ju preruší.\n\nPreto sa pred hlasovaním poslanci prezentujú, aby bolo jasné, koľko ich je v sále.\n\nVedeli ste to?\n\nZdroj: Ústava SR, čl. 84, zákon č. 350/1996 Z. z.',
+      tagy: `${TAGY} #ustava #vzdelavanie`,
+      popisy: ['Sála parlamentu so 76 obsadenými kreslami zo 150.', 'Dvoje hodín: na začiatku sa čaká najviac hodinu, počas schôdze 15 minút.'],
+    };
+  },
+  'zakony-vratene-prezidentom': (D) => {
+    const [n, z1] = D.vratene, b = body('j3-vra-2'), h = 285, z = `Zdroj: nrsr.sk k ${D.stav}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j3-vra-1'), hore: h, nadpis: 'Čo sa stane, keď<br>prezident zákon vráti?', velkost: 72, html: `<div class="tmd" style="height:430px"></div>${veta('Poslanci hlasujú znova. Na schválenie potrebujú aspoň 76 hlasov.', 1090)}`, zdroj: 'Zdroj: Ústava SR, čl. 84, 87 a 102' },
+        { typ: 'g', obr: obr('j3-vra-2'), nadpis: `${z1} z ${n} zákonov<br>poslanci schválili znova`, velkost: 72, ...popisy([['neprešiel <b>1</b>', b.zly, -40, 95, 36, '#ffa99c']]), zdroj: z },
+      ],
+      kontrola: n === 13 && z1 === 12,
+      text: `Čo sa stane, keď prezident zákon nepodpíše a vráti ho parlamentu?\n\nMá na to 15 dní. Poslanci potom o zákone hlasujú znova a na schválenie potrebujú aspoň 76 hlasov, nestačí väčšina prítomných. Ak prejde, musí sa vyhlásiť aj bez podpisu prezidenta.\n\n${OBD[0].toUpperCase() + OBD.slice(1)} poslanci opätovne hlasovali o ${n} vrátených zákonoch. Schválili ich ${z1}, jeden neprešiel.\n\nČakali ste taký pomer?\n\nZdroj: Ústava SR, čl. 84, 87 a 102, nrsr.sk k ${D.stav}, vlastný výpočet`,
+      tagy: `${TAGY} #prezident #zakony`,
+      popisy: ['Zákon letí z prezidentského paláca späť do parlamentu.', `Trinásť zákonov na policiach, ${z1} schválených znova a jeden neschválený.`],
+    };
+  },
+  // Ústava SR čl. 89, 90 a 92, zákon č. 350/1996 Z. z., § 39 ods. 8
+  'tajne-hlasovanie': () => {
+    const b = body('j3-taj-2'), z = 'Zdroj: Ústava SR, čl. 89, 90 a 92';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j3-taj-1'), nadpis: 'Kedy hlasujú poslanci<br>tajne?', velkost: 76, html: veta('Namiesto hlasovacieho zariadenia použijú lístky a urnu.', 1100), zdroj: 'Zdroj: Ústava SR, zákon č. 350/1996' },
+        { typ: 'g', obr: obr('j3-taj-2'), nadpis: 'Vždy pri týchto<br>voľbách', velkost: 84, p: [['predseda', 0, '#ffc04d'], ['podpredsedovia', 1, '#8fb4ff'], ['predsedovia<br>výborov', 2, '#7dffc0']].map(([t, i, f]) => [STRED(t), b[`d${i}`][0], b[`d${i}`][1] + (i ? 25 : 75), 37, f]), html: veta('Inokedy vtedy, keď to navrhne aspoň 15 poslancov a parlament to schváli.', 1120), zdroj: z },
+      ],
+      kontrola: true,
+      text: 'Pri väčšine hlasovaní v parlamente vidno, ako kto hlasoval. Kedy sa hlasuje tajne?\n\nÚstava to určuje pri voľbe a odvolaní:\n• predsedu Národnej rady,\n• podpredsedov Národnej rady,\n• predsedov výborov.\n\nInokedy vtedy, keď to navrhne aspoň 15 poslancov a Národná rada to schváli. Tajne sa hlasuje lístkami, ktoré sa vhadzujú do urny.\n\nPri tajnom hlasovaní preto ani na nrsr.sk nenájdete, ako hlasoval konkrétny poslanec.\n\nMali by podľa vás poslanci hlasovať tajne pri voľbe predsedu?\n\nZdroj: Ústava SR, čl. 89, 90 a 92, zákon č. 350/1996 Z. z., § 39',
+      tagy: `${TAGY} #ustava #vzdelavanie`,
+      popisy: ['Hlasovacia miestnosť s plentou, poslanec vhadzuje lístok do priehľadnej urny.', 'Tajne sa volí predseda, podpredsedovia a predsedovia výborov.'],
+    };
+  },
+  'najrusnejsi-den': (D) => {
+    const R = D.rekord, n = R.dni[0][1], a = body('j3-rus-1'), b = body('j3-rus-2'), h = 420, z = `Zdroj: nrsr.sk k ${D.stav}`, M = { '01': 'január', '02': 'február', '04': 'apríl', '06': 'jún', '09': 'september', 10: 'október' }, m = ([d]) => `${M[d.slice(5)]} ${d.slice(0, 4)}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j3-rus-1'), hore: h, nadpis: 'Deň, keď poslanci<br>hlasovali 409-krát', velkost: 80, p: [['8. 2. 2024', a.rekord_d, n, '#ffc04d'], ['bežný deň', a.bezny_d, R.median, '#8fb4ff']].map(([t, q, v, f]) => [STRED(`${t}<br><b style="font-size:64px">${v}</b>`), q[0], q[1] - h + 62, 40, f]), html: veta('Jeden list je jedno hlasovanie.', 1150), zdroj: z },
+        { typ: 'g', obr: obr('j3-rus-2'), nadpis: 'Mesiace s najviac<br>hlasovaniami', velkost: 80, p: R.mesiace.map(([, v], i) => [`<b>${v}</b>`, b[`d${i}`][0], b[`d${i}`][1] + 45, 48, i ? '#8fb4ff' : '#ffc04d']), html: veta(`Vo februári 2024 bolo ${R.mesiace[0][1]} hlasovaní, väčšina z nich v jediný deň.`, 1090), zdroj: z },
+      ],
+      kontrola: n === 409 && R.dni[0][0] === '2024-02-08' && R.median === 20 && R.mesiace[0][0] === '2024-02',
+      text: `Najviac hlasovaní za jeden deň? ${n}.\n\nBolo to 8. februára 2024. Hlasovalo sa od ${R.od.replace(/^0/, '').replace(':', '.')} do ${R.do.replace(':', '.')} a ${R.jeden} hlasovaní patrilo k jedinému zákonu.\n\nV bežný hlasovací deň je ich ${R.median}: v polovici dní menej, v polovici viac.\n\nMesiace s najväčším počtom hlasovaní:\n${R.mesiace.map((x) => `• ${m(x)}: ${x[1]}`).join('\n')}\n\nTipovali by ste, že sa to dá stihnúť za deň?\n\nZdroj: nrsr.sk, október 2023 až ${D.stav}, vlastný výpočet`,
+      tagy: `${TAGY} #hlasovanie`,
+      popisy: [`Štyri vysoké stohy hárkov za 8. február 2024 (${n} hlasovaní) a malý stoh za bežný deň (${R.median}).`, `Mesiace s najviac hlasovaniami: ${R.mesiace.map((x) => `${m(x)} ${x[1]}`).join(', ')}.`],
+    };
+  },
+  // Ústava SR čl. 88, 113, 114 a 115; hlasovania overené v D.dovera
+  'dovera-vlade': (D) => {
+    const ned = D.dovera.find((o) => o.d === '2026-02-05' && /návrhu na vyslovenie nedôvery/.test(o.det)), z = 'Zdroj: Ústava SR, čl. 88 a 113 až 115';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j3-dov-1'), nadpis: 'Prečo vláda potrebuje<br>dôveru parlamentu?', velkost: 70, html: `<div class="tmd" style="height:440px"></div>${veta('Do 30 dní od vymenovania o ňu musí požiadať poslancov. Bez dôvery ju prezident odvolá.', 1070)}`, zdroj: z },
+        { typ: 'g', obr: obr('j3-dov-2'), nadpis: 'Koľko hlasov treba<br>na vyslovenie nedôvery?', velkost: 70, html: velke('76', `hlasov. Pri hlasovaní 5. 2. 2026 ich bolo ${ned?.z}, návrh neprešiel.`, { v: 180, y: 1040, f: '#ffc04d', tien: 90 }), zdroj: 'Zdroj: Ústava SR, nrsr.sk, 5. 2. 2026' },
+      ],
+      kontrola: ned?.z === 60 && !ned.ok,
+      text: `Ako funguje dôvera vláde?\n\n• Nová vláda musí do 30 dní od vymenovania predstúpiť pred Národnú radu s programom a požiadať o dôveru.\n• Aspoň 30 poslancov môže navrhnúť hlasovanie o nedôvere, vláde alebo jednému ministrovi.\n• Na vyslovenie nedôvery treba aspoň 76 hlasov.\n• Vládu, ktorá dôveru stratí, prezident odvolá.\n\nO nedôvere celej vláde sa hlasovalo 5. februára 2026. Za bolo ${ned?.z} poslancov, návrh teda neprešiel. Dôveru vláde poslanci vyslovili 21. novembra 2023 a 18. júna 2026.\n\nVedeli ste, že stačí 30 poslancov, aby sa o nej hlasovalo?\n\nZdroj: Ústava SR, čl. 88 a 113 až 115, nrsr.sk k ${D.stav}`,
+      tagy: `${TAGY} #vlada #ustava`,
+      popisy: ['Vláda za stolom pred poslancami, na stene štátny znak a vlajky.', 'Šesťdesiat postáv a šestnásť prázdnych miest. Na nedôveru treba 76 hlasov, 5. 2. 2026 ich bolo 60.'],
+    };
+  },
+  // Zákon č. 400/2015 Z. z., § 19
+  'kedy-zakon-plati': (D) => {
+    const V = D.vyhlasenie, b = body('j3-vyh-2'), z = 'Zdroj: zákon č. 400/2015 Z. z.';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j3-vyh-1'), nadpis: 'Kde nájdete každý<br>platný zákon?', velkost: 80, html: `<div class="tmd" style="height:420px"></div>${veta('V Zbierke zákonov. Kým v nej nevyjde, neplatí. Na webe Slov-Lex je zadarmo.', 1080)}`, zdroj: z },
+        { typ: 'g', obr: obr('j3-vyh-2'), nadpis: 'Od hlasovania<br>po účinnosť', velkost: 80, p: [['1. hlasovanie', 0, 0, 60], ['2. podpisy', 1, 10, 62], ['3. vyhlásenie', 2, -10, -55], ['4. účinnosť', 3, 0, -80]].map(([t, i, dx, dy]) => [`<b>${t}</b>`, b[dy < 0 ? `h${i}` : `d${i}`][0] + dx, b[dy < 0 ? `h${i}` : `d${i}`][1] + dy, 34, ['#8fb4ff', '#ffc04d', '#7de8ff', '#7dffc0'][i], 1]), html: `<div class="tmd" style="height:330px"></div>${veta('Ak zákon neurčí iný deň, účinný je pätnásty deň po vyhlásení.', 1120)}`, zdroj: z },
+      ],
+      kontrola: V.zakonov > 200 && V.median === 22,
+      text: `Poslanci zákon schválili. Platí hneď? Neplatí.\n\nNajprv ho podpíšu prezident, predseda Národnej rady a predseda vlády. Platný je až dňom, keď vyjde v Zbierke zákonov.\n\nÚčinný, teda záväzný pre všetkých, je v deň, ktorý si sám určí. Ak ho neurčí, je to pätnásty deň po vyhlásení.\n\n${OBD[0].toUpperCase() + OBD.slice(1)} trvala cesta od záverečného hlasovania po vyhlásenie zvyčajne ${V.median} dní (medián ${V.zakonov} zákonov).\n\nCelá Zbierka zákonov je zadarmo na webe Slov-Lex.\n\nHľadali ste v nej už niečo?\n\nZdroj: zákon č. 400/2015 Z. z., § 19, Ústava SR, čl. 87, nrsr.sk a Slov-Lex, vlastný výpočet`,
+      tagy: `${TAGY} #zakony #vzdelavanie`,
+      popisy: ['Knižnica s otvorenou Zbierkou zákonov na stole.', 'Cesta zákona: hlasovanie, podpisy, vyhlásenie a účinnosť pätnásty deň.'],
+    };
+  },
 };

@@ -336,6 +336,26 @@ class Pribehy(unittest.TestCase):
         self.assertEqual([d["creation_id"] for _, d in vol[2:]], ["id1", "id2"])
         self.assertEqual(len(von), 2)
 
+    def test_len_na_instagram(self):
+        x = {"id": "a", "datum": "2027-01-03", "schvalene": True, "siete": ["ig"], "fb": None, "ig": None}
+        self.assertIs(s.vyber([x], dt.date(2027, 1, 3)), x)
+        siete = {"fb": mock.Mock(side_effect=AssertionError("na Facebook nemá ísť")), "ig": lambda u, q, o: ["1"]}
+        self.assertEqual(s.zverejni({}, x, [], lambda q, t: None, siete), [])
+        self.assertEqual((x["fb"], x["ig"]), (None, ["1"]))
+        self.assertIsNone(s.vyber([x], dt.date(2027, 1, 3)))
+
+    def test_pozvanky_na_youtube(self):
+        """Najviac jedna týždenne, len na Instagram a len s videami, ktoré robot smie dať na YouTube."""
+        w = next(w for w in s.PRIBEHY if w.id == "mesto")
+        q = [p for p in s.nacitaj(w) if p["id"].startswith("youtube-")]
+        self.assertTrue(q)
+        dni = sorted(dt.date.fromisoformat(p["datum"]) for p in q)
+        self.assertTrue(all((b - a).days >= 7 for a, b in zip(dni, dni[1:])), dni)
+        for p in q:
+            self.assertEqual(p["siete"], ["ig"])
+            for v in p["videa"]:
+                self.assertTrue(any((s.KOREN / "socialne" / d / v / "obal.jpg").exists() for d in ("reels", "youtube")), v)
+
     def test_pripravene_pribehy(self):
         for w in s.PRIBEHY:
             self.assertTrue(s.nacitaj(w), w.priecinok)

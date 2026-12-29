@@ -14,6 +14,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 from dataclasses import replace
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -78,11 +79,21 @@ def nazov(p: dict) -> str:
     return n
 
 
+def znacky(p: dict) -> list[str]:
+    """Značky z textu a miesta, ktorých sa video týka, aby sa dali nájsť hľadaním."""
+    von = [t.lstrip("#") for t in p["tagy"].split()]
+    for m in p.get("miesta") or {}:
+        z = re.sub("[^a-z0-9]", "", unicodedata.normalize("NFD", m.lower()).encode("ascii", "ignore").decode())
+        if z not in von:
+            von.append(z)
+    return von
+
+
 def udaje(p: dict) -> dict:
     # Odkaz v popise Shorts nie je klikateľný, klikateľný je len v profile kanála.
-    popis = f"{p['text']}\n\nSvoju obec nájdeš na mestovcislach.sk, odkaz je v profile kanála.\n\n{p['tagy']}".strip()
+    popis = f"{p['text']}\n\nSvoju obec nájdeš na mestovcislach.sk, odkaz je v profile kanála.\n\n{' '.join('#' + z for z in znacky(p))}".strip()
     return {
-        "snippet": {"title": nazov(p), "description": popis, "tags": [t.lstrip("#") for t in p["tagy"].split()], "categoryId": VZDELAVANIE, "defaultLanguage": "sk"},
+        "snippet": {"title": nazov(p), "description": popis, "tags": [*znacky(p), *(p.get("miesta") or {})], "categoryId": VZDELAVANIE, "defaultLanguage": "sk"},
         "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": "umelá inteligencia" in p["text"]},
     }
 
@@ -190,6 +201,13 @@ def zverejni(h: dict, p: dict, adresar: Path, ulozit) -> str:
     return p["yt"]
 
 
+def dopozeranie(h: dict) -> dict:
+    """Neverejné: koľko percent a sekúnd z videa ľudia v priemere pozreli (YouTube Analytics, mešká asi dva dni)."""
+    r = posli("GET", "https://youtubeanalytics.googleapis.com/v2/reports", headers=h, params={
+        "ids": "channel==MINE", "startDate": "2026-12-28", "endDate": dnes(), "metrics": "views,averageViewPercentage,averageViewDuration", "dimensions": "video", "maxResults": 200, "sort": "-views"})
+    return {v: {"zhliadnutia": n, "percent": p, "sekundy": s_} for v, n, p, s_ in r.json().get("rows") or []}
+
+
 def statistiky(predosle: dict | None, teraz: dt.datetime) -> dict | None:
     """Kanál, videá s číslami a plán pre Riadiace centrum. Len to, čo na YouTube vidí každý; číslo, ktoré YouTube nedal, je null."""
     if not all(os.environ.get(k, "").strip() for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")):
@@ -239,6 +257,7 @@ def main() -> int:
             for p in vsetky:
                 if p.get("yt"):
                     print(f"{p['id']}: {p['yt']}")
+            print("Údaje o dopozeraní:", f"dajú sa čítať, videí {len(dopozeranie(prihlas()))}")
             return 0
         p = vyber(vsetky)
         if rezim == "video":

@@ -11,13 +11,14 @@ robot jedným kľúčom. Každý má tri obrázky (1080 × 1350) a text.
 2. **Schválenie:** v `prispevky/<téma>/prispevok.json` nastaviť `datum` (RRRR-MM-DD) a `schvalene: true`, vždy až po súhlase majiteľa.
    `--znova` prekreslí obrázky schválených príspevkov, ktoré ešte nevyšli (napr. pri zmene vzhľadu); text sa pritom zmeniť nesmie.
    **Grafika má prednosť pred holými číslami** (pokyn majiteľa z 26. 12. 2026): mapa s číslami, 3D graf alebo predmet k téme. Snímka typu `g` má 3D pozadie z `grafika/<názov>.jpg`,
-   polohy bodov pre popisy sú v `grafika/<názov>.json` (body obcí sa volajú menom obce, nie poradím) a pomôcky `popisy`, `velke`, `veta` sú v `grafika.mjs`. Vo videách je to typ `scena` (zhasnutá a rozsvietená scéna, prípadne záverečný záber) a pri kvíze `kviz3d`; ich scény `r-*` robí `videa.py` a `videa-2.py`,
+   polohy bodov pre popisy sú v `grafika/<názov>.json` (body obcí sa volajú menom obce, nie poradím) a pomôcky `popisy`, `velke`, `veta` sú v `grafika.mjs`. Vo videách je to typ `scena` (zhasnutá a rozsvietená scéna, prípadne záverečný záber) a pri kvíze `kviz3d` (`posun` odsunie obrázok scény vyššie alebo nižšie); ich scény `r-*` robí `videa.py` a `videa-2.py`,
    už schválené video prekreslí `node socialne/vyrob-reels.mjs --znova web/téma` (text sa meniť nesmie), kontrolné snímky dá `--nahlad`.
    Výroba 3D pozadí (`pip install bpy numpy pillow`, pre sanitku aj `scikit-image scipy`, bez grafickej karty asi minúta na obrázok): `cd socialne/grafika/sceny`, `node data.mjs`, `python3 teren.py`,
    `PCT=40 python3 mesto-prehliadky.py m29` (rýchly náhľad), potom bez `PCT` a `python3 vloz.py m29-1 m29-2 m29-3`. Pracovný priečinok je `$GRAFIKA` (inak `/tmp/grafika`).
    Zasnežená dedina, volebné schránky, sto obcí a mesto s kontajnermi: `PCT=40 python3 dedina.py volby|schranky|dedina|sto|pezinok`, potom bez `PCT`. V príbehu ide obrázok do poľa `obr`, posun scény nahor je `hore`.
-   Séria pre samosprávy: `starostovia.py uver|uver2|odpad|odpad2`. Scény na 1. až 3. januára: `januar-1.py`, na 4. až 10. januára `januar-2.py` (zoznam je na začiatku súboru), vysoké 1080 × 1920 slúžia videu aj príspevku. Zhasnutú verziu pre video (`<názov>-0`) pridá `python3 vloz.py --tma <názov>`.
-   Séria „Pýtate sa, čísla odpovedajú“ (soboty, otázka z diskusií vždy bez mena a skupiny): školská tabuľa `tabula.py ot|odp|vyzva`, snímka výzvy je spoločná (`VYZVA` v `temy.mjs`). Ukážky pre partnerov: `partneri.py vinice|kupele`.
+   Séria pre samosprávy: `starostovia.py uver|uver2|odpad|odpad2`. Scény na 1. až 3. januára: `januar-1.py`, na 4. až 10. januára `januar-2.py`, na 11. až 17. januára `januar-3.py` (Mesto a spoločné pomôcky), `januar-3-doplatky.py` a `januar-3-fakticka.py` (zoznam je na začiatku súboru), vysoké 1080 × 1920 slúžia videu aj príspevku. Zhasnutú verziu pre video (`<názov>-0`) pridá `python3 vloz.py --tma <názov>`.
+   Séria „Pýtate sa, čísla odpovedajú“ (soboty, otázka z diskusií vždy bez mena a skupiny): školská tabuľa `tabula.py ot|odp|vlaky1|vlaky2|vyzva`, snímka výzvy je spoločná (`VYZVA` v `temy.mjs`). Ukážky pre partnerov: `partneri.py vinice|kupele`.
+   Séria „Práve vyšlo“ (čísla v deň vydania Štatistickým úradom): prepísať `ubytovanie.json`, `hotel.py okna` a `hotel.py roky`, `vloz.py`, `vyrob.mjs hostia-v-hoteloch`, potom zapnúť a spustiť `socialne.yml` s režimom `prispevky`. Do prepísania ostáva `schvalene: false`, v repozitári sú čísla z minulého mesiaca.
    Video s vlakmi: `pip install osmium`, `python3 vlak3d.py <slovakia.osm.pbf>`, `node vlak3d.mjs` (snímky do `$VLAK/fr`), v `temy-reels.mjs` typ `film`. Silvester v dedine a ohňostroj nad obcami: `SCENA=silvester3d node vlak3d.mjs`. Číslo musí byť správne v každej snímke.
 3. **Zverejnenie:** workflow `socialne.yml` o 9:23 (slovenský čas, rovnako deň aj hodina) spustí `scripts/socialne.py prispevky` (na každý web jeden príspevok a príbeh)
    a o 15:23 `reels` (na každý web jedno video). GitHub plánované behy spúšťa aj o hodiny neskôr, preto sa beh spustí s predstihom a na čas počká (`scripts/socialne_cas.py`). Ručne sa dá spustiť aj `zverejni` (všetko naraz) a `kontrola`, ktorá len overí kľúč a nič nezverejní.
@@ -30,6 +31,10 @@ Dvojica obrázkov 1080 × 1920 (otázka a odpoveď) v `pribehy/`, `pribehy-dopla
 Výroba: `node socialne/vyrob.mjs [doplatky|fakticka] pribehy [téma …]`. Schvaľujú a zverejňujú sa rovnako ako príspevky (`datum`, `schvalene`
 v `pribeh.json`), tým istým workflowom, najviac jeden denne na web. Po 24 hodinách zmiznú. API Mety nevie pridať klikateľný odkaz,
 anketu ani inú nálepku, tie sa dajú pridať len ručne v aplikácii.
+
+Pozvánka na YouTube kanál (len Mesto, raz týždenne v nedeľu, len Instagram, pole `siete: ["ig"]`):
+`node socialne/youtube-pribeh.mjs <dátum> <stred> <vľavo> <vpravo>`. Vyberaj videá, ktoré už budú v ten deň na kanáli
+(`python scripts/youtube.py plan`), spoločné videá s partnermi nie. Do nedele s pozvánkou nedávaj iný príbeh.
 
 ## Videá (reels)
 
@@ -52,6 +57,7 @@ Video v inom pomere než 9 : 16 potrebuje pre Facebook aj `video-fb.mp4` (1080 �
 
 Videá Mesta v číslach vie na kanál „Mesto v číslach“ nahrať `scripts/youtube.py` (workflow `youtube.yml`): každý deň jedno, hneď po videu na Facebooku a Instagrame (od 15:23). Ručne `kontrola`, `video` s id alebo `dalsie`; čo vyjde v najbližších dňoch, vypíše `python scripts/youtube.py plan`.
 Keď v ten deň nie je žiadne video zo sietí, ide video zo zásoby `youtube/<téma>/` (len pre YouTube, podľa poľa `poradie`, inak rovnaké súbory). Má tam byť aspoň desať nezverejnených.
+Pole `miesta` ({"Nitra": "/nitra"}) pridá mestá do značiek na YouTube a po zverejnení odkaz na video na ich stránky.
 Berie len schválené videá; `dalsie` vyberie najstaršie, ktoré už vyšlo na Facebooku aj Instagrame. Spoločné videá (`spoluautori`) nejdú, partner ich schválil len pre Instagram.
 Názov je prvá veta textu, iný sa dá zadať poľom `yt_nazov` (najviac 100 znakov). Stav je v poli `yt` rovnako ako `fb` a `ig`; keď YouTube nahratie odmietne hneď na začiatku, vráti sa `null`.
 Kreslené príbehy (po, st a pi o 15:23 na každom webe) sa vyrábajú v `kreslene/`, postup je v `kreslene/README.md`.
