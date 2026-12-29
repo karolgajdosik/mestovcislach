@@ -1,6 +1,6 @@
 name: Sociálne siete – zverejnenie
 
-# Volá ho len socialne.yml. Naraz beží najviac jedno zverejňovanie, aby nič nevyšlo dvakrát.
+# Volajú ho socialne.yml a mesto-dna.yml. Naraz beží najviac jedno zverejňovanie, aby nič nevyšlo dvakrát.
 on:
   workflow_call:
     inputs:

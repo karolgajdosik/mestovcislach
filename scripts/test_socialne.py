@@ -30,6 +30,82 @@ class Vyber(unittest.TestCase):
             s.vyber([p(fb=s.PREBIEHA), p("b")], DNES)
 
 
+class MestoDna(unittest.TestCase):
+    Q = {"spoluautori": ["mesto"], "siete": ["ig"], "znacka": [0.5, 0.4], "popisy": ["a"]}
+
+    def posli(self, chyby):
+        """Vráti kontajnery, ktoré robot poslal; `chyby` sú výnimky pre prvé pokusy."""
+        media, chyby = [], list(chyby)
+
+        def falosne(m, c, t, **d):
+            if c == "2/media":
+                media.append(d)
+                if chyby:
+                    raise chyby.pop(0)
+            return {"id": "k", "status_code": "FINISHED"}
+        with mock.patch.object(s, "volaj", falosne), mock.patch("builtins.print"):
+            try:
+                return s.na_instagram(U, p(**self.Q), ["u1"]), media
+            except s.Chyba:
+                return None, media
+
+    def odmietnute(self, kod):
+        e = s.Odmietnute("x")
+        e.kod = kod
+        return e
+
+    def test_oznaci_a_pozve(self):
+        von, media = self.posli([])
+        self.assertEqual((von, len(media)), ("k", 1))
+        self.assertEqual(json.loads(media[0]["user_tags"]), [{"username": "mesto", "x": 0.5, "y": 0.4}])
+        self.assertEqual(json.loads(media[0]["collaborators"]), ["mesto"])
+
+    def test_bez_oznacenia_len_pri_zlom_udaji(self):
+        von, media = self.posli([self.odmietnute(100)])
+        self.assertEqual((von, "user_tags" in media[-1], "collaborators" in media[-1]), ("k", False, True))
+        for e in (self.odmietnute(368), self.odmietnute(4), self.odmietnute(190), s.Chyba("výpadok")):
+            von, media = self.posli([e])
+            self.assertEqual((von, len(media)), (None, 1), e)
+        self.assertEqual(self.posli([self.odmietnute(100)] * 2)[0], None)
+
+    def test_kod_chyby_z_mety(self):
+        odp = mock.Mock(ok=False, status_code=400, json=lambda: {"error": {"message": "x", "code": 368}})
+        with mock.patch.object(s.requests, "request", return_value=odp), self.assertRaises(s.Odmietnute) as e:
+            s.volaj("POST", "2/media", "t")
+        self.assertEqual(e.exception.kod, 368)
+
+    def test_jeden_denne_a_po_chybe_stoji(self):
+        a, b = p("a", datum="2027-01-10", **self.Q), p("b", **self.Q)
+        self.assertIs(s.vyber_seriu([a, b], DNES), a)
+        a.update(ig="1", vyslo="2027-01-11")
+        self.assertIsNone(s.vyber_seriu([a, b], DNES))
+        a["vyslo"] = "2027-01-10"
+        self.assertIs(s.vyber_seriu([a, b], DNES), b)
+        a["ig"] = s.PREBIEHA
+        with self.assertRaises(s.Chyba):
+            s.vyber_seriu([a, b], DNES)
+        self.assertIsNone(s.vyber_seriu([p(**{**self.Q, "schvalene": False})], DNES))
+
+    def test_ide_len_vo_vlastnom_rezime(self):
+        self.assertEqual({r for r, w in s.REZIMY.items() if s.MESTO_DNA in w}, {"kontrola", "mesto-dna"})
+
+    def test_pripravene_kusy(self):
+        kusy = s.nacitaj(s.MESTO_DNA)
+        dni = [q["datum"] for q in kusy]
+        self.assertEqual(len(dni), len(set(dni)))
+        ucty = [q["spoluautori"] for q in kusy]
+        self.assertEqual(len(ucty), len({u for x in ucty for u in x}), "jedno mesto dvakrát alebo viac miest v jednom kuse")
+        partneri = {d["partner"] for d in s.dohody.nacitaj().values()}
+        for q in kusy:
+            Obsah.skontroluj(self, s.MESTO_DNA, q)
+            self.assertEqual((q["siete"], len(q["popisy"]), len(q["spoluautori"])), (["ig"], 1, 1))
+            self.assertTrue(q["id"].startswith("mesto-dna-"))
+            self.assertIn(f"@{q['spoluautori'][0]}\n", q["text"])
+            self.assertTrue(all(0.05 < x < 0.95 for x in q["znacka"]))
+            self.assertNotIn(q["spoluautori"][0], partneri)
+            self.assertNotRegex(q["text"].lower(), r"spolupr|v spojení|spoločn")  # spoluprácu netvrdíme, kým ju mesto neprijme
+
+
 class DenPlanu(unittest.TestCase):
     def test_beh_cez_polnoc_ostane_pri_svojom_dni(self):
         dnes = s.dt.datetime.now(s.ZoneInfo("Europe/Bratislava")).date()
