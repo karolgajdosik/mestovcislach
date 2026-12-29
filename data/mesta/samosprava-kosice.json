@@ -1163,7 +1163,7 @@
   {
    "typ": "zmluvy",
    "zdroj": "https://opendata.kosice.sk/datasets/6b66219049674794b462b90512081220",
-   "zaznamov": 47537,
+   "zaznamov": 47557,
    "skryte_fyzicke_osoby": 7256,
    "roky": {
     "2010": {
@@ -1263,8 +1263,8 @@
      "fo_suma": 80771190
     },
     "2026": {
-     "pocet": 1229,
-     "suma": 251171254,
+     "pocet": 1230,
+     "suma": 251301732,
      "fo_pocet": 568,
      "fo_suma": 97884218
     }
@@ -1841,7 +1841,7 @@
   {
    "typ": "objednávky",
    "zdroj": "https://opendata.kosice.sk/datasets/06d4cb2866c54b43bb1997f7edf86f4d",
-   "zaznamov": 24600,
+   "zaznamov": 24601,
    "skryte_fyzicke_osoby": 5259,
    "roky": {
     "2011": {
@@ -1935,8 +1935,8 @@
      "fo_suma": 532883
     },
     "2026": {
-     "pocet": 1962,
-     "suma": 12731855,
+     "pocet": 1963,
+     "suma": 12737331,
      "fo_pocet": 259,
      "fo_suma": 470569
     }
@@ -2172,5 +2172,5 @@
    ]
   }
  ],
- "aktualizovane": "2026-12-27T21:49:11+00:00"
+ "aktualizovane": "2026-12-29T12:54:32+00:00"
 }

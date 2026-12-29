@@ -1,8 +1,8 @@
 {
  "zdroj": "https://opendata.kosice.sk",
  "pocty": {
-  "vynechane": 51,
-  "katalog": 40
+  "vynechane": 54,
+  "katalog": 41
  },
  "datasety": [
   {
@@ -10,9 +10,9 @@
    "nazov": "Cyklosčítače Košice - prašnosť",
    "kategoria": "Bezpečnosť, zdravie",
    "upravene": 1764683916000,
-   "riadkov": 392343,
+   "riadkov": 392617,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (392343 riadkov) – vyžaduje osobitné spracovanie."
+   "dovod": "Príliš veľký na všeobecný import (392617 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "6323640be4234b479f760435a2654c78",
@@ -136,7 +136,7 @@
    "nazov": "Cyklosčítače Košice - pohyb",
    "kategoria": "Doprava, parkovanie",
    "upravene": 1764684099000,
-   "riadkov": 186482,
+   "riadkov": 186674,
    "stav": "vynechane",
    "dovod": "Mapová vrstva bez pravidla na spracovanie – doplniť do osobitného zberu."
   },
@@ -368,7 +368,7 @@
    "id": "6165e208f43a43cc824c2fd585c3c599",
    "nazov": "Hlasovanie poslancov mestského zastupiteľstva - volebné obdobie 2018 - 2022",
    "kategoria": "Politika, voľby, orgány",
-   "upravene": 1764685357000,
+   "upravene": 1798534420000,
    "riadkov": 87248,
    "stav": "vynechane",
    "dovod": "Príliš veľký na všeobecný import (87248 riadkov) – vyžaduje osobitné spracovanie."
@@ -377,7 +377,7 @@
    "id": "10471bb4ff0f47879af2a861f98e34c5",
    "nazov": "Hlasovanie poslancov mestského zastupiteľstva - volebné obdobie 2022 - 2026",
    "kategoria": "Politika, voľby, orgány",
-   "upravene": 1797930246000,
+   "upravene": 1798534472000,
    "riadkov": 85854,
    "stav": "vynechane",
    "dovod": "Príliš veľký na všeobecný import (85854 riadkov) – vyžaduje osobitné spracovanie."
@@ -386,7 +386,7 @@
    "id": "f891a2611f1f4eda99771cdde6602e45",
    "nazov": "Hlasovanie poslancov mestského zastupiteľstva - volebné obdobie 2026 - 2030",
    "kategoria": "Politika, voľby, orgány",
-   "upravene": 1797943384000,
+   "upravene": 1798534330000,
    "riadkov": 2550,
    "stav": "katalog",
    "kde": "/kosice/katalog/f891a2611f1f4eda99771cdde6602e45",
@@ -486,7 +486,7 @@
    "nazov": "Úradná tabuľa Mesta Košice",
    "kategoria": "Politika, voľby, orgány",
    "upravene": 1764750909000,
-   "riadkov": 77,
+   "riadkov": 74,
    "stav": "vynechane",
    "dovod": "Názvy dokumentov na úradnej tabuli môžu obsahovať mená fyzických osôb (napr. doručovanie písomností) – nezverejňujeme."
   },
@@ -531,6 +531,24 @@
    "stlpcov": 19
   },
   {
+   "id": "7bfb24ad29a84f8fa60f95603ba03599",
+   "nazov": "Cestná infraštruktúra, upokojovanie dopravy a parkovanie v Košiciach",
+   "kategoria": "Priestorové údaje",
+   "upravene": 1797579735000,
+   "riadkov": 187,
+   "stav": "vynechane",
+   "dovod": "Mapová vrstva bez pravidla na spracovanie – doplniť do osobitného zberu."
+  },
+  {
+   "id": "6cba963027ba4cc298e5534d8add08f1",
+   "nazov": "Cyklistická a pešia doprava v Košiciach",
+   "kategoria": "Priestorové údaje",
+   "upravene": 1797579820000,
+   "riadkov": 749,
+   "stav": "vynechane",
+   "dovod": "Mapová vrstva bez pravidla na spracovanie – doplniť do osobitného zberu."
+  },
+  {
    "id": "0d183f57990b499ea38837bf0cb4c689",
    "nazov": "Detské ihriská",
    "kategoria": "Priestorové údaje",
@@ -545,6 +563,15 @@
    "kategoria": "Priestorové údaje",
    "upravene": 1764578477000,
    "riadkov": 22,
+   "stav": "vynechane",
+   "dovod": "Mapová vrstva bez pravidla na spracovanie – doplniť do osobitného zberu."
+  },
+  {
+   "id": "60156154a24c4dd09dde179994c1b0b9",
+   "nazov": "Verejná osobná doprava v Košiciach",
+   "kategoria": "Priestorové údaje",
+   "upravene": 1798461879000,
+   "riadkov": 300,
    "stav": "vynechane",
    "dovod": "Mapová vrstva bez pravidla na spracovanie – doplniť do osobitného zberu."
   },
@@ -692,7 +719,7 @@
    "id": "f3fae948601148c9a458e375a572c84c",
    "nazov": "Dodávateľské faktúry mesta Košice",
    "kategoria": "Zmluvy, faktúry, objednávky",
-   "upravene": 1798250744000,
+   "upravene": 1798510386000,
    "riadkov": 90920,
    "stav": "vynechane",
    "dovod": "Príliš veľký na všeobecný import (90920 riadkov) – vyžaduje osobitné spracovanie."
@@ -701,19 +728,19 @@
    "id": "06d4cb2866c54b43bb1997f7edf86f4d",
    "nazov": "Objednávky mesta Košice",
    "kategoria": "Zmluvy, faktúry, objednávky",
-   "upravene": 1798250808000,
-   "riadkov": 24600,
+   "upravene": 1798510463000,
+   "riadkov": 24601,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (24600 riadkov) – vyžaduje osobitné spracovanie."
+   "dovod": "Príliš veľký na všeobecný import (24601 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "6b66219049674794b462b90512081220",
    "nazov": "Zmluvy mesta Košice",
    "kategoria": "Zmluvy, faktúry, objednávky",
-   "upravene": 1798250903000,
-   "riadkov": 47537,
+   "upravene": 1798510572000,
+   "riadkov": 47557,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (47537 riadkov) – vyžaduje osobitné spracovanie."
+   "dovod": "Príliš veľký na všeobecný import (47557 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "9961c8a9cd8e461d8bee1414833746b9",
@@ -812,9 +839,9 @@
    "nazov": "Meteostanice na vybraných ZŠ mesta Košice",
    "kategoria": "Životné prostredie a klíma",
    "upravene": 1795680496000,
-   "riadkov": 811523,
+   "riadkov": 814956,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (811523 riadkov) – vyžaduje osobitné spracovanie."
+   "dovod": "Príliš veľký na všeobecný import (814956 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "975951e6113543768e960c96bbc75f3b",
@@ -829,8 +856,8 @@
    "id": "a449ba1b833d495db0e7cf2dbe340f3c",
    "nazov": "SECAP - inventúra emisií",
    "kategoria": "Životné prostredie a klíma",
-   "upravene": 1734614594000,
-   "riadkov": 68,
+   "upravene": 1798534541000,
+   "riadkov": 93,
    "stav": "katalog",
    "kde": "/kosice/katalog/a449ba1b833d495db0e7cf2dbe340f3c",
    "stlpcov": 10
@@ -839,10 +866,20 @@
    "id": "72fdc6dc7a7c498a885409c26c913185",
    "nazov": "SECAP - priebežný monitorovací rok 2020",
    "kategoria": "Životné prostredie a klíma",
-   "upravene": 1734614711000,
+   "upravene": 1798534524000,
    "riadkov": 55,
    "stav": "katalog",
    "kde": "/kosice/katalog/72fdc6dc7a7c498a885409c26c913185",
+   "stlpcov": 11
+  },
+  {
+   "id": "c42ffd071f044c4cb155678a4540c792",
+   "nazov": "SECAP - priebežný monitorovací rok 2024",
+   "kategoria": "Životné prostredie a klíma",
+   "upravene": 1798534567000,
+   "riadkov": 55,
+   "stav": "katalog",
+   "kde": "/kosice/katalog/c42ffd071f044c4cb155678a4540c792",
    "stlpcov": 11
   },
   {
@@ -865,5 +902,5 @@
    "dovod": "Mapová vrstva bez pravidla na spracovanie – doplniť do osobitného zberu."
   }
  ],
- "aktualizovane": "2026-12-27T21:47:10+00:00"
+ "aktualizovane": "2026-12-29T12:52:14+00:00"
 }

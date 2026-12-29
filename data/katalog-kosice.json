@@ -1,6 +1,6 @@
 {
  "zdroj": "https://opendata.kosice.sk",
- "pocet": 91,
+ "pocet": 95,
  "datasety": [
   {
    "id": "3d46429c163244a4aaac4a654e692167",
@@ -636,6 +636,222 @@
    ]
   },
   {
+   "id": "7bfb24ad29a84f8fa60f95603ba03599",
+   "nazov": "Cestná infraštruktúra, upokojovanie dopravy a parkovanie v Košiciach",
+   "typ": "Feature Service",
+   "url": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/Cestná_infraštruktúra_upokojovanie_dopravy_a_parkovanie_v_Košiciach/FeatureServer",
+   "tagy": [
+    "stratégia rozvoja dopravy",
+    "mobilita",
+    "udržateľnosť",
+    "infraštruktúra",
+    "rozvoj",
+    "služby"
+   ],
+   "kategorie": [
+    "/Categories/Infraštruktúra/Priestorové údaje"
+   ],
+   "upravene": 1797579735000,
+   "popis": "Dataset obsahuje vrsty 2. tematickej oblasti Stratégie rozvoja dopravy v Košiciach - aktualizácia 2022 a 2024.",
+   "jazyk": "sk-sk",
+   "licencia": "Creative Commons Attribution 4.0 International License",
+   "velkost": 532480,
+   "typove_slova": [
+    "ArcGIS Server",
+    "Data",
+    "Feature Access",
+    "Feature Service",
+    "Metadata",
+    "Multilayer",
+    "Service",
+    "Hosted Service"
+   ],
+   "upravene_ms": 1797579735000,
+   "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/Cestná_infraštruktúra_upokojovanie_dopravy_a_parkovanie_v_Košiciach/FeatureServer",
+   "vrstvy": [
+    {
+     "id": 0,
+     "nazov": "Cestná infraštruktúra, upokojovanie dopravy a parkovanie - Nízkoemisná zóna - úvodná etapa",
+     "druh": "vrstva",
+     "geometria": "esriGeometryPolygon",
+     "pocet": 2,
+     "polia": [
+      [
+       "FID",
+       "OID",
+       "FID"
+      ],
+      [
+       "id",
+       "Integer",
+       "id"
+      ],
+      [
+       "Shape_Leng",
+       "Double",
+       "Shape_Leng"
+      ],
+      [
+       "Shape__Area",
+       "Double",
+       "Shape__Area"
+      ],
+      [
+       "Shape__Length",
+       "Double",
+       "Shape__Length"
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "nazov": "Cestná infraštruktúra, upokojovanie dopravy a parkovanie - Nízkoemisná zóna - výhľad",
+     "druh": "vrstva",
+     "geometria": "esriGeometryPolygon",
+     "pocet": 3,
+     "polia": [
+      [
+       "FID",
+       "OID",
+       "FID"
+      ],
+      [
+       "id",
+       "Integer",
+       "id"
+      ],
+      [
+       "Shape__Area",
+       "Double",
+       "Shape__Area"
+      ],
+      [
+       "Shape__Length",
+       "Double",
+       "Shape__Length"
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "nazov": "Cestná infraštruktúra, upokojovanie dopravy a parkovanie - Návrh oblastí s upokojenými komunikáciami",
+     "druh": "vrstva",
+     "geometria": "esriGeometryPolygon",
+     "pocet": 95,
+     "polia": [
+      [
+       "FID",
+       "OID",
+       "FID"
+      ],
+      [
+       "id",
+       "Integer",
+       "id"
+      ],
+      [
+       "Shape_Leng",
+       "Double",
+       "Shape_Leng"
+      ],
+      [
+       "Shape__Area",
+       "Double",
+       "Shape__Area"
+      ],
+      [
+       "Shape__Length",
+       "Double",
+       "Shape__Length"
+      ]
+     ]
+    },
+    {
+     "id": 3,
+     "nazov": "Cestná infraštruktúra, upokojovanie dopravy a parkovanie - Zóny regulovaného parkovania",
+     "druh": "vrstva",
+     "geometria": "esriGeometryPolygon",
+     "pocet": 17,
+     "polia": [
+      [
+       "FID",
+       "OID",
+       "FID"
+      ],
+      [
+       "typ_uzemia",
+       "String",
+       "typ_uzemia"
+      ],
+      [
+       "ozn",
+       "String",
+       "ozn"
+      ],
+      [
+       "Shape_Leng",
+       "Double",
+       "Shape_Leng"
+      ],
+      [
+       "regulacia",
+       "String",
+       "regulacia"
+      ],
+      [
+       "Shape__Area",
+       "Double",
+       "Shape__Area"
+      ],
+      [
+       "Shape__Length",
+       "Double",
+       "Shape__Length"
+      ]
+     ]
+    },
+    {
+     "id": 4,
+     "nazov": "Cestná infraštruktúra, upokojovanie dopravy a parkovanie - Parkovanie - typy územia",
+     "druh": "vrstva",
+     "geometria": "esriGeometryPolygon",
+     "pocet": 70,
+     "polia": [
+      [
+       "FID",
+       "OID",
+       "FID"
+      ],
+      [
+       "typ_uzemia",
+       "String",
+       "typ_uzemia"
+      ],
+      [
+       "ozn",
+       "String",
+       "ozn"
+      ],
+      [
+       "Shape_Leng",
+       "Double",
+       "Shape_Leng"
+      ],
+      [
+       "Shape__Area",
+       "Double",
+       "Shape__Area"
+      ],
+      [
+       "Shape__Length",
+       "Double",
+       "Shape__Length"
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "id": "ba941d7bc56a462684a261d4f35ce17d",
    "nazov": "Cestovný poriadok MHD",
    "typ": "CSV Collection",
@@ -978,6 +1194,263 @@
    ]
   },
   {
+   "id": "6cba963027ba4cc298e5534d8add08f1",
+   "nazov": "Cyklistická a pešia doprava v Košiciach",
+   "typ": "Feature Service",
+   "url": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/Cyklistická_a_pešia_doprava_v_Košiciach/FeatureServer",
+   "tagy": [
+    "stratégia rozvoja dopravy",
+    "infraštruktúra",
+    "mobilita",
+    "udržateľnosť",
+    "rozvoj",
+    "služby"
+   ],
+   "kategorie": [
+    "/Categories/Infraštruktúra/Priestorové údaje"
+   ],
+   "upravene": 1797579820000,
+   "popis": "Dataset obsahuje vrsty 3. tematickej oblasti Stratégie rozvoja dopravy v Košiciach - aktualizácia 2022 a 2024.",
+   "jazyk": "sk-sk",
+   "licencia": "Creative Commons Attribution 4.0 International License",
+   "velkost": 729088,
+   "typove_slova": [
+    "ArcGIS Server",
+    "Data",
+    "Feature Access",
+    "Feature Service",
+    "Metadata",
+    "Multilayer",
+    "Service",
+    "Hosted Service"
+   ],
+   "upravene_ms": 1797579820000,
+   "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/Cyklistická_a_pešia_doprava_v_Košiciach/FeatureServer",
+   "vrstvy": [
+    {
+     "id": 0,
+     "nazov": "Cyklistická a pešia doprava - Opatrenie pre cyklistickú infraštruktúru",
+     "druh": "vrstva",
+     "geometria": "esriGeometryPolyline",
+     "pocet": 316,
+     "polia": [
+      [
+       "FID",
+       "OID",
+       "FID"
+      ],
+      [
+       "length",
+       "Integer",
+       "length"
+      ],
+      [
+       "id",
+       "Integer",
+       "id"
+      ],
+      [
+       "TYP",
+       "String",
+       "TYP"
+      ],
+      [
+       "NAME",
+       "String",
+       "NAME"
+      ],
+      [
+       "POZN",
+       "String",
+       "POZN"
+      ],
+      [
+       "TYP_TRASY",
+       "String",
+       "TYP_TRASY"
+      ],
+      [
+       "stav",
+       "String",
+       "stav"
+      ],
+      [
+       "name_proj",
+       "String",
+       "name_proj"
+      ],
+      [
+       "c_projektu",
+       "String",
+       "c_projektu"
+      ],
+      [
+       "naz_proj",
+       "String",
+       "naz_proj"
+      ],
+      [
+       "horizont",
+       "Integer",
+       "horizont"
+      ],
+      [
+       "Shape__Length",
+       "Double",
+       "Shape__Length"
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "nazov": "Cyklistická a pešia doprava - Kategorizácia trás cyklistickej infraštruktúry",
+     "druh": "vrstva",
+     "geometria": "esriGeometryPolyline",
+     "pocet": 379,
+     "polia": [
+      [
+       "FID",
+       "OID",
+       "FID"
+      ],
+      [
+       "id",
+       "Integer",
+       "id"
+      ],
+      [
+       "TYP",
+       "String",
+       "TYP"
+      ],
+      [
+       "NAME",
+       "String",
+       "NAME"
+      ],
+      [
+       "POZN",
+       "String",
+       "POZN"
+      ],
+      [
+       "TYP_TRASY",
+       "String",
+       "TYP_TRASY"
+      ],
+      [
+       "stav",
+       "String",
+       "stav"
+      ],
+      [
+       "name_proj",
+       "String",
+       "name_proj"
+      ],
+      [
+       "c_projektu",
+       "String",
+       "c_projektu"
+      ],
+      [
+       "N_KAT",
+       "Integer",
+       "N_KAT"
+      ],
+      [
+       "nazov_KAT",
+       "String",
+       "nazov_KAT"
+      ],
+      [
+       "Shape__Length",
+       "Double",
+       "Shape__Length"
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "nazov": "Cyklistická a pešia doprava - Číslovanie trás cyklistickej infraštruktúry",
+     "druh": "vrstva",
+     "geometria": "esriGeometryPolyline",
+     "pocet": 44,
+     "polia": [
+      [
+       "FID",
+       "OID",
+       "FID"
+      ],
+      [
+       "id",
+       "Integer",
+       "id"
+      ],
+      [
+       "c_trasy",
+       "String",
+       "c_trasy"
+      ],
+      [
+       "typ_trasy",
+       "String",
+       "typ_trasy"
+      ],
+      [
+       "Shape__Length",
+       "Double",
+       "Shape__Length"
+      ]
+     ]
+    },
+    {
+     "id": 3,
+     "nazov": "Cyklistická a pešia doprava - Opatrenie pre pešiu infraštruktúru",
+     "druh": "vrstva",
+     "geometria": "esriGeometryPolyline",
+     "pocet": 10,
+     "polia": [
+      [
+       "FID",
+       "OID",
+       "FID"
+      ],
+      [
+       "id",
+       "Integer",
+       "id"
+      ],
+      [
+       "dlzka_usek",
+       "Integer",
+       "dlzka_usek"
+      ],
+      [
+       "c_projektu",
+       "String",
+       "c_projektu"
+      ],
+      [
+       "naz_proj",
+       "String",
+       "naz_proj"
+      ],
+      [
+       "horizont",
+       "Integer",
+       "horizont"
+      ],
+      [
+       "Shape__Length",
+       "Double",
+       "Shape__Length"
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "id": "22d05a4a057143499bc3325597377940",
    "nazov": "Cyklistická infraštruktúra",
    "typ": "Feature Service",
@@ -1072,7 +1545,7 @@
    "popis": "Dataset obsahuje namerané údaje z cyklosčítačov v oblasti Košíc.",
    "jazyk": "sk-sk",
    "licencia": "Creative Commons Attribution 4.0 International License",
-   "velkost": 35790848,
+   "velkost": 35831808,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -1091,7 +1564,7 @@
      "nazov": "KE_pocitadla",
      "druh": "vrstva",
      "geometria": "esriGeometryPoint",
-     "pocet": 186482,
+     "pocet": 186674,
      "polia": [
       [
        "OBJECTID",
@@ -1199,7 +1672,7 @@
    "popis": "Dataset obsahuje namerané hodnoty prašnosti PM2,5 v µg/m³.",
    "jazyk": "en-gb",
    "licencia": "Creative Commons Attribution 4.0 International License",
-   "velkost": 64659456,
+   "velkost": 64708608,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
@@ -1219,7 +1692,7 @@
      "nazov": "KE_pocitadla_dustiness",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 392343,
+     "pocet": 392617,
      "polia": [
       [
        "OBJECTID",
@@ -1380,7 +1853,7 @@
    "kategorie": [
     "/Categories/Samospráva/Zmluvy, faktúry, objednávky"
    ],
-   "upravene": 1798250744000,
+   "upravene": 1798510386000,
    "popis": "Dataset obsahuje denne aktualizovaný zoznam dodávateľských faktúr.",
    "jazyk": "",
    "licencia": "Creative Commons Attribution 4.0 International License",
@@ -1397,7 +1870,7 @@
     "Hosted Service",
     "View Service"
    ],
-   "upravene_ms": 1798250744000,
+   "upravene_ms": 1798510386000,
    "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/Dodávateľské_faktúry_Mesta_Košice/FeatureServer",
    "vrstvy": [
     {
@@ -2465,7 +2938,7 @@
    "kategorie": [
     "/Categories/Samospráva/Politika, voľby, orgány"
    ],
-   "upravene": 1764685357000,
+   "upravene": 1798534420000,
    "popis": "Dataset obsahuje dáta z hlasovacieho systému Mestského zastupiteľstva v Košiciach.",
    "jazyk": "",
    "licencia": "Creative Commons Attribution 4.0 International License",
@@ -2481,7 +2954,7 @@
     "Table",
     "Hosted Service"
    ],
-   "upravene_ms": 1764685357000,
+   "upravene_ms": 1798534420000,
    "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/Hlasovanie_poslancov_MZ_-_volebné_obdobie_2018_-_2022/FeatureServer",
    "vrstvy": [
     {
@@ -2664,7 +3137,7 @@
    "kategorie": [
     "/Categories/Samospráva/Politika, voľby, orgány"
    ],
-   "upravene": 1797930246000,
+   "upravene": 1798534472000,
    "popis": "Dataset obsahuje dáta z hlasovacieho systému Mestského zastupiteľstva v Košiciach.",
    "jazyk": "sk",
    "licencia": "Creative Commons Attribution 4.0 International License",
@@ -2680,7 +3153,7 @@
     "Table",
     "Hosted Service"
    ],
-   "upravene_ms": 1797930246000,
+   "upravene_ms": 1798534472000,
    "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/hlasovanie_2022_2026/FeatureServer",
    "vrstvy": [
     {
@@ -2863,7 +3336,7 @@
    "kategorie": [
     "/Categories/Samospráva/Politika, voľby, orgány"
    ],
-   "upravene": 1797943384000,
+   "upravene": 1798534330000,
    "popis": "Dataset obsahuje dáta z hlasovacieho systému Mestského zastupiteľstva v Košiciach.",
    "jazyk": "sk",
    "licencia": "Creative Commons Attribution 4.0 International License",
@@ -2879,7 +3352,7 @@
     "Table",
     "Hosted Service"
    ],
-   "upravene_ms": 1797943384000,
+   "upravene_ms": 1798534330000,
    "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/hlasovanie_2026_2030/FeatureServer",
    "vrstvy": [
     {
@@ -5849,7 +6322,7 @@
      "nazov": "meteostanice_ce_climate",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 811523,
+     "pocet": 814956,
      "polia": [
       [
        "OBJECTID",
@@ -5941,7 +6414,7 @@
    "kategorie": [
     "/Categories/Samospráva/Zmluvy, faktúry, objednávky"
    ],
-   "upravene": 1798250808000,
+   "upravene": 1798510463000,
    "popis": "Dataset obsahuje denne aktualizovaný zoznam objednávok.",
    "jazyk": "",
    "licencia": "Creative Commons Attribution 4.0 International License",
@@ -5958,7 +6431,7 @@
     "Hosted Service",
     "View Service"
    ],
-   "upravene_ms": 1798250808000,
+   "upravene_ms": 1798510463000,
    "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/objednavky_zobrazenie/FeatureServer",
    "vrstvy": [
     {
@@ -5966,7 +6439,7 @@
      "nazov": "objednavky",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 24600,
+     "pocet": 24601,
      "polia": [
       [
        "organizacia_ICO",
@@ -8853,23 +9326,23 @@
    "kategorie": [
     "/Categories/Životné prostredie a klíma/Životné prostredie a klíma"
    ],
-   "upravene": 1734614594000,
+   "upravene": 1798534541000,
    "popis": "Dataset obsahuje medziročné porovanie - inventúru emisií (SECAP).",
    "jazyk": "sk",
    "licencia": "Creative Commons Attribution 4.0 International License",
-   "velkost": 40960,
+   "velkost": 57344,
    "typove_slova": [
     "ArcGIS Server",
     "Data",
     "Feature Access",
     "Feature Service",
+    "Metadata",
     "Service",
     "Singlelayer",
     "Table",
-    "Metadata",
     "Hosted Service"
    ],
-   "upravene_ms": 1734614594000,
+   "upravene_ms": 1798534541000,
    "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/inventura_emisii_secap_prehlad/FeatureServer",
    "vrstvy": [
     {
@@ -8877,7 +9350,7 @@
      "nazov": "inventura_emisii_secap_prehlad",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 68,
+     "pocet": 93,
      "polia": [
       [
        "lokalita",
@@ -8953,7 +9426,7 @@
    "kategorie": [
     "/Categories/Životné prostredie a klíma/Životné prostredie a klíma"
    ],
-   "upravene": 1734614711000,
+   "upravene": 1798534524000,
    "popis": "Dataset obsahuje detailnejšie zobrazenie hodnôt emisií (SECAP) priebežného monitorovacieho roka 2020.",
    "jazyk": "sk",
    "licencia": "Creative Commons Attribution 4.0 International License",
@@ -8963,13 +9436,13 @@
     "Data",
     "Feature Access",
     "Feature Service",
+    "Metadata",
     "Service",
     "Singlelayer",
     "Table",
-    "Metadata",
     "Hosted Service"
    ],
-   "upravene_ms": 1734614711000,
+   "upravene_ms": 1798534524000,
    "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/inventura_emisii_secap_detail_2020/FeatureServer",
    "vrstvy": [
     {
@@ -9022,6 +9495,111 @@
       [
        "co2",
        "Double",
+       "co2"
+      ],
+      [
+       "poznamka",
+       "String",
+       "poznamka"
+      ],
+      [
+       "datum_aktualizacie",
+       "String",
+       "datum_aktualizacie"
+      ],
+      [
+       "ObjectId",
+       "OID",
+       "ObjectId"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c42ffd071f044c4cb155678a4540c792",
+   "nazov": "SECAP - priebežný monitorovací rok 2024",
+   "typ": "Feature Service",
+   "url": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/SECAP_-_priebežný_monitorovací_rok_2024/FeatureServer",
+   "tagy": [
+    "secap",
+    "emisie",
+    "energie",
+    "CO2",
+    "zdroj"
+   ],
+   "kategorie": [
+    "/Categories/Životné prostredie a klíma/Životné prostredie a klíma"
+   ],
+   "upravene": 1798534567000,
+   "popis": "Dataset obsahuje detailnejšie zobrazenie hodnôt emisií (SECAP) priebežného monitorovacieho roka 2024.",
+   "jazyk": "sk",
+   "licencia": "Creative Commons Attribution 4.0 International License",
+   "velkost": 40960,
+   "typove_slova": [
+    "ArcGIS Server",
+    "Data",
+    "Feature Access",
+    "Feature Service",
+    "Metadata",
+    "Service",
+    "Singlelayer",
+    "Table",
+    "Hosted Service"
+   ],
+   "upravene_ms": 1798534567000,
+   "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/SECAP_-_priebežný_monitorovací_rok_2024/FeatureServer",
+   "vrstvy": [
+    {
+     "id": 0,
+     "nazov": "SECAP_-_priebežný_monitorovací_rok_2024",
+     "druh": "tabulka",
+     "geometria": null,
+     "pocet": 55,
+     "polia": [
+      [
+       "lokalita",
+       "String",
+       "lokalita"
+      ],
+      [
+       "oblast",
+       "String",
+       "oblast"
+      ],
+      [
+       "sektor",
+       "String",
+       "sektor"
+      ],
+      [
+       "sektor_popis",
+       "String",
+       "sektor_popis"
+      ],
+      [
+       "druh_energie_paliva",
+       "String",
+       "druh_energie_paliva"
+      ],
+      [
+       "rok",
+       "String",
+       "rok"
+      ],
+      [
+       "rok_popis",
+       "String",
+       "rok_popis"
+      ],
+      [
+       "mwh",
+       "String",
+       "mwh"
+      ],
+      [
+       "co2",
+       "String",
        "co2"
       ],
       [
@@ -9904,6 +10482,274 @@
    ]
   },
   {
+   "id": "60156154a24c4dd09dde179994c1b0b9",
+   "nazov": "Verejná osobná doprava v Košiciach",
+   "typ": "Feature Service",
+   "url": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/Verejná_osobná_doprava_v_Košiciach/FeatureServer",
+   "tagy": [
+    "stratégia rozvoja dopravy",
+    "mobilita",
+    "udržateľnosť",
+    "infraštruktúra",
+    "rozvoj",
+    "služby"
+   ],
+   "kategorie": [
+    "/Categories/Infraštruktúra/Priestorové údaje"
+   ],
+   "upravene": 1798461879000,
+   "popis": "Dataset obsahuje vrsty 1. tematickej oblasti Stratégie rozvoja dopravy v Košiciach - aktualizácia 2022 a 2024.",
+   "jazyk": "sk-sk",
+   "licencia": "Creative Commons Attribution 4.0 International License",
+   "velkost": 1024000,
+   "typove_slova": [
+    "ArcGIS Server",
+    "Data",
+    "Feature Access",
+    "Feature Service",
+    "Metadata",
+    "Multilayer",
+    "Service",
+    "Hosted Service"
+   ],
+   "upravene_ms": 1798461879000,
+   "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/Verejná_osobná_doprava_v_Košiciach/FeatureServer",
+   "vrstvy": [
+    {
+     "id": 0,
+     "nazov": "Linkové vedenie verejnej osobnej dopravy pre rok 2030 - Zastávky",
+     "druh": "vrstva",
+     "geometria": "esriGeometryPoint",
+     "pocet": 87,
+     "polia": [
+      [
+       "FID",
+       "OID",
+       "FID"
+      ],
+      [
+       "id",
+       "Integer",
+       "id"
+      ],
+      [
+       "nazov",
+       "String",
+       "nazov"
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "nazov": "Linkové vedenie verejnej osobnej dopravy pre rok 2030 - ŽSR zastávky",
+     "druh": "vrstva",
+     "geometria": "esriGeometryPoint",
+     "pocet": 7,
+     "polia": [
+      [
+       "FID",
+       "OID",
+       "FID"
+      ],
+      [
+       "id",
+       "Integer",
+       "id"
+      ],
+      [
+       "nazov",
+       "String",
+       "nazov"
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "nazov": "Linkové vedenie verejnej osobnej dopravy pre rok 2030 - Elektrifikované autobusové linky",
+     "druh": "vrstva",
+     "geometria": "esriGeometryPolyline",
+     "pocet": 8,
+     "polia": [
+      [
+       "FID",
+       "OID",
+       "FID"
+      ],
+      [
+       "id",
+       "Integer",
+       "id"
+      ],
+      [
+       "c_linky",
+       "String",
+       "c_linky"
+      ],
+      [
+       "Shape_Leng",
+       "Double",
+       "Shape_Leng"
+      ],
+      [
+       "Shape__Length",
+       "Double",
+       "Shape__Length"
+      ]
+     ]
+    },
+    {
+     "id": 3,
+     "nazov": "Linkové vedenie verejnej osobnej dopravy pre rok 2030 - Električkové linky",
+     "druh": "vrstva",
+     "geometria": "esriGeometryPolyline",
+     "pocet": 7,
+     "polia": [
+      [
+       "FID",
+       "OID",
+       "FID"
+      ],
+      [
+       "id",
+       "Integer",
+       "id"
+      ],
+      [
+       "linky",
+       "String",
+       "linky"
+      ],
+      [
+       "Shape_Leng",
+       "Double",
+       "Shape_Leng"
+      ],
+      [
+       "Shape__Length",
+       "Double",
+       "Shape__Length"
+      ]
+     ]
+    },
+    {
+     "id": 4,
+     "nazov": "Linkové vedenie verejnej osobnej dopravy pre rok 2030 - Autobusové linky",
+     "druh": "vrstva",
+     "geometria": "esriGeometryPolyline",
+     "pocet": 25,
+     "polia": [
+      [
+       "FID",
+       "OID",
+       "FID"
+      ],
+      [
+       "id",
+       "Integer",
+       "id"
+      ],
+      [
+       "linky",
+       "String",
+       "linky"
+      ],
+      [
+       "Shape_Leng",
+       "Double",
+       "Shape_Leng"
+      ],
+      [
+       "Shape__Length",
+       "Double",
+       "Shape__Length"
+      ]
+     ]
+    },
+    {
+     "id": 5,
+     "nazov": "Linkové vedenie verejnej osobnej dopravy pre rok 2030 - Smerové šípky k autobusovým linkám",
+     "druh": "vrstva",
+     "geometria": "esriGeometryPolyline",
+     "pocet": 66,
+     "polia": [
+      [
+       "FID",
+       "OID",
+       "FID"
+      ],
+      [
+       "id",
+       "Integer",
+       "id"
+      ],
+      [
+       "Shape_Leng",
+       "Double",
+       "Shape_Leng"
+      ],
+      [
+       "Shape__Length",
+       "Double",
+       "Shape__Length"
+      ]
+     ]
+    },
+    {
+     "id": 6,
+     "nazov": "Linkové vedenie verejnej osobnej dopravy pre rok 2030 - Prímestské autobusové linky",
+     "druh": "vrstva",
+     "geometria": "esriGeometryPolyline",
+     "pocet": 8,
+     "polia": [
+      [
+       "FID",
+       "OID",
+       "FID"
+      ],
+      [
+       "id",
+       "Integer",
+       "id"
+      ],
+      [
+       "Shape_Leng",
+       "Double",
+       "Shape_Leng"
+      ],
+      [
+       "Shape__Length",
+       "Double",
+       "Shape__Length"
+      ]
+     ]
+    },
+    {
+     "id": 7,
+     "nazov": "Linkové vedenie verejnej osobnej dopravy pre rok 2050 - Zastávky",
+     "druh": "vrstva",
+     "geometria": "esriGeometryPoint",
+     "pocet": 92,
+     "polia": [
+      [
+       "FID",
+       "OID",
+       "FID"
+      ],
+      [
+       "id",
+       "Integer",
+       "id"
+      ],
+      [
+       "nazov",
+       "String",
+       "nazov"
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "id": "f039c1fbdc6940ae8cf9cb22466fb7a9",
    "nazov": "Výbehy pre psov v Košiciach",
    "typ": "Feature Service",
@@ -10494,7 +11340,7 @@
    "kategorie": [
     "/Categories/Samospráva/Zmluvy, faktúry, objednávky"
    ],
-   "upravene": 1798250903000,
+   "upravene": 1798510572000,
    "popis": "Dataset obsahuje denne aktualizovaný zoznam zmlúv.",
    "jazyk": "",
    "licencia": "Creative Commons Attribution 4.0 International License",
@@ -10511,7 +11357,7 @@
     "Hosted Service",
     "View Service"
    ],
-   "upravene_ms": 1798250903000,
+   "upravene_ms": 1798510572000,
    "sluzba": "https://services-eu1.arcgis.com/qrtO0RIRViAdEN4F/arcgis/rest/services/zmluvy_zobrazenie/FeatureServer",
    "vrstvy": [
     {
@@ -10519,7 +11365,7 @@
      "nazov": "zmluvy",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 47537,
+     "pocet": 47557,
      "polia": [
       [
        "organizacia_ICO",
@@ -11501,7 +12347,7 @@
      "nazov": "uradna_tabula",
      "druh": "tabulka",
      "geometria": null,
-     "pocet": 77,
+     "pocet": 74,
      "polia": [
       [
        "OBJECTID",
@@ -11695,5 +12541,5 @@
    ]
   }
  ],
- "aktualizovane": "2026-12-27T21:47:06+00:00"
+ "aktualizovane": "2026-12-29T12:52:09+00:00"
 }

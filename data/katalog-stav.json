@@ -2587,27 +2587,27 @@
    "nazov": "Počet prechádzajúcich chodcov podľa sčítačov za hodinu",
    "kategoria": "Doprava a komunikácie",
    "upravene": 1796818774000,
-   "riadkov": 890263,
+   "riadkov": 891367,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (890263 riadkov) – vyžaduje osobitné spracovanie."
+   "dovod": "Príliš veľký na všeobecný import (891367 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "a31e2011f8f84af2941eaec4a9b1a98f",
    "nazov": "Počet prejazdov cyklistov podľa sčítačov za hodinu",
    "kategoria": "Doprava a komunikácie",
    "upravene": 1796818604000,
-   "riadkov": 890263,
+   "riadkov": 891367,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (890263 riadkov) – vyžaduje osobitné spracovanie."
+   "dovod": "Príliš veľký na všeobecný import (891367 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "083eee637f50442c8eab2776591be209",
    "nazov": "Počet prejazdov vozidiel podľa sčítačov za hodinu",
    "kategoria": "Doprava a komunikácie",
    "upravene": 1796818711000,
-   "riadkov": 519130,
+   "riadkov": 520042,
    "stav": "vynechane",
-   "dovod": "Príliš veľký na všeobecný import (519130 riadkov) – vyžaduje osobitné spracovanie."
+   "dovod": "Príliš veľký na všeobecný import (520042 riadkov) – vyžaduje osobitné spracovanie."
   },
   {
    "id": "34a7ec013dcd4ba4a1bd6f7051e13a78",
@@ -4009,7 +4009,7 @@
    "nazov": "Faktúry Magistrátu hlavného mesta SR Bratislava od roku 2011",
    "kategoria": "Správa mesta a výstavba",
    "upravene": 1778151953000,
-   "riadkov": 152716,
+   "riadkov": 152959,
    "stav": "osobitne",
    "kde": "/bratislava/financie#faktury",
    "pozn": "Faktúry magistrátu"
@@ -6834,5 +6834,5 @@
    "stlpcov": 7
   }
  ],
- "aktualizovane": "2026-12-27T21:45:09+00:00"
+ "aktualizovane": "2026-12-29T12:49:18+00:00"
 }
