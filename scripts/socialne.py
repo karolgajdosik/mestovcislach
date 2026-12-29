@@ -13,6 +13,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 from dataclasses import dataclass, replace
 from pathlib import Path
@@ -21,6 +22,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 import dohody
+import zvuk
 
 API = "https://graph.facebook.com/v27.0"
 KOREN = Path(__file__).resolve().parent.parent
@@ -286,6 +288,27 @@ def odkazy(u: dict, p: dict) -> None:
                 print(f"::warning::{p['id']}: stav pozvánky sa nedá zistiť: {e}")
 
 
+def zvuk_naozaj(u: dict, p: dict) -> None:
+    """Zmeria zvuk videa, ktoré Facebook a Instagram naozaj prehrávajú, a vypíše, či ho Meta nestlmila. Len číta."""
+    for siet, pole in (("fb", "source,status"), ("ig", "media_url")):
+        if not p[siet] or p[siet] == PREBIEHA:
+            continue
+        try:
+            v = volaj("GET", p[siet], u["token"], fields=pole)
+            adresa = v.get("source") or v.get("media_url") or ""
+            if not re.match(r"https://[a-z0-9.-]+\.(?:fbcdn\.net|cdninstagram\.com)/", adresa):
+                print(f"{p['id']}: {siet} zvuk: sieť video na meranie nedala (pri Instagrame to môže znamenať autorské práva)")
+                continue
+            with tempfile.TemporaryDirectory() as t:
+                f = Path(t) / f"{siet}.mp4"
+                f.write_bytes(requests.get(adresa, timeout=120).content)
+                h = zvuk.hlasitost(f)
+            print(f"{p['id']}: {siet} zvuk: {'CHÝBA' if h is None else f'{h:.1f} dB nad 400 Hz'}{'' if h is not None and h >= zvuk.MINIMUM else ', na mobile nepočuť'}",
+                  json.dumps(v["status"], ensure_ascii=False) if "status" in v else "")
+        except (Chyba, requests.RequestException, RuntimeError) as e:
+            print(f"::warning::{p['id']}: {siet} zvuk sa nedá zmerať: {e if isinstance(e, Chyba) else type(e).__name__}")
+
+
 def nacitaj(w: Web) -> list[dict]:
     return [json.loads(f.read_text(encoding="utf-8")) for f in sorted(w.priecinok.glob(f"*/{w.subor}"))]
 
@@ -314,6 +337,11 @@ def vyber(vsetky: list[dict], dnes: dt.date) -> dict | None:
     if zaseknute:
         raise Chyba(f"Nejasný stav po prerušenom behu, treba skontrolovať ručne: {', '.join(zaseknute)}")
     return min(cakaju, key=lambda p: (p["datum"], p["id"]), default=None)
+
+
+def bez_zvuku(w: Web, kusy: list[dict], dnes: dt.date) -> list[str]:
+    """Videá na rade, ktoré nemajú zvuk alebo by ich na mobile nebolo počuť. Von nejdú, ostatné nezdržia."""
+    return [f"{p['id']}: {c}" for p in kusy if vyber([p], dnes) for f in zvuk.subory(w.priecinok / p["id"]) if (c := zvuk.chyba(f))]
 
 
 def odtlacok_kusu(w: Web, p: dict) -> str:
@@ -414,6 +442,8 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
                 print(f"{siet} web v profile: {'áno' if v_profile else 'CHÝBA'}")
         for p in nacitaj(w):
             odkazy(u, p)
+            if w.reel and 0 <= (den_planu() - dt.date.fromisoformat(p["datum"] or "2000-01-01")).days <= 3:
+                zvuk_naozaj(u, p)
         return bool(u["ig"])
     if rezim == "oprav-popis":
         u = None
@@ -426,6 +456,11 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
     kusy, porusene = podla_dohod(w, nacitaj(w), dt.datetime.now(dt.timezone.utc))
     for c in porusene:
         print(f"::error::{w.nazov}, dohoda s partnerom: {c}")
+    if w.reel:
+        porusene += (neme := bez_zvuku(w, kusy, dnes))
+        kusy = [p for p in kusy if not any(c.startswith(f"{p['id']}: ") for c in neme)]
+        for c in neme:
+            print(f"::error::{w.nazov}, zvuk: {c}")
     p = vyber(kusy, dnes)
     if not p:
         print(f"{w.nazov}{', príbehy' if w.pribeh else ', videá' if w.reel else ''}: dnes nie je čo zverejniť.")

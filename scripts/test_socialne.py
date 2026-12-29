@@ -292,6 +292,25 @@ class Reels(unittest.TestCase):
                     self.assertRegex(meno, r"^[a-z0-9._]{1,30}$")
                 if q["schvalene"]:
                     dt.date.fromisoformat(q["datum"])
+                if q["schvalene"] and not (q["fb"] and q["ig"]):
+                    self.assertEqual([c for f in s.zvuk.subory(d) if (c := s.zvuk.chyba(f))], [], q["id"])
+
+    def test_neme_a_tiche_video_nejde_von(self):
+        with tempfile.TemporaryDirectory() as t:
+            def video(*zvuk):
+                f = Path(t) / "video.mp4"
+                s.subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=s=64x64:d=1", *zvuk, "-t", "1", str(f)], check=True)
+                return s.zvuk.chyba(f)
+            ton = lambda hz: video("-f", "lavfi", "-i", f"sine=f={hz}")  # noqa: E731
+            self.assertIn("nemá zvuk", video())
+            self.assertIn("nepočuť", ton(80))
+            self.assertIn("nepočuť", video("-f", "lavfi", "-i", "anullsrc"))
+            self.assertEqual(ton(1000), "")
+
+    def test_neme_video_nezdrzi_ostatne(self):
+        w = s.REELS[0]
+        with mock.patch.object(s.zvuk, "subory", lambda d: [d]), mock.patch.object(s.zvuk, "chyba", lambda f: "nemá zvuk" if f.name == "a" else ""):
+            self.assertEqual(s.bez_zvuku(w, [p("a"), p("b"), p("c", datum="2027-02-01")], DNES), ["a: nemá zvuk"])
 
 
 class Pribehy(unittest.TestCase):
