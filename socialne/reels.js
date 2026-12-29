@@ -25,7 +25,7 @@ window.REELS={
    kresli(g,t){const q=Math.max(0,Math.min(1,(t-1.4)/7.6))*n,i=Math.min(n-1,Math.floor(q)),f=q-i;g.drawImage(map,0,0);g.globalCompositeOperation='lighter';let a=0,b=0;
     for(const o of obce){const x=o.r[i]??o.r[0],y=o.r[i+1]??x,z=(x+(y-x)*f)/o.r[0]-1;if(z>0)a++;else if(z<0)b++;const v=Math.min(1,Math.abs(z)/.6);if(Math.abs(z)>.004)ziar(g,z>0?hore:dole,...o.b,7+v*17,.16+v*.7)}
     if(q===n){a=konc[0];b=konc[1]}
-    text('r',D.roky[Math.round(q)]);text('p1',fmt(a));text('u1',fmt(b));const k=os(t,9.6,10.2);ukaz('n',os(t,0,.5)*(1-k));ukaz('r',os(t,.8,1.3));ukaz('p',os(t,1.2,1.7));ukaz('u',os(t,1.2,1.7));ukaz('z',k)}}},
+    text('r',D.roky[Math.round(q)]);text('p1',fmt(a));text('u1',fmt(b));const k=os(t,9.6,10.2);ukaz('n',(1-k));ukaz('r',os(t,.8,1.3));ukaz('p',os(t,1.2,1.7));ukaz('u',os(t,1.2,1.7));ukaz('z',k)}}},
  // Okruh okolo lekární sa rozširuje a obce sa postupne rozsvecujú
  'doplatky/cesta-do-lekarne':D=>{
   const OY=790,map=podklad(D,OY),zel=bod('61,245,176'),or=bod('255,150,50'),obce=D.obce.map(o=>({km:o.km,b:poloha(o,OY)})),max=Math.max(...obce.map(o=>o.km)),naj=D.obce.find(o=>o.km===max),nad=obce.filter(o=>o.km>5).length;
@@ -35,7 +35,7 @@ window.REELS={
     <h2 id="z" style="top:380px;font-size:72px">${fmt(nad)} obcí to má ďalej ako 5\u00a0km. Najviac ${naj.n}, ${fmt(max,1)}\u00a0km. A čo ty?</h2>`,
    kresli(g,t){const km=t<5?5*os(t,1.4,4.6):5+(max-5)*(os(t,6,9.2)-os(t,9.6,10.6));g.drawImage(map,0,0);g.globalCompositeOperation='lighter';let a=0;
     for(const o of obce){const v=Math.max(0,Math.min(1,(km-o.km)*2+.5));if(o.km<=km)a++;if(t>1.2&&v>0)ziar(g,zel,...o.b,11,.55*v);if(v<1)ziar(g,or,...o.b,10+Math.min(12,o.km),(.14+Math.min(.5,o.km/22))*(1-v)*os(t,.4,1.2))}
-    text('r',`${fmt(km,1)} km`);text('p1',`${fmt(Math.round(100*a/obce.length))} %`);const k=os(t,9.6,10.2);ukaz('n',os(t,0,.5)*(1-k));ukaz('r',os(t,.8,1.3));ukaz('p',os(t,1.2,1.7));ukaz('z',k)}}},
+    text('r',`${fmt(km,1)} km`);text('p1',`${fmt(Math.round(100*a/obce.length))} %`);const k=os(t,9.6,10.2);ukaz('n',(1-k));ukaz('r',os(t,.8,1.3));ukaz('p',os(t,1.2,1.7));ukaz('z',k)}}},
  // Sála so 150 kreslami, zapĺňa sa podľa potrebného počtu hlasov. Jedna farba, žiadne strany.
  'fakticka/kolko-hlasov-treba':()=>{
   const rady=[[190,17],[262,23],[334,28],[406,36],[478,46]],K=[];rady.forEach(([r,p])=>{for(let i=0;i<p;i++){const u=Math.PI*(1-i/(p-1));K.push([540+r*Math.cos(u),1290-r*Math.sin(u),u])}});K.sort((a,b)=>b[2]-a[2]);
@@ -45,7 +45,7 @@ window.REELS={
    html:`<h1 id="n">Koľko hlasov treba v\u00a0parlamente?</h1><div id="r" style="left:0;width:1080px;top:1165px;text-align:center;font:700 170px JB;letter-spacing:-10px"></div>`+kroky.map((k,i)=>`<div id="k${i}" style="left:72px;top:380px;width:936px"><strong style="display:block;font-size:80px;line-height:1.05;letter-spacing:-2px">${k[1]}</strong><div style="font-size:46px;line-height:1.25;margin-top:22px;opacity:.9">${k[2]}</div></div>`).join('')+`<h2 id="z" style="top:380px;font-size:72px">Ako hlasoval váš poslanec? Nájdete to na našom webe.</h2>`,
    kresli(g,t){let pocet=0;kroky.forEach((k,i)=>{pocet+=(k[0]-(kroky[i-1]?.[0]??0))*os(t,Z[i],Z[i]+1.5);ukaz('k'+i,os(t,Z[i]-.1,Z[i]+.4)*(1-os(t,Z[i+1]-.6,Z[i+1]-.15)))});
     K.forEach(([x,y],i)=>{const v=Math.max(0,Math.min(1,pocet-i)),a=os(t,.2+i/300,.6+i/300);g.globalAlpha=a;if(v>0)ziar(g,svetlo,x,y,34,.5*v*a);g.globalAlpha=a;g.fillStyle=v>.5?'#a9c8ff':'#33415f';g.beginPath();g.arc(x,y,13+v*2,0,7);g.fill()});
-    text('r',fmt(Math.round(pocet)));ukaz('r',os(t,2.2,2.6));ukaz('n',os(t,0,.5)*(1-os(t,1.95,2.25)));ukaz('z',os(t,Z[3],Z[3]+.5))}}},
+    text('r',fmt(Math.round(pocet)));ukaz('r',os(t,2.2,2.6));ukaz('n',(1-os(t,1.95,2.25)));ukaz('z',os(t,Z[3],Z[3]+.5))}}},
 };
 // Všeobecné šablóny pre denné videá. Dostanú hotové údaje z temy-reels.mjs (pole obraz), nič nepočítajú.
 // Každá má pozadie, nadpis a záverečnú vetu; spodných 340 px a horných 260 px prekrýva rozhranie siete.
@@ -53,7 +53,7 @@ const pevne=s=>s.replace(/(^|[\s\u00a0])([ksvzouaiKSVZOUAI]) /g,'$1$2\u00a0').re
 // Obrázok scény; keď ho posun odsunie od okraja, medzeru vyplní krajný riadok
 const scenaObr=(g,i,x,y,w,h)=>{g.drawImage(i,x,y,w,h);const W=i.naturalWidth,H=i.naturalHeight;if(y>0)g.drawImage(i,0,0,W,2,x,0,w,y+1);if(y+h<1920)g.drawImage(i,0,H-2,W,2,x,y+h-1,w,1921-y-h)};
 const hlava=o=>`<h1 id="n" style="font-size:${o.velkostNadpisu??88}px">${pevne(o.nadpis)}</h1><h2 id="z" style="top:380px;font-size:64px">${pevne(o.zaver)}</h2>`;
-const strih=(t,k)=>{const v=os(t,k,k+.6);ukaz('n',os(t,0,.5)*(1-os(t,k-.35,k)));ukaz('z',v)};
+const strih=(t,k)=>{const v=os(t,k,k+.6);ukaz('n',(1-os(t,k-.35,k)));ukaz('z',v)};
 const hodnota=(v,o)=>`${o.znak??''}${fmt(v,o.miesta??0)}${o.jednotka?'\u00a0'+o.jednotka:''}`;
 window.SABLONY={
  // Rebríček od posledného po prvého, pruhy rastú podľa hodnoty
@@ -114,7 +114,7 @@ window.SABLONY={
  kviz:o=>({dlzka:12.5,nahlad:2.6,zdroj:o.zdroj,pozadie:o.pozadie??'a',
    html:`<h1 id="n" style="font-size:${o.velkostNadpisu??88}px">${pevne(o.nadpis)}</h1><h2 id="z" style="top:380px;font-size:60px">${pevne(o.vysvetlenie)}</h2>`+o.moznosti.map((m,i)=>`<div id="o${i}" class="k o" style="top:${815+i*180}px"><em>${'ABC'[i]}</em>${m}</div>`).join('')+`<div id="r" style="left:72px;top:690px;width:936px;height:26px;border-radius:13px;background:#ffffff2b;overflow:hidden"><i id="cas" style="display:block;height:100%;border-radius:13px;background:var(--akc)"></i></div>`,
    kresli(g,t){o.moznosti.forEach((m,i)=>{const e=document.getElementById('o'+i),k=os(t,6.4,6.8),dobra=i===o.spravna;ukaz('o'+i,os(t,.7+i*.25,1.1+i*.25)*(dobra?1:1-.72*k));e.style.background=dobra&&t>6.4?'var(--akc)':'';e.style.color=dobra&&t>6.4?'#06101c':'';e.firstChild.style.color=dobra&&t>6.4?'#06101c':'';e.style.scale=dobra?1+.05*Math.sin(Math.PI*os(t,6.4,7)):1});
-    document.getElementById('cas').style.width=`${100*(1-Math.max(0,Math.min(1,(t-2)/4.4)))}%`;ukaz('r',os(t,1.6,2)*(1-os(t,6.3,6.6)));ukaz('n',os(t,0,.5)*(1-os(t,6.6,7)));ukaz('z',os(t,7,7.6))}}),
+    document.getElementById('cas').style.width=`${100*(1-Math.max(0,Math.min(1,(t-2)/4.4)))}%`;ukaz('r',os(t,1.6,2)*(1-os(t,6.3,6.6)));ukaz('n',(1-os(t,6.6,7)));ukaz('z',os(t,7,7.6))}}),
  // Mapa Slovenska, body sa rozsvecujú od západu na východ
  mapa:(o,D)=>{
   const OY=790,map=podklad(D,OY),sv=bod(o.farba??'80,225,255'),body=o.body.map(b=>({b:poloha({p:b},OY),v:b[2]??1})).sort((a,b)=>a.b[0]-b.b[0]),n=body.length;
