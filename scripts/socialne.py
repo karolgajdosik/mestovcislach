@@ -3,6 +3,7 @@
 python scripts/socialne.py kontrola   – overí kľúč, stránku a účet na Instagrame, nič nezverejní
 python scripts/socialne.py zverejni   – zverejní na web najviac jeden schválený príspevok, príbeh a video, ktorým už nastal dátum
 python scripts/socialne.py prispevky  – to isté, len príspevky a príbehy (doobeda); reels – len videá (poobede)
+python scripts/socialne.py vecer      – druhé video dňa: videá s poľom `cas`, len vo svoj deň (workflow socialne-vecer.yml)
 python scripts/socialne.py mesto-dna  – séria Mesto dňa na Instagrame, najviac jeden kus za deň (workflow mesto-dna.yml)
 Prostredie: META_TOKEN, FB_STRANKA_ID (nepovinné, len Mesto v číslach; inak sa stránka nájde podľa názvu), GITHUB_REPOSITORY
 """
@@ -23,12 +24,17 @@ from zoneinfo import ZoneInfo
 import requests
 
 import dohody
+import socialne_cas
 import zvuk
 
 API = "https://graph.facebook.com/v27.0"
 KOREN = Path(__file__).resolve().parent.parent
 PREBIEHA = "prebieha"
 POKUSY_VIDEA = 3
+# Meta hlási vyčerpaný limit alebo dočasný blok (posledné tri sú podkódy: zablokovaný prístup, denný limit Instagramu, zablokovaná akcia).
+OBMEDZENIE = {4, 9, 17, 32, 341, 368, 613, 80001, 80002, 5258005, 2207042, 2207051}
+PAUZA_DNI = 3  # po obmedzení druhé video toľko dní nejde, ostatné áno
+obmedzenia: list[str] = []
 ZLY_UDAJ = {100, 110}  # kódy Mety pre neplatný údaj v požiadavke
 MAX_ONESKORENIE = 14  # dní; starší nezverejnený príspevok sa už sám nepošle, dáta by mohli byť neaktuálne
 
@@ -40,6 +46,7 @@ class Web:
     priecinok: Path
     id: str  # rovnaké ako v Riadiacom centre
     subor: str = "prispevok.json"
+    vecer: bool = False  # druhé video dňa
     seria: bool = False  # vlastný čas, len Instagram, pozvánky bez dohody vopred
 
     @property
@@ -61,7 +68,8 @@ PRIBEHY = [replace(w, priecinok=w.priecinok.with_name(w.priecinok.name.replace("
 REELS = [replace(w, priecinok=w.priecinok.with_name(w.priecinok.name.replace("prispevky", "reels")), subor="reel.json") for w in WEBY]
 # Mesto dňa: každý kus označí a za spoluautora pozve jedno mesto. Ide mimo denných časov, preto nie je v režimoch zverejni ani prispevky.
 MESTO_DNA = replace(WEBY[0], priecinok=KOREN / "socialne" / "mesto-dna", seria=True)
-REZIMY = {"kontrola": WEBY + PRIBEHY + REELS + [MESTO_DNA], "mesto-dna": [MESTO_DNA], "zverejni": WEBY + PRIBEHY + REELS, "prispevky": WEBY + PRIBEHY, "reels": REELS, "oprav-popis": WEBY}
+VECER = [replace(w, vecer=True) for w in REELS]
+REZIMY = {"vecer": VECER, "kontrola": WEBY + PRIBEHY + REELS + [MESTO_DNA], "mesto-dna": [MESTO_DNA], "zverejni": WEBY + PRIBEHY + REELS, "prispevky": WEBY + PRIBEHY, "reels": REELS, "oprav-popis": WEBY}
 # Posledná veta každého textu vedie na web. Na Instagrame sa na adresu v texte nedá kliknúť, preto spomína aj profil.
 VYZVY = {
     "mesto": ("Svoju obec nájdeš na {}", "adresu máš na obrázku aj v profile"),
@@ -101,6 +109,8 @@ def volaj(metoda: str, cesta: str, token: str, **data) -> dict:
         e = telo.get("error", {})
         chyba = (Odmietnute if 400 <= r.status_code < 500 and e else Chyba)(f"{metoda} {cesta.split('/')[-1]}: {e.get('message', r.status_code)} (kód {e.get('code')}/{e.get('error_subcode')})")
         chyba.kod = e.get("code")
+        if OBMEDZENIE & {e.get("code"), e.get("error_subcode")}:
+            obmedzenia.append(str(chyba))
         raise chyba
     return telo
 
@@ -366,6 +376,24 @@ def vyber(vsetky: list[dict], dnes: dt.date) -> dict | None:
     return min(cakaju, key=lambda p: (p["datum"], p["id"]), default=None)
 
 
+def vyber_vecer(vsetky: list[dict], dnes: dt.date) -> dict | None:
+    """Druhé video ide len vo svoj deň: posunuté by sa mohlo stretnúť s podobnou témou alebo sa nahromadiť."""
+    return vyber([p for p in vsetky if p["datum"] == dnes.isoformat() or PREBIEHA in (p["fb"], p["ig"])], dnes)
+
+
+def vecer_stoji(dnes: dt.date) -> bool:
+    return bool(obmedzenia) or dnes.isoformat() <= socialne_cas.pauza_do()
+
+
+def zapis_pauzu(dnes: dt.date) -> None:
+    """Po obmedzení od Mety druhé video pár dní nejde, aby bežné a dohodnuté kusy mali voľno."""
+    do = max(socialne_cas.pauza_do(), (dnes + dt.timedelta(days=PAUZA_DNI)).isoformat())
+    print(f"::error::Meta ohlásila obmedzenie, druhé video dňa stojí do {do}: {obmedzenia[0]}")
+    if do != socialne_cas.pauza_do():
+        socialne_cas.PAUZA.write_text(json.dumps({"do": do, "dovod": obmedzenia[0]}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        odosli(socialne_cas.PAUZA, f"druhé video dňa stojí do {do}")
+
+
 def vyber_seriu(vsetky: list[dict], dnes: dt.date) -> dict | None:
     """Ďalší kus série. Po akejkoľvek chybe séria stojí, kým ju niekto neskontroluje, a za deň vyjde najviac jeden."""
     if zaseknute := [p["id"] for p in vsetky if p["ig"] == PREBIEHA]:
@@ -442,8 +470,12 @@ def git(*a: str) -> str:
 def uloz(w: Web, p: dict, popis: str) -> None:
     f = w.priecinok / p["id"] / w.subor
     f.write_text(json.dumps(p, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    odosli(f, f"{p['id']} – {popis}")
+
+
+def odosli(f: Path, popis: str) -> None:
     git("add", str(f))
-    git("commit", "-q", "-m", f"Sociálne siete: {p['id']} – {popis}")
+    git("commit", "-q", "-m", f"Sociálne siete: {popis}")
     for i in range(5):
         try:
             git("pull", "--rebase", "-q")
@@ -507,7 +539,13 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
                 oprav_popis(u, p)
         return True
     dnes = den_planu()
-    kusy, porusene = (nacitaj(w), []) if w.seria else podla_dohod(w, nacitaj(w), dt.datetime.now(dt.timezone.utc))
+    if w.vecer and vecer_stoji(dnes):
+        print(f"::warning::{w.nazov}: druhé video dnes nejde, Meta ohlásila obmedzenie.")
+        return True
+    vsetky = [p for p in nacitaj(w) if bool(p.get("cas")) == w.vecer] if w.reel else nacitaj(w)
+    if w.vecer and (zmeskane := [p["id"] for p in vsetky if p["schvalene"] is True and p["datum"] and p["datum"] < dnes.isoformat() and not hotove(p)]):
+        print(f"::warning::{w.nazov}: druhé videá, ktoré nevyšli a potrebujú nový dátum: {', '.join(zmeskane)}")
+    kusy, porusene = (vsetky, []) if w.seria else podla_dohod(w, vsetky, dt.datetime.now(dt.timezone.utc))
     for c in porusene:
         print(f"::error::{w.nazov}, dohoda s partnerom: {c}")
     if w.reel:
@@ -515,7 +553,7 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
         kusy = [p for p in kusy if not any(c.startswith(f"{p['id']}: ") for c in neme)]
         for c in neme:
             print(f"::error::{w.nazov}, zvuk: {c}")
-    p = vyber_seriu(kusy, dnes) if w.seria else vyber(kusy, dnes)
+    p = (vyber_seriu if w.seria else vyber_vecer if w.vecer else vyber)(kusy, dnes)
     if not p:
         print(f"{w.nazov}{', Mesto dňa' if w.seria else ', príbehy' if w.pribeh else ', videá' if w.reel else ''}: dnes nie je čo zverejniť.")
         return not porusene
@@ -547,12 +585,19 @@ def main() -> int:
         print("::notice::META_TOKEN nie je nastavený, nič sa nerobí.")
         return 1 if rezim == "kontrola" else 0
     ok = True
+    obmedzenia.clear()
     for w in REZIMY[rezim]:
         try:
             ok &= spusti(w, rezim, token, stranka if w.id == "mesto" else "")
         except Chyba as e:  # chyba jedného webu, príbehu ani videa nezastaví ostatné
             print(f"::error::{w.nazov}: {e}")
             ok = False
+    if obmedzenia:
+        ok = False
+        try:
+            zapis_pauzu(den_planu())
+        except (Chyba, subprocess.CalledProcessError) as e:
+            print(f"::error::Pauza sa nezapísala, druhé video treba zastaviť ručne: {type(e).__name__}")
     return 0 if ok else 1
 
 

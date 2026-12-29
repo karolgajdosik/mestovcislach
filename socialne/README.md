@@ -22,8 +22,11 @@ robot jedným kľúčom. Každý má tri obrázky (1080 × 1350) a text.
    Video s vlakmi: `pip install osmium`, `python3 vlak3d.py <slovakia.osm.pbf>`, `node vlak3d.mjs` (snímky do `$VLAK/fr`), v `temy-reels.mjs` typ `film`. Silvester v dedine a ohňostroj nad obcami: `SCENA=silvester3d node vlak3d.mjs`. Číslo musí byť správne v každej snímke.
 3. **Zverejnenie:** workflow `socialne.yml` o 9:23 (slovenský čas, rovnako deň aj hodina) spustí `scripts/socialne.py prispevky` (na každý web jeden príspevok a príbeh)
    a o 15:23 `reels` (na každý web jedno video). GitHub plánované behy spúšťa aj o hodiny neskôr, preto sa beh spustí s predstihom a na čas počká (`scripts/socialne_cas.py`). Ručne sa dá spustiť aj `zverejni` (všetko naraz) a `kontrola`, ktorá len overí kľúč a nič nezverejní.
+   Druhé video dňa má v `reel.json` pole `cas: "19:23"` a vydá ho samostatný workflow `socialne-vecer.yml` (režim `vecer`), len v deň svojho dátumu; zmeškané sa nedoháňa a treba mu dať nový dátum. Spoločné kusy s partnermi patria vždy na 15:23, nikdy na večer.
+   Keď Meta ohlási limit alebo blok, robot zapíše `pauza.json` a druhé video tri dni nejde. Príspevky, prvé videá a dohodnuté kusy idú ďalej. Skôr sa obnoví zmazaním súboru.
+   `schvalene: true` s `datum: null` znamená schválené video v zásobe, ktoré ešte nemá miesto v kalendári.
    Vecnú chybu v už zverejnenom popise na Facebooku opraví `oprav-popis` (v `prispevok.json` pole `oprava`: chybný a správny text); na Instagrame sa popis cez API meniť nedá.
-   Na web a deň patrí najviac jeden príspevok, jeden príbeh a jedno video, kontroluje to test.
+   Na web a deň patrí najviac jeden príspevok, jeden príbeh, jedno video o 15:23 a jedno o 19:23, kontroluje to test. V jeden deň nesmú mať dva kusy webu rovnakú tému, číslo ani scénu.
 
 ## Príbehy
 
@@ -57,6 +60,7 @@ Video v inom pomere než 9 : 16 potrebuje pre Facebook aj `video-fb.mp4` (1080 �
 
 Videá Mesta v číslach vie na kanál „Mesto v číslach“ nahrať `scripts/youtube.py` (workflow `youtube.yml`): každý deň jedno, hneď po videu na Facebooku a Instagrame (od 15:23). Ručne `kontrola`, `video` s id alebo `dalsie`; čo vyjde v najbližších dňoch, vypíše `python scripts/youtube.py plan`.
 Keď v ten deň nie je žiadne video zo sietí, ide video zo zásoby `youtube/<téma>/` (len pre YouTube, podľa poľa `poradie`, inak rovnaké súbory). Má tam byť aspoň desať nezverejnených.
+Pole `yt_prednost: true` posunie video na YouTube pred ostatné ako kreslené, napríklad keď ho ukazuje pozvánka v príbehu.
 Pole `miesta` ({"Nitra": "/nitra"}) pridá mestá do značiek na YouTube a po zverejnení odkaz na video na ich stránky.
 Berie len schválené videá; `dalsie` vyberie najstaršie, ktoré už vyšlo na Facebooku aj Instagrame. Spoločné videá (`spoluautori`) nejdú, partner ich schválil len pre Instagram.
 Názov je prvá veta textu, iný sa dá zadať poľom `yt_nazov` (najviac 100 znakov). Stav je v poli `yt` rovnako ako `fb` a `ig`; keď YouTube nahratie odmietne hneď na začiatku, vráti sa `null`.

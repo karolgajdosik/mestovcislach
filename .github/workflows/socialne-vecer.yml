@@ -1,0 +1,74 @@
+name: Sociálne siete – druhé video
+
+# Druhé video dňa: o 19:23 na každom webe schválené video s poľom `cas` a dnešným dátumom (socialne/README.md). Bez neho nerobí nič.
+# Samostatný workflow, aby jeho chyba nezdržala príspevky o 9:23, videá o 15:23 ani YouTube. Po obmedzení od Mety stojí (socialne/pauza.json).
+# GitHub plánované behy spúšťa s meškaním, preto sa ich spustí viac s predstihom a beh na presný čas počká (scripts/socialne_cas.py).
+on:
+  schedule:  # časy sú v UTC
+    - cron: "37 4 * * *"
+    - cron: "37 6 * * *"
+    - cron: "37 8 * * *"
+    - cron: "37 10 * * *"
+    - cron: "37 12 * * *"
+    - cron: "37 14 * * *"
+    - cron: "37 16 * * *"
+    - cron: "23 18 * * *"
+  workflow_dispatch:
+    inputs:
+      rezim:
+        description: "podla-planu = ako plánovaný beh; vecer = hneď zverejní dnešné schválené druhé videá"
+        type: choice
+        options: [podla-planu, vecer]
+        default: podla-planu
+
+permissions:
+  contents: write
+
+jobs:
+  cas:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      hned: ${{ steps.plan.outputs.hned }}
+      potom: ${{ steps.plan.outputs.potom }}
+      kedy: ${{ steps.plan.outputs.kedy }}
+      den: ${{ steps.plan.outputs.den }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: plan
+        env:
+          REZIM: ${{ inputs.rezim || 'podla-planu' }}
+        run: |
+          if [ "$REZIM" = podla-planu ]; then python3 scripts/socialne_cas.py vecer; else echo "hned=$REZIM"; fi | tee -a "$GITHUB_OUTPUT"
+
+  hned:
+    needs: cas
+    if: needs.cas.outputs.hned != ''
+    uses: ./.github/workflows/socialne-zverejni.yml
+    with:
+      rezim: ${{ needs.cas.outputs.hned }}
+      den: ${{ needs.cas.outputs.den }}
+    secrets: inherit
+
+  cakaj:
+    needs: cas
+    if: needs.cas.outputs.potom != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    concurrency:  # stačí, keď čaká jeden beh
+      group: socialne-vecer-cakanie
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/socialne_cas.py cakaj "$KEDY"
+        env:
+          KEDY: ${{ needs.cas.outputs.kedy }}
+
+  nacas:
+    needs: [cas, cakaj]
+    uses: ./.github/workflows/socialne-zverejni.yml
+    with:
+      rezim: ${{ needs.cas.outputs.potom }}
+      den: ${{ needs.cas.outputs.den }}
+    secrets: inherit
