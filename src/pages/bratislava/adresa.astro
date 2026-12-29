@@ -12,9 +12,11 @@ const m = MESTA.find((x) => x.slug === 'bratislava')!;
     <p class="lead">Spádová základná škola, najbližšia lekáreň, zastávka a škôlka, vaši zvolení zástupcovia, čo sa stavia v mestskej časti a aké je ovzdušie v okolí.</p>
   </section>
   <MojaAdresa mesto={m} />
+  <p class="odkaz-lekar">Hľadáte svojho obvodného lekára? <a href="https://doplatkyliekov.sk/kto-je-moj-lekar/" rel="noopener">Zistite ho podľa ulice na doplatkyliekov.sk</a>.</p>
 </Base>
 
 <style>
+  .odkaz-lekar { color: var(--muted); margin: 20px 0 0; }
   .hero { padding: 40px 0 20px; }
   .kicker { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; margin: 0; }
   h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; letter-spacing: -0.03em; margin: 8px 0 12px; }

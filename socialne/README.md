@@ -16,8 +16,8 @@ robot jedným kľúčom. Každý má tri obrázky (1080 × 1350) a text.
    Výroba 3D pozadí (`pip install bpy numpy pillow`, pre sanitku aj `scikit-image scipy`, bez grafickej karty asi minúta na obrázok): `cd socialne/grafika/sceny`, `node data.mjs`, `python3 teren.py`,
    `PCT=40 python3 mesto-prehliadky.py m29` (rýchly náhľad), potom bez `PCT` a `python3 vloz.py m29-1 m29-2 m29-3`. Pracovný priečinok je `$GRAFIKA` (inak `/tmp/grafika`).
    Zasnežená dedina, volebné schránky, sto obcí a mesto s kontajnermi: `PCT=40 python3 dedina.py volby|schranky|dedina|sto|pezinok`, potom bez `PCT`. V príbehu ide obrázok do poľa `obr`, posun scény nahor je `hore`.
-   Séria pre samosprávy: `starostovia.py uver|uver2|odpad|odpad2`. Scény na 1. až 3. januára: `januar-1.py`, na 4. až 10. januára `januar-2.py`, na 11. až 17. januára `januar-3.py` (Mesto a spoločné pomôcky), `januar-3-doplatky.py` a `januar-3-fakticka.py` (zoznam je na začiatku súboru), vysoké 1080 × 1920 slúžia videu aj príspevku. Zhasnutú verziu pre video (`<názov>-0`) pridá `python3 vloz.py --tma <názov>`.
-   Séria „Pýtate sa, čísla odpovedajú“ (soboty, otázka z diskusií vždy bez mena a skupiny): školská tabuľa `tabula.py ot|odp|vlaky1|vlaky2|vyzva`, snímka výzvy je spoločná (`VYZVA` v `temy.mjs`). Ukážky pre partnerov: `partneri.py vinice|kupele`.
+   Séria pre samosprávy: `starostovia.py uver|uver2|odpad|odpad2`. Scény na 1. až 3. januára: `januar-1.py`, na 4. až 10. januára `januar-2.py`, na 11. až 17. januára `januar-3.py` (Mesto a spoločné pomôcky), `januar-3-doplatky.py` a `januar-3-fakticka.py`, na 18. až 24. januára rovnako `januar-4*.py` (zoznam je na začiatku súboru), vysoké 1080 × 1920 slúžia videu aj príspevku. Zhasnutú verziu pre video (`<názov>-0`) pridá `python3 vloz.py --tma <názov>`.
+   Séria „Pýtate sa, čísla odpovedajú“ (soboty, otázka z diskusií vždy bez mena a skupiny): školská tabuľa `tabula.py ot|odp|vlaky1|vlaky2|pet1|pet2|vyzva`, snímka výzvy je spoločná (`VYZVA` v `temy.mjs`). Ukážky pre partnerov: `partneri.py vinice|kupele`.
    Séria „Práve vyšlo“ (čísla v deň vydania Štatistickým úradom): prepísať `ubytovanie.json`, `hotel.py okna` a `hotel.py roky`, `vloz.py`, `vyrob.mjs hostia-v-hoteloch`, potom zapnúť a spustiť `socialne.yml` s režimom `prispevky`. Do prepísania ostáva `schvalene: false`, v repozitári sú čísla z minulého mesiaca.
    Video s vlakmi: `pip install osmium`, `python3 vlak3d.py <slovakia.osm.pbf>`, `node vlak3d.mjs` (snímky do `$VLAK/fr`), v `temy-reels.mjs` typ `film`. Silvester v dedine a ohňostroj nad obcami: `SCENA=silvester3d node vlak3d.mjs`. Číslo musí byť správne v každej snímke.
 3. **Zverejnenie:** workflow `socialne.yml` o 9:23 (slovenský čas, rovnako deň aj hodina) spustí `scripts/socialne.py prispevky` (na každý web jeden príspevok a príbeh)
@@ -31,6 +31,10 @@ Dvojica obrázkov 1080 × 1920 (otázka a odpoveď) v `pribehy/`, `pribehy-dopla
 Výroba: `node socialne/vyrob.mjs [doplatky|fakticka] pribehy [téma …]`. Schvaľujú a zverejňujú sa rovnako ako príspevky (`datum`, `schvalene`
 v `pribeh.json`), tým istým workflowom, najviac jeden denne na web. Po 24 hodinách zmiznú. API Mety nevie pridať klikateľný odkaz,
 anketu ani inú nálepku, tie sa dajú pridať len ručne v aplikácii.
+
+Pozvánka na YouTube kanál (len Mesto, raz týždenne v nedeľu, len Instagram, pole `siete: ["ig"]`):
+`node socialne/youtube-pribeh.mjs <dátum> <stred> <vľavo> <vpravo>`. Vyberaj videá, ktoré už budú v ten deň na kanáli
+(`python scripts/youtube.py plan`), spoločné videá s partnermi nie. Do nedele s pozvánkou nedávaj iný príbeh.
 
 ## Videá (reels)
 
