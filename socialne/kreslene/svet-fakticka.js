@@ -1,5 +1,5 @@
 // Svet Faktickej: parlamentná sála bez konkrétnych ľudí, postavička Návrh (list papiera).
-import{T,PI,R,mix,mat,lesk,sv,kus,kv,gu,va,ka,kan,svit,ruka,tvar,noha,izba,napis}from'stavebnica';
+import{T,PI,R,mix,mat,lesk,sv,kus,kv,gu,va,ka,kan,svit,ruka,tvar,noha,izba,napis,clovek}from'stavebnica';
 /** Návrh zákona ako postavička. */
 export const navrh=(nazov='NÁVRH ZÁKONA')=>{const g=new T.Group(),p=mat(0xfffdf4,{roughness:.6}),tm=mat(0x1c2c55),bi=lesk(0xffffff),te=new T.Group();te.position.y=.36;g.add(te);
  const t=kan(512,680,q=>{q.fillStyle='#fffdf4';q.fillRect(0,0,512,680);q.fillStyle='#3f6fd8';q.fillRect(0,0,512,92);q.fillStyle='#fff';q.font='700 50px SG';q.textAlign='center';q.fillText(nazov,256,64);q.fillStyle='#b8c4dc';for(let i=0;i<5;i++)q.fillRect(56,450+i*40,i===4?220:400-(i%2)*50,14)});t.anisotropy=8;
@@ -9,13 +9,13 @@ export const navrh=(nazov='NÁVRH ZÁKONA')=>{const g=new T.Group(),p=mat(0xfffd
 const DR=0x8a5a3a,TD=0x5d3a26;
 const obklad=(s,z,h=8,w=26)=>{kus(s,new T.BoxGeometry(w,h,.2),mat(0x31406e,{roughness:.9}),0,h/2,z);for(let i=-9;i<=9;i++){kus(s,kv(.5,h,.16,.03),mat(i%2?0x7a4e33:DR,{roughness:.7}),i*1.35,h/2,z+.14);if(i%3===0){kus(s,ka(.05,.5),sv(0xffe0a0),i*1.35,3.6,z+.32);svit(s,0xffc060,i*1.35,3.6,z+.45,2,.45)}}};
 /** Sála so 150 kreslami v piatich oblúkoch; svetla[i] je lampička na stole i; zap(f): f vráti jas, alebo [jas, farba]. */
-export const sala=(lampy=.05)=>{const s=izba({bg:['#0b1236','#24336e','#4b5aa0'],kon:0x86a8ff,R0:9,si:2.4,am:.5,hem:[0xcfdcff,0x4a3a34]});obklad(s,-9);
+export const sala=(lampy=.05,je=()=>true)=>{const T0=i=>je(i)?1:.0001;const s=izba({bg:['#0b1236','#24336e','#4b5aa0'],kon:0x86a8ff,R0:9,si:2.4,am:.5,hem:[0xcfdcff,0x4a3a34]});obklad(s,-9);
  kus(s,new T.CylinderGeometry(16,16,.1,60),mat(0x2f4f9a,{roughness:1}),0,-.05,-1).castShadow=false;
  const N=[22,26,30,34,38],M=new T.Matrix4(),Q=new T.Quaternion(),o=new T.Vector3(1,1,1),E=new T.Euler(),kr=[],p=[];N.forEach((n,r)=>{const a0=PI*.09,q=3.3+r*1.05,y=.25+r*.42;for(let i=0;i<n;i++){const a=a0+(PI-2*a0)*i/(n-1);p.push([Math.cos(a)*q,y,-1.2-Math.sin(a)*q*.92,Math.PI/2-a,r])}
   const st=new T.Mesh(new T.RingGeometry(q-.32,q+.76,60,1,a0-.06,PI-2*a0+.12),mat(0x3a5aa8,{roughness:1}));st.rotation.x=-PI/2;st.scale.y=.92;st.position.set(0,y-.02,-1.2);st.receiveShadow=true;s.add(st);const ce=new T.CylinderGeometry(q-.32,q-.32,.42,60,1,true,PI/2+a0-.06+0,PI-2*a0+.12),c=new T.Mesh(ce,mat(TD,{roughness:.7,side:T.DoubleSide}));c.scale.z=.92;c.position.set(0,y-.23,-1.2);s.add(c)});
  const inst=(g,m,f)=>{const e=new T.InstancedMesh(g,m,p.length);p.forEach((k,i)=>{const[x,y,z,sx=1,sy=1,sz=1,rx=0]=f(k,i);M.compose(new T.Vector3(x,y,z),Q.setFromEuler(E.set(rx,-k[3],0,'YXZ')),o.set(sx,sy,sz));e.setMatrixAt(i,M)});e.castShadow=e.receiveShadow=true;s.add(e);return e};
  const dop=(k,d)=>[k[0]+Math.sin(-k[3])*d,k[2]+Math.cos(k[3])*d];
- inst(kv(.4,.62,.12,.05),mat(0x2757c4,{roughness:.8}),k=>{const[x,z]=dop(k,-.2);return[x,k[1]+.42,z]});const oble=inst(ka(.15,.18),mat(0xffffff,{roughness:.9}),k=>[k[0],k[1]+.4,k[2]]),hl=inst(gu(.15,18),mat(0xffffff,{roughness:.6}),k=>[k[0],k[1]+.76,k[2]]),vl=inst(new T.SphereGeometry(.16,18,12,0,2*PI,0,1.45),mat(0xffffff,{roughness:.7}),k=>{const[x,z]=dop(k,-.02);return[x,k[1]+.785,z,1,1,1,-.3]});
+ inst(kv(.4,.62,.12,.05),mat(0x2757c4,{roughness:.8}),k=>{const[x,z]=dop(k,-.2);return[x,k[1]+.42,z]});const oble=inst(ka(.15,.18),mat(0xffffff,{roughness:.9}),(k,i)=>[k[0],k[1]+.4,k[2],T0(i),T0(i),T0(i)]),hl=inst(gu(.15,18),mat(0xffffff,{roughness:.6}),(k,i)=>[k[0],k[1]+.76,k[2],T0(i),T0(i),T0(i)]),vl=inst(new T.SphereGeometry(.16,18,12,0,2*PI,0,1.45),mat(0xffffff,{roughness:.7}),(k,i)=>{const[x,z]=dop(k,-.02);return[x,k[1]+.785,z,T0(i),T0(i),T0(i),-.3]});
  const C=c=>new T.Color(c);p.forEach((k,i)=>{oble.setColorAt(i,C([0x43507a,0x55628c,0x6d5a78,0x3d6478,0x7a6d62][Math.floor(R(i*3+1)*5)]));hl.setColorAt(i,C([0xf0b98f,0xe5ab82,0xf6c9a4][Math.floor(R(i*7+2)*3)]));vl.setColorAt(i,C([0x3b2418,0x7a4a24,0xb9bcc2,0x1f1814,0xc79a55][Math.floor(R(i*11+5)*5)]))});
  inst(kv(.44,.06,.26,.02),mat(DR,{roughness:.5}),k=>{const[x,z]=dop(k,.33);return[x,k[1]+.42,z]});inst(kv(.44,.42,.04,.02),mat(0x9a6a45,{roughness:.6}),k=>{const[x,z]=dop(k,.44);return[x,k[1]+.21,z]});
  const sm=new T.MeshBasicMaterial({color:0xffffff,toneMapped:false}),lp=inst(gu(lampy,12),sm,k=>{const[x,z]=dop(k,.4);return[x,k[1]+.5,z]});
@@ -34,6 +34,14 @@ export const listok=()=>{const g=new T.Group();kus(g,kv(.34,.46,.015,.005),mat(0
 export const prekazka=(s,c)=>{const g=new T.Group();for(const x of[-1,1]){kus(g,kv(.09,1.1,.09,.02),lesk(0xffffff),x*1.15,.55,0);kus(g,kv(.1,.08,.8,.02),lesk(0xffffff),x*1.15,.05,.2)}kus(g,kv(2.5,.42,.09,.03),lesk(c),0,1.02,0);napis(g,s,0,1.02,.055,2.2,{v:84,f:'#fff',pomer:5.4});return g};
 /** Bežecká dráha do hĺbky. */
 export const draha=(s,w=6)=>{kus(s,new T.BoxGeometry(w,.08,60),mat(0xc2573c,{roughness:1}),0,0,-18).castShadow=false;for(let i=0;i<=4;i++)kus(s,new T.BoxGeometry(.06,.02,60),mat(0xffffff),(i/4-.5)*(w-.2),.05,-18).castShadow=false};
+/** Sieň s dreveným obkladom a modrou podlahou, prázdna. */
+export const sien=(o={})=>{const s=izba({bg:['#0b1236','#2a3a78','#5468b4'],kon:0x86a8ff,R0:7,...o});obklad(s,-4.2);kus(s,new T.BoxGeometry(24,.1,24),mat(0x2f4f9a,{roughness:1}),0,-.05,2).castShadow=false;kus(s,va(2.9,2.9,.03,64),mat(0x3a62bb,{roughness:1}),0,.01,.4).castShadow=false;kus(s,new T.TorusGeometry(2.8,.03,8,80),lesk(0xf0bf45),0,.03,.4,PI/2);return s};
+/** Veľké tlačidlo hlasovania, zap(k) ho rozsvieti. */
+export const tlacidlo=(s,c)=>{const g=new T.Group(),m=new T.MeshStandardMaterial({color:c,roughness:.35,emissive:c,emissiveIntensity:.1}),h=new T.Group();kus(g,va(.5,.56,.22,44),lesk(0x24305c),0,.11,0);kus(h,va(.4,.42,.2,44),m,0,.28,0);g.add(h);const z=svit(g,c,0,.5,.3,2.4,0);napis(g,s,0,.12,.6,1,{v:92,f:'#fff',pomer:4});return{g,zap(k){m.emissiveIntensity=.08+.75*k;h.position.y=-.09*k;z.material.opacity=.55*k}}};
+export const obcan=(i,s=1)=>clovek({tr:[0x2f78e0,0xff7a45,0x8a6bd1,0x3fbf7f,0xe0b030,0xc4487a,0x3d8a98,0x9a6a45][i%8],typ:['kratke','dlhe','sedive','strapate','dlhe'][i%5],vl:[0x4a2c1b,0x7a3a1c,0xc9ccd2,0x1f1814,0xc79a55][i%5],ok:i%4===2,no:i%2?0x2f4a7a:0x2b3550,s});
+export const kreslo=(c=0x2757c4,m=1)=>{const g=new T.Group(),k=mat(c,{roughness:.8});kus(g,kv(.5,.14,.48,.06),k,0,.36,0);kus(g,kv(.5,.6,.13,.06),k,0,.66,-.22);for(const s of[-1,1])kus(g,kv(.08,.1,.4,.03),mat(TD),s*.27,.52,.02);kus(g,va(.04,.05,.3,12),mat(0x24305c),0,.17,0);kus(g,va(.2,.22,.04,24),mat(0x24305c),0,.02,0);g.scale.setScalar(m);return g};
+/** Bublina s nápisom. */
+export const bublina=(s,w=1.3,bg='#ffffff',f='#1c2c55',v=92)=>{const g=new T.Group();napis(g,s,0,0,.02,w,{v,f,bg,pomer:3});const t=new T.Mesh(new T.ConeGeometry(.12*w,.26*w,3),new T.MeshBasicMaterial({color:bg,toneMapped:false}));t.position.set(-.15*w,-.21*w,0);t.rotation.z=PI*.93;t.scale.z=.05;g.add(t);return g};
 /** Zákonník ako postavička: hrubá kniha s tvárou. c = farba väzby, rok = nápis na obálke. */
 export const zakonnik=(rok,{c=0x7c2f3c,tm=0x3a1a22}={})=>{const g=new T.Group(),v=lesk(c),zl=lesk(0xf0bf45),t=mat(tm),te=new T.Group();te.position.y=.36;g.add(te);
  kus(te,kv(1.2,1.56,.5,.06),v,0,.8,0);kus(te,kv(1.08,1.46,.42,.02),mat(0xf6efdc),.09,.8,0);kus(te,kv(.1,1.56,.52,.05),mat(tm),-.57,.8,0);for(const y of[.12,1.48])kus(te,kv(1.0,.03,.02,.008),zl,.03,y,.255);for(const x of[-.47,.53])kus(te,kv(.03,1.36,.02,.008),zl,x,.8,.255);
