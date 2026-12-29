@@ -41,6 +41,9 @@ pre jednu zo šablón `rebricek`, `cislo`, `graf`, `kviz` alebo `mapa`. Hudbu po
 Hovorené slovo: `python3 socialne/hlas.py [reels/téma …]` nahovorí hotové video mužským hlasom podľa viet v `hlasy.json`, overí výslovnosť a čísla prepisom a stíši pod ním hudbu.
 Obraz nemení. Spúšťa sa až po `vyrob-reels.mjs`; ten pri `--znova` vyrobí video opäť bez hlasu. Zverejnené a s partnermi dohodnuté videá odmietne.
 
+Zvuk: robot aj kontrola PR odmietnu video bez zvuku alebo také, ktoré na mobile nepočuť (`python scripts/zvuk.py`, meria sa hlasitosť nad 400 Hz). Samotná hudba z `vyrob-reels.mjs` nestačí, je celá v basoch.
+Režim `kontrola` zmeria pri videách z posledných troch dní aj to, čo Facebook a Instagram naozaj prehrávajú.
+
 Spoločné video s iným profilom má v `reel.json` pole `spoluautori` (ako pri príspevkoch), `presny_text: true` pošle text presne tak, ako ho partner schválil (bez vety s webom a značiek).
 Video v inom pomere než 9 : 16 potrebuje pre Facebook aj `video-fb.mp4` (1080 × 1920), Instagram dostane pôvodné.
 
