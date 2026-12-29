@@ -82,5 +82,61 @@
     [0.3, "Kde na Slovensku je najviac cyklotrás?", "Kde na Slovensku je najviac cyklotrás?"],
     [3.0, "V Bratislave. Vedie tadiaľ sedemstotridsať kilometrov značených trás.", "V Bratislave. Vedie tadiaľ 730 kilometrov značených trás."],
     [8.3, "Koľko ich má tvoja obec?", "Koľko ich má tvoja obec?"]
+  ],
+  "reels/druhe-najvyssie-mzdy": [
+    [0.3, "Najvyššie mzdy má Bratislava. Ktorý okres je druhý?", "Najvyššie mzdy má Bratislava. Ktorý okres je druhý?"],
+    [6.7, "Trnava. Púchov je za ňou len o dve eurá.", "Trnava. Púchov je za ňou len o 2 eurá."]
+  ],
+  "reels-doplatky/lieky-bez-receptu": [
+    [0.3, "Koľko hradených liekov kúpiš bez receptu?", "Koľko hradených liekov kúpiš bez receptu?"],
+    [3.3, "Len dvadsať balení zo štyritisícpäťstotridsiatichdvoch.", "Len 20 balení zo 4532."],
+    [8.4, "S receptom ti časť ceny uhradí poisťovňa.", "S receptom ti časť ceny uhradí poisťovňa."]
+  ],
+  "reels-fakticka/na-kolko-rokov": [
+    [0.3, "Na koľko rokov volíme poslancov Národnej rady?", "Na koľko rokov volíme poslancov Národnej rady?"],
+    [6.7, "Na štyri. Je ich stopäťdesiat. Prezidenta volíme na päť rokov.", "Na 4. Je ich 150. Prezidenta volíme na 5 rokov."]
+  ],
+  "reels/skoly-v-obciach": [
+    [0.3, "V koľkých slovenských obciach je základná škola?", "V koľkých slovenských obciach je základná škola?"],
+    [3.5, "V tisíctristoosemdesiatich piatich. Každé svetielko je jedna z nich.", "V 1385. Každé svetielko je jedna z nich."],
+    [8.5, "V piatok sa deti po prázdninách vracajú do tried.", "V piatok sa deti po prázdninách vracajú do tried."]
+  ],
+  "reels/najnizsie-mesto": [
+    [0.3, "Ktoré slovenské mesto leží najnižšie?", "Ktoré slovenské mesto leží najnižšie?"],
+    [2.9, "Komárno, Trebišov, alebo Čierna nad Tisou?", "Komárno, Trebišov, alebo Čierna nad Tisou?"],
+    [6.7, "Čierna nad Tisou. Leží len stodva metrov nad morom.", "Čierna nad Tisou. Leží len 102 metrov nad morom."]
+  ],
+  "reels/najdazdivejsie-mesta": [
+    [0.3, "Kde na Slovensku spadne najviac zrážok?", "Kde na Slovensku spadne najviac zrážok?"],
+    [3.4, "Z miest v Námestove a Trstenej. Najmenej v Moldave nad Bodvou.", "Z miest v Námestove a Trstenej. Najmenej v Moldave nad Bodvou."],
+    [8.5, "Prší u vás často?", "Prší u vás často?"]
+  ],
+  "reels-doplatky/alkohol-v-letaku": [
+    [0.3, "Kde v letáku nájdeš, či môžeš k lieku piť alkohol?", "Kde v letáku nájdeš, či môžeš k lieku piť alkohol?"],
+    [6.7, "V druhej časti. Nájdeš tam aj jedlo a šoférovanie.", "V druhej časti. Nájdeš tam aj jedlo a šoférovanie."]
+  ],
+  "reels-doplatky/lekari-na-mape": [
+    [0.3, "Kde má Slovensko všeobecných lekárov?", "Kde má Slovensko všeobecných lekárov?"],
+    [3.2, "Pre dospelých je tu dvetisícštyristoštyridsaťpäť ambulancií.", "Pre dospelých je tu 2445 ambulancií."],
+    [8.5, "Máš tú svoju blízko?", "Máš tú svoju blízko?"]
+  ],
+  "reels-doplatky/kolko-je-nemocnic": [
+    [0.3, "Koľko nemocníc je v slovenskej sieti?", "Koľko nemocníc je v slovenskej sieti?"],
+    [3.2, "Osemdesiatosem. Jedna budova na obrázku je jedna nemocnica.", "88. Jedna budova na obrázku je jedna nemocnica."],
+    [8.5, "Čím vyššia úroveň, tým zložitejšie zákroky.", "Čím vyššia úroveň, tým zložitejšie zákroky."]
+  ],
+  "reels-fakticka/koho-navrhy-prejdu": [
+    [0.3, "Čie návrhy sa častejšie stanú zákonom?", "Čie návrhy sa častejšie stanú zákonom?"],
+    [3.2, "Vládne. Zákonom sa stali takmer tri štvrtiny z nich.", "Vládne. Zákonom sa stali takmer tri štvrtiny z nich."],
+    [8.5, "Z poslaneckých asi jedenásť percent.", "Z poslaneckých asi 11 percent."]
+  ],
+  "reels-fakticka/nikto-proti": [
+    [0.3, "Koľkokrát nebol v parlamente nikto proti?", "Koľkokrát nebol v parlamente nikto proti?"],
+    [3.4, "Od októbra dvetisícdvadsaťtri tisícštyristoštrnásťkrát.", "Od októbra 2023 1414-krát."],
+    [8.5, "Poslanci sa však mohli aj zdržať.", "Poslanci sa však mohli aj zdržať."]
+  ],
+  "reels-fakticka/remiza-v-parlamente": [
+    [0.3, "Hlasovanie sa skončí sedemdesiatpäť na sedemdesiatpäť. Prejde návrh?", "Hlasovanie sa skončí 75 na 75. Prejde návrh?"],
+    [8.4, "Neprejde. Treba sedemdesiatšesť hlasov.", "Neprejde. Treba 76 hlasov."]
   ]
 }

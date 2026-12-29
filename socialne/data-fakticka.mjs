@@ -48,7 +48,17 @@ export async function nacitaj(koren) {
   const schodze = {}, skratene = {};
   for (const x of hlasovania) if (x.session) schodze[x.session] = (schodze[x.session] ?? 0) + 1;
   for (const x of hlasovania) if (x.passed && /^Návrh vlády na skrátené legislatívne konanie/.test(x.title) && (!x.detail || /skráten/i.test(x.detail))) skratene[x.datetime.slice(0, 4)] = (skratene[x.datetime.slice(0, 4)] ?? 0) + 1;
+  // Návrhy zákonov podľa predkladateľa (o ktorých sa hlasovalo) a koľko z nich vyšlo v Zbierke
+  const navrhy = { poslanci: [0, 0], vlada: [0, 0] }, tlace = {};
+  for (const x of hlasovania) if (x.tlac && /^(\d+\.\s*)?(vládny )?návrh\b.*zákon/is.test(x.title) && !/skrátené legislatívne/i.test(x.title)) tlace[x.tlac] = 1;
+  for (const t of Object.keys(tlace)) { const s = `extra/law/${t}.json`; if (!fs.existsSync(path.join(repo, s))) continue; const l = json(s), k = /^poslan/i.test(l.submitter) ? 'poslanci' : /^vláda/i.test(l.submitter) ? 'vlada' : null; if (k) { navrhy[k][0]++; if (l.zbierka) navrhy[k][1]++; } }
+  const mestaK = new Set(JSON.parse(fs.readFileSync(path.join(koren, 'data/obce/mesta-statut.json'), 'utf8')).kody), jeMesto = (n, kraj) => obce.some((o) => o.n === n && o.kraj === kraj && mestaK.has(o.kod));
+  const byd = Object.values(podlaObce), vMeste = byd.filter((x) => jeMesto(x.n, x.kraj)), sucet = (a) => a.reduce((s, x) => s + x.pocet, 0);
+  const bez = hlasovania.filter((x) => x.counts.P === 0), rozdiel = (x) => x.counts.Z - (Math.floor((x.counts.Z + x.counts.P + x.counts['?'] + x.counts.N) / 2) + 1);
   return {
+    navrhy, byvanie: { mesta: sucet(vMeste), obce: sucet(byd) - sucet(vMeste), pocetMiest: vMeste.length, pocetObci: byd.length - vMeste.length, obyvMesta: Math.round((100 * obce.filter((o) => mestaK.has(o.kod)).reduce((s, o) => s + o.obyv, 0)) / obyvatelia) },
+    bezProti: { spolu: bez.length, preslo: bez.filter((x) => x.passed).length, podiel: (100 * bez.length) / hlasovania.length, zakony: zakony.length, zakonyBez: zakony.filter((x) => x.counts.P === 0).length },
+    tesne: hlasovania.filter((x) => x.counts.Z > 0).map((x) => ({ id: x.id, r: rozdiel(x), ok: x.passed, d: x.datetime.slice(0, 10), t: x.title, det: x.detail, c: x.counts })).filter((x) => (x.r === 0 && x.ok) || (x.r === -1 && !x.ok)),
     mesiace: mesiace.map((m) => m.split('-').reverse().map(Number).join('/')), kumulativne: mesiace.map((m) => (spolu += poMesiacoch[m] ?? 0)), dniTyzdna, schvalenych: hlasovania.filter((x) => x.passed).length,
     rok: { rok, hlasovani: v.length, dni: new Set(v.map((x) => x.datetime.slice(0, 10))).size, zakonov: zakony.filter((x) => x.datetime.startsWith(rok)).length },
     kraje, obce: obce.filter((o) => o.p).map(({ n, p, kraj }) => ({ n, p, posl: podlaObce[n]?.kraj === kraj ? podlaObce[n].pocet : 0 })),
