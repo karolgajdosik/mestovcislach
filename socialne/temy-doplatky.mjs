@@ -368,4 +368,88 @@ export const TEMY = {
       popisy: [`Dva obchody vedľa seba. Lekární je ${cis(V.lekarne)}, výdajní pomôcok ${cis(sp)}.`, `Výdajne zdravotníckych pomôcok ${V.zp}, ortopedicko-protetických ${V.orto}, audio-protetických ${V.audio}.`],
     };
   },
+  // Január 18. až 24., scény januar-4-doplatky.py. Zákon č. 540/2021 Z. z., § 2 a § 40 ods. 13 až 15 v znení od 1. 1. 2026
+  'lehota-na-operaciu': () => {
+    const b = body('j4-leh-2'), z = 'Zdroj: zákon č. 540/2021 Z. z., § 2 a 40';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j4-leh-1'), nadpis: 'Čakáš na operáciu.<br>Dokedy má byť?', velkost: 84, html: veta('Najneskorší termín určí lekár podľa tvojho stavu a zapíše ho do dokumentácie.', 1090), zdroj: z },
+        { typ: 'g', obr: obr('j4-leh-2'), nadpis: 'Keď termín<br>nestíhajú', velkost: 88, p: [['1. opýtaj sa<br>na lehotu', 0, '#8fe0ff', 45], ['2. napíš<br>poisťovni', 1, '#7dffc0', 45], ['3. inde to<br>zaplatia', 2, '#ffd27a', -245]].map(([t, i, f, dy]) => [STRED(`<b>${t}</b>`), b[`d${i}`][0], b[`d${i}`][1] + dy, 36, f, 1]), html: veta('Poisťovňa môže nájsť skorší termín. Ak nie, zaplatí zákrok inde.', 1130), zdroj: z },
+      ],
+      kontrola: true,
+      text: 'Čakáš na plánovanú operáciu a termín je ďaleko? Pozri si, akú lehotu ti určil lekár.\n\n• Lehotu, dokedy sa má zákrok urobiť, určuje lekár podľa zdravotného stavu a zapisuje ju do dokumentácie.\n• Ak je termín v nemocnici až po tejto lehote a nesúhlasíš s ním, poisťovňa ti môže nájsť iný termín v lehote.\n• Ak ho nenájde, zaplatí zákrok aj v nemocnici, s ktorou nemá zmluvu, alebo v inom štáte Európskej únie.\n• O takýto zákrok treba poisťovni napísať do 15 pracovných dní.\n\nPodrobnosti ti povie tvoja zdravotná poisťovňa. Ak sa stav zhorší, nečakaj a choď k lekárovi.\n\nPošli to niekomu, kto čaká na operáciu.\n\nZdroj: zákon č. 540/2021 Z. z., § 2 a § 40',
+      tagy: `${TAGY} #operacia #pacient`,
+      popisy: ['Lekár s pacientom pri kalendári s vyznačeným dňom. Najneskorší termín zákroku určuje lekár.', 'Cesta v troch krokoch: opýtaj sa na lehotu, napíš poisťovni, zákrok zaplatia aj inde.'],
+    };
+  },
+  // Písomné informácie ŠÚKL (data/pil_pozor.json), zákon č. 8/2009 Z. z., § 4 ods. 2 písm. e)
+  'lieky-a-soferovanie': (D) => {
+    const L = D.letaky, b = body('j4-sof-2'), z = 'Zdroj: ŠÚKL, písomné informácie';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j4-sof-1'), hore: 330, nadpis: 'Môžeš po lieku<br>šoférovať?', velkost: 92, html: velke(cis(L.neved), `letákov z ${cis(L.spolu)} hovorí, kedy viesť auto nemáš`, { v: 170, y: 1050, f: '#ffc04d', tien: 120 }), zdroj: z },
+        { typ: 'g', obr: obr('j4-sof-2'), nadpis: 'Kde to v letáku<br>nájdeš', velkost: 88, p: [['časť 2', (b.c0[0] + b.c1[0]) / 2, b.c1[1] - 95, 56, '#ffb46b', 1]], html: `<div class="tmd" style="height:360px"></div>${veta('Hľadaj nadpis „Vedenie vozidiel a obsluha strojov“ v druhej časti letáka.', 1090)}`, zdroj: z },
+      ],
+      kontrola: L.spolu === 1489 && L.neved === 622,
+      text: `Berieš liek a sadáš za volant? Pozri sa najprv do letáka.\n\nPrešli sme ${cis(L.spolu)} písomných informácií pre pacientov. V ${cis(L.neved)} z nich je napísané, kedy vozidlo viesť nemáš, napríklad pri závratoch alebo ospalosti.\n\nHľadaj časť 2 a nadpis „Vedenie vozidiel a obsluha strojov“.\n\nPravidlo platí aj podľa zákona: vodič nesmie jazdiť v čase, keď liek môže znížiť jeho schopnosť viesť vozidlo.\n\nNie si si istý? Opýtaj sa lekára alebo lekárnika. Liek kvôli jazde sám nevynechávaj.\n\nČítaš letáky?\n\nZdroj: ŠÚKL, písomné informácie pre používateľa, vlastný výpočet, zákon č. 8/2009 Z. z., § 4`,
+      tagy: `${TAGY} #vodic #lieky`,
+      popisy: [`Auto na ceste a výstražná značka s tabletkou. Upozornenie, kedy neviesť vozidlo, je v ${L.neved} z ${cis(L.spolu)} letákov.`, 'Rozložený leták so zvýraznenou druhou časťou, kde sa píše o vedení vozidiel.'],
+    };
+  },
+  'deti-na-pediatra': (D) => {
+    const P = D.pediatri, K = P.kraje, b = body('j4-ped-2'), z = `Zdroj: e-VÚC, ${D.lekarneDen}, ŠÚ SR`, f = (v) => cis(Math.round(v / 10) * 10);
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j4-ped-1'), nadpis: 'Koľko detí má jedna<br>ambulancia pediatra?', velkost: 78, html: velke(f(P.na1), 'detí a mladých do 19 rokov, slovenský priemer', { v: 160, y: 1060, f: '#ffc04d', tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr('j4-ped-2'), nadpis: 'Rozdiely medzi<br>krajmi', velkost: 88, p: K.map((o, i) => [STRED(`${o.n}<br><b>${f(o.na1)}</b>`), b[`d${i}`][0] - (i === 7 ? 30 : i === 6 ? 14 : 0), b[`d${i}`][1] + 52, 26, i < 4 ? '#7dffc0' : '#ffd27a', 1]), html: veta('Jedna postavička je sto detí.', 1130), zdroj: z },
+      ],
+      kontrola: K.length === 8 && P.spolu === 785 && K[0].n === 'Trnavský' && K[7].n === 'Banskobystrický',
+      text: `Koľko detí má jedna ambulancia pediatra?\n\nV priemere asi ${f(P.na1)}. Rozdiel medzi krajmi je však takmer dvojnásobný.\n\nDeti a mladí do 19 rokov na jednu ambulanciu:\n${K.map((o) => `• ${o.n} kraj: ${f(o.na1)}`).join('\n')}\n\nNa Slovensku je ${P.spolu} ambulancií všeobecného lekára pre deti a dorast. V niektorých pracuje viac lekárov a dieťa môže chodiť aj k lekárovi v inom kraji.\n\nAko dlho si hľadal pediatra pre svoje dieťa?\n\nZdroj: registre krajov (e-VÚC) k ${D.lekarneDen}, Štatistický úrad SR, vlastný výpočet`,
+      tagy: `${TAGY} #pediater #deti`,
+      popisy: [`Čakáreň u pediatra so žirafou na meranie výšky. Na jednu ambulanciu pripadá asi ${f(P.na1)} detí.`, `Deti na ambulanciu podľa krajov: ${K.map((o) => `${o.n} ${f(o.na1)}`).join(', ')}.`],
+    };
+  },
+  // Vyhláška č. 116/2025 Z. z. (sieť staníc vrtuľníkovej záchrannej služby)
+  'vrtulniky-zachranky': (D) => {
+    const V = D.vrtulniky, b = body('j4-vrt-2'), h = 330, z = 'Zdroj: vyhláška č. 116/2025 Z. z.';
+    const P = { Bratislava: [65, 95], Trenčín: [-120, -170], Nitra: [115, 120], Žilina: [20, -185], 'Banská Bystrica': [90, 130], Poprad: [70, -170], Košice: [60, 120] }, m = popisy(V.map((o) => [`<b>${o.n}</b>`, [b[o.n][0], b[o.n][1] - h], ...P[o.n], 34, '#fff']));
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j4-vrt-1'), hore: 330, nadpis: 'Záchranka, ktorá<br>priletí', velkost: 92, html: velke(String(V.length), 'staníc má vrtuľníková záchranná služba na Slovensku', { v: 200, y: 1040, f: '#ffc04d', tien: 100 }), zdroj: z },
+        { typ: 'g', obr: obr('j4-vrt-2'), hore: h, nadpis: 'Odkiaľ vzlietajú', velkost: 92, p: m.p, html: m.html + veta('Vrtuľník vysiela operačné stredisko. Volá sa vždy 155 alebo 112.', 1090), zdroj: z },
+      ],
+      kontrola: V.length === 7 && V.every((o) => P[o.n] && b[o.n]),
+      text: `Odkiaľ vzlietajú vrtuľníky záchranky?\n\nNa Slovensku má vrtuľníková záchranná služba ${V.length} staníc:\n${V.map((o) => `• ${o.n}`).join('\n')}\n\nVrtuľník si pacient neobjednáva. Zavolaj 155 alebo 112 a operačné stredisko rozhodne, koho pošle.\n\nKeď má pristávať pri tebe, drž sa ďalej a počúvaj pokyny záchranárov.\n\nVidel si ho už pristávať?\n\nZdroj: vyhláška č. 116/2025 Z. z.`,
+      tagy: `${TAGY} #zachranka #vrtulnik`,
+      popisy: ['Žltý vrtuľník s červeným krížom pristáva v zasneženej horskej dedine.', `Mapa Slovenska so stanicami vrtuľníkov: ${V.map((o) => o.n).join(', ')}.`],
+    };
+  },
+  // Teploty z písomných informácií ŠÚKL, miesto v chladničke podľa pacjent.gov.pl a informačného listu českého SÚKL
+  'lieky-v-chladnicke': () => {
+    const b = body('j4-chl-2'), z = 'Zdroj: ŠÚKL, pacjent.gov.pl';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j4-chl-1'), hore: 270, nadpis: 'Liek patrí do chladničky.<br>Ale kam presne?', velkost: 72, html: velke('2 – 8 °C', 'na strednú policu, nie do dverí', { v: 130, y: 1070, f: '#7dffc0', tien: 100 }), zdroj: z },
+        { typ: 'g', obr: obr('j4-chl-2'), nadpis: 'Čo mu škodí', velkost: 92, p: [['mráz', 'l', '#8fe0ff'], ['teplo', 'p', '#ffd27a']].map(([t, k, f]) => [`<b>${t}</b>`, b[k][0], b[k][1] + 55, 46, f, 1]), html: veta('Zamrznutý alebo zohriaty liek nepouži, kým sa neporadíš s lekárnikom.', 1100), zdroj: z },
+      ],
+      kontrola: true,
+      text: 'Niektoré lieky treba držať v chladničke pri teplote 2 až 8 °C. Záleží aj na tom, kam ich dáš.\n\n• Najlepšia je stredná polica.\n• Vo dverách teplota kolíše pri každom otvorení.\n• Pri zadnej stene a v mrazničke môže liek zamrznúť.\n• Nechaj ho v pôvodnej krabičke.\n\nAko liek uchovávať, je napísané na krabičke a v časti 5 letáka. Do chladničky patrí len vtedy, keď to tam stojí.\n\nZostal liek cez noc na stole alebo zamrzol? Opýtaj sa lekárnika, či ho ešte môžeš použiť.\n\nKde máš lieky ty?\n\nZdroj: ŠÚKL, písomné informácie pre používateľa, poľský štátny portál pre pacientov, český SÚKL',
+      tagy: `${TAGY} #lieky #chladnicka`,
+      popisy: ['Otvorená chladnička, krabička s liekom svieti na strednej polici.', 'Teplomer s pásmom 2 až 8 °C, vedľa liek v ľade a liek na slnku, oba prečiarknuté.'],
+    };
+  },
+  // slovensko.sk, Tiesňové volania
+  'co-povedat-155': () => {
+    const b = body('j4-vol-2'), z = 'Zdroj: slovensko.sk, tiesňové volania';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j4-vol-1'), nadpis: 'Voláš 155.<br>Čo povieš prvé?', velkost: 92, html: velke('Kde', 'Najprv presné miesto. Bez neho záchranka netrafí.', { v: 170, y: 1060, f: '#ffc04d', tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr('j4-vol-2'), nadpis: 'Päť vecí pre linku 155', velkost: 80, p: ['1. miesto', '2. čo sa stalo', '3. stav', '4. koho sa to týka', '5. kto volá'].map((t, i) => [`<b>${t}</b>`, b[`d${i}`][0], i < 3 ? [405, 382, 405][i] : b[`d${i}`][1] + 42, 35, i ? '#fff' : '#ffc04d', 1]), html: veta('Odpovedaj pokojne a vecne. Operátor sa ťa na všetko opýta.', 1110), zdroj: z },
+      ],
+      kontrola: true,
+      text: 'Keď ide o život, ťažko sa rozmýšľa. Ulož si, čo povedať na linke 155:\n\n1. Kde to je: obec, ulica, číslo, poschodie alebo kilometer cesty.\n2. Čo sa stalo.\n3. V akom stave je postihnutý: či je pri vedomí, dýcha a krváca.\n4. Koho sa to týka.\n5. Kto volá.\n\nZachovaj pokoj a vecne odpovedaj na otázky operátora. Povedz aj, či si príbuzný alebo svedok.\n\nFunguje aj európske číslo 112.\n\nUlož si to a pošli rodine.\n\nZdroj: Ústredný portál verejnej správy, tiesňové volania',
+      tagy: `${TAGY} #prvapomoc #zachranka`,
+      popisy: ['Žltá sanitka s majákmi v noci pred domami.', 'Päť otázok záchranky: kde, čo sa stalo, v akom stave, koho sa týka, kto volá.'],
+    };
+  },
 };

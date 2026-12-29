@@ -10,7 +10,7 @@ def lin(h):
 class S:
     def __init__(s,web,w=1080,h=1350,samples=64,bg=(.0012,.0018,.004)):
         bpy.ops.wm.read_factory_settings(use_empty=True);s.sc=sc=bpy.context.scene;s.web=web;s.M={};s.A={}
-        sc.render.engine='CYCLES';sc.cycles.samples=samples;sc.cycles.use_denoising=True;sc.cycles.max_bounces=5;sc.cycles.device='CPU'
+        sc.render.engine='CYCLES';sc.cycles.samples=int(os.environ.get('VZORKY',samples));sc.cycles.use_denoising=True;sc.cycles.max_bounces=5;sc.cycles.device='CPU'
         sc.render.resolution_x=w;sc.render.resolution_y=h;sc.view_settings.view_transform='Standard'
         W=bpy.data.worlds.new('w');sc.world=W;W.use_nodes=True;W.node_tree.nodes['Background'].inputs[0].default_value=(*bg,1);W.node_tree.nodes['Background'].inputs[1].default_value=1
     def mat(s,c,e=0,rough=.35,metal=0,name=None,coat=0,alpha=1,trans=0):

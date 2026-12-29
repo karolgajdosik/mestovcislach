@@ -357,4 +357,101 @@ export const TEMY = {
       popisy: ['Knižnica s otvorenou Zbierkou zákonov na stole.', 'Cesta zákona: hlasovanie, podpisy, vyhlásenie a účinnosť pätnásty deň.'],
     };
   },
+  // Január 18. až 24., scény januar-4-fakticka.py. Ústava SR čl. 88, 111 a 116
+  'odvolanie-ministra': () => {
+    const b = body('j4-min-2'), z = 'Zdroj: Ústava SR, čl. 88 a 116';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j4-min-1'), nadpis: 'Kto môže odvolať<br>ministra?', velkost: 88, html: `<div class="tmd" style="height:430px"></div>${veta('Prezident. Musí to urobiť, keď ministrovi vysloví nedôveru parlament.', 1090)}`, zdroj: z },
+        { typ: 'g', obr: obr('j4-min-2'), nadpis: 'Koľko poslancov<br>na to treba', velkost: 88, p: [['na podanie návrhu', '30', 'navrh', '#ffc04d'], ['na vyslovenie nedôvery', '76', 'odv', '#8fb4ff']].map(([t, v, k, f]) => [STRED(`<b style="font-size:92px">${v}</b><br>${t}`), b[k][0] + (k === 'navrh' ? 15 : 0), b[k][1] + 75, 34, f]), html: veta('Odvolanie ministra môže prezidentovi navrhnúť aj predseda vlády.', 1120), zdroj: z },
+      ],
+      kontrola: true,
+      text: 'Ako sa odvoláva minister?\n\nSú dve cesty:\n\n1. Cez parlament. Návrh na vyslovenie nedôvery podáva aspoň 30 poslancov. Schváliť ho musí aspoň 76 zo 150. Prezident potom ministra odvolá.\n2. Cez predsedu vlády. Ten môže prezidentovi navrhnúť, aby ministra odvolal.\n\nMinister môže aj sám podať demisiu, prijíma ju prezident.\n\nKeď sa vysloví nedôvera predsedovi vlády alebo keď odstúpi on, končí celá vláda.\n\nVedeli ste, že na podanie návrhu stačí 30 poslancov?\n\nZdroj: Ústava SR, čl. 88 a 116',
+      tagy: `${TAGY} #vlada #ustava`,
+      popisy: ['Prázdne ministerské kreslo a minister s aktovkou odchádzajúci dverami.', 'Na podanie návrhu treba 30 poslancov, na vyslovenie nedôvery 76.'],
+    };
+  },
+  // Ústava SR čl. 101 a 103
+  'volba-prezidenta': () => {
+    const b = body('j4-vol-2f'), z = 'Zdroj: Ústava SR, čl. 101 a 103';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j4-vol-1f'), hore: 360, nadpis: 'Kto môže kandidovať<br>za prezidenta?', velkost: 80, html: velke('40', 'rokov musí mať najneskôr v deň voľby', { v: 190, y: 1040, f: '#ffc04d', tien: 110 }), zdroj: z },
+        { typ: 'g', obr: obr('j4-vol-2f'), nadpis: 'Prečo bývajú<br>dve kolá', velkost: 88, p: [], html: veta('V prvom vyhrá len ten, koho volí viac než polovica všetkých oprávnených voličov.', 1080), zdroj: z },
+      ],
+      kontrola: Object.keys(b).length === 4,
+      text: 'Čo musí splniť kandidát na prezidenta?\n\n• Je občanom Slovenskej republiky a môže byť volený do parlamentu.\n• V deň voľby má aspoň 40 rokov.\n• Navrhne ho aspoň 15 poslancov alebo 15 000 občanov, ktorí podpíšu petíciu.\n\nV prvom kole vyhrá len ten, komu dá hlas nadpolovičná väčšina všetkých oprávnených voličov. Inak do 14 dní nasleduje druhé kolo medzi dvoma najúspešnejšími. V ňom rozhoduje väčšina platných hlasov.\n\nPrezident je volený na päť rokov, najviac dvakrát po sebe.\n\nDali by ste niekomu podpis pod kandidatúru?\n\nZdroj: Ústava SR, čl. 101 a 103',
+      tagy: `${TAGY} #prezident #volby`,
+      popisy: ['Ľudia podpisujú petíciu pred prezidentským palácom.', 'Dve kolá voľby: z piatich kandidátov postupujú dvaja.'],
+    };
+  },
+  // Zákon č. 350/1996 Z. z., § 33 a 34
+  'fakticka-poznamka': (D) => {
+    const F = D.faktickePoznamky, b = body('j4-fpo-2'), z = 'Zdroj: zákon č. 350/1996 Z. z.';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j4-fpo-1'), hore: 205, nadpis: 'Čo je faktická<br>poznámka?', velkost: 92, html: `<div class="tmd" style="height:430px"></div>${veta('Krátka reakcia poslanca na to, čo práve povedal predošlý rečník.', 1090)}`, zdroj: z },
+        { typ: 'g', obr: obr('j4-fpo-2'), nadpis: 'Podobajú sa,<br>no nie sú to isté', velkost: 84, p: [['faktická<br>poznámka', 'd2', '#8fb4ff'], ['procedurálny<br>návrh', 'd1', '#ffc04d']].map(([t, k, f]) => [STRED(`<b>${t}</b>`), b[k][0], b[k][1] + 48, 44, f]), html: veta('Prvá reaguje na rečníka, druhý sa týka len postupu schôdze.', 1130), zdroj: z },
+      ],
+      kontrola: Math.round(F.priemer) === 69 && F.spolu === 19283,
+      text: `Náš web má meno podľa nej. Čo je to vlastne faktická poznámka?\n\nFaktická poznámka:\n• poslanec ňou reaguje na posledného rečníka,\n• trvá najviac dve minúty,\n• nedá sa ňou reagovať na inú faktickú poznámku,\n• nemôže obsahovať návrh na zmenu zákona.\n\nProcedurálny návrh:\n• týka sa len postupu schôdze, nie obsahu zákona,\n• trvá najviac jednu minútu.\n\nOd októbra 2023 zaznelo v sále ${cis(F.spolu)} faktických poznámok, v priemere ${cis(Math.round(F.priemer))} za deň, keď sa vôbec použili.\n\nPočuli ste už niektorú naživo?\n\nZdroj: zákon č. 350/1996 Z. z., § 33 a 34, nrsr.sk k ${D.stav}, vlastný výpočet`,
+      tagy: `${TAGY} #faktickapoznamka #vzdelavanie`,
+      popisy: ['Rečník za pultom a nad ním množstvo bublín s poznámkami.', 'Dva rečnícke pulty s hodinami: faktická poznámka dve minúty, procedurálny návrh jedna minúta.'],
+    };
+  },
+  'najdlhsie-schodze': (D) => {
+    const S = D.najdlhsie.slice(0, 4), b = body('j4-sch-2'), z = `Zdroj: nrsr.sk k ${D.stav}`, d = (x) => x.split('-').reverse().map(Number).join('. '), r = (o) => o.od.slice(0, 4) === o.do.slice(0, 4) ? o.od.slice(0, 4) : `${o.od.slice(0, 4)}/${o.do.slice(2, 4)}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j4-sch-1'), nadpis: 'Najdlhšia schôdza<br>mala 32 dní', velkost: 88, html: `<div class="tmd" style="height:400px"></div>${veta('Rokovalo sa od 15. septembra do 24.\u00a0novembra 2026, s prestávkami.', 1100)}`, zdroj: z },
+        { typ: 'g', obr: obr('j4-sch-2'), nadpis: 'Štyri najdlhšie', velkost: 92, p: S.map((o, i) => [STRED(`<b style="font-size:64px">${o.dni}</b><br>${o.c}. schôdza<br>${r(o)}`), b[`d${i}`][0], b[`d${i}`][1] + 92, 32, ['#ffc04d', '#8fb4ff', '#7dffc0', '#c3b0ff'][i]]), html: veta('Jedna kocka je jeden rokovací deň.', 1150), zdroj: z },
+      ],
+      kontrola: S[0].dni === 32 && S[0].od === '2026-09-15' && S[0].do === '2026-11-24' && S[3].dni > D.najdlhsie[4].dni,
+      text: `Ako dlho môže trvať jedna schôdza parlamentu?\n\nAj dva mesiace. Najdlhšia od októbra 2023 bola ${S[0].c}. schôdza. Rokovalo sa na nej ${S[0].dni} dní, prvý raz ${d(S[0].od)} a naposledy ${d(S[0].do)}\n\nDni, keď sa rokovalo:\n${S.map((o) => `• ${o.c}. schôdza (${d(o.od)} až ${d(o.do)}): ${o.dni}`).join('\n')}\n\nRátame dni, v ktorých v sále na danej schôdzi niekto vystúpil.\n\nTipovali by ste toľko?\n\nZdroj: nrsr.sk, október 2023 až ${D.stav}, vlastný výpočet`,
+      tagy: `${TAGY} #schodza`,
+      popisy: ['Kľukatá cesta z 32 kalendárnych listov vedie k budove parlamentu.', `Najdlhšie schôdze podľa počtu rokovacích dní: ${S.map((o) => `${o.c}. schôdza ${o.dni}`).join(', ')}.`],
+    };
+  },
+  // Ústava SR čl. 84 ods. 4
+  'ustavny-zakon': () => {
+    const b = body('j4-uza-2'), z = 'Zdroj: Ústava SR, čl. 84';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j4-uza-1'), nadpis: 'Prečo na Ústavu<br>nestačí 76 hlasov?', velkost: 80, html: velke('90', 'hlasov zo 150 treba na jej zmenu aj na každý ústavný zákon', { v: 180, y: 1050, f: '#ffc04d', tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr('j4-uza-2'), nadpis: 'Na čo ešte<br>treba 90 hlasov', velkost: 88, p: [['zmena<br>Ústavy', 'd0', '#ffc04d'], ['obžaloba<br>prezidenta', 'd1', '#8fb4ff'], ['skoršie<br>voľby', 'd2', '#ffb09a']].map(([t, k, f]) => [STRED(`<b>${t}</b>`), b[k][0], b[k][1] + 95, 38, f, 1]), html: veta('Bežnému zákonu stačí väčšina prítomných poslancov.', 1130), zdroj: z },
+      ],
+      kontrola: true,
+      text: 'Bežný zákon schváli väčšina prítomných poslancov. Pri Ústave je latka vyššie.\n\nAspoň 90 zo 150 poslancov, teda tri pätiny všetkých, treba napríklad na:\n• zmenu Ústavy alebo ústavný zákon,\n• skrátenie volebného obdobia parlamentu, teda skoršie voľby,\n• obžalobu prezidenta,\n• vyhlásenie ľudového hlasovania o jeho odvolaní,\n• vypovedanie vojny inému štátu.\n\nZa hlas sa pritom ráta len „za“. Kto chýba, výsledku nepomôže.\n\nJe podľa vás 90 hlasov správne nastavená hranica?\n\nZdroj: Ústava SR, čl. 84',
+      tagy: `${TAGY} #ustava #vzdelavanie`,
+      popisy: ['Sála parlamentu, 90 zo 150 kresiel je obsadených, nad nimi kniha Ústavy.', 'Deväťdesiat hlasov treba na zmenu Ústavy, obžalobu prezidenta aj skoršie voľby.'],
+    };
+  },
+  // Zákon č. 350/1996 Z. z. (štátny rozpočet), zákon č. 523/2004 Z. z., § 11
+  'statny-rozpocet': () => {
+    const b = body('j4-roz-2'), z = 'Zdroj: zákon č. 523/2004 Z. z.';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j4-roz-1'), nadpis: 'Kto schvaľuje<br>štátny rozpočet?', velkost: 88, html: veta('Návrh pripraví vláda, rozhodujú poslanci.', 1090), zdroj: z },
+        { typ: 'g', obr: obr('j4-roz-2'), nadpis: 'Tri dátumy,<br>ktoré rozhodujú', velkost: 88, p: [['vláda ho pošle<br>poslancom', 0, '#8fb4ff', 48], ['dovtedy má<br>byť schválený', 1, '#ffc04d', 48], ['začína platiť', 2, '#ffb09a', -240]].map(([t, i, f, dy]) => [STRED(`<b>${t}</b>`), b[`d${i}`][0] + (i === 0 ? 20 : 0), b[`d${i}`][1] + dy, 35, f, 1]), html: veta('Keď ho poslanci nestihnú schváliť, štát hospodári v provizóriu.', 1130), zdroj: z },
+      ],
+      kontrola: true,
+      text: 'Ako vzniká štátny rozpočet?\n\n1. Návrh pripraví vláda a parlamentu ho predloží do 15. októbra.\n2. Prerokujú ho výbory a potom o ňom poslanci hlasujú.\n3. Schválený má byť do konca decembra, aby od 1. januára platil.\n\nČo ak sa to nestihne? Začne sa rozpočtové provizórium. Štát ďalej funguje, no peniaze míňa podľa rozpočtu z predošlého roka a s obmedzeniami.\n\nRozpočet je zákon. Stačí mu väčšina prítomných poslancov, rovnako ako iným bežným zákonom.\n\nPozreli ste si niekedy, na čo štát míňa najviac?\n\nZdroj: zákon č. 350/1996 Z. z., zákon č. 523/2004 Z. z., § 11',
+      tagy: `${TAGY} #rozpocet #vlada`,
+      popisy: ['Veľký návrh rozpočtu medzi stohmi mincí.', 'Tri dátumy: 15. október predloženie, 31. december schválenie, 1. január začiatok platnosti.'],
+    };
+  },
+  // Ústava SR čl. 77 a 81a, zákon č. 180/2014 Z. z., § 71
+  'nahradnik-poslanca': (D) => {
+    const z = 'Zdroj: Ústava SR, zákon č. 180/2014 Z. z., § 71';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j4-nah-1'), nadpis: 'Kto si sadne na<br>uvoľnené miesto?', velkost: 84, html: `<div class="tmd" style="height:430px"></div>${veta('Náhradník z tej istej kandidátky. Nové voľby kvôli tomu nie sú.', 1090)}`, zdroj: z },
+        { typ: 'g', obr: obr('j4-nah-2'), nadpis: 'Koľko náhradníkov<br>už nastúpilo', velkost: 84, html: velke(cis(D.nahradnici), 'náhradníkov získalo mandát od októbra 2023', { v: 190, y: 1050, f: '#ffc04d', tien: 100 }), zdroj: `Zdroj: nrsr.sk k ${D.stav}` },
+      ],
+      kontrola: D.nahradnici === 45,
+      text: `Poslanec skončí alebo odíde do vlády. Kto ho nahradí?\n\n• Náhradník z kandidátky tej istej strany.\n• Prednosť majú tí, ktorí vo voľbách získali dosť prednostných hlasov, aspoň 3 % z hlasov pre stranu. Potom rozhoduje poradie na kandidátke.\n• Nastúpenie náhradníka vyhlási predseda Národnej rady do 15 dní.\n\nAk sa poslanec stane členom vlády, mandát nestráca, len ho neuplatňuje. Náhradník sedí na jeho mieste, kým sa nevráti.\n\nOd októbra 2023 získalo mandát ${D.nahradnici} náhradníkov.\n\nVedeli ste, že prednostný hlas môže rozhodnúť aj takto?\n\nZdroj: Ústava SR, čl. 77, zákon č. 180/2014 Z. z., § 71, nrsr.sk k ${D.stav}`,
+      tagy: `${TAGY} #volby #vzdelavanie`,
+      popisy: ['Prázdne kreslo v sále osvetlené kužeľom svetla, náhradník prichádza.', `Skupina ${D.nahradnici} ľudí pred parlamentom, toľko náhradníkov získalo mandát.`],
+    };
+  },
 };
