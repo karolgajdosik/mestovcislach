@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import { obr, body, popisy, velke, veta } from './grafika.mjs';
 // Témy príspevkov: z dát obcí vyrobia tri obrázky a texty. Všetky čísla sa počítajú z dát, nič sa nepíše ručne.
 // Pravidlá: vždy uviesť zdroj s rokom a hranicu veľkosti obce; nerobiť rebríčky, ktoré obce zosmiešňujú alebo stigmatizujú.
@@ -14,6 +15,8 @@ const STRED = (h) => `<div style="position:static;text-align:center;line-height:
 const PONUKA = { typ: 'g', obr: obr('p-obce-1'), hore: 280, nadpis: 'Chcete takýto obrázok<br>o svojej obci?', html: `<div class="tmd" style="height:560px;background:linear-gradient(#03050900,#030509e8 35%)"></div>${veta('Pripravíme vám grafiku s vašimi číslami a\u00a0porovnaním s\u00a0okolím. Na web, sociálne siete aj do novín.', 985)}<div style="left:72px;top:1175px;font-size:42px;font-weight:700;color:#ffc04d">Napíšte nám správu alebo e-mail</div>`, zdroj: 'info@mestovcislach.sk' };
 // Séria „Pýtate sa, čísla odpovedajú“: otázka z diskusií bez mena a bez názvu skupiny; prvá snímka otázka, druhá odpoveď, tretia výzva. Scény tabula.py.
 const OTAZKY = SERIA.replace('Číslo pre samosprávu', 'Pýtate sa, čísla odpovedajú');
+// Séria „Práve vyšlo“: čísla v deň, keď ich zverejní Štatistický úrad. Čísla (v tisícoch) sú v ubytovanie.json, scény hotel.py.
+const VYSLO = SERIA.replace('Číslo pre samosprávu', 'Práve vyšlo');
 const VYZVA = { typ: 'g', obr: obr('o-vyzva'), nadpis: 'Čo by si chcel vedieť<br>o svojom meste?', html: OTAZKY + `<div class="tmd" style="height:330px;background:linear-gradient(#03050900,#030509e0 45%)"></div>` + veta('Napíš otázku do komentára.<br>Odpoveď nájdeme vo verejných údajoch.', 1110), zdroj: 'Odpovedáme z verejných zdrojov' };
 // Posuny popisov od bodov v scénach januar-1.py
 const POSUN = {
@@ -33,6 +36,21 @@ export const TEMY = {
     tagy: `${TAGY} #obec #mesto`,
     popisy: [`Kto sme a odkiaľ máme čísla. Na webe je ${cis(D.obce.length)} miest a obcí Slovenska.`, 'Zdroje: Štatistický úrad SR, účtovné závierky obcí, Centrálny register zmlúv, úrady práce a ministerstvá, SHMÚ, ŽSR a OpenStreetMap.', 'Pri čísle je vždy zdroj, chyby preveríme, web prevádzkuje IT Future s. r. o.'],
   }),
+  // V deň vydania: prepísať ubytovanie.json podľa správy ŠÚ SR, hotel.py okna|roky, vloz.py, vyrob.mjs; dovtedy schvalene: false.
+  'hostia-v-hoteloch': () => {
+    const U = JSON.parse(fs.readFileSync(new URL('./ubytovanie.json', import.meta.url), 'utf8')), b = body('hotel-roky'), K = Object.keys(U.roky).sort(), z = `Zdroj: ŠÚ SR, ${U.mesiac} ${U.rok}`;
+    const lani = U.roky[U.rok - 1], zmena = (U.spolu / lani - 1) * 100, rekord = K.every((k) => +k === U.rok || U.roky[k] < U.spolu), podiel = Math.round(U.cudzinci / U.spolu * 100), min = Math.min(...Object.values(U.roky)), minRok = K.find((k) => U.roky[k] === min);
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('hotel-okna'), nadpis: `Koľko hostí mali hotely<br>a penzióny v ${U.v}?`, velkost: 66, html: VYSLO.replace('top:352px', 'top:330px') + velke(`${cis(U.spolu)} tisíc`, `Jedno okno je<br>10 000 hostí.`, { v: 120, y: 1040, tien: 90 }), legendaTop: 1185, legenda: [[`zo Slovenska ${cis(U.domaci)} tisíc`, '#ffb53a'], [`zo zahraničia ${cis(U.cudzinci)} tisíc`, '#35c4ff']], zdroj: z },
+        { typ: 'g', obr: obr('hotel-roky'), nadpis: rekord ? `Najviac hostí<br>v ${U.v} od roku ${K[0]}` : `Hostia v ${U.v}<br>od roku ${K[0]}`, html: VYSLO + `<div class="tmd" style="height:330px;background:linear-gradient(#03050900,#030509e0 45%)"></div>` + veta(`Oproti vlaňajšku ${zmena >= 0 ? 'viac' : 'menej'} o ${cis(Math.abs(zmena), 1)} %. <br>Čísla sú v tisícoch hostí.`, 1090), p: K.flatMap((k) => [[`<b>${cis(U.roky[k])}</b>`, b['v' + k][0], b['v' + k][1] - 34, 40, +k === U.rok ? '#ffc04d' : '#fff'], [k, b['r' + k][0], b['r' + k][1] + 40, 32]]), zdroj: z },
+      ],
+      kontrola: U.roky[U.rok] === U.spolu && Math.abs(U.domaci + U.cudzinci - U.spolu) <= 1 && K.length >= 6,
+      text: `Práve vyšlo: hotely, penzióny a ďalšie ubytovacie zariadenia na Slovensku mali v ${U.v} ${U.rok} približne ${cis(U.spolu)} tisíc hostí.\n\nOproti vlaňajšku je to ${zmena >= 0 ? 'viac' : 'menej'} o ${cis(Math.abs(zmena), 1)} %.${rekord ? ` Od roku ${K[0]} nebolo v ${U.v} hostí viac.` : ''}\n\n• zo Slovenska: ${cis(U.domaci)} tisíc\n• zo zahraničia: ${cis(U.cudzinci)} tisíc (${podiel} %)\n\nNajmenej ich za tie roky bolo v roku ${minRok}, len ${cis(min)} tisíc.\n\nKam by si na Slovensku poslal hostí ty?\n\nZdroj: Štatistický úrad SR, zverejnené ${U.zverejnene}`,
+      tagy: `${TAGY} #cestovnyruch #hotel #dovolenka`,
+      popisy: [`Hotel v zime, každé rozsvietené okno je 10 000 hostí: ${cis(U.domaci)} tisíc zo Slovenska a ${cis(U.cudzinci)} tisíc zo zahraničia.`, `Počet hostí v ${U.v} v tisícoch: ${K.map((k) => `${k} ${cis(U.roky[k])}`).join(', ')}.`],
+    };
+  },
   // Sčítania 1970 až 1991: mesto Trnava, Územný generel, demografia (30. 6. 2001), tabuľka II.1, územie z roku 1991. Historické čísla nie sú v našich dátach, preto sú tu napísané.
   'otazka-trnava-1980': (D) => {
     const dnes = D.obce.find((o) => o.n === 'Trnava')?.obyv, z = 'Zdroj: mesto Trnava (sčítania), ŠÚ SR';
