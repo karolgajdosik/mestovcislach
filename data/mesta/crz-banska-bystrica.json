@@ -2,15 +2,15 @@
  "mesto": "banska-bystrica",
  "ico": "00313271",
  "od": "2022-01-01",
- "do": "2026-12-27",
+ "do": "2026-12-28",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 8379,
-  "skryte_fyzicke_osoby": 4190,
+  "zaznamov": 8406,
+  "skryte_fyzicke_osoby": 4205,
   "roky": {
    "2022": {
     "pocet": 1257,
@@ -37,10 +37,10 @@
     "fo_suma": 4197336
    },
    "2026": {
-    "pocet": 2069,
-    "suma": 110102129,
-    "fo_pocet": 1115,
-    "fo_suma": 5778127
+    "pocet": 2096,
+    "suma": 113436026,
+    "fo_pocet": 1130,
+    "fo_suma": 5780205
    }
   },
   "dodavatelia_posledne_3_roky": [
@@ -63,6 +63,12 @@
     "suma": 17549950
    },
    {
+    "ico": "36039225",
+    "nazov": "MBB a.s.",
+    "pocet": 65,
+    "suma": 14941974
+   },
+   {
     "ico": "30416094",
     "nazov": "Ministerstvo dopravy, výstavby a regionálneho rozvoja SR",
     "pocet": 17,
@@ -81,16 +87,10 @@
     "suma": 13717448
    },
    {
-    "ico": "36039225",
-    "nazov": "MBB a.s.",
-    "pocet": 62,
-    "suma": 12935978
-   },
-   {
     "ico": "34115901",
     "nazov": "Marius Pedersen, a.s.",
-    "pocet": 6,
-    "suma": 10822001
+    "pocet": 7,
+    "suma": 11997001
    },
    {
     "ico": "30794536",
@@ -290,7 +290,7 @@
   "dotacie_poskytnute": [
    {
     "nazov": "MBB a.s.",
-    "suma": 10660000
+    "suma": 12226000
    },
    {
     "nazov": "MBB a. s.",
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-28T14:34:44+00:00"
+ "aktualizovane": "2026-12-29T13:43:57+00:00"
 }

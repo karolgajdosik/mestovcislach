@@ -5,7 +5,7 @@
   "licencia": "verejné údaje podľa zákona č. 211/2000 Z. z."
  },
  "od": "2022-01-01",
- "do": "2026-12-27",
+ "do": "2026-12-28",
  "mestske_casti": {
   "Devín": {
    "zmluv": 579,
@@ -212,8 +212,8 @@
    ]
   },
   "Devínska Nová Ves": {
-   "zmluv": 1474,
-   "suma": 65566126,
+   "zmluv": 1478,
+   "suma": 66398971,
    "roky": {
     "2022": [
      250,
@@ -232,8 +232,8 @@
      19516095
     ],
     "2026": [
-     278,
-     7465339
+     282,
+     8298184
     ]
    },
    "fyzicke_osoby": {
@@ -290,10 +290,10 @@
      "suma": 2980126
     },
     {
-     "nazov": "DNV ŠPORT, spol. s.r.o.",
+     "nazov": "DNV ŠPORT, spol. s r.o.",
      "ico": "35919264",
-     "zmluv": 11,
-     "suma": 2106000
+     "zmluv": 13,
+     "suma": 2792000
     },
     {
      "nazov": "AB enertex, spol. s r.o.",
@@ -308,6 +308,12 @@
      "suma": 850419
     },
     {
+     "nazov": "Devínskonovoveská televízia spol. s r.o.",
+     "ico": "35769980",
+     "zmluv": 5,
+     "suma": 645000
+    },
+    {
      "nazov": "Hlavné mesto Slovenskej Republiky Bratislava",
      "ico": "00603481",
      "zmluv": 18,
@@ -318,12 +324,6 @@
      "ico": "52016153",
      "zmluv": 1,
      "suma": 532438
-    },
-    {
-     "nazov": "Devínskonovoveská televízia spol. s r.o.",
-     "ico": "35769980",
-     "zmluv": 4,
-     "suma": 510000
     },
     {
      "nazov": "UNIKONT SLOVAKIA, spol. s r.o.",
@@ -620,7 +620,7 @@
    ]
   },
   "Hlavné mesto": {
-   "zmluv": 15208,
+   "zmluv": 15211,
    "suma": 2755251071,
    "roky": {
     "2022": [
@@ -640,7 +640,7 @@
      334776233
     ],
     "2026": [
-     3050,
+     3053,
      665955755
     ]
    },
@@ -824,8 +824,8 @@
    ]
   },
   "Jarovce": {
-   "zmluv": 942,
-   "suma": 9820859,
+   "zmluv": 946,
+   "suma": 9821309,
    "roky": {
     "2022": [
      86,
@@ -844,8 +844,8 @@
      1756731
     ],
     "2026": [
-     98,
-     2815304
+     102,
+     2815754
     ]
    },
    "fyzicke_osoby": {
@@ -1436,7 +1436,7 @@
    ]
   },
   "Nové Mesto": {
-   "zmluv": 1828,
+   "zmluv": 1829,
    "suma": 123562392,
    "roky": {
     "2022": [
@@ -1456,7 +1456,7 @@
      10986412
     ],
     "2026": [
-     520,
+     521,
      22416366
     ]
    },
@@ -1640,8 +1640,8 @@
    ]
   },
   "Petržalka": {
-   "zmluv": 5303,
-   "suma": 218337143,
+   "zmluv": 5304,
+   "suma": 218343242,
    "roky": {
     "2022": [
      753,
@@ -1660,8 +1660,8 @@
      66104103
     ],
     "2026": [
-     1092,
-     62494222
+     1093,
+     62500321
     ]
    },
    "fyzicke_osoby": {
@@ -2252,8 +2252,8 @@
    ]
   },
   "Rusovce": {
-   "zmluv": 902,
-   "suma": 35821209,
+   "zmluv": 906,
+   "suma": 35823189,
    "roky": {
     "2022": [
      177,
@@ -2272,12 +2272,12 @@
      4654019
     ],
     "2026": [
-     173,
-     2489750
+     177,
+     2491730
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 437,
+    "zmluv": 438,
     "suma": 1524626
    },
    "najvacsi_partneri": [
@@ -3272,8 +3272,8 @@
    ]
   },
   "Záhorská Bystrica": {
-   "zmluv": 893,
-   "suma": 17958584,
+   "zmluv": 898,
+   "suma": 17959334,
    "roky": {
     "2022": [
      143,
@@ -3292,12 +3292,12 @@
      5900080
     ],
     "2026": [
-     183,
-     6435517
+     188,
+     6436267
     ]
    },
    "fyzicke_osoby": {
-    "zmluv": 480,
+    "zmluv": 483,
     "suma": 3861549
    },
    "najvacsi_partneri": [
@@ -5004,5 +5004,5 @@
    }
   }
  },
- "aktualizovane": "2026-12-28T14:34:43+00:00"
+ "aktualizovane": "2026-12-29T13:43:55+00:00"
 }
