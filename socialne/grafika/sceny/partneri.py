@@ -54,7 +54,7 @@ if W=='vinice':
     for i in range(13):s.copy(h if i%4 else h2,(cx-.4+(i%5)*.2,cy-.2+(i//5)*.2,.44+rnd.uniform(0,.07)),(rnd.uniform(-.7,.7),rnd.uniform(-.7,.7),rnd.uniform(0,6)),(1.25,)*3)
     for i in range(3):s.copy(h,(-1.75+(i-1)*.17,-5.75,1.17),(rnd.uniform(-.6,.6),1.2,i*2),(1.2,)*3)
     for x,y,c,v,o in((-.5,-3.9,'#1f7ae0',1.05,2.7),(.52,-4.4,'#ffb52e',1.05,-2.8),(.1,-1.4,'#8b5cf6',1,.3)):osoba(s,(x,y,f(x,y)+.03),c,v,o,False)
-    hviezdy(s,70,18,22,9,16);s.cam((0,-14.2,5.4),(0,3,1.35),41,shift=(0,.045));s.render('u-vinice',.5)
+    hviezdy(s,70,18,22,9,16);s.cam((0,-14.2,5.4),(0,3,1.35),32,shift=(0,-.015));s.render('u-vinice',.5)
 if W=='kupele':
     s=S('mesto',bg=(.005,.010,.030));f=lambda x,y:max(0,y-3.6)**1.3*.2+.16*max(0,abs(x)-4.2)**1.45*min(1,max(0,(y+6)/5));krajina(s,f,-18,18,-10,25,'#2f5f3c',200);vecer(s,10,.7)
     s.poly([(-4.6,-10),(4.6,-10),(4.6,2.9),(-4.6,2.9)],-.1,.05,s.mat('#8d8578',rough=.8))
@@ -88,8 +88,8 @@ if W=='kupele':
     for x,y,c,o in((-1.2,.45,'#c8102e',.3),(-.85,.4,'#ffb52e',-.3),(1.6,.3,'#8b5cf6',.5),(3.3,-2.2,'#23b39a',-1.3)):osoba(s,(x,y,.06),c,1.02,o,False)
     for q in(-1,1):
         for y in(-5.2,-1.6,.7):x=q*(4.35 if y<0 else 3.9);s.cyl((x,y,.75),.03,1.5,s.mat('#30343a',metal=.6),n=8);s.sph((x,y,1.55),.11,s.mat('#ffd9a0',e=4),n=14);s.point((x,y,1.5),16,(1,.72,.36),.12)
-    s.point((0,-2.7,1.3),26,(.2,.85,1),.5);bpy.context.collection.objects[-1].visible_glossy=False;s.point((0,.2,1.1),55,(1,.7,.35),.4)
+    s.point((0,-2.7,1.3),26,(.2,.85,1),.5);s.point((0,.2,1.1),55,(1,.7,.35),.4)
     D=domy(s)
     for x,y in((-6.1,1.2),(6.2,1),(-6.9,3.2),(7,3.3),(-4.6,5.6),(4.7,5.5),(-2.2,6.4),(2.3,6.5),(-7.6,5.6),(7.7,5.8),(0,7.4)):s.copy(rnd.choice(D),(x,y,f(x,y)-.05),(0,0,rnd.uniform(-.3,.3)),(1.15,)*3);s.point((x*.97,y-1,f(x,y)+.5),11,(1,.6,.22),.12)
     les(s,f,lambda x,y:y>7.9 or abs(x)>8.4 or(abs(x)>5.6 and y<-.5),620,-16,16,-6,22,(1,1.8),0,('#2f7d45','#27693f','#3b8f4a'));hviezdy(s,90,17,20,8,15)
-    s.cam((0,-15.4,6.9),(0,.4,1.05),43,shift=(0,.05));s.render('u-kupele',.5)
+    [setattr(o,'visible_glossy',False) for o in bpy.data.objects if o.type=='LIGHT'];s.cam((0,-15.4,6.9),(0,.4,1.05),36,shift=(0,-.03));s.render('u-kupele',.5)

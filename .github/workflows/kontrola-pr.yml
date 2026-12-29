@@ -30,7 +30,7 @@ jobs:
       - name: Python skripty sa dajú preložiť
         run: python -m compileall -q scripts
       - name: Testy sociálnych sietí
-        run: (command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) && pip install -q "requests>=2.34.2" && python scripts/test_socialne.py && python scripts/test_dohody.py && python scripts/test_youtube.py && python scripts/test_socialne_cas.py && python scripts/test_socialne_statistiky.py && python scripts/test_socialne_neverejne.py && python scripts/test_socialne_sledovane.py
+        run: (command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) && pip install -q "requests>=2.34.2" && python scripts/test_socialne.py && python scripts/test_dohody.py && python scripts/test_youtube.py && python scripts/test_socialne_cas.py && python scripts/test_socialne_statistiky.py && python scripts/test_socialne_neverejne.py && python scripts/test_socialne_sledovane.py && python scripts/test_navstevy_webov.py
       - name: Test výpočtu sčítačov dopravy
         run: python scripts/test_scitace.py
       - name: Test výberu dňa pre počty vlakov
