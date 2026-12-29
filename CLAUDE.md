@@ -21,6 +21,7 @@ Otvorené dáta o slovenských mestách a obciach. Odpovedaj a píš po slovensk
 - Keď je zdroj nespoľahlivý alebo neúplný, nepublikovať polovičné dáta – nahlásiť to.
 - User-Agent pri zbere: „mestovcislach.sk (info@mestovcislach.sk)“ alebo všeobecný názov – nikdy osobný e-mail.
 - Commity končia riadkom `Co-Authored-By: Claude <noreply@anthropic.com>` (agent môže doplniť odkaz na reláciu).
+- **Dohody s partnermi** (`socialne/dohody.json`): čo mesto, kraj či iný profil schválil, nemení sa ani obsahom, ani termínom. Pred zmenou plánu, textov, robota alebo jeho časov spusti `python scripts/dohody.py` a povedz, ktorých dohôd sa zmena dotkne. Keď `test_dohody.py` neprejde, vráť zmenu, neprepisuj dohodu (postup v `socialne/README.md`).
 - Každá zmena ide cez pull request (nie priamo do `main`); výnimkou sú len automatické commity dát zo zberových workflowov.
 
 ## Zlučovanie a nasadenie (stály súhlas majiteľa od 13. 12. 2026)

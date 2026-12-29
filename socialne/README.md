@@ -68,6 +68,18 @@ Pole `vykanie: true` dá vetu o webe do tvaru s vykaním, keď partner schválil
 Na Facebook ide ten istý príspevok bez pozvánky. `schvalene: true` sa nastaví až vtedy, keď oslovený profil súhlasil s konkrétnym obrázkom a textom.
 Keď Meta pozvánku odmietne, príspevok na Instagrame nevyjde a beh skončí chybou.
 
+### Dohody s partnermi
+
+Čo partner schválil, je v `dohody.json`: web, druh, id, profil, dátum, čas a odtlačok obsahu. Stráži to robot aj kontrola PR:
+
+- Robot dohodnutý kus nepustí pred dohodnutým časom, so zmeneným textom, obrázkom či videom, ani viac než dve hodiny po termíne. V daný deň má prednosť pred ostatnými kusmi webu.
+- Kontrola PR (`scripts/test_dohody.py`) neprejde, keď sa zmena plánu, textov, viet s webom alebo časov robota dotkne dohody, ktorá ešte nevyšla. Povie, ktorej.
+
+**Pred každou zmenou plánu, robota alebo spoločných textov** spusti `python scripts/dohody.py`, vypíše všetky dohody a či plán sedí.
+**Nová dohoda** (až po súhlase s konkrétnym obsahom a po oznámení termínu): `spoluautori` a `schvalene: true` v kuse, riadok v `dohody.json`, odtlačok vypíše `python scripts/dohody.py odtlacok <id>`.
+Do poľa `schvalene` patrí deň súhlasu. Súbor je verejný: žiadne mená ľudí, znenia správ ani rozpracované rokovania.
+**Zmena dohody:** len keď s ňou súhlasil partner aj majiteľ. Keď test neprejde, vráť zmenu, neprepisuj dohodu. Keď sa termín nedodrží, hneď to povedz majiteľovi, aby sa ozval partnerovi skôr, než si to všimne.
+
 ## Stav a kľúč
 
 Stav sietí je v poliach `fb` a `ig`: `null` = nezverejnené, `"prebieha"` = pokus sa začal, inak ID príspevku (pri príbehu zoznam ID).

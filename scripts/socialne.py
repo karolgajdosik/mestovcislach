@@ -20,6 +20,8 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+import dohody
+
 API = "https://graph.facebook.com/v27.0"
 KOREN = Path(__file__).resolve().parent.parent
 PREBIEHA = "prebieha"
@@ -289,12 +291,43 @@ def den_planu() -> dt.date:
 
 def vyber(vsetky: list[dict], dnes: dt.date) -> dict | None:
     """Najstarší schválený príspevok, ktorému prišiel dátum a niektorá sieť mu ešte chýba."""
+    cakaju = [p for p in vsetky if p["schvalene"] is True and p["datum"] and not (p["fb"] and p["ig"])
+              and 0 <= (dnes - dt.date.fromisoformat(p["datum"])).days <= MAX_ONESKORENIE]
+    # Dohodnuté s partnerom ide prvé a nezdrží ho ani starší nevydaný, ani zaseknutý iný kus.
+    dohodnute = [p for p in cakaju if p.get("spoluautori") and PREBIEHA not in (p["fb"], p["ig"])]
+    if dohodnute:
+        return min(dohodnute, key=lambda p: (p["datum"], p["id"]))
     zaseknute = [p["id"] for p in vsetky if PREBIEHA in (p["fb"], p["ig"])]
     if zaseknute:
         raise Chyba(f"Nejasný stav po prerušenom behu, treba skontrolovať ručne: {', '.join(zaseknute)}")
-    cakaju = [p for p in vsetky if p["schvalene"] is True and p["datum"] and not (p["fb"] and p["ig"])
-              and 0 <= (dnes - dt.date.fromisoformat(p["datum"])).days <= MAX_ONESKORENIE]
     return min(cakaju, key=lambda p: (p["datum"], p["id"]), default=None)
+
+
+def odtlacok_kusu(w: Web, p: dict) -> str:
+    u, d = {"web": w.id}, w.priecinok / p["id"]
+    subory = [f for f in (d / "video.mp4", d / "video-fb.mp4") if f.exists()] if w.reel else [d / f"{i + 1}.jpg" for i in range(len(p["popisy"]))]
+    return dohody.odtlacok([text_facebook(u, p, bool(p.get("fb_odkaz"))), text_instagram(u, p), json.dumps(p.get("anketa")), str(p.get("nahlad_ms"))], p.get("spoluautori", []), subory)
+
+
+def podla_dohod(w: Web, vsetky: list[dict], teraz: dt.datetime) -> tuple[list[dict], list[str]]:
+    """Kusy, ktoré smú ísť von, a porušené dohody. Spoločný príspevok ide len v dohodnutom čase a presne taký, aký partner schválil."""
+    zoznam, smu, chyby = dohody.nacitaj(), [], []
+    druh = "reel" if w.reel else "prispevok"
+    for p in vsetky:
+        d = None if w.pribeh else zoznam.get((w.id, druh, p["id"]))
+        if (p["fb"] and p["ig"]) or PREBIEHA in (p["fb"], p["ig"]) or not (d or p.get("spoluautori")):
+            smu.append(p)
+            continue
+        if not d and p["schvalene"] is not True:
+            continue  # ukážka, ktorú partner ešte neschválil
+        kedy = dohody.cas(d, teraz) if d else ""
+        if zle := dohody.nesulad(d, p, odtlacok_kusu(w, p)):
+            chyby.append(f"{p['id']}: {zle}")
+        elif kedy == "neskoro":
+            chyby.append(f"{p['id']}: dohodnutý čas {d['datum']} {d['cas']} prešiel, nový termín treba dohodnúť s partnerom")
+        elif not kedy:
+            smu.append(p)
+    return smu, chyby
 
 
 def oprav_popis(u: dict, p: dict) -> None:
@@ -372,10 +405,13 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
                 oprav_popis(u, p)
         return True
     dnes = den_planu()
-    p = vyber(nacitaj(w), dnes)
+    kusy, porusene = podla_dohod(w, nacitaj(w), dt.datetime.now(dt.timezone.utc))
+    for c in porusene:
+        print(f"::error::{w.nazov}, dohoda s partnerom: {c}")
+    p = vyber(kusy, dnes)
     if not p:
         print(f"{w.nazov}{', príbehy' if w.pribeh else ', videá' if w.reel else ''}: dnes nie je čo zverejniť.")
-        return True
+        return not porusene
     u = ucty(token, w, stranka)
     if not u["ig"]:
         raise Chyba("K stránke nie je prepojený profesionálny účet na Instagrame")
@@ -384,7 +420,7 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
         chyby = zverejni(u, p, w.priecinok / p["id"] / "video.mp4", lambda q, popis: uloz(w, q, popis), SIETE_REELS)
         for c in chyby:
             print(f"::error::{w.nazov}, videá: {c}")
-        return not chyby
+        return not chyby and not porusene
     # Presný commit: obrázky sú presne tie, ktoré boli schválené.
     cesta = (w.priecinok / p["id"]).relative_to(KOREN).as_posix()
     zaklad = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{git('rev-parse', 'HEAD')}/{cesta}"
@@ -392,7 +428,7 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
     chyby = zverejni(u, p, [f"{zaklad}/{i + 1}.jpg" for i in range(pocet)], lambda q, popis: uloz(w, q, popis), SIETE_PRIBEHY if w.pribeh else SIETE)
     for c in chyby:
         print(f"::error::{w.nazov}: {c}")
-    return not chyby
+    return not chyby and not porusene
 
 
 def main() -> int:
