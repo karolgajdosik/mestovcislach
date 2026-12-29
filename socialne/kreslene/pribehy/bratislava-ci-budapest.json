@@ -1,0 +1,16 @@
+{
+  "web": "mesto",
+  "tema": "Zaujímavosti",
+  "nahlad": 12.5,
+  "vety": [
+    ["Čo má tvoja obec bližšie? Bratislavu, alebo Budapešť?", "Čo má tvoja obec bližšie? Bratislavu, alebo Budapešť?"],
+    ["Zmerali sme to vzdušnou čiarou pre všetky slovenské obce.", "Zmerali sme to vzdušnou čiarou pre všetky slovenské obce."],
+    ["Do Budapešti to má bližšie tisíc deväťsto dvadsaťštyri obcí. To sú dve tretiny.", "Do Budapešti to má bližšie 1924 obcí. To sú dve tretiny."],
+    ["Do Bratislavy má bližšie deväťsto šesťdesiattri obcí.", "Do Bratislavy má bližšie 963 obcí."],
+    ["Banská Bystrica je bližšie k Budapešti, Žilina k Bratislave.", "Banská Bystrica je bližšie k Budapešti, Žilina k Bratislave."],
+    ["A na ktorej strane je tá tvoja? Viac čísel o nej je na webe Mesto v číslach.", "A na ktorej strane je tá tvoja? Viac čísel o nej je na webe Mesto v číslach."]
+  ],
+  "text": "Dve tretiny slovenských obcí majú vzdušnou čiarou bližšie do Budapešti ako do Bratislavy.\n\n• bližšie do Budapešti: 1 924 obcí\n• bližšie do Bratislavy: 963 obcí\n\nBanská Bystrica to má do Budapešti 138 km a do Bratislavy 163 km. Žilina naopak: do Bratislavy 169 km, do Budapešti 193 km.\n\nPo ceste to môže vyjsť inak, meriame vzdušnú čiaru do stredu oboch miest.\n\nNa ktorej strane je tvoja obec?\n\nZdroj: polohy 2 887 obcí, vlastný výpočet.",
+  "tagy": "#slovensko #mestovcislach #bratislava #budapest",
+  "yt_nazov": "Čo majú slovenské obce bližšie, Bratislavu alebo Budapešť?"
+}
