@@ -34,3 +34,10 @@ export const listok=()=>{const g=new T.Group();kus(g,kv(.34,.46,.015,.005),mat(0
 export const prekazka=(s,c)=>{const g=new T.Group();for(const x of[-1,1]){kus(g,kv(.09,1.1,.09,.02),lesk(0xffffff),x*1.15,.55,0);kus(g,kv(.1,.08,.8,.02),lesk(0xffffff),x*1.15,.05,.2)}kus(g,kv(2.5,.42,.09,.03),lesk(c),0,1.02,0);napis(g,s,0,1.02,.055,2.2,{v:84,f:'#fff',pomer:5.4});return g};
 /** Bežecká dráha do hĺbky. */
 export const draha=(s,w=6)=>{kus(s,new T.BoxGeometry(w,.08,60),mat(0xc2573c,{roughness:1}),0,0,-18).castShadow=false;for(let i=0;i<=4;i++)kus(s,new T.BoxGeometry(.06,.02,60),mat(0xffffff),(i/4-.5)*(w-.2),.05,-18).castShadow=false};
+/** Zákonník ako postavička: hrubá kniha s tvárou. c = farba väzby, rok = nápis na obálke. */
+export const zakonnik=(rok,{c=0x7c2f3c,tm=0x3a1a22}={})=>{const g=new T.Group(),v=lesk(c),zl=lesk(0xf0bf45),t=mat(tm),te=new T.Group();te.position.y=.36;g.add(te);
+ kus(te,kv(1.2,1.56,.5,.06),v,0,.8,0);kus(te,kv(1.08,1.46,.42,.02),mat(0xf6efdc),.09,.8,0);kus(te,kv(.1,1.56,.52,.05),mat(tm),-.57,.8,0);for(const y of[.12,1.48])kus(te,kv(1.0,.03,.02,.008),zl,.03,y,.255);for(const x of[-.47,.53])kus(te,kv(.03,1.36,.02,.008),zl,x,.8,.255);
+ napis(te,'OBČIANSKY ZÁKONNÍK',.03,1.32,.262,.92,{v:46,f:'#ffd76a',pomer:6});napis(te,rok,.03,.33,.262,.8,{v:150,f:'#ffd76a',pomer:3});
+ const tv=tvar(te,.03,.94,.25,{s:1.4,m:v,du:0x2c54a8,usta:0x2a0a12,roz:.2}),ru=[-1,1].map(x=>ruka(te,x*.63,.78,t,false,lesk(0xffffff),.25,.05)),nohy=[-1,1].map(x=>noha(g,x*.24,.4,t,lesk(0xffffff)));return{g,te,ru,nohy,z:tv.z}};
+/** Regály plné zákonov. */
+export const kniznica=()=>{const s=izba({bg:['#0b1236','#2a3a78','#5468b4'],kon:0x86a8ff,R0:7});obklad(s,-4);kus(s,new T.BoxGeometry(24,.1,24),mat(0x2f4f9a,{roughness:1}),0,-.05,2).castShadow=false;for(let v=0;v<5;v++){for(let i=0;i<26;i++){const h=.6+.22*R(i+v*31);kus(s,kv(.24,h,.5,.03),mat([0x2757c4,0x7c2f3c,0x2f7a5a,0xc48e1f,0x55628c][Math.floor(R(i*5+v*3)*5)]),-3.6+i*.288,.5+v*1.12+h/2,-3.4);if(i%4===1)kus(s,kv(.2,.05,.02,.005),lesk(0xf0bf45),-3.6+i*.288,.75+v*1.12,-3.14)}kus(s,kv(7.8,.1,.7,.02),mat(TD),0,.45+v*1.12,-3.4)}return s};

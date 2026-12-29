@@ -48,6 +48,24 @@ export const TEMY = {
       popisy: ['Školská tabuľa s otázkou, či mala Trnava v roku 1980 80 000 obyvateľov.', 'Obyvatelia Trnavy: 1970 45 465, 1980 64 062, 1991 71 783, 2025 63 184. Ani v jednom z týchto rokov ich nebolo 80 000.', 'Výzva: napíš do komentára, čo by si chcel vedieť o svojom meste.'],
     };
   },
+  // Vzdušná čiara po guli s polomerom 6 371 km do stredu miest; rovnaký výpočet ako kreslene/mapa-data.py. Scény: node kreslene/pozadia.mjs bratislava-ci-budapest
+  'bratislava-ci-budapest': (D) => {
+    const r = Math.PI / 180, km = (p, [a, o]) => 12742 * Math.asin(Math.sqrt(Math.sin((a - p[0]) * r / 2) ** 2 + Math.cos(p[0] * r) * Math.cos(a * r) * Math.sin((o - p[1]) * r / 2) ** 2));
+    const S = D.obce.filter((o) => o.p).map((o) => ({ n: o.n, ba: km(o.p, [48.1486, 17.1077]), bu: km(o.p, [47.4979, 19.0402]) })), bu = S.filter((o) => o.bu < o.ba).length, ba = S.length - bu;
+    const c = body('h-mesta-3'), m = (n) => S.find((o) => o.n === n), z = 'Vzdušná čiara do stredu miest<br>vlastný výpočet', MOD = '#4fdcff', ZLT = '#ffc04d', stl = (x, k, t, f) => `<div style="left:${x}px;top:965px;width:450px"><b style="position:static;font:700 128px/1 JB;letter-spacing:-.06em;color:${f}">${k.replace(/\s/g, '<span style="position:static;display:inline-block;width:.16em"></span>')}</b><div style="position:static;font-size:36px;font-weight:700;margin-top:6px">${t}</div></div>`;
+    const popis = ([n, k, dx, dy]) => { const o = m(n), b = o.bu < o.ba; return [`${n} <b>${Math.round(Math.min(o.bu, o.ba))} km</b>`, c[k], dx, dy, 32, b ? ZLT : MOD]; };
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('h-mesta-1'), hore: 285, nadpis: 'Čo máš bližšie?', velkost: 92, zdroj: 'Meriame vzdušnou čiarou' },
+        { typ: 'g', obr: obr('h-mesta-2'), hore: 285, nadpis: 'Dve tretiny obcí sú<br>bližšie k Budapešti', html: stl(72, cis(ba), 'obcí je bližšie<br>k Bratislave', MOD) + stl(540, cis(bu), 'obcí je bližšie<br>k Budapešti', ZLT), zdroj: z },
+        { typ: 'g', obr: obr('h-mesta-3'), hore: 285, nadpis: 'Na ktorej strane<br>je tvoja obec?', ...popisy([['Žilina', 'zilina', 75, -140], ['Trenčín', 'trencin', -68, -128], ['Nitra', 'nitra', -60, 290], ['Banská Bystrica', 'bystrica', 323, 308], ['Poprad', 'poprad', 100, -155], ['Košice', 'kosice', 72, 197]].map(popis)), legendaTop: 1100, legenda: [['bližšie k Bratislave', MOD], ['bližšie k Budapešti', ZLT]], zdroj: z },
+      ],
+      kontrola: S.length === 2887 && bu === 1924 && ba === 963,
+      text: `Dve tretiny slovenských obcí majú vzdušnou čiarou bližšie do Budapešti ako do Bratislavy.\n\n• bližšie do Budapešti: ${cis(bu)} obcí\n• bližšie do Bratislavy: ${cis(ba)} obcí\n\nPár príkladov:\n${['Banská Bystrica', 'Poprad', 'Košice', 'Nitra', 'Žilina', 'Trenčín'].map((n) => { const o = m(n); return `• ${n}: Budapešť ${Math.round(o.bu)} km, Bratislava ${Math.round(o.ba)} km`; }).join('\n')}\n\nPo ceste to môže vyjsť inak, meriame vzdušnú čiaru do stredu oboch miest.\n\nNa ktorej strane je tvoja obec?\n\nZdroj: polohy ${cis(S.length)} obcí, vlastný výpočet`,
+      tagy: `${TAGY} #bratislava #budapest`,
+      popisy: ['Rázcestník s tabuľami Bratislava a Budapešť, pri ňom maskot a dvaja ľudia. Otázka: Čo máš bližšie?', `Nočná 3D mapa Slovenska, každá obec je svetielko. Bližšie k Budapešti je ${cis(bu)} obcí, k Bratislave ${cis(ba)}.`, `Mapa s hranicou, kde sú obe mestá rovnako ďaleko. Do bližšieho hlavného mesta: ${['Nitra', 'Trenčín', 'Žilina', 'Banská Bystrica', 'Poprad', 'Košice'].map((n) => `${n} ${Math.round(Math.min(m(n).ba, m(n).bu))} km`).join(', ')}.`],
+    };
+  },
   // Séria pre starostov a zastupiteľstvá (vykanie, posledná snímka ponúka podklady). Neutrálne: pásma podľa veľkosti, žiadna obec sa nemenuje ako horšia.
   'samosprava-uver': (D) => {
     const S = D.samosprava.uver, b = body('s-uver-2'), z = `Zdroj: Register účtovných závierok, ${S.rok}`;

@@ -5,7 +5,10 @@ Krátke zvislé videá (1080 × 1920, 30 fps, 18 až 30 s) s postavičkou a muž
 | Súbor | Čo je v ňom |
 | --- | --- |
 | `stavebnica.js` | postavy, veci, prostredie, texty v obraze, strih (`film`) |
+| `svet-mapa.js`, `mapa-europa.json` | 3D mapa strednej Európy, pamiatky, lietadielko, letové čiary (hranice Natural Earth, voľné dielo) |
 | `svet-doplatky.js`, `svet-fakticka.js`, `svet-mesto.js` | veci a postavičky jedného webu |
+| `svet-svetielka.js`, `mapa/`, `mapa-data.py` | nočná 3D mapa Slovenska, kde je každá obec svetielko, s lúčmi do Bratislavy a Budapešti (hranice štátov Natural Earth, terén AWS Terrain Tiles) |
+| `pozadia.mjs` | pozadia obrázkov príspevku z tej istej scény (`window.obrazky` v príbehu) |
 | `pribehy/<id>.json` | web, téma, vety, text príspevku a značky |
 | `pribehy/<id>.js` | zábery |
 | `vyrob.py`, `snimky.mjs` | hlas, vykreslenie a zloženie videa |
