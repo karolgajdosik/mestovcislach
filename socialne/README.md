@@ -91,6 +91,16 @@ Keď Meta pozvánku odmietne, príspevok na Instagrame nevyjde a beh skončí ch
 Do poľa `schvalene` patrí deň súhlasu. Súbor je verejný: žiadne mená ľudí, znenia správ ani rozpracované rokovania.
 **Zmena dohody:** len keď s ňou súhlasil partner aj majiteľ. Keď test neprejde, vráť zmenu, neprepisuj dohodu. Keď sa termín nedodrží, hneď to povedz majiteľovi, aby sa ozval partnerovi skôr, než si to všimne.
 
+## Mesto dňa (séria na Instagrame)
+
+Priečinok `mesto-dna/`, workflow `mesto-dna.yml`, každý deň o 12:23 najviac jeden kus, len Mesto v číslach a len Instagram. Kus má jeden obrázok, označí mesto priamo na ňom (`znacka` je poloha 0 až 1),
+spomenie jeho profil v texte a pozve ho za spoluautora. Mesto o ňom vopred nevie, preto sa nezapisuje do `dohody.json` a text nesmie tvrdiť, že ide o spoluprácu. Všetko ostatné so spoluautorom dohodu potrebuje ďalej.
+
+- Len mestá, ktorých profil je potvrdený na ich úradnom webe, a nie tie, s ktorými sa rokuje alebo ktoré odmietli. Každú várku najprv schváli majiteľ (`schvalene: true`).
+- Keď Meta odmietne len označenie na obrázku ako neplatný údaj, kus vyjde bez neho. Pri každej inej chybe ostane `"prebieha"` a **celá séria stojí**, kým to niekto neskontroluje. Obmedzenie od Mety sa neobchádza.
+- Vynechaný deň (beh po 14:45) sa nedoháňa dvoma kusmi, ďalší vyjde na druhý deň. Deň vydania je v poli `vyslo`.
+- `mesto-dna.yml` s režimom `kontrola` overí, či profily existujú, a vypíše stav pozvánok.
+
 ## Stav a kľúč
 
 Stav sietí je v poliach `fb` a `ig`: `null` = nezverejnené, `"prebieha"` = pokus sa začal, inak ID príspevku (pri príbehu zoznam ID).
