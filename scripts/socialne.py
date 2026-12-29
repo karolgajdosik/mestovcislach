@@ -376,17 +376,14 @@ def vyber_seriu(vsetky: list[dict], dnes: dt.date) -> dict | None:
     return min(cakaju, key=lambda p: (p["datum"], p["id"]), default=None)
 
 
-def over_profily(u: dict, kusy: list[dict]) -> bool:
-    """Vypíše, či profily čakajúcich kusov existujú. Meta takto vráti len profesionálne účty, súkromný alebo osobný vráti chybu. Len číta."""
-    ok = True
+def over_profily(u: dict, kusy: list[dict]) -> None:
+    """Vypíše, či profily čakajúcich kusov existujú. Meta takto vráti len profesionálne účty, preto osobný profil (kód 110) nie je chyba behu, len varovanie."""
     for ucet in sorted({m for p in kusy if not hotove(p) for m in p["spoluautori"]}):
         try:
             x = volaj("GET", u["ig"], u["token"], fields=f"business_discovery.username({ucet}){{username,name,followers_count,media_count}}")["business_discovery"]
             print(f"profil {ucet}: {x.get('name')}, sledovateľov {x.get('followers_count')}, príspevkov {x.get('media_count')}")
         except Chyba as e:
             print(f"::warning::profil {ucet} sa nedá overiť: {e}")
-            ok = False
-    return ok
 
 
 def bez_zvuku(w: Web, kusy: list[dict], dnes: dt.date) -> list[str]:
@@ -488,7 +485,8 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
         if w.seria:
             for p in (kusy := nacitaj(w)):
                 odkazy(u, p)
-            return over_profily(u, kusy)
+            over_profily(u, kusy)
+            return True
         if not w.reel:
             print(f"Stránka: {u['nazov']} | Instagram: {u['ig_meno'] or 'NEPREPOJENÝ'}")
             for siet in ("fb", "ig"):  # odkaz na web v profile
