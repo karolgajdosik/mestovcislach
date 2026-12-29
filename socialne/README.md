@@ -52,6 +52,7 @@ Video v inom pomere než 9 : 16 potrebuje pre Facebook aj `video-fb.mp4` (1080 �
 
 Videá Mesta v číslach vie na kanál „Mesto v číslach“ nahrať `scripts/youtube.py` (workflow `youtube.yml`): každý deň jedno, hneď po videu na Facebooku a Instagrame (od 15:23). Ručne `kontrola`, `video` s id alebo `dalsie`; čo vyjde v najbližších dňoch, vypíše `python scripts/youtube.py plan`.
 Keď v ten deň nie je žiadne video zo sietí, ide video zo zásoby `youtube/<téma>/` (len pre YouTube, podľa poľa `poradie`, inak rovnaké súbory). Má tam byť aspoň desať nezverejnených.
+Pole `miesta` ({"Nitra": "/nitra"}) pridá mestá do značiek na YouTube a po zverejnení odkaz na video na ich stránky.
 Berie len schválené videá; `dalsie` vyberie najstaršie, ktoré už vyšlo na Facebooku aj Instagrame. Spoločné videá (`spoluautori`) nejdú, partner ich schválil len pre Instagram.
 Názov je prvá veta textu, iný sa dá zadať poľom `yt_nazov` (najviac 100 znakov). Stav je v poli `yt` rovnako ako `fb` a `ig`; keď YouTube nahratie odmietne hneď na začiatku, vráti sa `null`.
 Kreslené príbehy (po, st a pi o 15:23 na každom webe) sa vyrábajú v `kreslene/`, postup je v `kreslene/README.md`.

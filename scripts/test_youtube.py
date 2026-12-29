@@ -1,5 +1,6 @@
 """Testy zverejňovania na YouTube (bez siete): python scripts/test_youtube.py"""
 import datetime as dt
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -21,6 +22,16 @@ class Vyber(unittest.TestCase):
 
     def test_kreslene_ma_prednost(self):
         self.assertEqual(y.vyber([p("b", datum="2027-01-02"), p("c", kreslene=True)])["id"], "c")
+
+    def test_miesta_su_v_znackach_a_maju_stranku(self):
+        q = y.udaje(p(tagy="#slovensko #nitra", miesta={"Nitra": "/nitra", "Nové Zámky": "/x"}))["snippet"]
+        self.assertEqual(q["tags"], ["slovensko", "nitra", "novezamky", "Nitra", "Nové Zámky"])
+        self.assertTrue(q["description"].endswith("#slovensko #nitra #novezamky"))
+        obce = {o["url"].rstrip("/") for o in json.loads((s.KOREN / "data/obce/zoznam.json").read_text(encoding="utf-8"))["obce"]}
+        mesta = {f"/{m['slug']}" for m in json.loads((s.KOREN / "src/mesta.json").read_text(encoding="utf-8")) if m.get("aktivne")}
+        for q in y.nacitaj():
+            for cesta in (q.get("miesta") or {}).values():
+                self.assertTrue(cesta in obce | mesta or cesta.startswith("/bratislava/mestske-casti/"), f"{q['id']}: {cesta}")
 
     def test_zasoba_az_nakoniec_a_podla_poradia(self):
         z = [{"id": i, "schvalene": True, "poradie": n, "zasoba": True, "text": "T", "tagy": ""} for i, n in (("z2", 2), ("z1", 1))]
