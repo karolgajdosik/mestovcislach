@@ -19,6 +19,7 @@ from urllib.parse import urlsplit
 
 import requests
 
+import navstevy_webov
 import socialne as s
 import socialne_neverejne as neverejne
 
@@ -267,7 +268,7 @@ def main() -> int:
         obrazky(w, Path(sys.argv[2]).parent)
     Path(sys.argv[2]).write_text(json.dumps({"vygenerovane": teraz, "weby": weby, "historia": dopln_historiu(stare.get("historia") or {}, weby, teraz)},
                                             ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    neverejne.uloz({"vygenerovane": teraz, "weby": tajne, "odbery": neverejne.odbery()}, Path(sys.argv[2]).with_name("neverejne.cms"))
+    neverejne.uloz({"vygenerovane": teraz, "weby": tajne, "odbery": neverejne.odbery(), "navstevy": navstevy_webov.precitaj(dt.datetime.now(dt.timezone.utc))}, Path(sys.argv[2]).with_name("neverejne.cms"))
     for w in weby:
         for c in tajne.get(w["id"], {}).get("chyby", []):
             print(f"::warning::{w['nazov']}, neverejné: {c}")
