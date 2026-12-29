@@ -46,7 +46,7 @@ class SkutocnyPlan(unittest.TestCase):
             for i in range(-24 * 60, 120):
                 v = c.plan(t + i * MIN)
                 rad = v["den"] >= d["datum"] and v["hned"] in (("zverejni", "reels") if w.reel else ("zverejni", "prispevky"))
-                self.assertEqual(rad, i >= 0, f"{x}: robot by ho pustil o {(t + i * MIN).astimezone(dohody.PASMO):%d. %m. %H:%M}, dohodnuté je {d['datum']} {d['cas']}; {POZOR}")
+                self.assertEqual(rad, i >= 0, f"{x}: robot by ho {'pustil' if rad else 'nepustil'} o {(t + i * MIN).astimezone(dohody.PASMO):%d. %m. %H:%M}, dohodnuté je {d['datum']} {d['cas']}; {POZOR}")
 
     def test_v_dohodnuty_den_nema_web_iny_kus(self):
         for x, d, w, p in cakajuce():
