@@ -35,6 +35,10 @@ export async function nacitaj(koren) {
   const odb = (re) => lekari.lekari.filter((l) => re.test(lekari.odbory[l[4]])), LUDI = (n) => obce.filter((o) => o.kraj === n).reduce((s, o) => s + o.obyv, 0);
   const vKrajoch = (l) => Object.entries(KRAJ).map(([k, n]) => ({ n: n.replace(' kraj', ''), p: l.filter((x) => x.includes(k)).length, na10: (10000 * l.filter((x) => x.includes(k)).length) / LUDI(n) })).sort((a, b) => b.na10 - a.na10);
   const dosp = odb(/všeobecné lekárstvo/i), dorast = odb(/všeobecná starostlivosť o deti a dorast/i), zub = odb(/zubné lekárstvo/i), kat = (k) => json('data/nemocnice.json').siet.nemocnice.filter((x) => x.kat === k).length;
+  // Gastroenterológia pre dospelých (bez jednodňovej starostlivosti a pracovísk pre deti) a mestá so zubnou pohotovosťou; poloha mesta, nie adresy, lebo adresy bývajú zle zamerané
+  const mestoZ = (a) => a.replace(/^.*\d{5} /, '').replace(/^(Bratislava|Košice)-.*$/, '$1').trim();
+  const gas = odb(/gastroenterol/i).filter((l) => !/pediatr/i.test(lekari.odbory[l[4]] + l[2]) && /ambulanc/i.test(l[2].split(',')[0])), zubPoh = lekari.pohotovosti.filter((x) => /zubno/.test(x[5]) && !/do 31\.10\.2017/.test(x[5]));
+  const zubyMesta = [...new Set(zubPoh.map((x) => mestoZ(x[3])))].sort((a, b) => a.localeCompare(b, 'sk')).map((n) => { const o = obce.filter((q) => q.n === n && q.p).sort((q, w) => w.obyv - q.obyv)[0]; if (!o) throw new Error(`Zubná pohotovosť v neznámej obci: ${n}`); return [n, o.p, o.kraj]; });
   const nove = json('data/nove_ambulancie.json'), odbory = {};
   for (const x of nove.zaznamy) odbory[x[1]] = (odbory[x[1]] ?? 0) + 1;
   // Otváracie hodiny verejných lekární: len začiatok poľa, za ním býva text o pohotovosti s inými časmi. Pomôcky na poukaz a oznámenia ŠÚKL o sťahovaní liekov.
@@ -56,6 +60,7 @@ export async function nacitaj(koren) {
     skupin: rozdiely.length, rozdielAspon: (eur) => rozdiely.filter((r) => r >= eur - 1e-9).length, kosik,
     kupele: { den: den(kup.datum), zariadeni: kup.kupele.length, miesta: [...new Set(kup.kupele.map((x) => x.m))].sort((a, b) => a.localeCompare(b, 'sk')) },
     ambulancie: { den: den(lekari.datum), dospeli: dosp.length, deti: dorast.length, body: dosp.filter((l) => l[0]).map((l) => [l[0], l[1]]), kraje: vKrajoch(dosp) }, zubov: zub.length, zubariKraje: vKrajoch(zub), zubari: vKrajoch(zub).map((x) => [x.n, x.na10]),
+    gastro: { pocet: gas.length, miest: new Set(gas.map((l) => mestoZ(l[3]))).size, body: gas.filter((l) => l[0]).map((l) => [l[0], l[1]]), kraje: vKrajoch(gas) }, zubyMesta,
     siet: [['I', kat('I')], ['II-V', kat('II-V')], ['S', kat('S')], ['P', kat('P')]],
     vydaj: { den: den(akt.iso), spolu: akt.kody.length, volne: akt.kody.filter((k) => spVydaj[k] === 'F').length }, vypadky: { den: den(vyp.datum), spolu: vypadli.length, sNahradou: vypadli.filter(Boolean).length },
     limitDochodok: mzda * 0.6, limitPrijem: mzda * 1.8,
