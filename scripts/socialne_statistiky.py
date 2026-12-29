@@ -23,6 +23,7 @@ import navstevy_webov
 import socialne as s
 import socialne_neverejne as neverejne
 import youtube
+from socialne_cas import MESTO_DNA
 
 REAKCIE = ("LIKE", "LOVE", "CARE", "HAHA", "WOW", "SAD", "ANGRY")
 MAX_BODOV = 500  # zmien na príspevok
@@ -124,7 +125,7 @@ def spoj(nase: list[dict], fb: list[dict], ig: list[dict], cesta: str, reels: li
     von = []
     for p, video in [(p, False) for p in nase] + [(p, True) for p in reels]:
         q = {"id": f"reel-{p['id']}" if video else p["id"], "druh": "reel" if video else "prispevok", "text": p["text"], "datum": p["datum"], "schvalene": p["schvalene"] is True,
-             "obrazky": [f"{cesta_reels}/{p['id']}/obal.jpg"] if video else [f"{cesta}/{p['id']}/{i + 1}.jpg" for i in range(len(p["popisy"]))]}
+             "obrazky": [f"{cesta_reels}/{p['id']}/obal.jpg"] if video else [f"{p.get('cesta', cesta)}/{p['id']}/{i + 1}.jpg" for i in range(len(p["popisy"]))]}
         if video:
             q["video"] = f"{cesta_reels}/{p['id']}/video.mp4"
         for k in siete:
@@ -197,7 +198,8 @@ def web(w: s.Web, token: str, stranka: str, predosle: dict | None = None, tajne:
     out = {"id": w.id, "nazov": w.nazov, "fb": None, "ig": None, "prispevky": [], "pribehy": [], "chyby": chyby}
     pribeh, reel = (next(x for x in zoznam if x.id == w.id) for zoznam in (s.PRIBEHY, s.REELS))
     cesty = [x.priecinok.relative_to(s.KOREN).as_posix() for x in (w, reel)]
-    nase, reels, stare_pribehy = s.nacitaj(w), s.nacitaj(reel), (predosle or {}).get("pribehy", [])
+    seria = [{**p, "cesta": s.MESTO_DNA.priecinok.relative_to(s.KOREN).as_posix(), "cas": MESTO_DNA.strftime("%H:%M")} for p in s.nacitaj(s.MESTO_DNA)] if w.id == s.MESTO_DNA.id else []
+    nase, reels, stare_pribehy = s.nacitaj(w) + seria, s.nacitaj(reel), (predosle or {}).get("pribehy", [])
     u = skus(chyby, "Prístup", lambda: s.ucty(token, w, stranka))
     fb, ig, vonku = [], [], None
     if u:
@@ -215,6 +217,8 @@ def web(w: s.Web, token: str, stranka: str, predosle: dict | None = None, tajne:
             q["anketa"] = a
         if p.get("spoluautori"):
             q["spoluautori"] = p["spoluautori"]
+        if p.get("cas"):  # iný plánovaný čas než bežné príspevky
+            q["cas"] = p["cas"]
     out["pribehy"] = pribehy(pribeh, vonku, stare_pribehy)
     if u and tajne is not None:
         tajne[w.id] = neverejne.web(u, out, reels, vonku or {}, s.nacitaj(pribeh), dt.datetime.now(dt.timezone.utc))

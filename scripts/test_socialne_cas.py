@@ -39,6 +39,21 @@ class Cas(unittest.TestCase):
                 v = c.plan(polnoc + dt.timedelta(minutes=m))
                 self.assertEqual((v["hned"], v["potom"], v["den"][-2:]), ma, (mesiac, m))
 
+    def test_mesto_dna(self):
+        kus = {"schvalene": True, "datum": "2026-12-27", "ig": None}
+
+        def plan_serie(m, kusy):
+            v = c.plan_serie(dt.datetime(2026, 12, 27, m // 60, m % 60, tzinfo=dt.timezone.utc), kusy)
+            return v["hned"], v["potom"]
+        od, do = 11 * 60 + 23, 13 * 60 + 45  # 12:23 a 14:45 slovenského času
+        for m in range(0, 23 * 60):
+            ma = ("", "") if m < od - 345 or m >= do else ("", "mesto-dna") if m < od else ("mesto-dna", "")
+            self.assertEqual(plan_serie(m, [kus]), ma, m)
+        for zle in ({"schvalene": False}, {"datum": "2026-12-28"}, {"ig": "1"}, {"vyslo": "2026-12-27"}):
+            self.assertEqual(plan_serie(od, [{**kus, **zle}]), ("", ""), zle)
+        for meskanie in range(0, 7 * 60 + 1, 5):  # časy z mesto-dna.yml
+            self.assertTrue(any(plan_serie(b + meskanie, [kus]) != ("", "") for b in (227, 347, 467, 587, 683)), meskanie)
+
     def test_cakaj(self):
         hodiny = [1000.0]
         with mock.patch.object(c.time, "time", lambda: hodiny[0]), mock.patch.object(c.time, "sleep", lambda s: hodiny.__setitem__(0, hodiny[0] + s)):

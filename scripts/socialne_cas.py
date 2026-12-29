@@ -4,18 +4,23 @@ GitHub spúšťa plánované behy aj o 7 hodín neskôr, preto sa robot spúšť
 Deň aj hodina sú vždy v slovenskom čase, rovnako ako v scripts/socialne.py.
 
 python scripts/socialne_cas.py plan         – vypíše, čo zverejniť hneď (čas už prešiel), čo potom, na kedy čakať a pre ktorý deň
+python scripts/socialne_cas.py mesto-dna    – to isté pre sériu Mesto dňa (workflow mesto-dna.yml)
 python scripts/socialne_cas.py cakaj <čas>  – počká do času v sekundách od roku 1970
 """
 from __future__ import annotations
 
 import datetime as dt
+import json
 import sys
 import time
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 # Rovnaké časy ukazuje kalendár v Riadiacom centre.
 PASMO = ZoneInfo("Europe/Bratislava")
 PRISPEVKY, REELS = dt.time(9, 23), dt.time(15, 23)
+MESTO_DNA, MESTO_DNA_DO = dt.time(12, 23), dt.time(14, 45)  # neskôr by sa kus miešal s videami o 15:23, vyjde až na druhý deň
+SERIA = Path(__file__).resolve().parent.parent / "socialne" / "mesto-dna"
 MAX_CAKANIE = dt.timedelta(minutes=345)  # úloha na GitHube smie trvať najviac 6 hodín
 
 
@@ -32,6 +37,17 @@ def plan(teraz: dt.datetime) -> dict[str, str]:
     return {"hned": hned, "potom": potom, "kedy": str(int(kedy.timestamp())), "den": den}
 
 
+def plan_serie(teraz: dt.datetime, kusy: list[dict]) -> dict[str, str]:
+    """Ako plan, ale pre sériu Mesto dňa. Keď dnes nie je čo zverejniť, beh hneď skončí."""
+    den = teraz.astimezone(PASMO).date()
+    od, do = (dt.datetime.combine(den, t, PASMO).astimezone(dt.timezone.utc) for t in (MESTO_DNA, MESTO_DNA_DO))
+    v = {"hned": "", "potom": "", "kedy": "", "den": den.isoformat()}
+    caka = any(p["schvalene"] is True and p["datum"] and p["datum"] <= v["den"] and not p["ig"] for p in kusy) and all(p.get("vyslo") != v["den"] for p in kusy)
+    if not caka or teraz >= do or od - teraz > MAX_CAKANIE:
+        return v
+    return {**v, "hned": "mesto-dna"} if teraz >= od else {**v, "potom": "mesto-dna", "kedy": str(int(od.timestamp()))}
+
+
 def cakaj(kedy: float) -> None:
     while (zostava := kedy - time.time()) > 0:
         time.sleep(min(zostava, 60))
@@ -41,4 +57,6 @@ if __name__ == "__main__":
     if sys.argv[1] == "cakaj":
         cakaj(min(float(sys.argv[2]), time.time() + MAX_CAKANIE.total_seconds()))
     else:
-        print(*(f"{k}={v}" for k, v in plan(dt.datetime.now(dt.timezone.utc)).items()), sep="\n")
+        teraz = dt.datetime.now(dt.timezone.utc)
+        v = plan_serie(teraz, [json.loads(f.read_text(encoding="utf-8")) for f in SERIA.glob("*/prispevok.json")]) if sys.argv[1] == "mesto-dna" else plan(teraz)
+        print(*(f"{k}={x}" for k, x in v.items()), sep="\n")
