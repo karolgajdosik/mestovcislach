@@ -237,6 +237,24 @@ class Reels(unittest.TestCase):
     def test_instagram(self):
         self.assertEqual(self.posli(s.reel_na_instagram, {}), ("k", ["2/media", "2/media_publish"], 1))
 
+    def test_nahratie_na_instagram_sa_opakuje(self):
+        vol = lambda m, c, t, **d: volania.append(c) or {"id": "k", "uri": "x", "status_code": "FINISHED"}  # noqa: E731
+        for chyb, vyjde in ((2, True), (3, False)):
+            volania, x = [], {**self.Q, "fb": "f", "ig": None}
+            with mock.patch.object(s, "volaj", vol), mock.patch.object(s, "nahraj", side_effect=[s.Chyba("400")] * chyb + [None]), mock.patch.object(s.time, "sleep"):
+                chyby = s.zverejni(U, x, Path("v.mp4"), lambda *a: None, {"ig": s.reel_na_instagram})
+            self.assertEqual((x["ig"], len(chyby), volania.count("2/media_publish")), ("k", 0, 1) if vyjde else (None, 1, 0))
+
+    def test_neiste_zverejnenie_sa_neopakuje(self):
+        def vol(m, c, t, **d):
+            if c.endswith("media_publish"):
+                raise s.Chyba("výpadok")
+            return {"id": "k", "uri": "x", "status_code": "FINISHED"}
+        x = {**self.Q, "fb": "f", "ig": None}
+        with mock.patch.object(s, "volaj", vol), mock.patch.object(s, "nahraj") as n:
+            s.zverejni(U, x, Path("v.mp4"), lambda *a: None, {"ig": s.reel_na_instagram})
+        self.assertEqual((x["ig"], n.call_count), (s.PREBIEHA, 1))
+
     def test_spoluautor_a_presny_text(self):
         q = {**self.Q, "spoluautori": ["profil"], "presny_text": True}
         for x, pozvani in ((q, '["profil"]'), (self.Q, None)):

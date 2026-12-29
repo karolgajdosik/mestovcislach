@@ -25,6 +25,7 @@ import dohody
 API = "https://graph.facebook.com/v27.0"
 KOREN = Path(__file__).resolve().parent.parent
 PREBIEHA = "prebieha"
+POKUSY_VIDEA = 3
 MAX_ONESKORENIE = 14  # dní; starší nezverejnený príspevok sa už sám nepošle, dáta by mohli byť neaktuálne
 
 
@@ -75,6 +76,10 @@ class Odmietnute(Chyba):
     """Meta požiadavku prijala a odmietla, takže určite nič nevzniklo (na rozdiel od výpadku spojenia)."""
 
 
+class Nezverejnene(Chyba):
+    """Zlyhala príprava pred zverejnením, takže určite nič nevyšlo a ďalší beh to smie skúsiť znova."""
+
+
 def volaj(metoda: str, cesta: str, token: str, **data) -> dict:
     """Volanie Graph API. Token ide v hlavičke, aby sa nedostal do adries ani do logov."""
     kam = "params" if metoda == "GET" else "data"
@@ -116,7 +121,7 @@ def nahraj(adresa: str, token: str, video: Path) -> None:
     except (requests.RequestException, ValueError) as e:
         raise Chyba(f"nahratie videa: {type(e).__name__}") from None
     if not ok:
-        raise Chyba(f"nahratie videa zlyhalo ({r.status_code})")
+        raise Chyba(f"nahratie videa zlyhalo ({r.status_code}): {r.text[:300].replace(token, '***')}")
 
 
 def bez_odkazov(text: str) -> str:
@@ -239,9 +244,17 @@ def reel_na_facebook(u: dict, p: dict, video: Path) -> str:
 
 def reel_na_instagram(u: dict, p: dict, video: Path) -> str:
     pozvani = {"collaborators": json.dumps(p["spoluautori"])} if p.get("spoluautori") else {}
-    k = volaj("POST", f"{u['ig']}/media", u["token"], media_type="REELS", upload_type="resumable", caption=text_instagram(u, p), share_to_feed="true", thumb_offset=str(p["nahlad_ms"]), **pozvani)
-    nahraj(k["uri"], u["token"], video)
-    pockaj(u, k["id"], 40)
+    for pokus in range(1, POKUSY_VIDEA + 1):  # Meta občas nahratie odmietne; bez media_publish nič nevyjde, nový pokus je bezpečný
+        try:
+            k = volaj("POST", f"{u['ig']}/media", u["token"], media_type="REELS", upload_type="resumable", caption=text_instagram(u, p), share_to_feed="true", thumb_offset=str(p["nahlad_ms"]), **pozvani)
+            nahraj(k["uri"], u["token"], video)
+            pockaj(u, k["id"], 40)
+            break
+        except Chyba as e:
+            if pokus == POKUSY_VIDEA:
+                raise Nezverejnene(str(e)) from None
+            print(f"::warning::{p['id']}: ig pokus {pokus}: {e}")
+            time.sleep(60 * pokus)
     return volaj("POST", f"{u['ig']}/media_publish", u["token"], creation_id=k["id"])["id"]
 
 
@@ -372,6 +385,11 @@ def zverejni(u: dict, p: dict, obrazky: list[str] | Path, ulozit, siete: dict | 
         ulozit(p, f"{siet} prebieha")  # keď toto zlyhá, nič sa nezverejní
         try:
             p[siet] = fn(u, p, obrazky)
+        except Nezverejnene as e:
+            p[siet] = None
+            ulozit(p, f"{siet} nevyšlo, skúsi sa znova")
+            chyby.append(f"{siet}: {e}")
+            continue
         except Chyba as e:
             # Stav zostáva „prebieha“: po chybe siete nevieme, či Meta príspevok neprijala.
             chyby.append(f"{siet}: {e}")
