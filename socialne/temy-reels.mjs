@@ -526,4 +526,87 @@ export const REELS = {
       tagy: '#slovensko #parlament #narodnarada #hlasovanie',
     };
   },
+  // Náhrady opakovaných kusov v januári 2027 (scény n1.py), témy, ktoré v pláne ešte neboli
+  'mesto/tropicke-dni': (D) => {
+    const T = D.tropicke, b = body('n1-trop'), n = Math.round(T.nz), p = Math.round(T.pp);
+    return {
+      kontrola: n === 40 && p === 3 && Math.round(T.sr) === 19 && D.klimaObdobie === '2016–2025',
+      obraz: { typ: 'scena', scena: ['n1-trop-0', 'n1-trop'], posun: 14, nadpis: 'Koľko tropických dní máme?', velkostNadpisu: 70, body: [[`Nové Zámky <b style="font-size:58px">${n}</b>`, b.nzp[0], b.nzp[1] - 4, '#ffd84d'], [`Poprad <b style="font-size:58px">${p}</b>`, b.pp[0], b.pp[1] - 52, '#9fd8ff']], vy: 1385, veta: 'Jedna slnečnica je deň s 30 °C a viac.', zaver: 'Priemer Slovenska je 19 dní.', zdroj: 'Zdroj: Open-Meteo, model ERA5, 2016 až 2025' },
+      text: `Vonku je zima, tak si pripomeňme leto.\n\nTropický deň je taký, keď teplota vystúpi aspoň na 30 °C. Priemer za roky 2016 až 2025:\n• Nové Zámky: ${n} dní za rok\n• Slovensko: ${cis(T.sr)}\n• Poprad: ${p}\n\nRozdiel robí najmä nadmorská výška. Medzi mestami je to po ceste len pár hodín.\n\nKde by ti bolo v júli lepšie?\n\nZdroj: Open-Meteo, klimatický model ERA5 služby Copernicus, prepočet na nadmorskú výšku obce. Je to výpočet modelu, nie meranie na stanici.`,
+      tagy: '#slovensko #mestovcislach #pocasie #novezamky #poprad',
+    };
+  },
+  'mesto/male-a-velke': (D) => {
+    const b = body('n1-male'), o = (n) => D.obce.find((x) => x.n === n).obyv, P = ['Čausa', 'Chyndice', 'Borové', 'Čepčín', 'Slivník', 'Horeš'], M = (x) => ['Malá', 'Malé', 'Malý'].map((m) => D.obce.find((y) => y.n === `${m} ${x}`)).find(Boolean), V = (x) => ['Veľká', 'Veľké', 'Veľký'].map((m) => D.obce.find((y) => y.n === `${m} ${x}`)).find(Boolean);
+    const dvojice = [...new Set(D.obce.map((x) => x.n.match(/^Veľk[áéý] (.+)$/)?.[1]).filter(Boolean))].map((x) => [M(x), V(x)]).filter(([m, v]) => m && v), naopak = dvojice.filter(([m, v]) => m.obyv > v.obyv);
+    return {
+      kontrola: o('Malé Borové') === 112 && o('Veľké Borové') === 40 && naopak.length === 6 && dvojice.length === 38,
+      obraz: { typ: 'scena', scena: ['n1-male-0', 'n1-male'], posun: 10, nadpis: 'Je Malé Borové menšie než Veľké Borové?', velkostNadpisu: 80, body: [['Veľké Borové <b style="font-size:56px">40</b>', b.V[0], b.V[1] - 22, '#ffd84d'], ['Malé Borové <b style="font-size:56px">112</b>', b.M[0], b.M[1] - 34, '#7dffb4']], vy: 1385, veta: 'Jedna postavička je jeden obyvateľ.', zaver: `Malá obec je väčšia v ${naopak.length} z ${dvojice.length} dvojíc.`, zdroj: 'Zdroj: ŠÚ SR, 31. 12. 2025' },
+      text: `Názov niekedy klame. Malé Borové na Liptove má 112 obyvateľov, susedné Veľké Borové len 40.\n\nObcí a miest s menom Veľká a Malá je na Slovensku ${dvojice.length} dvojíc. V ${naopak.length} z nich je „malá“ väčšia:\n${P.map((x) => `• ${M(x).n} ${cis(M(x).obyv)}, ${V(x).n} ${cis(V(x).obyv)}`).join('\n')}\n\nPoznáš ďalšiu dvojicu Malá a Veľká vo svojom okolí?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025, vlastný výpočet`,
+      tagy: '#slovensko #mestovcislach #borove #liptov #obec',
+    };
+  },
+  'doplatky/bez-odporucania': () => ({
+    obraz: { typ: 'kviz3d', scena: ['n1-odp-0', 'n1-odp'], posun: -115, nadpis: 'Ku ktorému lekárovi netreba odporúčanie?', velkostNadpisu: 80, moznosti: ['Kardiológ', 'Kožný lekár', 'Ortopéd'], spravna: 1, vysvetlenie: 'Netreba ho ani k psychiatrovi a ku klinickému psychológovi.', zdroj: 'Zdroj: zákon č. 576/2004 Z. z., § 8' },
+    text: 'Ku ktorému špecialistovi sa objednáš aj bez odporúčania od všeobecného lekára?\n\nZo zákona ho netreba:\n• ku kožnému lekárovi,\n• k psychiatrovi, detskému psychiatrovi a ku klinickému psychológovi,\n• k očnému lekárovi, ak ide o predpis okuliarov.\n\nOdporúčanie netreba ani do 24 hodín od úrazu alebo náhlej zmeny zdravotného stavu. Rovnako vtedy, keď ťa špecialista s tou istou diagnózou liečil v posledných dvoch rokoch.\n\nVedel si to?\n\nZdroj: zákon č. 576/2004 Z. z., § 8 ods. 4 a 5',
+    tagy: '#slovensko #doplatkyliekov #zdravie #kviz #lekar',
+  }),
+  'doplatky/rodic-v-nemocnici': () => ({
+    obraz: { typ: 'scena', scena: ['n1-rod-0', 'n1-rod'], posun: 20, nadpis: 'Platí sa za rodiča pri dieťati v nemocnici?', velkostNadpisu: 78, vy: 1260, veta: 'Pri dieťati do 3 rokov rodič za svoj pobyt neplatí.', zaver: 'Pri onkologickej liečbe to platí do 18 rokov.', zdroj: 'Zdroj: zákon č. 577/2004 Z. z., § 38' },
+    text: 'Dieťa musí zostať v nemocnici a ty chceš byť pri ňom. Platí sa za to?\n\nZo zákona neplatí za pobyt:\n• rodič alebo iný zákonný zástupca pri dieťati do 3 rokov,\n• sprievodca dieťaťa do 18 rokov pri onkologickej liečbe,\n• mama, ktorá dojčí.\n\nV ostatných prípadoch si nemocnica môže za sprievodcu účtovať poplatok. Cenu si preto vopred over v jej cenníku.\n\nPošli to rodičom, ktorým sa to môže hodiť.\n\nZdroj: zákon č. 577/2004 Z. z., § 38 ods. 3 a 8',
+    tagy: '#slovensko #doplatkyliekov #zdravie #nemocnica #rodicia',
+  }),
+  'doplatky/zdravotna-dokumentacia': () => ({
+    obraz: { typ: 'scena', scena: ['n1-kar-0', 'n1-kar'], posun: 60, nadpis: 'Môžeš si prečítať svoju zdravotnú kartu?', velkostNadpisu: 80, vy: 1385, veta: 'Áno, a na mieste si urobiť aj kópiu.', zaver: 'Lekár ju uchováva najmenej dvadsať rokov.', zdroj: 'Zdroj: zákon č. 576/2004 Z. z., § 22 a § 25' },
+    text: 'Tvoja zdravotná dokumentácia nie je tajná. Máš právo do nej nahliadnuť a na mieste si z nej urobiť výpisky alebo kópiu.\n\nAko dlho sa uchováva?\n• u všeobecného lekára ešte 20 rokov po smrti pacienta,\n• u ostatných lekárov 20 rokov od posledného ošetrenia.\n\nVýnimka: v psychiatrii a klinickej psychológii môže lekár nahliadnutie odmietnuť, ak by pacientovi uškodilo.\n\nPozrel si si už niekedy svoju kartu?\n\nZdroj: zákon č. 576/2004 Z. z., § 22 a § 25',
+    tagy: '#slovensko #doplatkyliekov #zdravie #lekar #pacient',
+  }),
+  'doplatky/preukaz-na-lyzovacku': () => ({
+    obraz: { typ: 'scena', scena: ['n1-lyz-0', 'n1-lyz'], posun: 60, nadpis: 'Ideš lyžovať? Vezmi si európsky preukaz', velkostNadpisu: 80, vy: 1385, veta: 'Platí v celej Únii a je zadarmo.', zaver: 'Cestovné poistenie však nenahradí.', zdroj: 'Zdroj: Európska komisia' },
+    text: 'Balíš lyže? Pribaľ aj európsky preukaz poistenca.\n\nPlatí vo všetkých 27 krajinách Únie a tiež na Islande, v Lichtenštajnsku, Nórsku, vo Švajčiarsku a v Spojenom kráľovstve. Je zadarmo.\n\nS preukazom dostaneš potrebnú zdravotnú starostlivosť za rovnakých podmienok ako miestni. Keď si oni doplácajú, doplatíš si aj ty.\n\nČo nepokryje:\n• súkromných lekárov a kliniky,\n• prevoz domov.\n\nPreto sa k nemu oplatí aj cestovné poistenie.\n\nMáš svoj preukaz ešte platný?\n\nZdroj: Európska komisia, európsky preukaz zdravotného poistenia',
+    tagy: '#slovensko #doplatkyliekov #zdravie #lyzovanie #cestovanie',
+  }),
+  'doplatky/povinne-ockovanie': () => ({
+    obraz: { typ: 'scena', scena: ['n1-ock-0', 'n1-ock'], posun: 74, nadpis: 'Proti koľkým chorobám sa u nás povinne očkujú deti?', velkostNadpisu: 74, body: [['<b style="font-size:92px">10</b>', 540, 545, '#ffd84d']], vy: 1385, veta: 'Jeden vírus na obrázku je jedna choroba.', zaver: 'Očkovanie celé hradí poisťovňa.', zdroj: 'Zdroj: vyhláška č. 585/2008 Z. z., § 6' },
+    text: 'Deti sa na Slovensku povinne očkujú proti desiatim chorobám:\n\n1. záškrt\n2. tetanus\n3. čierny kašeľ\n4. detská obrna\n5. žltačka typu B\n6. hemofilové nákazy\n7. pneumokokové nákazy\n8. osýpky\n9. mumps\n10. ružienka\n\nPrvá dávka prichádza najskôr v desiatom týždni života. Vakcíny celé hradí zdravotná poisťovňa. Termíny povie pediater.\n\nPamätáš si, proti čomu očkovali teba?\n\nZdroj: vyhláška č. 585/2008 Z. z., § 6, zákon č. 577/2004 Z. z., § 3',
+    tagy: '#slovensko #doplatkyliekov #zdravie #ockovanie #deti',
+  }),
+  'fakticka/ustanovujuca-schodza': () => ({
+    obraz: { typ: 'kviz3d', scena: ['n1-ust-0', 'n1-ust'], posun: -60, nadpis: 'Do koľkých dní po voľbách sa zíde nový parlament?', velkostNadpisu: 78, moznosti: ['Do 10 dní', 'Do 30 dní', 'Do 60 dní'], spravna: 1, vysvetlenie: 'Dni sa rátajú od vyhlásenia výsledkov volieb.', zdroj: 'Zdroj: Ústava SR, čl. 82' },
+    text: 'Kedy sa po voľbách prvýkrát stretne nový parlament?\n\nDo 30 dní od vyhlásenia výsledkov. Prvú, ustanovujúcu schôdzu zvoláva prezident. Keby ju nezvolal, poslanci sa zídu sami na tridsiaty deň.\n\nTipli ste si správne?\n\nZdroj: Ústava SR, čl. 82 ods. 2',
+    tagy: '#slovensko #parlament #kviz #volby #ustava',
+  }),
+  'fakticka/prikazy-poslancovi': () => ({
+    obraz: { typ: 'scena', scena: ['n1-prik-0', 'n1-prik'], posun: 60, nadpis: 'Môže niekto poslancovi prikázať, ako hlasovať?', velkostNadpisu: 76, vy: 1385, veta: 'Nie. Príkazmi podľa ústavy viazaný nie je.', zaver: 'Rozhodovať majú podľa svedomia a presvedčenia.', zdroj: 'Zdroj: Ústava SR, čl. 73' },
+    text: 'Môže strana, klub alebo volič poslancovi prikázať, ako má hlasovať?\n\nPodľa ústavy nie. Poslanci sú zástupcovia občanov. Mandát vykonávajú osobne, podľa svojho svedomia a presvedčenia, a nie sú viazaní príkazmi.\n\nKluby sa na hlasovaní často dohodnú vopred. Konečné rozhodnutie je však na každom poslancovi.\n\nVedeli ste o tom?\n\nZdroj: Ústava SR, čl. 73 ods. 2',
+    tagy: '#slovensko #parlament #narodnarada #poslanci #ustava',
+  }),
+  'fakticka/kto-vedie-schodzu': () => ({
+    obraz: { typ: 'kviz3d', scena: ['n1-ved-0', 'n1-ved'], posun: -45, nadpis: 'Kto vedie schôdzu parlamentu?', velkostNadpisu: 88, moznosti: ['Prezident', 'Predseda parlamentu', 'Predseda vlády'], spravna: 1, vysvetlenie: 'Volia ho poslanci tajne, treba aspoň 76 hlasov.', zdroj: 'Zdroj: Ústava SR, čl. 89 a 90' },
+    text: 'Kto zvoláva a vedie schôdze Národnej rady?\n\nJej predseda. Poslanci ho volia tajným hlasovaním a potrebuje hlasy nadpolovičnej väčšiny všetkých poslancov, teda aspoň 76. Zastupujú ho podpredsedovia.\n\nPodpisuje aj zákony a vyhlasuje voľby.\n\nTipli ste si správne?\n\nZdroj: Ústava SR, čl. 89 a 90',
+    tagy: '#slovensko #parlament #kviz #narodnarada #ustava',
+  }),
+  'fakticka/nezlucitelne-funkcie': () => {
+    const b = body('n1-nez');
+    return {
+      obraz: { typ: 'scena', scena: ['n1-nez-0', 'n1-nez'], posun: 15, nadpis: 'Čím poslanec nesmie byť?', velkostNadpisu: 92, body: ['sudca', 'prokurátor', 'ombudsman', 'vojak', 'policajt', 'europoslanec'].map((x, i) => [x, [400, 672, 388, 690, 234, 846][i], b['d' + i][1] + 12, '#fff']), vy: 1385, veta: 'Týchto šesť funkcií ústava vylučuje.', zaver: 'Ministrom byť môže, mandát sa mu vtedy neuplatňuje.', zdroj: 'Zdroj: Ústava SR, čl. 77' },
+      text: 'Poslanec Národnej rady nemôže byť zároveň:\n\n• sudca,\n• prokurátor,\n• verejný ochranca práv (ombudsman),\n• príslušník ozbrojených síl, teda vojak,\n• príslušník ozbrojeného zboru, napríklad policajt,\n• poslanec Európskeho parlamentu.\n\nA minister? Keď sa poslanec stane členom vlády, mandát mu nezaniká, len sa neuplatňuje. Dovtedy ho zastupuje náhradník.\n\nKtorá funkcia vás prekvapila?\n\nZdroj: Ústava SR, čl. 77',
+      tagy: '#slovensko #parlament #narodnarada #poslanci #ustava',
+    };
+  },
+  'fakticka/milost': () => ({
+    obraz: { typ: 'kviz3d', scena: ['n1-mil-0', 'n1-mil'], posun: -190, nadpis: 'Kto môže odsúdenému odpustiť trest?', velkostNadpisu: 84, moznosti: ['Minister', 'Prezident', 'Parlament'], spravna: 1, vysvetlenie: 'Volá sa to milosť. Trest môže aj zmierniť.', zdroj: 'Zdroj: Ústava SR, čl. 102' },
+    text: 'Kto môže odpustiť trest, ktorý uložil súd?\n\nPrezident. Môže ho odpustiť alebo zmierniť, a to milosťou pre jedného človeka alebo amnestiou pre viacerých.\n\nPri amnestii je potrebný aj podpis predsedu vlády alebo ministra, ktorého poveril.\n\nTipli ste si správne?\n\nZdroj: Ústava SR, čl. 102 ods. 1 písm. j) a ods. 2',
+    tagy: '#slovensko #parlament #kviz #prezident #ustava',
+  }),
+  'fakticka/prestavka-parlamentu': () => ({
+    obraz: { typ: 'scena', scena: ['n1-prs-0', 'n1-prs'], posun: 90, nadpis: 'Ako dlho môže mať parlament prestávku?', velkostNadpisu: 82, vy: 1385, veta: 'Najviac 4 mesiace za rok.', zaver: 'Schôdzu si aj vtedy vyžiada vláda alebo 30 poslancov.', zdroj: 'Zdroj: Ústava SR, čl. 82' },
+    text: 'Národná rada zasadá stále. Svoje zasadanie však môže uznesením prerušiť, spolu najviac na štyri mesiace v roku.\n\nAj počas prestávky pracujú výbory, predseda a podpredsedovia. Keď o to požiada vláda alebo aspoň pätina poslancov, teda 30, predseda musí schôdzu zvolať.\n\nZdá sa vám to veľa alebo málo?\n\nZdroj: Ústava SR, čl. 82 ods. 1, 3 a 4',
+    tagy: '#slovensko #parlament #narodnarada #ustava',
+  }),
+  'fakticka/najvyssi-kontrolny-urad': () => ({
+    obraz: { typ: 'scena', scena: ['n1-nku-0', 'n1-nku'], posun: 60, nadpis: 'Kto kontroluje, ako štát míňa peniaze?', velkostNadpisu: 84, vy: 1385, veta: 'Najvyšší kontrolný úrad, nezávislý od vlády.', zaver: 'Jeho predsedu volia poslanci na sedem rokov.', zdroj: 'Zdroj: Ústava SR, čl. 60 až 62' },
+    text: 'Kto dohliada na to, ako štát hospodári?\n\nNajvyšší kontrolný úrad. Je to nezávislý orgán, ktorý kontroluje verejné peniaze a majetok, od ministerstiev až po obce a kraje.\n\nJeho predsedu volí Národná rada na sedem rokov, najviac dvakrát po sebe. Úrad jej aspoň raz za rok predkladá správy o svojich kontrolách.\n\nPočuli ste už o niektorej jeho kontrole?\n\nZdroj: Ústava SR, čl. 60 až 62',
+    tagy: '#slovensko #parlament #narodnarada #kontrola #rozpocet',
+  }),
 };
