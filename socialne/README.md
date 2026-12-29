@@ -32,6 +32,10 @@ Výroba: `node socialne/vyrob.mjs [doplatky|fakticka] pribehy [téma …]`. Schv
 v `pribeh.json`), tým istým workflowom, najviac jeden denne na web. Po 24 hodinách zmiznú. API Mety nevie pridať klikateľný odkaz,
 anketu ani inú nálepku, tie sa dajú pridať len ručne v aplikácii.
 
+Pozvánka na YouTube kanál (len Mesto, raz týždenne v nedeľu, len Instagram, pole `siete: ["ig"]`):
+`node socialne/youtube-pribeh.mjs <dátum> <stred> <vľavo> <vpravo>`. Vyberaj videá, ktoré už budú v ten deň na kanáli
+(`python scripts/youtube.py plan`), spoločné videá s partnermi nie. Do nedele s pozvánkou nedávaj iný príbeh.
+
 ## Videá (reels)
 
 Číslo musí byť správne v každom zábere, nikdy ho nedopočítavať od nuly: Facebook si náhľad vyberá sám a medzistav vyzerá ako hotové nesprávne číslo.
