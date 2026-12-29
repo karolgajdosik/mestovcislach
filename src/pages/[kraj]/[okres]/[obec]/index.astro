@@ -268,6 +268,9 @@ const TYP_ST: Record<string, string> = { traffic: 'dopravnej', background: 'poza
 const nehI = (okresyInfo() as any)?.nehody;
 const neh = nehI?.okresy?.[o.okres] as number[] | undefined;
 const commons = (x: { s: string }) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x.s.replace(/ /g, '_'))}`;
+// Košice-okolie nemajú na doplatkyliekov.sk vlastnú stránku, preto vedú na prehľad okresov
+const okresLekari = o.okres_slug === 'kosice-okolie' ? '' : `${o.okres_slug}/`;
+
 // ---- rozloženie stránky: účasť v okrese, „V skratke“, obsah sekcií ----
 const ucasti = okresObce.map((x) => x.volby2026?.ucast?.ucast_pct).filter((x): x is number => x != null).sort((a_, b_) => a_ - b_);
 const ucOkr = ucasti.length >= 3 ? ucasti[Math.floor(ucasti.length / 2)] : null;
@@ -550,6 +553,7 @@ const blok = (id: string) => obsah.find((x) => x.id === id);
           ? <li><b>Vlak:</b> {vl.length} staníc a zastávok, najviac <span translate="no">{vl[0][0]}</span> ({fmt(vl[0][1])} vlakov v pracovný deň){vl.slice(1, 3).map(([n, c]) => <>, <span translate="no">{n}</span> ({fmt(c)})</>)}</li>
           : vl.map(([n, c]) => <li><b>Vlak:</b> <span translate="no">{n}</span> · {fmt(c)} {c === 1 ? 'vlak' : c < 5 ? 'vlaky' : 'vlakov'} v pracovný deň</li>)) : vlI && <li>Železničná stanica ani zastávka v obci nie je.</li>}
       </ul>
+      <p class="pozn">Koľko lekárov v okolí chýba, ukazuje <a href={`https://doplatkyliekov.sk/dostupnost-lekarov/${okresLekari}`} rel="noopener">dostupnosť lekárov v okresoch na doplatkyliekov.sk</a>.</p>
       {os_ && os_.some((x) => x > 0) && (
         <p class="pozn">Podľa OpenStreetMap: {osI!.kategorie.map((k, i) => [k, os_[i]] as const).filter(([, n]) => n > 0).map(([k, n]) => `${fmt(n)} ${tvar(OSMT[k], n)}`).join(', ')}. <small>Mapu dopĺňajú dobrovoľníci – v niektorých obciach nemusí byť úplná.</small></p>
       )}
