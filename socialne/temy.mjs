@@ -499,4 +499,18 @@ export const TEMY = {
       popisy: ['Školská tabuľa s panelákmi, mostom a otázkou, či sa Petržalka vyľudňuje.', `Obyvatelia Petržalky: ${r.map((x) => `${x} ${cis(P[x])}`).join(', ')}.`, 'Výzva: napíš do komentára, čo by si chcel vedieť o svojom meste.'],
     };
   },
+  // Náhrada za bratislava-ci-budapest, scény n1.py. Termíny musia sedieť s data/prazdniny.json.
+  'jarne-prazdniny': () => {
+    const J = JSON.parse(fs.readFileSync(new URL('../data/prazdniny.json', import.meta.url), 'utf8')).roky.find((r) => r.skolsky_rok === '2026/2027').obdobia.filter((o) => o.nazov === 'Jarné prázdniny'), z = 'Zdroj: Ministerstvo školstva SR', b = body('n1-jar-2');
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('n1-jar-1'), nadpis: 'Kedy sú jarné prázdniny<br>v tvojom kraji?', velkost: 76, html: `<div class="tmd" style="height:420px;background:linear-gradient(#03050900,#030509e8 55%)"></div>` + veta('Kraje majú tri rôzne termíny.', 1090), zdroj: z },
+        { typ: 'g', obr: obr('n1-jar-2'), nadpis: 'Tri termíny,<br>tri skupiny krajov', velkost: 84, html: [['#4db4ff', '15. až 19. 2.', 'Banskobystrický, Žilinský, Trenčiansky'], ['#ffa24d', '22. až 26. 2.', 'Košický, Prešovský'], ['#b98cff', '1. až 5. 3.', 'Bratislavský, Trnavský, Nitriansky']].map(([f, d, k], i) => `<div style="left:72px;top:${905 + i * 105}px;width:940px;font-size:32px;line-height:1.15;font-weight:700"><span style="position:static;color:${f};font-size:46px">${d}</span><br>${k}</div>`).join(''), zdroj: z },
+      ],
+      kontrola: J.map((o) => `${o.od} ${o.do} ${o.kraje.map((k) => k.slice(0, 2)).sort().join()}`).join('|') === '2027-02-15 2027-02-19 Ba,Tr,Ži|2027-02-22 2027-02-26 Ko,Pr|2027-03-01 2027-03-05 Br,Ni,Tr',
+      text: `Plánuješ lyžovačku alebo dovolenku s deťmi? Jarné prázdniny 2027 majú kraje v troch termínoch:\n\n• 15. až 19. februára: Banskobystrický, Žilinský a Trenčiansky kraj\n• 22. až 26. februára: Košický a Prešovský kraj\n• 1. až 5. marca: Bratislavský, Trnavský a Nitriansky kraj\n\nV ktorom termíne máš prázdniny ty?\n\nZdroj: Ministerstvo školstva, výskumu, vývoja a mládeže SR, školský rok 2026/2027`,
+      tagy: `${TAGY} #jarneprazdniny #skola #rodicia`,
+      popisy: ['Deti na lyžiach a sánkach v zasneženej dedine, otázka, kedy sú jarné prázdniny v tvojom kraji.', 'Mapa krajov v troch farbách. 15. až 19. 2. Banskobystrický, Žilinský, Trenčiansky, 22. až 26. 2. Košický, Prešovský, 1. až 5. 3. Bratislavský, Trnavský, Nitriansky.'],
+    };
+  },
 };

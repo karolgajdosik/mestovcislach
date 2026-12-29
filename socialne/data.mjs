@@ -51,7 +51,7 @@ export function januar(koren, obce) {
   return {
     kralovske: obce.filter((o) => o.p && /^(Horná )?Kráľ/.test(o.n)).map((o) => [o.n, o.p]), mestaKody: [...mesta],
     skoly: { obci: zs.length, skol: spolu(0), ziakov: spolu(1), body: zs.filter((o) => o.p).map((o) => o.p) },
-    rozloha: ha.slice(0, 10), rozlohaMin: ha.at(-1), klimaObdobie: kl.obdobie, zrazkySR: kl.sr[1], zrazky: zr.map((o) => [...o.p, o.v]),
+    rozloha: ha.slice(0, 10), rozlohaMin: ha.at(-1), klimaObdobie: kl.obdobie, tropicke: { sr: kl.sr[4], ...Object.fromEntries([['nz', '503011'], ['pp', '523381']].map(([k, kod]) => [k, kl.obce[kod][4]])) }, zrazkySR: kl.sr[1], zrazky: zr.map((o) => [...o.p, o.v]),
     dazdMesta: [...m.slice(0, 4), m.at(-1)].map((o) => [o.n, o.v, o.p]), dazdMax: Math.max(...zr.map((o) => o.v)), snehMesta: [...m].sort((a, b) => b.sneh - a.sneh).slice(0, 4).map((o) => [o.n, o.sneh]), snehMin: [...m].sort((a, b) => a.sneh - b.sneh).slice(0, 3).map((o) => [o.n, o.sneh]),
     nizkeMesta: obce.filter((o) => mesta.has(o.kod) && o.vys).map((o) => [o.n, o.vys]).sort((a, b) => a[1] - b[1]),
   };

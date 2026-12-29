@@ -340,5 +340,71 @@
   "youtube/martin-narodeni": [
     [0.3, "V roku dvetisícšestnásť sa v Martine narodilo päťstopäťdesiattri detí.", "V roku 2016 sa v Martine narodilo 553 detí."],
     [6.0, "O deväť rokov neskôr len dvestošesťdesiatsedem.", "O 9 rokov neskôr len 267."]
+  ],
+  "reels/tropicke-dni": [
+    [0.3, "Koľko tropických dní mávame za rok?", "Koľko tropických dní mávame za rok?"],
+    [3.2, "Nové Zámky štyridsať, Poprad len tri.", "Nové Zámky 40, Poprad len 3."],
+    [8.5, "Slovensko má v priemere devätnásť.", "Slovensko má v priemere 19."]
+  ],
+  "reels/male-a-velke": [
+    [0.3, "Je Malé Borové menšie než Veľké Borové?", "Je Malé Borové menšie než Veľké Borové?"],
+    [3.6, "Nie. V Malom žije stodvanásť ľudí, vo Veľkom iba štyridsať.", "Nie. V Malom žije 112 ľudí, vo Veľkom iba 40."],
+    [8.7, "Takých dvojíc máme šesť.", "Takých dvojíc máme 6."]
+  ],
+  "reels-doplatky/bez-odporucania": [
+    [0.3, "Ku ktorému lekárovi netreba odporúčanie?", "Ku ktorému lekárovi netreba odporúčanie?"],
+    [6.7, "Ku kožnému. Objednáš sa k nemu priamo.", "Ku kožnému. Objednáš sa k nemu priamo."]
+  ],
+  "reels-doplatky/rodic-v-nemocnici": [
+    [0.3, "Platí sa za rodiča pri dieťati v nemocnici?", "Platí sa za rodiča pri dieťati v nemocnici?"],
+    [3.6, "Ak má dieťa menej ako tri roky, rodič za pobyt neplatí.", "Ak má dieťa menej ako 3 roky, rodič za pobyt neplatí."],
+    [8.5, "Inak si cenu over v nemocnici.", "Inak si cenu over v nemocnici."]
+  ],
+  "reels-doplatky/zdravotna-dokumentacia": [
+    [0.3, "Môžeš si prečítať svoju zdravotnú kartu?", "Môžeš si prečítať svoju zdravotnú kartu?"],
+    [3.6, "Áno. Na mieste si z nej urobíš aj kópiu.", "Áno. Na mieste si z nej urobíš aj kópiu."],
+    [8.5, "Lekár ju uchováva najmenej dvadsať rokov.", "Lekár ju uchováva najmenej 20 rokov."]
+  ],
+  "reels-doplatky/preukaz-na-lyzovacku": [
+    [0.3, "Ideš lyžovať do zahraničia? Vezmi si európsky preukaz poistenca.", "Ideš lyžovať do zahraničia? Vezmi si európsky preukaz poistenca."],
+    [4.4, "Platí v celej Únii a je zadarmo.", "Platí v celej Únii a je zadarmo."],
+    [8.5, "Cestovné poistenie však nenahradí.", "Cestovné poistenie však nenahradí."]
+  ],
+  "reels-doplatky/povinne-ockovanie": [
+    [0.3, "Proti koľkým chorobám sa u nás povinne očkujú deti?", "Proti koľkým chorobám sa u nás povinne očkujú deti?"],
+    [3.9, "Proti desiatim. Napríklad proti osýpkam a tetanu.", "Proti desiatim. Napríklad proti osýpkam a tetanu."],
+    [8.5, "Očkovanie celé hradí poisťovňa.", "Očkovanie celé hradí poisťovňa."]
+  ],
+  "reels-fakticka/ustanovujuca-schodza": [
+    [0.3, "Do koľkých dní po voľbách sa zíde nový parlament?", "Do koľkých dní po voľbách sa zíde nový parlament?"],
+    [6.7, "Do tridsiatich. Prvú schôdzu zvoláva prezident.", "Do 30. Prvú schôdzu zvoláva prezident."]
+  ],
+  "reels-fakticka/prikazy-poslancovi": [
+    [0.3, "Môže niekto poslancovi prikázať, ako hlasovať?", "Môže niekto poslancovi prikázať, ako hlasovať?"],
+    [3.6, "Nie. Poslanci podľa ústavy nie sú viazaní príkazmi.", "Nie. Poslanci podľa ústavy nie sú viazaní príkazmi."],
+    [8.5, "Rozhodovať majú podľa svedomia.", "Rozhodovať majú podľa svedomia."]
+  ],
+  "reels-fakticka/kto-vedie-schodzu": [
+    [0.3, "Kto vedie schôdzu parlamentu?", "Kto vedie schôdzu parlamentu?"],
+    [6.7, "Predseda parlamentu. Volia ho sami poslanci.", "Predseda parlamentu. Volia ho sami poslanci."]
+  ],
+  "reels-fakticka/nezlucitelne-funkcie": [
+    [0.3, "Čím poslanec nesmie byť?", "Čím poslanec nesmie byť?"],
+    [2.8, "Sudcom, prokurátorom, vojakom, policajtom, ombudsmanom, europoslancom.", "Sudcom, prokurátorom, vojakom, policajtom, ombudsmanom ani europoslancom."],
+    [8.7, "Ministrom byť môže.", "Ministrom byť môže."]
+  ],
+  "reels-fakticka/milost": [
+    [0.3, "Kto môže odsúdenému odpustiť trest?", "Kto môže odsúdenému odpustiť trest?"],
+    [6.7, "Prezident. Volá sa to milosť.", "Prezident. Volá sa to milosť."]
+  ],
+  "reels-fakticka/prestavka-parlamentu": [
+    [0.3, "Ako dlho môže mať parlament prestávku?", "Ako dlho môže mať parlament prestávku?"],
+    [3.6, "Najviac štyri mesiace za rok.", "Najviac 4 mesiace za rok."],
+    [8.5, "Vláda si však schôdzu môže vyžiadať.", "Vláda si však schôdzu môže vyžiadať."]
+  ],
+  "reels-fakticka/najvyssi-kontrolny-urad": [
+    [0.3, "Kto kontroluje, ako štát míňa peniaze?", "Kto kontroluje, ako štát míňa peniaze?"],
+    [3.6, "Najvyšší kontrolný úrad. Je nezávislý od vlády.", "Najvyšší kontrolný úrad. Je nezávislý od vlády."],
+    [8.5, "Jeho predsedu volia poslanci na sedem rokov.", "Jeho predsedu volia poslanci na 7 rokov."]
   ]
 }
