@@ -30,6 +30,15 @@ class Vyber(unittest.TestCase):
             s.vyber([p(fb=s.PREBIEHA), p("b")], DNES)
 
 
+class DenPlanu(unittest.TestCase):
+    def test_beh_cez_polnoc_ostane_pri_svojom_dni(self):
+        dnes = s.dt.datetime.now(s.ZoneInfo("Europe/Bratislava")).date()
+        vcera, zajtra = dnes - dt.timedelta(1), dnes + dt.timedelta(1)
+        for den, ma in {"": dnes, str(dnes): dnes, str(vcera): vcera, str(zajtra): dnes}.items():
+            with mock.patch.dict(s.os.environ, {"DEN": den}):
+                self.assertEqual(s.den_planu(), ma, den)
+
+
 class Zverejnenie(unittest.TestCase):
     def test_stav_sa_ulozi_pred_zverejnenim(self):
         kroky, x = [], p()
