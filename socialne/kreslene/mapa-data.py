@@ -1,4 +1,4 @@
-"""Podklad 3D mapy pre svet-mapa.js: python3 mapa-data.py <okr.js s hranicami okresov> <countries-10m.json z npm world-atlas>
+"""Podklad 3D mapy pre svet-svetielka.js: python3 mapa-data.py <okr.js s hranicami okresov> <countries-10m.json z npm world-atlas>
 
 Uloží mapa/teren.png (výšky, AWS elevation-tiles-prod) a mapa/mapa.json (hranice, obce a ktoré hlavné mesto majú vzdušnou čiarou bližšie).
 Vzdialenosti sú po guli s polomerom 6 371 km, stredy miest sú v STRED. Potrebuje numpy a pillow.

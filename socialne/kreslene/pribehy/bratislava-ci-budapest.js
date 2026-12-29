@@ -1,5 +1,5 @@
 import{T,PI,R,os,mix,pruz,mat,lesk,sv,kus,kv,gu,va,clovek,maskot,poza,svet,chodnik,lampa,dom,strom,smrek,trava,kam,pohlad,napis,riadok,titul,cislo,zdroj,adresa,film}from'stavebnica';
-import{mapa,bod,stitok,mesto,BA,BU,NBA,NBU,OBCE}from'../svet-mapa.js';
+import{mapa,bod,stitok,mesto,BA,BU,NBA,NBU,OBCE}from'../svet-svetielka.js';
 if(NBU!==1924||NBA!==963||OBCE.length!==2887)throw new Error('čísla v texte nesedia s dátami');
 const Z='Vzdušná čiara do stredu miest, vlastný výpočet',cBA='#35d6ff',cBU='#ffc04d',NE={n:['#0e1a45','#4a4f9a','#ff9f78'],hm:0xb59ab0,si:2.5};
 const tabula=(g,s,y,c,smer)=>{const t=new T.Group();kus(t,kv(2.35,.56,.1,.05),lesk(c),0,0,0);const h=kus(t,new T.CylinderGeometry(.4,.4,.1,3),lesk(c),smer*1.2,0,0,PI/2,smer>0?PI/2:-PI/2,0);h.scale.set(1,1,.8);napis(t,s,0,0,.07,2.2,{v:92,f:'#0a1430',pomer:4.2});t.position.set(smer*.62,y,.3);g.add(t);return t};
