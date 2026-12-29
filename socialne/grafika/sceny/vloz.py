@@ -1,10 +1,19 @@
 """Hotové obrázky z $GRAFIKA/o prenesie do socialne/grafika: python3 vloz.py d28-1 d28-2 … (--tma pridá aj zhasnutú verziu <názov>-0 pre videá)"""
 import json,os,sys
+import numpy as np
 from PIL import Image,ImageEnhance
 PRAC=os.environ.get('GRAFIKA','/tmp/grafika');KAM=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TMA='--tma' in sys.argv
+def bez_hrany(im):
+    """Jednofarebná obloha štúdia sa na horizonte láme do tmavšej podlahy, prechod sa vyhladí. Predmety pred oblohou ostanú."""
+    a=np.asarray(im.convert('RGB')).astype(np.float32);o=a[:12].mean((0,1))
+    if a[:12].std((0,1)).max()>1.5:return im
+    r=[y for y in range(60,a.shape[0]//2) if np.abs(a[y-4:y,4:16].mean((0,1))-o).max()<3 and 5<np.abs(a[y+2:y+8,4:16].mean((0,1))-o).sum()<60]
+    if not r:return im
+    h=r[0];k=min(h,460);p=a[h+4:h+16,[*range(4,24),*range(-24,-4)]].mean((0,1));x=np.clip((np.arange(a.shape[0])-h+k)/k,0,1);x=(x*x*(3-2*x))[:,None,None];x[h+2:]=0
+    m=np.clip((9-np.abs(a-o).max(2,keepdims=True))/5,0,1);return Image.fromarray((a+(p-o)*x*m+.5).clip(0,255).astype(np.uint8))
 for n in [a for a in sys.argv[1:] if a!='--tma']:
-    im=Image.open(f'{PRAC}/o/{n}.jpg');im.save(f'{KAM}/{n}.jpg',quality=88)
+    im=bez_hrany(Image.open(f'{PRAC}/o/{n}.jpg'));im.save(f'{KAM}/{n}.jpg',quality=88)
     if TMA:ImageEnhance.Brightness(ImageEnhance.Color(im).enhance(.25)).enhance(.34).save(f'{KAM}/{n}-0.jpg',quality=88)
     j=json.load(open(f'{PRAC}/o/{n}.json'))
     if j:open(f'{KAM}/{n}.json','w').write(json.dumps(j,ensure_ascii=False)+'\n')

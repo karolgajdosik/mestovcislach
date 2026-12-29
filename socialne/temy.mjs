@@ -259,7 +259,7 @@ export const TEMY = {
   },
   'kralovske-obce': (D) => {
     const K = D.kralovske, b = body('j2-kral-2'), z = 'Zdroj: zoznam obcí SR';
-    const P = { 'Kráľová pri Senci': [40, -250], 'Kráľovičove Kračany': [55, 200], 'Kráľov Brod': [60, 330], 'Horná Kráľová': [110, -150], 'Kráľová nad Váhom': [-10, -330], 'Kráľova Lehota': [-40, -200], 'Kráľovce - Krnišov': [10, 330], Kráľ: [-30, 180], Kráľovce: [60, -210], 'Kráľovský Chlmec': [-70, 290] };
+    const P = { 'Kráľová pri Senci': [40, -250], 'Kráľovičove Kračany': [55, 200], 'Kráľov Brod': [60, 330], 'Horná Kráľová': [110, -150], 'Kráľová nad Váhom': [-10, -330], 'Kráľova Lehota': [-40, -200], 'Kráľovce - Krnišov': [60, 330], Kráľ: [-30, 180], Kráľovce: [60, -210], 'Kráľovský Chlmec': [-70, 290] };
     return {
       snimky: [
         { typ: 'g', obr: obr('j2-kral-1'), nadpis: 'Na Troch kráľov:<br>kde majú kráľa v názve?', velkost: 70, html: velke(K.length, 'slovenských obcí má v názve kráľa. Poznáš aspoň tri?', { v: 170, y: 1040, f: '#ffd27a', tien: 110 }), zdroj: z },
