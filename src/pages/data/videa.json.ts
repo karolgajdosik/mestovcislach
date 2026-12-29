@@ -3,6 +3,6 @@ import type { APIRoute } from 'astro';
 import { KANAL, VIDEA } from '../../lib/videa';
 
 export const GET: APIRoute = ({ site }) => {
-  const videa = VIDEA.map(({ reel, ...v }) => ({ ...v, obal: new URL(v.obal, site).href }));
+  const videa = VIDEA.map(({ reel, subor, ...v }) => ({ ...v, obal: new URL(v.obal, site).href }));
   return new Response(JSON.stringify({ kanal: KANAL, videa }), { headers: { 'Content-Type': 'application/json' } });
 };

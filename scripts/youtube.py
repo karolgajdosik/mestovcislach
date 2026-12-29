@@ -2,7 +2,9 @@
 
 python scripts/youtube.py kontrola    – overí kľúč a kanál, vypíše zverejnené videá, nič nezverejní
 python scripts/youtube.py video <id>  – zverejní jedno schválené video (napr. skúšobné)
-python scripts/youtube.py dalsie      – zverejní najstaršie schválené video (kreslené majú prednosť), ktoré už vyšlo na Facebooku aj Instagrame (najviac jedno denne)
+python scripts/youtube.py dalsie      – od 15:23 zverejní ďalšie video v poradí, najviac jedno denne: kreslené, potom ostatné, ktoré už vyšli
+                                        na Facebooku aj Instagrame, a keď také nie je, video zo zásoby (socialne/youtube)
+python scripts/youtube.py plan        – vypíše, čo vyjde v najbližších dňoch
 Prostredie: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
 """
 from __future__ import annotations
@@ -12,6 +14,7 @@ import os
 import re
 import sys
 import time
+from dataclasses import replace
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -23,6 +26,9 @@ API = "https://www.googleapis.com/youtube/v3"
 NAHRAVANIE = "https://www.googleapis.com/upload/youtube/v3"
 KANAL = "Mesto v číslach"  # poistka: účet Google môže mať viac kanálov a kľúč patrí len jednému z nich
 WEB = next(w for w in s.REELS if w.id == "mesto")
+ZASOBA = replace(WEB, priecinok=WEB.priecinok.with_name("youtube"))  # videá len pre YouTube
+PASMO = ZoneInfo("Europe/Bratislava")
+OD = dt.time(15, 23)  # vtedy vychádza video na Facebooku a Instagrame
 MAX_NAZOV = 100
 VZDELAVANIE = "27"
 
@@ -107,26 +113,62 @@ def pockaj(h: dict, video: str, pokusy: int = 40) -> None:
     raise s.Chyba("YouTube nespracoval video včas")
 
 
+def nacitaj() -> list[dict]:
+    zasoba = s.nacitaj(ZASOBA)
+    for p in zasoba:
+        p["zasoba"] = True
+    return s.nacitaj(WEB) + zasoba
+
+
+def priecinok(p: dict) -> Path:
+    return (ZASOBA if p.get("zasoba") else WEB).priecinok / p["id"]
+
+
+def uloz(p: dict, popis: str) -> None:
+    s.uloz(ZASOBA if p.get("zasoba") else WEB, {k: v for k, v in p.items() if k != "zasoba"}, popis)
+
+
 def moze_ist(p: dict) -> bool:
     """Spoločné videá schválil partner len pre Instagram, na YouTube preto nejdú."""
     return p["schvalene"] is True and not p.get("yt") and not p.get("spoluautori")
 
 
 def dnes() -> str:
-    return dt.datetime.now(ZoneInfo("Europe/Bratislava")).date().isoformat()
+    return dt.datetime.now(PASMO).date().isoformat()
+
+
+def poradie(p: dict) -> tuple:
+    """Kreslené, ostatné zo sietí podľa dátumu, nakoniec zásoba podľa poradia."""
+    return (2, p["poradie"], p["id"]) if p.get("zasoba") else (0 if p.get("kreslene") else 1, p["datum"], p["id"])
+
+
+def vyslo(p: dict) -> bool:
+    return bool(p.get("zasoba")) or all(p[k] and p[k] != s.PREBIEHA for k in ("fb", "ig"))
 
 
 def vyber(vsetky: list[dict]) -> dict | None:
     if zaseknute := [p["id"] for p in vsetky if p.get("yt") == s.PREBIEHA]:
         raise s.Chyba(f"Nejasný stav po prerušenom behu, treba skontrolovať kanál: {', '.join(zaseknute)}")
     if any(p.get("yt") and p.get("yt_datum") == dnes() for p in vsetky):
-        return None  # plánovaných behov je denne viac, lebo GitHub ich spúšťa s meškaním
-    vysli = [p for p in vsetky if moze_ist(p) and all(p[k] and p[k] != s.PREBIEHA for k in ("fb", "ig"))]
-    return min(vysli, key=lambda p: (not p.get("kreslene"), p["datum"], p["id"]), default=None)
+        return None  # behov je denne viac, lebo GitHub ich spúšťa s meškaním
+    return min((p for p in vsetky if moze_ist(p) and vyslo(p)), key=poradie, default=None)
 
 
-def zverejni(h: dict, p: dict, priecinok: Path, ulozit) -> str:
-    video = (priecinok / "video.mp4").read_bytes()
+def plan(vsetky: list[dict], teraz: dt.datetime, dni: int = 60) -> list[tuple[str, dict]]:
+    """Čo vyjde v najbližších dňoch, keď videá na Facebooku a Instagrame vyjdú podľa svojho dátumu."""
+    hotove, von = any(p.get("yt") and p.get("yt_datum") == teraz.date().isoformat() for p in vsetky), []
+    ostava = [p for p in vsetky if moze_ist(p) and (vyslo(p) or p["datum"])]
+    for i in range(int(hotove), dni):
+        den = (teraz.date() + dt.timedelta(days=i)).isoformat()
+        p = min((p for p in ostava if vyslo(p) or p["datum"] <= den), key=poradie, default=None)
+        if p:
+            ostava.remove(p)
+            von.append((den, p))
+    return von
+
+
+def zverejni(h: dict, p: dict, adresar: Path, ulozit) -> str:
+    video = (adresar / "video.mp4").read_bytes()
     p["yt_nazov"] = nazov(p)  # web a appka ukazujú rovnaký názov; nevyhovujúci zastaví beh skôr, než sa niečo zapíše
     p["yt"] = s.PREBIEHA
     ulozit(p, "yt prebieha")  # keď toto zlyhá, nič sa nezverejní
@@ -142,19 +184,55 @@ def zverejni(h: dict, p: dict, priecinok: Path, ulozit) -> str:
     print(f"{p['id']}: https://www.youtube.com/shorts/{p['yt']}")
     pockaj(h, p["yt"])
     try:
-        posli("POST", f"{NAHRAVANIE}/thumbnails/set", params={"videoId": p["yt"]}, headers={**h, "Content-Type": "image/jpeg"}, data=(priecinok / "obal.jpg").read_bytes())
+        posli("POST", f"{NAHRAVANIE}/thumbnails/set", params={"videoId": p["yt"]}, headers={**h, "Content-Type": "image/jpeg"}, data=(adresar / "obal.jpg").read_bytes())
     except s.Chyba as e:  # vlastný obrázok vyžaduje kanál overený telefónom; video je vonku aj bez neho
         print(f"::warning::{p['id']}: úvodný obrázok sa nenastavil: {e}")
     return p["yt"]
 
 
+def statistiky(predosle: dict | None, teraz: dt.datetime) -> dict | None:
+    """Kanál, videá s číslami a plán pre Riadiace centrum. Len to, čo na YouTube vidí každý; číslo, ktoré YouTube nedal, je null."""
+    if not all(os.environ.get(k, "").strip() for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")):
+        return predosle
+    cislo = lambda x: None if x is None else int(x)
+    vsetky, h = nacitaj(), prihlas()
+    k = over_kanal(h)
+    st, zname, videa = k["statistics"], {p["yt"]: p for p in vsetky if p.get("yt") and p["yt"] != s.PREBIEHA}, []
+    ids = list(zname)
+    for i in range(0, len(ids), 50):
+        for v in posli("GET", f"{API}/videos", headers=h, params={"part": "snippet,statistics,status", "id": ",".join(ids[i:i + 50])}).json().get("items", []):
+            p, c = zname[v["id"]], v.get("statistics", {})
+            videa.append({"id": v["id"], "video": p["id"], "nazov": v["snippet"]["title"], "kedy": v["snippet"]["publishedAt"], "verejne": v["status"]["privacyStatus"] == "public",
+                          "zhliadnutia": cislo(c.get("viewCount")), "lajky": cislo(c.get("likeCount")), "komentare": cislo(c.get("commentCount")), "kreslene": bool(p.get("kreslene")), "obrazok": obrazok(p)})
+    videa.sort(key=lambda v: v["kedy"], reverse=True)
+    znamka = teraz.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    odberatelia = None if st.get("hiddenSubscriberCount") else cislo(st.get("subscriberCount"))
+    zhliadnutia = sum(v["zhliadnutia"] or 0 for v in videa)  # súčet za kanál YouTube obnovuje neskôr než čísla videí
+    rad = [b for b in (predosle or {}).get("historia", []) if b[0] != teraz.date().isoformat()]
+    return {"vygenerovane": znamka, "url": "https://www.youtube.com/@Mestovcislach", "odberatelia": odberatelia, "zhliadnutia": zhliadnutia, "videa": videa,
+            "chybaju": [i for i in ids if i not in {v["id"] for v in videa}],
+            "plan": [{"datum": den, "video": p["id"], "nazov": nazov(p), "kreslene": bool(p.get("kreslene")), "zasoba": bool(p.get("zasoba")), "obrazok": obrazok(p)} for den, p in plan(vsetky, teraz)],
+            "historia": (rad + [[teraz.date().isoformat(), odberatelia, zhliadnutia]])[-400:]}
+
+
+def obrazok(p: dict) -> str:
+    return (priecinok(p) / "obal.jpg").relative_to(s.KOREN).as_posix()
+
+
 def main() -> int:
     rezim, id = (sys.argv[1:] + ["kontrola", ""])[:2] if len(sys.argv) > 1 else ("kontrola", "")
+    if rezim == "plan":
+        for den, p in plan(nacitaj(), dt.datetime.now(PASMO)):
+            print(den, p["id"], "(zásoba)" if p.get("zasoba") else "")
+        return 0
+    if rezim == "dalsie" and dt.datetime.now(PASMO).time() < OD:
+        print(f"Video vychádza až od {OD:%H:%M}.")  # inak by oneskorený beh z minulého dňa zverejňoval v noci
+        return 0
     if not all(os.environ.get(k, "").strip() for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")):
         print("::notice::Kľúč pre YouTube nie je nastavený, nič sa nerobí.")
         return 0 if rezim == "dalsie" else 1
     try:
-        vsetky = s.nacitaj(WEB)
+        vsetky = nacitaj()
         if rezim == "kontrola":
             k = over_kanal(prihlas())
             print(f"Kanál: {k['snippet']['title']} https://www.youtube.com/channel/{k['id']} {k['snippet'].get('customUrl')} | videí: {k['statistics'].get('videoCount')}")
@@ -174,7 +252,7 @@ def main() -> int:
             return 0
         h = prihlas()
         over_kanal(h)
-        zverejni(h, p, WEB.priecinok / p["id"], lambda q, popis: s.uloz(WEB, q, popis))
+        zverejni(h, p, priecinok(p), uloz)
         return 0
     except s.Chyba as e:
         print(f"::error::{e}")

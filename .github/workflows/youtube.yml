@@ -1,12 +1,14 @@
 name: YouTube
 
-# Videá Mesta v číslach na YouTube (socialne/README.md). Každý deň po videu na Facebooku a Instagrame (15:23) najviac jedno.
-# GitHub spúšťa plánované behy aj o hodiny neskôr alebo ich vynechá, preto sú tri; ďalšie v ten istý deň už nič nezverejní.
+# Videá Mesta v číslach na YouTube (socialne/README.md). Každý deň jedno, hneď po videu na Facebooku a Instagrame (15:23).
+# Spúšťa sa po dobehnutí workflowu „Sociálne siete“. Plánované behy sú poistka: GitHub ich spúšťa aj o 7 hodín neskôr, preto začínajú
+# už ráno. Skript pred 15:23 a po dnešnom videu nič nezverejní.
 on:
+  workflow_run:
+    workflows: ["Sociálne siete"]
+    types: [completed]
   schedule:  # časy sú v UTC
-    - cron: "41 15 * * *"
-    - cron: "41 17 * * *"
-    - cron: "41 19 * * *"
+    - cron: "41 5-21/2 * * *"
   workflow_dispatch:
     inputs:
       rezim:
@@ -15,7 +17,7 @@ on:
         options: [kontrola, video, dalsie]
         default: kontrola
       id:
-        description: "id videa (priečinok v socialne/reels), len pre režim video"
+        description: "id videa (priečinok v socialne/reels alebo socialne/youtube), len pre režim video"
         type: string
         default: ""
 
@@ -23,8 +25,24 @@ permissions:
   contents: write
 
 jobs:
-  youtube:
+  cas:  # beh pred 15:23 skončí tu, aby nestál v rade so zverejňovaním na Facebooku a Instagrame
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ide: ${{ steps.cas.outputs.ide }}
+    steps:
+      - id: cas
+        env:
+          TZ: Europe/Bratislava
+          RUCNE: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          [ "$RUCNE" = true ] || [ "$((10#$(date +%H%M)))" -ge 1523 ] && ide=true || ide=false
+          echo "ide=$ide" | tee -a "$GITHUB_OUTPUT"
+
+  youtube:
+    needs: cas
+    if: needs.cas.outputs.ide == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     concurrency:  # spoločné s Facebookom a Instagramom, zapisujú do tých istých súborov

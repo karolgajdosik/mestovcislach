@@ -86,7 +86,7 @@ def hudba(kam, dlzka: float) -> None:
 
 def ozvuc(hlas, sluch, dir: Path, vety: list) -> None:
     udaje = json.loads((dir / "reel.json").read_text(encoding="utf-8"))
-    if udaje["fb"] or udaje["ig"] or udaje.get("spoluautori"):
+    if any(udaje.get(k) for k in ("fb", "ig", "yt", "spoluautori")):
         raise SystemExit(f"{dir.name}: zverejnené alebo schválené partnerom, nemením")
     video = dir / "video.mp4"
     dlzka = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)], capture_output=True, text=True, check=True).stdout)
