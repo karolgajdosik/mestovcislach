@@ -252,7 +252,7 @@ export const TEMY = {
     const S = D.siet, n = S.reduce((s, x) => s + x[1], 0), b = body('j2-nem-1'), c = body('j2-nem-2'), H = 330, z = 'Zdroj: MZ SR, zákon č. 540/2021';
     return {
       snimky: [
-        { typ: 'g', obr: obr('j2-nem-1'), hore: H, nadpis: `V sieti je ${n} nemocníc.<br>Nie všetky robia to isté`, velkost: 62, p: S.map(([, p], i) => [STRED(`${['I. úroveň', 'II. až V. úroveň', 'špecializované', 'partnerské'][i]} <b>${p}</b>`), b[`n${i}`][0], b[`n${i}`][1] - H + 32, 32, ['#8fe0ff', '#7dffc0', '#d0adff', '#ffd27a'][i]]), html: veta('Jedna budova je jedna nemocnica.', 1165), zdroj: z },
+        { typ: 'g', obr: obr('j2-nem-1'), hore: H, nadpis: `V sieti je ${n} nemocníc.<br>Nie všetky robia to isté`, velkost: 62, p: S.map(([, p], i) => [STRED(`${['I. úroveň', 'II. až V. úroveň', 'špecializované', 'partnerské'][i]} <b>${p}</b>`), b[`n${i}`][0], b[`n${i}`][1] - H + (i < 2 ? -222 : 32), 32, ['#8fe0ff', '#7dffc0', '#d0adff', '#ffd27a'][i]]), html: veta('Jedna budova je jedna nemocnica.', 1165), zdroj: z },
         { typ: 'g', obr: obr('j2-nem-2'), nadpis: 'Čím vyššia úroveň,<br>tým zložitejšie zákroky', velkost: 64, p: [['II.', 0, '#8fe0ff'], ['III.', 1, '#7dffc0'], ['IV.', 2, '#ffd27a'], ['V.', 3, '#ffa99c']].map(([t, i, f]) => [`<b>${t}</b>`, c[`n${i}`][0], c[`n${i}`][1] - 32, 40, f, 1]), html: `<div class="tmd" style="height:400px"></div>${veta('Do II. úrovne má mať 90 % poistencov najviac 30 minút, do III. hodinu.', 1120)}`, zdroj: z },
       ],
       kontrola: n === 88 && S.map((x) => x[1]).join() === '27,33,15,13',
