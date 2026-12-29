@@ -1,4 +1,4 @@
-"""Scény Faktickej poznámky na 25. až 31. januára 2027: python3 januar-5-fakticka.py roz1|roz2|tem1|tem2|slo1|slo2|naj1|naj2|klu1|klu2|imu1|imu2|hla1|pro1|pro2 (náhľad PCT=40)"""
+"""Scény Faktickej poznámky na 25. až 31. januára 2027: python3 januar-5-fakticka.py roz1|roz2|tem1|tem2|slo1|slo2|slo3|slo4|naj1|naj2|klu1|klu2|imu1|imu2|hla1|pro1|pro2|zak1|zvo1 (náhľad PCT=40)"""
 from importlib import import_module
 globals().update({k:v for k,v in vars(import_module('januar-3-fakticka')).items() if not k.startswith('__')})
 _d=import_module('januar-3-doplatky');stupen=_d.stupen;_5=import_module('januar-5');senior=_5.senior
@@ -63,11 +63,11 @@ if W=='slo1': # slová podľa početnosti nad rečníkom
     for r in range(2):
         for c in range(8+r):x=(c-(7+r)/2)*.9;osoba(s,(x,-2.0-r*.85,0),OBL[(c*5+r*3)%6] if (c+r)%4 else FC[(c+r)%6],1.25,math.pi+rnd.uniform(-.15,.15),False)
     s.cam((0,-17.5,5.6),(0,0,3.0),35.5,shift=(0,-.0));s.render('j5-slo-1',.45)
-if W=='slo2': # regál kníh: všetky slová po 80-tisíc na knihu
-    n=round(DF()['slova']['slov']/80000);print(n);s=S('fakticka',**STUDIO);studio(s,.85,740);a,b=LA(s);r=6;w=-(-n//r);L=6.6;s.box((0,.9,2.45),(L+.2,.1,4.9),s.mat('#4a3220',rough=.6));[s.box((q*(L/2+.06),.55,2.45),(.12,.8,4.95),b,.02) for q in(-1,1)];[s.box((0,.55,.06+i*.8),(L+.24,.8,.09),b,.02) for i in range(r+1)];k=0
+if W in('slo2','slo4'): # regál kníh: všetky slová po 80-tisíc na knihu
+    n=round(DF()['slova']['slov']/80000);print(n);s=S('fakticka',**(STUDIO if W=='slo2' else {**R,**STUDIO}));studio(s,.85,740);a,b=LA(s);r=6;w=-(-n//r);L=6.6;s.box((0,.9,2.45),(L+.2,.1,4.9),s.mat('#4a3220',rough=.6));[s.box((q*(L/2+.06),.55,2.45),(.12,.8,4.95),b,.02) for q in(-1,1)];[s.box((0,.55,.06+i*.8),(L+.24,.8,.09),b,.02) for i in range(r+1)];k=0
     for i in range(r):
         for j in range(min(w,n-i*w)):h=rnd.uniform(.52,.66);c=rnd.choice(['#1f7ae0','#c8102e','#23b39a','#ffb52e','#5a6f9c','#8b5cf6','#e8e2d0','#3b4a6b']);x=-L/2+.12+(j+.5)*(L-.24)/w;s.box((x,.48,.06+(r-1-i)*.8+.05+h/2),((L-.24)/w*.9,.55,h),s.mat(c,rough=.55),.012);s.box((x,.2,.06+(r-1-i)*.8+.05+h*.75),((L-.24)/w*.7,.012,.05),s.mat('#ffd98a',e=.3));k+=1
-    print('kníh',k);osoba(s,(-1.6,-1.3,0),'#c8102e',1.8,math.pi-.2,False);osoba(s,(1.9,-1.4,0),'#1f7ae0',1.85,math.pi+.3,False);kniha(s,(.2,-1.5,.0),.001) if 0 else None;s.point((0,-1.5,3.4),26,(1,.85,.6),.5);s.cam((0,-13.6,4.8),(0,0,2.35),45,shift=(0,.0));s.render('j5-slo-2',.4)
+    print('kníh',k);osoba(s,(-1.6,-1.3,0),'#c8102e',1.8,math.pi-.2,False);osoba(s,(1.9,-1.4,0),'#1f7ae0',1.85,math.pi+.3,False);kniha(s,(.2,-1.5,.0),.001) if 0 else None;s.point((0,-1.5,3.4),26,(1,.85,.6),.5);s.cam((0,-13.6,4.8),(0,0,2.35),45 if W=='slo2' else 30,shift=(0,.0));s.render(f'j5-slo-{W[-1]}',.4)
 if W=='naj1': # veľký telefón na námestí
     s=S('fakticka',**NOC);f=NIZ;krajina(s,f,-16,16,-10,20,'#27523f');vecer(s,10,.75);s.area((-5,-10,8),(0,0,1.5),4,680,(1,.88,.68),True);namestie3(s,1.6,5.2);P=domy(s);[s.copy(P[i%4],(x,y,f(x,y)),(0,0,r),(1.45,)*3) for i,(x,y,r) in enumerate(((-4.2,3.0,.3),(4.2,3.0,-.3),(-2.6,4.4,.15),(2.7,4.4,-.15)))];[s.point((x,1.6,.9),20,(1,.62,.26),.15) for x in(-3.8,3.8)]
     t=s.mat('#14181f',rough=.25,coat=.8);X=0;s.box((X,.6,2.45),(2.7,.2,4.7),t,.18);s.box((X,.49,2.45),(2.46,.03,4.42),s.mat('#0c1a3a',rough=.3),.12);s.box((X,.46,4.05),(2.1,.03,.42),s.mat('#f4f7ff',rough=.5,e=.5),.12);s.tor((X-.8,.43,4.07),.085,.022,s.mat('#1f5fd0'),(math.pi/2,0,0));s.box((X-.72,.43,3.97),(.03,.02,.13),s.mat('#1f5fd0'),0,(0,-.75,0));napis(s,'vaša obec',(X+.12,.43,4.03),.27,s.mat('#3b4a6b'))
@@ -152,3 +152,24 @@ if W=='pro2': # návrh, hlasovanie, zmena
             for q,cc in((-.62,'#c8102e'),(0,'#23b39a'),(.62,'#8b5cf6')):osoba(s,(x+q,.45-abs(q)*.2,z),cc,1.45,0,False);s.cyl((x+q,-.45,z+.3),.2,.12,s.mat('#2dffa6' if q<.5 else '#ff5a4a',e=1.4),.03,(.5,0,0),28);s.box((x+q,-.4,z+.12),(.5,.4,.24),s.mat('#1b2744',rough=.4),.04)
         else:program(s,(x,.35,z-.05),.62)
     s.cam((0,-14.4,5.8),(0,0,1.35),47,shift=(0,.0));s.render('j5-pro-2',.45)
+if W=='slo3': # bublina = tisíc vyslovení
+    s=S('fakticka',**STUDIO);studio(s,.85,740);T=DF()['slova']['top'][:5];C=('#ffc04d','#5f8dff','#ff7a6a','#23d3a9','#c9a8ff')
+    for i,(n,v) in enumerate(T):
+        x=(i-2)*1.72;k=round(v/1000);print(n,v,k);o=bublina(s,C[i],.7);o.scale=(.36,)*3;o.location=(0,0,-60);s.cyl((x,0,.07),.8,.14,s.mat('#132244',rough=.3,coat=.6),.03,n=60);s.tor((x,0,.14),.78,.022,s.mat(C[i],e=1.8))
+        for j in range(k):q=s.copy(o,(x+(j%5-2)*.285,.1,.32+(j//5)*.225));q.scale=(.36,)*3
+        s.an(f'd{i}',(x,-.85,0));s.an(f'h{i}',(x,.1,.4+k/5*.225))
+    for x,c in((-1.7,'#c8102e'),(2.55,'#ffb52e')):osoba(s,(x,-1.3,0),c,1.5,math.pi-.2,False)
+    s.cam((0,-14.4,5.0),(0,0,1.95),45,shift=(0,.0));s.render('j5-slo-3',.45)
+if W=='zak1': # kniha zákona plná záložiek
+    s=S('fakticka',**{**R,**STUDIO});studio(s,.85,760);s.cyl((0,.6,.12),3.0,.24,s.mat('#22365f',rough=.3,coat=.5),.04,n=100);s.tor((0,.6,.24),2.96,.024,s.mat('#5f8dff',e=1.8));kniha(s,(0,.75,1.15),2.45,(.62,0,0),True);C=('#ffc04d','#ff5a4a','#23d3a9','#c9a8ff','#5f8dff','#ff9a5a')
+    for i in range(20): # záložky po okrajoch
+        d=-1 if i%2 else 1;j=i//2;y=-.62+j*.14;a=.62;Y,Z=.75+2.45*(y*math.cos(a)-.2*math.sin(a)),1.15+2.45*(y*math.sin(a)+.2*math.cos(a));s.box((d*(2.62+.1*(j%3)),Y,Z-.12),(.62,.26,.035),s.mat(C[(i*5+j)%6],rough=.5,e=.45),.01,(a,0,0))
+    for i in range(9): # záložky hore
+        x=-2.2+i*.55;Y,Z=.75+2.45*(.74*math.cos(.62)-.15*math.sin(.62)),1.15+2.45*(.74*math.sin(.62)+.15*math.cos(.62));s.box((x,Y,Z),(.26,.55,.035),s.mat(C[(i*2)%6],rough=.5,e=.45),.01,(.62,0,0))
+    osoba(s,(-1.7,-1.75,0),'#1f7ae0',2.0,math.pi-.3,False);osoba(s,(1.7,-1.75,0),'#c8102e',2.0,math.pi+.3,False);osoba(s,(0,-2.0,0),'#23b39a',1.9,math.pi,False);s.point((0,-1.2,4.2),40,(1,.88,.65),.5);s.cam((0,-14.0,6.0),(0,.3,1.75),35,shift=(0,.0));s.render('j5-zak-1',.45)
+if W=='zvo1': # poslanci žiadajú o schôdzu, predseda zvoní
+    s=S('fakticka',**{**R,**STUDIO});s.floor(0,(.006,.01,.022),.3);s.lights(.6,9);s.area((0,-9,9),(0,0,1),5,760,(1,.92,.8),True);stena(s,5.0);a,b=LA(s);pult(s,0,2.6,.25,1.25);s.cyl((0,2.9,.12),1.9,.24,s.mat('#22365f',rough=.3,coat=.5),.04,n=90);s.tor((0,2.9,.24),1.87,.02,s.mat('#ffc04d',e=1.5));osoba(s,(0,3.3,.7),'#1f7ae0',2.6,0,False);zvoncek(s,(1.75,2.2,.25),1.7);znak(s,-2.7,4.78,3.9,.55)
+    s.box((2.75,4.7,3.7),(1.5,.08,1.5),s.mat('#f4f7ff',rough=.6),.06);s.box((2.75,4.64,4.27),(1.5,.06,.36),s.mat('#c8102e',rough=.4,e=.3),.04);napis(s,'?',(2.75,4.62,3.42),1.0,s.mat('#26345a'))
+    for i in range(30):
+        c,r=i%10,i//10;x=(c-4.5)*.74+(.18 if r%2 else -.18);y=.6-r*.95;osoba(s,(x,y,0),FC[(c*2+r)%6],1.45,rnd.uniform(-.2,.2)+math.pi,False);s.box((x+.26,y-.12,1.45),(.3,.02,.38),s.mat('#ffffff',rough=.6,e=.5),.01,(0,.1,0))
+    s.point((0,1.0,3.6),40,(1,.85,.6),.5);s.cam((0,-13.6,6.6),(0,1.0,1.7),33,shift=(0,.0));s.render('j5-zvo-1',.45)

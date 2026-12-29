@@ -400,16 +400,16 @@ export const TEMY = {
     };
   },
   'slova-v-rozprave': (D) => {
-    const S = D.slova, h = 195, z = `Zdroj: prepisy nrsr.sk k ${D.stav}`, knihy = Math.round(S.slov / 80000), mil = cis(S.slov / 1e6, 1);
+    const S = D.slova, b = body('j5-slo-3'), h = 195, z = `Zdroj: prepisy nrsr.sk k ${D.stav}`, mil = cis(S.slov / 1e6, 1);
     return {
       snimky: [
         { typ: 'g', obr: obr('j5-slo-1'), hore: h, nadpis: 'Ktoré slová zaznievajú<br>v parlamente najčastejšie?', velkost: 66, html: `<div class="tmd" style="height:250px;background:linear-gradient(#03050900,#030509e8 40%)"></div>${veta(`Slovo zákon zaznelo ${cis(Math.round(S.top[0][1] / 1000))}-tisíckrát.`, 1180)}`, zdroj: z },
-        { typ: 'g', obr: obr('j5-slo-2'), nadpis: `${mil} milióna slov.<br>Koľko je to kníh?`, velkost: 80, html: velke(knihy, 'kníh, keby každá mala 80-tisíc slov', { v: 180, y: 1080, f: '#ffd27a', tien: 70 }), zdroj: z },
+        { typ: 'g', obr: obr('j5-slo-3'), nadpis: 'Zákon zaznel dvakrát<br>častejšie než ľudia', velkost: 74, p: S.top.slice(0, 5).map(([n, v], i) => [STRED(`<b style="font-size:46px;color:${['#ffd27a', '#8fb4ff', '#ff9d90', '#7fe9cf', '#d3b8ff'][i]}">${Math.round(v / 1000)}-tis.</b><br>${n}`), b[`d${i}`][0], b[`d${i}`][1] + 70, 34, '#fff']), html: veta('Jedna bublina je tisíc vyslovení.', 1130), zdroj: z },
       ],
-      kontrola: S.top.slice(0, 5).map((x) => x[0]).join() === 'zákon,ľudia,vláda,minister,Slovensko',
+      kontrola: S.top.slice(0, 5).map((x) => x[0]).join() === 'zákon,ľudia,vláda,minister,Slovensko' && Math.round(S.top[0][1] / S.top[1][1]) === 2,
       text: `Prešli sme prepisy všetkých vystúpení v Národnej rade ${OBD}. Spolu je v nich ${mil} milióna slov.\n\nZo slov, ktoré majú význam, zaznievajú najčastejšie:\n${S.top.slice(0, 8).map(([n, v], i) => `${i + 1}. ${n}: ${cis(v)}`).join('\n')}\n\nSlovo rátame vo všetkých tvaroch, teda aj zákona či zákony. Spojky, zámená, slovesá a oslovenia sme vynechali.\n\nPrekvapilo vás poradie?\n\nZdroj: prepisy rozpravy na nrsr.sk, 25. 10. 2023 – ${D.stav}, bez vedenia schôdze, výber slov a výpočet vlastný`,
       tagy: `${TAGY} #rozprava #slova`,
-      popisy: ['Rečník a nad ním slová zákon, ľudia, vláda, minister a Slovensko.', `Regál so ${knihy} knihami. Toľko by vyšlo z ${mil} milióna slov.`],
+      popisy: ['Rečník a nad ním slová zákon, ľudia, vláda, minister a Slovensko.', `Päť stĺpcov z bublín: ${S.top.slice(0, 5).map(([n, v]) => `${n} ${cis(v)}`).join(', ')}.`],
     };
   },
   'najdite-svojho-poslanca': () => {
@@ -442,7 +442,7 @@ export const TEMY = {
     const b = body('j5-imu-2'), z = 'Zdroj: Ústava SR, čl. 78';
     return {
       snimky: [
-        { typ: 'g', obr: obr('j5-imu-1'), nadpis: 'Čo dnes znamená<br>poslanecká imunita?', velkost: 78, html: veta('Chráni hlasovanie a výroky v parlamente. Za iné skutky možno poslanca stíhať.', 1070), zdroj: z },
+        { typ: 'g', obr: obr('j5-imu-1'), nadpis: 'Čo dnes znamená<br>poslanecká imunita?', velkost: 66, html: veta('Chráni hlasovanie a výroky v parlamente. Za iné skutky možno poslanca stíhať.', 1070), zdroj: z },
         { typ: 'g', obr: obr('j5-imu-2'), nadpis: 'Tri pravidlá<br>z ústavy', velkost: 84, p: [['Hlasovanie', 'poslanca zaň<br>nemožno stíhať', '#7dffc0'], ['Výroky v sále', 'nemožno zaň trestne stíhať', '#8fb4ff'], ['Väzba', 'len so súhlasom<br>Národnej rady', '#ffd27a']].map(([n, t, f], i) => [STRED(`<b style="font-size:38px;color:${f}">${n}</b><br>${t.replace('nemožno zaň trestne stíhať', 'nemožno zaň<br>trestne stíhať')}`), b[`d${i}`][0], b[`d${i}`][1] + 90, 31, '#fff']), html: veta('Za výroky ho však môže disciplinárne potrestať parlament.', 1120), zdroj: z },
       ],
       kontrola: true,

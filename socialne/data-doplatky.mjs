@@ -2,6 +2,7 @@
 // Predtým v ňom treba spustiť `python3 scripts/build_pages.py` (index doplatkov sa počíta pri výrobe stránok).
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { nacitaj as nacitajObce } from './data.mjs';
 
 const KRUZ = Math.PI / 180;
@@ -32,6 +33,8 @@ export async function nacitaj(koren) {
   const spVydaj = json('data/register.json').vydaj, vyp = json('data/vypadky.json'), chyba = (k) => /^[RZ]$/.test(vyp.lieky[k]?.stav ?? '');
   const vypadli = full.groups.flatMap((g) => g.i.filter((x) => chyba(x.kod)).map(() => g.i.some((y) => !chyba(y.kod))));
   // Ambulancie z e-VÚC podľa odboru a sieť nemocníc podľa kategórie ministerstva
+  // Koľko rôznych príbalových letákov spomína grapefruit
+  const letaky = new Set(fs.readdirSync(path.join(repo, 'data/pil')).filter((f) => f.endsWith('.gz')).flatMap((f) => Object.values(JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(repo, 'data/pil', f)))))).map((l) => [l.s].flat().join(' ')));
   const odb = (re) => lekari.lekari.filter((l) => re.test(lekari.odbory[l[4]])), LUDI = (n) => obce.filter((o) => o.kraj === n).reduce((s, o) => s + o.obyv, 0);
   const vKrajoch = (l) => Object.entries(KRAJ).map(([k, n]) => ({ n: n.replace(' kraj', ''), p: l.filter((x) => x.includes(k)).length, na10: (10000 * l.filter((x) => x.includes(k)).length) / LUDI(n) })).sort((a, b) => b.na10 - a.na10);
   const dosp = odb(/všeobecné lekárstvo/i), dorast = odb(/všeobecná starostlivosť o deti a dorast/i), zub = odb(/zubné lekárstvo/i), kat = (k) => json('data/nemocnice.json').siet.nemocnice.filter((x) => x.kat === k).length;
@@ -60,6 +63,9 @@ export async function nacitaj(koren) {
     skupin: rozdiely.length, rozdielAspon: (eur) => rozdiely.filter((r) => r >= eur - 1e-9).length, kosik,
     kupele: { den: den(kup.datum), zariadeni: kup.kupele.length, miesta: [...new Set(kup.kupele.map((x) => x.m))].sort((a, b) => a.localeCompare(b, 'sk')) },
     ambulancie: { den: den(lekari.datum), dospeli: dosp.length, deti: dorast.length, body: dosp.filter((l) => l[0]).map((l) => [l[0], l[1]]), kraje: vKrajoch(dosp) }, zubov: zub.length, zubariKraje: vKrajoch(zub), zubari: vKrajoch(zub).map((x) => [x.n, x.na10]),
+    dzusy: { letakov: letaky.size, grapefruit: [...letaky].filter((t) => /grapefruit|grapefr|grepov/i.test(t)).length, jablko: [...letaky].filter((t) => /jablkov/i.test(t)).length, pomaranc: [...letaky].filter((t) => /pomaranč/i.test(t)).length },
+    // Odborné ambulancie bez všeobecných lekárov, zubárov a pediatrov; ambulancia s viacerými odbormi sa počíta v každom z nich
+    odbornici: [['Gynekológia a pôrodníctvo'], ['Vnútorné lekárstvo'], ['Oftalmológia'], ['Neurológia'], ['Chirurgia']].map(([n]) => [n, lekari.lekari.filter((l) => /ambulanc/i.test(l[2].split(',')[0]) && (lekari.odbory[l[4]] ?? '').split(/,\s*/).includes(n)).length]),
     gastro: { pocet: gas.length, miest: new Set(gas.map((l) => mestoZ(l[3]))).size, body: gas.filter((l) => l[0]).map((l) => [l[0], l[1]]), kraje: vKrajoch(gas) }, zubyMesta,
     siet: [['I', kat('I')], ['II-V', kat('II-V')], ['S', kat('S')], ['P', kat('P')]],
     vydaj: { den: den(akt.iso), spolu: akt.kody.length, volne: akt.kody.filter((k) => spVydaj[k] === 'F').length }, vypadky: { den: den(vyp.datum), spolu: vypadli.length, sNahradou: vypadli.filter(Boolean).length },

@@ -296,40 +296,40 @@
     [0.3, "Koľko slovenských obcí sa volá Lúčka?", "Koľko slovenských obcí sa volá Lúčka?"],
     [6.7, "Až štyri. Rovnako často nájdeš na mape aj Porúbku.", "Až 4. Rovnako často nájdeš na mape aj Porúbku."]
   ],
-  "reels/slovensko-sto-policok": [
-    [0.3, "Rozdeľme Slovensko na sto políčok.", "Rozdeľme Slovensko na 100 políčok."],
-    [3.4, "Štyridsaťjeden by bol les, dvadsaťdeväť polia a sedemnásť lúky.", "41 by bol les, 29 polia a 17 lúky."]
+  "reels/kde-je-skolka": [
+    [0.3, "V koľkých slovenských obciach je škôlka?", "V koľkých slovenských obciach je škôlka?"],
+    [6.7, "Vo viac než polovici. Z ostatných deti dochádzajú do susedných obcí.", "Vo viac než polovici. Z ostatných deti dochádzajú do susedných obcí."]
   ],
-  "reels-doplatky/gastroenterolog-mapa": [
-    [0.3, "Bolí ťa často brucho? Gastroenterológa nájdeš v sedemdesiatich jeden mestách a obciach.", "Bolí ťa často brucho? Gastroenterológa nájdeš v 71 mestách a obciach."],
-    [7.6, "Najviac ambulancií na obyvateľa má Bratislavský kraj.", "Najviac ambulancií na obyvateľa má Bratislavský kraj."]
+  "reels-doplatky/odborne-ambulancie": [
+    [0.3, "Ktorých odborných ambulancií je na Slovensku najviac?", "Ktorých odborných ambulancií je na Slovensku najviac?"],
+    [4.6, "Gynekologických je vyše tisíc. Potom nasledujú interné a očné.", "Gynekologických je vyše tisíc. Potom nasledujú interné a očné."]
   ],
-  "reels-doplatky/limit-s-preukazom": [
-    [0.3, "Aký je štvrťročný limit doplatkov s preukazom ťažko zdravotne postihnutého?", "Aký je štvrťročný limit doplatkov s preukazom ťažko zdravotne postihnutého?"],
-    [6.7, "Dvanásť eur. Sumu nad limit vráti poisťovňa.", "12 eur. Sumu nad limit vráti poisťovňa."]
+  "reels-doplatky/dohoda-s-lekarom": [
+    [0.3, "Ako dlho najmenej platí dohoda s obvodným lekárom?", "Ako dlho najmenej platí dohoda s obvodným lekárom?"],
+    [6.7, "Šesť mesiacov. Potom si môžeš vybrať iného.", "6 mesiacov. Potom si môžeš vybrať iného."]
   ],
   "reels-doplatky/urologicka-od-kolkych": [
     [0.3, "Od koľkých rokov má muž nárok na prehliadku u urológa?", "Od koľkých rokov má muž nárok na prehliadku u urológa?"],
     [6.7, "Od päťdesiatich, raz za tri roky.", "Od 50 raz za 3 roky."]
   ],
-  "reels-doplatky/zubna-pohotovost-mapa": [
-    [0.3, "Zub ťa rozbolí cez víkend. Pohotovosť majú v dvadsiatich troch mestách.", "Zub ťa rozbolí cez víkend. Pohotovosť majú v 23 mestách."],
-    [7.4, "Hodiny si pred cestou over na webe kraja.", "Hodiny si pred cestou over na webe kraja."]
+  "reels-doplatky/grapefruit": [
+    [0.3, "Pred ktorým džúsom varujú letáky niektorých liekov?", "Pred ktorým džúsom varujú letáky niektorých liekov?"],
+    [6.7, "Pred grapefruitovým. Pozri si leták svojho lieku.", "Pred grapefruitovým. Pozri si leták svojho lieku."]
   ],
   "reels-fakticka/ako-najst-hlasovanie": [
     [0.3, "Zaujíma vás, ako poslanci hlasovali o rozpočte? Na webe stačí napísať jedno slovo.", "Zaujíma vás, ako poslanci hlasovali o rozpočte? Na webe stačí napísať jedno slovo."],
     [6.8, "Uvidíte aj to, ako hlasoval každý poslanec.", "Uvidíte aj to, ako hlasoval každý poslanec."]
   ],
-  "reels-fakticka/o-com-sa-hlasuje": [
-    [0.3, "O čom sa v parlamente hlasuje najčastejšie?", "O čom sa v parlamente hlasuje najčastejšie?"],
-    [4.2, "O spravodlivosti šesťstotridsaťštyrikrát, potom o daniach a rozpočte.", "O spravodlivosti 634-krát, potom o daniach a rozpočte."]
+  "reels-fakticka/najcastejsie-meneny-zakon": [
+    [0.3, "Ktorý zákon chceli poslanci a vláda meniť najčastejšie?", "Ktorý zákon chceli poslanci a vláda meniť najčastejšie?"],
+    [6.7, "Zákon o dani z príjmov. Týkalo sa ho štyridsať návrhov.", "Zákon o dani z príjmov. Týkalo sa ho 40 návrhov."]
   ],
-  "reels-fakticka/najcastejsie-slova": [
-    [0.3, "Ktoré slová zaznievajú v parlamente najčastejšie?", "Ktoré slová zaznievajú v parlamente najčastejšie?"],
-    [4.6, "Prvé je slovo zákon, druhé slovo ľudia a tretie slovo vláda.", "Prvé je slovo zákon, druhé slovo ľudia a tretie slovo vláda."]
+  "reels-fakticka/prepisy-ako-knihy": [
+    [0.3, "Koľko kníh by vyšlo z prepisov parlamentu?", "Koľko kníh by vyšlo z prepisov parlamentu?"],
+    [4.2, "Stosedemdesiatdeväť. Od októbra dvetisícdvadsaťtri tam zaznelo vyše štrnásť miliónov slov.", "179. Od októbra 2023 tam zaznelo vyše 14 miliónov slov."]
   ],
-  "reels-fakticka/kolko-treba-na-klub": [
-    [0.3, "Koľko poslancov treba na poslanecký klub?", "Koľko poslancov treba na poslanecký klub?"],
-    [6.7, "Aspoň osem. Ak ich ostane menej, klub zaniká.", "Aspoň 8. Ak ich ostane menej, klub zaniká."]
+  "reels-fakticka/ziadost-o-schodzu": [
+    [0.3, "Koľko poslancov si môže vyžiadať schôdzu?", "Koľko poslancov si môže vyžiadať schôdzu?"],
+    [6.7, "Aspoň tridsať. Predseda ju potom zvolá do siedmich dní.", "Aspoň 30. Predseda ju potom zvolá do 7 dní."]
   ]
 }

@@ -92,10 +92,10 @@ export function januar2(koren, obce) {
   };
 }
 
-/** Obce s rovnakým názvom, využitie pôdy, národné parky a mzda od roku 2009 (25. až 31. januára 2027). */
+/** Obce s rovnakým názvom, využitie pôdy, byty, škôlky a mzda od roku 2009 (25. až 31. januára 2027). */
 export function januar5(koren, obce) {
   const json = (f) => JSON.parse(fs.readFileSync(path.join(koren, 'data/obce', f), 'utf8'));
-  const podla = {}, uz = json('uzemie.json'), mz = json('okresy.json').mzda.SR, bt = json('sodb2.json').obce, poc = json('byvanie.json').obce, mst = new Set(json('mesta-statut.json').kody);
+  const podla = {}, uz = json('uzemie.json'), mz = json('okresy.json').mzda.SR, bt = json('sodb2.json').obce, poc = json('byvanie.json').obce, mst = new Set(json('mesta-statut.json').kody), sk = json('skoly.json');
   for (const o of obce) (podla[o.n] ??= []).push({ okr: o.okr, obyv: o.obyv, p: o.p });
   const viac = Object.entries(podla).filter(([, a]) => a.length > 1).map(([n, a]) => ({ n, obce: a.sort((x, y) => y.obyv - x.obyv) })).sort((a, b) => b.obce.length - a.obce.length || a.n.localeCompare(b.n, 'sk'));
   let ha = 0; const p = {};
@@ -107,6 +107,7 @@ export function januar5(koren, obce) {
   return {
     menovci: { nazvov: viac.length, obci: viac.reduce((s, x) => s + x.obce.length, 0), top: viac.filter((x) => x.obce.length > 3) }, obci: obce.length,
     poda: { rok: uz.rok, ha: Math.round(ha), p: Object.fromEntries(Object.entries(p).map(([k, v]) => [k, (100 * v) / ha])), les: naj('les'), orna: naj('orna') },
+    skolky: { obci: obce.filter((o) => sk.obce[o.kod]?.typy.ms?.[0]).length, den: sk.aktualizovane.slice(0, 10).split('-').reverse().map(Number).join('. ') },
     byty: { obci: by.length, izby: vaz('izby'), m2: vaz('m2'), mesta: mb, naj: mb[0], min: mb.find((o) => o.n === 'Žiar nad Hronom') }, mzdaRad: Object.entries(mz).sort().map(([r, v]) => [Number(r), v]),
   };
 }

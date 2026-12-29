@@ -493,13 +493,13 @@ export const TEMY = {
     const B = D.byty, b = body('j5-izb-2'), z = 'Zdroj: ŠÚ SR, sčítanie 2021', dole = B.mesta.filter((o) => o.m2 === B.min.m2);
     return {
       snimky: [
-        { typ: 'g', obr: obr('j5-izb-1'), hore: 290, nadpis: 'Koľko miesta<br>máme doma?', velkost: 88, html: velke(`${cis(Math.round(B.m2))} m²`, 'má v priemere byt alebo rodinný dom na Slovensku', { v: 160, y: 1050, f: '#ffc04d', tien: 90 }), zdroj: z },
-        { typ: 'g', obr: obr('j5-izb-2'), nadpis: 'Mesto s najväčšími bytmi<br>a mesto s najmenšími', velkost: 70, p: [[STRED(`<b style="font-size:54px;color:#ffc04d">${B.naj.m2} m²</b><br>${B.naj.n}`), b.naj[0], b.naj[1] + 60, 36, '#fff'], [STRED(`<b style="font-size:54px;color:#8fb4ff">${B.min.m2} m²</b><br>${B.min.n}`), b.min[0], b.min[1] + 60, 36, '#fff']], html: veta('Jeden štvorec je jeden meter štvorcový.', 1115), zdroj: z },
+        { typ: 'g', obr: obr('j5-izb-2'), nadpis: 'Ktoré mesto má najväčšie<br>byty a ktoré najmenšie?', velkost: 70, p: [[STRED(`<b style="font-size:54px;color:#ffc04d">${B.naj.m2} m²</b><br>${B.naj.n}`), b.naj[0], b.naj[1] + 60, 36, '#fff'], [STRED(`<b style="font-size:54px;color:#8fb4ff">${B.min.m2} m²</b><br>${B.min.n}`), b.min[0], b.min[1] + 60, 36, '#fff']], html: veta('Jeden štvorec je jeden meter štvorcový.', 1115), zdroj: z },
+        { typ: 'g', obr: obr('j5-izb-1'), hore: 290, nadpis: 'Priemerný byt<br>na Slovensku', velkost: 88, html: velke(`${cis(Math.round(B.m2))} m²`, 'v priemere, rátame byty aj rodinné domy', { v: 160, y: 1050, f: '#ffc04d', tien: 90 }), zdroj: z },
       ],
       kontrola: Math.round(B.m2) === 92 && B.naj.n === 'Nesvady' && dole.map((o) => o.n).join() === 'Žiar nad Hronom,Čierna nad Tisou' && B.mesta.at(-1).m2 === B.min.m2,
       text: `Priemerný byt alebo rodinný dom na Slovensku má asi ${Math.round(B.m2)} m² a ${cis(B.izby, 1)} obytnej miestnosti.\n\nMestá s najväčšími bytmi:\n${B.mesta.slice(0, 3).map((o, i) => `${i + 1}. ${o.n}: ${o.m2} m²`).join('\n')}\n\nNajmenšie sú v mestách ${dole.map((o) => o.n).join(' a ')}, v oboch ${B.min.m2} m². V Bratislave je to ${B.mesta.find((o) => o.n === 'Bratislava').m2} m².\n\nRozhoduje najmä to, či v meste prevažujú rodinné domy alebo paneláky.\n\nKoľko miesta by ti stačilo?\n\nZdroj: Štatistický úrad SR, sčítanie obyvateľov, domov a bytov 2021, vlastný výpočet`,
       tagy: `${TAGY} #byvanie #byt #dom`,
-      popisy: [`Byt s tromi izbami pri pohľade zhora. Priemerný byt alebo dom má asi ${Math.round(B.m2)} m².`, `Dve podlahy zo štvorcov: ${B.naj.n} ${B.naj.m2} m², ${B.min.n} ${B.min.m2} m².`],
+      popisy: [`Dve podlahy zo štvorcov: ${B.naj.n} ${B.naj.m2} m², ${B.min.n} ${B.min.m2} m².`, `Byt s tromi izbami pri pohľade zhora. Priemerný byt alebo dom má asi ${Math.round(B.m2)} m².`],
     };
   },
 };

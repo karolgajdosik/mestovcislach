@@ -454,70 +454,67 @@ export const REELS = {
       tagy: '#slovensko #mestovcislach #kviz #obec #lucka',
     };
   },
-  'mesto/slovensko-sto-policok': (D) => {
-    const p = D.poda.p, b = body('j5-pol-1'), x = (k) => Math.round(p[k]);
+  'mesto/kde-je-skolka': (D) => {
+    const n = D.skolky.obci;
     return {
-      kontrola: x('les') === 41 && x('orna') === 29 && x('ttp') === 17 && x('zast') === 5,
-      obraz: { typ: 'scena', scena: ['j5-pol-1-0', 'j5-pol-1'], posun: -50, nadpis: 'Keby malo Slovensko sto políčok', velkostNadpisu: 90, body: [[`les <b>${x('les')}</b>`, ...b.les, '#7dffa8'], [`polia <b>${x('orna')}</b>`, ...b.orna, '#ffc04d'], [`lúky <b>${x('ttp')}</b>`, ...b.ttp, '#c6f59a'], [`zástavba <b>${x('zast')}</b>`, b.zast[0] - 70, b.zast[1] - 10, '#ffb09c']], vy: 1385, veta: 'Domy, cesty a dvory zaberú len päť.', zaver: 'Čo by na políčkach prevládalo u teba?', zdroj: `Zdroj: ŠÚ SR, ${D.poda.rok}` },
-      text: `Rozdeľme Slovensko na sto rovnakých políčok:\n\n• ${x('les')} lesov\n• ${x('orna')} polí\n• ${x('ttp')} lúk a pasienkov\n• ${x('zast')} zastavaných plôch\n• zvyšok sú voda, záhrady, sady, vinice a ostatné plochy\n\nČakal si viac lesa, alebo menej?\n\nZdroj: Štatistický úrad SR, výmera územia podľa katastra ${D.poda.rok}, zaokrúhlené`,
-      tagy: '#slovensko #mestovcislach #les #polia #priroda',
+      kontrola: Math.round((10 * n) / D.obci) === 6,
+      obraz: { typ: 'kviz3d', scena: ['j5-skl-1-0', 'j5-skl-1'], posun: -30, nadpis: 'V koľkých slovenských obciach je škôlka?', velkostNadpisu: 84, moznosti: ['Asi v tretine', 'Vo viac než polovici', 'Skoro vo všetkých'], spravna: 1, vysvetlenie: `V ${cis(n)} z ${cis(D.obci)}, teda asi v šiestich z desiatich.`, zdroj: `Zdroj: ministerstvo školstva, ${D.skolky.den}` },
+      text: `V koľkých slovenských obciach je škôlka?\n\nVo viac než polovici. Aspoň jednu materskú školu má ${cis(n)} z ${cis(D.obci)} obcí, teda asi šesť z desiatich. Z ostatných deti dochádzajú do susedných obcí a miest.\n\nJe škôlka aj u vás?\n\nZdroj: ministerstvo školstva, Digitálna mapa škôl k ${D.skolky.den}, vlastný výpočet`,
+      tagy: '#slovensko #mestovcislach #kviz #skolka #deti',
     };
   },
-  'doplatky/gastroenterolog-mapa': (D) => {
-    const G = D.gastro, a = G.kraje[0], z = G.kraje.at(-1), na = (x) => cis(x.na10 * 10, 1);
+  'doplatky/odborne-ambulancie': (D) => {
+    const O = D.odbornici, b = body('j5-spe-1'), m = ['gyneko-<br>lógia', 'interné', 'očné', 'neuro-<br>lógia', 'chirurgia'];
     return {
-      kontrola: G.pocet === 258 && G.miest === 71 && a.n === 'Bratislavský' && z.n === 'Trnavský',
-      obraz: { typ: 'scena', scena: ['j5-gas-1-0', 'j5-gas-1'], nadpis: 'Kde na Slovensku nájdeš gastroenterológa?', velkostNadpisu: 80, cislo: G.pocet, vx: 400, vy: 665, veta: `ambulancií v ${G.miest}<br>mestách a obciach`, zaver: 'Najmenej na obyvateľa ich má Trnavský kraj.', zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
-      text: `Gastroenterológ lieči ťažkosti so žalúdkom, črevami a pečeňou. V registroch krajov je ${G.pocet} takýchto ambulancií pre dospelých v ${G.miest} mestách a obciach.\n\nNajviac ich je v Bratislavskom kraji, ${na(a)} na stotisíc obyvateľov, najmenej v Trnavskom, ${na(z)}.\n\nAko ďaleko to máš k svojmu?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, Štatistický úrad SR, vlastný výpočet`,
-      tagy: '#slovensko #doplatkyliekov #zdravie #lekar #gastroenterologia',
+      kontrola: O.every((x, i) => i === 0 || x[1] < O[i - 1][1]) && O[0][1] > 1000 && O[1][1] < 1000,
+      obraz: { typ: 'scena', scena: ['j5-spe-1-0', 'j5-spe-1'], posun: -30, nadpis: 'Ktorých odborných ambulancií je najviac?', velkostNadpisu: 84, body: O.map(([, v], i) => [`<b>${cis(v)}</b><br>${m[i]}`, b[`d${i}`][0], b[`d${i}`][1] + 75, '#fff']), vy: 1385, veta: 'Najviac je gynekologických.', zaver: 'Bez zubárov, všeobecných a detských lekárov.', zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `Ktorých odborných ambulancií je na Slovensku najviac?\n\n${O.map(([n, v], i) => `${i + 1}. ${n.toLowerCase()}: ${cis(v)}`).join('\n')}\n\nZubárov, všeobecných a detských lekárov sme nerátali, tých je viac.\n\nAmbulancie v okolí aj s kontaktmi nájdeš u nás na webe.\n\nKtorého lekára sa ti hľadá najťažšie?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #lekar #ambulancia',
     };
   },
-  'doplatky/limit-s-preukazom': () => ({
-    obraz: { typ: 'kviz3d', scena: ['j5-tzp-1-0', 'j5-tzp-1'], posun: -150, nadpis: 'Aký limit na doplatky máš s preukazom ŤZP?', velkostNadpisu: 80, moznosti: ['12 €', '30 €', '50 €'], spravna: 0, vysvetlenie: 'Platí na štvrťrok. Pri nízkom príjme je limit 0 €.', zdroj: 'Zdroj: zákon č. 363/2011, § 87a' },
-    text: 'Aký je v roku 2027 štvrťročný limit doplatkov za lieky s preukazom ŤZP?\n\n12 €. Pri nízkom príjme je to 0 €. Do limitu sa počíta doplatok za najlacnejší náhradný liek a sumu nad limit vráti poisťovňa.\n\nTipol si správne?\n\nZdroj: zákon č. 363/2011 Z. z., § 87a, znenie od 1. 1. 2027',
-    tagy: '#slovensko #doplatkyliekov #zdravie #kviz #tzp',
+  'doplatky/dohoda-s-lekarom': () => ({
+    obraz: { typ: 'kviz3d', scena: ['j5-doh-1-0', 'j5-doh-1'], posun: -10, nadpis: 'Ako dlho najmenej platí dohoda s lekárom?', velkostNadpisu: 84, moznosti: ['Jeden mesiac', 'Šesť mesiacov', 'Dva roky'], spravna: 1, vysvetlenie: 'Skôr ho zmeníš len v prípadoch, ktoré určuje zákon.', zdroj: 'Zdroj: zákon č. 576/2004, § 12' },
+    text: 'Ako dlho najmenej platí dohoda s obvodným lekárom?\n\nŠesť mesiacov. Dohoda o poskytovaní zdravotnej starostlivosti sa uzatvára písomne a najmenej na tento čas. Potom môžeš od nej odstúpiť a vybrať si iného lekára. Skôr to ide len v prípadoch, ktoré určuje zákon.\n\nObvodných lekárov v okolí nájdeš u nás na webe.\n\nTipol si správne?\n\nZdroj: zákon č. 576/2004 Z. z. o zdravotnej starostlivosti, § 12',
+    tagy: '#slovensko #doplatkyliekov #zdravie #kviz #lekar',
   }),
   'doplatky/urologicka-od-kolkych': () => ({
-    obraz: { typ: 'kviz3d', scena: ['j5-uro-1-0', 'j5-uro-1'], posun: -80, nadpis: 'Od koľkých rokov má muž nárok na prehliadku u urológa?', velkostNadpisu: 76, moznosti: ['Od 40 rokov', 'Od 50 rokov', 'Od 60 rokov'], spravna: 1, vysvetlenie: 'Raz za tri roky. Pri rakovine prostaty v rodine už po štyridsiatke.', zdroj: 'Zdroj: zákon č. 577/2004' },
+    obraz: { typ: 'kviz3d', scena: ['j5-uro-3-0', 'j5-uro-3'], posun: -20, nadpis: 'Od koľkých rokov má muž nárok na prehliadku u urológa?', velkostNadpisu: 76, moznosti: ['Od 40 rokov', 'Od 50 rokov', 'Od 60 rokov'], spravna: 1, vysvetlenie: 'Raz za tri roky. Pri rakovine prostaty v rodine už po štyridsiatke.', zdroj: 'Zdroj: zákon č. 577/2004' },
     text: 'Od koľkých rokov má muž nárok na preventívnu prehliadku u urológa?\n\nOd 50 rokov, raz za tri roky. Hradí ju poisťovňa. Ak mal rakovinu prostaty otec, brat alebo syn, nárok je už nad 40 rokov.\n\nPri ťažkostiach nečakaj na prevenciu a choď k lekárovi hneď.\n\nPošli to otcovi alebo manželovi.\n\nZdroj: zákon č. 577/2004 Z. z., príloha č. 2, znenie od 1. 1. 2027',
     tagy: '#slovensko #doplatkyliekov #zdravie #kviz #prevencia',
   }),
-  'doplatky/zubna-pohotovost-mapa': (D) => {
-    const M = D.zubyMesta;
-    return {
-      kontrola: M.length === 23,
-      obraz: { typ: 'scena', scena: ['j5-zub-1-0', 'j5-zub-1'], nadpis: 'Zub ťa rozbolí cez víkend. Kam ísť?', velkostNadpisu: 84, cislo: M.length, vx: 330, vy: 665, veta: 'miest má zubnú<br>pohotovosť', zaver: 'Hodiny si pred cestou over na webe kraja.', zdroj: `Zdroj: e-VÚC, ${D.pohotovostiDen}` },
-      text: `Zubnú pohotovosť majú podľa registrov krajov v ${M.length} mestách:\n\n${M.map((x) => x[0]).join(', ')}.\n\nNeslúži sa všade každý deň, preto si hodiny pred cestou over na webe svojho kraja.\n\nUlož si to, raz sa to zíde.\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.pohotovostiDen}`,
-      tagy: '#slovensko #doplatkyliekov #zdravie #zubar #pohotovost',
-    };
-  },
+  'doplatky/grapefruit': (D) => ({
+    kontrola: D.dzusy.grapefruit > 35 && D.dzusy.letakov > 1000,
+    obraz: { typ: 'kviz3d', scena: ['j5-dzu-1-0', 'j5-dzu-1'], posun: -60, nadpis: 'Pred ktorým džúsom varujú letáky niektorých liekov?', velkostNadpisu: 78, moznosti: ['Jablkový', 'Pomarančový', 'Grapefruitový'], spravna: 2, vysvetlenie: `Grapefruit spomína ${D.dzusy.grapefruit} z ${cis(D.dzusy.letakov)} letákov na našom webe.`, zdroj: 'Zdroj: príbalové letáky, ŠÚKL' },
+    text: `Pred ktorým džúsom varujú letáky niektorých liekov?\n\nPred grapefruitovým. Grapefruit môže zmeniť množstvo lieku v krvi, a tým aj jeho účinok. Spomína ho ${D.dzusy.grapefruit} z ${cis(D.dzusy.letakov)} príbalových letákov, ktoré máme na webe.\n\nČi sa to týka aj tvojho lieku, nájdeš v letáku, alebo sa opýtaj lekárnika.\n\nVedel si to?\n\nZdroj: príbalové letáky liekov, ŠÚKL, vlastný výpočet`,
+    tagy: '#slovensko #doplatkyliekov #lieky #kviz #grapefruit',
+  }),
   'fakticka/ako-najst-hlasovanie': (D) => ({
     kontrola: D.hlasovani === 4757,
     obraz: { typ: 'scena', scena: ['j5-hla-1-0', 'j5-hla-1'], nadpis: 'Ako zistíte, ako poslanci hlasovali?', velkostNadpisu: 80, vy: 1385, veta: 'Stačí napísať jedno slovo.', zaver: `Na webe je ${cis(D.hlasovani)} hlasovaní.`, zdroj: `Zdroj: nrsr.sk, ${D.stav}` },
     text: `Ako poslanci hlasovali o rozpočte alebo o dôchodkoch? Zistíte to za pol minúty:\n\n1. otvorte na našom webe stránku Hlasovania\n2. napíšte slovo, číslo tlače alebo schôdzu\n3. vyberte hlasovanie a uvidíte, ako hlasoval každý poslanec\n\nK ${D.stav} je tam ${cis(D.hlasovani)} hlasovaní od októbra 2023.\n\nKtoré hlasovanie si pozriete ako prvé?\n\nZdroj: nrsr.sk`,
     tagy: '#slovensko #parlament #narodnarada #hlasovanie #poslanci',
   }),
-  'fakticka/o-com-sa-hlasuje': (D) => {
-    const T = D.oblasti.temy, b = body('j5-tem-1'), m = ['spravod-<br>livosť', 'dane<br>a rozpočet', 'ekono-<br>mika', 'rodina,<br>soc. veci', 'doprava<br>a bývanie'];
+  'fakticka/najcastejsie-meneny-zakon': (D) => {
+    const T = D.novely.top;
     return {
-      kontrola: T.slice(0, 5).map((x) => x[1]).join() === '634,512,495,354,271',
-      obraz: { typ: 'scena', scena: ['j5-tem-1-0', 'j5-tem-1'], posun: -50, nadpis: 'O čom sa v parlamente hlasuje najčastejšie?', velkostNadpisu: 80, body: T.slice(0, 5).map(([, v], i) => [`<b>${v}</b><br>${m[i]}`, b[`d${i}`][0], b[`d${i}`][1] + 75, '#fff']), vy: 1385, veta: 'Jedna zložka je desať hlasovaní.', zaver: 'Najviac hlasovaní bolo o spravodlivosti.', zdroj: `Zdroj: nrsr.sk, ${D.stav}` },
-      text: `O čom sa v Národnej rade hlasuje najčastejšie? Počet hlasovaní od októbra 2023:\n\n${T.slice(0, 5).map(([n, v]) => `• ${n}: ${v}`).join('\n')}\n\nOblasti určujeme podľa názvu zákona, jedno hlasovanie môže patriť do viacerých.\n\nKtorá oblasť zaujíma vás?\n\nZdroj: nrsr.sk k ${D.stav}, vlastné triedenie`,
-      tagy: '#slovensko #parlament #narodnarada #zakony #hlasovanie',
+      kontrola: T[0][0] === '595/2003' && T[0][1] > T[1][1] + 5 && D.novely.tlaci > 600,
+      obraz: { typ: 'kviz3d', scena: ['j5-zak-1-0', 'j5-zak-1'], posun: -90, nadpis: 'Ktorý zákon chceli poslanci a vláda meniť najčastejšie?', velkostNadpisu: 76, moznosti: ['Trestný zákon', 'Zákon o dani z príjmov', 'Zákonník práce'], spravna: 1, vysvetlenie: `Týkalo sa ho ${T[0][1]} zo ${D.novely.tlaci} návrhov od októbra 2023.`, zdroj: `Zdroj: nrsr.sk, ${D.stav}` },
+      text: `Ktorý zákon chceli poslanci a vláda meniť najčastejšie?\n\nZákon o dani z príjmov. Od októbra 2023 sa v parlamente hlasovalo o ${D.novely.tlaci} návrhoch, ktoré menia iný zákon, a tohto sa týkalo ${T[0][1]} z nich. Druhý je zákon o sociálnom poistení (${T[1][1]}) a tretí Trestný zákon (${T[2][1]}).\n\nRátame zákon, ktorý je v názve návrhu uvedený ako prvý.\n\nTipli ste si správne?\n\nZdroj: nrsr.sk k ${D.stav}, vlastný výpočet`,
+      tagy: '#slovensko #parlament #narodnarada #kviz #zakony',
     };
   },
-  'fakticka/najcastejsie-slova': (D) => {
-    const S = D.slova.top;
+  'fakticka/prepisy-ako-knihy': (D) => {
+    const n = Math.round(D.slova.slov / 80000), mil = cis(D.slova.slov / 1e6, 1);
     return {
-      kontrola: S.slice(0, 5).map((x) => x[0]).join() === 'zákon,ľudia,vláda,minister,Slovensko' && Math.round(S[0][1] / 1000) === 86 && Math.round(S[1][1] / 1000) === 42,
-      obraz: { typ: 'scena', scena: ['j5-slo-1-0', 'j5-slo-1'], posun: 230, nadpis: 'Ktoré slová zaznievajú v parlamente najčastejšie?', velkostNadpisu: 76, vy: 1385, veta: 'Slovo zákon zaznelo 86-tisíckrát.', zaver: 'Slovo ľudia 42-tisíckrát.', zdroj: `Zdroj: prepisy nrsr.sk, ${D.stav}` },
-      text: `Prešli sme prepisy vystúpení v Národnej rade od októbra 2023. Najčastejšie v nich zaznievajú slová:\n\n${S.slice(0, 5).map(([n, v], i) => `${i + 1}. ${n}: ${cis(v)}`).join('\n')}\n\nSlovo rátame vo všetkých tvaroch. Spojky, zámená, slovesá a oslovenia sme vynechali.\n\nPrekvapilo vás poradie?\n\nZdroj: prepisy rozpravy na nrsr.sk k ${D.stav}, výber slov a výpočet vlastný`,
-      tagy: '#slovensko #parlament #narodnarada #rozprava',
+      kontrola: n === 179 && mil === '14,3',
+      obraz: { typ: 'scena', scena: ['j5-slo-4-0', 'j5-slo-4'], posun: 150, nadpis: 'Koľko kníh by vyšlo z prepisov parlamentu?', velkostNadpisu: 84, cislo: n, vx: 400, vy: 655, veta: 'kníh po 80-tisíc<br>slov', zaver: `Spolu je to ${mil} milióna slov.`, zdroj: `Zdroj: prepisy nrsr.sk, ${D.stav}` },
+      text: `Koľko kníh by vyšlo z toho, čo od októbra 2023 zaznelo v Národnej rade?\n\nAsi ${n}. Prepisy vystúpení majú spolu ${mil} milióna slov a na jednu knihu sme rátali 80-tisíc.\n\nVedenie schôdze sme nerátali.\n\nKoľko kníh prečítate za rok vy?\n\nZdroj: prepisy rozpravy na nrsr.sk k ${D.stav}, vlastný výpočet`,
+      tagy: '#slovensko #parlament #narodnarada #rozprava #knihy',
     };
   },
-  'fakticka/kolko-treba-na-klub': () => ({
-    obraz: { typ: 'kviz3d', scena: ['j5-klu-1-0', 'j5-klu-1'], posun: -110, nadpis: 'Koľko poslancov treba na poslanecký klub?', velkostNadpisu: 80, moznosti: ['Aspoň 5', 'Aspoň 8', 'Aspoň 15'], spravna: 1, vysvetlenie: 'Ak ich počas volebného obdobia zostane menej, klub zaniká.', zdroj: 'Zdroj: zákon č. 350/1996, § 64' },
-    text: 'Koľko poslancov treba na poslanecký klub?\n\nAspoň osem. Ak ich počas volebného obdobia zostane menej, klub zaniká. Každý poslanec môže byť len v jednom klube.\n\nTipli ste si správne?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 64',
-    tagy: '#slovensko #parlament #narodnarada #kviz #poslanci',
+  'fakticka/ziadost-o-schodzu': () => ({
+    obraz: { typ: 'kviz3d', scena: ['j5-zvo-1-0', 'j5-zvo-1'], posun: -50, nadpis: 'Koľko poslancov si môže vyžiadať schôdzu?', velkostNadpisu: 84, moznosti: ['Aspoň 15', 'Aspoň 30', 'Aspoň 76'], spravna: 1, vysvetlenie: 'Je to pätina zo 150. Predseda ju potom zvolá do siedmich dní.', zdroj: 'Zdroj: Ústava SR, čl. 83' },
+    text: 'Koľko poslancov si môže vyžiadať schôdzu Národnej rady?\n\nAspoň tridsať, teda pätina zo všetkých 150. Predseda ju potom zvolá tak, aby sa začala do siedmich dní.\n\nTipli ste si správne?\n\nZdroj: Ústava Slovenskej republiky, čl. 83',
+    tagy: '#slovensko #parlament #narodnarada #kviz #ustava',
   }),
 };

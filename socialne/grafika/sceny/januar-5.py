@@ -1,4 +1,4 @@
-"""Scény Mesta v číslach na 25. až 31. januára 2027: python3 januar-5.py star1|star2|luc1|luc2|luckviz|vodo1|vodo2|pol1|pol2|mzdy|izb1|izb2 (náhľad PCT=40).
+"""Scény Mesta v číslach na 25. až 31. januára 2027: python3 januar-5.py star1|star2|luc1|luc2|luckviz|vodo1|vodo2|pol1|pol2|mzdy|izb1|izb2|skl1 (náhľad PCT=40).
 Doplatky a Faktická sú v januar-5-doplatky.py a januar-5-fakticka.py, tabuľa s chodcami v tabula.py (chodci1|chodci2)."""
 from importlib import import_module
 globals().update({k:v for k,v in vars(import_module('januar-3')).items() if not k.startswith('__')})
@@ -148,3 +148,17 @@ if W=='izb2': # jeden štvorec je meter štvorcový
         s.point((X,y1-1.4,1.0),18,(1,.7,.35),.2);s.an(k,(X,y0-.35,.1))
     for x,y,c,r in((-3.0,-.9,'#23b39a',.2),(-1.4,.2,'#c8102e',-.2),(-.3,-1.2,'#8b5cf6',.1),(2.3,-.3,'#ffb52e',.2),(3.4,-1.0,'#1f7ae0',-.2)):osoba(s,(x,y,.15),c,1.35,r,False)
     hviezdy(s,110,14,16,6,14);s.cam((0,-13.6,11.6),(.25,-.1,.3),45,shift=(0,.0));s.render('j5-izb-2',.4)
+if W=='skl1': # škôlka s ihriskom
+    s=S('mesto',**R,**NOC);f=NIZ;krajina(s,f,-17,17,-12,22,'#2b6446');vecer(s,10,.8);s.area((-5,-10,8),(0,0,1.5),4,760,(1,.88,.66),True);m=lambda c,e=0,r=.6:s.mat(c,rough=r,e=e);ok=m('#ffd98a',1.8,.4);b=m('#7a4a2a')
+    for x,w,h,c in((-1.75,2.3,2.0,'#ffb52e'),(1.75,2.3,2.0,'#38b8e8'),(0,1.6,2.7,'#e8505b')):s.box((x,3.0,h/2+.05),(w,1.9,h),m(c),.04);s.box((x,3.0,h+.12),(w+.24,2.1,.16),m('#ffffff'),.04)
+    for x in(-2.3,-1.2,1.2,2.3):s.box((x,2.02,1.15),(.74,.06,.78),m('#ffffff'));s.box((x,1.98,1.15),(.62,.06,.66),ok);s.box((x,1.95,1.15),(.05,.04,.66),m('#ffffff'))
+    s.box((0,2.02,.75),(.74,.08,1.35),m('#ffffff'),.02);s.box((0,1.97,.72),(.6,.06,1.2),b,.02);s.cyl((0,2.02,2.1),.34,.08,ok,.01,(math.pi/2,0,0),40);napis(s,'ŠKÔLKA',(0,2.15,3.2),.56,m('#ffffff',1.2));s.poly([(-.5,-11.8),(.5,-11.8),(.42,2.1),(-.42,2.1)],-.05,.06,m('#8b95a8'))
+    for i in range(17): # plot z pasteliek
+        x=-4.0+i*.5
+        if abs(x)>.6:c=C6[i%6];s.cyl((x,-2.55,.42),.1,.75,m(c),.01,n=6);s.cyl((x,-2.55,.9),.1,.22,m('#f1d3a4'),0,n=6,r2=.01)
+    r=m('#e8505b');[s.box((-2.95+q,.55,.75),(.07,.07,1.4),m('#ffd23e'),.01) for q in(-.3,.3)];s.box((-2.95,.55,1.4),(.75,.5,.07),m('#ffd23e'),.02);s.box((-2.95,-.35,.75),(.55,1.75,.06),r,.03,(.75,0,0));[s.box((-2.95,.85,.25+k*.28),(.6,.05,.05),m('#ffd23e')) for k in range(4)]
+    s.box((2.6,-.2,.12),(1.9,1.4,.2),m('#e2c38a'),.03);[s.box((2.6+dx,-.2+dy,.2),(w,d,.16),b,.02) for dx,dy,w,d in((0,.72,2.0,.1),(0,-.72,2.0,.1),(.98,0,.1,1.5),(-.98,0,.1,1.5))];s.cyl((2.25,.1,.36),.18,.3,m('#c9a05e'),.02,n=20,r2=.12);s.cyl((2.9,-.4,.33),.13,.24,m('#1f7ae0'),.01,n=20,r2=.17)
+    for x,y,c,v,q in((-2.95,.5,'#23b39a',.8,0),(-1.9,-.6,'#8b5cf6',.85,.3),(-1.2,-1.5,'#ffb52e',.85,-.2),(1.15,-1.3,'#c8102e',.85,.2),(2.3,-.55,'#1f7ae0',.75,.4),(3.0,.1,'#ff6a3c',.75,-.5),(-.35,-.3,'#38c8ff',.85,.1)):osoba(s,(x,y,1.45 if (x,y)==(-2.95,.5) else .06),c,v,q,False)
+    osoba(s,(.55,.7,.06),'#c8102e',1.45,-.1,False);s.sph((-.75,-1.9,.24),.18,m('#ffd23e'),n=20)
+    for x in(-2.5,0,2.5):s.point((x,.9,1.7),18,(1,.7,.35),.2)
+    les(s,f,lambda x,y:y>5.4 or abs(x)>5.2 and y>-2,340,-15,15,-2,19,(1,1.9),0,('#2f7d45','#27693f','#3b8f4a'));hviezdy(s,130,17,20,7,17);s.cam((0,-14.6,6.4),(0,.3,1.2),35,shift=(0,.0));s.render('j5-skl-1',.45)

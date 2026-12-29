@@ -52,6 +52,10 @@ export async function nacitaj(koren) {
   const navrhy = { poslanci: [0, 0], vlada: [0, 0] }, tlace = {};
   for (const x of hlasovania) if (x.tlac && /^(\d+\.\s*)?(vládny )?návrh\b.*zákon/is.test(x.title) && !/skrátené legislatívne/i.test(x.title)) tlace[x.tlac] = 1;
   for (const t of Object.keys(tlace)) { const s = `extra/law/${t}.json`; if (!fs.existsSync(path.join(repo, s))) continue; const l = json(s), k = /^poslan/i.test(l.submitter) ? 'poslanci' : /^vláda/i.test(l.submitter) ? 'vlada' : null; if (k) { navrhy[k][0]++; if (l.zbierka) navrhy[k][1]++; } }
+  // Prvý zákon, ktorý návrh podľa názvu mení, raz za každú tlač, o ktorej sa hlasovalo
+  const novely = {}, menene = {};
+  for (const x of hlasovania) { const m = x.tlac && !/skrátené legislatívne/i.test(x.title) && x.title.match(/ktorým sa (?:mení|dopĺňa)[^č]*?(?:zákon\p{L}* )?.*?č\.\s*(\d+\/\d{4})/isu); if (m) novely[x.tlac] ??= m[1]; }
+  for (const z of Object.values(novely)) menene[z] = (menene[z] ?? 0) + 1;
   const mestaK = new Set(JSON.parse(fs.readFileSync(path.join(koren, 'data/obce/mesta-statut.json'), 'utf8')).kody), jeMesto = (n, kraj) => obce.some((o) => o.n === n && o.kraj === kraj && mestaK.has(o.kod));
   const byd = Object.values(podlaObce), vMeste = byd.filter((x) => jeMesto(x.n, x.kraj)), sucet = (a) => a.reduce((s, x) => s + x.pocet, 0);
   const bez = hlasovania.filter((x) => x.counts.P === 0), rozdiel = (x) => x.counts.Z - (Math.floor((x.counts.Z + x.counts.P + x.counts['?'] + x.counts.N) / 2) + 1);
@@ -70,6 +74,7 @@ export async function nacitaj(koren) {
   const sTextom = vystupenia.filter((x) => x.text), slova = Object.fromEntries(Object.keys(TVARY).map((k) => [k, 0])); let slovSpolu = 0;
   for (const x of sTextom) for (const q of x.text.toLowerCase().match(/\p{L}+/gu) ?? []) { slovSpolu++; for (const k in TVARY) if (TVARY[k].test(q)) { slova[k]++; break; } }
   return {
+    novely: { tlaci: Object.keys(novely).length, top: Object.entries(menene).sort((a, b) => b[1] - a[1]).slice(0, 8) },
     oblasti: { bez: bezTemy, temy: Object.entries(oblasti).sort((a, b) => b[1] - a[1]) }, slova: { prejavov: sTextom.length, slov: slovSpolu, top: Object.entries(slova).sort((a, b) => b[1] - a[1]) },
     pozmenujuce: { spolu: dvoj(pozm), rozprava: dvoj(zRozpravy), vybory: dvoj(zVyborov) }, prezentacie: { spolu: prez.length, pod: prez.filter((x) => x < 76).length }, vratene: dvoj(vratene), dovera, vyhlasenie: { zakonov: cakanie.length, median: cakanie[cakanie.length >> 1] },
     rekord: { dni: rekord.slice(0, 5), od: vRekord[0].datetime.slice(11, 16), do: vRekord.at(-1).datetime.slice(11, 16), jeden, median: dniH[dniH.length >> 1], hlasovacichDni: dniH.length, mesiace: Object.entries(poMesiacoch).sort((a, b) => b[1] - a[1]).slice(0, 5) },

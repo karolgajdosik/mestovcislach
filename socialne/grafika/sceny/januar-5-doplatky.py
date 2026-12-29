@@ -1,4 +1,4 @@
-"""Scény Doplatkov na 25. až 31. januára 2027: python3 januar-5-doplatky.py blo1|blo2|uro1|uro2|gas1|gas2|pri1|pri2|zub1|zub2|tzp1|tzp2|feb1|feb2 (náhľad PCT=40)"""
+"""Scény Doplatkov na 25. až 31. januára 2027: python3 januar-5-doplatky.py blo1|blo2|uro1|uro2|uro3|gas1|gas2|pri1|pri2|zub1|zub2|tzp1|tzp2|feb1|feb2|spe1|doh1|dzu1 (náhľad PCT=40)"""
 from importlib import import_module
 globals().update({k:v for k,v in vars(import_module('januar-3-doplatky')).items() if not k.startswith('__')})
 globals().update({k:v for k,v in vars(import_module('januar-5')).items() if k in('senior','lavicka','namestie5','SED')})
@@ -40,12 +40,12 @@ if W=='uro1': # ambulancia: lekár, ultrazvuk a traja muži na stoličkách
     s.box((-1.9,2.46,3.6),(2.5,.06,1.4),b,.03);s.cross((-2.6,2.4,3.6),.32,s.mat(ZEL,e=.9),h=.05,up=True);[s.box((-1.45,2.42,4.0-j*.27),(1.2-(j%2)*.25,.02,.08),s.mat('#7a8b90')) for j in range(4)]
     s.cyl((3.35,-.9,.3),.32,.6,s.mat('#26364a',rough=.6),.03);[s.sph((3.35+.22*math.cos(a),-.9+.22*math.sin(a),.95+.1*(a%2)),.24,s.mat('#2f8a55',rough=.8),(1,1,1.4),12) for a in(0,1.3,2.6,3.9,5.2)]
     s.cam((0,-15,5.0),(0,.3,1.95),34,shift=(0,.0));s.render('j5-uro-1',.45)
-if W=='uro2': # schody 50, 53, 56, 59, 62, 65
-    s=S('doplatky',**STUDIO);studio(s,.85,740);V_=(50,53,56,59,62,65)
+if W in('uro2','uro3'): # schody 50, 53, 56, 59, 62, 65 (uro3 na výšku pre video)
+    s=S('doplatky',**(STUDIO if W=='uro2' else {**R,**STUDIO}));studio(s,.85,740);V_=(50,53,56,59,62,65)
     for i,r in enumerate(V_):
         X=(i-2.5)*1.45;h=.45+i*.36;s.box((X,0,h/2),(1.34,1.9,h),s.mat('#12303a',rough=.35,coat=.5),.03);s.box((X,-.96,h-.04),(1.34,.03,.06),s.mat('#2dffa6' if i%2==0 else '#38c8ff',e=1.7))
         hl=s.mat(('#5b3423','#7a6a5c','#a09690','#bdb8b2','#d6d2ce','#ecebe9')[i],rough=.8);v=1.45;osoba(s,(X,.1,h),('#1f7ae0','#c8102e','#23b39a','#ffb52e','#8b5cf6','#ff6a3c')[i],v,0,False);s.sph((X,.1+.045*v,h+.815*v),.135*v,hl,(1.02,1,.9),16);s.an(f'd{i}',(X,-.98,h*.5));s.an(f'h{i}',(X,.1,h+v))
-    s.cam((0,-14.4,4.8),(0,0,1.75),44,shift=(0,.0));s.render('j5-uro-2',.45)
+    s.cam((0,-14.4,4.8),(0,0,1.75),44 if W=='uro2' else 28.5,shift=(0,.0));s.render(f'j5-uro-{W[-1]}',.45)
 if W=='gas1':
     s=S('doplatky',**R);relief(s,he=.5,st=TZ);D=DD()['gastro'];m=s.mat('#2dffa6',e=1.3);o0=s.sph((0,0,-60),.055,m,n=12)
     for g_ in D['body']:x,y=xy(*g_);a,r=rnd.uniform(0,6.28),rnd.uniform(0,.05);s.copy(o0,(x+r*math.cos(a),y+r*math.sin(a),vyska(*g_)+.05+.05*rnd.random()))
@@ -128,3 +128,30 @@ if W=='feb2': # telefón s vyhľadaným liekom, dve krabičky s cenovkami
     p=[balik(s,c) for c in('#2dffa6','#ff8a3c')];schovaj(*p);mi=minca(s,R=.36);schovaj(mi)
     for i,(x,c,n) in enumerate(((1.15,'#2dffa6',2),(3.0,'#ff8a3c',6))):z=stupen(s,x,.2,.35,c,.88);s.copy(p[i],(x-.25,.3,z+.36),(0,0,.1),(1.5,)*3);stlp(s,mi,x+.42,-.42,z,n);s.an(f'd{i}',(x,-.7,0))
     osoba(s,(-.3,-1.6,0),'#1f7ae0',1.85,math.pi+.35,False);senior(s,(-2.95,-1.4,0),'#c8102e',1.8,math.pi-.4);s.cam((0,-14.4,5.0),(0,0,2.0),46,shift=(0,.0));s.render('j5-feb-2',.45)
+if W=='spe1': # päť najčastejších odborov, výška stĺpca podľa počtu ambulancií
+    s=S('doplatky',**{**R,**STUDIO});studio(s,.85,740);D=DD()['odbornici'];M=D[0][1];print(D);RX=(math.pi/2,0,0);C=('#ff7fae','#ff5a4a','#38c8ff','#c79bff','#2dffa6')
+    for i,(n,v) in enumerate(D):
+        x=(i-2)*1.55;h=3.3*v/M;s.cyl((x,0,.06),.72,.12,s.mat('#132a2c',rough=.3,coat=.6),.03,n=60);s.tor((x,0,.12),.7,.022,s.mat(C[i],e=1.8));k=round(v/40)
+        for j in range(k):s.cyl((x,0,.14+(j+.5)*h/k),.52,h/k*.86,s.mat(C[i] if j%2 else '#eef6f4',rough=.45,e=.08),.02,n=48)
+        z=.14+h
+        if i==0:osoba(s,(x-.08,0,z),'#ff7fae',1.15,.1,False);osoba(s,(x+.32,-.1,z),'#ffd23e',.6,-.1,False)
+        elif i==1:m=s.mat('#ff4a4a',rough=.3,coat=1,e=.25);[s.sph((x+q,0,z+.62),.25,m,n=28) for q in(-.19,.19)];c=s.cyl((x,0,z+.32),.02,.56,m,.0,n=36,r2=.4);c.scale=(1,.62,1)
+        elif i==2:okuliare(s,(x,-.1,z+.36),1.05,'#38c8ff')
+        elif i==3:m=s.mat('#ffb0c8',rough=.6);[s.sph((x+q*.17+rnd.uniform(-.02,.02),y_*.2,z+.36+e_*.17),.18,m,n=16) for q in(-1,0,1) for y_ in(-1,1) for e_ in(0,1)]
+        else:obvaz(s,(x,0,z+.3),1.1)
+        s.an(f'd{i}',(x,-.75,0));s.an(f'h{i}',(x,0,z+.8))
+    osoba(s,(-1.55,-1.5,0),'#ffffff',1.5,math.pi-.3,False);osoba(s,(2.3,-1.5,0),'#1f7ae0',1.5,math.pi+.3,False);s.cam((0,-14.6,5.0),(0,0,2.05),35,shift=(0,.0));s.render('j5-spe-1',.45)
+if W=='doh1': # lekár a pacient podpisujú dohodu
+    s=S('doplatky',**R,bg=(.006,.016,.02));izba(s,'#1f5a4c');b=s.mat('#8a5a34',rough=.4,coat=.5);w=s.mat('#f7f7f2',rough=.7);s.box((0,.2,1.12),(3.9,1.35,.12),b,.03);[s.box((x,y,.55),(.12,.12,1.1),b,.02) for x in(-1.8,1.8) for y in(-.3,.7)];osoba(s,(-1.15,1.15,.35),'#ffffff',2.6,.2,False);osoba(s,(1.15,1.15,.35),'#1f7ae0',2.6,-.2,False);s.tor((-1.15,.86,1.75),.2,.03,s.mat('#22c48a',e=.4),(math.pi/2,0,0))
+    s.box((0,-.02,1.2),(1.05,.78,.03),w,.01,(.12,0,0));[s.box((-.08+.05*(i%2),.2-i*.12,1.245-i*.014),(.7-.1*(i%2),.035,.012),s.mat('#5f6c86'),0,(.12,0,0)) for i in range(4)];s.line([(.12,-.28,1.2),(.42,-.05,1.55)],.035,s.mat('#c8102e',rough=.3,coat=1));s.cyl((-1.45,-.05,1.27),.14,.22,s.mat('#2dffa6',rough=.4),.02,n=28);s.box((1.4,-.05,1.25),(.5,.34,.14),w,.03)
+    for i in range(6): # šesť listov kalendára
+        x,z=(i%3-1)*1.12,3.95-(i//3)*1.05;s.box((x,2.44,z),(.96,.06,.9),w,.05);s.box((x,2.4,z+.34),(.96,.05,.22),s.mat('#22c48a',rough=.4,e=.35),.04);[s.box((x-.3+(j%4)*.2,2.4,z+.1-(j//4)*.17),(.12,.02,.09),s.mat('#b9c6cf',rough=.6)) for j in range(12)]
+    s.box((3.0,1.7,.5),(1.0,.8,1.0),s.mat('#f6faf8',rough=.5),.04);s.cyl((3.0,1.7,1.1),.2,.3,s.mat('#c86a3c'),.03,n=24);[s.sph((3.0+.22*math.cos(a),1.7+.22*math.sin(a),1.5+.1*(a%2)),.2,s.mat('#2f9d57',rough=.6),n=14) for a in range(6)];s.cam((0,-13.4,4.9),(.3,.6,1.95),45,shift=(0,.0));s.render('j5-doh-1',.45)
+if W=='dzu1': # tri poháre džúsu a lieky
+    s=S('doplatky',**{**R,**STUDIO});studio(s,.9,760);sk_=s.mat('#dff4ff',rough=.05,alpha=.22,coat=1);O=(('#b7e04a','#8ccf3a'),('#ff9a2e','#ff8a1e'),('#ff6f7f','#ff9a5a'))
+    for i,(c,ov) in enumerate(O):
+        x=(i-1)*2.35;s.cyl((x,0,.08),.98,.16,s.mat('#132a2c',rough=.3,coat=.6),.03,n=70);s.tor((x,0,.16),.95,.022,s.mat(c,e=1.8));s.cyl((x,0,1.25),.5,1.85,s.mat(c,rough=.15,coat=.6,e=.35),.02,n=60,r2=.6);s.cyl((x,0,1.45),.56,2.4,sk_,.02,n=60,r2=.68);s.line([(x+.05,.1,.6),(x+.3,-.05,3.0),(x+.62,-.05,3.15)],.045,s.mat('#ffffff',rough=.4));f=s.mat(ov,rough=.45,coat=.4)
+        s.sph((x-.72,-.62,.5),.36,f,(1,1,.93),28);rz=s.cyl((x+.05,-.95,.36),.34,.1,f,.03,(math.pi/2-.25,0,0),40);s.cyl((x+.05,-1.0,.36),.29,.06,s.mat(('#f4f6c8','#ffc56a','#ff5a6e')[i],rough=.5,e=.15),.01,(math.pi/2-.25,0,0),40);[s.box((x+.05,-1.04,.36),(.56,.015,.02),s.mat('#fff4e0'),0,(-.25,a,0)) for a in((0,math.pi/3,-math.pi/3) if i else ())]
+        if i==0:s.cyl((x-.72,-.62,.9),.025,.2,s.mat('#6b4427'),n=8);s.sph((x-.6,-.62,.95),.09,s.mat('#2f9d57'),(1.5,.6,.5),12)
+    for i,(x,y,c) in enumerate(((-1.2,-1.75,'#ff5a4a'),(-.75,-1.95,'#38c8ff'),(1.15,-1.8,'#ffd23e'),(1.6,-1.6,'#c79bff'))):s.cyl((x,y,.1),.1,.3,s.mat('#ffffff',rough=.3),.05,(0,math.pi/2,.5*i),24);s.cyl((x+.12*math.cos(.5*i),y+.12*math.sin(.5*i),.1),.102,.16,s.mat(c,rough=.3),.05,(0,math.pi/2,.5*i),24)
+    osoba(s,(-1.2,1.9,0),'#1f7ae0',2.6,.1,False);osoba(s,(1.2,1.9,0),'#ffffff',2.6,-.1,False);s.cam((0,-14.2,5.2),(0,0,1.65),34.5,shift=(0,.0));s.render('j5-dzu-1',.45)
