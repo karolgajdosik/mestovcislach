@@ -7,6 +7,7 @@ const OBD = 'od októbra 2023';
 
 import { obr, body, popisy, velke, veta } from './grafika.mjs';
 
+const STRED = (h) => `<div style="position:static;text-align:center;line-height:1.2">${h}</div>`;
 const POSUN = { bezna: [250, 420], skratena: [250, 960] }; // popisy dráh v scéne j-skr-1
 export const TEMY = {
   // Na pripnutie: platí dlhodobo, preto sa počet hlasovaní zaokrúhľuje nadol. Tvrdenia podľa stránok O projekte a Ochrana súkromia.
@@ -169,6 +170,95 @@ export const TEMY = {
       text: `Čo je skrátené legislatívne konanie?\n\nJe to rýchlejšia cesta, pri ktorej pre návrh zákona neplatia bežné lehoty. Navrhuje ho vláda a rozhoduje o ňom hlasovaním Národná rada.\n\nZákon ho pripúšťa pri mimoriadnych okolnostiach: keď môžu byť ohrozené základné ľudské práva a slobody alebo bezpečnosť, alebo keď štátu hrozia značné hospodárske škody.\n\n${OBD[0].toUpperCase() + OBD.slice(1)} ho Národná rada schválila ${n}-krát: ${S.map(([r, p]) => `${r}: ${p}`).join(', ')}.\n\nZdroj: zákon č. 350/1996 Z. z., § 89, nrsr.sk k ${D.stav}`,
       tagy: `${TAGY} #zakony #vzdelavanie`,
       popisy: ['Dve dráhy: na bežnej čakajú návrhy na lehoty, skrátená je rýchlejšia.', `Skrátené konanie schválené po rokoch: ${S.map(([r, p]) => `${r}: ${p}`).join(', ')}.`],
+    };
+  },
+  // 4. až 10. januára 2027 (scény grafika/sceny/januar-2.py)
+  'slub-poslanca': () => {
+    const z = 'Zdroj: Ústava SR, čl. 75';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j2-slub-1'), nadpis: 'Čo musí poslanec urobiť,<br>kým začne hlasovať?', velkost: 66, html: `<div class="tmd" style="height:430px"></div>${veta('Zložiť sľub. Položí pravú ruku na ústavu, povie „sľubujem“ a text sľubu podpíše. Až potom môže vykonávať mandát.', 1035)}`, zdroj: 'Zdroj: zákon č. 350/1996, § 4 a 5' },
+        { typ: 'g', obr: obr('j2-slub-2'), nadpis: 'Čo sľubuje', velkost: 72, html: `<div class="tmd" style="height:470px;background:linear-gradient(#03050900,#030509f0 30%)"></div><div style="left:72px;top:290px;width:936px;font-size:40px;line-height:1.28;font-weight:700;text-shadow:0 0 16px #030509">„Sľubujem na svoju česť a svedomie vernosť Slovenskej republike. Svoje povinnosti budem plniť v záujme jej občanov…“</div>${veta('Kto sľub odmietne alebo ho zloží s výhradou, <span style="position:static;color:#ffc04d">mandát stráca</span>.', 1085)}`, zdroj: z },
+      ],
+      text: 'Čo musí poslanec urobiť, kým začne hlasovať?\n\nZložiť sľub. Robí to na schôdzi Národnej rady: položí pravú ruku na ústavu, povie „sľubujem“, podá ruku tomu, kto schôdzu vedie, a text sľubu podpíše. Mandát môže vykonávať až od tejto chvíle.\n\nSľub sa začína slovami: „Sľubujem na svoju česť a svedomie vernosť Slovenskej republike. Svoje povinnosti budem plniť v záujme jej občanov.“ Poslanec v ňom sľubuje aj to, že bude dodržiavať ústavu a ostatné zákony.\n\nKto sľub odmietne zložiť alebo ho zloží s výhradou, mandát stráca.\n\nVedeli ste to?\n\nZdroj: Ústava SR, čl. 75, zákon č. 350/1996 Z. z., § 4 a 5',
+      tagy: `${TAGY} #ustava #vzdelavanie`,
+      popisy: ['Poslanec kladie pravú ruku na ústavu pred plnou sálou parlamentu.', 'Otvorená kniha s podpisom. Kto sľub odmietne alebo ho zloží s výhradou, mandát stráca.'],
+    };
+  },
+  interpelacia: () => {
+    const b = body('j2-interp-1'), z = 'Zdroj: Ústava SR, čl. 80';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j2-interp-1'), nadpis: 'Čo je interpelácia?', p: [['Otázka poslanca', b.otazka[0], b.otazka[1] - 42, 36, '#ffd27a', 1], ['Povinná odpoveď', b.odpoved[0], b.odpoved[1] + 48, 36, '#8fe3ff', 1]], html: `<div class="tmd" style="height:420px"></div>${veta('Otázka, na ktorú musí vláda, minister alebo vedúci iného ústredného úradu poslancovi odpovedať.', 1060)}`, zdroj: z },
+        { typ: 'g', obr: obr('j2-interp-2'), nadpis: 'Na odpoveď majú 30 dní', velkost: 66, html: `<div class="tmd" style="height:400px"></div>${veta('O odpovedi sa potom koná rozprava. Môže sa spojiť aj s hlasovaním o dôvere.', 1115)}`, zdroj: z },
+      ],
+      text: 'Čo je interpelácia?\n\nJe to otázka poslanca, na ktorú musí dostať odpoveď. Pýtať sa môže vlády, jej člena alebo vedúceho iného ústredného orgánu štátnej správy na veci, ktoré patria do ich pôsobnosti.\n\n• Odpoveď musí prísť do 30 dní.\n• O odpovedi sa v Národnej rade koná rozprava.\n• Rozprava sa môže spojiť s hlasovaním o dôvere.\n\nJe to jeden zo spôsobov, ako parlament kontroluje vládu. Na čo by ste sa opýtali vy?\n\nZdroj: Ústava SR, čl. 80',
+      tagy: `${TAGY} #vlada #vzdelavanie`,
+      popisy: ['Obálka s otázkou letí od poslanca k úradu a odpoveď sa vracia späť.', 'Kalendár s 30 dňami, posledný deň svieti. Toľko času je na odpoveď.'],
+    };
+  },
+  'kto-navrhuje-zakony': (D) => {
+    const b = body('j2-nav-1'), c = body('j2-nav-2'), N = D.navrhy, H = 330, pc = ([a, z]) => Math.round((100 * z) / a), z = `Zdroj: nrsr.sk k ${D.stav}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j2-nav-1'), nadpis: 'Kto môže podať<br>návrh zákona?', velkost: 74, p: [['Poslanci', 0, '#ffd27a'], ['Výbory', 1, '#8fb4ff'], ['Vláda', 2, '#7ff5d0']].map(([t, i, f]) => [t, b[`n${i}`][0], b[`n${i}`][1] - 10, 38, f, 1]), html: `<div class="tmd" style="height:360px"></div>${veta('Len oni. Návrh sa podáva v parlamente a musí byť v paragrafovom znení.', 1110)}`, zdroj: 'Zdroj: Ústava SR, čl. 87, zák. 350/1996, § 67' },
+        { typ: 'g', obr: obr('j2-nav-2'), hore: H, nadpis: 'Koľko návrhov sa už stalo zákonom?', velkost: 56, p: [['poslanci', 'Poslanci', '#8fb4ff'], ['vlada', 'Vláda', '#ffd27a']].map(([k, t, f]) => [STRED(`${t}<br><b>${N[k][1]} z ${N[k][0]}</b>`), c[`${k}_d`][0], c[`${k}_d`][1] - H + 60, 44, f]), html: veta('Zelené už vyšli v Zbierke zákonov.', 1180), zdroj: z },
+      ],
+      kontrola: N.poslanci[0] > N.vlada[0] && N.vlada[1] > N.poslanci[1],
+      text: `Kto môže podať návrh zákona?\n\nPodľa ústavy traja: poslanci, výbory Národnej rady a vláda.\n\nO koľkých návrhoch sa ${OBD} hlasovalo a koľko z nich už vyšlo v Zbierke zákonov:\n• poslanci: ${N.poslanci[1]} z ${N.poslanci[0]} (${pc(N.poslanci)} %),\n• vláda: ${N.vlada[1]} z ${N.vlada[0]} (${pc(N.vlada)} %).\n\nČasť návrhov sa ešte prerokúva, čísla sa teda menia.\n\nZdroj: Ústava SR, čl. 87, nrsr.sk k ${D.stav}, vlastný výpočet`,
+      tagy: `${TAGY} #zakony #vzdelavanie`,
+      popisy: ['Tri skupiny s cestou k podateľni: poslanci, výbory a vláda.', `V Zbierke zákonov vyšlo ${N.poslanci[1]} z ${N.poslanci[0]} návrhov poslancov a ${N.vlada[1]} z ${N.vlada[0]} návrhov vlády.`],
+    };
+  },
+  'hodina-otazok': () => {
+    const b = body('j2-hod-2'), z = 'Zdroj: NR SR, praktický sprievodca';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j2-hod-1'), nadpis: 'Čo je hodina otázok?', velkost: 72, html: `<div class="tmd" style="height:420px"></div>${veta('Vo štvrtok o 14.00 odpovedajú členovia vlády na otázky poslancov.', 1125)}`, zdroj: z },
+        { typ: 'g', obr: obr('j2-hod-2'), nadpis: 'Čas je presne odmeraný', velkost: 66, p: [[STRED('Odpoveď<br><b>najviac 5 minút</b>'), b.d0[0], b.d0[1] + 62, 36, '#8fb4ff'], [STRED('Doplňujúca otázka<br><b>2 minúty</b>'), b.d1[0] - 20, b.d1[1] + 62, 36, '#ffd27a']], html: veta('Na čo sa nedostane, na to príde písomná odpoveď do 30 dní.', 1125), zdroj: z },
+      ],
+      text: 'Čo je hodina otázok?\n\nČas, keď poslanci v Národnej rade dostávajú odpovede od členov vlády. Pýtať sa môžu aj generálneho prokurátora a predsedu Najvyššieho kontrolného úradu.\n\n• Býva počas schôdze vo štvrtok o 14.00 a trvá najviac 60 minút.\n• Otázky sa podávajú písomne, najneskôr v stredu do 12.00.\n• Odpoveď má trvať najviac 5 minút, doplňujúca otázka 2 minúty.\n• Na čo sa nedostane, na to príde písomná odpoveď do 30 dní.\n\nSledovali ste ju niekedy?\n\nZdroj: Národná rada SR, praktický sprievodca, zákon č. 350/1996 Z. z.',
+      tagy: `${TAGY} #vlada #vzdelavanie`,
+      popisy: ['Poslanec pred lavicou členov vlády, hodiny na stene ukazujú 14.00.', 'Dvoje presýpacích hodín: odpoveď najviac 5 minút, doplňujúca otázka 2 minúty.'],
+    };
+  },
+  'mesto-alebo-dedina': (D) => {
+    const B = D.byvanie, b = body('j2-byd-1'), c = body('j2-byd-2'), n = B.mesta + B.obce, z = `Zdroj: nrsr.sk, ${D.stav}, ŠÚ SR`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j2-byd-1'), nadpis: 'Bývajú poslanci<br>skôr v meste, či na dedine?', velkost: 66, p: [['V meste', b.mesto, B.mesta, '#8fb4ff'], ['Mimo miest', b.obec, B.obce, '#7dffb0']].map(([t, p, v, f]) => [STRED(`${t}<br><b>${v}</b>`), p[0], p[1] + 62, 44, f]), html: veta(`Bydlisko uvádza ${n} zo ${D.poslancov} poslancov.`, 1180), zdroj: z },
+        { typ: 'g', obr: obr('j2-byd-2'), nadpis: 'A ako býva 100 obyvateľov<br>Slovenska?', velkost: 66, p: [['V meste', c.mesto, B.obyvMesta, '#8fb4ff'], ['Mimo miest', c.obec, 100 - B.obyvMesta, '#7dffb0']].map(([t, p, v, f]) => [STRED(`${t}<br><b>${v}</b>`), p[0], p[1] + 62, 44, f]), html: veta('V mestách žije o niečo viac než polovica.', 1180), zdroj: z },
+      ],
+      kontrola: B.mesta === 112 && B.obce === 35 && B.obyvMesta === 52, // toľko postáv je v scéne
+      text: `Bývajú poslanci skôr v meste, alebo na dedine?\n\nBydlisko majú v profile uvedené ${n} zo ${D.poslancov} poslancov:\n• v meste ${B.mesta} (${Math.round((100 * B.mesta) / n)} %),\n• mimo miest ${B.obce} (${Math.round((100 * B.obce) / n)} %).\n\nPre porovnanie, z obyvateľov Slovenska žije v mestách ${B.obyvMesta} %.\n\nZa mesto rátame obce, ktoré majú štatút mesta. Bývate v meste, alebo na dedine?\n\nZdroj: profily poslancov na nrsr.sk k ${D.stav}, Štatistický úrad SR, vlastný výpočet`,
+      tagy: `${TAGY} #poslanci`,
+      popisy: [`V meste býva ${B.mesta} poslancov, mimo miest ${B.obce}.`, `Zo 100 obyvateľov Slovenska žije v meste ${B.obyvMesta}.`],
+    };
+  },
+  'bez-hlasu-proti': (D) => {
+    const B = D.bezProti, H = 430, p = Math.round(B.podiel), z = `Zdroj: nrsr.sk k ${D.stav}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j2-proti-1'), hore: H, nadpis: 'Koľko hlasovaní sa skončí<br>bez jediného hlasu proti?', velkost: 62, html: `<div class="tmd" style="height:470px"></div>${velke(cis(B.spolu), `hlasovaní zo ${cis(D.hlasovani)} od októbra 2023`, { v: 160, y: 1040, f: '#7dffc0', tien: 100 })}`, zdroj: z },
+        { typ: 'g', obr: obr('j2-proti-2'), nadpis: `Je to ${p} zo 100 hlasovaní`, velkost: 68, html: veta(`Z ${cis(B.zakony)} schválených zákonov ich bez hlasu proti prešlo ${cis(B.zakonyBez)}, teda polovica.`, 1110), zdroj: z },
+      ],
+      kontrola: p === 30 && Math.abs(B.zakonyBez / B.zakony - 0.5) < 0.02,
+      text: `Koľko hlasovaní v parlamente sa skončí bez jediného hlasu proti?\n\n${OBD[0].toUpperCase() + OBD.slice(1)} ich bolo ${cis(B.spolu)} zo ${cis(D.hlasovani)}, teda asi ${p} zo 100. Schválením sa z nich skončilo ${cis(B.preslo)}.\n\nPri záverečnom hlasovaní prešlo ${cis(B.zakony)} zákonov a pri ${cis(B.zakonyBez)} z nich nebol nikto proti. Poslanci sa však mohli zdržať alebo nehlasovať.\n\nČakali ste viac, alebo menej?\n\nZdroj: nrsr.sk k ${D.stav}, bez prezentácií, vlastný výpočet`,
+      tagy: `${TAGY} #hlasovanie #zakony`,
+      popisy: [`Sála parlamentu so zelenými svetlami. Bez hlasu proti sa skončilo ${cis(B.spolu)} hlasovaní.`, `Zo 100 spisov svieti ${p}, toľko hlasovaní zo sto nemalo nikoho proti.`],
+    };
+  },
+  'najtesnejsie-hlasovania': (D) => {
+    const o = D.tesne.filter((x) => x.r === -1), rem = D.tesne.find((x) => x.d === '2026-11-10'), b = body('j2-tes-1'), H = 330, z = `Zdroj: nrsr.sk k ${D.stav}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j2-tes-1'), hore: H, nadpis: 'Hlasovanie sa skončí 75 : 75.<br>Prejde návrh?', velkost: 62, p: [[STRED('Za<br><b>75</b>'), b.za_h[0], b.za_h[1] - H - 40, 46, '#7dffc0'], [STRED('Proti<br><b>75</b>'), b.proti_h[0], b.proti_h[1] - H - 40, 46, '#ffa99c']], html: veta('Neprejde. Pri 150 prítomných poslancoch treba 76 hlasov.', 1130), zdroj: 'Zdroj: Ústava SR, čl. 84, nrsr.sk, 10. 11. 2026' },
+        { typ: 'g', obr: obr('j2-tes-2'), nadpis: `${o.length}-krát chýbal jediný hlas`, velkost: 68, html: veta('Toľkokrát od októbra 2023 návrhu chýbal do väčšiny prítomných jeden hlas.', 1125), zdroj: z },
+      ],
+      kontrola: o.length === 6 && rem?.c.Z === 75 && rem.c.P === 75,
+      text: `Hlasovanie sa skončí 75 : 75. Prejde návrh?\n\nNeprejde. Na schválenie treba nadpolovičnú väčšinu prítomných poslancov. Keď je ich v sále 150, treba 76 hlasov.\n\nStalo sa to naozaj, 10. novembra 2026: 75 poslancov bolo za a 75 proti.\n\n${OBD[0].toUpperCase() + OBD.slice(1)} bolo takých hlasovaní, kde do väčšiny prítomných chýbal jediný hlas, ${o.length} zo ${cis(D.hlasovani)}.\n\nVedeli ste to?\n\nZdroj: Ústava SR, čl. 84, nrsr.sk k ${D.stav}, vlastný výpočet. Neplatné a zmätočné hlasovania nerátame.`,
+      tagy: `${TAGY} #hlasovanie #vzdelavanie`,
+      popisy: ['Váhy v rovnováhe, na každej strane 75 hlasov.', 'Šesť skupín poslancov, v každej je jedno kreslo prázdne.'],
     };
   },
 };

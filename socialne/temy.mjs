@@ -224,4 +224,59 @@ export const TEMY = {
       popisy: [`Stredoveké mestečko s listinou. Najstaršie zmienky: ${t.map((x) => `${x.n} ${x.rok}`).join(', ')}.`, `Počet obcí podľa storočia prvej zmienky: ${s.map((x) => `${x.s}. storočie ${cis(x.p)}`).join(', ')}.`],
     };
   },
+  // 4. až 10. januára 2027 (scény grafika/sceny/januar-2.py)
+  nezamestnanost: (D) => {
+    const o = Object.entries(D.nezam).sort((a, b) => a[1] - b[1]), a = o[0], b = o.at(-1), m = body('j2-nez-1'), d = body('j2-nez-2'), p = (v) => `${cis(v, 1)} %`, mes = 'november 2026', z = `Zdroj: ÚPSVaR, ${mes}`;
+    const P = { Trenčín: [-60, -190], Nitra: [-60, 215], 'Rimavská Sobota': [30, 270], Kežmarok: [-110, -120], 'Vranov nad Topľou': [-10, -190] }, L = Object.entries(P).map(([n, x]) => [`${n.replace(' nad Topľou', '')} <b>${p(D.nezam[n])}</b>`, m[n], ...x, 32, D.nezam[n] < 4 ? '#7ff5dd' : '#ffc977']);
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j2-nez-1'), nadpis: 'Koľko ľudí je bez práce<br>v tvojom okrese?', ...popisy(L), html: `${popisy(L).html}${velke(p(D.nezamSR), 'je miera nezamestnanosti na Slovensku. Čím vyšší okres, tým viac ľudí hľadá prácu.', { v: 105, y: 1095, f: '#ffc977', tien: 80 })}`, zdroj: z },
+        { typ: 'g', obr: obr('j2-nez-2'), nadpis: 'Keby malo okres len 100 ľudí,<br>ktorí pracujú alebo chcú pracovať', velkost: 56, p: [a, b].map(([n, v], i) => [STRED(`${n}<br><b>${Math.round(v)} zo 100</b>`), d[`${n}_d`][0], d[`${n}_d`][1] + 75, 42, i ? '#ffc977' : '#7ff5dd']), html: veta('Svietia tí, ktorí si hľadajú prácu cez úrad.', 1165), zdroj: z },
+      ],
+      kontrola: D.nezamMesiac === '2026-11' && a[0] === 'Trenčín' && b[0] === 'Rimavská Sobota' && o.length === 72,
+      text: `Koľko ľudí je bez práce v tvojom okrese?\n\nMiera nezamestnanosti na Slovensku bola v novembri 2026 ${cis(D.nezamSR, 2)} %.\n\nNajnižšia:\n${o.slice(0, 3).map(([n, v]) => `• ${n} ${cis(v, 2)} %`).join('\n')}\n\nNajvyššia:\n${o.slice(-3).reverse().map(([n, v]) => `• ${n} ${cis(v, 2)} %`).join('\n')}\n\nBratislavu a Košice berieme ako celok. Ako je na tom ten tvoj?\n\nZdroj: Ústredie práce, sociálnych vecí a rodiny, ${mes}, miera evidovanej nezamestnanosti`,
+      tagy: `${TAGY} #praca #okres`,
+      popisy: [`Mapa okresov podľa nezamestnanosti. Slovensko ${cis(D.nezamSR, 2)} %, najmenej ${a[0]} ${cis(a[1], 2)} %, najviac ${b[0]} ${cis(b[1], 2)} %.`, `Zo 100 ľudí, ktorí pracujú alebo chcú pracovať, si prácu cez úrad hľadajú ${Math.round(a[1])} v okrese ${a[0]} a ${Math.round(b[1])} v okrese ${b[0]}.`],
+    };
+  },
+  'kralovske-obce': (D) => {
+    const K = D.kralovske, b = body('j2-kral-2'), z = 'Zdroj: zoznam obcí SR';
+    const P = { 'Kráľová pri Senci': [40, -250], 'Kráľovičove Kračany': [55, 200], 'Kráľov Brod': [60, 330], 'Horná Kráľová': [110, -150], 'Kráľová nad Váhom': [-10, -330], 'Kráľova Lehota': [-40, -200], 'Kráľovce - Krnišov': [10, 330], Kráľ: [-30, 180], Kráľovce: [60, -210], 'Kráľovský Chlmec': [-70, 290] };
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j2-kral-1'), nadpis: 'Na Troch kráľov:<br>kde majú kráľa v názve?', velkost: 70, html: velke(K.length, 'slovenských obcí má v názve kráľa. Poznáš aspoň tri?', { v: 170, y: 1040, f: '#ffd27a', tien: 110 }), zdroj: z },
+        { typ: 'g', obr: obr('j2-kral-2'), nadpis: 'Tu sú všetky', velkost: 72, ...popisy(K.map(([n]) => [n.replace(' - ', '-'), b[n], ...P[n], 28, '#ffd27a'])), zdroj: `${z}<br>Terén: Copernicus` },
+      ],
+      kontrola: K.length === 10 && K.every(([n]) => P[n] && b[n]),
+      text: `Dnes je Troch kráľov. Vieš, koľko slovenských obcí má kráľa v názve?\n\nJe ich ${K.length}:\n${K.map(([n]) => `• ${n.replace(' - ', '-')}`).join('\n')}\n\nBývaš v niektorej z nich? Alebo poznáš obec s iným zaujímavým menom?\n\nZdroj: zoznam obcí Slovenskej republiky, rátajú sa názvy, ktoré sa začínajú na Kráľ alebo Horná Kráľ`,
+      tagy: `${TAGY} #trajakrali #obec`,
+      popisy: [`Traja králi kráčajú zasneženou krajinou k dedine. V názve má kráľa ${K.length} obcí.`, `Mapa Slovenska s obcami: ${K.map(([n]) => n).join(', ')}.`],
+    };
+  },
+  'najvacsie-uzemie': (D) => {
+    const r = D.rozloha.slice(0, 6), [m, mh] = D.rozlohaMin, b = body('j2-roz-1'), c = body('j2-roz-2'), k2 = (h) => `${cis(h / 100)} km²`, krat = Math.floor(r[0][1] / mh / 10) * 10, z = `Zdroj: ŠÚ SR, ${D.rokUzemia}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j2-roz-1'), nadpis: 'Ktorá obec má najväčšie územie?', velkost: 60, p: r.map(([n, h], i) => [STRED(`${n}<br><b>${k2(h)}</b>`), b[n][0], b[n][1] + 46, 30, i ? '#fff' : '#ffd27a', 1]), html: veta('Štvorce sú v rovnakej mierke. Dve z piatich najväčších sú dediny pod horami.', 1120).replace('Dve z piatich najväčších sú dediny pod horami.', 'Východná je dedina, a predsa je štvrtá.'), zdroj: z },
+        { typ: 'g', obr: obr('j2-roz-2'), nadpis: `Do Bratislavy by sa ${m}<br>zmestilo vyše ${cis(krat)}-krát`, velkost: 62, p: [[STRED(`${m}<br><b>${cis(mh / 100, 2)} km²</b>`), c.mala[0] + 215, c.mala[1] + 10, 38, '#ffd27a', 1]], html: veta('Najmenšia obec podľa výmery je ten zelený štvorček dole.', 1140), zdroj: z },
+      ],
+      kontrola: r[0][0] === 'Bratislava' && r[1][0] === 'Vysoké Tatry' && r[3][0] === 'Východná' && m === 'Zlatno' && D.obce.find((o) => o.n === 'Východná').obyv < 5000,
+      text: `Ktorá slovenská obec má najväčšie územie?\n\n${r.map(([n, h], i) => `${i + 1}. ${n}: ${k2(h)}`).join('\n')}\n\nVysoké Tatry sú takmer také veľké ako Bratislava. Východná je pritom dedina.\n\nNajmenšiu výmeru má ${m}, len ${cis(mh / 100, 2)} km². Do Bratislavy by sa zmestila vyše ${cis(krat)}-krát.\n\nAká veľká je tá tvoja?\n\nZdroj: Štatistický úrad SR, výmera územia obcí, ${D.rokUzemia}. Bratislavu a Košice berieme ako celok.`,
+      tagy: `${TAGY} #obec #priroda`,
+      popisy: [`Šesť obcí s najväčším územím: ${r.map(([n, h]) => `${n} ${k2(h)}`).join(', ')}.`, `${m} má ${cis(mh / 100, 2)} km² a do Bratislavy by sa zmestilo vyše ${cis(krat)}-krát.`],
+    };
+  },
+  'kde-najviac-prsi': (D) => {
+    const [a, a2, , c, m] = D.dazdMesta, b = body('j2-dazd-2'), H = 330, z = `Zdroj: Open-Meteo (ERA5), ${D.klimaObdobie}`, L = [[a, [150, -120]], [c, [-130, -190]], [m, [20, 210]]].map(([[n, v], p]) => [`${n} <b>${cis(v)} mm</b>`, [b[n][0], b[n][1] - H], ...p, 32, v > 800 ? '#8fe0ff' : '#ffd79a']);
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j2-dazd-1'), nadpis: 'Kde na Slovensku<br>najviac prší a sneží?', velkost: 70, html: velke(cis(D.zrazkySR), 'milimetrov zrážok spadne na Slovensku v priemere za rok', { v: 160, y: 1050, f: '#8fe0ff', tien: 110 }), zdroj: z },
+        { typ: 'g', obr: obr('j2-dazd-2'), hore: H, nadpis: 'Najviac v Námestove a Trstenej,<br>najmenej v Moldave', velkost: 56, ...popisy(L), html: `${popisy(L).html}${veta(`Na severe Oravy spadne takmer dvakrát toľko vody ako v Moldave nad Bodvou.`, 1100)}`, legendaTop: 1010, legenda: [['málo zrážok', '#c9a45a'], ['veľa zrážok', '#6a3fd0']], zdroj: z },
+      ],
+      kontrola: a[0] === 'Námestovo' && a2[0] === 'Trstená' && a[1] === a2[1] && m[0] === 'Moldava nad Bodvou' && a[1] / m[1] > 1.75,
+      text: `Kde na Slovensku najviac prší a sneží?\n\nMestá s najvyšším úhrnom zrážok za rok:\n${D.dazdMesta.slice(0, 4).map(([n, v]) => `• ${n}: ${cis(v)} mm`).join('\n')}\n\nNajmenej z miest má ${m[0]}, ${cis(m[1])} mm. Priemer Slovenska je ${cis(D.zrazkySR)} mm.\n\nDní so snežením je najviac v meste ${D.snehMesta[0][0]}, v priemere ${D.snehMesta[0][1]} za rok. Prší u vás viac alebo menej?\n\nZdroj: Open-Meteo, model ERA5 (Copernicus), priemer rokov ${D.klimaObdobie}. Ide o výpočet z modelu pre štvorce asi 25 km, nie o meranie v obci.`,
+      tagy: `${TAGY} #pocasie #dazd #orava`,
+      popisy: [`Ľudia s dáždnikmi v dedine pod horami. Priemer Slovenska je ${cis(D.zrazkySR)} mm zrážok za rok.`, `Mapa zrážok: ${a[0]} a ${a2[0]} ${cis(a[1])} mm, ${m[0]} ${cis(m[1])} mm.`],
+    };
+  },
 };

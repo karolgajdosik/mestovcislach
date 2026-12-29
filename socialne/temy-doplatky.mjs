@@ -196,4 +196,82 @@ export const TEMY = {
       popisy: ['Ľudia v kúpeľnom bazéne pred kolonádou. Pobyt navrhuje lekár a schvaľuje poisťovňa.', `Mapa Slovenska s ${K.miesta.length} miestami, kde sú kúpele a kúpeľné liečebne.`],
     };
   },
+  // 4. až 10. januára 2027 (scény grafika/sceny/januar-2.py)
+  'liek-nie-je': (D) => {
+    const v = D.vypadky, b = body('j2-nema-2'), z = `Zdroj: ŠÚKL a MZ SR, ${v.den}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j2-nema-1'), nadpis: 'Lekáreň tvoj liek nemá.<br>Čo teraz?', velkost: 72, html: velke(`${v.sNahradou} z ${v.spolu}`, 'hradených balení s hláseným výpadkom má v zozname náhradu s rovnakou látkou', { v: 92, y: 1090, f: '#7dffc0', tien: 110 }), zdroj: z },
+        { typ: 'g', obr: obr('j2-nema-2'), nadpis: 'Tri cesty, ktoré môžeš skúsiť', velkost: 62, html: `<div class="tmd" style="height:520px;background:linear-gradient(#03050900,#030509f0 28%)"></div><div style="left:72px;top:925px;width:936px;font-size:37px;line-height:1.22;font-weight:700">${[['#5ff0b8', 'Iné balenie.', 'Spýtaj sa lekárnika na liek s rovnakou látkou.'], ['#7fb4ff', 'Iná lekáreň.', 'Zavolaj vopred, či ho majú, a nechaj si ho odložiť.'], ['#ffa99c', 'Lekár.', 'Keď náhrada nie je, poradí, ako ďalej. Liek sám nevynechávaj.']].map(([f, a, t], i) => `<div style="position:static;margin-bottom:12px"><span style="position:static;color:${f}">${i + 1}. ${a}</span> ${t}</div>`).join('')}</div>`, zdroj: 'Zdroj: zákon č. 362/2011, ŠÚKL' },
+      ],
+      kontrola: v.spolu > 300 && v.sNahradou > v.spolu / 2 && b.lekar != null,
+      text: `Lekáreň tvoj liek práve nemá. Čo teraz?\n\n1. Spýtaj sa lekárnika na iný liek s rovnakou látkou.\n2. Skús inú lekáreň. Zavolaj vopred, či ho majú, a nechaj si ho odložiť.\n3. Keď náhrada nie je, obráť sa na lekára. Liek sám nevynechávaj.\n\nK ${v.den} mali výrobcovia nahlásené prerušenie alebo ukončenie dodávok pri ${v.spolu} hradených baleniach. Pri ${v.sNahradou} z nich je v zozname aj balenie s rovnakou látkou, silou a veľkosťou bez hláseného výpadku.\n\nUlož si to, môže sa zísť.\n\nZdroj: ŠÚKL, Ministerstvo zdravotníctva SR, k ${v.den}, vlastný výpočet. Či je náhrada vhodná pre teba, povie lekár alebo lekárnik.`,
+      tagy: `${TAGY} #lekaren #lieky`,
+      popisy: ['Zákazník v lekárni, na polici za lekárnikom je prázdne miesto.', 'Rázcestie s tromi cestami: iné balenie, iná lekáreň, lekár.'],
+    };
+  },
+  'prehliadky-deti': () => {
+    const b = body('j2-ped-2'), z = 'Zdroj: zákon č. 577/2004, § 2';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j2-ped-1'), nadpis: 'Preventívne prehliadky detí:<br>kedy a ako často?', velkost: 62, html: `<div class="tmd" style="height:380px"></div>${veta('Plne ich hradí zdravotná poisťovňa. Najviac ich je v prvom roku.', 1130)}`, zdroj: z },
+        { typ: 'g', obr: obr('j2-ped-2'), nadpis: 'Od narodenia do 18 rokov', velkost: 66, p: [['do 1 roka<br><b>9-krát</b>', 0, 105], ['18 mesiacov<br><b>1-krát</b>', 1, 105], ['3 až 18 rokov<br><b>raz za 2 roky</b>', 2, 115]].map(([t, i, dy]) => [STRED(t), Math.max(170, b[`d${i}`][0] + [0, 60, 150][i]), b[`d${i}`][1] + dy, 34, ['#ffe07a', '#ffb37a', '#7dffc0'][i], 1]), html: `<div class="tmd" style="height:300px"></div>`, zdroj: z },
+      ],
+      text: 'Kedy má dieťa nárok na preventívnu prehliadku u pediatra?\n\n• do 1 roka: 9 prehliadok, z toho najmenej 3 v prvých troch mesiacoch,\n• v 18 mesiacoch: 1 prehliadka,\n• od 3 do 18 rokov: raz za 2 roky.\n\nK zubárovi má dieťa do 18 rokov nárok na preventívnu prehliadku dvakrát do roka.\n\nPlne ich hradí zdravotná poisťovňa. Ulož si to alebo pošli niekomu, kto má malé dieťa.\n\nZdroj: zákon č. 577/2004 Z. z., § 2',
+      tagy: `${TAGY} #deti #pediater`,
+      popisy: ['Ambulancia pediatra s metrom na stene, lekárom a deťmi.', 'Cesta od bábätka po dospievajúceho: 9 prehliadok do roka, jedna v 18 mesiacoch, potom raz za dva roky.'],
+    };
+  },
+  'ako-citat-letak': () => {
+    const z = 'Zdroj: písomné informácie, ŠÚKL', C = ['#22c48a', '#ff8a3c', '#5fb0ff', '#ff7ab5', '#a98bff', '#4fd0e0'], b = body('j2-letak-2');
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j2-letak-1'), hore: 330, nadpis: 'Ako čítať leták od lieku<br>za minútu', velkost: 68, html: `<div class="tmd" style="height:640px;background:linear-gradient(#03050900,#030509f0 22%)"></div><div style="left:72px;top:800px;width:936px;font-size:36px;line-height:1.22;font-weight:700">${['Čo je liek a na čo sa používa', 'Čo potrebuješ vedieť pred užitím', 'Ako ho užívať', 'Možné vedľajšie účinky', 'Ako ho uchovávať', 'Obsah balenia a ďalšie informácie'].map((t, i) => `<div style="position:static;margin-bottom:17px"><span style="position:static;color:${C[i]}">${i + 1}.</span> ${t}</div>`).join('')}</div>`, zdroj: z },
+        { typ: 'g', obr: obr('j2-letak-2'), nadpis: 'Kde rýchlo nájdeš odpoveď?', velkost: 62, p: [['Alkohol, šofér<br><b>časť 2</b>', 0, C[1]], ['Vynechaná dávka<br><b>časť 3</b>', 1, C[2]], ['Skladovanie<br><b>časť 5</b>', 2, C[4]]].map(([t, i, f]) => [STRED(t), b[`p${i}`][0] + [15, 0, -15][i], b[`p${i}`][1] + 95, 33, f]), html: veta('Keď niečomu nerozumieš, spýtaj sa lekárnika.', 1120), zdroj: z },
+      ],
+      kontrola: b.p0 != null,
+      text: 'Leták v krabičke vyzerá dlhý, ale má vždy rovnakých šesť častí:\n\n1. Čo je liek a na čo sa používa\n2. Čo potrebuješ vedieť pred užitím\n3. Ako ho užívať\n4. Možné vedľajšie účinky\n5. Ako ho uchovávať\n6. Obsah balenia a ďalšie informácie\n\nZaujíma ťa alkohol alebo šoférovanie? Hľadaj v časti 2. Vynechaná dávka? Časť 3. Do chladničky, alebo nie? Časť 5.\n\nKeď niečomu nerozumieš, spýtaj sa lekárnika alebo lekára.\n\nUlož si to, zíde sa.\n\nZdroj: písomné informácie pre používateľa, Štátny ústav pre kontrolu liečiv',
+      tagy: `${TAGY} #lieky #lekaren`,
+      popisy: ['Rozložený leták so šiestimi farebnými časťami.', 'Tri podstavce: pohár a auto (časť 2), dávkovač s vynechanou dávkou (časť 3), chladnička (časť 5).'],
+    };
+  },
+  'kolko-vseobecnych-lekarov': (D) => {
+    const A = D.ambulancie, K = A.kraje, a = K[0], z0 = K.at(-1), H = 330, z = `Zdroj: e-VÚC, ${A.den}, ŠÚ SR`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j2-lek-1'), nadpis: 'Koľko ambulancií všeobecného<br>lekára má Slovensko?', velkost: 60, html: velke(cis(A.dospeli), 'pre dospelých, ďalších ${n} je pre deti a dorast'.replace('${n}', cis(A.deti)), { v: 150, y: 1060, f: '#7dffc0', tien: 110 }), zdroj: z },
+        { typ: 'g', obr: obr('j2-lekmapa-1'), hore: H, nadpis: 'Ambulancie pre dospelých<br>na 10-tisíc obyvateľov kraja', velkost: 58, html: `<div class="tmd" style="height:520px"></div><div style="left:72px;top:905px;width:936px;columns:2;column-gap:56px;font-size:36px;line-height:1.5;font-weight:700">${K.map((x) => `<div style="position:static;display:flex;justify-content:space-between;break-inside:avoid"><span style="position:static">${x.n}</span><span style="position:static;font-family:JB;color:#7dffc0">${cis(x.na10, 1)}</span></div>`).join('')}</div>`, zdroj: z },
+      ],
+      kontrola: A.dospeli > 2300 && A.dospeli < 2600 && K.length === 8,
+      text: `Koľko ambulancií všeobecného lekára je na Slovensku?\n\nPre dospelých ${cis(A.dospeli)}, pre deti a dorast ${cis(A.deti)}.\n\nAmbulancie pre dospelých na 10-tisíc obyvateľov kraja:\n${K.map((x) => `• ${x.n}: ${cis(x.na10, 1)}`).join('\n')}\n\nNajviac ich má ${a.n} kraj, najmenej ${z0.n}. Jeden lekár môže mať aj viac ambulancií a niektoré ordinujú len pár hodín týždenne.\n\nAko ďaleko to máš k svojmu lekárovi ty?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${A.den}, počet obyvateľov Štatistický úrad SR, vlastný výpočet`,
+      tagy: `${TAGY} #lekar #ambulancia`,
+      popisy: [`Čakáreň u lekára. Ambulancií pre dospelých je ${cis(A.dospeli)}, pre deti a dorast ${cis(A.deti)}.`, `Mapa ambulancií. Na 10-tisíc obyvateľov: ${K.map((x) => `${x.n} ${cis(x.na10, 1)}`).join(', ')}.`],
+    };
+  },
+  'siet-nemocnic': (D) => {
+    const S = D.siet, n = S.reduce((s, x) => s + x[1], 0), b = body('j2-nem-1'), c = body('j2-nem-2'), H = 330, z = 'Zdroj: MZ SR, zákon č. 540/2021';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j2-nem-1'), hore: H, nadpis: `V sieti je ${n} nemocníc.<br>Nie všetky robia to isté`, velkost: 62, p: S.map(([, p], i) => [STRED(`${['I. úroveň', 'II. až V. úroveň', 'špecializované', 'partnerské'][i]} <b>${p}</b>`), b[`n${i}`][0], b[`n${i}`][1] - H + 32, 32, ['#8fe0ff', '#7dffc0', '#d0adff', '#ffd27a'][i]]), html: veta('Jedna budova je jedna nemocnica.', 1165), zdroj: z },
+        { typ: 'g', obr: obr('j2-nem-2'), nadpis: 'Čím vyššia úroveň,<br>tým zložitejšie zákroky', velkost: 64, p: [['II.', 0, '#8fe0ff'], ['III.', 1, '#7dffc0'], ['IV.', 2, '#ffd27a'], ['V.', 3, '#ffa99c']].map(([t, i, f]) => [`<b>${t}</b>`, c[`n${i}`][0], c[`n${i}`][1] - 32, 40, f, 1]), html: `<div class="tmd" style="height:400px"></div>${veta('Do II. úrovne má mať 90 % poistencov najviac 30 minút, do III. hodinu.', 1120)}`, zdroj: z },
+      ],
+      kontrola: n === 88 && S.map((x) => x[1]).join() === '27,33,15,13',
+      text: `Nie každá nemocnica robí to isté. V sieti ich je ${n}:\n\n• I. úroveň: ${S[0][1]},\n• II. až V. úroveň: ${S[1][1]},\n• špecializované: ${S[2][1]},\n• partnerské: ${S[3][1]}.\n\nČím vyššia úroveň, tým zložitejšie výkony nemocnica robí. Zákon určuje aj dostupnosť pre 90 % poistencov: II. úroveň do 30 minút, III. do 60, IV. do 90 a V. do 300 minút.\n\nVieš, akú úroveň má tá najbližšia k tebe?\n\nZdroj: Ministerstvo zdravotníctva SR, sieť nemocníc, zákon č. 540/2021 Z. z.`,
+      tagy: `${TAGY} #nemocnica`,
+      popisy: [`${n} nemocníc v štyroch skupinách: I. úroveň ${S[0][1]}, II. až V. úroveň ${S[1][1]}, špecializované ${S[2][1]}, partnerské ${S[3][1]}.`, 'Sanitka na ceste k nemocniciam II. až V. úrovne.'],
+    };
+  },
+  'zubari-v-krajoch': (D) => {
+    const K = D.zubariKraje, a = K[0], zad = K.at(-1), b = body('j2-zub-1'), z = `Zdroj: e-VÚC, ${D.ambulancie.den}, ŠÚ SR`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j2-zub-2'), nadpis: 'Kde na Slovensku je<br>najviac zubárov?', velkost: 72, html: velke(cis(D.zubov), 'zubných ambulancií je v registroch krajov', { v: 150, y: 1060, f: '#7dffc0', tien: 110 }), zdroj: z },
+        { typ: 'g', obr: obr('j2-zub-1'), nadpis: 'Zubné ambulancie<br>na 10-tisíc obyvateľov', velkost: 66, p: K.map((x, i) => [STRED(`${x.n}<br><b style="font-size:42px">${cis(x.na10, 1)}</b>`), b[`h${i}`][0], b[`h${i}`][1] - 40, 27, i ? '#7dffc0' : '#ffd27a']), html: veta(`${a.n} kraj ich má viac než dvojnásobok oproti Prešovskému.`, 1130), zdroj: z },
+      ],
+      kontrola: a.n === 'Bratislavský' && zad.n === 'Prešovský' && a.na10 / zad.na10 > 2,
+      text: `Kde na Slovensku je najviac zubárov?\n\nZubné ambulancie na 10-tisíc obyvateľov kraja:\n${K.map((x) => `• ${x.n}: ${cis(x.na10, 1)}`).join('\n')}\n\nSpolu ich je ${cis(D.zubov)}. ${a.n} kraj ich má na počet obyvateľov viac než dvakrát toľko ako ${zad.n}. Jeden zubár môže mať aj viac ambulancií a chodia k nim aj ľudia z iných krajov.\n\nMáš svojho zubára blízko?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, počet obyvateľov Štatistický úrad SR, vlastný výpočet`,
+      tagy: `${TAGY} #zubar #zuby`,
+      popisy: [`Zubná ambulancia. V registroch krajov ich je ${cis(D.zubov)}.`, `Zubné ambulancie na 10-tisíc obyvateľov: ${K.map((x) => `${x.n} ${cis(x.na10, 1)}`).join(', ')}.`],
+    };
+  },
 };

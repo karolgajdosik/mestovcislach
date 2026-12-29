@@ -27,6 +27,14 @@ export async function nacitaj(koren) {
   const riadky = citaj('site/data/index-doplatkov.csv').trim().split('\n').slice(1).map((r) => r.replace('\r', '').split(';')).filter((r) => !r[4]);
   const KRAJ = { bsk: 'Bratislavský kraj', ttsk: 'Trnavský kraj', tsk: 'Trenčiansky kraj', nsk: 'Nitriansky kraj', zsk: 'Žilinský kraj', bbsk: 'Banskobystrický kraj', psk: 'Prešovský kraj', ksk: 'Košický kraj' };
   const kup = json('data/kupele.json');
+  // Spôsob výdaja balení z najnovšieho zoznamu (januárový je pred 1. 1. v next.json) a hlásené výpadky dodávok
+  const dalsi = json('data/next.json'), akt = dalsi.platnostIso > full.platnostIso ? { iso: dalsi.platnostIso, kody: Object.keys(dalsi.prices) } : { iso: full.platnostIso, kody: full.groups.flatMap((g) => g.i.map((x) => x.kod)) };
+  const spVydaj = json('data/register.json').vydaj, vyp = json('data/vypadky.json'), chyba = (k) => /^[RZ]$/.test(vyp.lieky[k]?.stav ?? '');
+  const vypadli = full.groups.flatMap((g) => g.i.filter((x) => chyba(x.kod)).map(() => g.i.some((y) => !chyba(y.kod))));
+  // Ambulancie z e-VÚC podľa odboru a sieť nemocníc podľa kategórie ministerstva
+  const odb = (re) => lekari.lekari.filter((l) => re.test(lekari.odbory[l[4]])), LUDI = (n) => obce.filter((o) => o.kraj === n).reduce((s, o) => s + o.obyv, 0);
+  const vKrajoch = (l) => Object.entries(KRAJ).map(([k, n]) => ({ n: n.replace(' kraj', ''), p: l.filter((x) => x.includes(k)).length, na10: (10000 * l.filter((x) => x.includes(k)).length) / LUDI(n) })).sort((a, b) => b.na10 - a.na10);
+  const dosp = odb(/všeobecné lekárstvo/i), dorast = odb(/všeobecná starostlivosť o deti a dorast/i), zub = odb(/zubné lekárstvo/i), kat = (k) => json('data/nemocnice.json').siet.nemocnice.filter((x) => x.kat === k).length;
   const nove = json('data/nove_ambulancie.json'), odbory = {};
   for (const x of nove.zaznamy) odbory[x[1]] = (odbory[x[1]] ?? 0) + 1;
   return {
@@ -40,6 +48,9 @@ export async function nacitaj(koren) {
     balenia: full.groups.reduce((s, g) => s + g.i.length, 0), bezDoplatku: balenia.filter((d) => d === 0).length, priemer: priemer(balenia), priemer2025: priemer(prvy),
     skupin: rozdiely.length, rozdielAspon: (eur) => rozdiely.filter((r) => r >= eur - 1e-9).length, kosik,
     kupele: { den: den(kup.datum), zariadeni: kup.kupele.length, miesta: [...new Set(kup.kupele.map((x) => x.m))].sort((a, b) => a.localeCompare(b, 'sk')) },
+    ambulancie: { den: den(lekari.datum), dospeli: dosp.length, deti: dorast.length, body: dosp.filter((l) => l[0]).map((l) => [l[0], l[1]]), kraje: vKrajoch(dosp) }, zubov: zub.length, zubariKraje: vKrajoch(zub), zubari: vKrajoch(zub).map((x) => [x.n, x.na10]),
+    siet: [['I', kat('I')], ['II-V', kat('II-V')], ['S', kat('S')], ['P', kat('P')]],
+    vydaj: { den: den(akt.iso), spolu: akt.kody.length, volne: akt.kody.filter((k) => spVydaj[k] === 'F').length }, vypadky: { den: den(vyp.datum), spolu: vypadli.length, sNahradou: vypadli.filter(Boolean).length },
     limitDochodok: mzda * 0.6, limitPrijem: mzda * 1.8,
   };
 }

@@ -229,4 +229,99 @@ export const REELS = {
       tagy: '#slovensko #parlament #narodnarada #zakony',
     };
   },
+  // 5. až 10. januára 2027 (scény grafika/sceny/januar-2.py)
+  'mesto/druhe-najvyssie-mzdy': (D) => {
+    const o = Object.entries(D.mzdy).sort((a, b) => b[1] - a[1]), e = (i) => `${cis(o[i][1])} €`;
+    return {
+      kontrola: D.rokMzdy === '2025' && o.slice(0, 4).map((x) => x[0]).join() === 'Bratislava,Trnava,Púchov,Košice',
+      obraz: { typ: 'kviz3d', scena: ['j2-mzda-1-0', 'j2-mzda-1'], nadpis: 'Najvyššie mzdy má Bratislava. Kto je druhý?', velkostNadpisu: 80, moznosti: ['Okres Košice', 'Okres Trnava', 'Okres Púchov'], spravna: 1, vysvetlenie: `Trnava ${e(1)}, Púchov ${e(2)}, Košice ${e(3)}.`, zdroj: `Zdroj: ŠÚ SR, hrubé mzdy ${D.rokMzdy}` },
+      text: `Najvyššiu priemernú mzdu má Bratislava. Ktorý okres je druhý?\n\n${o.slice(0, 5).map(([n, v], i) => `${i + 1}. ${n}: ${cis(v)} €`).join('\n')}\n\nTrnavu a Púchov delia len ${o[1][1] - o[2][1]} eurá. Priemer Slovenska je ${cis(D.mzdaSR)} €.\n\nTipol si správne?\n\nZdroj: Štatistický úrad SR, priemerná hrubá mesačná mzda podľa miesta práce, ${D.rokMzdy}. Bratislavu a Košice berieme ako celok.`,
+      tagy: '#slovensko #mestovcislach #kviz #mzda #praca',
+    };
+  },
+  'doplatky/lieky-bez-receptu': (D) => {
+    const v = D.vydaj;
+    return {
+      kontrola: v.volne === 20 && v.spolu === 4532, // toľko krabičiek je v scéne
+      obraz: { typ: 'scena', scena: ['j2-predpis-1-0', 'j2-predpis-1'], nadpis: 'Koľko hradených liekov kúpiš bez receptu?', cislo: v.volne, vx: 320, vy: 682, veta: `balení zo ${cis(v.spolu)}.<br>Svietia zelenou.`, zaver: 'S receptom ti časť ceny uhradí poisťovňa. Bez neho platíš celú.', zdroj: `Zdroj: MZ SR a ŠÚKL, zoznam od ${v.den}` },
+      text: `V zozname hradených liekov je ${cis(v.spolu)} balení. Bez receptu z nich kúpiš len ${v.volne}, ostatné ti lekáreň vydá iba na predpis.\n\nAj pri týchto ${v.volne} sa recept oplatí: poisťovňa uhradí svoju časť. Bez receptu zaplatíš celú cenu.\n\nVedel si to?\n\nZdroj: Ministerstvo zdravotníctva SR, zoznam od ${v.den}, spôsob výdaja podľa registra liekov ŠÚKL, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #lekaren #recept',
+    };
+  },
+  'fakticka/na-kolko-rokov': () => ({
+    obraz: { typ: 'kviz3d', scena: ['j2-roky-1-0', 'j2-roky-1'], nadpis: 'Na koľko rokov volíme poslancov?', moznosti: ['Na 3 roky', 'Na 4 roky', 'Na 5 rokov'], spravna: 1, vysvetlenie: 'Je ich 150. Prezidenta volíme na päť rokov.', zdroj: 'Zdroj: Ústava SR, čl. 73 a 101' },
+    text: 'Na koľko rokov volíme poslancov Národnej rady?\n\nNa štyri. Národná rada má 150 poslancov. Prezidenta volíme na päť rokov.\n\nTipli ste si správne?\n\nZdroj: Ústava SR, čl. 73 a čl. 101',
+    tagy: '#slovensko #parlament #narodnarada #kviz #volby',
+  }),
+  'mesto/skoly-v-obciach': (D) => ({
+    kontrola: D.skoly.obci === 1385 && D.skoly.skol === 2703,
+    obraz: { typ: 'scena', scena: ['j2-zs-1-0', 'j2-zs-1', 'j2-zs-2'], nadpis: 'V koľkých obciach je základná škola?', cislo: D.skoly.obci, veta: 'obcí a miest. Každé svetielko je jedna z nich.', zaver: 'V piatok 8. januára sa po prázdninách opäť začína učiť.', zdroj: 'Zdroj: CVTI SR, terén: Copernicus' },
+    text: `V piatok 8. januára sa deti vracajú do škôl.\n\nZákladnú školu má ${cis(D.skoly.obci)} obcí a miest zo ${cis(D.obce.length)}. Škôl je spolu ${cis(D.skoly.skol)} a chodí do nich ${cis(D.skoly.ziakov)} žiakov.\n\nJe škola aj v tvojej obci, alebo deti dochádzajú?\n\nZdroj: Centrum vedecko-technických informácií SR, vlastný výpočet`,
+    tagy: '#slovensko #mestovcislach #skola #deti #obec',
+  }),
+  'mesto/najnizsie-mesto': (D) => {
+    const o = D.nizkeMesta, v = (n) => o.find((x) => x[0] === n)[1];
+    return {
+      kontrola: o[0][0] === 'Čierna nad Tisou' && o[1][0] === 'Trebišov' && o[0][1] < o[1][1] && v('Komárno') > v('Trebišov'),
+      obraz: { typ: 'kviz3d', scena: ['j2-naj-1-0', 'j2-naj-1'], nadpis: 'Ktoré mesto leží najnižšie?', moznosti: ['Komárno', 'Trebišov', 'Čierna nad Tisou'], spravna: 2, vysvetlenie: `Leží ${v('Čierna nad Tisou')} metrov nad morom. Trebišov ${v('Trebišov')}, Komárno ${v('Komárno')}.`, zdroj: 'Zdroj: Wikidata' },
+      text: `Ktoré slovenské mesto leží najnižšie nad morom?\n\n${o.slice(0, 5).map(([n, m], i) => `${i + 1}. ${n}: ${m} m`).join('\n')}\n\nTipol si správne? A v akej výške bývaš ty?\n\nZdroj: Wikidata, nadmorská výška miest`,
+      tagy: '#slovensko #mestovcislach #kviz #zemepis #mesto',
+    };
+  },
+  'mesto/najdazdivejsie-mesta': (D) => {
+    const m = D.dazdMesta, b = body('j2-dazd-2'), z = m.at(-1);
+    return {
+      kontrola: m[0][0] === 'Námestovo' && m[1][0] === 'Trstená' && m[0][1] === m[1][1] && z[0] === 'Moldava nad Bodvou',
+      obraz: { typ: 'scena', scena: ['j2-dazd-2-0', 'j2-dazd-2'], nadpis: 'Kde na Slovensku spadne najviac zrážok?', velkostNadpisu: 80, body: [[`Námestovo a Trstená<br><b>${cis(m[0][1])} mm</b>`, ...popisBodu(b['Námestovo'], [40, -140], '#8fe0ff')], [`Moldava nad Bodvou<br><b>${cis(z[1])} mm</b>`, ...popisBodu(b['Moldava nad Bodvou'], [0, 215], '#ffd79a')]], vy: 1372, veta: 'Z miest najviac na hornej Orave.', zaver: `Priemer Slovenska je ${cis(D.zrazkySR)} milimetrov za rok.`, zdroj: `Zdroj: Open-Meteo (ERA5), ${D.klimaObdobie}` },
+      text: `Kde na Slovensku spadne najviac dažďa a snehu?\n\nZ miest sú na čele ${m[0][0]} a ${m[1][0]}, ročne tam spadne ${cis(m[0][1])} mm zrážok. Najmenej má ${z[0]}, ${cis(z[1])} mm. Priemer Slovenska je ${cis(D.zrazkySR)} mm.\n\nPrší u vás často?\n\nZdroj: Open-Meteo, model ERA5 (Copernicus), priemer rokov ${D.klimaObdobie}. Ide o výpočet z modelu pre štvorce asi 25 km, nie o meranie v meste.`,
+      tagy: '#slovensko #mestovcislach #pocasie #orava #mapa',
+    };
+  },
+  'doplatky/alkohol-v-letaku': () => ({
+    obraz: { typ: 'kviz3d', scena: ['j2-letak-1-0', 'j2-letak-1'], nadpis: 'Kde v letáku lieku nájdeš, či môžeš piť alkohol?', velkostNadpisu: 76, moznosti: ['V časti 2', 'V časti 4', 'V časti 6'], spravna: 0, vysvetlenie: 'Volá sa „Čo potrebujete vedieť predtým, ako užijete liek“.', zdroj: 'Zdroj: písomné informácie, ŠÚKL' },
+    text: 'Kde v letáku nájdeš, či sa liek znáša s alkoholom?\n\nPozri do časti 2, „Čo potrebujete vedieť predtým, ako užijete“ liek. Nájdeš tam aj jedlo, tehotenstvo a šoférovanie.\n\nLeták má vždy rovnakých šesť častí, takže to platí pri každom lieku. Keď si nie si istý, spýtaj sa lekárnika.\n\nVedel si to?\n\nZdroj: písomné informácie pre používateľa, Štátny ústav pre kontrolu liečiv',
+    tagy: '#slovensko #doplatkyliekov #zdravie #kviz #lieky',
+  }),
+  'doplatky/lekari-na-mape': (D) => {
+    const a = D.ambulancie;
+    return {
+      kontrola: a.dospeli > 2000 && a.kraje.length === 8,
+      obraz: { typ: 'scena', scena: ['j2-lekmapa-1-0', 'j2-lekmapa-1'], nadpis: 'Kde má Slovensko všeobecných lekárov?', cislo: a.dospeli, veta: 'ambulancií pre dospelých, každá svieti.', zaver: `Ďalších ${cis(a.deti)} ambulancií je pre deti a dorast.`, zdroj: `Zdroj: e-VÚC, ${a.den}, terén: Copernicus` },
+      text: `Kde všade má Slovensko všeobecného lekára?\n\nV registroch krajov je ${cis(a.dospeli)} ambulancií pre dospelých a ${cis(a.deti)} pre deti a dorast. Každé svetielko na mape je jedna ambulancia pre dospelých.\n\nJeden lekár môže ordinovať aj na viacerých miestach.\n\nMáš svojho lekára blízko?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${a.den}`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #lekar #mapa',
+    };
+  },
+  'doplatky/kolko-je-nemocnic': (D) => {
+    const S = D.siet, b = body('j2-nem-1'), n = S.reduce((s, x) => s + x[1], 0);
+    return {
+      kontrola: n === 88,
+      obraz: { typ: 'scena', scena: ['j2-nem-1-0', 'j2-nem-1'], nadpis: 'Koľko nemocníc je v sieti?', cislo: n, body: S.map(([, p], i) => [`${['I. úroveň', 'II. až V. úroveň', 'špecializované', 'partnerské'][i]} <b>${p}</b>`, b[`n${i}`][0], b[`n${i}`][1] + 32, ['#8fe0ff', '#7dffc0', '#d0adff', '#ffd27a'][i]]), vx: 320, vy: 682, veta: 'Jedna budova<br>je jedna nemocnica.', zaver: 'Čím vyššia úroveň, tým zložitejšie zákroky.', zdroj: 'Zdroj: MZ SR, zákon č. 540/2021' },
+      text: `V sieti je ${n} nemocníc a nie každá robí to isté:\n\n• I. úroveň: ${S[0][1]},\n• II. až V. úroveň: ${S[1][1]},\n• špecializované: ${S[2][1]},\n• partnerské: ${S[3][1]}.\n\nČím vyššia úroveň, tým zložitejšie výkony nemocnica robí.\n\nKtorú máš najbližšie?\n\nZdroj: Ministerstvo zdravotníctva SR, sieť nemocníc, zákon č. 540/2021 Z. z.`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #nemocnica',
+    };
+  },
+  'fakticka/koho-navrhy-prejdu': (D) => {
+    const N = D.navrhy, b = body('j2-nav-2'), pc = ([a, z]) => Math.round((100 * z) / a);
+    return {
+      kontrola: N.poslanci[0] === 460 && N.vlada[0] === 299,
+      obraz: { typ: 'scena', scena: ['j2-nav-2-0', 'j2-nav-2'], nadpis: 'Čie návrhy sa častejšie stanú zákonom?', velkostNadpisu: 80, body: [['poslanci', 'Poslanci', '#8fb4ff'], ['vlada', 'Vláda', '#ffd27a']].map(([k, t, f]) => [`${t}<br><b>${N[k][1]} z ${N[k][0]}</b>`, b[k][0], b[k][1] - 75, f]), vy: 650, veta: 'Zelené listy už vyšli v Zbierke zákonov.', zaver: `Vláde vyšlo ${pc(N.vlada)} % návrhov, poslancom ${pc(N.poslanci)} %.`, zdroj: `Zdroj: nrsr.sk, ${D.stav}` },
+      text: `Čie návrhy sa častejšie stanú zákonom, poslancov alebo vlády?\n\nOd októbra 2023 vyšlo v Zbierke zákonov:\n• ${N.vlada[1]} z ${N.vlada[0]} návrhov vlády (${pc(N.vlada)} %),\n• ${N.poslanci[1]} z ${N.poslanci[0]} návrhov poslancov (${pc(N.poslanci)} %).\n\nRátame návrhy, o ktorých sa hlasovalo. Časť z nich sa ešte prerokúva.\n\nPrekvapil vás ten rozdiel?\n\nZdroj: nrsr.sk k ${D.stav}, vlastný výpočet`,
+      tagy: '#slovensko #parlament #narodnarada #zakony #vlada',
+    };
+  },
+  'fakticka/nikto-proti': (D) => {
+    const B = D.bezProti;
+    return {
+      kontrola: B.spolu === 1414 && Math.round(B.podiel) === 30,
+      obraz: { typ: 'scena', scena: ['j2-proti-1-0', 'j2-proti-1'], nadpis: 'Koľkokrát nebol v parlamente nikto proti?', velkostNadpisu: 80, cislo: B.spolu, vx: 560, vy: 682, veta: `hlasovaní zo ${cis(D.hlasovani)}<br>od októbra 2023`, zaver: `Je to asi ${Math.round(B.podiel)} zo 100. Poslanci sa však mohli aj zdržať.`, zdroj: `Zdroj: nrsr.sk, ${D.stav}` },
+      text: `Koľkokrát nebol pri hlasovaní v parlamente nikto proti?\n\nOd októbra 2023 to bolo ${cis(B.spolu)}-krát zo ${cis(D.hlasovani)} hlasovaní, teda asi ${Math.round(B.podiel)} zo 100.\n\nNeznamená to, že boli všetci za. Poslanci sa mohli zdržať alebo nehlasovať.\n\nČakali ste viac, alebo menej?\n\nZdroj: nrsr.sk k ${D.stav}, bez prezentácií, vlastný výpočet`,
+      tagy: '#slovensko #parlament #narodnarada #hlasovanie',
+    };
+  },
+  'fakticka/remiza-v-parlamente': (D) => ({
+    kontrola: D.tesne.find((x) => x.d === '2026-11-10')?.c.Z === 75,
+    obraz: { typ: 'scena', scena: ['j2-tes-1-0', 'j2-tes-1'], nadpis: 'Hlasovanie sa skončí 75\u00a0:\u00a075. Prejde návrh?', velkostNadpisu: 80, body: [['Za <b>75</b>', body('j2-tes-1').za_h[0], body('j2-tes-1').za_h[1] - 40, '#7dffc0'], ['Proti <b>75</b>', body('j2-tes-1').proti_h[0], body('j2-tes-1').proti_h[1] - 40, '#ffa99c']], vy: 650, veta: 'Stalo sa to 10. novembra 2026.', zaver: 'Neprejde. Pri 150 prítomných treba 76 hlasov.', zdroj: 'Zdroj: Ústava SR, čl. 84, nrsr.sk' },
+    text: 'Hlasovanie v parlamente sa skončí 75 : 75. Prejde návrh?\n\nNeprejde. Na schválenie treba nadpolovičnú väčšinu prítomných poslancov. Keď je ich v sále 150, treba 76 hlasov. Predseda nerozhoduje, má jeden hlas ako ostatní.\n\nStalo sa to 10. novembra 2026: 75 poslancov bolo za a 75 proti.\n\nVedeli ste to?\n\nZdroj: Ústava SR, čl. 84, nrsr.sk',
+    tagy: '#slovensko #parlament #narodnarada #hlasovanie',
+  }),
 };

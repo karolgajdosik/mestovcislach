@@ -34,6 +34,29 @@ export function okresyAMesta(koren, obce) {
   };
 }
 
+/** Miera nezamestnanosti (ÚPSVaR) a priemerná mzda (ŠÚ SR) okresov, Bratislava a Košice ako jeden celok. */
+export function pracaOkresov(koren) {
+  const json = (f) => JSON.parse(fs.readFileSync(path.join(koren, 'data/obce', f), 'utf8'));
+  const n = json('nezamestnanost.json'), o = json('okresy.json').mzda, rokMzdy = Object.keys(o.SR).sort().pop();
+  return { nezam: n.okresy, nezamSR: n.sr, nezamMesiac: n.mesiac, rokMzdy, mzdaSR: o.SR[rokMzdy], mzdy: Object.fromEntries(Object.entries(o).filter(([k]) => k !== 'SR').map(([k, r]) => [k, r[rokMzdy]])) };
+}
+
+/** Obce s kráľovským menom, základné školy, výmera a zrážky. */
+export function januar(koren, obce) {
+  const json = (f) => JSON.parse(fs.readFileSync(path.join(koren, 'data/obce', f), 'utf8'));
+  const mesta = new Set(json('mesta-statut.json').kody), sk = json('skoly.json').obce, kl = json('klima.json'), zs = obce.filter((o) => sk[o.kod]?.typy?.zs?.[0]), spolu = (i) => zs.reduce((s, o) => s + sk[o.kod].typy.zs[i], 0);
+  const ha = obce.filter((o) => o.ha).map((o) => [o.n, o.ha]).sort((a, b) => b[1] - a[1]), KE = /^Košice-/, BA = /^Bratislava-/;
+  if (ha.some(([n]) => KE.test(n) || BA.test(n))) throw new Error('Výmera je po mestských častiach');
+  const zr = obce.filter((o) => o.p && kl.obce[o.kod]).map((o) => ({ n: o.n, p: o.p, v: kl.obce[o.kod][1], sneh: kl.obce[o.kod][5], mesto: mesta.has(o.kod) })), m = zr.filter((o) => o.mesto).sort((a, b) => b.v - a.v);
+  return {
+    kralovske: obce.filter((o) => o.p && /^(Horná )?Kráľ/.test(o.n)).map((o) => [o.n, o.p]), mestaKody: [...mesta],
+    skoly: { obci: zs.length, skol: spolu(0), ziakov: spolu(1), body: zs.filter((o) => o.p).map((o) => o.p) },
+    rozloha: ha.slice(0, 10), rozlohaMin: ha.at(-1), klimaObdobie: kl.obdobie, zrazkySR: kl.sr[1], zrazky: zr.map((o) => [...o.p, o.v]),
+    dazdMesta: [...m.slice(0, 4), m.at(-1)].map((o) => [o.n, o.v, o.p]), dazdMax: Math.max(...zr.map((o) => o.v)), snehMesta: [...m].sort((a, b) => b.sneh - a.sneh).slice(0, 4).map((o) => [o.n, o.sneh]), snehMin: [...m].sort((a, b) => a.sneh - b.sneh).slice(0, 3).map((o) => [o.n, o.sneh]),
+    nizkeMesta: obce.filter((o) => mesta.has(o.kod) && o.vys).map((o) => [o.n, o.vys]).sort((a, b) => a[1] - b[1]),
+  };
+}
+
 /** Čísla pre sériu „Číslo pre samosprávu“: obce podľa počtu obyvateľov, uver = podiel obcí bez bankového úveru (%), odpad = medián zmesového odpadu na obyvateľa (kg). */
 export function samosprava(koren, obce) {
   const json = (f) => JSON.parse(fs.readFileSync(path.join(koren, 'data/obce', f), 'utf8'));
@@ -66,5 +89,6 @@ export async function nacitaj(koren) {
   const mapa = JSON.parse(fs.readFileSync(path.join(koren, 'data/obce/mapa.json'), 'utf8'));
   const kraje = mapa.kraje.map((k) => ({ n: k.nazov, r: (k.geom.type === 'Polygon' ? [k.geom.coordinates] : k.geom.coordinates).map((p) => p[0]) }));
   fs.rmSync(dir, { recursive: true, force: true });
-  return { ...doplnky(koren, obce), samosprava: samosprava(koren, obce), ...okresyAMesta(koren, obce), kraje, roky: rokyUkazovatelov(), rokObyv: Number(his.roky[p]) };
+  const dop = doplnky(koren, obce);
+  return { ...dop, ...januar(koren, dop.obce), samosprava: samosprava(koren, obce), ...okresyAMesta(koren, obce), ...pracaOkresov(koren), kraje, roky: rokyUkazovatelov(), rokObyv: Number(his.roky[p]) };
 }
