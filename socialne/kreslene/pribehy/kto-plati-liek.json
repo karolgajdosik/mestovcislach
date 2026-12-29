@@ -1,0 +1,30 @@
+{
+  "web": "doplatky",
+  "nazov": "Kto zaplatí tvoj liek?",
+  "tema": "Doplatky",
+  "nahlad": 8,
+  "vety": [
+    [
+      "Kto zaplatí tvoj liek? Cena sa delí na dve časti.",
+      "Kto zaplatí tvoj liek? Cena sa delí na dve časti."
+    ],
+    [
+      "Jednu platí poisťovňa, druhú ty. Volá sa doplatok.",
+      "Jednu platí poisťovňa, druhú ty. Volá sa doplatok."
+    ],
+    [
+      "Príklad. Liek stojí desať eur. Osem dá poisťovňa a dve zaplatíš ty.",
+      "Príklad. Liek stojí 10 eur. 8 dá poisťovňa a 2 zaplatíš ty."
+    ],
+    [
+      "Pri štyridsaťjeden baleniach zo sto neplatíš žiadny doplatok.",
+      "Pri 41 baleniach zo sto neplatíš žiadny doplatok."
+    ],
+    [
+      "Koľko doplatíš ty? Zistíš to na webe Doplatky liekov.",
+      "Koľko doplatíš ty? Zistíš to na webe Doplatky liekov."
+    ]
+  ],
+  "text": "Cena lieku na recept sa delí na dve časti: úhradu poisťovne a tvoj doplatok.\n\nPríklad z januárového zoznamu: balenie stojí 10,08 €, poisťovňa uhradí 8,07 € a doplatok je 2,01 €. Vo videu sú sumy zaokrúhlené.\n\nBez doplatku je 1 863 zo 4 532 balení, teda 41 zo 100.\n\nKoľko doplácaš mesačne ty?\n\nZdroj: Ministerstvo zdravotníctva SR, zoznam platný od 1. 1. 2027, vlastný výpočet.",
+  "tagy": "#doplatkyliekov #doplatok #lekaren #slovensko"
+}
