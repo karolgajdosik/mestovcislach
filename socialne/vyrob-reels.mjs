@@ -38,7 +38,7 @@ const b = await chromium.launch(), data = {};
 await Promise.all(chcem.map(async (kluc, poradie) => { await volno(); try {
   const [web, id] = kluc.split('/'), dir = path.join(tu, web === 'mesto' ? 'reels' : `reels-${web}`, id), subor = path.join(dir, 'reel.json');
   const stary = fs.existsSync(subor) ? JSON.parse(fs.readFileSync(subor, 'utf8')) : null;
-  if (stary && (stary.fb || stary.ig || (stary.schvalene && !znova && !nahlad))) { console.log(kluc, '– schválené alebo zverejnené, nechávam'); return; }
+  if (stary && (stary.fb || stary.ig || (stary.schvalene && ((!znova && !nahlad) || stary.spoluautori)))) { console.log(kluc, '– schválené alebo zverejnené, nechávam'); return; }
   data[web] ??= import(`./data${web === 'mesto' ? '' : `-${web}`}.mjs`).then((m) => m.nacitaj(koren));
   const D = await data[web], d = { ...D };
   if (web === 'mesto') {

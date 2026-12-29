@@ -28,7 +28,7 @@ await p.evaluate((d) => { window.D = d; }, JSON.parse(JSON.stringify(D)));
 for (const id of chcem) {
   const dir = path.join(tu, `${pribehy ? 'pribehy' : 'prispevky'}${pripona}`, id), subor = path.join(dir, pribehy ? 'pribeh.json' : 'prispevok.json');
   const stary = fs.existsSync(subor) ? JSON.parse(fs.readFileSync(subor, 'utf8')) : null;
-  if (stary && (stary.fb || stary.ig || (stary.schvalene && !znova))) { console.log(id, '– schválené alebo zverejnené, nechávam'); continue; }
+  if (stary && (stary.fb || stary.ig || (stary.schvalene && (!znova || stary.spoluautori)))) { console.log(id, '– schválené alebo zverejnené, nechávam'); continue; }
   const t = temy[id](D);
   if (t.kontrola === false || JSON.stringify(t).match(/undefined|null|NaN/)) throw new Error(`${id}: dáta nesedia s textom príspevku`);
   if (stary?.schvalene && !pribehy && stary.text !== t.text) throw new Error(`${id}: text sa zmenil, treba nový súhlas`);
