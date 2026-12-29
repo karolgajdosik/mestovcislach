@@ -1,0 +1,34 @@
+{
+  "web": "doplatky",
+  "nazov": "Recept, ktorý platí rok",
+  "tema": "Recepty",
+  "nahlad": 2,
+  "vety": [
+    [
+      "Berieš stále ten istý liek? Recept naň môže platiť až rok.",
+      "Berieš stále ten istý liek? Recept naň môže platiť až rok."
+    ],
+    [
+      "Volá sa opakovaný recept. Lekár ho môže predpísať, keď liek užívaš dlhodobo.",
+      "Volá sa opakovaný recept. Lekár ho môže predpísať, keď liek užívaš dlhodobo."
+    ],
+    [
+      "V lekárni si ho potom vyberáš postupne, najviac na tri mesiace naraz.",
+      "V lekárni si ho potom vyberáš postupne, najviac na 3 mesiace naraz."
+    ],
+    [
+      "Zakaždým si môžeš vybrať inú lekáreň.",
+      "Zakaždým si môžeš vybrať inú lekáreň."
+    ],
+    [
+      "Keď liek dostávaš prvýkrát, opakovaný recept sa ešte nedá.",
+      "Keď liek dostávaš prvýkrát, opakovaný recept sa ešte nedá."
+    ],
+    [
+      "Najbližšiu lekáreň nájdeš na webe Doplatky liekov.",
+      "Najbližšiu lekáreň nájdeš na webe Doplatky liekov."
+    ]
+  ],
+  "text": "Chodíš si po recept na ten istý liek stále dokola? Opýtaj sa lekára na opakovaný recept.\n\n• Platí najviac jeden rok, presnú dobu určí lekár.\n• Je pre lieky, ktoré užívaš dlhodobo, a vystavuje sa elektronicky.\n• Naraz ti vydajú liek najviac na 3 mesiace.\n• Pri prvom predpísaní lieku sa použiť nedá a pri niektorých liekoch vôbec.\n\nO tom, či je pre teba vhodný, rozhoduje lekár.\n\nMáš s ním skúsenosť?\n\nZdroj: zákon č. 362/2011 Z. z., § 120 a § 121.",
+  "tagy": "#doplatkyliekov #recept #lekaren #slovensko"
+}
