@@ -574,7 +574,7 @@ export const REELS = {
     };
   },
   'doplatky/dohoda-s-lekarom': () => ({
-    obraz: { typ: 'kviz3d', scena: ['j5-doh-1-0', 'j5-doh-1'], posun: -10, nadpis: 'Ako dlho najmenej platí dohoda s lekárom?', velkostNadpisu: 84, moznosti: ['Jeden mesiac', 'Šesť mesiacov', 'Dva roky'], spravna: 1, vysvetlenie: 'Skôr ho zmeníš len v prípadoch, ktoré určuje zákon.', zdroj: 'Zdroj: zákon č. 576/2004, § 12' },
+    obraz: { typ: 'kviz3d', scena: ['j5-doh-1-0', 'j5-doh-1'], posun: 25, nadpis: 'Ako dlho najmenej platí dohoda s lekárom?', velkostNadpisu: 84, moznosti: ['Jeden mesiac', 'Šesť mesiacov', 'Dva roky'], spravna: 1, vysvetlenie: 'Skôr ho zmeníš len v prípadoch, ktoré určuje zákon.', zdroj: 'Zdroj: zákon č. 576/2004, § 12' },
     text: 'Ako dlho najmenej platí dohoda s obvodným lekárom?\n\nŠesť mesiacov. Dohoda o poskytovaní zdravotnej starostlivosti sa uzatvára písomne a najmenej na tento čas. Potom môžeš od nej odstúpiť a vybrať si iného lekára. Skôr to ide len v prípadoch, ktoré určuje zákon.\n\nObvodných lekárov v okolí nájdeš u nás na webe.\n\nTipol si správne?\n\nZdroj: zákon č. 576/2004 Z. z. o zdravotnej starostlivosti, § 12',
     tagy: '#slovensko #doplatkyliekov #zdravie #kviz #lekar',
   }),
