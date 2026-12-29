@@ -37,7 +37,14 @@ export async function nacitaj(koren) {
   const dosp = odb(/všeobecné lekárstvo/i), dorast = odb(/všeobecná starostlivosť o deti a dorast/i), zub = odb(/zubné lekárstvo/i), kat = (k) => json('data/nemocnice.json').siet.nemocnice.filter((x) => x.kat === k).length;
   const nove = json('data/nove_ambulancie.json'), odbory = {};
   for (const x of nove.zaznamy) odbory[x[1]] = (odbory[x[1]] ?? 0) + 1;
+  // Otváracie hodiny verejných lekární: len začiatok poľa, za ním býva text o pohotovosti s inými časmi. Pomôcky na poukaz a oznámenia ŠÚKL o sťahovaní liekov.
+  const okna = (h) => [...((h ?? '').trim().match(/^(?:\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2}[\s,;]*)+/)?.[0] ?? '').matchAll(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/g)].map((m) => [+m[1] + m[2] / 60, +m[3] + m[4] / 60]).filter(([a, b]) => b > a);
+  const vsetky = Object.values(reg.lekarne), verejne = vsetky.filter((l) => /^(Verejná|Nemocničná) lekáreň/.test(l.d) && l.hod?.length === 7 && l.hod.some((h) => okna(h).length)), otvDen = (i, po = 0) => verejne.filter((l) => okna(l.hod[i]).some(([, b]) => b > po)).length;
+  const zp = json('data/zp.json'), stiahnute = json('data/sukl_oznamy.json').stiahnutia.filter((x) => x.date?.startsWith('2026')), druhL = (re) => vsetky.filter((l) => re.test(l.d)).length;
   return {
+    hodiny: { spolu: verejne.length, sobota: otvDen(5), sobota15: otvDen(5, 15), nedela: otvDen(6) }, vydajne: { lekarne: druhL(/^(Verejná|Nemocničná) lekáreň/), pobocky: druhL(/^Pobočka/), zp: druhL(/^Výdajňa zdravotníckych/), orto: druhL(/^Výdajňa ortopedicko/), audio: druhL(/^Výdajňa audio/) },
+    pomocky: { spolu: zp.pocet, od: zp.od, skupiny: Object.entries(zp.skupiny).map(([k, n]) => ({ k, n, p: zp.groups.filter((g) => g.k[0] === k).reduce((s, g) => s + g.i.length, 0) })).sort((a, b) => b.p - a.p) },
+    stiahnute: { pocet: stiahnute.length, sarze: stiahnute.filter((x) => !x.vsetky).length, trieda2: stiahnute.filter((x) => /II$/.test(x.trieda) && !/III/.test(x.trieda)).length },
     vKraji: Object.entries(KRAJ).map(([k, n]) => { const l = lekarne.filter((x) => x.k === k).length, ludi = obce.filter((o) => o.kraj === n).reduce((s, o) => s + o.obyv, 0); return { n, l, na10: (10000 * l) / ludi }; }).sort((a, b) => b.na10 - a.na10),
     pohotovosti: { dospeli: pohot(/dospel/), deti: pohot(/deti/), zuby: pohot(/zubno/) }, pohotovostiDen: den(lekari.datum),
     zzs: siet.length, stanice, cakanie: json('data/nemocnice.json').cakanie,
