@@ -460,7 +460,7 @@ export const TEMY = {
     const b = body('j5-roz-2'), z = 'Zdroj: zákon č. 350/1996, § 27 až 30';
     return {
       snimky: [
-        { typ: 'g', obr: obr('j5-roz-1'), nadpis: 'Čo je rozprava<br>a kto v nej hovorí?', velkost: 80, html: veta('Rečník hovorí od pultu a čaká na svoje poradie. Kto pri vyvolaní nie je v sále, o slovo príde.', 1080), zdroj: z },
+        { typ: 'g', obr: obr('j5-roz-1'), nadpis: 'Čo je rozprava<br>a kto v nej hovorí?', velkost: 72, html: veta('Rečník čaká na poradie. Kto pri vyvolaní nie je v sále, o slovo príde.', 1105), zdroj: z },
         { typ: 'g', obr: obr('j5-roz-2'), nadpis: 'Kto musí čakať<br>a kto nie', velkost: 84, p: [[STRED('<b style="color:#8fb4ff">Podľa poradia</b><br>poslanci,<br>ako sa prihlásili'), b.l[0], b.l[1] + 105, 34, '#fff'], [STRED('<b style="color:#ffd27a">Kedykoľvek</b><br>prezident, členovia vlády,<br>vedenie parlamentu'), b.p[0], b.p[1] + 105, 34, '#fff']], zdroj: z },
       ],
       kontrola: true,

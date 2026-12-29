@@ -463,7 +463,7 @@ export const TEMY = {
       ],
       kontrola: true,
       text: `Vybral si v lekárni drahší liek a poisťovňa ti vrátila menej, než si čakal? Nemusí to byť chyba.\n\nĽudia s limitom na doplatky platia za štvrťrok len do určitej sumy. Do limitu sa však nepočíta celý doplatok, ale len doplatok za najlacnejší náhradný liek.\n\nPríklad: zaplatíš 5 €, najlacnejšia náhrada má doplatok 2 €. Do limitu sa ti započítajú 2 €.\n\nČo môžeš urobiť:\n• spýtaj sa lekárnika na lacnejšiu náhradu\n• odlož si bločky a porovnaj ich s oznámením poisťovne\n\nMal si už takúto skúsenosť?\n\nZdroj: zákon č. 363/2011 Z. z., § 87a až 87d, znenie od 1. 1. 2027`,
-      tagy: `${TAGY} #doplatky #lekaren #poistovna`,
+      tagy: `${TAGY} #doplatky #poistovna`,
       popisy: ['Dvojica si číta obrovský bloček z lekárne.', 'Príklad: zaplatený doplatok 5 €, do limitu sa počíta doplatok za najlacnejšiu náhradu 2 €.'],
     };
   },
@@ -476,7 +476,7 @@ export const TEMY = {
       ],
       kontrola: true,
       text: `Od 50 rokov má každý poistený muž nárok na preventívnu prehliadku u urológa raz za tri roky. Hradí ju poisťovňa.\n\nČo k nej patrí:\n• vyšetrenie prostaty a semenníkov\n• ultrazvuk obličiek a močových ciest\n• vyšetrenie moču\n• krv vrátane hodnoty PSA\n\nAk mal rakovinu prostaty otec, brat alebo syn, nárok je už nad 40 rokov. Podľa hodnoty PSA potom môže byť prehliadka aj častejšie.\n\nPri ťažkostiach nečakaj na termín prevencie a choď k lekárovi hneď.\n\nPošli to otcovi, manželovi alebo bratovi.\n\nZdroj: zákon č. 577/2004 Z. z., § 2 a príloha č. 2, znenie od 1. 1. 2027`,
-      tagy: `${TAGY} #prevencia #urolog #muzskezdravie`,
+      tagy: `${TAGY} #prevencia #urolog`,
       popisy: ['Ambulancia s urológom, ultrazvukom a tromi mužmi v čakárni.', 'Schody s vekom 50, 53, 56, 59, 62 a 65 rokov. Prehliadka je raz za tri roky.'],
     };
   },
@@ -489,7 +489,7 @@ export const TEMY = {
       ],
       kontrola: a.n === 'Bratislavský' && zad.n === 'Trnavský' && a.na10 / zad.na10 > 4,
       text: `Bolí ťa často brucho alebo ťa páli záha? Tráviacim traktom sa zaoberá gastroenterológ.\n\nV registroch krajov je ${G.pocet} takýchto ambulancií pre dospelých v ${G.miest} mestách a obciach. Na stotisíc obyvateľov kraja pripadá:\n${G.kraje.map((x) => `• ${x.n}: ${na(x)}`).join('\n')}\n\nZa špecialistom môžeš ísť aj do iného kraja. Jeden lekár môže mať viac ambulancií.\n\nAko dlho si čakal na termín?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, počet obyvateľov Štatistický úrad SR, vlastný výpočet`,
-      tagy: `${TAGY} #gastroenterologia #lekar #travenie`,
+      tagy: `${TAGY} #gastroenterologia #lekar`,
       popisy: [`Lekár vyšetruje pacienta ultrazvukom. Ambulancií gastroenterológie pre dospelých je ${G.pocet}.`, `Ambulancie na stotisíc obyvateľov: ${G.kraje.map((x) => `${x.n} ${na(x)}`).join(', ')}.`],
     };
   },
@@ -502,7 +502,7 @@ export const TEMY = {
       ],
       kontrola: true,
       text: `Päť vecí, ktoré sa oplatí mať pri návšteve lekára so sebou:\n\n1. preukaz poistenca\n2. zoznam liekov, ktoré užívaš, aj s dávkou a výživovými doplnkami\n3. správy z posledných vyšetrení\n4. otázky, na ktoré chceš odpoveď\n5. termíny, keď môžeš prísť na kontrolu\n\nTip: pri predpise nového lieku sa spýtaj, či má lacnejšiu náhradu.\n\nZo svojej zdravotnej dokumentácie si môžeš žiadať výpis, umožňuje to zákon.\n\nČo by si do zoznamu pridal?\n\n${z} Z. z., právo na údaje zo zdravotnej dokumentácie`,
-      tagy: `${TAGY} #lekar #tipy #pacient`,
+      tagy: `${TAGY} #lekar #tipy`,
       popisy: ['Dvojica pri stole so zoznamom, preukazom poistenca, správami a liekmi.', 'Päť vecí k lekárovi: preukaz poistenca, zoznam liekov, správy, otázky a termíny.'],
     };
   },
@@ -515,7 +515,7 @@ export const TEMY = {
       ],
       kontrola: M.length === 23,
       text: `Boľavý zub nepočká do pondelka. Zubnú pohotovosť majú podľa registrov krajov v ${M.length} mestách:\n\n${M.map((x) => x[0]).join(', ')}.\n\nNeslúži sa všade každý deň a na mnohých miestach len pár hodín. Skôr než vyrazíš, pozri si rozpis na stránke svojho kraja alebo zavolaj.\n\nPri opuchu, ktorý sťažuje dýchanie alebo prehĺtanie, volaj 155.\n\nUlož si to, raz sa to zíde.\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.pohotovostiDen}`,
-      tagy: `${TAGY} #zubar #pohotovost #zuby`,
+      tagy: `${TAGY} #zubar #pohotovost`,
       popisy: [`Nočná zubná pohotovosť. Podľa registrov ju má ${M.length} miest.`, `Mapa miest so zubnou pohotovosťou: ${M.map((x) => x[0]).join(', ')}.`],
     };
   },
@@ -528,7 +528,7 @@ export const TEMY = {
       ],
       kontrola: D.limitDochodok === 972 && D.limitPrijem === 2916,
       text: `Štvrťročný limit na doplatky v roku 2027:\n\n• 0 € deti do 6 rokov\n• 12 € ľudia s preukazom ŤZP a invalidní dôchodcovia\n• 30 € starobní dôchodcovia\n\nNulový limit majú aj dôchodcovia a ľudia s preukazom ŤZP s nízkymi príjmami. Všetky príjmy spolu nesmú byť vyššie ako ${cis(D.limitPrijem)} € za štvrťrok.\n\nDo limitu sa počíta doplatok za najlacnejší náhradný liek. Čo zaplatíš nad limit, vráti poisťovňa. Ak spĺňaš viac podmienok, platí pre teba tá najvýhodnejšia.\n\nPošli to niekomu, komu to pomôže.\n\nZdroj: zákon č. 363/2011 Z. z., § 87a, znenie od 1. 1. 2027`,
-      tagy: `${TAGY} #tzp #doplatky #limit`,
+      tagy: `${TAGY} #tzp #doplatky`,
       popisy: ['Človek na vozíku pri pulte lekárne. Limit s preukazom ŤZP je 12 € za štvrťrok.', 'Štvrťročný limit: deti do 6 rokov 0 €, preukaz ŤZP a invalidný dôchodok 12 €, starobný dôchodok 30 €.'],
     };
   },
@@ -536,12 +536,12 @@ export const TEMY = {
     const z = 'Zdroj: MZ SR', b = body('j5-feb-2');
     return {
       snimky: [
-        { typ: 'g', obr: obr('j5-feb-1'), nadpis: 'Od zajtra platí<br>nový zoznam liekov', velkost: 80, html: `<div class="tmd" style="height:400px"></div>${veta('Doplatok za tvoj liek môže byť od 1.\u00a0februára iný. Over si ho skôr, než pôjdeš do lekárne.', 1075)}`, zdroj: z },
+        { typ: 'g', obr: obr('j5-feb-1'), nadpis: 'Od zajtra platí<br>nový zoznam liekov', velkost: 80, html: `<div class="tmd" style="height:400px"></div>${veta('Doplatok za tvoj liek môže byť iný. Over si ho ešte pred cestou do lekárne.', 1105)}`, zdroj: z },
         { typ: 'g', obr: obr('j5-feb-2'), nadpis: 'Ako si liek overíš<br>za minútu', velkost: 80, html: `<div class="tmd" style="height:500px"></div><div style="left:72px;top:965px;width:936px;font-size:40px;line-height:1.4;font-weight:700">${['Napíš názov lieku do vyhľadávača', 'Pozri si doplatok a dátum platnosti', 'Porovnaj lieky s rovnakou látkou'].map((t, i) => `<span style="position:static;color:#7dffc0">${i + 1}.</span> ${t}`).join('<br>')}</div>`, zdroj: z },
       ],
       kontrola: true,
       text: `Od 1. februára platí nový zoznam hradených liekov. Ministerstvo ho mení každý mesiac, preto sa môže zmeniť aj tvoj doplatok.\n\nAko si ho overíš:\n1. napíš názov lieku do vyhľadávača na našom webe\n2. pozri si doplatok a dátum, od ktorého platí\n3. porovnaj lieky s rovnakou látkou, niektorý môže mať nižší doplatok\n\nO výmene lieku sa vždy poraď s lekárom alebo lekárnikom.\n\nKtorý liek si overíš ako prvý?\n\nZdroj: Ministerstvo zdravotníctva SR, zoznam kategorizovaných liekov`,
-      tagy: `${TAGY} #doplatky #lieky #februar`,
+      tagy: `${TAGY} #doplatky #lieky`,
       popisy: ['Lekáreň v snehu a kalendár s dátumom 1. február.', 'Telefón s vyhľadávačom liekov a dve škatuľky s rôznym doplatkom.'],
     };
   },
