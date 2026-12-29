@@ -1,4 +1,5 @@
 """Testy zverejňovania na YouTube (bez siete): python scripts/test_youtube.py"""
+import datetime as dt
 import tempfile
 import unittest
 from pathlib import Path
@@ -20,6 +21,26 @@ class Vyber(unittest.TestCase):
 
     def test_kreslene_ma_prednost(self):
         self.assertEqual(y.vyber([p("b", datum="2027-01-02"), p("c", kreslene=True)])["id"], "c")
+
+    def test_zasoba_az_nakoniec_a_podla_poradia(self):
+        z = [{"id": i, "schvalene": True, "poradie": n, "zasoba": True, "text": "T", "tagy": ""} for i, n in (("z2", 2), ("z1", 1))]
+        self.assertEqual(y.vyber([*z, p("b")])["id"], "b")
+        self.assertEqual(y.vyber([*z, p("b", ig=None)])["id"], "z1")
+
+    def test_plan_ma_video_na_kazdy_den(self):
+        z = [{"id": f"z{n}", "schvalene": True, "poradie": n, "zasoba": True} for n in (1, 2)]
+        reely = [p("r", datum="2027-01-03", fb=None, ig=None), p("k", datum="2027-01-04", fb=None, ig=None, kreslene=True), p("partner", datum="2027-01-02", spoluautori=["x"])]
+        von = y.plan([*z, *reely, p("dnes", yt="v", yt_datum="2027-01-01")], dt.datetime(2027, 1, 1, 18))
+        self.assertEqual([(d[-2:], q["id"]) for d, q in von], [("02", "z1"), ("03", "r"), ("04", "k"), ("05", "z2")])
+
+    def test_pred_casom_nic_nezverejni(self):
+        class Cas(dt.datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return cls(2027, 1, 1, 1, 17)
+        with mock.patch.object(y.dt, "datetime", Cas), mock.patch.object(y.sys, "argv", ["x", "dalsie"]), mock.patch.object(y, "prihlas") as prihlas, mock.patch("builtins.print"):
+            self.assertEqual(y.main(), 0)
+        prihlas.assert_not_called()
 
     def test_najviac_jedno_denne(self):
         self.assertIsNone(y.vyber([p(yt="v", yt_datum=y.dnes()), p("b")]))
@@ -44,10 +65,12 @@ class Texty(unittest.TestCase):
         self.assertTrue(y.udaje(p(text="Veta.\n\nHlas: umelá inteligencia."))["status"]["containsSyntheticMedia"])
 
     def test_pripravene_videa(self):
-        for q in s.nacitaj(y.WEB):
+        idcka = [q["id"] for q in y.nacitaj()]
+        self.assertEqual(len(idcka), len(set(idcka)), "to isté id v reels aj v zásobe")
+        for q in y.nacitaj():
             if y.moze_ist(q):
                 self.assertLessEqual(len(y.udaje(q)["snippet"]["description"].encode()), 5000)
-                self.assertTrue((y.WEB.priecinok / q["id"] / "obal.jpg").exists())
+                self.assertTrue((y.priecinok(q) / "obal.jpg").exists() and (y.priecinok(q) / "video.mp4").exists())
                 self.assertTrue(q.get("tema"), f"{q['id']}: chýba pole tema, web a appka ho ukazujú pri videu")
 
 
@@ -102,6 +125,21 @@ class Zverejnenie(unittest.TestCase):
 
     def test_sukromne_video_je_chyba(self):
         self.assertIn("nie je verejné", str(self.spusti(Odpoved(adresa=self.ADRESA), sukromie="private")[2]))
+
+
+class Statistiky(unittest.TestCase):
+    def test_cisla_a_historia(self):
+        kanal = {"statistics": {"subscriberCount": "3", "hiddenSubscriberCount": False}}
+        video = {"id": "v", "snippet": {"title": "T", "publishedAt": "2027-01-01T14:30:00Z"}, "status": {"privacyStatus": "public"}, "statistics": {"viewCount": "7"}}
+        with mock.patch.dict(y.os.environ, {k: "x" for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")}), mock.patch.object(y, "prihlas", return_value={}), \
+                mock.patch.object(y, "over_kanal", return_value=kanal), mock.patch.object(y, "posli", return_value=Odpoved(telo={"items": [video]})), mock.patch.object(y, "nacitaj", return_value=[p(yt="v", yt_datum="2027-01-01"), p("b", yt="zmazane")]):
+            d = y.statistiky({"historia": [["2026-12-31", 1, 2], ["2027-01-01", 1, 3]]}, dt.datetime(2027, 1, 1, 18, tzinfo=y.PASMO))
+        self.assertEqual((d["odberatelia"], d["zhliadnutia"], d["chybaju"], d["videa"][0]["lajky"]), (3, 7, ["zmazane"], None))
+        self.assertEqual(d["historia"], [["2026-12-31", 1, 2], ["2027-01-01", 3, 7]])
+
+    def test_bez_kluca_ostanu_stare(self):
+        with mock.patch.dict(y.os.environ, {"YT_CLIENT_ID": ""}):
+            self.assertEqual(y.statistiky({"a": 1}, dt.datetime.now(y.PASMO)), {"a": 1})
 
 
 class Kanal(unittest.TestCase):
