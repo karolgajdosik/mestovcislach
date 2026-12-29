@@ -415,6 +415,90 @@ export const TEMY = {
       popisy: [`Stohy kníh pre krajské mestá: ${V.map((o) => `${o.n} ${p(o)}`).join(', ')}.`, `Zo 100 obyvateľov má vysokú školu v Bratislave ${cis(a.v)}, v Trnave ${cis(zad.v)}.`],
     };
   },
+  // Január 18. až 24., scény januar-4.py a tabula.py
+  'pamiatky': (D) => {
+    const P = D.pamiatky, o = P.viacNezLudi[0], b = body('j4-pam-2'), T = P.top.slice(0, 5), z = 'Zdroj: Wikidata podľa registra pamiatok';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j4-pam-1'), nadpis: 'Dedina, kde je viac<br>pamiatok než ľudí', velkost: 80, html: velke(cis(o.v), `pamiatkových objektov má Osturňa. Ľudí v nej žije ${cis(o.obyv)}.`, { v: 170, y: 1050, f: '#ffc04d', tien: 120 }), zdroj: z },
+        { typ: 'g', obr: obr('j4-pam-2'), nadpis: 'Kde ich je najviac', velkost: 88, p: T.map((x, i) => [STRED(`${x.n.replace(' ', '<br>')}<br><b>${cis(x.v)}</b>`), b[`d${i}`][0] - (i ? 0 : 320), i ? b[`d${i}`][1] + (x.n.includes(' ') ? 82 : 64) : 400, i ? 36 : 44, i === 4 ? '#ffc04d' : '#fff', 1]), html: veta('Jeden domček je dvadsať objektov.', 1140), zdroj: z },
+      ],
+      kontrola: P.viacNezLudi.length === 1 && o.n === 'Osturňa' && T.map((x) => x.n).join() === 'Bratislava,Levoča,Prešov,Banská Bystrica,Osturňa',
+      text: `V ktorej obci je viac pamiatok než ľudí?\n\nV Osturni v okrese Kežmarok. Má ${cis(o.v)} pamiatkových objektov a ${cis(o.obyv)} obyvateľov. Sú to najmä drevenice, ktoré tvoria pamiatkovú rezerváciu ľudovej architektúry.\n\nNajviac pamiatkových objektov majú:\n${T.map((x, i) => `${i + 1}. ${x.n}: ${cis(x.v)}`).join('\n')}\n\nV celej krajine ich je ${cis(P.spolu)} v ${cis(P.obci)} obciach a mestách. Osturňa je jediná, kde ich je viac než ľudí.\n\nKtorú pamiatku by si ukázal kamarátom?\n\nZdroj: Wikidata podľa Ústredného zoznamu pamiatkového fondu, obyvatelia ŠÚ SR ${D.rokObyv}`,
+      tagy: `${TAGY} #osturna #pamiatky #drevenice`,
+      popisy: [`Drevenice s kostolom pod horami. Osturňa má ${o.v} pamiatkových objektov a ${o.obyv} obyvateľov.`, `Najviac pamiatkových objektov: ${T.map((x) => `${x.n} ${cis(x.v)}`).join(', ')}.`],
+    };
+  },
+  'samosprava-novorodenci': (D) => {
+    const N = D.novorodenci, z = `Zdroj: ŠÚ SR, ${N.rok}`, m = N.pasma[0], b = body('j4-nov-2');
+    return {
+      vykanie: true,
+      snimky: [
+        { typ: 'g', obr: obr('j4-nov-1'), dalej: 'Potiahnite →', nadpis: 'V koľkých obciach sa<br>nenarodilo žiadne dieťa?', velkost: 72, html: SERIA.replace('top:352px', 'top:912px') + velke(cis(N.bez), `obcí z ${cis(N.pocet)} bolo v roku ${N.rok} bez jediného novorodenca.`, { v: 160, y: 1050, f: '#ffc04d', tien: 60 }), zdroj: z },
+        { typ: 'g', obr: obr('j4-nov-2'), dalej: 'Potiahnite →', nadpis: 'Týka sa to<br>najmenších obcí', velkost: 80, html: velke(`${cis(m.p)} %`, `obcí do 500 obyvateľov. Od 500 do 999 obyvateľov je to ${cis(N.pasma[1].p, 1)} %, vo väčších obciach nula.`, { v: 150, y: 1050, f: '#8fe0ff', tien: 60 }), zdroj: z },
+        PONUKA,
+      ],
+      kontrola: N.bez === 264 && N.pocet === 2885 && Math.round(m.p) === 23 && N.pasma.slice(2).every((x) => !x.ma) && N.najvacsia.o < 1000 && Object.keys(b).length > 0,
+      text: `Číslo pre samosprávu: ${N.bez} obcí\n\nV toľkých obciach sa v roku ${N.rok} nenarodilo žiadne dieťa. V roku 2016 ich bolo ${N.pred[2016]}, v roku 2020 klesli na ${N.pred[2020]}.\n\nPodiel obcí bez novorodenca podľa počtu obyvateľov:\n• do 500: ${cis(m.p, 1)} % (${m.ma} z ${cis(m.pocet)})\n• 500 až 999: ${cis(N.pasma[1].p, 1)} % (${N.pasma[1].ma} zo ${cis(N.pasma[1].pocet)})\n• 1 000 a viac: žiadna\n\nV malej obci sa počet narodených medzi rokmi prirodzene mení. Pri plánovaní škôlky či školy preto viac povie súčet za niekoľko rokov.\n\nKoľko detí pribudlo vo vašej obci?\n\nPracujete pre obec alebo mesto? Pripravíme vám grafiku s vašimi číslami a porovnaním s okolím. Napíšte nám správu.\n\nZdroj: Štatistický úrad SR, narodení podľa trvalého pobytu ${N.rok}, vlastný výpočet`,
+      tagy: `${TAGY} #samosprava #starosta #demografia`,
+      popisy: [`Zasnežená dedina s prázdnym bocianím hniezdom. Bez novorodenca bolo ${N.bez} obcí.`, `Dediny s bocianmi a jedna s prázdnym hniezdom. Do 500 obyvateľov je bez novorodenca ${cis(m.p, 1)} % obcí.`, 'Ponuka: pripravíme grafiku s číslami vašej obce.'],
+    };
+  },
+  'firmy-na-obyvatela': (D) => {
+    const F = D.firmy, T = F.top.slice(0, 5), b = body('j4-fir-2'), z = `Zdroj: ŠÚ SR, ${F.rok}`, l = (v) => cis(v, 1);
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j4-fir-1'), nadpis: 'Kde pripadá firma<br>na každých päť ľudí?', velkost: 78, html: velke(l(T[0].ludi), 'obyvateľa na jednu firmu má Štúrovo, najmenej z miest a obcí nad 5 000 ľudí', { v: 170, y: 1060, f: '#ffc04d', tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr('j4-fir-2'), nadpis: 'Obyvateľov<br>na jednu firmu', velkost: 84, p: [...T, { n: 'Slovensko', ludi: F.ludiSR }].map((o, i) => [`${o.n} <b>${l(o.ludi)}</b>`, i < 5 ? 850 : 850, i < 5 ? b[`k${i}`][1] : b.d5[1] + 62, i < 5 ? 31 : 42, i ? (i === 5 ? '#ffc04d' : '#fff') : '#ffd27a', 1]), html: veta('Mestá a obce nad 5 000 obyvateľov, firmy zapísané ako právnické osoby.', 1120), zdroj: z },
+      ],
+      kontrola: T.map((o) => o.n).join() === 'Štúrovo,Bratislava,Komárno,Žilina,Banská Bystrica' && Math.round(F.ludiSR) === 19,
+      text: `Ktoré mesto má najviac firiem na počet ľudí?\n\nŠtúrovo, ak porovnáme mestá a obce nad 5 000 obyvateľov. Na jednu firmu tam pripadá ${l(T[0].ludi)} obyvateľa, v Bratislave ${l(T[1].ludi)} a v celej krajine ${l(F.ludiSR)}.\n\nObyvateľov na jednu firmu:\n${T.map((o, i) => `${i + 1}. ${o.n}: ${l(o.ludi)}`).join('\n')}\n\nRátajú sa ziskové firmy zapísané ako právnické osoby podľa sídla, nie živnostníci. Firma môže mať v meste len adresu a pracovať inde.\n\nSpolu ich v roku ${F.rok} bolo ${cis(F.spolu)}, v roku ${F.rokPred} ${cis(F.pred)}.\n\nTipoval by si Štúrovo?\n\nZdroj: Štatistický úrad SR, ziskovo orientované právnické osoby ${F.rok}, vlastný výpočet`,
+      tagy: `${TAGY} #sturovo #firmy #podnikanie`,
+      popisy: [`Štúrovo s výhľadom na baziliku za Dunajom. Na firmu pripadá ${l(T[0].ludi)} obyvateľa.`, `Obyvateľov na jednu firmu: ${T.map((o) => `${o.n} ${l(o.ludi)}`).join(', ')}, Slovensko ${l(F.ludiSR)}.`],
+    };
+  },
+  'samosprava-kniznice': (D) => {
+    const K = D.kniznice, b = body('j4-kni-2'), z = `Zdroj: ŠÚ SR, ${K.rok}`, bez = K.pocet - K.ma;
+    return {
+      vykanie: true,
+      snimky: [
+        { typ: 'g', obr: obr('j4-kni-1'), dalej: 'Potiahnite →', nadpis: 'Koľko obcí má<br>knižnicu?', velkost: 88, html: SERIA.replace('top:352px', 'top:912px') + velke(cis(K.ma), `obcí a miest z ${cis(K.pocet)}. Je to ${cis((100 * K.ma) / K.pocet)} zo 100.`, { v: 160, y: 1050, f: '#ffc04d', tien: 60 }), zdroj: z },
+        { typ: 'g', obr: obr('j4-kni-2'), dalej: 'Potiahnite →', nadpis: 'Čím menšia obec,<br>tým menej knižníc', velkost: 80, p: K.pasma.map((r, i) => [STRED(`<b style="font-size:48px;color:#8fe0ff">${cis(r.p)} %</b><br>${pasmo(r.n)}`), b[`d${i}`][0], b[`d${i}`][1] + 100, 30, '#fff']), html: veta('Podiel obcí s knižnicou podľa počtu obyvateľov.', 1130), zdroj: z },
+        PONUKA,
+      ],
+      kontrola: K.ma === 1179 && K.pasma.every((r, i, x) => !i || r.p > x[i - 1].p),
+      text: `Číslo pre samosprávu: ${cis(K.ma)} knižníc\n\nToľko obcí a miest malo v roku ${K.rok} aspoň jednu knižnicu. V ${cis(bez)} nebola žiadna.\n\nPodiel obcí s knižnicou podľa počtu obyvateľov:\n${K.pasma.map((r) => `• ${r.n}: ${cis(r.p)} %`).join('\n')}\n\nŠkolské knižnice do čísla nepatria.\n\nMáte vo vašej obci knižnicu? A chodia do nej ľudia?\n\nPracujete pre obec alebo mesto? Pripravíme vám grafiku s vašimi číslami a porovnaním s okolím. Napíšte nám správu.\n\nZdroj: Štatistický úrad SR, ${K.rok}, vlastný výpočet`,
+      tagy: `${TAGY} #samosprava #starosta #kniznica`,
+      popisy: [`Čitáreň obecnej knižnice. Knižnicu má ${cis(K.ma)} obcí a miest.`, `Podiel obcí s knižnicou: ${K.pasma.map((r) => `${r.n} ${cis(r.p)} %`).join(', ')}.`, 'Ponuka: pripravíme grafiku s číslami vašej obce.'],
+    };
+  },
+  'najrusnejsie-stanice': (D) => {
+    const S = D.stanice, T = S.top.slice(0, 5), b = body('j4-vla-2'), z = 'Zdroj: ŽSR, cestovný poriadok 2027', den = S.den.split('-').reverse().map(Number).join('. ');
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j4-vla-1'), nadpis: 'Ktorá stanica je<br>najrušnejšia?', velkost: 88, html: velke(cis(T[0].v), 'vlakov za jeden pracovný deň má Bratislava hlavná stanica', { v: 180, y: 1050, f: '#ffc04d', tien: 110 }), zdroj: z },
+        { typ: 'g', obr: obr('j4-vla-2'), nadpis: 'Vlaky za jeden<br>pracovný deň', velkost: 84, p: T.map((o, i) => [`${o.n} <b>${o.v}</b>`, i ? 890 : 840, b[`k${i}`][1] - (i ? 0 : 75), 32, i ? '#fff' : '#ffc04d', 1]), html: veta('Jeden vozeň je dvadsať vlakov.', 1120), zdroj: z },
+      ],
+      kontrola: T[0].v === 407 && T[1].v === T[2].v && T.map((o) => o.n).join() === 'Bratislava,Trnava,Žilina,Košice,Nové Zámky',
+      text: `Na ktorej stanici zastaví najviac vlakov?\n\nNa hlavnej stanici v Bratislave. Podľa cestovného poriadku ich tam je ${T[0].v} za bežný pracovný deň, teda v priemere jeden každé tri a pol minúty.\n\nNajviac osobných vlakov za deň:\n${S.top.slice(0, 8).map((o) => `• ${o.st}: ${o.v}`).join('\n')}\n\nZ každého mesta je v zozname len jeho najrušnejšia stanica. Rátajú sa vlaky, ktoré v stanici zastavia, aj tie, čo tam končia.\n\nZ ktorej stanice cestuješ najčastejšie?\n\nZdroj: ŽSR, cestovný poriadok 2027, streda ${den}, vlastný výpočet`,
+      tagy: `${TAGY} #vlaky #stanica #cestovanie`,
+      popisy: [`Večerná stanica so štyrmi vlakmi. Bratislava hlavná stanica má ${T[0].v} vlakov za deň.`, `Vlaky za deň: ${T.map((o) => `${o.n} ${o.v}`).join(', ')}.`],
+    };
+  },
+  'otazka-petrzalka': (D) => {
+    const P = D.petrzalka, r = [1993, 2001, 2011, 2025], z = 'Zdroj: Štatistický úrad SR';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('o-petrzalka-1'), nadpis: 'Je v Petržalke menej ľudí<br>než kedysi?', velkost: 72, html: OTAZKY, zdroj: z },
+        { typ: 'g', obr: obr('o-petrzalka-2'), nadpis: 'Ubudlo asi 15 000 ľudí,<br>najviac po roku 2001', velkost: 72, html: OTAZKY + `<div class="tmd" style="height:300px;background:linear-gradient(#03050900,#030509e8 40%)"></div>` + `<div style="left:72px;top:1130px;width:936px;font-size:35px;line-height:1.28;font-weight:700">Obyvatelia s trvalým pobytom. Od roku 2021 čísla vychádzajú z nového sčítania.</div>`, zdroj: z },
+        VYZVA,
+      ],
+      kontrola: P[1993] === 127544 && P[2001] === 124149 && P[2011] === 105763 && P[2025] === 112118 && Math.round((P[1993] - P[2025]) / 1000) === 15,
+      text: `Pýtate sa, čísla odpovedajú: vyľudňuje sa Petržalka?\n\nOproti roku 1993 v nej žije o ${cis(P[1993] - P[2025])} ľudí menej. Najviac ich ubudlo medzi rokmi 2001 a 2011.\n\n${r.map((x) => `• ${x}: ${cis(P[x])}`).join('\n')}\n\nPozor na skok v novších číslach: v roku 2020 ich bolo ${cis(P[2020])} a v roku 2021 už ${cis(P[2021])}. Štatistici vtedy prešli na výsledky nového sčítania, takže skok neznamená, že sa sem toľko ľudí prisťahovalo.\n\nRátajú sa len ľudia s trvalým pobytom, nájomníci bez neho v čísle nie sú.\n\nČo by si chcel vedieť o svojom meste alebo štvrti? Napíš otázku do komentára.\n\nZdroj: Štatistický úrad SR, stav k 31. 12.`,
+      tagy: `${TAGY} #petrzalka #bratislava #obyvatelia`,
+      popisy: ['Školská tabuľa s panelákmi, mostom a otázkou, či sa Petržalka vyľudňuje.', `Obyvatelia Petržalky: ${r.map((x) => `${x} ${cis(P[x])}`).join(', ')}.`, 'Výzva: napíš do komentára, čo by si chcel vedieť o svojom meste.'],
+    };
+  },
 
   // 25. až 31. januára 2027 (scény januar-5*.py)
   'samosprava-80': (D) => {

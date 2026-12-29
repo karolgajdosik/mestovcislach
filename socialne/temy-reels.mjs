@@ -425,6 +425,107 @@ export const REELS = {
       tagy: '#slovensko #parlament #narodnarada #prezident #zakony',
     };
   },
+  // Január 18. až 24.
+  'mesto/najvacsia-dedina': (D) => {
+    const V = D.dediny, m = (n) => V.find((o) => o.n === n)?.v;
+    return {
+      kontrola: V[0].n === 'Bernolákovo' && V[1].n === 'Smižany' && m('Dunajská Lužná') < V[0].v,
+      obraz: { typ: 'kviz3d', scena: ['j4-ded-1-0', 'j4-ded-1'], posun: -190, nadpis: 'Ktorá dedina má najviac obyvateľov?', velkostNadpisu: 84, moznosti: ['Smižany', 'Bernolákovo', 'Dunajská Lužná'], spravna: 1, vysvetlenie: `Žije v ňom ${cis(V[0].v)} ľudí. V Smižanoch ${cis(V[1].v)}, v Dunajskej Lužnej ${cis(m('Dunajská Lužná'))}.`, zdroj: `Zdroj: ŠÚ SR, ${D.rokObyv}` },
+      text: `Ktorá obec bez štatútu mesta má na Slovensku najviac obyvateľov?\n\nBernolákovo pri Bratislave, ${cis(V[0].v)}. Za ním sú:\n${V.slice(1, 4).map((o) => `• ${o.n}: ${cis(o.v)}`).join('\n')}\n\nJe väčšie než mnohé mestá. Mestom sa obec stáva až vtedy, keď ju zaň vyhlási parlament.\n\nTipol si správne?\n\nZdroj: Štatistický úrad SR, 31. 12. ${D.rokObyv}`,
+      tagy: '#slovensko #mestovcislach #kviz #bernolakovo #obec',
+    };
+  },
+  'mesto/kolko-nas-je': (D) => {
+    const R = Object.fromEntries(D.slovensko), max = D.slovensko.reduce((a, b) => (b[1] > a[1] ? b : a)), mil = (v) => `${cis(v / 1e6, 2)} mil.`;
+    return {
+      kontrola: Number(max[0]) === 2020 && R[2025] === 5408779 && R[1993] === 5335018,
+      obraz: { typ: 'scena', scena: ['j4-oby-1-0', 'j4-oby-1'], posun: 60, nadpis: 'Koľko ľudí žije na Slovensku?', velkostNadpisu: 88, cislo: R[2025], velkost: 150, vy: 1385, veta: 'obyvateľov na konci roka 2025', zaver: 'Jedna postavička je 100 000 ľudí.', zdroj: 'Zdroj: Štatistický úrad SR' },
+      text: `Koľko nás je? Na konci roka 2025 žilo na Slovensku ${cis(R[2025])} ľudí s trvalým pobytom.\n\n• 1993: ${mil(R[1993])}\n• 2020: ${mil(R[2020])}, najviac od vzniku republiky\n• 2025: ${mil(R[2025])}\n\nPokles v roku 2021 spôsobilo aj to, že štatistici prešli na výsledky nového sčítania.\n\nČakal si viac, alebo menej?\n\nZdroj: Štatistický úrad SR, stav k 31. 12.`,
+      tagy: '#slovensko #mestovcislach #obyvatelia #demografia',
+    };
+  },
+  'mesto/viac-deti-ako-seniorov': (D) => {
+    const V = D.deti;
+    return {
+      kontrola: V.viac === 881 && V.pocet === 2885 && V.detiSR < V.senioriSR,
+      obraz: { typ: 'scena', scena: ['j4-det-1-0', 'j4-det-1'], posun: 60, nadpis: 'Kde je viac detí než seniorov?', velkostNadpisu: 88, cislo: V.viac, vy: 1385, veta: `obcí a miest z ${cis(V.pocet)}`, zaver: 'V celej krajine je to naopak.', zdroj: `Zdroj: ŠÚ SR, ${V.rok}` },
+      text: `V ${cis(V.viac)} obciach a mestách žije viac detí do 14 rokov než ľudí od 65 rokov. Je to asi tretina z ${cis(V.pocet)}.\n\nV celej krajine je to naopak: ${cis(V.detiSR)} detí a ${cis(V.senioriSR)} seniorov.\n\nNajviac takých obcí je v okresoch:\n${V.okresy.map(([n, v]) => `• ${n}: ${v}`).join('\n')}\n\nAko je to u vás?\n\nZdroj: Štatistický úrad SR, ${V.rok}, vlastný výpočet`,
+      tagy: '#slovensko #mestovcislach #deti #seniori #demografia',
+    };
+  },
+  'mesto/obce-v-narodnom-parku': (D) => {
+    const P = D.parky;
+    return {
+      kontrola: P.np === 68,
+      obraz: { typ: 'scena', scena: ['j4-par-1-0', 'j4-par-1'], posun: 60, nadpis: 'Koľko obcí leží priamo v národnom parku?', velkostNadpisu: 80, cislo: P.np, vy: 1385, veta: 'obcí má v parku svoj stred', zaver: `Ďalších ${P.chko} leží v chránenej krajinnej oblasti.`, zdroj: 'Zdroj: ŠOP SR, vlastný výpočet' },
+      text: `${P.np} obcí na Slovensku má svoj stred priamo v národnom parku. Najviac ich je v parkoch:\n${P.poc.slice(0, 4).map(([n, v]) => `• ${n.replace(/^NP /, '')}: ${v}`).join('\n')}\n\nĎalších ${P.chko} obcí leží v chránenej krajinnej oblasti.\n\nBýval by si tam?\n\nZdroj: Štátna ochrana prírody SR, hranice chránených území, vlastný výpočet podľa stredu obce`,
+      tagy: '#slovensko #mestovcislach #priroda #narodnypark #hory',
+    };
+  },
+  'doplatky/odkial-letia-vrtulniky': (D) => {
+    const V = D.vrtulniky, b = body('j4-vrt-2');
+    return {
+      kontrola: V.length === 7 && V.every((o) => b[o.n]),
+      obraz: { typ: 'scena', scena: ['j4-vrt-1-0', 'j4-vrt-1', 'j4-vrt-2'], nadpis: 'Koľko staníc majú vrtuľníky záchranky?', velkostNadpisu: 80, cislo: V.length, vy: 1385, veta: 'staníc po celom Slovensku', zaver: 'Volá sa vždy 155 alebo 112.', zdroj: 'Zdroj: vyhláška č. 116/2025 Z. z.' },
+      text: `Vrtuľníky záchranky vzlietajú zo ${V.length} miest: ${V.slice(0, -1).map((o) => o.n).join(', ')} a ${V.at(-1).n}.\n\nVrtuľník si pacient neobjednáva. Zavolaj 155 alebo 112 a operačné stredisko rozhodne, koho pošle.\n\nVedel si, kde je ten najbližší k tebe?\n\nZdroj: vyhláška č. 116/2025 Z. z.`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #zachranka #vrtulnik',
+    };
+  },
+  'doplatky/na-co-caka-najviac-ludi': (D) => {
+    const C = D.cakanie, S = Object.fromEntries(C.sluzby), b = body('j4-cak-1'), o = 'extrakcia a implantácia šošovky', k = 'totálna endoprotéza kolenného kĺbu', e = 'terapeutické podanie látok do oka', T = [['očná šošovka', S[o], '#8fe0ff'], ['nové koleno', S[k], '#7dffc0'], ['injekcia do oka', S[e], '#ffd27a']];
+    return {
+      kontrola: S[o] === 10732 && S[k] === 8706 && S[e] === 8176 && C.sluzby.slice(0, 3).map(([n]) => n).join() === [o, k, e].join(),
+      obraz: { typ: 'scena', scena: ['j4-cak-1-0', 'j4-cak-1'], nadpis: 'Na aký zákrok čaká najviac ľudí?', velkostNadpisu: 84, body: T.map(([t, v, f], i) => [`${t}<br><b>${cis(v)}</b>`, b[`h${i}`][0], b[`h${i}`][1] - 60, f]), vy: 1385, veta: 'Na výmenu očnej šošovky pri sivom zákale.', zaver: 'Jedna postavička je 250 čakajúcich.', zdroj: `Zdroj: ÚDZS, ${C.k}` },
+      text: `Na čo sa v slovenských nemocniciach čaká najviac?\n\nNa výmenu očnej šošovky, najčastejšie pri sivom zákale. K ${C.k} na ňu čakalo ${cis(S[o])} ľudí.\n\nPoradie plánovaných zákrokov:\n${C.sluzby.map(([n, v], i) => `${i + 1}. ${n}: ${cis(v)}`).join('\n')}\n\nSpolu čakalo ${cis(C.pacienti)} pacientov, v priemere ${C.priemer} dní.\n\nČakáš na operáciu? Termín a lehotu si over v nemocnici alebo vo svojej poisťovni.\n\nZdroj: Úrad pre dohľad nad zdravotnou starostlivosťou, ${C.k}`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #operacia #nemocnica',
+    };
+  },
+  'doplatky/letak-a-volant': (D) => {
+    const L = D.letaky;
+    return {
+      kontrola: L.spolu === 1489 && L.neved === 622,
+      obraz: { typ: 'scena', scena: ['j4-sof-1-0', 'j4-sof-1'], nadpis: 'Môžeš si po lieku sadnúť za volant?', velkostNadpisu: 84, cislo: L.neved, vy: 1385, veta: `letákov z ${cis(L.spolu)} hovorí, kedy nejazdiť`, zaver: 'Hľadaj to v druhej časti letáka.', zdroj: 'Zdroj: ŠÚKL, písomné informácie' },
+      text: `V ${cis(L.neved)} z ${cis(L.spolu)} písomných informácií pre pacientov sa píše, kedy nemáš viesť vozidlo. Napríklad pri závratoch alebo ospalosti.\n\nHľadaj časť 2 a nadpis „Vedenie vozidiel a obsluha strojov“. Keď si nie si istý, opýtaj sa lekára alebo lekárnika. Liek kvôli jazde sám nevynechávaj.\n\nPošli to niekomu, kto veľa jazdí.\n\nZdroj: ŠÚKL, písomné informácie pre používateľa, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #vodic #lieky',
+    };
+  },
+  'doplatky/kam-v-chladnicke': () => ({
+    obraz: { typ: 'kviz3d', scena: ['j4-chl-1-0', 'j4-chl-1'], posun: -200, nadpis: 'Kam v chladničke patrí liek?', velkostNadpisu: 88, moznosti: ['Do dverí', 'Na strednú policu', 'K mrazničke'], spravna: 1, vysvetlenie: 'Vo dverách teplota kolíše, pri mrazničke môže liek zamrznúť.', zdroj: 'Zdroj: ŠÚKL, pacjent.gov.pl' },
+    text: 'Kam v chladničke patrí liek, ktorý sa má držať pri 2 až 8 °C?\n\nNa strednú policu, v pôvodnej krabičke. Vo dverách teplota kolíše pri každom otvorení a pri mrazničke môže liek zamrznúť.\n\nDo chladničky ho však daj len vtedy, keď je to napísané na krabičke alebo v letáku. Ak zamrzol alebo zostal v teple, opýtaj sa lekárnika.\n\nTipol si správne?\n\nZdroj: ŠÚKL, písomné informácie pre používateľa, poľský štátny portál pre pacientov',
+    tagy: '#slovensko #doplatkyliekov #zdravie #kviz #lieky',
+  }),
+  'fakticka/ako-dlho-vznika-zakon': (D) => {
+    const T = D.trvanie;
+    return {
+      kontrola: T.median === 91 && T.zakonov === 280,
+      obraz: { typ: 'scena', scena: ['j4-zak-1-0', 'j4-zak-1'], nadpis: 'Ako dlho trvá, kým návrh vyjde ako zákon?', velkostNadpisu: 80, cislo: T.median, vy: 1385, veta: 'dní zvyčajne od podania po vyhlásenie', zaver: `Najrýchlejší to stihol za ${T.min.v} dní.`, zdroj: `Zdroj: nrsr.sk, Slov-Lex, ${D.stav}` },
+      text: `Od podania návrhu v parlamente po vyhlásenie v Zbierke zákonov prejde zvyčajne ${T.median} dní. Polovica zákonov to stihla skôr, polovica neskôr.\n\n• do 30 dní: ${T.do30} zákonov\n• viac než 180 dní: ${T.nad180}\n• najkratšie: ${T.min.v} dní\n• najdlhšie: ${T.max.v} dní\n\nRátali sme ${T.zakonov} zákonov od októbra 2023.\n\nZdá sa vám to rýchlo, alebo pomaly?\n\nZdroj: nrsr.sk a Slov-Lex k ${D.stav}, vlastný výpočet`,
+      tagy: '#slovensko #parlament #narodnarada #zakony',
+    };
+  },
+  'fakticka/podpisy-na-prezidenta': () => ({
+    obraz: { typ: 'kviz3d', scena: ['j4-vol-1f-0', 'j4-vol-1f'], posun: -190, nadpis: 'Koľko podpisov treba na kandidatúru za prezidenta?', velkostNadpisu: 76, moznosti: ['1 500', '15 000', '150 000'], spravna: 1, vysvetlenie: 'Kandidáta môže navrhnúť aj aspoň 15 poslancov.', zdroj: 'Zdroj: Ústava SR, čl. 101' },
+    text: 'Koľko podpisov občanov potrebuje kandidát na prezidenta?\n\nAspoň 15 000. Petíciu môžu podpísať občania, ktorí majú právo voliť do Národnej rady. Druhá možnosť je návrh aspoň 15 poslancov.\n\nTipli ste si správne?\n\nZdroj: Ústava SR, čl. 101',
+    tagy: '#slovensko #parlament #kviz #prezident #ustava',
+  }),
+  'fakticka/kolko-faktickych-za-den': (D) => {
+    const F = D.faktickePoznamky;
+    return {
+      kontrola: Math.round(F.priemer) === 69 && F.rekord[1] === 306 && F.rekord[0] === '2024-01-24',
+      obraz: { typ: 'scena', scena: ['j4-fpo-1-0', 'j4-fpo-1'], posun: 60, nadpis: 'Koľko faktických poznámok zaznie za deň?', velkostNadpisu: 80, body: [[`<b style="font-size:130px">${Math.round(F.priemer)}</b>`, 215, 1085, '#ffc04d']], vy: 1385, veta: 'v priemere za deň, keď sa použili', zaver: `Rekord je ${F.rekord[1]} za jediný deň.`, zdroj: `Zdroj: nrsr.sk, ${D.stav}` },
+      text: `Faktická poznámka je krátka reakcia na posledného rečníka, najviac dve minúty.\n\nOd októbra 2023 ich v sále zaznelo ${cis(F.spolu)}. V dňoch, keď ich poslanci použili, to bolo v priemere ${cis(Math.round(F.priemer))}. Najviac 24. januára 2024: ${F.rekord[1]}.\n\nTipovali by ste toľko?\n\nZdroj: nrsr.sk k ${D.stav}, zákon č. 350/1996 Z. z., § 33, vlastný výpočet`,
+      tagy: '#slovensko #parlament #narodnarada #faktickapoznamka',
+    };
+  },
+  'fakticka/ako-sa-delia-hlasy': (D) => {
+    const P = D.priemerne, b = body('j4-hla-1'), f = (v) => cis(v, 1);
+    return {
+      kontrola: f(P.Z) === '71,8' && f(P.P) === '33,5' && f(P['?']) === '28,7' && f(P[0]) === '15,4',
+      obraz: { typ: 'scena', scena: ['j4-hla-1-0', 'j4-hla-1'], posun: 60, nadpis: 'Ako vyzerá priemerné hlasovanie v parlamente?', velkostNadpisu: 78, body: [['za', 'Z', '#7dffb4', -20], ['zdržalo sa', '?', '#ffd27a', -30], ['proti', 'P', '#ff9a90', -20], ['chýba', 0, '#c9d3e6', 40]].map(([t, k, c, dy]) => [`${t}<br><b>${f(P[k])}</b>`, Math.min(b[k][0], 955), b[k][1] + dy, c]), vy: 1385, veta: 'Poslancov z celkového počtu 150.', zaver: 'Zákon prejde, keď je „za“ väčšina prítomných.', zdroj: `Zdroj: nrsr.sk, ${D.stav}` },
+      text: `Keby sme všetky hlasovania od októbra 2023 spriemerovali do jedného, zo 150 poslancov by asi:\n\n• ${f(P.Z)} hlasovalo za,\n• ${f(P.P)} proti,\n• ${f(P['?'])} sa zdržalo,\n• ${f(P[0])} chýbalo,\n• menej než jeden bol v sále, no nehlasoval.\n\nBežný zákon prejde, keď je za väčšina prítomných. V sále ich musí byť aspoň 76.\n\nPrekvapilo vás niektoré číslo?\n\nZdroj: nrsr.sk k ${D.stav}, ${cis(D.hlasovani)} hlasovaní, vlastný výpočet`,
+      tagy: '#slovensko #parlament #narodnarada #hlasovanie',
+    };
+  },
 
   // 25. až 31. januára 2027 (scény januar-5*.py)
   'mesto/mzda-od-2009': (D) => {

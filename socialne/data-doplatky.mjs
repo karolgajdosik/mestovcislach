@@ -34,7 +34,7 @@ export async function nacitaj(koren) {
   const vypadli = full.groups.flatMap((g) => g.i.filter((x) => chyba(x.kod)).map(() => g.i.some((y) => !chyba(y.kod))));
   // Ambulancie z e-VÚC podľa odboru a sieť nemocníc podľa kategórie ministerstva
   // Koľko rôznych príbalových letákov spomína grapefruit
-  const letaky = new Set(fs.readdirSync(path.join(repo, 'data/pil')).filter((f) => f.endsWith('.gz')).flatMap((f) => Object.values(JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(repo, 'data/pil', f)))))).map((l) => [l.s].flat().join(' ')));
+  const texty = new Set(fs.readdirSync(path.join(repo, 'data/pil')).filter((f) => f.endsWith('.gz')).flatMap((f) => Object.values(JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(repo, 'data/pil', f)))))).map((l) => [l.s].flat().join(' ')));
   const odb = (re) => lekari.lekari.filter((l) => re.test(lekari.odbory[l[4]])), LUDI = (n) => obce.filter((o) => o.kraj === n).reduce((s, o) => s + o.obyv, 0);
   const vKrajoch = (l) => Object.entries(KRAJ).map(([k, n]) => ({ n: n.replace(' kraj', ''), p: l.filter((x) => x.includes(k)).length, na10: (10000 * l.filter((x) => x.includes(k)).length) / LUDI(n) })).sort((a, b) => b.na10 - a.na10);
   const dosp = odb(/všeobecné lekárstvo/i), dorast = odb(/všeobecná starostlivosť o deti a dorast/i), zub = odb(/zubné lekárstvo/i), kat = (k) => json('data/nemocnice.json').siet.nemocnice.filter((x) => x.kat === k).length;
@@ -48,7 +48,12 @@ export async function nacitaj(koren) {
   const okna = (h) => [...((h ?? '').trim().match(/^(?:\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2}[\s,;]*)+/)?.[0] ?? '').matchAll(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/g)].map((m) => [+m[1] + m[2] / 60, +m[3] + m[4] / 60]).filter(([a, b]) => b > a);
   const vsetky = Object.values(reg.lekarne), verejne = vsetky.filter((l) => /^(Verejná|Nemocničná) lekáreň/.test(l.d) && l.hod?.length === 7 && l.hod.some((h) => okna(h).length)), otvDen = (i, po = 0) => verejne.filter((l) => okna(l.hod[i]).some(([, b]) => b > po)).length;
   const zp = json('data/zp.json'), stiahnute = json('data/sukl_oznamy.json').stiahnutia.filter((x) => x.date?.startsWith('2026')), druhL = (re) => vsetky.filter((l) => re.test(l.d)).length;
+  // Deti na jedného pediatra, stanice vrtuľníkov záchranky a písomné informácie o vedení vozidla (18. až 24. januára 2027)
+  const vek = JSON.parse(fs.readFileSync(path.join(koren, 'data/obce/vek.json'), 'utf8')), DETI = (n) => obce.filter((o) => o.kraj === n).reduce((s, o) => s + (vek.obce[o.kod] ? [...vek.obce[o.kod].m.slice(0, 4), ...vek.obce[o.kod].z.slice(0, 4)].reduce((a, b) => a + b, 0) : 0), 0);
+  const letaky = Object.values(json('data/pil_pozor.json')), sofer = letaky.filter((x) => x.s), NEVED = /neveďte|nevedzte|nešoféruj|neriaďte|nesmiete|nemali by ste viesť|nesmú viesť|nejazdi|nemôžete viesť|nemáte viesť/i;
+  const pediatri = Object.entries(KRAJ).map(([k, n]) => { const p = dorast.filter((x) => x.includes(k)).length, d = DETI(n); return { n: n.replace(' kraj', ''), p, deti: d, na1: d / p }; }).sort((x, y) => x.na1 - y.na1);
   return {
+    pediatri: { kraje: pediatri, spolu: pediatri.reduce((s, x) => s + x.p, 0), na1: pediatri.reduce((s, x) => s + x.deti, 0) / pediatri.reduce((s, x) => s + x.p, 0) }, vrtulniky: json('data/nemocnice_extra.json').vzzs.map((x) => ({ n: x.obec.replace('Bratislava-Ružinov', 'Bratislava').replace('Košice-Západ', 'Košice'), p: x.g })), letaky: { spolu: letaky.length, sofer: sofer.length, neved: sofer.filter((x) => NEVED.test(x.s)).length },
     hodiny: { spolu: verejne.length, sobota: otvDen(5), sobota15: otvDen(5, 15), nedela: otvDen(6) }, vydajne: { lekarne: druhL(/^(Verejná|Nemocničná) lekáreň/), pobocky: druhL(/^Pobočka/), zp: druhL(/^Výdajňa zdravotníckych/), orto: druhL(/^Výdajňa ortopedicko/), audio: druhL(/^Výdajňa audio/) },
     pomocky: { spolu: zp.pocet, od: zp.od, skupiny: Object.entries(zp.skupiny).map(([k, n]) => ({ k, n, p: zp.groups.filter((g) => g.k[0] === k).reduce((s, g) => s + g.i.length, 0) })).sort((a, b) => b.p - a.p) },
     stiahnute: { pocet: stiahnute.length, sarze: stiahnute.filter((x) => !x.vsetky).length, trieda2: stiahnute.filter((x) => /II$/.test(x.trieda) && !/III/.test(x.trieda)).length },
@@ -63,7 +68,7 @@ export async function nacitaj(koren) {
     skupin: rozdiely.length, rozdielAspon: (eur) => rozdiely.filter((r) => r >= eur - 1e-9).length, kosik,
     kupele: { den: den(kup.datum), zariadeni: kup.kupele.length, miesta: [...new Set(kup.kupele.map((x) => x.m))].sort((a, b) => a.localeCompare(b, 'sk')) },
     ambulancie: { den: den(lekari.datum), dospeli: dosp.length, deti: dorast.length, body: dosp.filter((l) => l[0]).map((l) => [l[0], l[1]]), kraje: vKrajoch(dosp) }, zubov: zub.length, zubariKraje: vKrajoch(zub), zubari: vKrajoch(zub).map((x) => [x.n, x.na10]),
-    dzusy: { letakov: letaky.size, grapefruit: [...letaky].filter((t) => /grapefruit|grapefr|grepov/i.test(t)).length, jablko: [...letaky].filter((t) => /jablkov/i.test(t)).length, pomaranc: [...letaky].filter((t) => /pomaranč/i.test(t)).length },
+    dzusy: { letakov: texty.size, grapefruit: [...texty].filter((t) => /grapefruit|grapefr|grepov/i.test(t)).length, jablko: [...texty].filter((t) => /jablkov/i.test(t)).length, pomaranc: [...texty].filter((t) => /pomaranč/i.test(t)).length },
     // Odborné ambulancie bez všeobecných lekárov, zubárov a pediatrov; ambulancia s viacerými odbormi sa počíta v každom z nich
     odbornici: [['Gynekológia a pôrodníctvo'], ['Vnútorné lekárstvo'], ['Oftalmológia'], ['Neurológia'], ['Chirurgia']].map(([n]) => [n, lekari.lekari.filter((l) => /ambulanc/i.test(l[2].split(',')[0]) && (lekari.odbory[l[4]] ?? '').split(/,\s*/).includes(n)).length]),
     gastro: { pocet: gas.length, miest: new Set(gas.map((l) => mestoZ(l[3]))).size, body: gas.filter((l) => l[0]).map((l) => [l[0], l[1]]), kraje: vKrajoch(gas) }, zubyMesta,

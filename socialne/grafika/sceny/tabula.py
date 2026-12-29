@@ -1,4 +1,4 @@
-"""Séria „Pýtate sa, čísla odpovedajú“, školská tabuľa s kriedovými domami: PCT=40 python3 tabula.py ot|odp|vyzva|vlaky1|vlaky2|chodci1|chodci2 (potrebuje bpy)"""
+"""Séria „Pýtate sa, čísla odpovedajú“, školská tabuľa s kriedovými domami: PCT=40 python3 tabula.py ot|odp|vyzva|vlaky1|vlaky2|pet1|pet2|chodci1|chodci2 (potrebuje bpy)"""
 import os,random,sys
 from kit import *
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
@@ -19,7 +19,7 @@ def c80(d):
     for x in range(110,2290,75):ciara(d,(x,y80),(x+42,y80),8)
     d.text((120,y80-20),'80 000?',font=F(135),fill=245,anchor='ls')
 if V=='odp':krieda(c80,'#ff9a8a')
-if V in('ot','odp','vlaky1'):krieda(lambda d:ciara(d,(90,Z0),(2310,Z0),11),'#e9f0ea')
+if V in('ot','odp','vlaky1','pet1','pet2'):krieda(lambda d:ciara(d,(90,Z0),(2310,Z0),11),'#e9f0ea')
 def panelak(d,x,w,y,plne=.5):
     for a,b in(((x,Z0),(x,y)),((x,y),(x+w,y)),((x+w,y),(x+w,Z0))):ciara(d,a,b,11)
     ry=y+45
@@ -31,6 +31,23 @@ def panelak(d,x,w,y,plne=.5):
 if V=='ot':
     krieda(lambda d:[panelak(d,x,w,y) for x,w,y in((130,360,760),(1900,370,640))],'#8fdcff')
     krieda(lambda d:(d.text((1200,560),'80 000',font=F(510),fill=255,anchor='mm'),d.text((1200,1010),'v roku 1980?',font=F(250),fill=250,anchor='mm')),'#ffd84a')
+PET=[('1993',127544,'#e9f0ea'),('2001',124149,'#8fdcff'),('2011',105763,'#ff9a8a'),('2025',112118,'#ffd84a')]
+if V=='pet1':
+    for x,w,y,c in((110,330,700,'#8fdcff'),(470,300,860,'#e9f0ea'),(1620,300,820,'#e9f0ea'),(1950,340,660,'#8fdcff')):krieda(lambda d:panelak(d,x,w,y,.6),c)
+    def most(d): # most s vyhliadkou nad Dunajom
+        ciara(d,(800,Z0-90),(1590,Z0-90),12)
+        for a in(1010,1090):ciara(d,(a,Z0-90),(a+(1050-a)*.5,760),11)
+        d.ellipse((960,690,1140,770),outline=245,width=11);[d.ellipse((985+i*32,718,1005+i*32,738),fill=220) for i in range(5)]
+        for b in(830,1300,1420,1560):ciara(d,(1050,790),(b,Z0-90),6)
+        for j in range(2):
+            for i in range(9):a=815+i*88;d.arc((a,Z0-62+j*34,a+76,Z0-30+j*34),200,340,fill=210,width=6)
+    krieda(most,'#e9f0ea');krieda(lambda d:(d.text((1200,250),'Vyľudňuje sa',font=F(300),fill=255,anchor='mm'),d.text((1200,520),'Petržalka?',font=F(300),fill=255,anchor='mm')),'#ffd84a')
+if V=='pet2': # výška panelákov od nuly podľa počtu obyvateľov
+    for i,(rok,v,c) in enumerate(PET):
+        x=170+i*545;y=Z0-v*900/130000
+        def dom(d):
+            panelak(d,x,430,y+0,v/140000);d.text((x+215,y-75),f'{v:,}'.replace(',',' '),font=F(150),fill=255,anchor='mm');d.text((x+215,Z0+88),rok,font=F(135),fill=250,anchor='mm')
+        krieda(dom,c)
 def vlak(d,x,y,k,w=9,pocet=2):
     """Vlak kriedou, (x, y) je ľavý dolný roh, k mierka"""
     L=300*k;H=150*k

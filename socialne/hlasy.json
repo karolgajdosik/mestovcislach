@@ -195,6 +195,63 @@
     [3.2, "Poslanci hlasujú znova. Potrebujú aspoň sedemdesiatšesť hlasov.", "Poslanci hlasujú znova. Potrebujú aspoň 76 hlasov."],
     [8.5, "Z trinástich zákonov ich takto prešlo dvanásť.", "Z 13 zákonov ich takto prešlo 12."]
   ],
+  "reels/najvacsia-dedina": [
+    [0.3, "Ktorá dedina má na Slovensku najviac obyvateľov?", "Ktorá dedina má na Slovensku najviac obyvateľov?"],
+    [6.7, "Bernolákovo. Žije tam vyše desaťtisíc ľudí.", "Bernolákovo. Žije tam vyše 10 tisíc ľudí."]
+  ],
+  "reels/kolko-nas-je": [
+    [0.3, "Koľko ľudí žije na Slovensku?", "Koľko ľudí žije na Slovensku?"],
+    [3.6, "Päť miliónov štyristodeväťtisíc.", "5 miliónov 409 tisíc."],
+    [8.5, "Najviac nás bolo v roku dvetisícdvadsať.", "Najviac nás bolo v roku 2020."]
+  ],
+  "reels/viac-deti-ako-seniorov": [
+    [0.3, "Kde je viac detí než seniorov?", "Kde je viac detí než seniorov?"],
+    [3.6, "V osemstoosemdesiatich jeden obciach a mestách.", "V 881 obciach a mestách."],
+    [8.5, "V celej krajine je to naopak.", "V celej krajine je to naopak."]
+  ],
+  "reels/obce-v-narodnom-parku": [
+    [0.3, "Koľko obcí leží priamo v národnom parku?", "Koľko obcí leží priamo v národnom parku?"],
+    [3.6, "Šesťdesiatosem. Najviac v Malej Fatre a v Poloninách.", "68. Najviac v Malej Fatre a v Poloninách."],
+    [8.5, "Býval by si tam?", "Býval by si tam?"]
+  ],
+  "reels-doplatky/odkial-letia-vrtulniky": [
+    [0.3, "Koľko staníc majú vrtuľníky záchranky?", "Koľko staníc majú vrtuľníky záchranky?"],
+    [3.6, "Sedem, od Bratislavy až po Košice.", "Sedem od Bratislavy až po Košice."],
+    [8.5, "Volá sa vždy stopäťdesiatpäť alebo stodvanásť.", "Volá sa vždy 155 alebo 112."]
+  ],
+  "reels-doplatky/na-co-caka-najviac-ludi": [
+    [0.3, "Na aký zákrok čaká najviac ľudí?", "Na aký zákrok čaká najviac ľudí?"],
+    [3.6, "Na výmenu očnej šošovky. Čaká na ňu takmer jedenásťtisíc ľudí.", "Na výmenu očnej šošovky. Čaká na ňu takmer 11 tisíc ľudí."],
+    [8.9, "Druhé je nové koleno.", "Druhé je nové koleno."]
+  ],
+  "reels-doplatky/letak-a-volant": [
+    [0.3, "Môžeš si po lieku sadnúť za volant?", "Môžeš si po lieku sadnúť za volant?"],
+    [3.4, "Šesťstodvadsaťdva letákov hovorí, kedy nejazdiť.", "622 letákov hovorí, kedy nejazdiť."],
+    [8.5, "Hľadaj to v druhej časti letáka.", "Hľadaj to v druhej časti letáka."]
+  ],
+  "reels-doplatky/kam-v-chladnicke": [
+    [0.3, "Kam v chladničke patrí liek?", "Kam v chladničke patrí liek?"],
+    [6.7, "Na strednú policu. Vo dverách teplota kolíše.", "Na strednú policu. Vo dverách teplota kolíše."]
+  ],
+  "reels-fakticka/ako-dlho-vznika-zakon": [
+    [0.3, "Ako dlho trvá, kým návrh vyjde ako zákon?", "Ako dlho trvá, kým návrh vyjde ako zákon?"],
+    [3.6, "Zvyčajne deväťdesiatjeden dní.", "Zvyčajne 91 dní."],
+    [8.5, "Najrýchlejší to stihol za sedem dní.", "Najrýchlejší to stihol za 7 dní."]
+  ],
+  "reels-fakticka/podpisy-na-prezidenta": [
+    [0.3, "Koľko podpisov treba na kandidatúru za prezidenta?", "Koľko podpisov treba na kandidatúru za prezidenta?"],
+    [6.7, "Pätnásťtisíc. Alebo návrh pätnástich poslancov.", "15 tisíc. Alebo návrh 15 poslancov."]
+  ],
+  "reels-fakticka/kolko-faktickych-za-den": [
+    [0.3, "Koľko faktických poznámok zaznie za deň?", "Koľko faktických poznámok zaznie za deň?"],
+    [3.6, "V priemere šesťdesiatdeväť.", "V priemere 69."],
+    [8.5, "Rekord je tristošesť za jediný deň.", "Rekord je 306 za jediný deň."]
+  ],
+  "reels-fakticka/ako-sa-delia-hlasy": [
+    [0.3, "Ako vyzerá priemerné hlasovanie v parlamente?", "Ako vyzerá priemerné hlasovanie v parlamente?"],
+    [3.6, "Za je sedemdesiatdva poslancov zo stopäťdesiatich.", "Za je 72 poslancov zo 150."],
+    [8.5, "Pätnásť ich zvyčajne chýba.", "15 ich zvyčajne chýba."]
+  ],
   "youtube/slovensko-sto-policok": [
     [0.3, "Keby sa Slovensko zmestilo na sto políčok, štyridsaťjeden z nich by bol les.", "Keby sa Slovensko zmestilo na 100 políčok, 41 z nich by bol les."],
     [5.6, "Dvadsaťdeväť by zabrali polia a len päť zástavba.", "29 by zabrali polia a len 5 zástavba."]
