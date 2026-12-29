@@ -17,7 +17,7 @@ permissions:
 jobs:
   zverejni:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     concurrency:
       group: socialne-siete
       cancel-in-progress: false
