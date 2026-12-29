@@ -88,6 +88,30 @@ export function januar2(koren, obce) {
   };
 }
 
+/** Pamiatky, obce bez narodených detí, firmy, knižnice, vlaky, Petržalka, dediny, vek a národné parky (18. až 24. januára 2027). */
+export function januar3(koren, obce) {
+  const json = (f) => JSON.parse(fs.readFileSync(path.join(koren, 'data/obce', f), 'utf8'));
+  const mk = new Set(json('mesta-statut.json').kody), PASMA = [['do 500', 0, 500], ['500 až 999', 500, 1000], ['1 000 až 1 999', 1000, 2000], ['2 000 až 4 999', 2000, 5000], ['5 000 a viac', 5000, Infinity]];
+  const pam = json('pamiatky.json').obce, po = json('pohyb.json'), fi = json('firmy.json'), sl = json('sluzby.json'), vl = json('vlaky.json'), ve = json('vek.json'), ch = json('chranene.json').obce, his = json('historia.json'), mc = json('mc.json').historia;
+  const pasma = (a) => PASMA.map(([n, od, d]) => { const s = a.filter((x) => x.o >= od && x.o < d), m = s.filter((x) => x.v).length; return { n, pocet: s.length, ma: m, p: (100 * m) / s.length }; });
+  const rad = (a, k, n) => [...a].sort((x, y) => y[k] - x[k] || x.n.localeCompare(y.n, 'sk')).slice(0, n), rokP = po.roky.at(-1), rokF = fi.roky.at(-1), sucF = (r) => Object.values(fi.obce).reduce((s, o) => s + (o[r]?.[0] ?? 0), 0);
+  const nov = obce.filter((o) => po.obce[o.kod]?.rad?.[rokP]).map((o) => ({ n: o.n, o: o.obyv, v: po.obce[o.kod].rad[rokP][0] === 0 })), bezV = (r) => Object.values(po.obce).filter((x) => x.rad[r]?.[0] === 0).length;
+  const f = obce.filter((o) => o.obyv >= 5000 && fi.obce[o.kod]?.[rokF]).map((o) => ({ n: o.n, f: fi.obce[o.kod][rokF][0], obyv: o.obyv, na1000: (1000 * fi.obce[o.kod][rokF][0]) / o.obyv, ludi: o.obyv / fi.obce[o.kod][rokF][0] })), spolu = obce.reduce((s, o) => s + o.obyv, 0);
+  const kn = obce.map((o) => ({ o: o.obyv, v: Boolean(sl.obce[o.kod]?.kniznica?.[0]) })), vek = obce.filter((o) => ve.obce[o.kod]).map((o) => { const x = ve.obce[o.kod], s = (a, b) => [...x.m.slice(a, b), ...x.z.slice(a, b)].reduce((q, w) => q + w, 0); return { n: o.n, p: o.p, okr: o.okr, deti: s(0, 3), seniori: s(13) }; });
+  const SR = his.roky.map((r, i) => Object.values(his.obce).reduce((s, x) => s + (x[i] ?? 0), 0)), np = obce.filter((o) => ch[o.kod]?.np), chko = obce.filter((o) => !ch[o.kod]?.np && ch[o.kod]?.chko?.some((x) => !x.startsWith('OP'))), poc = {};
+  for (const o of np) poc[ch[o.kod].np[0]] = (poc[ch[o.kod].np[0]] ?? 0) + 1;
+  return {
+    pamiatky: { top: rad(obce.filter((o) => pam[o.kod]).map((o) => ({ n: o.n, v: pam[o.kod].n, obyv: o.obyv })), 'v', 12), spolu: Object.values(pam).reduce((s, x) => s + x.n, 0), obci: Object.keys(pam).length, viacNezLudi: obce.filter((o) => (pam[o.kod]?.n ?? 0) > o.obyv).map((o) => ({ n: o.n, v: pam[o.kod].n, obyv: o.obyv })) },
+    novorodenci: { rok: rokP, pocet: nov.length, bez: nov.filter((x) => x.v).length, pasma: pasma(nov), pred: Object.fromEntries(po.roky.map((r) => [r, bezV(r)])), najvacsia: nov.filter((x) => x.v).sort((a, b) => b.o - a.o)[0] },
+    firmy: { rok: rokF, top: rad(f, 'na1000', 8), spolu: sucF(rokF), pred: sucF(fi.roky[0]), rokPred: fi.roky[0], ludiSR: spolu / sucF(rokF) },
+    kniznice: { rok: sl.roky.kniznica, pocet: kn.length, ma: kn.filter((x) => x.v).length, pasma: pasma(kn) },
+    stanice: { den: vl.den, top: rad(obce.filter((o) => vl.obce[o.kod]?.length).map((o) => { const s = [...vl.obce[o.kod]].sort((a, b) => b[1] - a[1])[0]; return { n: o.n, st: s[0], v: s[1] }; }), 'v', 12) },
+    petrzalka: Object.fromEntries(his.roky.map((r, i) => [r, mc.casti['529460'][i]])), dediny: rad(obce.filter((o) => !mk.has(o.kod)).map((o) => ({ n: o.n, v: o.obyv })), 'v', 6), slovensko: his.roky.map((r, i) => [r, SR[i]]),
+    deti: { rok: ve.rok, pocet: vek.length, viac: vek.filter((o) => o.deti > o.seniori).length, body: vek.filter((o) => o.deti > o.seniori && o.p).map((o) => o.p), okresy: Object.entries(vek.filter((o) => o.deti > o.seniori).reduce((r, o) => ({ ...r, [o.okr]: (r[o.okr] ?? 0) + 1 }), {})).sort((a, b) => b[1] - a[1]).slice(0, 3), detiSR: vek.reduce((s, o) => s + o.deti, 0), senioriSR: vek.reduce((s, o) => s + o.seniori, 0) },
+    parky: { np: np.length, chko: chko.length, poc: Object.entries(poc).sort((a, b) => b[1] - a[1]), body: np.filter((o) => o.p).map((o) => o.p) },
+  };
+}
+
 export async function nacitaj(koren) {
   process.chdir(koren); // webové moduly čítajú data/ podľa pracovného priečinka
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'socialne-'));
@@ -110,5 +134,5 @@ export async function nacitaj(koren) {
   const kraje = mapa.kraje.map((k) => ({ n: k.nazov, r: (k.geom.type === 'Polygon' ? [k.geom.coordinates] : k.geom.coordinates).map((p) => p[0]) }));
   fs.rmSync(dir, { recursive: true, force: true });
   const dop = doplnky(koren, obce);
-  return { ...dop, ...januar(koren, dop.obce), ...januar2(koren, dop.obce), samosprava: samosprava(koren, obce), ...okresyAMesta(koren, obce), ...pracaOkresov(koren), kraje, roky: rokyUkazovatelov(), rokObyv: Number(his.roky[p]) };
+  return { ...dop, ...januar(koren, dop.obce), ...januar2(koren, dop.obce), ...januar3(koren, dop.obce), samosprava: samosprava(koren, obce), ...okresyAMesta(koren, obce), ...pracaOkresov(koren), kraje, roky: rokyUkazovatelov(), rokObyv: Number(his.roky[p]) };
 }
