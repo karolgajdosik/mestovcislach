@@ -1,0 +1,80 @@
+"""Séria „Pýtate sa, čísla odpovedajú“, školská tabuľa s kriedovými domami: PCT=40 python3 tabula.py ot|odp|vyzva (potrebuje bpy)"""
+import os,random,sys
+from kit import *
+from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
+V=sys.argv[1] if len(sys.argv)>1 else 'odp';T=f'/tmp/grafika/tab-{V}.png';W,H=2400,1500;r=random.Random(4);FN=os.path.join(os.path.dirname(os.path.abspath(__file__)),'CaveatBrush-Regular.ttf')
+D=[('1970',45465,'#e9f0ea'),('1980',64062,'#ffd84a'),('1991',71783,'#e9f0ea'),('2025',63184,'#8fdcff')]
+im=Image.new('RGB',(W,H),'#1c4a39');n=np.random.default_rng(3)
+sm=Image.fromarray((n.random((15,24))*255).astype('uint8')).resize((W,H),Image.BICUBIC).filter(ImageFilter.GaussianBlur(40));im=Image.composite(Image.new('RGB',(W,H),'#33634f'),im,sm.point(lambda v:int(v*.55)))
+zrn=Image.fromarray((np.clip(n.normal(.86,.3,(H,W)),0,1)*255).astype('uint8')).filter(ImageFilter.GaussianBlur(.8))
+def krieda(f,c):
+    global im
+    m=Image.new('L',(W,H));f(ImageDraw.Draw(m));m=ImageChops.multiply(m.filter(ImageFilter.GaussianBlur(1.2)),zrn);im=Image.composite(Image.new('RGB',(W,H),c),im,m)
+    h=m.filter(ImageFilter.GaussianBlur(16)).point(lambda v:int(v*.16));im=Image.composite(Image.new('RGB',(W,H),c),im,h)
+def ciara(d,a,b,w=9):
+    k=max(2,int(math.dist(a,b)/60));P=[(a[0]+(b[0]-a[0])*i/k+r.uniform(-2.5,2.5),a[1]+(b[1]-a[1])*i/k+r.uniform(-2.5,2.5)) for i in range(k+1)];d.line(P,fill=235,width=w,joint='curve')
+F=lambda v:ImageFont.truetype(FN,v)
+Z0=1290;q=950/80000;y80=Z0-80000*q
+def c80(d):
+    for x in range(110,2290,75):ciara(d,(x,y80),(x+42,y80),8)
+    d.text((120,y80-20),'80 000?',font=F(135),fill=245,anchor='ls')
+if V=='odp':krieda(c80,'#ff9a8a')
+if V!='vyzva':krieda(lambda d:ciara(d,(90,Z0),(2310,Z0),11),'#e9f0ea')
+def panelak(d,x,w,y,plne=.5):
+    for a,b in(((x,Z0),(x,y)),((x,y),(x+w,y)),((x+w,y),(x+w,Z0))):ciara(d,a,b,11)
+    ry=y+45
+    while ry<Z0-150:
+        for k in range(max(2,int(w/82))):
+            a=x+34+k*78;d.rounded_rectangle((a,ry,a+46,ry+46),4,outline=215,width=5,fill=120 if r.random()<plne else 0)
+        ry+=82
+    d.rectangle((x+w/2-30,Z0-86,x+w/2+30,Z0),outline=225,width=7)
+if V=='ot':
+    krieda(lambda d:[panelak(d,x,w,y) for x,w,y in((130,360,760),(1900,370,640))],'#8fdcff')
+    krieda(lambda d:(d.text((1200,560),'80 000',font=F(510),fill=255,anchor='mm'),d.text((1200,1010),'v roku 1980?',font=F(250),fill=250,anchor='mm')),'#ffd84a')
+if V=='vyzva':
+    krieda(lambda d:d.text((1200,640),'?',font=F(1150),fill=255,anchor='mm'),'#ffd84a')
+    for t,x,y,v,c in(('Koľko nás je?',480,300,175,'#e9f0ea'),('Kam ide vlak?',1900,330,175,'#8fdcff'),('Kde je škôlka?',500,1230,175,'#8fdcff'),('Kto triedi najviac?',1810,1230,165,'#ff9a8a'),('Koľko stojí byt?',440,760,160,'#ff9a8a'),('Kde prší?',1960,790,185,'#e9f0ea')):krieda(lambda d:d.text((x,y),t,font=F(v),fill=250,anchor='mm'),c)
+for i,(rok,v,c) in enumerate(D if V=='odp' else []):
+    x=170+i*545;w=430;y=Z0-v*q
+    def dom(d):
+        for a,b in(((x,Z0),(x,y)),((x,y),(x+w,y)),((x+w,y),(x+w,Z0)),((x+60,y),(x+60,y-28)),((x+60,y-28),(x+130,y-28)),((x+130,y-28),(x+130,y))):ciara(d,a,b,12 if i==1 else 9)
+        ry=y+175
+        while ry<Z0-125:
+            for k in range(5):
+                a=x+38+k*76;d.rounded_rectangle((a,ry,a+48,ry+46),4,outline=215,width=5,fill=120 if r.random()<.5 else 0)
+            ry+=80
+        d.rectangle((x+w/2-32,Z0-88,x+w/2+32,Z0),outline=225,width=7)
+        d.text((x+w/2,y+92),f'{v:,}'.replace(',',' '),font=F(148),fill=255,anchor='mm');d.text((x+w/2,Z0+88),rok,font=F(135),fill=250,anchor='mm')
+    krieda(dom,c)
+im.save(T)
+s=S('mesto',samples=48);wd=s.mat('#8a5a34',rough=.5,coat=.3);wt=s.mat('#6d4426',rough=.5);BW,BH=8.4,5.25
+m=bpy.data.materials.new('t');m.use_nodes=True;nt=m.node_tree;b=nt.nodes['Principled BSDF'];t=nt.nodes.new('ShaderNodeTexImage');t.image=bpy.data.images.load(T);nt.links.new(t.outputs[0],b.inputs['Base Color']);nt.links.new(t.outputs[0],b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=.42;b.inputs['Roughness'].default_value=.75
+bpy.ops.mesh.primitive_plane_add(size=1,location=(0,-.06,0),rotation=(math.pi/2,0,0));o=bpy.context.object;o.scale=(BW,BH,1);o.data.materials.append(m)
+for z in(-1,1):s.box((0,-.08,z*(BH/2+.1)),(BW+.4,.24,.2),wd,.04);s.box((z*(BW/2+.1),-.08,0),(.21,.27,BH+.42),wd,.04)
+s.box((0,-.38,-BH/2-.22),(BW*.8,.5,.08),wd,.03)
+for x,c in((-1.6,'#fff'),(-1.1,'#ffd84a'),(1.5,'#8fdcff'),(2.1,'#ff9a8a')):s.cyl((x,-.42,-BH/2-.13),.05,.42,s.mat(c.ljust(7,'f') if len(c)==4 else c,rough=.9),.01,(0,math.pi/2,r.uniform(-.4,.4)),n=16)
+s.box((.3,-.4,-BH/2-.09),(.62,.26,.18),s.mat('#d8b27a',rough=.8),.03);s.box((.3,-.4,-BH/2+.02),(.62,.26,.07),s.mat('#30343a',rough=.95),.02)
+s.box((0,.12,0),(40,.1,30),s.mat('#1a2230',rough=.85))
+z=-3.72;s.box((0,-3,z-.09),(9.2,2.6,.18),wt,.05);s.box((0,-4.1,z-1.1),(8.8,.12,1.9),s.mat('#4a2d1a',rough=.6),.03)
+# glóbus
+gx,gy=3.1,-3;s.cyl((gx,gy,z+.05),.48,.1,wd,.03);s.cyl((gx,gy,z+.25),.06,.4,s.mat('#c9a34e',metal=1,rough=.25));R=.72;c=z+1.18
+g=s.sph((gx,gy,c),R,s.mat('#2f86c9',rough=.25,coat=.6),n=64);nt=g.active_material.node_tree;no=nt.nodes.new('ShaderNodeTexNoise');no.inputs['Scale'].default_value=1.7;no.inputs['Detail'].default_value=6;cr=nt.nodes.new('ShaderNodeValToRGB');e=cr.color_ramp.elements;e[0].position=.53;e[0].color=(*lin('#2a78bd'),1);e[1].position=.545;e[1].color=(*lin('#7fae52'),1);tc=nt.nodes.new('ShaderNodeTexCoord');nt.links.new(tc.outputs['Object'],no.inputs['Vector']);nt.links.new(no.outputs[0],cr.inputs[0]);nt.links.new(cr.outputs[0],nt.nodes['Principled BSDF'].inputs['Base Color'])
+s.tor((gx,gy,c),R+.09,.035,s.mat('#c9a34e',metal=1,rough=.25),(math.pi/2,0,.35))
+# knihy, jablko, ceruzky
+zz=z
+for i,(cc,w,h) in enumerate((('#b3202c',1.75,.24),('#1f5fa8',1.6,.2),('#e0a92e',1.5,.22))):
+    a=r.uniform(-.14,.14);s.box((-3,-3,zz+h/2),(w-.08,1.06,h-.06),s.mat('#efe6d2',rough=.9),0,(0,0,a))
+    for k in(0,1):s.box((-3,-3,zz+(h-.02 if k else .02)),(w,1.16,.04),s.mat(cc,rough=.5),.012,(0,0,a))
+    zz+=h
+s.sph((-3.05,-3,zz+.29),.33,s.mat('#d3202b',rough=.2,coat=.8),(1,1,.92));s.cyl((-3.03,-3,zz+.66),.02,.2,s.mat('#5a3a20'),0,(.2,.2,0),n=10);s.sph((-2.92,-3,zz+.7),.12,s.mat('#5fae3c',rough=.5),(1,.5,.2))
+px=1.35;s.cyl((px,-3,z+.36),.27,.72,s.mat('#e9ecef',rough=.3,coat=.5),.03);s.cyl((px,-3,z+.36),.275,.16,s.mat('#c8102e',rough=.3))
+for i,cc in enumerate(('#ffd23e','#38a169','#e5484d','#3b82f6','#ff8c42')):
+    a=i*1.256;dx,dy=.13*math.cos(a),.13*math.sin(a);s.cyl((px+dx*1.6,-3+dy*1.6,z+.78),.045,1.1,s.mat(cc,rough=.4),0,(-dy*1.3,dx*1.3,0),n=6);s.cyl((px+dx*2.75,-3+dy*2.75,z+1.38),.045,.13,s.mat('#ecc9a0',rough=.8),0,(-dy*1.3,dx*1.3,0),n=6,r2=.005)
+# otvorený zošit
+s.box((-.75,-3.1,z+.03),(2.1,1.3,.05),s.mat('#2b5fa8',rough=.6),.01,(0,0,.06))
+for k in(-1,1):
+    s.box((-.75+k*.5,-3.1+k*.03,z+.08),(.98,1.22,.04),s.mat('#f4f1e6',rough=.9),.01,(0,0,.06))
+    for j in range(7):s.box((-.75+k*.5,-2.68-j*.14+k*.03,z+.102),(.8,.012,.003),s.mat('#7fa3d6',rough=.9),0,(0,0,.06))
+s.cyl((-.2,-3.25,z+.15),.045,1.1,s.mat('#ffd23e',rough=.4),0,(math.pi/2,0,-.9),n=6)
+s.area((-5,-6,5),(0,-1,-.5),2.5,620,(1,.86,.66),True);s.area((7,-4,1),(1,-2,-3),3,330,(1,.12,.2),True);s.area((-7,-3,-1),(-1,-2,-3),3,260,(.05,.5,.9),True);s.area((0,-7,-1),(0,-3,-4),4,170,(1,.92,.8),True)
+s.cam((0,-14,1.6),(0,0,-.62),40.5,shift=(0,.1));s.render('t-'+V,.35)

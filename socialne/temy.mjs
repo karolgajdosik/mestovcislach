@@ -12,6 +12,9 @@ const TAGY = '#slovensko #mestovcislach';
 const SERIA = '<div style="left:72px;top:352px;font-size:34px;font-weight:700;padding:10px 24px;border-radius:99px;background:#ffc04d;color:#0b1424">Číslo pre samosprávu</div>';
 const STRED = (h) => `<div style="position:static;text-align:center;line-height:1.12">${h}</div>`;
 const PONUKA = { typ: 'g', obr: obr('p-obce-1'), hore: 280, nadpis: 'Chcete takýto obrázok<br>o svojej obci?', html: `<div class="tmd" style="height:560px;background:linear-gradient(#03050900,#030509e8 35%)"></div>${veta('Pripravíme vám grafiku s vašimi číslami a\u00a0porovnaním s\u00a0okolím. Na web, sociálne siete aj do novín.', 985)}<div style="left:72px;top:1175px;font-size:42px;font-weight:700;color:#ffc04d">Napíšte nám správu alebo e-mail</div>`, zdroj: 'info@mestovcislach.sk' };
+// Séria „Pýtate sa, čísla odpovedajú“: otázka z diskusií bez mena a bez názvu skupiny; prvá snímka otázka, druhá odpoveď, tretia výzva. Scény tabula.py.
+const OTAZKY = SERIA.replace('Číslo pre samosprávu', 'Pýtate sa, čísla odpovedajú');
+const VYZVA = { typ: 'g', obr: obr('o-vyzva'), nadpis: 'Čo by si chcel vedieť<br>o svojom meste?', html: OTAZKY + `<div class="tmd" style="height:330px;background:linear-gradient(#03050900,#030509e0 45%)"></div>` + veta('Napíš otázku do komentára.<br>Odpoveď nájdeme vo verejných údajoch.', 1110), zdroj: 'Odpovedáme z verejných zdrojov' };
 // Posuny popisov od bodov v scénach januar-1.py
 const POSUN = {
   okresy: { Senec: [150, -230], Pezinok: [90, -130], Bratislava: [150, 240], 'Košice - okolie': [-270, 250], Medzilaborce: [-60, -210], Snina: [-90, 270] },
@@ -30,6 +33,21 @@ export const TEMY = {
     tagy: `${TAGY} #obec #mesto`,
     popisy: [`Kto sme a odkiaľ máme čísla. Na webe je ${cis(D.obce.length)} miest a obcí Slovenska.`, 'Zdroje: Štatistický úrad SR, účtovné závierky obcí, Centrálny register zmlúv, úrady práce a ministerstvá, SHMÚ, ŽSR a OpenStreetMap.', 'Pri čísle je vždy zdroj, chyby preveríme, web prevádzkuje IT Future s. r. o.'],
   }),
+  // Sčítania 1970 až 1991: mesto Trnava, Územný generel, demografia (30. 6. 2001), tabuľka II.1, územie z roku 1991. Historické čísla nie sú v našich dátach, preto sú tu napísané.
+  'otazka-trnava-1980': (D) => {
+    const dnes = D.obce.find((o) => o.n === 'Trnava')?.obyv, z = 'Zdroj: mesto Trnava (sčítania), ŠÚ SR';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('o-trnava-1'), nadpis: 'Žilo v Trnave kedysi<br>80 000 ľudí?', html: OTAZKY, zdroj: z },
+        { typ: 'g', obr: obr('o-trnava-2'), nadpis: 'Nie. V roku 1980 mala<br>64 062 obyvateľov', html: OTAZKY + `<div class="tmd" style="height:300px;background:linear-gradient(#03050900,#030509e8 40%)"></div>` + `<div style="left:72px;top:1130px;width:936px;font-size:33px;line-height:1.28;font-weight:700">Roky 1970 až 1991 sú za rovnaké územie, aj s Hrnčiarovcami a Bielym Kostolom. Rok 2025 je bez nich.</div>`, zdroj: z },
+        VYZVA,
+      ],
+      kontrola: Math.abs(dnes - 63184) < 10,
+      text: `Pýtate sa, čísla odpovedajú: žilo v Trnave na začiatku 80. rokov 80 000 ľudí?\n\nNežilo. Pri sčítaní v roku 1980 mala Trnava 64 062 obyvateľov.\n\nMesto však vtedy rýchlo rástlo:\n• 1970: 45 465\n• 1980: 64 062\n• 1991: 71 783\n• 2025: 63 184\n\nČísla do roku 1991 sú za rovnaké územie, aj s Hrnčiarovcami nad Parnou a Bielym Kostolom. V 80. rokoch patrili k mestu, dnes sú to samostatné obce. Bez nich mala Trnava v roku 1980 60 750 a v roku 1991 68 737 obyvateľov.\n\nČo by si chcel vedieť o svojom meste alebo obci? Napíš otázku do komentára.\n\nZdroj: mesto Trnava (sčítania obyvateľov), Štatistický úrad SR (31. 12. 2025)`,
+      tagy: `${TAGY} #trnava #historia #obyvatelia`,
+      popisy: ['Školská tabuľa s otázkou, či mala Trnava v roku 1980 80 000 obyvateľov.', 'Obyvatelia Trnavy: 1970 45 465, 1980 64 062, 1991 71 783, 2025 63 184. Ani v jednom z týchto rokov ich nebolo 80 000.', 'Výzva: napíš do komentára, čo by si chcel vedieť o svojom meste.'],
+    };
+  },
   // Séria pre starostov a zastupiteľstvá (vykanie, posledná snímka ponúka podklady). Neutrálne: pásma podľa veľkosti, žiadna obec sa nemenuje ako horšia.
   'samosprava-uver': (D) => {
     const S = D.samosprava.uver, b = body('s-uver-2'), z = `Zdroj: Register účtovných závierok, ${S.rok}`;
