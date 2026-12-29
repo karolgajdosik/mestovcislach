@@ -454,4 +454,98 @@ export const TEMY = {
       popisy: ['Prázdne kreslo v sále osvetlené kužeľom svetla, náhradník prichádza.', `Skupina ${D.nahradnici} ľudí pred parlamentom, toľko náhradníkov získalo mandát.`],
     };
   },
+
+  // 25. až 31. januára 2027 (scény januar-5*.py)
+  rozprava: (D) => {
+    const b = body('j5-roz-2'), z = 'Zdroj: zákon č. 350/1996, § 27 až 30';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j5-roz-1'), nadpis: 'Čo je rozprava<br>a kto v nej hovorí?', velkost: 72, html: veta('Rečník čaká na poradie. Kto pri vyvolaní nie je v sále, o slovo príde.', 1105), zdroj: z },
+        { typ: 'g', obr: obr('j5-roz-2'), nadpis: 'Kto musí čakať<br>a kto nie', velkost: 84, p: [[STRED('<b style="color:#8fb4ff">Podľa poradia</b><br>poslanci,<br>ako sa prihlásili'), b.l[0], b.l[1] + 105, 34, '#fff'], [STRED('<b style="color:#ffd27a">Kedykoľvek</b><br>prezident, členovia vlády,<br>vedenie parlamentu'), b.p[0], b.p[1] + 105, 34, '#fff']], zdroj: z },
+      ],
+      kontrola: true,
+      text: `Rozprava je časť schôdze, v ktorej sa o návrhu diskutuje pred hlasovaním.\n\n• Poslanci sa hlásia cez hlasovacie zariadenie a hovoria v poradí, v akom sa prihlásili.\n• Hovorí sa od rečníckeho pultu.\n• Kto nie je v sále, keď naň príde rad, príde o slovo a môže sa prihlásiť znova.\n• Kedykoľvek dostanú slovo prezident, členovia vlády, predseda a podpredsedovia Národnej rady. Počas rozpravy aj ten, kto návrh podal, a spravodajca.\n\n${OBD[0].toUpperCase() + OBD.slice(1)} zaznelo v rozprave ${cis(D.vRozprave)} vystúpení. Prepisy nájdete na našom webe.\n\nSledujete rozpravu naživo?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 27 až 30, nrsr.sk k ${D.stav}`,
+      tagy: `${TAGY} #rozprava #demokracia`,
+      popisy: ['Rečník pri pulte a traja ďalší čakajú v poradí.', 'Poslanci hovoria podľa poradia, prezident, členovia vlády a vedenie parlamentu kedykoľvek.'],
+    };
+  },
+  'oblasti-hlasovani': (D) => {
+    const T = D.oblasti.temy, h = 340, b = body('j5-tem-1'), c = body('j5-tem-2'), z = `Zdroj: nrsr.sk k ${D.stav}`, k = ['spravodlivosť', 'dane<br>a rozpočet', 'ekonomika', 'rodina a<br>soc. veci', 'doprava<br>a bývanie'], l = ['štát<br>a ústava', 'zdravot-<br>níctvo', 'životné<br>prostredie', 'školstvo<br>a veda', 'zahraničie<br>a EÚ'];
+    const p = (t, m, o, dy) => t.map(([, v], i) => [STRED(`<b style="font-size:42px">${v}</b><br>${m[i]}`), o[`d${i}`][0], o[`d${i}`][1] - dy + 70, 27, '#fff']);
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j5-tem-1'), hore: h, nadpis: 'O čom poslanci hlasujú<br>najčastejšie?', velkost: 76, p: p(T.slice(0, 5), k, b, h), html: veta('Jedna zložka je desať hlasovaní.', 1175), zdroj: z },
+        { typ: 'g', obr: obr('j5-tem-2'), nadpis: 'Ďalších päť oblastí', velkost: 84, p: p(T.slice(5, 10), l, c, 0), html: veta('Jedno hlasovanie môže patriť do viacerých oblastí.', 1120), zdroj: z },
+      ],
+      kontrola: T.slice(0, 10).map((x) => x[0].slice(0, 5)).join() === 'Justí,Dane ,Ekono,Sociá,Dopra,Štát ,Zdrav,Život,Škols,Zahra',
+      text: `O akých oblastiach sa v parlamente hlasuje najčastejšie? Počet hlasovaní ${OBD}:\n\n${T.slice(0, 10).map(([n, v], i) => `${i + 1}. ${n}: ${v}`).join('\n')}\n\nSpolu poslanci hlasovali ${cis(D.hlasovani)}-krát. Oblasti určujeme podľa názvu zákona, jedno hlasovanie môže patriť do viacerých a asi tretina, napríklad hlasovania o programe, do žiadnej.\n\nNa webe si pri každej oblasti pozriete všetky hlasovania.\n\nKtorá oblasť zaujíma vás?\n\nZdroj: nrsr.sk, 25. 10. 2023 – ${D.stav}, vlastné triedenie podľa názvov`,
+      tagy: `${TAGY} #zakony #hlasovanie`,
+      popisy: [`Päť stĺpcov zložiek: ${T.slice(0, 5).map((x) => x.join(' ')).join(', ')}.`, `Ďalšie oblasti: ${T.slice(5, 10).map((x) => x.join(' ')).join(', ')}.`],
+    };
+  },
+  'proceduralny-navrh': () => {
+    const b = body('j5-pro-2'), z = 'Zdroj: zákon č. 350/1996, § 34 a 38';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j5-pro-1'), nadpis: 'Čo je procedurálny<br>návrh?', velkost: 84, html: veta('Poslanec ním navrhuje, ako má schôdza pokračovať. Má na to jednu minútu.', 1090), zdroj: z },
+        { typ: 'g', obr: obr('j5-pro-2'), nadpis: 'Rozhodne sa hneď<br>a bez rozpravy', velkost: 80, p: [['Návrh', 'najviac<br>jedna minúta', '#ffd27a'], ['Hlasovanie', 'hneď po<br>podaní návrhu', '#8fb4ff'], ['Zmena', 'schôdza ide<br>podľa návrhu', '#7dffc0']].map(([n, t, f], i) => [STRED(`<b style="font-size:38px;color:${f}">${n}</b><br>${t}`), b[`d${i}`][0], b[`d${i}`][1] + 90, 32, '#fff']), html: veta('Samotný zákon sa ním schváliť nedá.', 1130), zdroj: z },
+      ],
+      kontrola: true,
+      text: `V prenosoch zo schôdze často počuť: „Mám procedurálny návrh.“ Čo to znamená?\n\n• Poslanec ním navrhuje, ako a kedy sa má o veci rokovať, napríklad iné poradie bodov.\n• Vystúpenie s návrhom smie trvať najviac jednu minútu.\n• Hlasuje sa hneď a bez rozpravy. Ak má návrh zrejmú podporu a nikto hlasovanie nežiada, netreba ani hlasovať.\n• O samotnom zákone sa ním rozhodnúť nedá.\n\nFaktická poznámka je niečo iné: reaguje na rečníka a smie trvať najviac dve minúty.\n\nVedeli ste, aký je medzi nimi rozdiel?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 33, 34 a 38`,
+      tagy: `${TAGY} #schodza #vedeliste`,
+      popisy: ['Poslanec navrhuje presunúť bod programu na tabuli schôdze.', 'Tri kroky: návrh najviac jednu minútu, hlasovanie hneď a bez rozpravy, zmena priebehu schôdze.'],
+    };
+  },
+  'slova-v-rozprave': (D) => {
+    const S = D.slova, b = body('j5-slo-3'), h = 195, z = `Zdroj: prepisy nrsr.sk k ${D.stav}`, mil = cis(S.slov / 1e6, 1);
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j5-slo-1'), hore: h, nadpis: 'Ktoré slová zaznievajú<br>v parlamente najčastejšie?', velkost: 66, html: `<div class="tmd" style="height:250px;background:linear-gradient(#03050900,#030509e8 40%)"></div>${veta(`Slovo zákon zaznelo ${cis(Math.round(S.top[0][1] / 1000))}-tisíckrát.`, 1180)}`, zdroj: z },
+        { typ: 'g', obr: obr('j5-slo-3'), nadpis: 'Zákon zaznel dvakrát<br>častejšie než ľudia', velkost: 74, p: S.top.slice(0, 5).map(([n, v], i) => [STRED(`<b style="font-size:46px;color:${['#ffd27a', '#8fb4ff', '#ff9d90', '#7fe9cf', '#d3b8ff'][i]}">${Math.round(v / 1000)}-tis.</b><br>${n}`), b[`d${i}`][0], b[`d${i}`][1] + 70, 34, '#fff']), html: veta('Jedna bublina je tisíc vyslovení.', 1130), zdroj: z },
+      ],
+      kontrola: S.top.slice(0, 5).map((x) => x[0]).join() === 'zákon,ľudia,vláda,minister,Slovensko' && Math.round(S.top[0][1] / S.top[1][1]) === 2,
+      text: `Prešli sme prepisy všetkých vystúpení v Národnej rade ${OBD}. Spolu je v nich ${mil} milióna slov.\n\nZo slov, ktoré majú význam, zaznievajú najčastejšie:\n${S.top.slice(0, 8).map(([n, v], i) => `${i + 1}. ${n}: ${cis(v)}`).join('\n')}\n\nSlovo rátame vo všetkých tvaroch, teda aj zákona či zákony. Spojky, zámená, slovesá a oslovenia sme vynechali.\n\nPrekvapilo vás poradie?\n\nZdroj: prepisy rozpravy na nrsr.sk, 25. 10. 2023 – ${D.stav}, bez vedenia schôdze, výber slov a výpočet vlastný`,
+      tagy: `${TAGY} #rozprava #slova`,
+      popisy: ['Rečník a nad ním slová zákon, ľudia, vláda, minister a Slovensko.', `Päť stĺpcov z bublín: ${S.top.slice(0, 5).map(([n, v]) => `${n} ${cis(v)}`).join(', ')}.`],
+    };
+  },
+  'najdite-svojho-poslanca': () => {
+    const b = body('j5-naj-2'), z = 'Zdroj: nrsr.sk, bydliská poslancov';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j5-naj-1'), nadpis: 'Kto z poslancov<br>býva najbližšie k vám?', velkost: 74, html: veta('Na webe zadajte svoju obec a uvidíte poslancov z okolia aj to, ako hlasovali.', 1100), zdroj: z },
+        { typ: 'g', obr: obr('j5-naj-2'), nadpis: 'Nájdete ich<br>v troch krokoch', velkost: 80, p: [['z vašej obce', '#ffd27a'], ['z okresu', '#8fb4ff'], ['z kraja', '#7fe9cf']].map(([t, f], i) => [STRED(`<b style="font-size:54px;color:${f}">${i + 1}</b><br>${t}`), b[`d${i}`][0], b[`d${i}`][1] + 75, 38, '#fff']), html: veta('Slovensko je jeden volebný obvod, poslanci zastupujú všetkých občanov.', 1110), zdroj: 'Zdroj: nrsr.sk, Ústava SR, čl. 73' },
+      ],
+      kontrola: true,
+      text: `Viete, kto z poslancov býva vo vašej obci alebo okrese?\n\nNa našom webe je stránka Môj poslanec. Napíšte názov obce a zobrazia sa poslanci:\n1. z vašej obce\n2. z okresu\n3. z kraja\n\nPri každom uvidíte účasť na hlasovaniach a po kliknutí aj to, ako hlasoval.\n\nDo Národnej rady sa volí v jednom celoslovenskom obvode. Poslanec teda nezastupuje len svoj okres, ale všetkých občanov.\n\nKoho ste našli vo svojom okolí?\n\nZdroj: nrsr.sk, bydliská podľa profilov poslancov`,
+      tagy: `${TAGY} #poslanec #volby`,
+      popisy: ['Ľudia na námestí pri veľkom telefóne s vyhľadávaním poslancov podľa obce.', 'Vyhľadávanie ide od obce cez okres po kraj.'],
+    };
+  },
+  'poslanecky-klub': () => {
+    const h = 130, b = body('j5-klu-2'), z = 'Zdroj: zákon č. 350/1996, § 64';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j5-klu-1'), hore: h, nadpis: 'Koľko poslancov<br>treba na klub?', velkost: 84, html: `<div class="tmd" style="height:300px"></div>${veta('Klub tvoria spravidla poslanci zvolení za tú istú stranu, hnutie alebo koalíciu.', 1135)}`, zdroj: z },
+        { typ: 'g', obr: obr('j5-klu-2'), nadpis: 'Osem stačí,<br>sedem už nie', velkost: 84, p: [[STRED('<b style="font-size:60px;color:#ffd27a">8</b><br>klub môže vzniknúť'), b.d8[0], b.d8[1] + 85, 36, '#fff'], [STRED('<b style="font-size:60px;color:#aab6cc">7</b><br>klub zaniká'), b.d7[0], b.d7[1] + 85, 36, '#fff']], html: veta('Poslanec môže byť len v jednom klube.', 1130), zdroj: z },
+      ],
+      kontrola: true,
+      text: `Poslanci sa môžu združovať v poslaneckých kluboch. Čo o nich hovorí zákon?\n\n• Na vznik treba najmenej osem poslancov.\n• Ak ich počas volebného obdobia zostane menej, klub zaniká.\n• Poslanec môže byť členom len jedného klubu.\n• Združujú sa podľa strany, hnutia alebo koalície, za ktorú boli zvolení. Iné zloženie musí schváliť Národná rada.\n\nPoslanec nemusí byť v žiadnom klube, vtedy je nezaradený.\n\nVedeli ste, že hranica je osem?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 64, znenie od 15. 5. 2026`,
+      tagy: `${TAGY} #poslaneckyklub #vedeliste`,
+      popisy: ['Okrúhly stôl, pri ktorom zostávajú voľné kreslá.', 'Vľavo osem poslancov tvorí klub, vpravo sedem nestačí.'],
+    };
+  },
+  'imunita-poslanca': () => {
+    const b = body('j5-imu-2'), z = 'Zdroj: Ústava SR, čl. 78';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j5-imu-1'), nadpis: 'Čo dnes znamená<br>poslanecká imunita?', velkost: 66, html: veta('Chráni hlasovanie a výroky v parlamente. Za iné skutky možno poslanca stíhať.', 1070), zdroj: z },
+        { typ: 'g', obr: obr('j5-imu-2'), nadpis: 'Tri pravidlá<br>z ústavy', velkost: 84, p: [['Hlasovanie', 'poslanca zaň<br>nemožno stíhať', '#7dffc0'], ['Výroky v sále', 'nemožno zaň trestne stíhať', '#8fb4ff'], ['Väzba', 'len so súhlasom<br>Národnej rady', '#ffd27a']].map(([n, t, f], i) => [STRED(`<b style="font-size:38px;color:${f}">${n}</b><br>${t.replace('nemožno zaň trestne stíhať', 'nemožno zaň<br>trestne stíhať')}`), b[`d${i}`][0], b[`d${i}`][1] + 90, 31, '#fff']), html: veta('Za výroky ho však môže disciplinárne potrestať parlament.', 1120), zdroj: z },
+      ],
+      kontrola: true,
+      text: `Čo znamená poslanecká imunita podľa ústavy?\n\n• Za hlasovanie v parlamente alebo vo výbore nemožno poslanca stíhať, ani keď už poslancom nie je.\n• Za výroky v parlamente ho nemožno trestne stíhať. Môže ho však disciplinárne potrestať Národná rada.\n• Do väzby ho možno vziať len so súhlasom Národnej rady.\n\nZa iné skutky ho možno stíhať aj bez súhlasu parlamentu.\n\nVedeli ste to?\n\nZdroj: Ústava Slovenskej republiky, čl. 78`,
+      tagy: `${TAGY} #ustava #imunita`,
+      popisy: ['Poslanec hlasuje pod priehľadnou kupolou.', 'Hlasovanie, výroky v sále a väzba: tri pravidlá imunity podľa článku 78 ústavy.'],
+    };
+  },
 };

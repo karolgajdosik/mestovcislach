@@ -513,4 +513,91 @@ export const TEMY = {
       popisy: ['Deti na lyžiach a sánkach v zasneženej dedine, otázka, kedy sú jarné prázdniny v tvojom kraji.', 'Mapa krajov v troch farbách. 15. až 19. 2. Banskobystrický, Žilinský, Trenčiansky, 22. až 26. 2. Košický, Prešovský, 1. až 5. 3. Bratislavský, Trnavský, Nitriansky.'],
     };
   },
+
+  // 25. až 31. januára 2027 (scény januar-5*.py)
+  'samosprava-80': (D) => {
+    const S = D.samosprava.stari, zo = Math.round((100 * S.ludi) / S.obyv), b = body('j5-star-2'), z = `Zdroj: ŠÚ SR, ${S.rok}`;
+    return {
+      vykanie: true,
+      snimky: [
+        { typ: 'g', obr: obr('j5-star-1'), dalej: 'Potiahnite →', nadpis: 'Koľko vašich obyvateľov<br>má osemdesiat a viac?', velkost: 72, html: SERIA.replace('top:352px', 'top:912px') + velke(`${zo} zo 100`, `Na Slovensku je to ${cis(Math.floor(S.ludi / 1000))}-tisíc ľudí.`, { v: 130, y: 1055, f: '#ffc04d', tien: 60 }), zdroj: z },
+        { typ: 'g', obr: obr('j5-star-2'), dalej: 'Potiahnite →', nadpis: 'Najviac ich majú<br>najmenšie obce', velkost: 80, html: veta('Toľko ľudí na tisíc obyvateľov žije v prostrednej obci danej veľkosti.', 1115), p: S.pasma.map((r, i) => [STRED(`<b style="font-size:46px;color:#ffc04d">${cis(r.v)}</b><br>${pasmo(r.n)}`), b[`d${i}`][0], b[`d${i}`][1] + 60, 29, '#fff']), zdroj: z },
+        PONUKA,
+      ],
+      kontrola: zo === 4 && S.pasma.every((r, i) => !i || r.v < S.pasma[0].v),
+      text: `Číslo pre samosprávu: ${zo} zo 100\n\nToľko obyvateľov Slovenska má osemdesiat a viac rokov. Spolu ich je ${cis(S.ludi)}, z toho ${cis(S.zien)} žien.\n\nNa tisíc obyvateľov ich v prostrednej obci žije:\n${S.pasma.map((r) => `• ${r.n} obyvateľov: ${cis(r.v)}`).join('\n')}\n\nČíslo pomáha pri plánovaní opatrovateľskej služby, rozvozu obedov aj bezbariérových chodníkov.\n\nKoľko ich žije u vás?\n\nPracujete pre obec alebo mesto? Pripravíme vám grafiku s vašimi číslami a porovnaním s okolím. Napíšte nám správu.\n\nZdroj: Štatistický úrad SR, vekové skupiny ${S.rok}, vlastný výpočet`,
+      tagy: `${TAGY} #samosprava #starosta #seniori`,
+      popisy: [`Sto obyvateľov na námestí, ${zo} z nich majú osemdesiat a viac rokov.`, `Ľudia vo veku 80 a viac rokov na tisíc obyvateľov podľa veľkosti obce: ${S.pasma.map((r) => `${r.n} ${cis(r.v)}`).join(', ')}.`, 'Ponuka: pripravíme grafiku s číslami vašej obce.'],
+    };
+  },
+  'styri-lucky': (D) => {
+    const M = D.menovci, L = M.top.find((x) => x.n === 'Lúčka').obce, b = body('j5-luc-1'), c = body('j5-luc-2'), z = `Zdroj: ŠÚ SR, ${D.rokObyv}`;
+    const kde = { 'L-Sabinov': [-80, -150], 'L-Svidník': [-40, 290], 'L-Rožňava': [-90, 200], 'L-Levoča': [-190, 70], 'P-Žilina': [-40, -110], 'P-Sobrance': [-10, 230], 'P-Humenné': [20, 145], 'P-Bardejov': [40, -145] };
+    const m = popisy(Object.entries(kde).map(([k, [x, y]]) => [k.slice(2), c[k], x, y, 29, k[0] === 'L' ? '#ffc04d' : '#5fd6ff']));
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j5-luc-1'), nadpis: 'Štyri obce,<br>jedno meno', velkost: 84, html: veta('Pri Lúčke musíš vždy povedať aj okres.', 1130), p: L.map((o, i) => [STRED(`okres ${o.okr}<br><b>${cis(o.obyv)} ľudí</b>`), b[`d${i}`][0], b[`d${i}`][1] + (i < 2 ? -12 : 45), 29, '#fff']), zdroj: z },
+        { typ: 'g', obr: obr('j5-luc-2'), nadpis: '<span style="position:static;color:#ffc04d">Lúčka</span> aj <span style="position:static;color:#5fd6ff">Porúbka</span><br>sú na mape štyrikrát', velkost: 72, p: m.p, html: m.html + veta(`Rovnaký názov ako iná obec má spolu ${M.obci} slovenských obcí.`, 1080), zdroj: z },
+      ],
+      kontrola: M.top.length === 2 && L.length === 4 && M.nazvov === 95 && M.obci === 205,
+      text: `Na Slovensku sú štyri obce s názvom Lúčka a štyri s názvom Porúbka.\n\nLúčka:\n${L.map((o) => `• okres ${o.okr}, ${cis(o.obyv)} obyvateľov`).join('\n')}\n\nPorúbka:\n${M.top.find((x) => x.n === 'Porúbka').obce.map((o) => `• okres ${o.okr}, ${cis(o.obyv)} obyvateľov`).join('\n')}\n\nNie sú samé. Rovnaký názov ako iná obec má ${M.obci} z ${cis(D.obci)} slovenských obcí.\n\nPoznáš obec, ktorú si ľudia pletú s inou?\n\nZdroj: Štatistický úrad SR, obyvatelia k 31. 12. ${D.rokObyv}, vlastný výpočet`,
+      tagy: `${TAGY} #lucka #porubka #obec`,
+      popisy: [`Štyri dediny s tabuľou Lúčka: ${L.map((o) => `okres ${o.okr} ${cis(o.obyv)} obyvateľov`).join(', ')}.`, 'Mapa Slovenska so štyrmi Lúčkami a štyrmi Porúbkami.'],
+    };
+  },
+  'samosprava-vodovod': (D) => {
+    const S = D.samosprava.vodovod, b = body('j5-vodo-2'), z = `Zdroj: ŠÚ SR, sčítanie ${S.rok}`, nul = S.pasma.slice(0, 3).map((r) => r.nula);
+    return {
+      vykanie: true,
+      snimky: [
+        { typ: 'g', obr: obr('j5-vodo-1'), dalej: 'Potiahnite →', nadpis: 'V koľkých obciach nemá<br>vodovod ani jeden dom?', velkost: 68, html: SERIA.replace('top:352px', 'top:912px') + velke(cis(S.nula), `obcí z ${cis(S.pocet)}. Pri sčítaní v roku ${S.rok} tam z verejnej siete nemal vodu žiadny dom.`, { v: 160, y: 1050, f: '#8fe0ff', tien: 60 }), zdroj: z },
+        { typ: 'g', obr: obr('j5-vodo-2'), dalej: 'Potiahnite →', nadpis: 'Najmenej domov s vodovodom<br>majú najmenšie obce', velkost: 64, html: veta('Domy s vodovodom v prostrednej obci', 1160), p: S.pasma.map((r, i) => [STRED(`<b style="font-size:46px;color:#8fe0ff">${cis(r.v)} %</b><br>${pasmo(r.n)}`), b[`d${i}`][0], b[`d${i}`][1] + 50, 29, '#fff']), zdroj: z },
+        PONUKA,
+      ],
+      kontrola: S.nula === 220 && S.pocet === 2884 && S.pasma.slice(3).every((r) => r.nula === 0),
+      text: `Číslo pre samosprávu: ${S.nula} obcí\n\nToľko obcí nemalo pri sčítaní v roku ${S.rok} ani jeden dom s vodou z verejného vodovodu. ${nul[0]} z nich má menej ako 500 obyvateľov.\n\nPodiel domov s vodou z verejnej siete v prostrednej obci:\n${S.pasma.map((r) => `• ${r.n} obyvateľov: ${cis(r.v)} %`).join('\n')}\n\nDomy s vlastnou studňou do čísla nepatria. Odvtedy mohla sieť v niektorých obciach pribudnúť.\n\nAko je na tom vaša obec?\n\nPracujete pre obec alebo mesto? Pripravíme vám grafiku s vašimi číslami a porovnaním s okolím. Napíšte nám správu.\n\nZdroj: Štatistický úrad SR, sčítanie obyvateľov, domov a bytov ${S.rok}, vlastný výpočet`,
+      tagy: `${TAGY} #samosprava #starosta #vodovod`,
+      popisy: [`Dedina so studňou a ľuďmi s vedrami. Bez jediného domu na verejnom vodovode bolo ${S.nula} obcí.`, `Podiel domov s vodou z verejnej siete podľa veľkosti obce: ${S.pasma.map((r) => `${r.n} ${cis(r.v)} %`).join(', ')}.`, 'Ponuka: pripravíme grafiku s číslami vašej obce.'],
+    };
+  },
+  'sto-policok-slovenska': (D) => {
+    const P = D.poda, h = 350, b = body('j5-pol-1'), c = body('j5-pol-2'), z = `Zdroj: ŠÚ SR, ${P.rok}`, p = P.p, x = (k) => Math.round(p[k]), mix = 100 - ['les', 'orna', 'ttp', 'zast', 'ost', 'voda'].reduce((s, k) => s + x(k), 0);
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j5-pol-1'), hore: h, nadpis: 'Keby malo Slovensko<br>sto políčok', velkost: 80, html: `<div class="tmd" style="height:330px;background:linear-gradient(#03050900,#030509e8 25%)"></div><div style="left:72px;top:1075px;width:936px;columns:2;column-gap:50px;font-size:36px;line-height:1.36;font-weight:700">${[['Les', x('les'), '#5fd38a'], ['Polia', x('orna'), '#ffc04d'], ['Lúky a pasienky', x('ttp'), '#a6e07a'], ['Zástavba', x('zast'), '#ffa08a'], ['Voda', x('voda'), '#7fc4ff'], ['Záhrady, sady a vinice', mix, '#e0b3ff']].map(([n, v, f]) => `<div style="position:static;display:flex;justify-content:space-between;break-inside:avoid"><span style="position:static">${n}</span><b style="position:static;color:${f}">${v}</b></div>`).join('')}</div>`, zdroj: z },
+        { typ: 'g', obr: obr('j5-pol-2'), nadpis: 'Dva okresy,<br>dva svety', velkost: 84, p: [[STRED(`okres ${P.les.n}<br><b style="font-size:46px;color:#5fd38a">${Math.round(P.les.v)} políčok lesa</b>`), c[P.les.n][0], c[P.les.n][1] + 75, 34, '#fff'], [STRED(`okres ${P.orna.n}<br><b style="font-size:46px;color:#ffc04d">${Math.round(P.orna.v)} políčok polí</b>`), c[P.orna.n][0], c[P.orna.n][1] + 75, 34, '#fff']], html: veta('Prvé miesta v lesoch a v ornej pôde.', 1140), zdroj: z },
+      ],
+      kontrola: x('les') === 41 && x('orna') === 29 && x('ttp') === 17 && mix === 3 && P.les.n === 'Gelnica' && P.orna.n === 'Šaľa',
+      text: `Rozdeľme Slovensko na sto rovnakých políčok. Čo na nich bude?\n\n• ${x('les')} lesov\n• ${x('orna')} polí\n• ${x('ttp')} lúk a pasienkov\n• ${x('zast')} zastavaných plôch\n• ${x('voda')} vody\n• ${mix} záhrad, sadov a viníc\n• ${x('ost')} ostatných plôch\n\nOkresy sa veľmi líšia. V okrese ${P.les.n} by lesy zabrali ${Math.round(P.les.v)} políčok, v okrese ${P.orna.n} polia až ${Math.round(P.orna.v)}.\n\nČo by na políčkach prevládalo u teba?\n\nZdroj: Štatistický úrad SR, výmera územia podľa katastra ${P.rok}, zaokrúhlené, vlastný výpočet`,
+      tagy: `${TAGY} #les #polia #priroda`,
+      popisy: [`Slovensko ako sto políčok: ${x('les')} lesov, ${x('orna')} polí, ${x('ttp')} lúk a pasienkov.`, `Okres ${P.les.n} má ${Math.round(P.les.v)} políčok lesa, okres ${P.orna.n} ${Math.round(P.orna.v)} políčok polí.`],
+    };
+  },
+  'otazka-chodci': () => {
+    const z = 'Zdroj: Polícia SR, 2025';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('o-chodci-1'), nadpis: 'Koľko zrážok s chodcami<br>sa u nás stane za rok?', velkost: 72, html: OTAZKY, zdroj: z },
+        { typ: 'g', obr: obr('o-chodci-2'), nadpis: 'V roku 2025 ich bolo 939.<br>Zomrelo 65 ľudí', velkost: 72, html: OTAZKY + `<div class="tmd" style="height:300px;background:linear-gradient(#03050900,#030509e8 40%)"></div><div style="left:72px;top:1130px;width:936px;font-size:37px;line-height:1.28;font-weight:700">Väčšina zrážok sa stala v obciach. Červení chodci na tabuli sú zrážky mimo obce.</div>`, zdroj: z },
+        VYZVA,
+      ],
+      kontrola: Math.round((100 * 863) / 939) === 92,
+      text: `Pýtate sa, čísla odpovedajú: koľko zrážok s chodcami sa u nás stane za rok?\n\nV roku 2025 ich polícia zaznamenala 939, o 60 viac ako rok predtým. Zomrelo pri nich 65 ľudí a 167 sa ťažko zranilo.\n\n• v obciach: 863 zrážok, teda 92 zo 100\n• s dieťaťom: 191 zrážok\n\nZa tmy pomôže reflexný prvok na bunde alebo taške, vodič ťa zbadá skôr.\n\nKde by u vás pomohol priechod alebo lepšie svetlo? Napíš do komentára.\n\nZdroj: Ministerstvo vnútra SR, štatistika dopravnej nehodovosti za rok 2025`,
+      tagy: `${TAGY} #chodci #doprava #bezpecnost`,
+      popisy: ['Školská tabuľa s autom, priechodom a otázkou, koľko zrážok s chodcami sa stane za rok.', 'Zo 100 nakreslených chodcov je 92 bielych a 8 červených. V obciach sa v roku 2025 stalo 863 z 939 zrážok.', 'Výzva: napíš do komentára, čo by si chcel vedieť o svojom meste.'],
+    };
+  },
+  'najvacsie-byty': (D) => {
+    const B = D.byty, b = body('j5-izb-2'), z = 'Zdroj: ŠÚ SR, sčítanie 2021', dole = B.mesta.filter((o) => o.m2 === B.min.m2);
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j5-izb-2'), nadpis: 'Ktoré mesto má najväčšie<br>byty a ktoré najmenšie?', velkost: 70, p: [[STRED(`<b style="font-size:54px;color:#ffc04d">${B.naj.m2} m²</b><br>${B.naj.n}`), b.naj[0], b.naj[1] + 60, 36, '#fff'], [STRED(`<b style="font-size:54px;color:#8fb4ff">${B.min.m2} m²</b><br>${B.min.n}`), b.min[0], b.min[1] + 60, 36, '#fff']], html: veta('Jeden štvorec je jeden meter štvorcový.', 1115), zdroj: z },
+        { typ: 'g', obr: obr('j5-izb-1'), hore: 290, nadpis: 'Priemerný byt<br>na Slovensku', velkost: 88, html: velke(`${cis(Math.round(B.m2))} m²`, 'v priemere, rátame byty aj rodinné domy', { v: 160, y: 1050, f: '#ffc04d', tien: 90 }), zdroj: z },
+      ],
+      kontrola: Math.round(B.m2) === 92 && B.naj.n === 'Nesvady' && dole.map((o) => o.n).join() === 'Žiar nad Hronom,Čierna nad Tisou' && B.mesta.at(-1).m2 === B.min.m2,
+      text: `Priemerný byt alebo rodinný dom na Slovensku má asi ${Math.round(B.m2)} m² a ${cis(B.izby, 1)} obytnej miestnosti.\n\nMestá s najväčšími bytmi:\n${B.mesta.slice(0, 3).map((o, i) => `${i + 1}. ${o.n}: ${o.m2} m²`).join('\n')}\n\nNajmenšie sú v mestách ${dole.map((o) => o.n).join(' a ')}, v oboch ${B.min.m2} m². V Bratislave je to ${B.mesta.find((o) => o.n === 'Bratislava').m2} m².\n\nRozhoduje najmä to, či v meste prevažujú rodinné domy alebo paneláky.\n\nKoľko miesta by ti stačilo?\n\nZdroj: Štatistický úrad SR, sčítanie obyvateľov, domov a bytov 2021, vlastný výpočet`,
+      tagy: `${TAGY} #byvanie #byt #dom`,
+      popisy: [`Dve podlahy zo štvorcov: ${B.naj.n} ${B.naj.m2} m², ${B.min.n} ${B.min.m2} m².`, `Byt s tromi izbami pri pohľade zhora. Priemerný byt alebo dom má asi ${Math.round(B.m2)} m².`],
+    };
+  },
 };

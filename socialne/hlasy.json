@@ -406,5 +406,53 @@
     [0.3, "Kto kontroluje, ako štát míňa peniaze?", "Kto kontroluje, ako štát míňa peniaze?"],
     [3.6, "Najvyšší kontrolný úrad. Je nezávislý od vlády.", "Najvyšší kontrolný úrad. Je nezávislý od vlády."],
     [8.5, "Jeho predsedu volia poslanci na sedem rokov.", "Jeho predsedu volia poslanci na 7 rokov."]
+  ],
+  "reels/mzda-od-2009": [
+    [0.3, "V roku dvetisícdeväť bola priemerná hrubá mzda osemstotri eur.", "V roku 2009 bola priemerná hrubá mzda 803 eur."],
+    [6.2, "V roku dvetisícdvadsaťpäť už tisíc osemsto šesťdesiatštyri eur.", "V roku 2025 už 1864 eur."]
+  ],
+  "reels/kolko-izieb": [
+    [0.3, "Koľko izieb má priemerný slovenský byt?", "Koľko izieb má priemerný slovenský byt?"],
+    [6.7, "Asi tri. Rátame byty aj rodinné domy.", "Asi tri. Rátame byty aj rodinné domy."]
+  ],
+  "reels/kolko-je-luciek": [
+    [0.3, "Koľko slovenských obcí sa volá Lúčka?", "Koľko slovenských obcí sa volá Lúčka?"],
+    [6.7, "Až štyri. Rovnako často nájdeš na mape aj Porúbku.", "Až 4. Rovnako často nájdeš na mape aj Porúbku."]
+  ],
+  "reels/kde-je-skolka": [
+    [0.3, "V koľkých slovenských obciach je škôlka?", "V koľkých slovenských obciach je škôlka?"],
+    [6.7, "Vo viac než polovici. Z ostatných deti dochádzajú do susedných obcí.", "Vo viac než polovici. Z ostatných deti dochádzajú do susedných obcí."]
+  ],
+  "reels-doplatky/odborne-ambulancie": [
+    [0.3, "Ktorých odborných ambulancií je na Slovensku najviac?", "Ktorých odborných ambulancií je na Slovensku najviac?"],
+    [4.6, "Gynekologických je vyše tisíc. Potom nasledujú interné a očné.", "Gynekologických je vyše tisíc. Potom nasledujú interné a očné."]
+  ],
+  "reels-doplatky/dohoda-s-lekarom": [
+    [0.3, "Ako dlho najmenej platí dohoda s obvodným lekárom?", "Ako dlho najmenej platí dohoda s obvodným lekárom?"],
+    [6.7, "Šesť mesiacov. Potom si môžeš vybrať iného.", "6 mesiacov. Potom si môžeš vybrať iného."]
+  ],
+  "reels-doplatky/urologicka-od-kolkych": [
+    [0.3, "Od koľkých rokov má muž nárok na prehliadku u urológa?", "Od koľkých rokov má muž nárok na prehliadku u urológa?"],
+    [6.7, "Od päťdesiatich, raz za tri roky.", "Od 50 raz za 3 roky."]
+  ],
+  "reels-doplatky/grapefruit": [
+    [0.3, "Pred ktorým džúsom varujú letáky niektorých liekov?", "Pred ktorým džúsom varujú letáky niektorých liekov?"],
+    [6.7, "Pred grapefruitovým. Pozri si leták svojho lieku.", "Pred grapefruitovým. Pozri si leták svojho lieku."]
+  ],
+  "reels-fakticka/ako-najst-hlasovanie": [
+    [0.3, "Zaujíma vás, ako poslanci hlasovali o rozpočte? Na webe stačí napísať jedno slovo.", "Zaujíma vás, ako poslanci hlasovali o rozpočte? Na webe stačí napísať jedno slovo."],
+    [6.8, "Uvidíte aj to, ako hlasoval každý poslanec.", "Uvidíte aj to, ako hlasoval každý poslanec."]
+  ],
+  "reels-fakticka/najcastejsie-meneny-zakon": [
+    [0.3, "Ktorý zákon chceli poslanci a vláda meniť najčastejšie?", "Ktorý zákon chceli poslanci a vláda meniť najčastejšie?"],
+    [6.7, "Zákon o dani z príjmov. Týkalo sa ho štyridsať návrhov.", "Zákon o dani z príjmov. Týkalo sa ho 40 návrhov."]
+  ],
+  "reels-fakticka/prepisy-ako-knihy": [
+    [0.3, "Koľko kníh by vyšlo z prepisov parlamentu?", "Koľko kníh by vyšlo z prepisov parlamentu?"],
+    [4.2, "Stosedemdesiatdeväť. Od októbra dvetisícdvadsaťtri tam zaznelo vyše štrnásť miliónov slov.", "179. Od októbra 2023 tam zaznelo vyše 14 miliónov slov."]
+  ],
+  "reels-fakticka/ziadost-o-schodzu": [
+    [0.3, "Koľko poslancov si môže vyžiadať schôdzu?", "Koľko poslancov si môže vyžiadať schôdzu?"],
+    [6.7, "Aspoň tridsať. Predseda ju potom zvolá do siedmich dní.", "Aspoň 30. Predseda ju potom zvolá do 7 dní."]
   ]
 }
