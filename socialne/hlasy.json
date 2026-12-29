@@ -138,5 +138,61 @@
   "reels-fakticka/remiza-v-parlamente": [
     [0.3, "Hlasovanie sa skončí sedemdesiatpäť na sedemdesiatpäť. Prejde návrh?", "Hlasovanie sa skončí 75 na 75. Prejde návrh?"],
     [8.4, "Neprejde. Treba sedemdesiatšesť hlasov.", "Neprejde. Treba 76 hlasov."]
+  ],
+  "reels/druhe-mesto-vysokoskolakov": [
+    [0.3, "Najviac vysokoškolákov má Bratislava. Ktoré krajské mesto je druhé?", "Najviac vysokoškolákov má Bratislava. Ktoré krajské mesto je druhé?"],
+    [6.7, "Nitra. Tesne za ňou je Banská Bystrica.", "Nitra. Tesne za ňou je Banská Bystrica."]
+  ],
+  "reels/kolko-bytov-pribudlo": [
+    [0.3, "Koľko bytov a domov u nás ročne pribudne?", "Koľko bytov a domov u nás ročne pribudne?"],
+    [3.4, "Najviac ich bolo v roku dvetisícdvadsať, vyše dvadsaťjedentisíc.", "Najviac ich bolo v roku 2020, vyše 21 tisíc."],
+    [8.5, "Odvtedy počet klesol o viac než tretinu.", "Odvtedy počet klesol o viac než tretinu."]
+  ],
+  "reels/obce-na-ovce": [
+    [0.3, "Koľko slovenských obcí má názov na ovce?", "Koľko slovenských obcí má názov na ovce?"],
+    [3.2, "Tristoštyridsaťšesť. Každá ovca je jedna obec.", "346. Každá ovca je jedna obec."],
+    [8.5, "Najväčšie z nich sú Michalovce.", "Najväčšie z nich sú Michalovce."]
+  ],
+  "reels/najhustejsie-mesto": [
+    [0.3, "Ktoré slovenské mesto je najhustejšie zaľudnené?", "Ktoré slovenské mesto je najhustejšie zaľudnené?"],
+    [6.7, "Svit pod Tatrami. Bratislava je až druhá.", "Svit pod Tatrami. Bratislava je až druhá."]
+  ],
+  "reels-doplatky/mamografia-od-kolkych": [
+    [0.3, "Od koľkých rokov má žena nárok na preventívnu mamografiu?", "Od koľkých rokov má žena nárok na preventívnu mamografiu?"],
+    [6.7, "Od štyridsiatich piatich, raz za dva roky.", "Od 45, raz za 2 roky."]
+  ],
+  "reels-doplatky/co-este-hradi-poistovna": [
+    [0.3, "Čo všetko hradí poisťovňa okrem liekov?", "Čo všetko hradí poisťovňa okrem liekov?"],
+    [3.2, "Aj vyše štyritisíc zdravotníckych pomôcok, od obväzu až po vozík.", "Aj vyše 4000 zdravotníckych pomôcok, od obväzu až po vozík."],
+    [8.5, "Predpisuje ich lekár na poukaz.", "Predpisuje ich lekár na poukaz."]
+  ],
+  "reels-doplatky/sobota-poobede": [
+    [0.3, "Koľko lekární je v sobotu otvorených aj po tretej?", "Koľko lekární je v sobotu otvorených aj po 3?"],
+    [3.6, "Tristoštyridsaťdva. Je to asi každá šiesta.", "342. Je to asi každá šiesta."],
+    [8.5, "Hodiny si preto radšej over vopred.", "Hodiny si preto radšej over vopred."]
+  ],
+  "reels-doplatky/ked-stiahnu-liek": [
+    [0.3, "Koľkokrát vlani sťahovali lieky z lekární?", "Koľkokrát vlani sťahovali lieky z lekární?"],
+    [3.3, "Štrnásťkrát. Zvyčajne išlo len o vybrané šarže.", "14-krát. Zvyčajne išlo len o vybrané šarže."],
+    [8.5, "Číslo šarže nájdeš na krabičke.", "Číslo šarže nájdeš na krabičke."]
+  ],
+  "reels-fakticka/rekordny-den": [
+    [0.3, "Koľkokrát môže parlament hlasovať za jeden deň?", "Koľkokrát môže parlament hlasovať za jeden deň?"],
+    [3.6, "Rekord je štyristodeväť hlasovaní. Bežne ich býva dvadsať.", "Rekord je 409 hlasovaní. Bežne ich býva 20."],
+    [8.5, "Trvalo to až do pol deviatej večer.", "Trvalo to až do pol 9 večer."]
+  ],
+  "reels-fakticka/kolko-musi-byt-v-sale": [
+    [0.3, "Koľko poslancov musí byť v sále, aby mohli hlasovať?", "Koľko poslancov musí byť v sále, aby mohli hlasovať?"],
+    [6.7, "Aspoň sedemdesiatšesť. Je to viac než polovica.", "Aspoň 76. Je to viac než polovica."]
+  ],
+  "reels-fakticka/zmeny-v-zakone": [
+    [0.3, "Koľkokrát sa hlasovalo o zmene v zákone?", "Koľkokrát sa hlasovalo o zmene v zákone?"],
+    [3.2, "Od októbra dvetisícdvadsaťtri tisícdvestopäťdesiatkrát.", "Od októbra 2023 1250-krát."],
+    [8.5, "Prešlo asi štyridsaťjeden zo sto.", "Prešlo asi 41 zo 100."]
+  ],
+  "reels-fakticka/ked-prezident-vrati-zakon": [
+    [0.3, "Čo sa stane, keď prezident zákon vráti?", "Čo sa stane, keď prezident zákon vráti?"],
+    [3.2, "Poslanci hlasujú znova. Potrebujú aspoň sedemdesiatšesť hlasov.", "Poslanci hlasujú znova. Potrebujú aspoň 76 hlasov."],
+    [8.5, "Z trinástich zákonov ich takto prešlo dvanásť.", "Z 13 zákonov ich takto prešlo 12."]
   ]
 }

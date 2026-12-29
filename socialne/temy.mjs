@@ -11,6 +11,7 @@ const TAGY = '#slovensko #mestovcislach';
 
 const SERIA = '<div style="left:72px;top:352px;font-size:34px;font-weight:700;padding:10px 24px;border-radius:99px;background:#ffc04d;color:#0b1424">Číslo pre samosprávu</div>';
 const STRED = (h) => `<div style="position:static;text-align:center;line-height:1.12">${h}</div>`;
+const pasmo = (n) => (/ (až|a) /.test(n) ? n.replace(/ (až|a) /, ' $1<br>') : `${n}<br>&nbsp;`);
 const PONUKA = { typ: 'g', obr: obr('p-obce-1'), hore: 280, nadpis: 'Chcete takýto obrázok<br>o svojej obci?', html: `<div class="tmd" style="height:560px;background:linear-gradient(#03050900,#030509e8 35%)"></div>${veta('Pripravíme vám grafiku s vašimi číslami a\u00a0porovnaním s\u00a0okolím. Na web, sociálne siete aj do novín.', 985)}<div style="left:72px;top:1175px;font-size:42px;font-weight:700;color:#ffc04d">Napíšte nám správu alebo e-mail</div>`, zdroj: 'info@mestovcislach.sk' };
 // Séria „Pýtate sa, čísla odpovedajú“: otázka z diskusií bez mena a bez názvu skupiny; prvá snímka otázka, druhá odpoveď, tretia výzva. Scény tabula.py.
 const OTAZKY = SERIA.replace('Číslo pre samosprávu', 'Pýtate sa, čísla odpovedajú');
@@ -295,6 +296,105 @@ export const TEMY = {
       text: `Kde na Slovensku najviac prší a sneží?\n\nMestá s najvyšším úhrnom zrážok za rok:\n${D.dazdMesta.slice(0, 4).map(([n, v]) => `• ${n}: ${cis(v)} mm`).join('\n')}\n\nNajmenej z miest má ${m[0]}, ${cis(m[1])} mm. Priemer Slovenska je ${cis(D.zrazkySR)} mm.\n\nDní so snežením je najviac v meste ${D.snehMesta[0][0]}, v priemere ${D.snehMesta[0][1]} za rok. Prší u vás viac alebo menej?\n\nZdroj: Open-Meteo, model ERA5 (Copernicus), priemer rokov ${D.klimaObdobie}. Ide o výpočet z modelu pre štvorce asi 25 km, nie o meranie v obci.`,
       tagy: `${TAGY} #pocasie #dazd #orava`,
       popisy: [`Ľudia s dáždnikmi v dedine pod horami. Priemer Slovenska je ${cis(D.zrazkySR)} mm zrážok za rok.`, `Mapa zrážok: ${a[0]} a ${a2[0]} ${cis(a[1])} mm, ${m[0]} ${cis(m[1])} mm.`],
+    };
+  },
+  // Január 11. až 17., scény januar-3.py
+  'najhustejsie-mesta': (D) => {
+    const H = D.hustota, t = H.slice(0, 7), zad = H.at(-1), c = body('j3-hus-1'), b = body('j3-hus-2'), h = 345, z = `Zdroj: ŠÚ SR, ${D.rokObyv}, vlastný výpočet`, m = (n) => H.find((o) => o.n === n);
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j3-hus-1'), hore: h, nadpis: 'Najhustejšie zaľudnené<br>mesto nie je Bratislava', velkost: 68, p: ['Bratislava', 'Prešov', 'Svit'].map((n, i) => [STRED(`${n}<br><b>${cis(m(n).v)}</b>`), c[`m${i}`][0], c[`m${i}`][1] - h + 40, 44, i === 2 ? '#ffc04d' : '#fff']), html: `<div class="tmd" style="height:480px"></div>${veta(`Je ním Svit pod Tatrami. Číslo je počet obyvateľov na km², jedna postava znamená desiatich.`, 1072)}`, zdroj: z },
+        { typ: 'g', obr: obr('j3-hus-2'), nadpis: 'Iné mesto má miesta<br>nadbytok', velkost: 72, p: [['Celé Slovensko', b.sr, D.hustotaSR, '#fff'], [zad.n, b.vt, zad.v, '#ffc04d']].map(([t, q, v, f]) => [STRED(`${t}<br><b>${cis(v)}</b>`), q[0], q[1] + 50, 44, f]), html: veta('Obyvatelia na km². Mesto Vysoké Tatry má v katastri celé doliny a štíty.', 1112), zdroj: z },
+      ],
+      kontrola: t[0].n === 'Svit' && t[1].n === 'Bratislava' && zad.n === 'Vysoké Tatry',
+      text: `Ktoré mesto na Slovensku je najhustejšie zaľudnené? Bratislava to nie je.\n\nObyvatelia na kilometer štvorcový:\n${zoznam(t, (o) => cis(o.v))}\n\nSvit má ${cis(m('Svit').obyv)} obyvateľov, ale len asi ${cis(m('Svit').ha / 100, 1)} km² územia. Bratislava má v hraniciach aj lesy, polia a Dunaj.\n\nNa opačnom konci je mesto Vysoké Tatry s ${cis(zad.v)} obyvateľmi na km². Priemer Slovenska je ${cis(D.hustotaSR)}.\n\nTipoval by si Svit?\n\nZdroj: Štatistický úrad SR, 31. 12. ${D.rokObyv}, výmera katastra, vlastný výpočet`,
+      tagy: `${TAGY} #svit #bratislava #mesto`,
+      popisy: [`Obyvatelia na km²: Svit ${cis(m('Svit').v)}, Bratislava ${cis(m('Bratislava').v)}, Prešov ${cis(m('Prešov').v)}.`, `Celé Slovensko má ${cis(D.hustotaSR)} obyvateľov na km², mesto Vysoké Tatry ${cis(zad.v)}.`],
+    };
+  },
+  'samosprava-eurofondy': (D) => {
+    const S = D.samosprava.eurofondy, a = body('j3-euf-1'), b = body('j3-euf-2'), z = 'Zdroj: ITMS, Kohesio, vlastný výpočet', [m, v] = [S.pasma[0], S.pasma.at(-1)];
+    return {
+      vykanie: true,
+      snimky: [
+        { typ: 'g', obr: obr('j3-euf-1'), dalej: 'Potiahnite →', nadpis: 'Koľko obcí získalo<br>projekt z eurofondov?', velkost: 72, html: SERIA.replace('top:352px', 'top:1110px'), p: [[m, 'mala', 'obcí do 500 ľudí'], [v, 'velka', 'obcí od 5 000 ľudí']].map(([r, k, n]) => [STRED(`<b style="font-size:92px;color:#ffc04d">${cis(r.p)} %</b><br>${n}`), a[k][0], a[k][1] + 38, 38, '#fff']), zdroj: z },
+        { typ: 'g', obr: obr('j3-euf-2'), dalej: 'Potiahnite →', nadpis: 'Čím väčšia obec,<br>tým častejšie uspela', velkost: 72, html: `<div class="tmd" style="height:470px"></div>${veta('Podiel obcí s vlastným projektom od roku 2014, podľa počtu obyvateľov.', 1115)}`, p: S.pasma.map((r, i) => [STRED(`<b style="font-size:46px;color:#ffc04d">${cis(r.p)} %</b><br>${pasmo(r.n)}`), b[`d${i}`][0], b[`d${i}`][1] + 40, 30, '#fff']), zdroj: z },
+        PONUKA,
+      ],
+      kontrola: S.pocet > 2880 && S.pasma.every((r, i, x) => !i || r.p > x[i - 1].p),
+      text: `Číslo pre samosprávu: ${cis(S.p)} %\n\nToľko obcí a miest získalo od roku 2014 aspoň jeden projekt z eurofondov, v ktorom je prijímateľom sama obec. Je ich ${cis(S.ma)} z ${cis(S.pocet)}.\n\nS veľkosťou obce podiel rastie:\n${S.pasma.map((r) => `• ${r.n} obyvateľov: ${cis(r.p)} %`).join('\n')}\n\nRátame obdobia 2014 – 2020 a 2021 – 2027. Projekty škôl, firiem či združení v obci v čísle nie sú.\n\nMá vaša obec za sebou eurofondový projekt?\n\nPracujete pre obec alebo mesto? Pripravíme vám grafiku s vašimi číslami a porovnaním s okolím. Napíšte nám správu.\n\nZdroj: ITMS a Kohesio (Európska komisia), počet obyvateľov Štatistický úrad SR, vlastný výpočet`,
+      tagy: `${TAGY} #samosprava #starosta #eurofondy`,
+      popisy: [`Vlastný projekt z eurofondov má ${cis(m.p)} % obcí do 500 ľudí a ${cis(v.p)} % obcí od 5 000 ľudí.`, `Podľa počtu obyvateľov: ${S.pasma.map((r) => `${r.n} ${cis(r.p)} %`).join(', ')}.`, 'Ponuka: pripravíme grafiku s číslami vašej obce.'],
+    };
+  },
+  'najkratsie-nazvy-obci': (D) => {
+    const z = 'Zdroj: ŠÚ SR, zoznam obcí', d = D.dlhe[0].n ?? D.dlhe[0];
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j3-naz-1'), nadpis: 'Ktorá obec má najdlhší<br>a ktorá najkratší názov?', velkost: 66, html: `<div class="tmd" style="height:430px"></div>${velke('27', `znakov má názov ${d} aj s medzerami`, { v: 160, y: 1050, f: '#ffc04d', tien: 110 })}`, zdroj: z },
+        { typ: 'g', obr: obr('j3-naz-2'), nadpis: `Tri písmená stačia<br>${D.kratkych} obciam`, velkost: 72, html: `<div class="tmd" style="height:430px"></div>${veta(`Na rozcestníku je ${D.kratke.length} názvov, lebo jeden z nich majú dve obce. Kratší názov než tri písmená nemá žiadna.`, 1070)}`, zdroj: z },
+      ],
+      kontrola: d === 'Jastrabie pri Michalovciach' && d.length === 27 && D.kratkych === 24 && D.kratke.length === 23,
+      text: `Ktorá obec má najdlhší názov a ktorá najkratší?\n\nNajdlhší: ${d}, 27 znakov aj s medzerami.\n\nNajkratší: tri písmená má hneď ${D.kratkych} obcí. Názvov je len ${D.kratke.length}, jeden majú dve obce:\n${D.kratke.join(', ')}\n\nV ktorej z nich si už bol?\n\nZdroj: Štatistický úrad SR, zoznam obcí, vlastný výpočet`,
+      tagy: `${TAGY} #obec #nazvyobci`,
+      popisy: [`Tabuľa s názvom ${d} a malá tabuľa s názvom Iňa. Najdlhší názov má 27 znakov.`, `Rozcestník s názvami: ${D.kratke.join(', ')}.`],
+    };
+  },
+  'samosprava-kanalizacia': (D) => {
+    const S = D.samosprava.kanal, b = body('j3-kan-2'), z = `Zdroj: ŠÚ SR, sčítanie ${S.rok}`;
+    return {
+      vykanie: true,
+      snimky: [
+        { typ: 'g', obr: obr('j3-kan-1'), dalej: 'Potiahnite →', nadpis: 'V koľkých obciach nemá<br>kanalizáciu ani jeden dom?', velkost: 66, html: SERIA.replace('top:352px', 'top:912px') + velke(cis(S.nula), `obcí z ${cis(S.pocet)}. Pri sčítaní v roku ${S.rok} tam nebol na sieť pripojený žiadny dom.`, { v: 160, y: 1050, f: '#ffc04d', tien: 60 }), zdroj: z },
+        { typ: 'g', obr: obr('j3-kan-2'), dalej: 'Potiahnite →', nadpis: 'Kde je vaša obec?', velkost: 80, html: '<div class="tmd" style="top:0;bottom:auto;height:420px;background:linear-gradient(#070b16 78%,#070b1600)"></div>' + veta('Domy s prípojkou v prostrednej obci, podľa počtu obyvateľov.', 1115), p: S.pasma.map((r, i) => [STRED(`<b style="font-size:46px;color:#8fe0ff">${cis(r.v, r.v && r.v < 1 ? 1 : 0)} %</b><br>${pasmo(r.n)}`), b[`d${i}`][0], b[`d${i}`][1] + 40, 30, '#fff']), zdroj: z },
+        PONUKA,
+      ],
+      kontrola: S.pocet === 2885 && S.nula === 1315 && S.pasma.every((r, i, x) => !i || r.v > x[i - 1].v),
+      text: `Číslo pre samosprávu: ${cis(S.nula)} obcí\n\nToľko obcí nemalo pri sčítaní v roku ${S.rok} ani jeden dom pripojený na kanalizačnú sieť. Je to ${cis((100 * S.nula) / S.pocet)} % z ${cis(S.pocet)} obcí a miest.\n\nPodiel domov s prípojkou v prostrednej obci:\n${S.pasma.map((r) => `• ${r.n} obyvateľov: ${cis(r.v, r.v ? 1 : 0)} %`).join('\n')}\n\nDomy so žumpou alebo vlastnou čističkou do čísla nepatria. Odvtedy mohla sieť v niektorých obciach pribudnúť.\n\nAko je na tom vaša obec?\n\nPracujete pre obec alebo mesto? Pripravíme vám grafiku s vašimi číslami a porovnaním s okolím. Napíšte nám správu.\n\nZdroj: Štatistický úrad SR, sčítanie obyvateľov, domov a bytov ${S.rok}, vlastný výpočet`,
+      tagy: `${TAGY} #samosprava #starosta #kanalizacia`,
+      popisy: [`Rez ulicou s kanalizáciou. Bez jediného pripojeného domu bolo ${cis(S.nula)} obcí.`, `Podiel domov s prípojkou podľa počtu obyvateľov: ${S.pasma.map((r) => `${r.n} ${cis(r.v, 1)} %`).join(', ')}.`, 'Ponuka: pripravíme grafiku s číslami vašej obce.'],
+    };
+  },
+  'mesta-bez-kina': (D) => {
+    const K = D.kina, b = body('j3-kin-2'), z = `Zdroj: ŠÚ SR, ${K.rok}`, x = (n) => K.top.find((o) => o.n === n);
+    const m = popisy([['Bratislava', 90, -190], ['Banská Bystrica', -90, -230], ['Košice', 40, 190], ['Prešov', 60, -220]].map(([n, dx, dy]) => [`${n} <b>${x(n).v}</b>`, b[n], dx, dy, 34, '#ffd27a']));
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j3-kin-1'), nadpis: 'Koľko miest nemá kino?', velkost: 80, html: velke(cis(K.bez), `zo ${cis(K.miest)} miest. Kino má pritom aj ${K.dediny.length} obcí, ktoré mestom nie sú.`, { v: 170, y: 1060, f: '#ffc04d', tien: 100 }), zdroj: z },
+        { typ: 'g', obr: obr('j3-kin-2'), nadpis: `${cis(K.spolu)} kín v ${cis(K.obci)} mestách<br>a obciach`, velkost: 72, p: m.p, html: m.html + veta('Svetielko je mesto alebo obec s kinom, červené sú obce bez štatútu mesta.', 1090), zdroj: z },
+      ],
+      kontrola: K.spolu === 131 && K.obci === 92 && K.bez === 61 && K.miest === 141 && K.dediny.length === 12,
+      text: `Koľko miest na Slovensku nemá kino?\n\n${K.bez} zo ${K.miest}. V roku ${K.rok} fungovalo na Slovensku ${K.spolu} kín v ${K.obci} mestách a obciach.\n\nNajviac ich má Bratislava (${x('Bratislava').v}), po ${x('Košice').v} majú Banská Bystrica, Košice a Prešov.\n\nKino však majú aj obce, ktoré mestom nie sú:\n${K.dediny.join(', ')}\n\nKde si bol v kine naposledy?\n\nZdroj: Štatistický úrad SR, ${K.rok}`,
+      tagy: `${TAGY} #kino #film #kultura`,
+      popisy: [`Kinosála s divákmi. Kino nemá ${K.bez} zo ${K.miest} miest.`, `Mapa miest a obcí s kinom. Bratislava ${x('Bratislava').v}, Banská Bystrica, Košice a Prešov po ${x('Košice').v}.`],
+    };
+  },
+  // Normy kvality služieb ŽSR 2026: absolútne plnenie grafikonu osobnej dopravy 90,03 % (2025) a 87,27 % (2024). Správa hranicu meškania v minútach neuvádza.
+  'otazka-vlaky-nacas': () => {
+    const z = 'Zdroj: ŽSR, Normy kvality služieb 2026';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('o-vlaky-1'), nadpis: 'Chodia vlaky na Slovensku<br>načas?', velkost: 70, html: OTAZKY, zdroj: z },
+        { typ: 'g', obr: obr('o-vlaky-2'), nadpis: 'Väčšinou áno, no asi<br>každý desiaty nie', velkost: 72, html: OTAZKY + `<div class="tmd" style="height:300px;background:linear-gradient(#03050900,#030509e8 40%)"></div>` + `<div style="left:72px;top:1130px;width:936px;font-size:35px;line-height:1.28;font-weight:700">Osobné vlaky v roku 2025: grafikon dodržaný na 90,03\u00a0%. O rok skôr to bolo 87,27\u00a0%.</div>`, zdroj: z },
+        VYZVA,
+      ],
+      kontrola: true,
+      text: `Pýtate sa, čísla odpovedajú: chodia vlaky na Slovensku načas?\n\nGrafikon osobnej dopravy sa v roku 2025 plnil na 90,03 %, teda asi 90 vlakov zo 100 išlo podľa plánu.\n\n• 2024: 87,27 %\n• 2025: 90,03 %\n\nČíslo zahŕňa meškania zo všetkých príčin. Ak sa rátajú len tie, za ktoré zodpovedajú samotné Železnice SR, plnenie bolo 96,71 %.\n\nSpráva neuvádza, od koľkých minút sa vlak považuje za meškajúci.\n\nAká je tvoja skúsenosť? A čo by si chcel vedieť o svojom meste? Napíš do komentára.\n\nZdroj: Železnice Slovenskej republiky, Normy kvality služieb 2026`,
+      tagy: `${TAGY} #vlaky #zeleznice #cestovanie`,
+      popisy: ['Školská tabuľa s nakresleným vlakom a otázkou, či chodia vlaky načas.', 'Zo 100 vláčikov na tabuli je 90 bielych a 10 červených. Grafikon osobnej dopravy sa v roku 2025 plnil na 90,03 %.', 'Výzva: napíš do komentára, čo by si chcel vedieť o svojom meste.'],
+    };
+  },
+  'vysokoskolaci-krajske-mesta': (D) => {
+    const V = D.vysoke, a = V[0], zad = V.at(-1), b = body('j3-vys-1'), c = body("j3-vys-2"), h = 295, z = 'Zdroj: ŠÚ SR, sčítanie 2021', p = (o) => `${cis(o.v, 1)} %`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('j3-vys-1'), hore: h, nadpis: 'Kde žije najviac<br>vysokoškolákov?', velkost: 76, p: V.map((o, i) => [STRED(`${o.n}<br><b>${p(o)}</b>`), b[`h${i}`][0], b[`h${i}`][1] - h - [96, 96, 96, 92, 0, 92, 0, 0][i], 27, i ? '#fff' : '#ffc04d', 1]), html: veta('Podiel obyvateľov s vysokou školou v krajských mestách.', 1110), zdroj: z },
+        { typ: 'g', obr: obr('j3-vys-2'), nadpis: 'Zo 100 obyvateľov<br>má vysokú školu', velkost: 76, p: [a, zad].map((o, i) => [STRED(`${o.n}<br><b>${cis(o.v)}</b>`), c[o.n][0], c[o.n][1] + 44, 50, i ? '#8fe0ff' : '#ffc04d']), html: veta('Medzi prvým a posledným krajským mestom je rozdiel dvanástich ľudí zo sto.', 1125), zdroj: z },
+      ],
+      kontrola: V.length === 8 && a.n === 'Bratislava' && zad.n === 'Trnava' && Math.round(a.v) === 37 && Math.round(a.v - zad.v) === 12,
+      text: `V ktorom krajskom meste žije najviac vysokoškolákov?\n\nPodiel obyvateľov s vysokoškolským vzdelaním:\n${zoznam(V, p)}\n\nRátajú sa ľudia s trvalým pobytom, nie študenti na internátoch.\n\nPrekvapilo ťa poradie?\n\nZdroj: Štatistický úrad SR, sčítanie obyvateľov 2021`,
+      tagy: `${TAGY} #vzdelanie #vysokaskola`,
+      popisy: [`Stohy kníh pre krajské mestá: ${V.map((o) => `${o.n} ${p(o)}`).join(', ')}.`, `Zo 100 obyvateľov má vysokú školu v Bratislave ${cis(a.v)}, v Trnave ${cis(zad.v)}.`],
     };
   },
 };
