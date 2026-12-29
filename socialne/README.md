@@ -102,3 +102,9 @@ sledovateľov a ich vývoj. Obrázky príspevkov, ktoré pridal človek ručne, 
 Vetva je verejná, preto tam patria len verejné počty, nikdy nie mená ľudí ani texty komentárov. Komentáre pod našimi príspevkami, dosah, zobrazenia, uloženia
 a čas sledovania sú len pre majiteľa účtu, preto sú na vetve len zašifrované v `neverejne.cms` (`scripts/socialne_neverejne.py`). Verejná
 polovica kľúča je `socialne/siete-data.pem`, súkromnú má len Riadiace centrum mimo repozitára. Hodnoty sa nesmú vypisovať do logu.
+
+## Sledované profily (námety)
+
+`socialne/sledovane.json` je zoznam cudzích verejných profilov, z ktorých čerpáme námety: `instagram` (mená účtov), `youtube` (ID kanálov) a `weby` (adresy RSS). `scripts/socialne_sledovane.py` ich raz za deň prečíta v rámci workflowu „Sociálne siete – čísla“, po zmene zoznamu pri najbližšom behu. Instagram ide cez Business Discovery s naším kľúčom, preto len firemné a tvorcovské účty; Facebook sa nečíta.
+
+Texty sú cudzie, preto idú na verejnú vetvu len zašifrované (`sledovane.cms`). Slúžia ako námet: text ani obrázok sa nepreberá a každé číslo sa overí v pôvodnom zdroji.

@@ -1,7 +1,7 @@
 name: Sociálne siete – čísla
 
 # Každú hodinu prečíta naše príspevky a počty (lajky, komentáre, zdieľania, prehratia videí, ankety, sledovatelia) pre Riadiace centrum.
-# Výsledok je siete.json a obrázky ručne pridaných príspevkov (obr/) a zašifrované neverejné čísla (neverejne.cms) na vetve siete-data (jeden commit, prepisuje sa). Nič nezverejňuje.
+# Výsledok je siete.json a obrázky ručne pridaných príspevkov (obr/) a zašifrované neverejné čísla (neverejne.cms) a príspevky sledovaných profilov (sledovane.cms) na vetve siete-data (jeden commit, prepisuje sa). Nič nezverejňuje.
 on:
   schedule:
     - cron: "25 * * * *"
@@ -35,6 +35,10 @@ jobs:
           if git ls-remote --exit-code --heads origin siete-data > /dev/null; then
             git fetch -q --depth 1 origin siete-data
             git show FETCH_HEAD:siete.json > "$RUNNER_TEMP/predosle.json"
+            mkdir "$RUNNER_TEMP/stare"
+            for f in sledovane.cms sledovane-stav.json; do
+              git show "FETCH_HEAD:$f" > "$RUNNER_TEMP/stare/$f" 2> /dev/null || rm -f "$RUNNER_TEMP/stare/$f"
+            done
           else
             [ $? -eq 2 ]
           fi
@@ -46,6 +50,13 @@ jobs:
         run: |
           mkdir "$RUNNER_TEMP/von"
           python scripts/socialne_statistiky.py "$RUNNER_TEMP/predosle.json" "$RUNNER_TEMP/von/siete.json"
+      - name: Sledované profily
+        # Raz za deň námety z cudzích verejných profilov (socialne/sledovane.json). Chyba tu nesmie zastaviť naše čísla.
+        continue-on-error: true
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          FB_STRANKA_ID: ${{ secrets.FB_STRANKA_ID }}
+        run: python scripts/socialne_sledovane.py "$RUNNER_TEMP/stare" "$RUNNER_TEMP/von"
       - name: Uložiť na vetvu siete-data
         env:
           GH_TOKEN: ${{ github.token }}
