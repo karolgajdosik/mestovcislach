@@ -324,4 +324,105 @@ export const REELS = {
     text: 'Hlasovanie v parlamente sa skončí 75 : 75. Prejde návrh?\n\nNeprejde. Na schválenie treba nadpolovičnú väčšinu prítomných poslancov. Keď je ich v sále 150, treba 76 hlasov. Predseda nerozhoduje, má jeden hlas ako ostatní.\n\nStalo sa to 10. novembra 2026: 75 poslancov bolo za a 75 proti.\n\nVedeli ste to?\n\nZdroj: Ústava SR, čl. 84, nrsr.sk',
     tagy: '#slovensko #parlament #narodnarada #hlasovanie',
   }),
+  // 12. až 17. januára 2027 (scény grafika/sceny/januar-3*.py)
+  'mesto/druhe-mesto-vysokoskolakov': (D) => {
+    const V = D.vysoke, p = (i) => `${cis(V[i].v, 1)} %`;
+    return {
+      kontrola: V.slice(0, 3).map((o) => o.n).join() === 'Bratislava,Nitra,Banská Bystrica',
+      obraz: { typ: 'kviz3d', scena: ['j3-vys-1-0', 'j3-vys-1'], posun: -200, nadpis: 'Najviac vysokoškolákov má Bratislava. Kto je druhý?', velkostNadpisu: 76, moznosti: ['Košice', 'Nitra', 'Banská Bystrica'], spravna: 1, vysvetlenie: `Nitra ${p(1)}, Banská Bystrica ${p(2)}, Bratislava ${p(0)}.`, zdroj: 'Zdroj: ŠÚ SR, sčítanie 2021' },
+      text: `Najväčší podiel vysokoškolákov má z krajských miest Bratislava. Ktoré je druhé?\n\nNitra. Vysokú školu tam má ${p(1)} obyvateľov, tesne za ňou je Banská Bystrica s ${p(2)}. Bratislava má ${p(0)}.\n\nTipol si správne?\n\nZdroj: Štatistický úrad SR, sčítanie obyvateľov 2021, podiel zo všetkých obyvateľov`,
+      tagy: '#slovensko #mestovcislach #kviz #nitra #vzdelanie',
+    };
+  },
+  'mesto/kolko-bytov-pribudlo': (D) => {
+    const B = D.byty, x = (r) => B.find((o) => o.r === r), max = B.reduce((a, b) => (b.spolu > a.spolu ? b : a)), b = body('j3-byt-1'), n = x(2025);
+    return {
+      kontrola: max.r === 2020 && B.at(-1).r === 2025 && B.filter((o) => o.r > 2004).every((o) => o.spolu >= n.spolu),
+      obraz: { typ: 'scena', scena: ['j3-byt-1-0', 'j3-byt-1'], nadpis: 'Koľko bytov a domov u nás ročne pribudne?', velkostNadpisu: 80, vy: 1385, veta: 'Vyššia budova znamená viac nových bytov.', body: [[2020, -105], [2025, -80]].map(([r, dy]) => [`${r}<br><b>${cis(x(r).spolu)}</b>`, b[`r${r}`][0], b[`r${r}`][1] + dy, r === 2025 ? '#ffc04d' : '#ffffff']), zaver: 'V roku 2025 ich pribudlo najmenej od roku 2004.', zdroj: 'Zdroj: ŠÚ SR, dokončené byty' },
+      text: `Koľko nových bytov a domov na Slovensku ročne pribudne?\n\n• 2002: ${cis(x(2002).spolu)}\n• 2020: ${cis(max.spolu)}, najviac od roku 2002\n• 2024: ${cis(x(2024).spolu)}\n• 2025: ${cis(n.spolu)}, najmenej od roku 2004\n\nZ tých v roku 2025 bolo ${cis(n.domy)} v rodinných domoch.\n\nStavia sa u vás?\n\nZdroj: Štatistický úrad SR, dokončené byty vrátane rodinných domov`,
+      tagy: '#slovensko #mestovcislach #byvanie #byty #stavba',
+    };
+  },
+  'mesto/obce-na-ovce': (D) => {
+    const O = D.ovce;
+    return {
+      kontrola: O.pocet === 346, // toľko oviec je v scéne
+      obraz: { typ: 'scena', scena: ['j3-ovc-1-0', 'j3-ovc-1'], nadpis: 'Koľko obcí má názov, ktorý sa končí na -ovce?', velkostNadpisu: 80, cislo: O.pocet, vx: 420, vy: 682, veta: 'Každá ovca<br>je jedna obec.', zaver: 'Najväčšie z nich sú Michalovce.', zdroj: 'Zdroj: ŠÚ SR, zoznam obcí' },
+      text: `Koľko slovenských obcí má názov, ktorý sa končí na „-ovce“?\n\nPresne ${O.pocet}, teda asi každá ôsma. Najviac ich je na východe:\n${O.kraje.slice(0, 3).map((k) => `• ${k.n ?? k[0]}: ${k.p ?? k.v ?? k[1]}`).join('\n')}\n\nNajväčšie z nich sú Michalovce.\n\nJe medzi nimi aj tvoja obec?\n\nZdroj: Štatistický úrad SR, zoznam obcí, vlastný výpočet`,
+      tagy: '#slovensko #mestovcislach #obec #nazvyobci',
+    };
+  },
+  'mesto/najhustejsie-mesto': (D) => {
+    const m = (n) => D.hustota.find((o) => o.n === n), c = (n) => cis(m(n).v);
+    return {
+      kontrola: D.hustota[0].n === 'Svit' && D.hustota[1].n === 'Bratislava' && D.hustota[2].n === 'Prešov',
+      obraz: { typ: 'kviz3d', scena: ['j3-hus-1-0', 'j3-hus-1'], posun: -110, nadpis: 'Ktoré mesto je najhustejšie zaľudnené?', velkostNadpisu: 84, moznosti: ['Bratislava', 'Prešov', 'Svit'], spravna: 2, vysvetlenie: `Na km² tam žije ${c('Svit')} ľudí. V Bratislave ${c('Bratislava')}, v Prešove ${c('Prešov')}.`, zdroj: `Zdroj: ŠÚ SR, ${D.rokObyv}` },
+      text: `Ktoré mesto na Slovensku je najhustejšie zaľudnené?\n\nSvit pod Tatrami. Na kilometri štvorcovom tam žije ${c('Svit')} ľudí, v Bratislave ${c('Bratislava')} a v Prešove ${c('Prešov')}.\n\nSvit má len asi ${cis(m('Svit').ha / 100, 1)} km² územia, kým Bratislava má v hraniciach aj lesy, polia a Dunaj.\n\nTipol si správne?\n\nZdroj: Štatistický úrad SR, 31. 12. ${D.rokObyv}, výmera katastra, vlastný výpočet`,
+      tagy: '#slovensko #mestovcislach #kviz #svit #mesto',
+    };
+  },
+  'doplatky/mamografia-od-kolkych': () => ({
+    obraz: { typ: 'kviz3d', scena: ['j3-mam-1-0', 'j3-mam-1'], posun: -190, nadpis: 'Od koľkých rokov má žena nárok na preventívnu mamografiu?', velkostNadpisu: 72, moznosti: ['Od 35 rokov', 'Od 45 rokov', 'Od 55 rokov'], spravna: 1, vysvetlenie: 'Raz za dva roky až do 74 rokov. Pozvánku posiela poisťovňa.', zdroj: 'Zdroj: zdravotné poisťovne, od 1. 7. 2026' },
+    text: 'Od koľkých rokov má žena nárok na preventívnu mamografiu?\n\nOd 45 do 74 rokov, raz za dva roky. Pozývací list posiela zdravotná poisťovňa. Ak neprišiel, opýtaj sa svojej poisťovne alebo gynekológa.\n\nPri hrčke alebo inej zmene na prsníku nečakaj na pozvánku a choď k lekárovi hneď.\n\nPošli to žene, na ktorej ti záleží.\n\nZdroj: zdravotné poisťovne, podmienky skríningu prsníka od 1. 7. 2026',
+    tagy: '#slovensko #doplatkyliekov #zdravie #kviz #mamografia',
+  }),
+  'doplatky/co-este-hradi-poistovna': (D) => {
+    const P = D.pomocky;
+    return {
+      kontrola: P.spolu === 4316,
+      obraz: { typ: 'scena', scena: ['j3-pom-1-0', 'j3-pom-1'], nadpis: 'Čo všetko hradí poisťovňa okrem liekov?', velkostNadpisu: 80, cislo: P.spolu, vy: 1385, veta: 'zdravotníckych pomôcok bolo v zozname', zaver: 'Predpisuje ich lekár na poukaz.', zdroj: 'Zdroj: MZ SR, zoznam od 1. 10. 2026' },
+      text: `Poisťovňa nehradí len lieky. V zozname platnom od 1. októbra 2026 bolo aj ${cis(P.spolu)} zdravotníckych pomôcok: obväzy, okuliare, ortézy, barly, načúvacie prístroje či vozíky.\n\nPredpisuje ich lekár na poukaz. Pri každej je určené, koľko zaplatí poisťovňa a ako často na ňu máš nárok.\n\nVedel si to?\n\nZdroj: Ministerstvo zdravotníctva SR, zoznam kategorizovaných zdravotníckych pomôcok od 1. 10. 2026`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #pomocky #poistovna',
+    };
+  },
+  'doplatky/sobota-poobede': (D) => {
+    const H = D.hodiny;
+    return {
+      kontrola: Math.round(H.spolu / H.sobota15) === 6, // v scéne svieti jedna zo šiestich
+      obraz: { typ: 'scena', scena: ['j3-sob-2-0', 'j3-sob-2'], nadpis: 'Koľko lekární je v sobotu otvorených aj po tretej?', velkostNadpisu: 76, cislo: H.sobota15, vy: 1385, veta: `lekární z ${cis(H.spolu)}, asi každá šiesta`, zaver: 'Pohotovosť zverejňuje na webe tvoj kraj.', zdroj: `Zdroj: e-VÚC, ${D.lekarneDen}` },
+      text: `Je sobota popoludní a potrebuješ lekáreň? Po 15.00 je otvorených ${cis(H.sobota15)} z ${cis(H.spolu)} verejných lekární, ktoré majú v registri uvedené hodiny. To je asi každá šiesta.\n\nPreto sa oplatí hodiny vopred overiť. Rozpis pohotovostných služieb zverejňuje kraj.\n\nVieš o takej vo svojom okolí?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.lekarneDen}, bežné otváracie hodiny bez pobočiek, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #lekaren #sobota',
+    };
+  },
+  'doplatky/ked-stiahnu-liek': (D) => {
+    const S = D.stiahnute;
+    return {
+      kontrola: S.pocet === 14 && S.sarze === 13,
+      obraz: { typ: 'scena', scena: ['j3-sti-1-0', 'j3-sti-1'], nadpis: 'Koľkokrát vlani sťahovali lieky z lekární?', velkostNadpisu: 80, cislo: S.pocet, posun: 70, vy: 1385, veta: `oznámení, v ${S.sarze} išlo len o vybrané šarže`, zaver: 'Číslo šarže nájdeš na krabičke.', zdroj: 'Zdroj: ŠÚKL, oznámenia 2026' },
+      text: `V roku 2026 zverejnil Štátny ústav pre kontrolu liečiv ${S.pocet} oznámení o stiahnutí lieku z lekární. V ${S.sarze} z nich išlo len o vybrané šarže, teda o konkrétne výrobné dávky.\n\nMáš doma liek z oznámenia? Porovnaj šaržu na krabičke a opýtaj sa lekárnika. Liek neprestaň užívať sám.\n\nPozrel si si niekedy šaržu na krabičke?\n\nZdroj: Štátny ústav pre kontrolu liečiv, oznámenia o stiahnutí liekov z trhu, 2026`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #lekaren #lieky',
+    };
+  },
+  'fakticka/rekordny-den': (D) => {
+    const R = D.rekord, b = body('j3-rus-1');
+    return {
+      kontrola: R.dni[0][1] === 409 && R.median === 20,
+      obraz: { typ: 'scena', scena: ['j3-rus-1-0', 'j3-rus-1'], nadpis: 'Koľkokrát môže parlament hlasovať za jeden deň?', velkostNadpisu: 80, body: [[`8. 2. 2024<br><b>${R.dni[0][1]}</b>`, b.rekord_d[0], b.rekord_d[1] - 5, '#ffc04d'], [`bežný deň<br><b>${R.median}</b>`, b.bezny_d[0], b.bezny_d[1] - 5, '#8fb4ff']], vy: 650, veta: 'Jeden list je jedno hlasovanie.', zaver: 'Rekord trval od rána do pol deviatej večer.', zdroj: `Zdroj: nrsr.sk, ${D.stav}` },
+      text: `Najviac hlasovaní za jeden deň bolo 8. februára 2024: ${R.dni[0][1]}. Hlasovalo sa od 9.28 do 20.26 a ${R.jeden} z nich patrilo k jedinému zákonu.\n\nV bežný hlasovací deň ich je ${R.median}.\n\nVydržali by ste to?\n\nZdroj: nrsr.sk, október 2023 až ${D.stav}, vlastný výpočet`,
+      tagy: '#slovensko #parlament #narodnarada #hlasovanie',
+    };
+  },
+  'fakticka/kolko-musi-byt-v-sale': () => ({
+    obraz: { typ: 'kviz3d', scena: ['j3-uzn-1-0', 'j3-uzn-1'], posun: -230, nadpis: 'Koľko poslancov musí byť v sále, aby mohli hlasovať?', velkostNadpisu: 76, moznosti: ['Aspoň 50', 'Aspoň 76', 'Všetkých 150'], spravna: 1, vysvetlenie: 'Je to viac než polovica zo 150. Bez nich sa schôdza preruší.', zdroj: 'Zdroj: Ústava SR, čl. 84' },
+    text: 'Koľko poslancov musí byť v sále, aby Národná rada mohla rozhodovať?\n\nAspoň 76 zo 150. Keď sa ich toľko nezíde ani do 15 minút, predsedajúci schôdzu preruší.\n\nTipli ste si správne?\n\nZdroj: Ústava SR, čl. 84, zákon č. 350/1996 Z. z.',
+    tagy: '#slovensko #parlament #narodnarada #kviz #ustava',
+  }),
+  'fakticka/zmeny-v-zakone': (D) => {
+    const P = D.pozmenujuce, pc = ([a, c]) => Math.round((100 * c) / a);
+    return {
+      kontrola: P.spolu[0] === 1250 && P.spolu[1] === 514,
+      obraz: { typ: 'scena', scena: ['j3-poz-1-0', 'j3-poz-1'], nadpis: 'Koľkokrát sa hlasovalo o zmene v zákone?', velkostNadpisu: 80, cislo: P.spolu[0], velkost: 120, posun: 45, vx: 430, vy: 650, veta: 'hlasovaní od<br>októbra 2023', zaver: `Prešlo ${P.spolu[1]} z nich, teda asi ${pc(P.spolu)} zo\u00a0100.`, zdroj: `Zdroj: nrsr.sk, ${D.stav}` },
+      text: `Skôr než poslanci hlasujú o celom zákone, rozhodujú o jeho zmenách. Volajú sa pozmeňujúce návrhy.\n\nOd októbra 2023 o nich hlasovali ${cis(P.spolu[0])}-krát a prešlo ${cis(P.spolu[1])} z nich, teda asi ${pc(P.spolu)} zo 100. Pri návrhoch z rozpravy to bolo ${pc(P.rozprava)} zo 100, pri návrhoch z výborov ${pc(P.vybory)}.\n\nČakali ste viac, alebo menej?\n\nZdroj: nrsr.sk k ${D.stav}, vlastný výpočet`,
+      tagy: '#slovensko #parlament #narodnarada #zakony',
+    };
+  },
+  'fakticka/ked-prezident-vrati-zakon': (D) => {
+    const [n, z] = D.vratene;
+    return {
+      kontrola: n === 13 && z === 12,
+      obraz: { typ: 'scena', scena: ['j3-vra-1-0', 'j3-vra-1'], nadpis: 'Čo sa stane, keď prezident zákon vráti?', velkostNadpisu: 80, vy: 1385, veta: 'Poslanci hlasujú znova. Treba 76 hlasov.', zaver: `Z ${n} vrátených zákonov schválili znova ${z}.`, zdroj: `Zdroj: Ústava SR, nrsr.sk, ${D.stav}` },
+      text: `Prezident môže schválený zákon do 15 dní vrátiť parlamentu. Poslanci potom hlasujú znova a potrebujú aspoň 76 hlasov.\n\nOd októbra 2023 takto opätovne hlasovali o ${n} zákonoch. Schválili ich ${z}, jeden neprešiel.\n\nVedeli ste to?\n\nZdroj: Ústava SR, čl. 84, 87 a 102, nrsr.sk k ${D.stav}, vlastný výpočet`,
+      tagy: '#slovensko #parlament #narodnarada #prezident #zakony',
+    };
+  },
 };
