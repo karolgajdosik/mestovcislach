@@ -11,8 +11,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from vyrob import PRACA, TU
-
+TU = Path(__file__).resolve().parent
 WEBY = {"doplatky": ("doplatkyliekov", "site/videa", "data/videa.json"), "fakticka": ("faktickapoznamka", "public/videa", "src/videa.json")}
 
 
@@ -43,6 +42,7 @@ def casy() -> None:
 
 
 def na_web(ident: str) -> None:
+    from vyrob import PRACA  # potrebuje knižnice na hlas, --casy ich nepotrebuje
     p = json.loads((TU / f"pribehy/{ident}.json").read_text(encoding="utf-8"))
     if p["web"] not in WEBY:
         raise SystemExit(f"{ident}: video webu {p['web']} sem nepatrí")
