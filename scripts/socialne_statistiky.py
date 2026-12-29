@@ -269,11 +269,12 @@ def main() -> int:
         obrazky(w, Path(sys.argv[2]).parent)
     chyby_yt: list[str] = []
     yt = skus(chyby_yt, "YouTube", lambda: youtube.statistiky(stare.get("youtube"), dt.datetime.now(youtube.PASMO))) or stare.get("youtube")
+    yt_tajne = skus(chyby_yt, "YouTube, dopozeranie", lambda: youtube.dopozeranie(youtube.prihlas())) if os.environ.get("YT_REFRESH_TOKEN") else None
     for c in chyby_yt:
         print(f"::warning::{c}")
     Path(sys.argv[2]).write_text(json.dumps({"vygenerovane": teraz, "weby": weby, "youtube": yt, "historia": dopln_historiu(stare.get("historia") or {}, weby, teraz)},
                                             ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    neverejne.uloz({"vygenerovane": teraz, "weby": tajne, "odbery": neverejne.odbery(), "navstevy": navstevy_webov.precitaj(dt.datetime.now(dt.timezone.utc))}, Path(sys.argv[2]).with_name("neverejne.cms"))
+    neverejne.uloz({"vygenerovane": teraz, "weby": tajne, "youtube": yt_tajne, "odbery": neverejne.odbery(), "navstevy": navstevy_webov.precitaj(dt.datetime.now(dt.timezone.utc))}, Path(sys.argv[2]).with_name("neverejne.cms"))
     for w in weby:
         for c in tajne.get(w["id"], {}).get("chyby", []):
             print(f"::warning::{w['nazov']}, neverejné: {c}")

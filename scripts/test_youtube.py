@@ -148,6 +148,12 @@ class Statistiky(unittest.TestCase):
         self.assertEqual((d["odberatelia"], d["zhliadnutia"], d["chybaju"], d["videa"][0]["lajky"]), (3, 7, ["zmazane"], None))
         self.assertEqual(d["historia"], [["2026-12-31", 1, 2], ["2027-01-01", 3, 7]])
 
+    def test_dopozeranie(self):
+        with mock.patch.object(y, "posli", return_value=Odpoved(telo={"rows": [["v", 9, 61.5, 7]]})):
+            self.assertEqual(y.dopozeranie({}), {"v": {"zhliadnutia": 9, "percent": 61.5, "sekundy": 7}})
+        with mock.patch.object(y, "posli", return_value=Odpoved(telo={})):
+            self.assertEqual(y.dopozeranie({}), {})
+
     def test_bez_kluca_ostanu_stare(self):
         with mock.patch.dict(y.os.environ, {"YT_CLIENT_ID": ""}):
             self.assertEqual(y.statistiky({"a": 1}, dt.datetime.now(y.PASMO)), {"a": 1})

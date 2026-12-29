@@ -201,14 +201,11 @@ def zverejni(h: dict, p: dict, adresar: Path, ulozit) -> str:
     return p["yt"]
 
 
-def dopozeranie_ide(h: dict) -> str:
-    """Či kľúč smie čítať, koľko z videa ľudia pozreli (YouTube Analytics). Vypíše len áno alebo dôvod, nie čísla."""
-    r = requests.get("https://youtubeanalytics.googleapis.com/v2/reports", headers=h, timeout=60, params={
-        "ids": "channel==MINE", "startDate": "2026-12-28", "endDate": dnes(), "metrics": "views,averageViewPercentage", "dimensions": "video", "maxResults": 10, "sort": "-views"})
-    if r.ok:
-        return f"áno, videí {len(r.json().get('rows') or [])}"
-    e = r.json().get("error", {}) if "json" in r.headers.get("content-type", "") else {}
-    return f"nie, {r.status_code} {', '.join(str(d['reason']) for d in e.get('details', []) if d.get('reason')) or e.get('status', '')}"
+def dopozeranie(h: dict) -> dict:
+    """Neverejné: koľko percent a sekúnd z videa ľudia v priemere pozreli (YouTube Analytics, mešká asi dva dni)."""
+    r = posli("GET", "https://youtubeanalytics.googleapis.com/v2/reports", headers=h, params={
+        "ids": "channel==MINE", "startDate": "2026-12-28", "endDate": dnes(), "metrics": "views,averageViewPercentage,averageViewDuration", "dimensions": "video", "maxResults": 200, "sort": "-views"})
+    return {v: {"zhliadnutia": n, "percent": p, "sekundy": s_} for v, n, p, s_ in r.json().get("rows") or []}
 
 
 def statistiky(predosle: dict | None, teraz: dt.datetime) -> dict | None:
@@ -260,7 +257,7 @@ def main() -> int:
             for p in vsetky:
                 if p.get("yt"):
                     print(f"{p['id']}: {p['yt']}")
-            print("Údaje o dopozeraní:", dopozeranie_ide(prihlas()))
+            print("Údaje o dopozeraní:", f"dajú sa čítať, videí {len(dopozeranie(prihlas()))}")
             return 0
         p = vyber(vsetky)
         if rezim == "video":
