@@ -325,9 +325,14 @@ def den_planu() -> dt.date:
     return min(dnes, dt.date.fromisoformat(den)) if den else dnes
 
 
+def hotove(p: dict) -> bool:
+    """Vyšlo všade, kam patrí. Pole `siete` (napr. ["ig"]) obmedzí kus len na niektoré siete."""
+    return all(p[k] for k in p.get("siete") or ("fb", "ig"))
+
+
 def vyber(vsetky: list[dict], dnes: dt.date) -> dict | None:
     """Najstarší schválený príspevok, ktorému prišiel dátum a niektorá sieť mu ešte chýba."""
-    cakaju = [p for p in vsetky if p["schvalene"] is True and p["datum"] and not (p["fb"] and p["ig"])
+    cakaju = [p for p in vsetky if p["schvalene"] is True and p["datum"] and not hotove(p)
               and 0 <= (dnes - dt.date.fromisoformat(p["datum"])).days <= MAX_ONESKORENIE]
     # Dohodnuté s partnerom ide prvé a nezdrží ho ani starší nevydaný, ani zaseknutý iný kus.
     dohodnute = [p for p in cakaju if p.get("spoluautori") and PREBIEHA not in (p["fb"], p["ig"])]
@@ -356,7 +361,7 @@ def podla_dohod(w: Web, vsetky: list[dict], teraz: dt.datetime) -> tuple[list[di
     druh = "reel" if w.reel else "prispevok"
     for p in vsetky:
         d = None if w.pribeh else zoznam.get((w.id, druh, p["id"]))
-        if (p["fb"] and p["ig"]) or PREBIEHA in (p["fb"], p["ig"]) or not (d or p.get("spoluautori")):
+        if hotove(p) or PREBIEHA in (p["fb"], p["ig"]) or not (d or p.get("spoluautori")):
             smu.append(p)
             continue
         if not d and p["schvalene"] is not True:
@@ -407,7 +412,7 @@ def uloz(w: Web, p: dict, popis: str) -> None:
 def zverejni(u: dict, p: dict, obrazky: list[str] | Path, ulozit, siete: dict | None = None) -> list[str]:
     chyby = []
     for siet, fn in (siete or SIETE).items():
-        if p[siet]:
+        if p[siet] or siet not in p.get("siete", (siet,)):
             continue
         p[siet] = PREBIEHA
         ulozit(p, f"{siet} prebieha")  # keď toto zlyhá, nič sa nezverejní
