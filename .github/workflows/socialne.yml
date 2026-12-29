@@ -34,6 +34,7 @@ jobs:
       hned: ${{ steps.plan.outputs.hned }}
       potom: ${{ steps.plan.outputs.potom }}
       kedy: ${{ steps.plan.outputs.kedy }}
+      den: ${{ steps.plan.outputs.den }}
     steps:
       - uses: actions/checkout@v7
       - id: plan
@@ -48,6 +49,7 @@ jobs:
     uses: ./.github/workflows/socialne-zverejni.yml
     with:
       rezim: ${{ needs.cas.outputs.hned }}
+      den: ${{ needs.cas.outputs.den }}
     secrets: inherit
 
   cakaj:
@@ -69,6 +71,7 @@ jobs:
     uses: ./.github/workflows/socialne-zverejni.yml
     with:
       rezim: ${{ needs.cas.outputs.potom }}
+      den: ${{ needs.cas.outputs.den }}
     secrets: inherit
 
   # Po príspevkoch o 9:23 ten istý beh počká aj na videá o 15:23, aby nezáviseli od ďalšieho meškajúceho spustenia.
@@ -102,9 +105,10 @@ jobs:
           KEDY: ${{ needs.cas.outputs.kedy }}
 
   reels:
-    needs: cakaj-reels
+    needs: [cas, cakaj-reels]
     if: ${{ !cancelled() && needs.cakaj-reels.result == 'success' }}
     uses: ./.github/workflows/socialne-zverejni.yml
     with:
       rezim: reels
+      den: ${{ needs.cas.outputs.den }}
     secrets: inherit

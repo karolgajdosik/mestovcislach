@@ -280,6 +280,13 @@ def odkazov_v_mesiaci(web: str, dnes: dt.date) -> int:
     return sum(1 for w in WEBY + REELS if w.id == web for p in nacitaj(w) if p.get("fb_odkaz") and p["fb"] and (p["datum"] or "")[:7] == dnes.isoformat()[:7])
 
 
+def den_planu() -> dt.date:
+    """Dnešok v slovenskom čase. Naplánovaný beh má svoj deň v DEN: keď sa pretiahne cez polnoc, nesmie vydať veci na ďalší deň."""
+    dnes = dt.datetime.now(ZoneInfo("Europe/Bratislava")).date()
+    den = os.environ.get("DEN", "").strip()
+    return min(dnes, dt.date.fromisoformat(den)) if den else dnes
+
+
 def vyber(vsetky: list[dict], dnes: dt.date) -> dict | None:
     """Najstarší schválený príspevok, ktorému prišiel dátum a niektorá sieť mu ešte chýba."""
     zaseknute = [p["id"] for p in vsetky if PREBIEHA in (p["fb"], p["ig"])]
@@ -364,7 +371,7 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
                 u = u or ucty(token, w, stranka)
                 oprav_popis(u, p)
         return True
-    dnes = dt.datetime.now(ZoneInfo("Europe/Bratislava")).date()
+    dnes = den_planu()
     p = vyber(nacitaj(w), dnes)
     if not p:
         print(f"{w.nazov}{', príbehy' if w.pribeh else ', videá' if w.reel else ''}: dnes nie je čo zverejniť.")
