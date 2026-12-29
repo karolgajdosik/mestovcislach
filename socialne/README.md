@@ -101,3 +101,6 @@ sledovateľov a ich vývoj. Obrázky príspevkov, ktoré pridal človek ručne, 
 Vetva je verejná, preto tam patria len verejné počty, nikdy nie mená ľudí ani texty komentárov. Komentáre pod našimi príspevkami, dosah, zobrazenia, uloženia
 a čas sledovania sú len pre majiteľa účtu, preto sú na vetve len zašifrované v `neverejne.cms` (`scripts/socialne_neverejne.py`). Verejná
 polovica kľúča je `socialne/siete-data.pem`, súkromnú má len Riadiace centrum mimo repozitára. Hodnoty sa nesmú vypisovať do logu.
+
+V tom istom behu sa čítajú aj návštevy všetkých webov za dnešok a dva dni dozadu (`scripts/navstevy_webov.py`), aj tie idú len do `neverejne.cms`.
+Vďaka tomu ich tlačidlo Synchronizovať v Riadiacom centre obnoví pri každom ťuknutí bez platených minút.
