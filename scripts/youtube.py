@@ -449,6 +449,9 @@ def main() -> int:
             p = vyber(vsetky) if rezim == "dalsie" else None
         return 0
     except s.Chyba as e:
+        if strop(e):  # nič sa nenahralo, video ostáva prvé v poradí
+            print("::warning::Kanál má dnes vyčerpaný denný strop nahrávania, video pôjde v ďalšom behu.")
+            return 0
         print(f"::error::{e}")
         return 1
 

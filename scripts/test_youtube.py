@@ -87,6 +87,12 @@ class Vyber(unittest.TestCase):
                 self.assertEqual(y.main(), 0)
             self.assertEqual(volane, ma)
 
+    def test_vycerpany_strop_nie_je_chyba_ine_odmietnutie_ano(self):
+        for dovod, kod in (("400, uploadLimitExceeded", 0), ("403, forbidden", 1)):
+            with mock.patch.object(y.sys, "argv", ["y", "video", "a"]), mock.patch.dict(y.os.environ, {k: "x" for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")}), mock.patch("builtins.print"), \
+                    mock.patch.multiple(y, prihlas=mock.Mock(), over_kanal=mock.Mock(), nacitaj=lambda: [p("a")], zverejni=mock.Mock(side_effect=s.Odmietnute(dovod))):
+                self.assertEqual(y.main(), kod)
+
     def test_pred_casom_nic_nezverejni(self):
         class Cas(dt.datetime):
             @classmethod
