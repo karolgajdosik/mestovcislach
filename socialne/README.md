@@ -132,3 +132,5 @@ Vďaka tomu ich tlačidlo Synchronizovať v Riadiacom centre obnoví pri každom
 `socialne/sledovane.json` je zoznam cudzích verejných profilov, z ktorých čerpáme námety: `instagram` (mená účtov), `youtube` (ID kanálov) a `weby` (adresy RSS). `scripts/socialne_sledovane.py` ich raz za deň prečíta v rámci workflowu „Sociálne siete – čísla“, po zmene zoznamu pri najbližšom behu. Instagram ide cez Business Discovery s naším kľúčom, preto len firemné a tvorcovské účty; Facebook sa nečíta.
 
 Texty sú cudzie, preto idú na verejnú vetvu len zašifrované (`sledovane.cms`). Slúžia ako námet: text ani obrázok sa nepreberá a každé číslo sa overí v pôvodnom zdroji.
+
+Vzhľad tých istých profilov a našich troch účtov (mriežka, prvé sekundy videí, profilová fotka, popis) číta raz za týždeň workflow „Sociálne siete – vzhľad profilov“ (`scripts/socialne_vzhlad.py`). Ide cez rovnaké rozhranie a zašifrovaný na vetvu `siete-vzhlad`; obrázky slúžia len na porovnanie, nikdy sa nepreberajú.
