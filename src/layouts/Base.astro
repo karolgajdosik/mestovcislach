@@ -803,14 +803,16 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|odtlacok-o
   .vlozit-zdroj b { color: var(--accent); }
 
   /* ---------- Veľké monitory: širší obsah (doteraz max. 1 340 px) ---------- */
+  /* --javisko: šírka scén, kvízu, štúdia a kina, rovnaká ako obsah pod nimi */
   @media (min-width: 1600px) {
+    :root { --javisko: 1608px; }
     .top .hlava, .zive .wrap, .mp-obsah { max-width: 1640px !important; }
     .telo { max-width: 1640px !important; grid-template-columns: 232px minmax(0, 1fr) !important; gap: 40px !important; }
     .telo > main.wrap { max-width: 1360px !important; }
     .telo.bez-bocneho > main.wrap { max-width: 1640px !important; }
   }
   @media (min-width: 2000px) {
-    html { font-size: 106.25%; }
+    html { font-size: 106.25%; } :root { --javisko: 1928px; }
     .top .hlava, .zive .wrap, .mp-obsah { max-width: 1960px !important; }
     .telo { max-width: 1960px !important; grid-template-columns: 250px minmax(0, 1fr) !important; gap: 48px !important; }
     .telo > main.wrap { max-width: 1640px !important; }

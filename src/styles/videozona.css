@@ -6,7 +6,7 @@
 .vz h3 { margin: 0; font-size: 1.2rem; letter-spacing: -.02em; }
 .vz > section { scroll-margin-top: 124px; }
 .vz > section:not(.vz-kino) { margin-top: 64px; }
-@media (min-width: 1100px) { .vz-kino { width: min(100vw - 48px, 1400px); margin-left: 50%; transform: translateX(-50%); } }
+@media (min-width: 1100px) { .vz-kino { width: min(100vw - 48px, var(--javisko, 1400px)); margin-left: 50%; transform: translateX(-50%); } }
 
 .vz-hl, .vz-ve { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 12px; border: 1px solid transparent; font: inherit; font-size: .96rem; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap; }
 .vz-hl { background: var(--svetlo); color: #1b1200; font-weight: 700; }
