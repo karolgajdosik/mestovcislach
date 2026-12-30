@@ -2,14 +2,14 @@
  "mesto": "trnava",
  "ico": "00313114",
  "od": "2022-01-01",
- "do": "2026-12-28",
+ "do": "2026-12-29",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 4773,
+  "zaznamov": 4775,
   "skryte_fyzicke_osoby": 1436,
   "roky": {
    "2022": {
@@ -37,7 +37,7 @@
     "fo_suma": 3426023
    },
    "2026": {
-    "pocet": 1007,
+    "pocet": 1009,
     "suma": 75876845,
     "fo_pocet": 299,
     "fo_suma": 5256570
@@ -167,14 +167,6 @@
   ],
   "najvacsie_12_mesiacov": [
    {
-    "datum": "2025-12-29",
-    "dodavatel": "UNITED Real Estate, s. r. o.",
-    "ico": "53606361",
-    "suma": 7136500.0,
-    "popis": "Predaj časti pozemkov k.ú. Trnava, ulica Spartakovská, MZ 775/2025 a 824/2025",
-    "url": "https://www.crz.gov.sk/zmluva/11806151/"
-   },
-   {
     "datum": "2026-09-29",
     "dodavatel": "Mestské stavby Trnava s.r.o.",
     "ico": "45887675",
@@ -285,6 +277,14 @@
     "suma": 1715984.21,
     "popis": "Dodatok č.3 k Zmluve o PPM na podporu obnovy a odolnosti č.044_02I02_29_V0_12024 zo dňa 12.03.2024 _ PRACHÁREŇ",
     "url": "https://www.crz.gov.sk/zmluva/12615191/"
+   },
+   {
+    "datum": "2026-02-11",
+    "dodavatel": "Ministerstvo práce, sociálnych vecí a rodiny SR",
+    "ico": "00681156",
+    "suma": 1638600.0,
+    "popis": "Zmluva o poskytnutí finančného príspevku na poskytovanie sociálnej služby v zariadeniach podmienených odkázanosťou podľa § 78a ods. 1 písm. a) a b) zákona č. 448/2008 Z.z. o sociálnych službách na roz",
+    "url": "https://www.crz.gov.sk/zmluva/11997262/"
    }
   ],
   "dotacie_poskytnute": [
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-29T13:43:57+00:00"
+ "aktualizovane": "2026-12-30T12:59:41+00:00"
 }

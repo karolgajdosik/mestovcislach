@@ -2,14 +2,14 @@
  "mesto": "zilina",
  "ico": "00321796",
  "od": "2022-01-01",
- "do": "2026-12-28",
+ "do": "2026-12-29",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 8705,
+  "zaznamov": 8706,
   "skryte_fyzicke_osoby": 3920,
   "roky": {
    "2022": {
@@ -37,7 +37,7 @@
     "fo_suma": 5442968
    },
    "2026": {
-    "pocet": 2011,
+    "pocet": 2012,
     "suma": 149641683,
     "fo_pocet": 1020,
     "fo_suma": 4844702
@@ -65,7 +65,7 @@
    {
     "ico": "53946600",
     "nazov": "Technické služby mesta Žilina, s.r.o.",
-    "pocet": 31,
+    "pocet": 32,
     "suma": 14696171
    },
    {
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-29T13:43:57+00:00"
+ "aktualizovane": "2026-12-30T12:59:41+00:00"
 }

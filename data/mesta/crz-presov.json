@@ -2,15 +2,15 @@
  "mesto": "presov",
  "ico": "00327646",
  "od": "2022-01-01",
- "do": "2026-12-28",
+ "do": "2026-12-29",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 6447,
-  "skryte_fyzicke_osoby": 1628,
+  "zaznamov": 6452,
+  "skryte_fyzicke_osoby": 1629,
   "roky": {
    "2022": {
     "pocet": 1140,
@@ -37,10 +37,10 @@
     "fo_suma": 8470220
    },
    "2026": {
-    "pocet": 1295,
-    "suma": 90431506,
-    "fo_pocet": 354,
-    "fo_suma": 5389678
+    "pocet": 1300,
+    "suma": 93458585,
+    "fo_pocet": 355,
+    "fo_suma": 5503592
    }
   },
   "dodavatelia_posledne_3_roky": [
@@ -69,16 +69,16 @@
     "suma": 20976120
    },
    {
+    "ico": "31320155",
+    "nazov": "Všeobecná úverová banka, a.s.",
+    "pocet": 6,
+    "suma": 18500050
+   },
+   {
     "ico": "00681156",
     "nazov": "Ministerstvo práce, sociálnych vecí a rodiny Slovenskej republiky",
     "pocet": 24,
     "suma": 17573219
-   },
-   {
-    "ico": "31320155",
-    "nazov": "Všeobecná úverová banka, a.s.",
-    "pocet": 5,
-    "suma": 16000050
    },
    {
     "ico": "36854140",
@@ -215,6 +215,14 @@
     "url": "https://www.crz.gov.sk/zmluva/11961459/"
    },
    {
+    "datum": "2026-12-29",
+    "dodavatel": "Všeobecná úverová banka, a.s.",
+    "ico": "31320155",
+    "suma": 2500000.0,
+    "popis": "Dodatok č. 2 k zmluve o kontokorentnom úvere č. 84/2025/UZ",
+    "url": "https://www.crz.gov.sk/zmluva/13293349/"
+   },
+   {
     "datum": "2026-08-19",
     "dodavatel": "Ministerstvo dopravy SR",
     "ico": "30416094",
@@ -277,14 +285,6 @@
     "suma": 1400000.0,
     "popis": "Zmluva o prevode akcií",
     "url": "https://www.crz.gov.sk/zmluva/12750961/"
-   },
-   {
-    "datum": "2026-06-15",
-    "dodavatel": "Úrad práce, sociálnych vecí a rodiny Prešov",
-    "ico": "",
-    "suma": 1379994.46,
-    "popis": "Dodatok o navýšení finančného príspevku k dohode č. 2024/PO/043",
-    "url": "https://www.crz.gov.sk/zmluva/12490054/"
    }
   ],
   "dotacie_poskytnute": [
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-29T13:43:57+00:00"
+ "aktualizovane": "2026-12-30T12:59:41+00:00"
 }
