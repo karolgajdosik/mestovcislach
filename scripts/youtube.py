@@ -35,6 +35,7 @@ FILMY = replace(WEB, priecinok=WEB.priecinok.with_name("filmy"))  # dlhšie vide
 PASMO = ZoneInfo("Europe/Bratislava")
 OD, VECER = dt.time(15, 23), dt.time(19, 23)  # vtedy vychádzajú videá na Facebooku a Instagrame
 DVE_OD = "2027-01-01"  # odvtedy dve krátke videá denne
+NARAZ = 8  # nový kanál prijal 30. 12. 2026 najviac 10 videí za deň, zvyšok ostáva pre dve denné
 MAX_NAZOV = 100
 VZDELAVANIE = "27"
 
@@ -176,8 +177,8 @@ def casy(den: str) -> list[dt.time]:
 
 
 def dnesne(vsetky: list[dict], den: str) -> int:
-    """Koľko krátkych videí už v ten deň vyšlo; dlhší film sa do dvoch denne neráta."""
-    return sum(1 for p in vsetky if p.get("yt") and p.get("yt_datum") == den and not p.get("film"))
+    """Koľko krátkych videí už v ten deň vyšlo; dlhší film a nahrávanie naraz sa do dvoch denne nerátajú."""
+    return sum(1 for p in vsetky if p.get("yt") and p.get("yt_datum") == den and not p.get("film") and not p.get("yt_naraz"))
 
 
 def vyber(vsetky: list[dict], teraz: dt.datetime | None = None) -> dict | None:
@@ -221,6 +222,7 @@ def zverejni(h: dict, p: dict, adresar: Path, ulozit, na_web: bool = True, cakat
     try:
         adresa = zaciatok(h, p, len(video))
     except s.Odmietnute:
+        p.pop("yt_naraz", None)
         p["yt"] = None  # určite nič nevzniklo, ďalší beh to skúsi znova
         ulozit(p, "yt odmietnuté")
         raise
@@ -267,11 +269,12 @@ def naraz(h: dict, vsetky: list[dict]) -> int:
         raise s.Chyba("Nejasný stav po prerušenom behu, treba skontrolovať kanál")
     rad, hotove, chyba = sorted((p for p in vsetky if na_webe(p, dnes())), key=lambda p: (0, -p["poradie"], "") if p.get("zasoba") else (1, 0, p["datum"])), [], None
     print(f"Na rade: {len(rad)}")
-    for p in rad:
+    for p in rad[:NARAZ]:
+        p["yt_naraz"] = True
         try:
             zverejni(h, p, priecinok(p), uloz_bez_nasadenia, cakat=False)
             hotove.append(p)
-        except s.Chyba as e:  # napríklad denný strop kanála, zvyšok dohrá ďalší beh
+        except s.Chyba as e:
             chyba = e
             break
     if hotove:
@@ -279,9 +282,15 @@ def naraz(h: dict, vsetky: list[dict]) -> int:
     for p in hotove:
         pockaj(h, p["yt"])
     print(f"Zverejnené: {len(hotove)} z {len(rad)}")
-    if chyba:
+    if chyba and not strop(chyba):
         raise chyba
+    if len(hotove) < len(rad):
+        print("::notice::Zvyšok dohrá beh po 24 hodinách, kanál má denný strop.")
     return 0
+
+
+def strop(e: Exception) -> bool:
+    return "uploadLimitExceeded" in str(e)
 
 
 def dopozeranie(h: dict) -> dict:
