@@ -406,5 +406,111 @@
     [0.3, "Kto kontroluje, ako štát míňa peniaze?", "Kto kontroluje, ako štát míňa peniaze?"],
     [3.6, "Najvyšší kontrolný úrad. Je nezávislý od vlády.", "Najvyšší kontrolný úrad. Je nezávislý od vlády."],
     [8.5, "Jeho predsedu volia poslanci na sedem rokov.", "Jeho predsedu volia poslanci na 7 rokov."]
+  ],
+  "reels-fakticka/plna-sala": [
+    [0.3, "Koľkokrát hlasovalo všetkých stopäťdesiat poslancov?", "Koľkokrát hlasovalo všetkých 150 poslancov?"],
+    [3.8, "Len štyridsaťdeväťkrát. Bolo to v piatich dňoch.", "Len 49-krát. Bolo to v piatich dňoch."],
+    [8.6, "Hlasovaní bolo vyše štyritisíc sedemsto.", "Hlasovaní bolo vyše 4700."]
+  ],
+  "reels-fakticka/styri-symboly": [
+    [0.3, "Koľko štátnych symbolov má Slovensko?", "Koľko štátnych symbolov má Slovensko?"],
+    [6.7, "Štyri. Znak, vlajku, pečať a hymnu.", "4. Znak, vlajku, pečať a hymnu."]
+  ],
+  "reels-fakticka/volebne-hodiny": [
+    [0.3, "Do koľkej sú otvorené volebné miestnosti?", "Do koľkej sú otvorené volebné miestnosti?"],
+    [6.7, "Do desiatej večer. Volí sa od siedmej ráno.", "Do desiatej večer. Volí sa od 7 ráno."]
+  ],
+  "reels-fakticka/rokovanie-po-polnoci": [
+    [0.3, "V koľkých nociach poslanci rečnili po polnoci?", "V koľkých nociach poslanci rečnili po polnoci?"],
+    [4, "Od októbra dvetisíc dvadsaťtri v siedmich.", "Od októbra 2023 v 7."],
+    [8.5, "Vyplýva to z prepisov rozpravy.", "Vyplýva to z prepisov rozpravy."]
+  ],
+  "reels-fakticka/spravodajca": [
+    [0.3, "Kto hovorí hneď po autorovi zákona?", "Kto hovorí hneď po autorovi zákona?"],
+    [3.6, "Spravodajca. Určí ho gestorský výbor.", "Spravodajca. Určí ho gestorský výbor."],
+    [8.5, "Povie, ako návrh vidí výbor.", "Povie, ako návrh vidí výbor."]
+  ],
+  "reels-fakticka/asistenti-poslanca": [
+    [0.3, "Koľko asistentov môže mať poslanec?", "Koľko asistentov môže mať poslanec?"],
+    [6.7, "Najviac troch. Každý pracuje len pre neho.", "Najviac troch. Každý pracuje len pre neho."]
+  ],
+  "reels-fakticka/potlesk-v-sale": [
+    [0.3, "Koľkokrát zapísali v prepisoch z parlamentu potlesk?", "Koľkokrát zapísali v prepisoch z parlamentu potlesk?"],
+    [4.3, "Od októbra dvetisíc dvadsaťtri viac ako päťtisíckrát.", "Od októbra 2023 viac ako 5000-krát."]
+  ],
+  "reels-fakticka/volebna-kaucia": [
+    [0.3, "Od koľkých percent hlasov sa strane vráti volebná kaucia?", "Od koľkých percent hlasov sa strane vráti volebná kaucia?"],
+    [6.7, "Od dvoch percent. Inak ostane štátu.", "Od 2%. Inak ostane štátu."]
+  ],
+  "reels-fakticka/volby-v-piatok": [
+    [0.3, "Kde sa vo voľbách do parlamentu volí už v piatok?", "Kde sa vo voľbách do parlamentu volí už v piatok?"],
+    [6.7, "Na slovenských úradoch v Amerike.", "Na slovenských úradoch v Amerike."]
+  ],
+  "reels-fakticka/hymna-slohy": [
+    [0.3, "Koľko slôh piesne tvorí našu hymnu?", "Koľko slôh piesne tvorí našu hymnu?"],
+    [6.7, "Prvé dve. Pieseň sa volá Nad Tatrou sa blýska.", "Prvé dve. Pieseň sa volá Nad Tatrou sa blýska."]
+  ],
+  "reels-fakticka/gestorsky-vybor": [
+    [0.3, "Čo je gestorský výbor?", "Čo je gestorský výbor?"],
+    [3, "Výbor, ktorý má návrh zákona na starosti.", "Výbor, ktorý má návrh zákona na starosti."],
+    [8.5, "Navrhne ho predseda Národnej rady.", "Navrhne ho predseda Národnej rady."]
+  ],
+  "reels-fakticka/desat-minut": [
+    [0.3, "Koľko času má autor zákona na úvodnú reč?", "Koľko času má autor zákona na úvodnú reč?"],
+    [3.8, "Najviac desať minút. Rovnako aj spravodajca.", "Najviac 10 minút. Rovnako aj spravodajca."],
+    [8.5, "Potom sa začne rozprava.", "Potom sa začne rozprava."]
+  ],
+  "reels-fakticka/kandidatka-150": [
+    [0.3, "Koľko ľudí môže strana dať na kandidátku?", "Koľko ľudí môže strana dať na kandidátku?"],
+    [6.7, "Najviac stopäťdesiat, ako je kresiel v parlamente.", "Najviac 150, ako je kresiel v parlamente."]
+  ],
+  "reels-fakticka/pokuta-za-hlas": [
+    [0.3, "Čo hrozí poslancovi, ktorý hlasuje za iného?", "Čo hrozí poslancovi, ktorý hlasuje za iného?"],
+    [3.9, "Pokarhanie a pokuta tisíc eur.", "Pokarhanie a pokuta 1000 eur."],
+    [8.5, "Navrhne ju mandátový a imunitný výbor.", "Navrhne ju mandátový a imunitný výbor."]
+  ],
+  "reels-fakticka/otazniky": [
+    [0.3, "Koľko otáznikov je v prepisoch z parlamentu?", "Koľko otáznikov je v prepisoch z parlamentu?"],
+    [6.7, "Vyše päťdesiatštyritisíc od októbra dvetisíc dvadsaťtri.", "Vyše 54 tisíc od októbra 2023."]
+  ],
+  "reels-fakticka/dovodova-sprava": [
+    [0.3, "Čo musí byť pri každom návrhu zákona?", "Čo musí byť pri každom návrhu zákona?"],
+    [3.6, "Dôvodová správa. Vysvetľuje, prečo zákon treba.", "Dôvodová správa. Vysvetľuje, prečo zákon treba."],
+    [8.5, "Má všeobecnú a osobitnú časť.", "Má všeobecnú a osobitnú časť."]
+  ],
+  "reels-fakticka/koniec-kampane": [
+    [0.3, "Kedy sa pred voľbami končí kampaň?", "Kedy sa pred voľbami končí kampaň?"],
+    [6.7, "Štyridsaťosem hodín predo dňom volieb.", "48 hodín predo dňom volieb."]
+  ],
+  "reels-fakticka/vlada-styri-mesiace": [
+    [0.3, "Čo prebrala vláda za štyri mesiace?", "Čo prebrala vláda za 4 mesiace?"],
+    [3.5, "Tristoosemdesiatdva bodov na dvadsiatich schôdzach.", "382 bodov na 20 schôdzach."],
+    [8.5, "Najviac ich bolo koncom augusta.", "Najviac ich bolo koncom augusta."]
+  ],
+  "reels-fakticka/statna-komisia": [
+    [0.3, "Koľko členov má štátna volebná komisia?", "Koľko členov má štátna volebná komisia?"],
+    [6.7, "Štrnásť. Desiatich delegujú politické strany.", "14. Desiatich delegujú politické strany."]
+  ],
+  "reels-fakticka/krstne-mena": [
+    [0.3, "Ktoré krstné meno je medzi poslancami najčastejšie?", "Ktoré krstné meno je medzi poslancami najčastejšie?"],
+    [4.2, "Peter. Od októbra dvetisíc dvadsaťtri ich bolo jedenásť.", "Peter. Od októbra 2023 ich bolo 11."],
+    [8.8, "Za ním sú Michal a Ján.", "Za ním sú Michal a Ján."]
+  ],
+  "reels-fakticka/nova-strana": [
+    [0.3, "Koľko podpisov treba na novú politickú stranu?", "Koľko podpisov treba na novú politickú stranu?"],
+    [6.7, "Desaťtisíc. Podpísať môže občan od pätnástich rokov.", "10 000. Podpísať môže občan od 15 rokov."]
+  ],
+  "reels-fakticka/casomer": [
+    [0.3, "Koľkokrát rečníka v parlamente zastavil časomer?", "Koľkokrát rečníka v parlamente zastavil časomer?"],
+    [4, "Od októbra dvetisíc dvadsaťtri takmer dvetisícdeväťstokrát.", "Od októbra 2023 takmer 2900-krát."]
+  ],
+  "reels-fakticka/trojvrsie": [
+    [0.3, "Akej farby je trojvršie v štátnom znaku?", "Akej farby je trojvršie v štátnom znaku?"],
+    [6.7, "Modré. Dvojkríž na ňom je strieborný.", "Modré. Dvojkríž na ňom je strieborný."]
+  ],
+  "reels-fakticka/vyhlasenie-volieb": [
+    [0.3, "Koľko dní vopred sa vyhlasujú voľby do parlamentu?", "Koľko dní vopred sa vyhlasujú voľby do parlamentu?"],
+    [4.1, "Najneskôr stodesať. Každý kameň je jeden deň.", "Najneskôr 110. Každý kameň je jeden deň."],
+    [8.7, "Vyhlási ich predseda Národnej rady.", "Vyhlási ich predseda Národnej rady."]
   ]
 }
