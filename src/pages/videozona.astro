@@ -7,7 +7,7 @@ import { kraje, krajeMapy, obrazkyInfo, odkaz, pamiatkyPreletu, SIRKA, VYSKA } f
 import { pamiatkyMesta } from '../lib/video-data';
 import { MESTA } from '../mesta';
 import { FILMY } from '../lib/filmy-zoznam';
-import { KRATKE, PREMIERY } from '../lib/videa';
+import { KANAL, KRATKE, PREMIERY } from '../lib/videa';
 import { SIETE } from '../lib/siete';
 import '../styles/stranka.css';
 import '../styles/studio3d.css';
@@ -148,6 +148,7 @@ const LUPA = '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>';
       <div class="vz-hlava">
         <h2 id="vz-kr-h">Krátke videá</h2>
         <p>{pocetText(KRATKE.length, 'video', 'videá', 'videí')} do pol minúty, jedno číslo a jeden príbeh. Nové pribúdajú každý deň.</p>
+        <a class="vz-odber" href={`${KANAL}?sub_confirmation=1`} rel="noopener">Odoberať na YouTube</a>
       </div>
       <div class="vz-cipy" role="group" aria-label="Téma videí">
         <button type="button" data-tema="" aria-pressed="true">Všetko <small>{KRATKE.length}</small></button>

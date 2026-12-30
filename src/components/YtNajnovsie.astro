@@ -1,0 +1,20 @@
+---
+// Úvod: najnovšie video z YouTube, len obrázok a obyčajné odkazy (žiadny vložený prehrávač, ten by posielal údaje Googlu).
+import { KANAL, VIDEA } from '../lib/videa';
+const v = VIDEA[0];
+---
+{v && <section class="yn" aria-labelledby="yn-h">
+  <a class="yn-v" href={`https://www.youtube.com/shorts/${v.id}`} rel="noopener">
+    <img src={v.obal} alt="" loading="lazy" decoding="async" width="480" height="853" />
+    <span><small id="yn-h">Najnovšie video</small><b>{v.nazov}</b></span>
+  </a>
+  <a class="yn-k" href={KANAL} rel="noopener">Všetky videá na YouTube</a>
+</section>}
+<style>
+  .yn { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin: 18px 0; padding: 12px 18px 12px 12px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); }
+  .yn-v { display: flex; align-items: center; gap: 16px; flex: 1 1 280px; min-width: 0; color: var(--text); text-decoration: none; } .yn-v:hover b { text-decoration: underline; }
+  .yn-v img { width: 84px; height: 112px; flex: none; object-fit: cover; object-position: 50% 30%; border-radius: 12px; }
+  .yn-v small { display: block; margin-bottom: 3px; color: var(--muted); font-size: .9rem; } .yn-v b { font-size: 1.12rem; line-height: 1.3; }
+  .yn-k { padding: 13px 18px; border-radius: 12px; background: var(--accent); color: var(--na-akcente); font-weight: 700; text-decoration: none; } .yn-k:hover { text-decoration: underline; }
+  @media (max-width: 560px) { .yn-k { flex: 1 0 100%; text-align: center; } }
+</style>

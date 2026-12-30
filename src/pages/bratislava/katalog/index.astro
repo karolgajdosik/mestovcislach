@@ -1,5 +1,6 @@
 ---
 // Katalóg dát: všetky datasety portálu data.bratislava.sk a čo s nimi web robí.
+import ScenaStranky from '../../../components/ScenaStranky.astro';
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../../../layouts/Base.astro';
@@ -18,11 +19,11 @@ const fmt = (n: number) => n?.toLocaleString('sk-SK');
 const datum = (ms: number) => (ms ? new Date(ms).toLocaleDateString('sk-SK') : '');
 ---
 <Base title="Katalóg dát Bratislavy – mestovcislach.sk" description="Všetky otvorené dáta hlavného mesta Bratislavy na jednom mieste: tabuľky s grafmi, stiahnutie v CSV a čo web s ktorým datasetom robí.">
-  <section class="hero">
+  <ScenaStranky druh="tichy" mesto="bratislava">
     <p class="kicker">Bratislava · data.bratislava.sk</p>
     <h1>Katalóg dát</h1>
     <p class="lead">Všetkých {datasety.length} datasetov, ktoré hlavné mesto zverejňuje na portáli otvorených dát. Pri každom vidíte, kde ho na webe nájdete, alebo prečo sme ho vynechali.</p>
-  </section>
+  </ScenaStranky>
 
   {!stav ? <div class="card"><p>Katalóg sa pripravuje.</p></div> : (
     <>

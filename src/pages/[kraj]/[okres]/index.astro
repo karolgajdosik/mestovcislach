@@ -1,5 +1,7 @@
 ---
 // Okres: všetky obce okresu v zoraditeľnej tabuľke (obyvatelia, zmena za 10 rokov, starosta 2026, účasť) a mapa obcí.
+import ScenaStranky from '../../../components/ScenaStranky.astro';
+import { tvar, vyrez } from '../../../lib/scena-stranky';
 import Base from '../../../layouts/Base.astro';
 import '../../../styles/stranka.css';
 import '../../../styles/obce.css';
@@ -60,15 +62,16 @@ if (rast && rast.zmena! > 0) skratka.push(`Najrýchlejšie rastie ${rast.x.nazov
 if (pokles && pokles.zmena! < 0 && pokles !== rast) skratka.push(`Najviac ľudí ubudlo v obci ${pokles.x.nazov} (−${des(-pokles.zmena!)} %)`);
 if (ucMax && ucasti.length >= 3) skratka.push(`Najvyššia účasť v komunálnych voľbách 2026: ${ucMax.x.nazov} (${des(ucMax.ucast!)} %)`);
 if (nro) skratka.push('Patrí medzi najmenej rozvinuté okresy Slovenska');
+const mapaSc = { okresy: [o.nazov], menovky: o.obce.slice().sort((a, b) => (b.obyvatelia ?? 0) - (a.obyvatelia ?? 0)).slice(0, 6).map(odkaz), vyrez: { ...vyrez(o.obce.filter((x) => x.poloha).map((x) => x.poloha!)), okres: o.nazov } };
 ---
 <Base title={`Okres ${o.nazov} – zoznam obcí a počet obyvateľov – mestovcislach.sk`} description={`Okres ${o.nazov} (${o.kraj}): ${fmt(o.obyvatelia)} obyvateľov, počet obcí ${o.obci}. Všetky obce podľa počtu obyvateľov, vývoj za 10 rokov, starostovia zvolení v roku 2026 a účasť vo voľbách.`}
   drobceky={[[o.kraj, `/${o.kraj_slug}`], [`Okres ${o.nazov}`, `/${o.kraj_slug}/${o.slug}`]]}>
-  <section class="hero">
+  <ScenaStranky druh="mapa" udaje={mapaSc} velke={fmt(o.obyvatelia)} veta={`obyvateľov${rok ? ` k 31. 12. ${rok}` : ''}. ${tvar(o.obci, 'obec', 'obce', 'obcí')} v okrese.`} popis="Každý stĺp svetla je jedna obec okresu. Kliknutím otvoríte jej stránku.">
     <p class="ob-cesta"><a href="/">Slovensko</a> › <a href={`/${o.kraj_slug}`}>{o.kraj}</a></p>
     <h1>Okres {o.nazov}</h1>
     <p class="lead">{o.obci} {o.obci === 1 ? 'obec' : o.obci < 5 ? 'obce' : 'obcí'} – počet obyvateľov, vývoj za 10 rokov, starostovia a účasť v komunálnych voľbách 2026.</p>
     <p class="ob-studio"><a href={`/datove-studio/?o=${encodeURIComponent(`okres:${o.nazov}`)}`}>Okres ako 3D mesto z čísel</a><a href={`/datove-studio/?o=${encodeURIComponent(`okres:${o.nazov}`)}&v=rebricek`}>Rebríček obcí okresu</a><a href={`/datove-studio/?o=${encodeURIComponent(`okres:${o.nazov}`)}&v=susedia`}>Susedné okresy</a></p>
-  </section>
+  </ScenaStranky>
 
   <ul class="ob-cisla">
     <li><b>{fmt(o.obyvatelia)}</b><span>obyvateľov{rok ? ` (${rok})` : ''}</span></li>

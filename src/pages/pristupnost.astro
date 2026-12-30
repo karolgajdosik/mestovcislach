@@ -1,14 +1,15 @@
 ---
 // Vyhlásenie o prístupnosti (dobrovoľné – web nie je webovým sídlom verejnej správy).
+import ScenaStranky from '../components/ScenaStranky.astro';
 import Base from '../layouts/Base.astro';
 const AKTUALIZOVANE = '16. októbra 2026';
 ---
 <Base title="Vyhlásenie o prístupnosti – mestovcislach.sk" description="Ako je web mestovcislach.sk prístupný ľuďom so zdravotným postihnutím, čo ešte nie je prístupné a ako nahlásiť problém.">
-  <section class="hero">
+  <ScenaStranky druh="tichy">
     <p class="kicker">mestovcislach.sk</p>
     <h1>Vyhlásenie o prístupnosti</h1>
     <p class="lead">Chceme, aby údaje o Bratislave mohol používať každý, aj s čítačkou obrazovky, len klávesnicou alebo so zhoršeným zrakom.</p>
-  </section>
+  </ScenaStranky>
 
   <article class="card text">
     <h2>Stav súladu</h2>

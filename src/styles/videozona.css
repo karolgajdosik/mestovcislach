@@ -213,3 +213,5 @@
   .vz-o-x { position: fixed; top: 10px; right: 10px; background: #060a15b8; z-index: 2; }
 }
 @media (prefers-reduced-motion: reduce) { .vz *, .vz-okno * { transition: none !important; animation: none !important; } }
+
+.vz-odber { display: inline-block; margin-top: 10px; padding: 11px 16px; border-radius: 12px; background: var(--accent); color: var(--na-akcente); font-weight: 700; text-decoration: none; } .vz-odber:hover { text-decoration: underline; }

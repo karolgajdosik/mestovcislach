@@ -1,5 +1,7 @@
 ---
 // Kto žije v Bratislave – Sčítanie obyvateľov, domov a bytov 2021 podľa mestských častí.
+import ScenaStranky from '../../components/ScenaStranky.astro';
+import { tema } from '../../lib/scena-stranky';
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../../layouts/Base.astro';
@@ -111,13 +113,19 @@ const SCENARE: Record<string, string> = { 'Velmi vysoky': 'veľmi vysoký', Vyso
 const grafScenare = scenare ? JSON.stringify(Object.entries([...scenare.riadky].sort((a: any[], b: any[]) => a[1] - b[1]).reduce((acc: any, r: any[]) => {
   (acc[SCENARE[r[0]] ?? r[0]] ??= []).push([r[1], r[2]]); return acc;
 }, {}))) : '';
+const castiSc: any[] = pripravene?.prehlad.slice(1) ?? [], podla = (k: string) => castiSc.filter((x) => x[k] != null).sort((a, b) => b[k] - a[k]);
+const temySc = ba ? [
+  ...tema('Obyvatelia', '#ff8a5c', podla('obyvatelia').map((x) => [x.nazov, x.obyvatelia, fmt(x.obyvatelia)]), { ja: 0, velke: fmt(ba.obyvatelia), veta: `ľudí žilo v Bratislave pri sčítaní 2021. Najviac v časti ${podla('obyvatelia')[0].nazov}.`, popis: 'Každý dom je jedna mestská časť, výška je počet obyvateľov. Najväčších jedenásť častí.' }),
+  ...tema('Vysokoškoláci', '#6fd3ff', podla('vs').map((x) => [x.nazov, x.vs, pct(x.vs)]), { ja: 0, velke: pct(ba.vs), veta: `obyvateľov od 15 rokov má vysokú školu. Najviac v časti ${podla('vs')[0].nazov}: ${pct(podla('vs')[0].vs)}.`, popis: 'Každý dom je jedna mestská časť, výška je podiel vysokoškolákov.' }),
+  ...tema('Seniori', '#b98cff', podla('seniori').map((x) => [x.nazov, x.seniori, pct(x.seniori)]), { ja: 0, velke: pct(ba.seniori), veta: `obyvateľov má 65 a viac rokov. Najviac v časti ${podla('seniori')[0].nazov}: ${pct(podla('seniori')[0].seniori)}.`, popis: 'Každý dom je jedna mestská časť, výška je podiel seniorov.' }),
+] : [];
 ---
 <Base title="Obyvatelia Bratislavy – sčítanie 2021 – mestovcislach.sk" description="Kto žije v Bratislave a v jej mestských častiach: vek, vzdelanie, národnosť, náboženstvo, domácnosti a byty podľa sčítania 2021.">
-  <section class="hero">
+  <ScenaStranky druh="ulica" temy={temySc}>
     <p class="kicker">Bratislava · sčítanie 2021</p>
     <h1>Obyvatelia</h1>
     <p class="lead">Kto žije v Bratislave a jej mestských častiach – vek, vzdelanie, národnosť, viera, domácnosti a byty podľa Sčítania obyvateľov, domov a bytov 2021.</p>
-  </section>
+  </ScenaStranky>
 
   {!pripravene ? <div class="card"><p>Dáta sa pripravujú.</p></div> : (
     <div id="obyv" data-d={JSON.stringify(pripravene)}>

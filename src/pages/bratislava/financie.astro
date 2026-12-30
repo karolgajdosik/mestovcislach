@@ -1,4 +1,6 @@
 ---
+import ScenaStranky from '../../components/ScenaStranky.astro';
+import { tema, temaRokov, mil as milS } from '../../lib/scena-stranky';
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../../layouts/Base.astro';
@@ -105,13 +107,18 @@ const rpoInfo = (ico: string | null, d?: string) => {
 };
 const pct = (n: number | null | undefined) => (n == null ? '–' : n.toLocaleString('sk-SK', { maximumFractionDigits: 1 }) + ' %');
 const grafPoz = majetok ? JSON.stringify({ stitky: majetok.druhy.map((d: any) => d.nazov), data: majetok.druhy.map((d: any) => d.vymera_ha) }) : '';
+const temySc = r ? [
+  ...temaRokov('Výdavky', '#ffc14d', Object.fromEntries(r.roky.map((y: string) => [y, rozpocet.casti.vydavky.roky[y]['Spolu']])), milS, { veta: (y) => `vydalo mesto v roku ${y}. Príjmy boli ${milS(r.prijmy)}.`, popis: 'Každý stĺpec mincí je jeden rok, výška sú výdavky mesta spolu.' }),
+  ...tema('Na čo idú', '#6fd3ff', Object.entries<number>(rozpocet.casti.programy.roky[r.rok]).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([n, v]) => [n.length > 32 ? `${n.slice(0, 30).replace(/[\s,]+\S*$/, '')}…` : n, v, milS(v)]), { ja: 0, velke: milS(Math.max(...Object.values<number>(rozpocet.casti.programy.roky[r.rok]))), veta: `ide na najväčší program rozpočtu ${r.rok}: ${Object.entries<number>(rozpocet.casti.programy.roky[r.rok]).sort((a, b) => b[1] - a[1])[0][0]}.`, popis: 'Každý stĺpec mincí je jeden program rozpočtu.' }),
+  ...temaRokov('Príjmy', '#5fe3a1', Object.fromEntries(r.roky.map((y: string) => [y, rozpocet.casti.prijmy.roky[y]['Spolu']])), milS, { veta: (y) => `získalo mesto v roku ${y}.`, popis: 'Každý stĺpec mincí je jeden rok, výška sú príjmy mesta spolu.' }),
+] : [];
 ---
 <Base title="Financie Bratislavy – mestovcislach.sk" description="Rozpočet hlavného mesta Bratislavy, zmluvy, faktúry a objednávky magistrátu a mestských firiem, majetok a dlh mesta a mestských častí.">
-  <section class="hero">
+  <ScenaStranky druh="mince" temy={temySc}>
     <p class="kicker">Bratislava</p>
     <h1>Financie mesta</h1>
     <p class="lead">Koľko mesto získa, na čo míňa a s kým uzatvára zmluvy. Údaje hlavného mesta (magistrát), bez rozpočtov mestských častí.</p>
-  </section>
+  </ScenaStranky>
 
   {!r ? <div class="card"><p>Dáta sa pripravujú.</p></div> : (
     <div id="financie" data-graf={r.graf} data-poz={grafPoz}>

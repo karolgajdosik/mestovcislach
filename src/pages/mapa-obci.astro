@@ -1,6 +1,7 @@
 ---
 // Mapa všetkých obcí Slovenska zafarbená podľa zvoleného ukazovateľa (kvantily – 7 rovnako početných skupín).
 // Body obcí a hranice krajov sa vykreslia pri zostavení; hodnoty načíta prehliadač z /data/obce-porovnanie.json.
+import ScenaStranky from '../components/ScenaStranky.astro';
 import Base from '../layouts/Base.astro';
 import { krajeMapy, bod, SIRKA, VYSKA } from '../lib/obce';
 import { ukazovatele, POLIA } from '../lib/ukazovatele-obci';
@@ -15,12 +16,12 @@ const body = ukazovatele().map((x, i) => {
 const VOLBY = POLIA.filter(([k]) => k !== 'pm10');
 ---
 <Base title="Mapa obcí Slovenska podľa ukazovateľa – mestovcislach.sk" description="Všetky obce Slovenska na jednej mape – vek, rast obyvateľov, vzdelanie, nezamestnanosť, účasť vo voľbách, klíma, rozpočet a odpad. Vyberte ukazovateľ a kliknite na obec.">
-  <section class="hero">
+  <ScenaStranky druh="tichy">
     <p class="kicker">Mapa</p>
     <h1>Mapa obcí Slovenska</h1>
     <p class="lead">Každý bod je obec (väčšie bodky = viac obyvateľov). Farba ukazuje zvolený ukazovateľ – od najnižších hodnôt (svetlá) po najvyššie (tmavá), v siedmich rovnako početných skupinách.</p>
     <p class="pozn" style="margin-top:8px"><a href="/datove-studio/">Dátové štúdio</a> – každá obec ako 3D mestečko postavené z údajov a mapa Slovenska, na ktorej je každá obec stĺp svetla.</p>
-  </section>
+  </ScenaStranky>
   <section class="card mo-mapa">
     <label class="mo-vyber">Ukazovateľ
       <select id="mo-ukaz">{VOLBY.map(([k, n, j]) => <option value={k} selected={k === 'vek'}>{n}{j ? ` (${j})` : ''}</option>)}</select>

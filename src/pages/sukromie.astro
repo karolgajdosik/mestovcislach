@@ -1,14 +1,15 @@
 ---
 // Ochrana súkromia – informácie o spracúvaní osobných údajov (čl. 13 a 14 GDPR).
+import ScenaStranky from '../components/ScenaStranky.astro';
 import Base from '../layouts/Base.astro';
 const AKTUALIZOVANE = '27. decembra 2026';
 ---
 <Base title="Ochrana súkromia – mestovcislach.sk" description="Ako web mestovcislach.sk zaobchádza s údajmi návštevníkov a s osobnými údajmi v zverejnených otvorených dátach.">
-  <section class="hero">
+  <ScenaStranky druh="tichy">
     <p class="kicker">mestovcislach.sk</p>
     <h1>Ochrana súkromia</h1>
     <p class="lead">Web nepoužíva cookies, nesleduje jednotlivých návštevníkov a neukladá ich otázky – návštevnosť meriame len v anonymných súhrnoch. Nižšie je presne popísané, kam sa pri návšteve dostanú vaše údaje a prečo zverejňujeme niektoré mená z otvorených dát.</p>
-  </section>
+  </ScenaStranky>
 
   <article class="card text">
     <h2>Kto web prevádzkuje</h2>

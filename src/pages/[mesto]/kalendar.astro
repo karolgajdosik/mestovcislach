@@ -1,5 +1,6 @@
 ---
 // Kalendár mesta: termíny pre obyvateľov a zasadnutia zastupiteľstva, odber do telefónu (ICS) – src/lib/kalendar.ts
+import ScenaStranky from '../../components/ScenaStranky.astro';
 import Base from '../../layouts/Base.astro';
 import '../../styles/stranka.css';
 import { MESTA, type Mesto } from '../../mesta';
@@ -21,11 +22,11 @@ const google = `https://calendar.google.com/calendar/render?cid=${encodeURICompo
 const TYP: Record<string, string> = { termin: 'Termín', zastupitelstvo: 'Zastupiteľstvo', volby: 'Voľby' };
 ---
 <Base title={`Kalendár ${m.v} – termíny a zastupiteľstvo do telefónu – mestovcislach.sk`} description={`${m.nazov}: zápis do ZŠ, prihlášky do MŠ a na SŠ, daňové priznanie, zasadnutia zastupiteľstva a voľby – ako kalendár, ktorý si pridáte do telefónu a sám sa aktualizuje.`}>
-  <section class="hero">
+  <ScenaStranky druh="tichy" mesto={m.slug}>
     <p class="kicker">Kalendár</p>
     <h1>Termíny <span translate="no">{m.v}</span> do vášho kalendára</h1>
     <p class="lead">Zápis do školy, prihlášky do škôlky, daňové priznanie, zasadnutia zastupiteľstva a voľby. Pridajte si kalendár do telefónu – pred dôležitým termínom vám pripomenie deň vopred a nové udalosti pribudnú samy.</p>
-  </section>
+  </ScenaStranky>
 
   <section class="card ka-odber">
     <h2>Pridať do kalendára</h2>

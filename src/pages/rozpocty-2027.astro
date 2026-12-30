@@ -1,6 +1,8 @@
 ---
 // Rozpočty krajských miest na rok 2027 – stav zverejnenia návrhov (scripts/zber_rozpocty.py → data/rozpocty-2027.json)
 // a kontext z účtovných závierok (data/mesta/hospodarenie.json). Prvé rozpočty nových zastupiteľstiev 2026 – 2030.
+import ScenaStranky from '../components/ScenaStranky.astro';
+import { tema } from '../lib/scena-stranky';
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../layouts/Base.astro';
@@ -33,14 +35,16 @@ const STAV: Record<string, [string, string]> = {
   schvaleny: ['Schválený', 'ok'], navrh: ['Návrh zverejnený', 'navrh'], dokumenty: ['Prvé dokumenty', 'navrh'], caka: ['Návrh zatiaľ nezverejnený', 'caka'],
 };
 const pocetNavrhov = mesta.filter((x) => x.stav !== 'caka').length;
+const hSc = mesta.filter((x) => x.h && x.obyv).map((x) => ({ n: x.m.nazov, v: x.h!.posledny.naklady / x.obyv, r: x.h!.rok })).sort((a, b) => b.v - a.v);
+const temySc = tema('Náklady na obyvateľa', '#ffc14d', hSc.map((x) => [x.n, x.v, eur(x.v)]), { ja: 0, velke: hSc[0] ? eur(hSc[0].v) : '', veta: `na obyvateľa boli náklady mesta ${hSc[0]?.n} v roku ${hSc[0]?.r}, najviac z krajských miest.`, popis: 'Každý stĺpec mincí je jedno krajské mesto, výška sú doterajšie náklady na obyvateľa, nie návrh rozpočtu.' });
 ---
 <Base title={`Rozpočty miest na rok ${ROK} – kedy a koľko – mestovcislach.sk`} description={`Návrhy rozpočtov krajských miest na rok ${ROK}: ktoré mesto už návrh zverejnilo, odkazy na dokumenty, termíny schvaľovania a koľko mesto hospodárilo doteraz.`}>
-  <section class="hero">
+  <ScenaStranky druh="mince" temy={temySc}>
     <p class="kicker">Samospráva</p>
     <h1>Rozpočty miest na rok {ROK}</h1>
     <p class="lead">Prvé rozpočty nových zastupiteľstiev. Každý deň kontrolujeme weby ôsmich krajských miest a hneď, ako mesto zverejní návrh rozpočtu, objaví sa tu s odkazom na dokument.</p>
     <p class="rz-poslat"><PoslatZnamemu text={`Rozpočty krajských miest na rok ${ROK}`} /></p>
-  </section>
+  </ScenaStranky>
 
   <ul class="rz-cisla" aria-label="Stav">
     <li><b>{pocetNavrhov} z {mesta.length}</b><span>miest už zverejnilo návrh alebo dokumenty k rozpočtu {ROK}</span></li>

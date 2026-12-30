@@ -2,6 +2,9 @@
 // Voľby v krajskom meste (okrem Bratislavy, ktorá má /bratislava/volby): komunálne voľby 2026 naživo – primátor,
 // porovnanie s 2022, mapa podľa mestských častí, zastupiteľstvo – a parlamentné a eurovoľby.
 // Počas volebnej noci sa web zostavuje s každým zberom (volby.yml) a stránka sa sama obnovuje.
+import { temyPanoramy } from '../../lib/scena-mesto';
+import ScenaStranky from '../../components/ScenaStranky.astro';
+import { tema, tvar } from '../../lib/scena-stranky';
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../../layouts/Base.astro';
@@ -36,13 +39,17 @@ const r = (rok: string, x: any) => ({ rok, ucast: x.ucast?.ucast_pct, kandidati:
 const nrsr = d.volby?.nrsr2023, ep = d.volby?.ep2024;
 const obrazok = nove && fs.existsSync(path.join(process.cwd(), 'public', 'og', `volby-${m.slug}.png`)) && kom?.primator?.length ? `/og/volby-${m.slug}.png` : null;
 const kr = (s: string) => { const q = skrat(s).split(' + '); return q.length > 3 ? `${q.slice(0, 3).join(' + ')} a ďalší` : q.join(' + '); };
+const temySc = [
+  ...temyPanoramy(m.slug, m.nazov, m.okresy ?? []).filter((t) => t.id === 'volby').map((t) => ({ ...t, n: 'Primátor' })),
+  ...tema('Zastupiteľstvo', '#6fd3ff', (kom?.zastupitelstvo?.mandaty ?? []).slice().sort((a: any, b: any) => b.mandaty - a.mandaty).slice(0, 8).map((x: any) => [kr(x.strany).split(' + ').slice(0, 2).join(' + '), x.mandaty, tvar(x.mandaty, 'mandát', 'mandáty', 'mandátov')]), { ja: 0, velke: String(kom?.zastupitelstvo?.poslancov ?? ''), veta: `poslancov má mestské zastupiteľstvo zvolené v roku ${komRok}.`, popis: 'Každý dom je jedna strana, koalícia alebo nezávislí, výška je počet mandátov.' }),
+];
 ---
 <Base title={`${titul} – mestovcislach.sk`} description={popis}>
-  <section class="hero">
+  <ScenaStranky druh="ulica" temy={temySc}>
     <p class="kicker">Voľby</p>
     <h1>{titul.replace(` ${m.nazov}`, '')} <span translate="no">{m.v}</span></h1>
     <p class="lead">Voľba primátora a mestského zastupiteľstva {m.v} – výsledky zo Štatistického úradu SR, účasť, porovnanie s voľbami 2022{kom?.mestske_casti?.length > 1 ? ' a mapa podľa mestských častí' : ''}.</p>
-  </section>
+  </ScenaStranky>
 
   <div class="vb-stav" id="vb-stav" data-stav={stav} role="status">
     {stav === 'pred' && <p><span class="vb-bod" aria-hidden="true"></span><strong>Voľby sú v sobotu 24. októbra 2026 (7:00 – 20:00).</strong> Výsledky sa tu objavia počas volebnej noci – Štatistický úrad kontrolujeme každých 15 minút a stránka sa sama obnoví. Zatiaľ ukazujeme výsledky z roku {komRok}.</p>}

@@ -98,7 +98,7 @@ export async function spustiScenu(host: HTMLElement, tvorba: (J: Jadro) => Scena
     // v pokoji stačí polovica snímok (batéria), pri pohybe kamery a ťahaní plná rýchlosť; bez pohybu sa kreslí len po zmene
     if (zive > 0) zive--; else if (pokoj) { last = t; return; } else { parna = !parna; if (parna) return; }
     const ms = t - last; last = t; okno++; if (ms > (zive > 0 ? 42 : 60)) pomale++; if (okno >= 24) { if (pomale > 16 && slabe < 2) { slabe++; velkost(); } okno = pomale = 0; }
-    snimka(Math.min(0.05, ms / 1000));
+    snimka(Math.min(0.05, Math.max(0, ms / 1000))); // čas snímky môže byť starší než „last“, záporný krok by kameru odhodil
   }
   const spusti = () => { if (!raf && !koniec) { last = performance.now(); okno = pomale = 0; raf = requestAnimationFrame(slucka); } };
   try { scena = await tvorba(J); } catch (e) { console.error(e); skonci(); return null; }

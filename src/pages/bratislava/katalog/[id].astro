@@ -1,5 +1,6 @@
 ---
 // Detail datasetu z katalógu: popis, automatický graf, tabuľka a stiahnutie v CSV.
+import ScenaStranky from '../../../components/ScenaStranky.astro';
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../../../layouts/Base.astro';
@@ -38,8 +39,10 @@ const popisMeta = `${t.nazov}. ${zhrnutie} ${extrem || bezUvodu}`.replace(/\s+/g
 ---
 <Base title={`${t.nazov} – Katalóg dát – mestovcislach.sk`} description={popisMeta}
   jsonld={dataset(t, { url: `/bratislava/katalog/${id}/`, json: `/data/tabulky/${id}.json`, mesto: 'Bratislava', vydavatel: 'Hlavné mesto SR Bratislava' })}>
-  <p class="spat"><a href="/bratislava/katalog">← Katalóg dát</a> · {t.kategoria}</p>
+  <ScenaStranky druh="tichy" mesto="bratislava">
+  <p class="kicker"><a href="/bratislava/katalog">← Katalóg dát</a> · {t.kategoria}</p>
   <h1>{t.nazov}</h1>
+  </ScenaStranky>
   {t.popis && <p class="lead">{t.popis}</p>}
   <p class="zhrnutie">V skratke: {zhrnutie} {extrem}</p>
   <p class="meta">

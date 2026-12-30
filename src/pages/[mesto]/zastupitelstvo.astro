@@ -1,6 +1,8 @@
 ---
 // Mestské zastupiteľstvo podľa posledných komunálnych volieb: primátor, zloženie podľa strán, zoznam poslancov
 // (len meno, strana, hlasy a obvod) a porovnanie s predchádzajúcim obdobím. Po zbere volieb 2026 sa obnoví samo.
+import ScenaStranky from '../../components/ScenaStranky.astro';
+import { tvar } from '../../lib/scena-stranky';
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../../layouts/Base.astro';
@@ -8,7 +10,7 @@ import '../../styles/stranka.css';
 import { MESTA, type Mesto } from '../../mesta';
 import { obdobia, bezTitulov, skrat } from '../../lib/zastupitelstvo';
 import { maSamospravu } from '../../lib/mapa';
-import { profily } from '../../lib/poslanci';
+import { kratkeMeno, profily } from '../../lib/poslanci';
 
 export function getStaticPaths() {
   return MESTA.filter((m) => m.aktivne && obdobia(m.slug).length).map((m) => ({ params: { mesto: m.slug }, props: { m } }));
@@ -47,14 +49,17 @@ const profilId = new Map(profily(m.slug).filter((x) => x.rok === teraz.rok).map(
 const profil = (meno: string) => (profilId.has(meno) ? `/${m.slug}/poslanci/${profilId.get(meno)}` : null);
 const ustanovujuce = (() => { try { return (JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'zasadnutia-ustanovujuce-2026.json'), 'utf-8')).mesta?.[m.slug] ?? []).find((x: any) => x.termin && x.ustanovujuce) ?? null; } catch { return null; } })();
 const volbyOdkaz = m.slug === 'bratislava' ? '/bratislava/volby#komunalne' : `/${m.slug}/volby`;
+const FS = ['#38b6f8', '#ff5d6c', '#5fe3a1', '#ffc14d', '#b98cff', '#ff8a5c', '#6ff0e0', '#ff8fc8', '#8fa0bf'], clenoviaSc = teraz.poslanci.slice().sort((a, b) => (b.hlasy ?? 0) - (a.hlasy ?? 0));
+const salaSc = { clenovia: clenoviaSc.map((p) => [kratkeMeno(p.meno), p.hlasy ?? null, null, profil(p.meno) ?? '']), farby: clenoviaSc.map((p) => FS[Math.min(8, Math.max(0, mandaty.findIndex((x) => x.strany === p.strany)))]) };
+const dlSc = [...(teraz.primator ? [{ s: 'Na čele mesta', b: kratkeMeno(teraz.primator.meno), ...(teraz.primator.podiel != null ? { e: `${des(teraz.primator.podiel)} % hlasov` } : {}) }] : []), ...mandaty.slice(0, 2).map((x) => ({ s: 'Najsilnejšie zastúpenie', b: tvar(x.mandaty, 'mandát', 'mandáty', 'mandátov'), e: x.kratko })), { s: 'Účasť a kandidáti', b: `Voľby ${teraz.rok}`, e: 'Výsledky volieb', u: volbyOdkaz }];
 ---
 <Base title={`Mestské zastupiteľstvo ${obdobie} – ${m.nazov} – mestovcislach.sk`} description={`${m.nazov}: kto sedí v mestskom zastupiteľstve ${obdobie}, zloženie podľa strán, kto mandát obhájil a kto je nový.`}>
-  <section class="hero">
+  <ScenaStranky druh="sala" udaje={salaSc} velke={String(teraz.poslancov)} veta={`poslancov zvolených v roku ${teraz.rok}.${pred ? ` Mandát obhájilo ${obhajili} z nich.` : ''}`} popis="Každá postavička je jeden zvolený člen, farba je strana alebo koalícia. Miesta sú podľa počtu hlasov. Kliknutím otvoríte profil." dlazdice={dlSc}>
     <p class="kicker">Samospráva</p>
     <h1>Mestské zastupiteľstvo <span translate="no">{m.v}</span> {obdobie}</h1>
     <p class="lead">Kto rozhoduje o meste: primátor a {teraz.poslancov} poslancov zvolených v komunálnych voľbách {teraz.rok}.
       {pred ? ` Porovnanie s obdobím ${pred.rok}–${teraz.rok} ukazuje, kto mandát obhájil a kto je v zastupiteľstve nový.` : ''}</p>
-  </section>
+  </ScenaStranky>
 
   {scitava && (
     <aside class="card upozornenie" role="status">

@@ -5,10 +5,10 @@ import { esc, kopie, std, svet, spustiScenu, type Menovka, type Scena } from './
 /** c = farba, d = [popis, hodnota, text hodnoty], ja = zvýraznený dom, zn = domy s menovkou */
 export type TemaUlice = { c: string; d: [string, number, string][]; ja: number; zn: number[] };
 export type Ulica = { ukaz(i: number): void };
-const N = 12, VYS = 5.6;
+const N = 12;
 
 export async function ulica(host: HTMLElement, TEMY: TemaUlice[], slug: string): Promise<Ulica | null> {
-  let von: Ulica | null = null;
+  let von: Ulica | null = null; const dedina = slug === 'dedina', mince = slug === 'mince', VYS = dedina ? 3.6 : mince ? 5 : 5.6;
   const J = await spustiScenu(host, ({ V, menovka, zrus, let3, skok }): Scena => {
     const S = new T.Scene(); S.fog = new T.Fog(0x0a1024, 26, 70);
     S.add(new T.Mesh(new T.SphereGeometry(120, 32, 16), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, vertexShader: 'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec3 p;void main(){float h=clamp(p.y*2.2+.12,0.,1.);vec3 c=mix(vec3(.33,.13,.24),vec3(.05,.05,.19),smoothstep(0.,.45,h));c=mix(c,vec3(.008,.012,.05),smoothstep(.3,1.,h));gl_FragColor=vec4(c,1.);}' })));
@@ -21,8 +21,10 @@ export async function ulica(host: HTMLElement, TEMY: TemaUlice[], slug: string):
     const hg = new T.BufferGeometry(), hp: number[] = []; for (let i = 0; i < 420; i++) { const a = r() * 6.28, b = 0.1 + r() * 1.2; hp.push(Math.cos(a) * Math.cos(b) * 90, Math.sin(b) * 90, Math.sin(a) * Math.cos(b) * 90); } hg.setAttribute('position', new T.Float32BufferAttribute(hp, 3)); S.add(new T.Points(hg, new T.PointsMaterial({ color: 0xcfe0ff, size: 0.28, fog: false, transparent: true, opacity: 0.8 })));
     // vzdialená silueta mesta
     const sil = std(0x141a33, { roughness: 1 }), oknoS = svet(0xffb45c, 0.9), domy: { p: [number, number, number]; s: [number, number, number] }[] = [], okienka: { p: [number, number, number] }[] = [];
-    for (let i = 0; i < 46; i++) { const h = 0.8 + r() * 2.2, w = 1 + r() * 1.4, x = -34 + i * 1.5, z = -9 - r() * 4; domy.push({ p: [x, h / 2, z], s: [w, h, 1.5] }); for (let k = 0; k < 3; k++) if (r() < 0.6) okienka.push({ p: [x + (r() - 0.5) * w * 0.7, 0.3 + r() * (h - 0.5), z + 0.76] }); }
+    for (let i = 0; i < 46; i++) { const h = dedina ? 0.5 + r() * 0.5 : 0.8 + r() * 2.2, w = 1 + r() * 1.4, x = -34 + i * 1.5, z = -9 - r() * 4; domy.push({ p: [x, h / 2, z], s: [w, h, 1.5] }); for (let k = 0; k < 3; k++) if (r() < 0.6) okienka.push({ p: [x + (r() - 0.5) * w * 0.7, 0.3 + r() * (h - 0.5), z + 0.76] }); }
     S.add(kopie(new T.BoxGeometry(1, 1, 1), sil, domy, false), kopie(new T.BoxGeometry(0.09, 0.13, 0.02), oknoS, okienka, false));
+    // dedina má za domami kopce
+    if (dedina) for (let i = 0; i < 9; i++) { const k = new T.Mesh(new T.SphereGeometry(1, 32, 16), std(i % 2 ? 0x16283a : 0x1a3040, { roughness: 1 })); k.scale.set(9 + r() * 5, 2.4 + r() * 2.8, 5); k.position.set(-38 + i * 9.5, -0.4, -19 - r() * 6); S.add(k); }
     // Trnava má v pozadí mestskú vežu a kostol s dvoma vežami, ostatné mestá len siluetu (nič, čo v meste nie je)
     if (slug === 'trnava') {
       const kam_ = std(0x4a4468), med = std(0x2f6a66), okno = svet(0xffc66b, 1.6), kus = (g: T.BufferGeometry, m: T.Material, x: number, y: number, z: number) => { const a = new T.Mesh(g, m); a.position.set(x, y, z); S.add(a); }, B = (a: number, b: number, c: number) => new T.BoxGeometry(a, b, c), K = (a: number, h: number, n = 8) => new T.ConeGeometry(a, h, n);
@@ -38,6 +40,8 @@ export async function ulica(host: HTMLElement, TEMY: TemaUlice[], slug: string):
       const b = new T.Mesh(new T.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), [st, st, sil, sil, st, st]), sm = std(0xffffff), a = new T.Mesh(strecha, sm), kom = new T.Mesh(new T.BoxGeometry(0.13, 0.42, 0.13), std(0x70403a)); kom.position.set(0.25, 0.32, 0.1); a.add(kom); a.castShadow = b.castShadow = b.receiveShadow = true; g.add(b, a); S.add(g);
       return { g, b, a, m, sm, h: 0.01, ch: 0, x: 0, cx: 0, w: 1, cw: 1 };
     });
+    // peniaze: namiesto domov stĺpce mincí
+    if (mince) { const c = document.createElement('canvas'); c.width = 8; c.height = 64; const x = c.getContext('2d')!; const g = x.createLinearGradient(0, 0, 0, 64); g.addColorStop(0, '#6b4a12'); g.addColorStop(0.12, '#ffe9a8'); g.addColorStop(0.5, '#f0b93c'); g.addColorStop(0.9, '#c98a1e'); g.addColorStop(1, '#5a3c0c'); x.fillStyle = g; x.fillRect(0, 0, 8, 64); const t0 = new T.CanvasTexture(c); t0.colorSpace = T.SRGBColorSpace; t0.wrapS = t0.wrapT = T.RepeatWrapping; D.forEach((q) => { const t = t0.clone(); q.m = [t]; q.b.geometry = new T.CylinderGeometry(0.5, 0.5, 1, 48).translate(0, 0.5, 0); const bok = new T.MeshStandardMaterial({ map: t, metalness: 0.45, roughness: 0.32, emissive: 0xffb02e, emissiveIntensity: 0.1, emissiveMap: t }); q.b.material = [bok, q.sm, q.sm]; q.a.geometry = new T.CylinderGeometry(0.4, 0.4, 0.03, 48); q.a.clear(); }); }
     // stromy, lampy a autá pred domami
     const ks = new T.ConeGeometry(0.3, 1, 9).translate(0, 0.5, 0), str: { p: [number, number, number]; s: [number, number, number] }[][] = [[], []];
     for (let i = 0; i < 34; i++) { const v = 0.55 + r() * 0.5, x = -33 + i * 2 + r(), z = 4.7 + r() * 1.2; for (let j = 0; j < 3; j++) str[i % 2].push({ p: [x, v * (0.12 + j * 0.27), z], s: [1 - j * 0.24, v * 0.55, 1 - j * 0.24] }); }
@@ -60,7 +64,7 @@ export async function ulica(host: HTMLElement, TEMY: TemaUlice[], slug: string):
         let3(...((V.mobil ? [new T.Vector3(-2, 4.2, 22.5), new T.Vector3(0, 3.1, 0)] : [new T.Vector3(-5, 3.6, 20.5).multiplyScalar(Math.max(1, 2.9 / (V.w / V.h))), new T.Vector3(0.6, 3.3, 0)]) as [T.Vector3, T.Vector3]), prva ? 2400 : 600);
       },
       krok(t, dt) {
-        const e = 1 - Math.exp(-dt * 4.2); D.forEach((q) => { q.h += (q.ch - q.h) * e; q.x += (q.cx - q.x) * e; q.w += (q.cw - q.w) * e; q.g.visible = q.h > 0.03; q.g.position.set(q.x, 0, 0); q.b.scale.set(q.w, q.h, 1.1); q.a.scale.set(q.w, q.w, 1.02); q.a.position.y = q.h; q.m.forEach((x) => x.repeat.set(1, Math.max(0.12, q.h / 3.2))); });
+        const e = 1 - Math.exp(-dt * 4.2); D.forEach((q) => { q.h += (q.ch - q.h) * e; q.x += (q.cx - q.x) * e; q.w += (q.cw - q.w) * e; q.g.visible = q.h > 0.03; q.g.position.set(q.x, 0, 0); q.b.scale.set(q.w, q.h, mince ? q.w : 1.1); q.a.scale.set(q.w, q.w, mince ? q.w : 1.02); q.a.position.y = q.h; q.m.forEach((x) => x.repeat.set(1, mince ? Math.max(1, Math.round(q.h / 0.17)) : dedina ? 0.25 + q.h / 14 : Math.max(0.12, q.h / 3.2))); });
         zn.forEach(({ m, j }) => m.bod.set(D[j].x, D[j].h + D[j].w * 0.55 + 0.1, 0)); auta.forEach((a) => (a.g.position.x = a.sm * (((t * a.v + a.o) % 60) - 30)));
       },
     };

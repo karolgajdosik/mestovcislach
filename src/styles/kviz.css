@@ -109,6 +109,7 @@
 .kz-temy button { min-height: 44px; padding: 0 16px; border: 1px solid #40557f; border-radius: 12px; background: #0e1a33b8; color: var(--biela); font: inherit; font-weight: 500; cursor: pointer; }
 .kz-temy button:hover { border-color: var(--svetlo); }
 .kz-uvod .kz-hlavne { margin-top: 26px; }
+.kz-yt { margin: 16px 0 0; } .kz-yt a { color: #c9d6ec; }
 .kz-akcie { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 
 .kz-pod { display: grid; gap: 28px; margin: 34px 0 8px; }

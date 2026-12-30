@@ -1,5 +1,7 @@
 ---
 // Kraj: mapa okresov, okresy s počtom obyvateľov a obcí, najväčšie obce (data/obce/, scripts/zber_obce.py).
+import ScenaStranky from '../../components/ScenaStranky.astro';
+import { vyrez } from '../../lib/scena-stranky';
 import PonukaNazov from '../../components/PonukaNazov.astro';
 import Base from '../../layouts/Base.astro';
 import '../../styles/stranka.css';
@@ -26,15 +28,16 @@ const stredy = okresy.map((o) => {
 });
 const najvacsie = k.okresy.flatMap((o) => o.obce).filter((o) => o.obyvatelia).sort((a, b) => b.obyvatelia! - a.obyvatelia!).slice(0, 12);
 const krajske = najvacsie.find((o) => webMesta(o.nazov));
+const mapaSc = { okresy: k.okresy.map((o) => o.nazov), menovky: k.okresy.map((o) => o.obce.slice().sort((a, b) => (b.obyvatelia ?? 0) - (a.obyvatelia ?? 0))[0]).filter(Boolean).map(odkaz), vyrez: vyrez(k.okresy.flatMap((o) => o.obce).filter((o) => o.poloha).map((o) => o.poloha!)) };
 ---
 <Base title={`${k.nazov} – okresy, mestá, obce a počet obyvateľov – mestovcislach.sk`} description={`${k.nazov}: ${k.okresy.length} okresov a ${k.obci} obcí s ${fmt(k.obyvatelia)} obyvateľmi. Obyvatelia, sčítanie 2021 a komunálne voľby 2026 v každej obci.`}
   drobceky={[[k.nazov, `/${k.slug}`]]}>
-  <section class="hero">
+  <ScenaStranky druh="mapa" udaje={mapaSc} velke={fmt(k.obyvatelia)} veta={`obyvateľov v ${k.obci} obciach a mestách, okresov je ${k.okresy.length}.`} popis="Každý stĺp svetla je jedna obec kraja. Kliknutím otvoríte jej stránku.">
     <p class="ob-cesta"><a href="/">Slovensko</a></p>
     <PonukaNazov typ="kraja" pre={k.nazov}><h1>{k.nazov}</h1></PonukaNazov>
     <p class="lead">Všetky obce a mestá kraja – počet obyvateľov, sčítanie 2021 a komunálne voľby 2026.{krajske && <> Najviac údajov má krajské mesto <a href={webMesta(krajske.nazov)!} translate="no">{krajske.nazov}</a>.</>}</p>
     <p class="ob-studio"><a href={`/datove-studio/?o=${encodeURIComponent(`kraj:${k.nazov}`)}`}>Kraj ako 3D mesto z čísel</a><a href={`/datove-studio/?o=${encodeURIComponent(`kraj:${k.nazov}`)}&v=susedia`}>Kraje na mape</a></p>
-  </section>
+  </ScenaStranky>
 
   <ul class="ob-cisla">
     <li><b>{fmt(k.obyvatelia)}</b><span>obyvateľov</span></li>

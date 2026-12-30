@@ -9,6 +9,7 @@ import VolebnaNoc from '../components/VolebnaNoc.astro';
 import SutazPas from '../components/SutazPas.astro';
 import NajdiObec from '../components/NajdiObec.astro';
 import MojPrehlad from '../components/MojPrehlad.astro';
+import YtNajnovsie from '../components/YtNajnovsie.astro';
 import MojaObec from '../components/MojaObec.astro';
 import PasPodklady from '../components/PasPodklady.astro';
 import ScenaUvodu from '../components/ScenaUvodu.astro';
@@ -74,6 +75,7 @@ const ukazka = obceVsetky.find((o) => o.nazov === 'Miloslavov'); // príklad v p
     </section>
   )}
 
+  <YtNajnovsie />
   <MojaObec />
   <NajdiObec />
   {ukazka && <PasPodklady uvod kod={ukazka.kod} nazov={ukazka.nazov} />}

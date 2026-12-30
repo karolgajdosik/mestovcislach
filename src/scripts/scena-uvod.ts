@@ -8,22 +8,23 @@ export type ObecMapy = { n: string; ok: string; u: string; lat: number | null; l
 export type TemaMapy = { farba: string; /** obyvatelia: logaritmická výška */ log?: boolean; t: (v: number) => string };
 export type Mapa = { tema(i: number): void; vyber(i: number | null): void };
 
-export async function mapaUvodu(host: HTMLElement, O: ObecMapy[], TEMY: TemaMapy[], mesta: number[], tema0: number, priKliku: (i: number) => void): Promise<Mapa | null> {
+export async function mapaUvodu(host: HTMLElement, O: ObecMapy[], TEMY: TemaMapy[], mesta: number[], tema0: number, priKliku: (i: number) => void, /** výrez na kraj či okres: stred a veľkosť v stupňoch */ vyrez?: { lat: number; lon: number; d: number; /** obrys okresu */ okres?: string }): Promise<Mapa | null> {
   let von: Mapa | null = null;
   const J = await spustiScenu(host, async ({ V, pokoj, menovka, zrus, let3, skok, naPlatno }): Promise<Scena> => {
     await nacitajRelief(); const N = O.length, S = new T.Scene(), { r, vys } = relief();
     S.add(new T.Mesh(new T.SphereGeometry(180, 32, 16), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, vertexShader: 'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec3 p;void main(){gl_FragColor=vec4(mix(vec3(.012,.05,.17),vec3(.004,.008,.03),smoothstep(-.85,-.15,p.y)),1.);}' })));
     S.add(new T.HemisphereLight(0xaecbff, 0x0a1022, 1.7)); const sl = new T.DirectionalLight(0xdce9ff, 5.2); sl.position.set(-14, 9, -10); S.add(sl);
     S.add(terenMesh(), hranaKrajiny(), ciara(r.hranica, null, 0x9cc8ff, 0.95)); r.kraje.forEach((k) => S.add(ciara(k, null, 0xa9cbff, 0.4)));
-    // stĺpy svetla, výška sa prelieva v grafickej karte
-    const cyl = new T.CylinderGeometry(0.045, 0.065, 1, 6).translate(0, 0.5, 0), ig = new T.InstancedBufferGeometry(); ig.index = cyl.index; ig.setAttribute('position', cyl.attributes.position); ig.instanceCount = N;
+    if (vyrez?.okres) { const i = r.okresyN.indexOf(vyrez.okres); if (i >= 0) S.add(ciara(r.okresy[i], null, 0xffd9c2, 1)); }
+    // stĺpy svetla (pri výreze nižšie a tenšie, aby sa zmestili do záberu), výška sa prelieva v grafickej karte
+    const mer = vyrez ? Math.min(1, 0.16 + vyrez.d * 0.062) : 1, HOR = 4.2 * mer, cyl = new T.CylinderGeometry(0.045 * (0.3 + 0.7 * mer), 0.065 * (0.3 + 0.7 * mer), 1, 6).translate(0, 0.5, 0), ig = new T.InstancedBufferGeometry(); ig.index = cyl.index; ig.setAttribute('position', cyl.attributes.position); ig.instanceCount = N;
     const at = (k: number) => new T.InstancedBufferAttribute(new Float32Array(N * k), k), po = at(3), h0 = at(1), h1 = at(1), od = at(1);
     O.forEach((o, i) => { if (o.lat == null || o.lon == null) po.setXYZ(i, 0, -99, 0); else { po.setXYZ(i, X(o.lon), vys(o.lon, o.lat) - 0.03, Z(o.lat)); od.array[i] = (X(o.lon) + 22) * 0.028; } });
     ig.setAttribute('po', po); ig.setAttribute('h0', h0); ig.setAttribute('h1', h1); ig.setAttribute('od', od);
-    const uu = { t: { value: 9 }, f0: { value: new T.Color() }, f1: { value: new T.Color(TEMY[tema0].farba) } };
-    const sm = new T.Mesh(ig, new T.ShaderMaterial({ uniforms: uu, transparent: true, depthWrite: false, blending: T.AdditiveBlending, vertexShader: 'attribute vec3 po;attribute float h0,h1,od;uniform float t;varying float y,h,q;void main(){q=clamp((t-od)/.8,0.,1.);q=1.-(1.-q)*(1.-q)*(1.-q);h=mix(h0,h1,q);y=position.y;float s=h<.001?0.:1.;vec3 p=vec3(position.x*s,position.y*(.03+h*h*4.2)*s,position.z*s)+po;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}', fragmentShader: 'varying float y,h,q;uniform vec3 f0,f1;void main(){float w=clamp(y,.0001,1.);vec3 f=mix(f0,f1,q);float j=smoothstep(.35,1.,h);j*=j;f=mix(f*f*1.1,mix(f,vec3(1.),.22*j),j);gl_FragColor=vec4(f*(.42+pow(w,1.5)*(.6+j*1.1)),(.3+.4*j)*(.3+.7*w));}' })); sm.frustumCulled = false; S.add(sm);
+    const uu = { m: { value: HOR }, t: { value: 9 }, f0: { value: new T.Color() }, f1: { value: new T.Color(TEMY[tema0].farba) } };
+    const sm = new T.Mesh(ig, new T.ShaderMaterial({ uniforms: uu, transparent: true, depthWrite: false, blending: T.AdditiveBlending, vertexShader: 'attribute vec3 po;attribute float h0,h1,od;uniform float t,m;varying float y,h,q;void main(){q=clamp((t-od)/.8,0.,1.);q=1.-(1.-q)*(1.-q)*(1.-q);h=mix(h0,h1,q);y=position.y;float s=h<.001?0.:1.;vec3 p=vec3(position.x*s,position.y*(.03+h*h*m)*s,position.z*s)+po;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}', fragmentShader: 'varying float y,h,q;uniform vec3 f0,f1;void main(){float w=clamp(y,.0001,1.);vec3 f=mix(f0,f1,q);float j=smoothstep(.35,1.,h);j*=j;f=mix(f*f*1.1,mix(f,vec3(1.),.22*j),j);gl_FragColor=vec4(f*(.42+pow(w,1.5)*(.6+j*1.1)),(.3+.4*j)*(.3+.7*w));}' })); sm.frustumCulled = false; S.add(sm);
     const maj = [0, 1, 2].map(() => { const m = new T.Mesh(new T.RingGeometry(0.9, 1, 48).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: 0xff4d5e, transparent: true, depthTest: false })); m.visible = false; S.add(m); return m; });
-    let o = tema0, ja: number | null = null, zn: Menovka[] = []; const vyska = (i: number) => 0.03 + h1.array[i] ** 2 * 4.2, naMape = (i: number) => O[i].lat != null && O[i].lon != null;
+    let o = tema0, ja: number | null = null, zn: Menovka[] = []; const vyska = (i: number) => 0.03 + h1.array[i] ** 2 * HOR, naMape = (i: number) => O[i].lat != null && O[i].lon != null;
     function znacky() {
       zn.forEach(zrus); const daj = (i: number, t: string) => { const v = O[i].h[o], m = menovka(`${esc(O[i].n)}<b>${v == null ? '–' : TEMY[o].t(v)}</b>`, t); m.bod.set(po.array[i * 3], po.array[i * 3 + 1] + vyska(i) + 0.15, po.array[i * 3 + 2]); return m; };
       zn = mesta.filter((i) => i !== ja && naMape(i)).map((i) => daj(i, '')); if (ja != null && naMape(ja)) zn.push(daj(ja, 'ja'));
@@ -35,7 +36,7 @@ export async function mapaUvodu(host: HTMLElement, O: ObecMapy[], TEMY: TemaMapy
       uu.f0.value.copy(uu.f1.value); uu.f1.value.set(TEMY[i].farba); uu.t.value = pokoj ? 9 : 0; znacky();
     }
     // celé Slovensko v zábere: na mobile kolmejšie a z diaľky, na úzkom okne ďalej
-    const celok = (ms: number) => let3(...((V.mobil ? [new T.Vector3(-0.8, 36, 42).multiplyScalar(Math.max(1, 1.42 / (V.w / V.h))), new T.Vector3(-0.1, 0.6, 0.2)] : [new T.Vector3(-3, 19, 29).multiplyScalar(Math.max(1, 3 / (V.w / V.h))), new T.Vector3(-0.4, 0.4, 0.2)]) as [T.Vector3, T.Vector3]), ms);
+    const celok = (ms: number) => { if (vyrez) { const x = X(vyrez.lon), z = Z(vyrez.lat), k = vyrez.d * (V.mobil ? 1.5 : Math.max(1, 2.6 / (V.w / V.h))); let3(new T.Vector3(x - 0.12 * k, 0.86 * k + 1.2, z + 0.9 * k), new T.Vector3(x, 0.5, z - 0.06 * k), ms); return; } let3(...((V.mobil ? [new T.Vector3(-0.8, 36, 42).multiplyScalar(Math.max(1, 1.42 / (V.w / V.h))), new T.Vector3(-0.1, 0.6, 0.2)] : [new T.Vector3(-3, 19, 29).multiplyScalar(Math.max(1, 3 / (V.w / V.h))), new T.Vector3(-0.4, 0.4, 0.2)]) as [T.Vector3, T.Vector3]), ms); };
     function vyber(i: number | null, ms = 1600) { ja = i; znacky(); if (i == null || !naMape(i)) { celok(ms); return; } const x = po.array[i * 3], z = po.array[i * 3 + 2]; let3(new T.Vector3(x - 3, 16, z + 19), new T.Vector3(x, 1, z), ms); }
     tema(tema0); von = { tema, vyber };
     return {

@@ -1,6 +1,8 @@
 ---
 // Samospráva krajského mesta: zmluvy, faktúry a objednávky + hlasovania poslancov z portálu mesta (data/mesta/samosprava-<slug>.json),
 // inak zmluvy z Centrálneho registra zmlúv (data/mesta/crz-<slug>.json, scripts/zber_zmluvy_mesta.py).
+import ScenaStranky from '../../components/ScenaStranky.astro';
+import { temaRokov, mil as milS } from '../../lib/scena-stranky';
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../../layouts/Base.astro';
@@ -46,15 +48,20 @@ const hGraf = h ? JSON.stringify({ roky: hRoky, vynosy: hRoky.map((r) => h.roky[
 const STRUKTURA_V: [string, string][] = [['danove_vynosy', 'Daňové výnosy (podiel na dani z príjmov, daň z nehnuteľností…)'], ['poplatky', 'Poplatky (odpad a iné)'], ['transfery_prijate', 'Transfery od štátu, EÚ a iných'], ['trzby', 'Tržby za služby a predaj']];
 const STRUKTURA_N: [string, string][] = [['transfery_dane', 'Transfery (školy, dopravný podnik, organizácie mesta, dotácie)'], ['osobne_naklady', 'Mzdy a odvody zamestnancov mesta'], ['sluzby', 'Služby (údržba, opravy, odpad…)'], ['odpisy', 'Odpisy majetku'], ['spotreba', 'Materiál a energie'], ['uroky', 'Úroky']];
 const graf = JSON.stringify({ roky, rady: fin.map((x) => ({ typ: x.typ, sumy: roky.map((r) => x.roky[r]?.suma ?? null) })) });
+const temySc = h ? [
+  ...temaRokov('Príjmy', '#ffc14d', Object.fromEntries(hRoky.map((r) => [r, h.roky[r].vynosy])), milS, { veta: (r) => `výnosy mesta za rok ${r}. ${naObyv(h.posledny.vynosy) ? `Je to ${naObyv(h.posledny.vynosy)}.` : ''}`, popis: 'Každý stĺpec mincí je jeden rok, výška sú výnosy podľa účtovnej závierky.' }),
+  ...temaRokov('Výdavky', '#ff8a5c', Object.fromEntries(hRoky.map((r) => [r, h.roky[r].naklady])), milS, { veta: (r) => `náklady mesta za rok ${r}.`, popis: 'Každý stĺpec mincí je jeden rok, výška sú náklady podľa účtovnej závierky.' }),
+  ...temaRokov('Dlh', '#ff5d6c', Object.fromEntries(Object.keys(h.dlh).map((r) => [r, h.dlh[r]?.dlh])), milS, { veta: (r) => `dlh mesta k 31. 12. ${r}.`, popis: 'Každý stĺpec mincí je jeden rok, výška je dlh podľa ministerstva financií.' }),
+] : [];
 ---
 <Base title={`Samospráva – ${m.nazov} – mestovcislach.sk`} description={`${m.nazov}: zmluvy, faktúry a objednávky mesta, najväčší dodávatelia, dotácie a ako hlasovali poslanci mestského zastupiteľstva.`}>
-  <section class="hero">
+  <ScenaStranky druh="mince" temy={temySc}>
     <p class="kicker">Samospráva</p>
     <h1>{d.crz ? 'Peniaze a zmluvy mesta' : 'Kam idú peniaze a ako sa hlasuje'} <span translate="no">{m.v}</span></h1>
     {d.crz
       ? <p class="lead">Hospodárenie a dlh mesta z účtovných závierok a zmluvy z <a href={d.portal}>Centrálneho registra zmlúv</a> od roku {crz.od.slice(0, 4)} – s kým mesto uzatvára zmluvy, na koľko a komu dáva dotácie.</p>
       : <p class="lead">Zmluvy, faktúry a objednávky mesta a hlasovania poslancov z otvorených dát mesta (<a href={d.portal}>{portalNazov}</a>).</p>}
-  </section>
+  </ScenaStranky>
 
   {h && (
     <>

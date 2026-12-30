@@ -1,6 +1,7 @@
 ---
 // Stav dát: kedy sa ktorý dátový súbor naposledy aktualizoval (pole „aktualizovane“, pri zostavení webu)
 // a posledné behy automatických zberov (GitHub Actions – verejné API, načíta prehliadač).
+import ScenaStranky from '../components/ScenaStranky.astro';
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../layouts/Base.astro';
@@ -28,11 +29,11 @@ const d = (s: string) => `${Number(s.slice(8, 10))}. ${Number(s.slice(5, 7))}. $
 const zostavene = new Date().toISOString();
 ---
 <Base title="Stav dát – kedy sa čo aktualizovalo – mestovcislach.sk" description="Prehľad aktualizácie všetkých dátových zdrojov mestovcislach.sk a posledných automatických zberov dát.">
-  <section class="hero">
+  <ScenaStranky druh="tichy">
     <p class="kicker">Transparentnosť</p>
     <h1>Stav dát</h1>
     <p class="lead">Kedy sa ktorý zdroj naposledy aktualizoval a ako dopadli automatické zbery. Ročné štatistiky sa prirodzene menia raz za rok, denné zdroje (zmluvy, stavby, výstrahy) každý deň. Web zostavený {d(zostavene.slice(0, 10))}.</p>
-  </section>
+  </ScenaStranky>
 
   <section class="card" id="zbery">
     <h2>Posledné automatické zbery</h2>

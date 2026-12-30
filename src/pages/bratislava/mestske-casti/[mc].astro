@@ -1,5 +1,8 @@
 ---
 // Profil mestskej časti: všetky údaje webu o jednej časti na jednom mieste, s porovnaním s celým mestom.
+import { kratkeMeno } from '../../../lib/poslanci';
+import ScenaStranky from '../../../components/ScenaStranky.astro';
+import { tema, temaRokov } from '../../../lib/scena-stranky';
 import fs from 'node:fs';
 import PozriObec from '../../../components/PozriObec.astro';
 import { videoCasti } from '../../../lib/video-data';
@@ -78,11 +81,19 @@ const videoMc = videoCasti({ nazov: p.mc, mesto: 'Bratislava', slug: `bratislava
   ucast: p.volby.starosta?.ucast ?? null, nez: p.nezamestnanost?.pdu ?? null });
 const polMc = polohaCasti('bratislava', p.mc);
 const preletMc = polMc ? { stred: polMc.stred, bbox: polMc.bbox, km2: p.obyvatelia.rozloha, titulky: [[p.mc, 'mestská časť Bratislavy'], [`${fmt(p.obyvatelia.pocet)} obyvateľov`, p.obyvatelia.zmena10 != null ? `${znam(p.obyvatelia.zmena10)} za 10 rokov` : ''], [`${des(p.obyvatelia.rozloha)} km²`, p.obyvatelia.hustota != null ? `${fmt(p.obyvatelia.hustota)} obyvateľov na km²` : ''], [p.mc, 'Ďalšie čísla nájdete nižšie na stránke']] as [string, string][], pamiatky: pamiatkyPreletu(...[kodyCasti('bratislava')[p.mc]].filter(Boolean)) } : null;
+const kandSc = p.volby.starosta_kandidati.slice(0, 8);
+const temySc = [
+  ...temaRokov('Ľudia', '#ff8a5c', Object.fromEntries(p.obyvatelia.roky.filter(([r]) => Number(r) >= 1996 && (Number(p.obyvatelia.rok) - Number(r)) % 3 === 0)), fmt, { velke: fmt(p.obyvatelia.pocet), veta: (r) => `obyvateľov k 31. 12. ${r}.${p.obyvatelia.zmena10 != null ? ` Za desať rokov ${znam(p.obyvatelia.zmena10)}.` : ''}`, popis: 'Každý dom je jeden rok, výška je počet obyvateľov.' }),
+  ...(p.volby.starosta ? tema('Voľby', '#ffd166', kandSc.map((x) => [kratkeMeno(x.meno), x.podiel, `${des(x.podiel)} %`]), { ja: Math.max(0, kandSc.findIndex((x) => x.meno === p.volby.starosta!.meno)), velke: `${des(p.volby.starosta.podiel)} %`, veta: `hlasov a víťazstvo vo voľbe starostu 2022: ${kratkeMeno(p.volby.starosta.meno)}.`, popis: 'Každý dom je jeden kandidát, výška je podiel hlasov.' }) : []),
+];
 ---
 <Base title={`${p.mc} – mestská časť Bratislavy – mestovcislach.sk`} description={popis}>
   <nav class="drobky" aria-label="Kde sa nachádzate"><a href="/bratislava/mestske-casti">Mestské časti</a> <span aria-hidden="true">/</span> <span translate="no">{p.mc}</span></nav>
-  <section class="hero">
+  <ScenaStranky druh="ulica" temy={temySc}>
+    <p class="kicker">Mestská časť Bratislavy</p>
     <h1 translate="no">{p.mc}</h1>
+  </ScenaStranky>
+  <section class="hero hero-pod">
     <ul class="zakladne">
       <li><strong>{fmt(p.obyvatelia.pocet)}</strong> obyvateľov ({p.obyvatelia.rok})</li>
       <li><strong>{des(p.obyvatelia.rozloha)}</strong> km²</li>
