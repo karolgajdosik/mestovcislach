@@ -1,8 +1,10 @@
 """Testy zverejňovania na sociálne siete (bez siete): python scripts/test_socialne.py"""
 import datetime as dt
 import json
+import subprocess
 import tempfile
 import unittest
+from dataclasses import replace
 from pathlib import Path
 from unittest import mock
 
@@ -28,6 +30,36 @@ class Vyber(unittest.TestCase):
     def test_preruseny_beh_zastavi(self):
         with self.assertRaises(s.Chyba):
             s.vyber([p(fb=s.PREBIEHA), p("b")], DNES)
+
+
+class Nasadenie(unittest.TestCase):
+    """Skutočné commity v dočasnom repozitári: web sa nasadí len vtedy, keď sa zmení to, čo ukazuje."""
+
+    def sprava(self, w, popis):
+        with tempfile.TemporaryDirectory() as t:
+            def git(*a, kde=f"{t}/kopia"):
+                return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=kde, check=True, capture_output=True, text=True).stdout.strip()
+            git("init", "-q", "--bare", "-b", "main", "von.git", kde=t)
+            git("clone", "-q", "von.git", "kopia", kde=t)
+            git("commit", "-q", "--allow-empty", "-m", "start")
+            git("push", "-q", "origin", "HEAD:main")
+            git("branch", "-q", "--set-upstream-to=origin/main")
+            w = replace(w, priecinok=Path(t) / "kopia" / "x")
+            (w.priecinok / "a").mkdir(parents=True)
+            with mock.patch.object(s, "git", git):
+                s.uloz(w, p(), popis)
+            return git("log", "-1", "--format=%s", "origin/main")
+
+    def test_len_zverejnene_videa_mesta(self):
+        reel = s.REELS[0]
+        for w, popis, nasadi in ((reel, "ig zverejnené", True), (reel, "yt zverejnené", True), (reel, "ig prebieha", False), (reel, "fb nevyšlo, skúsi sa znova", False),
+                                 (s.REELS[1], "ig zverejnené", False), (s.WEBY[0], "ig zverejnené", False), (s.PRIBEHY[0], "ig zverejnené", False), (s.MESTO_DNA, "ig zverejnené", False)):
+            sprava = self.sprava(w, popis)
+            self.assertEqual(sprava, f"{'' if nasadi else '[CF-Pages-Skip] '}Sociálne siete: a – {popis}")
+
+    def test_zasoba_youtube(self):
+        import youtube
+        self.assertTrue(s.meni_web(youtube.WEB, "yt zverejnené") and s.meni_web(youtube.ZASOBA, "yt zverejnené"))
 
 
 class MestoDna(unittest.TestCase):
@@ -379,13 +411,14 @@ class Reels(unittest.TestCase):
                 if chyba_pri_obale and "cover_url" in d:
                     raise s.Odmietnute("obal nie")
             return {"id": "k", "uri": "https://rupload.facebook.com/a", "status_code": "FINISHED"}
-        with mock.patch.object(s, "volaj", falosne), mock.patch.object(s, "nahraj"), mock.patch.object(s.time, "sleep"):
-            self.assertEqual(s.reel_na_instagram({**U, "titulka": "https://x/obal.jpg"}, {**self.Q, "titulka": True}, Path("v.mp4")), "k")
-        return [("cover_url" in d, "thumb_offset" in d) for d in vol]
+        with mock.patch.object(s, "volaj", falosne), mock.patch.object(s, "nahraj") as n, mock.patch.object(s.time, "sleep"):
+            self.assertEqual(s.reel_na_instagram({**U, "titulka": "https://x/obal.jpg", "video": "https://x/video.mp4"}, {**self.Q, "titulka": True}, Path("v.mp4")), "k")
+        self.assertEqual(n.call_count, sum("upload_type" in d for d in vol))
+        return [("cover_url" in d, "thumb_offset" in d, "video_url" in d, "upload_type" in d) for d in vol]
 
     def test_titulka_na_instagram(self):
-        self.assertEqual(self.titulka(), [(True, False)])
-        self.assertEqual(self.titulka(True), [(True, False), (False, True)])
+        self.assertEqual(self.titulka(), [(True, False, True, False)])
+        self.assertEqual(self.titulka(True), [(True, False, True, False)] * 2 + [(False, True, False, True)])
 
     def test_titulka_na_facebook_nezhodi_zverejnene_video(self):
         with mock.patch.object(s, "titulka_na_facebook") as t, mock.patch.object(self, "Q", {**self.Q, "titulka": True}):

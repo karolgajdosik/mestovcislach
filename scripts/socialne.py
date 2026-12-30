@@ -58,6 +58,8 @@ class Web:
         return self.subor == "reel.json"
 
 
+BEZ_NASADENIA = "[CF-Pages-Skip] "  # značka pre Cloudflare Pages na začiatku správy commitu
+
 WEBY = [
     Web("Mesto v číslach", "mestovcislach.sk", KOREN / "socialne" / "prispevky", "mesto"),
     Web("doplatkyliekov.sk", "doplatkyliekov.sk", KOREN / "socialne" / "prispevky-doplatky", "doplatky"),
@@ -293,12 +295,16 @@ def reel_na_facebook(u: dict, p: dict, video: Path) -> str:
 
 def reel_na_instagram(u: dict, p: dict, video: Path) -> str:
     pozvani = {"collaborators": json.dumps(p["spoluautori"])} if p.get("spoluautori") else {}
-    for pokus in range(1, POKUSY_VIDEA + 1):  # Meta občas nahratie odmietne; bez media_publish nič nevyjde, nový pokus je bezpečný
-        # Vlastný titulný obrázok len na prvý pokus: keby ho Meta nevzala, video vyjde so záberom.
-        obal = {"cover_url": u["titulka"]} if pokus == 1 and p.get("titulka") and u.get("titulka") else {"thumb_offset": str(p["nahlad_ms"])}
+    for pokus in range(1, POKUSY_VIDEA + 1):  # bez media_publish nič nevyjde, nový pokus je bezpečný
+        # Video si Meta stiahne z adresy; priame nahratie 30. 12. 2026 odmietla v 7 z 12 skúšok, adresu ani raz zo 6.
+        # Posledný pokus ide inou cestou: priame nahratie a záber z videa, keby bola chyba v adrese alebo v titulnom obrázku.
+        posledny = pokus == POKUSY_VIDEA
+        obal = {"cover_url": u["titulka"]} if not posledny and p.get("titulka") and u.get("titulka") else {"thumb_offset": str(p["nahlad_ms"])}
+        zdroj = {"video_url": u["video"]} if not posledny and u.get("video") else {"upload_type": "resumable"}
         try:
-            k = volaj("POST", f"{u['ig']}/media", u["token"], media_type="REELS", upload_type="resumable", caption=text_instagram(u, p), share_to_feed="true", **obal, **pozvani)
-            nahraj(k["uri"], u["token"], video)
+            k = volaj("POST", f"{u['ig']}/media", u["token"], media_type="REELS", caption=text_instagram(u, p), share_to_feed="true", **zdroj, **obal, **pozvani)
+            if "upload_type" in zdroj:
+                nahraj(k["uri"], u["token"], video)
             pockaj(u, k["id"], 40)
             break
         except Chyba as e:
@@ -484,12 +490,18 @@ def git(*a: str) -> str:
 def uloz(w: Web, p: dict, popis: str) -> None:
     f = w.priecinok / p["id"] / w.subor
     f.write_text(json.dumps(p, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    odosli(f, f"{p['id']} – {popis}")
+    odosli(f, f"{p['id']} – {popis}", nasadit=meni_web(w, popis))
 
 
-def odosli(f: Path, popis: str) -> None:
+def meni_web(w: Web, popis: str) -> bool:
+    """Web ukazuje len zverejnené videá Mesta v číslach (src/lib/videa.ts), ostatné stavy nasadenie nepotrebujú."""
+    return w.reel and w.id == "mesto" and popis.endswith(" zverejnené")
+
+
+def odosli(f: Path, popis: str, nasadit: bool = False) -> None:
+    """Bez `nasadit` Cloudflare Pages commit preskočí, každé nasadenie trvá asi 9 minút a míňa mesačný limit."""
     git("add", str(f))
-    git("commit", "-q", "-m", f"Sociálne siete: {popis}")
+    git("commit", "-q", "-m", f"{'' if nasadit else BEZ_NASADENIA}Sociálne siete: {popis}")
     for i in range(5):
         try:
             git("pull", "--rebase", "-q")
@@ -582,7 +594,7 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
     cesta = (w.priecinok / p["id"]).relative_to(KOREN).as_posix()
     zaklad = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{git('rev-parse', 'HEAD')}/{cesta}"
     if w.reel:
-        u["titulka"] = f"{zaklad}/obal.jpg"
+        u["titulka"], u["video"] = f"{zaklad}/obal.jpg", f"{zaklad}/video.mp4"
         chyby = zverejni(u, p, w.priecinok / p["id"] / "video.mp4", lambda q, popis: uloz(w, q, popis), SIETE_REELS)
         for c in chyby:
             print(f"::error::{w.nazov}, videá: {c}")

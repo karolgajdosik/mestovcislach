@@ -107,6 +107,12 @@ def zoznam_zasadnuti(vol_obd: str) -> list[tuple[str, str]]:
     return sorted(((d, u) for u, d in najdene.items()))
 
 
+def obdobie_z_adresy(url: str) -> tuple[str, str]:
+    """(obdobie, dátum) uloženého zasadnutia podľa dátumu v adrese (…zasadnutie-17092026/); obdobia sa menia 1. 11., ako v zber_hlasovania.py."""
+    den, mesiac, rok = re.search(r"zasadnutie-(\d{2})(\d{2})(\d{4})", url).groups()
+    return str(9 + (int(rok) - 2022 - (int(mesiac) < 11)) // 4), f"{rok}-{mesiac}-{den}"
+
+
 def zasadnutie(url: str) -> dict:
     prva = get(url)
     hlasovania: dict[str, dict] = {}
@@ -145,27 +151,36 @@ def hlasovania_z_webu(od: str) -> tuple[list[dict], list[dict]]:
     cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {"zasadnutia": {}}
     dnes = date.today().isoformat()
     vysl, zasadnutia = [], []
+    # zasadnutia zo zoznamu na webe + uložené: keď web neodpovedá alebo zoznam nie je úplný, uložené hlasovania sa nesmú stratiť
+    zoznam: dict[str, tuple[str, str]] = {}
     for vol_obd, obd in vol_obdobia().items():
-        for d, url in zoznam_zasadnuti(vol_obd):
-            zasadnutia.append({"datum": d, "url": url, "obdobie": obd})
-            if d < od or d > dnes:
-                continue
-            z = cache["zasadnutia"].get(url)
-            # zasadnutie sa môže dopĺňať ešte niekoľko týždňov po konaní
-            cerstve = (date.fromisoformat(dnes) - date.fromisoformat(d)).days < 30
-            neuplne = z and z.get("verzia") != 2  # verzia 2: úplné stránkovanie a poznámky
-            if not z or not z["hlasovania"] or cerstve or neuplne:
-                try:
-                    z = zasadnutie(url)
-                    print(f"  {d}: {len(z['hlasovania'])} hlasovaní, {z['body']} bodov")
-                    cache["zasadnutia"][url] = z
-                except Exception as e:  # noqa: BLE001
-                    print(f"::warning title=Hlasovania z webu::{d} {url}: {e}")
-                    if not z:
-                        continue
-            for h in z["hlasovania"]:
-                vysl.append({"obdobie": obd, "datum": d, "poradie": h["cislo"], "bod": h["nazov"] or "", "uznesenie": h.get("uznesenie"), "poznamka": h.get("poznamka"),
-                             "hlasy": {m: k for k, m in h["hlasy"].values()}, "url": url})
+        try:
+            zoznam |= {url: (obd, d) for d, url in zoznam_zasadnuti(vol_obd)}
+        except Exception as e:  # noqa: BLE001
+            print(f"::warning title=Hlasovania z webu::obdobie {obd}: {e}, ponechávam uložené zasadnutia")
+    dostupne = set(zoznam)
+    for url in cache["zasadnutia"]:
+        zoznam.setdefault(url, obdobie_z_adresy(url))
+    for url, (obd, d) in sorted(zoznam.items(), key=lambda x: x[1][1]):
+        zasadnutia.append({"datum": d, "url": url, "obdobie": obd})
+        if d < od or d > dnes:
+            continue
+        z = cache["zasadnutia"].get(url)
+        # zasadnutie sa môže dopĺňať ešte niekoľko týždňov po konaní
+        cerstve = (date.fromisoformat(dnes) - date.fromisoformat(d)).days < 30
+        neuplne = z and z.get("verzia") != 2  # verzia 2: úplné stránkovanie a poznámky
+        if url in dostupne and (not z or not z["hlasovania"] or cerstve or neuplne):
+            try:
+                z = zasadnutie(url)
+                print(f"  {d}: {len(z['hlasovania'])} hlasovaní, {z['body']} bodov")
+                cache["zasadnutia"][url] = z
+            except Exception as e:  # noqa: BLE001
+                print(f"::warning title=Hlasovania z webu::{d} {url}: {e}")
+                if not z:
+                    continue
+        for h in z["hlasovania"]:
+            vysl.append({"obdobie": obd, "datum": d, "poradie": h["cislo"], "bod": h["nazov"] or "", "uznesenie": h.get("uznesenie"), "poznamka": h.get("poznamka"),
+                         "hlasy": {m: k for k, m in h["hlasy"].values()}, "url": url})
     cache["aktualizovane"] = datetime.now().isoformat(timespec="seconds")
     CACHE.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return vysl, zasadnutia
