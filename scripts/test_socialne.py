@@ -1,8 +1,10 @@
 """Testy zverejňovania na sociálne siete (bez siete): python scripts/test_socialne.py"""
 import datetime as dt
 import json
+import subprocess
 import tempfile
 import unittest
+from dataclasses import replace
 from pathlib import Path
 from unittest import mock
 
@@ -28,6 +30,36 @@ class Vyber(unittest.TestCase):
     def test_preruseny_beh_zastavi(self):
         with self.assertRaises(s.Chyba):
             s.vyber([p(fb=s.PREBIEHA), p("b")], DNES)
+
+
+class Nasadenie(unittest.TestCase):
+    """Skutočné commity v dočasnom repozitári: web sa nasadí len vtedy, keď sa zmení to, čo ukazuje."""
+
+    def sprava(self, w, popis):
+        with tempfile.TemporaryDirectory() as t:
+            def git(*a, kde=f"{t}/kopia"):
+                return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=kde, check=True, capture_output=True, text=True).stdout.strip()
+            git("init", "-q", "--bare", "-b", "main", "von.git", kde=t)
+            git("clone", "-q", "von.git", "kopia", kde=t)
+            git("commit", "-q", "--allow-empty", "-m", "start")
+            git("push", "-q", "origin", "HEAD:main")
+            git("branch", "-q", "--set-upstream-to=origin/main")
+            w = replace(w, priecinok=Path(t) / "kopia" / "x")
+            (w.priecinok / "a").mkdir(parents=True)
+            with mock.patch.object(s, "git", git):
+                s.uloz(w, p(), popis)
+            return git("log", "-1", "--format=%s", "origin/main")
+
+    def test_len_zverejnene_videa_mesta(self):
+        reel = s.REELS[0]
+        for w, popis, nasadi in ((reel, "ig zverejnené", True), (reel, "yt zverejnené", True), (reel, "ig prebieha", False), (reel, "fb nevyšlo, skúsi sa znova", False),
+                                 (s.REELS[1], "ig zverejnené", False), (s.WEBY[0], "ig zverejnené", False), (s.PRIBEHY[0], "ig zverejnené", False), (s.MESTO_DNA, "ig zverejnené", False)):
+            sprava = self.sprava(w, popis)
+            self.assertEqual(sprava, f"{'' if nasadi else '[CF-Pages-Skip] '}Sociálne siete: a – {popis}")
+
+    def test_zasoba_youtube(self):
+        import youtube
+        self.assertTrue(s.meni_web(youtube.WEB, "yt zverejnené") and s.meni_web(youtube.ZASOBA, "yt zverejnené"))
 
 
 class MestoDna(unittest.TestCase):
