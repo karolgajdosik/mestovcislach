@@ -1,15 +1,16 @@
 ---
 // Kvíz „Uhádni obec“: 3D model obce bez názvu (mesto z čísel) a tri možnosti. Jedna stránka, údaje zo /data/studio/*.json.
 // Hádajú sa obce so štatútom mesta (141) – sú známejšie; zlé možnosti sú z rovnakého kraja aj odinakiaľ.
+import ScenaStranky from '../components/ScenaStranky.astro';
 import Base from '../layouts/Base.astro';
 import '../styles/studio3d.css';
 ---
 <Base title="Uhádni obec podľa čísel – 3D kvíz – mestovcislach.sk" description="Pozrite sa na mesto postavené z čísel – vysoké veže, nízke veže, výnimočné štvrte – a uhádnite, ktorá slovenská obec to je.">
-  <section class="hero">
+  <ScenaStranky druh="tichy">
     <p class="kicker">Kvíz · 3D</p>
     <h1>Uhádni obec podľa čísel</h1>
     <p class="lead">Každá štvrť je jedna oblasť, každá veža jeden ukazovateľ – čím vyššia, tým viac obcí má nižšiu hodnotu. Prejdite myšou po vežiach a tipnite si.</p>
-  </section>
+  </ScenaStranky>
   <div class="ho-hra">
     <div class="ho-hore">
       <p class="ho-skore mono" id="ho-skore" aria-live="polite"></p>

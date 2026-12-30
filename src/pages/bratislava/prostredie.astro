@@ -1,4 +1,6 @@
 ---
+import ScenaStranky from '../../components/ScenaStranky.astro';
+import { temaRokov, cs } from '../../lib/scena-stranky';
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../../layouts/Base.astro';
@@ -41,13 +43,17 @@ const vysadbaRok = prostredie ? Object.keys(prostredie.vysadba.roky).sort().pop(
 const vysadba = prostredie ? Object.entries(prostredie.vysadba.roky[vysadbaRok!] as Record<string, any>)
   .map(([kod, v]) => ({ nazov: nazvy.get(kod) ?? kod, ...v })).filter((v) => v.stromy + v.kry > 0)
   .sort((a, b) => b.stromy - a.stromy) : [];
+const temySc = o ? [
+  ...temaRokov('Odpad', '#5fe3a1', o.na_obyvatela.roky, (v) => `${cs(v)} kg`, { veta: (y) => `komunálneho odpadu na obyvateľa za rok ${y}.`, popis: 'Každý dom je jeden rok, výška je množstvo odpadu na obyvateľa.' }),
+  ...temaRokov('Recyklácia', '#6fd3ff', o.recyklacia?.roky, (v) => `${cs(v, 1)} %`, { veta: (y) => `komunálneho odpadu sa v roku ${y} recyklovalo.`, popis: 'Každý dom je jeden rok, výška je miera recyklácie.' }),
+] : [];
 ---
 <Base title="Životné prostredie v Bratislave – mestovcislach.sk" description="Ovzdušie, odpad a recyklácia, výsadba stromov a čierne skládky v Bratislave.">
-  <section class="hero">
+  <ScenaStranky druh="ulica" temy={temySc}>
     <p class="kicker">Bratislava</p>
     <h1>Životné prostredie</h1>
     <p class="lead">Hladina Dunaja, kvalita ovzdušia, chránená príroda, odpad a recyklácia, výsadba stromov a nahlásené čierne skládky.</p>
-  </section>
+  </ScenaStranky>
 
   <div id="dunaj">
     <h2 class="sekcia">Dunaj</h2>

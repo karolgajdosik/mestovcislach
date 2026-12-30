@@ -1,6 +1,7 @@
 ---
 // „Ktorá štvrť je pre mňa“: poradie mestských častí podľa toho, čo je pre človeka dôležité (váhy si nastaví sám).
 // Výpočet vzdialeností pri builde (src/lib/stvrte.ts), poradie v prehliadači.
+import ScenaStranky from '../../components/ScenaStranky.astro';
 import Base from '../../layouts/Base.astro';
 import '../../styles/stranka.css';
 import { MESTA, type Mesto } from '../../mesta';
@@ -25,11 +26,11 @@ const bod = (p: number[]) => `${((p[0] - x0) * kx * mier).toFixed(1)},${((y1 - p
 const cesta = (g: any) => kruhy(g).map((r) => { const n = Math.max(1, Math.floor(r.length / 150)); return 'M' + r.filter((_, i) => i % n === 0).map(bod).join('L') + 'Z'; }).join('');
 ---
 <Base title={`Ktorá štvrť je pre mňa – ${m.nazov} – mestovcislach.sk`} description={`${m.nazov}: porovnajte ${s.druh} podľa toho, čo potrebujete mať blízko – MHD, lekáreň, škola, škôlka, ihrisko.`}>
-  <section class="hero">
+  <ScenaStranky druh="tichy" mesto={m.slug}>
     <p class="kicker">Bývanie</p>
     <h1>Ktorá štvrť je pre mňa <span translate="no">{m.v}</span></h1>
     <p class="lead">Nastavte, čo potrebujete mať blízko, a {s.druh} sa zoradia podľa toho, ako ďaleko to tam priemerne máte pešo.</p>
-  </section>
+  </ScenaStranky>
 
   <div class="st" id="stvrte" data-d={JSON.stringify(data)}>
     <section class="card st-vahy">

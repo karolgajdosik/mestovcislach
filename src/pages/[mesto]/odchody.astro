@@ -1,6 +1,7 @@
 ---
 // Najbližšie odchody MHD zo zastávky podľa cestovného poriadku (GTFS). Hľadanie zastávky, zastávky pri mne (poloha
 // sa spracuje len v prehliadači), obľúbené zastávky v localStorage. Údaje: src/pages/data/odchody/, scripts/zber_odchody.py
+import ScenaStranky from '../../components/ScenaStranky.astro';
 import Base from '../../layouts/Base.astro';
 import '../../styles/stranka.css';
 import '../../styles/odchody.css';
@@ -16,11 +17,11 @@ const datum = (s: string) => new Date(s).toLocaleDateString('sk-SK', { day: 'num
 const dopravca = m.slug === 'bratislava' ? 'Dopravný podnik Bratislava' : 'Dopravný podnik mesta Prešov';
 ---
 <Base title={`Odchody MHD ${m.v} – najbližšie spoje zo zastávky – mestovcislach.sk`} description={`${m.nazov}: kedy ide najbližšia električka, trolejbus či autobus. ${d.zastavky.length} zastávok, odchody podľa cestovného poriadku ${dopravca}, zastávky pri vás a obľúbené zastávky.`}>
-  <section class="hero">
+  <ScenaStranky druh="tichy" mesto={m.slug}>
     <p class="kicker">Doprava</p>
     <h1>Odchody MHD <span translate="no">{m.v}</span></h1>
     <p class="lead">Kedy vám to ide – najbližšie spoje zo zastávky podľa cestovného poriadku. Nájdite zastávku podľa názvu alebo zobrazte tie najbližšie pri vás.</p>
-  </section>
+  </ScenaStranky>
 
   <div class="od" id="odchody" data-slug={m.slug}>
     <section class="card od-hladaj">

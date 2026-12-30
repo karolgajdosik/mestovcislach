@@ -2,13 +2,14 @@
 // Odtlačok obce (12. 12. 2026): animovaný postup – bubliny (ukazovatele) → zhluky oblastí → dátový kvet.
 // Rovnaké údaje a percentily ako Dátové štúdio (src/scripts/studio-data.ts, /data/studio/*.json) – žiadne súbory na obec.
 // Kreslenie: src/scripts/odtlacok.ts (three.js). Adresa: ?o=<kód obce> | okres:Názov | kraj:Názov.
+import ScenaStranky from '../components/ScenaStranky.astro';
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Odtlačok obce – každá obec má vlastný tvar – mestovcislach.sk" description="Ukazovatele obce sa ako bubliny zoskupia do oblastí a rozvinú do dátového kvetu: každý lupeň je jedna oblasť, jeho dĺžka ukazuje, ako si obec stojí oproti ostatným.">
-  <section class="hero">
+  <ScenaStranky druh="tichy">
     <p class="kicker">Odtlačok obce</p>
     <h1>Každá obec má vlastný tvar</h1>
-  </section>
+  </ScenaStranky>
   <div class="od">
     <div class="od-info">
       <div class="od-hladaj">

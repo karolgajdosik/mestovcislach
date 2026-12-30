@@ -1,5 +1,7 @@
 ---
 // Porovnanie krajských miest – rovnaké ukazovatele z celoštátnych zdrojov (data/mesta/porovnanie.json).
+import ScenaStranky from '../components/ScenaStranky.astro';
+import { tema } from '../lib/scena-stranky';
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../layouts/Base.astro';
@@ -61,13 +63,17 @@ const UKAZ: [string, string, (n: number | null) => string, string][] = [
   ['pomer_dlhu', 'Dlh k príjmom', (n) => (n == null ? '–' : `${des(n)} %`), `dlh / bežné príjmy ${hRokDlh} (MF SR), zákonný limit 60 %`],
 ];
 const odkaz = (slug: string) => (MESTA.find((m) => m.slug === slug)?.aktivne ? `/${slug}` : null);
+const temySc = [['obyvatelia', '#ff8a5c'], ['vs', '#6fd3ff'], ['pdu', '#5fe3a1'], ['seniori', '#b98cff'], ['auta', '#ffc14d']].flatMap(([k, farba]) => {
+  const [, n, f_, v_] = UKAZ.find((x) => x[0] === k)!, z = por.filter((x) => x[k] != null).sort((a, b) => b[k] - a[k]);
+  return z.length ? tema(n, farba, z.map((x) => [x.nazov, x[k], f_(x[k])]), { ja: 0, velke: f_(z[0][k]), veta: `${z[0].nazov}, najvyššia hodnota z krajských miest. Najnižšiu má ${z.at(-1)!.nazov}: ${f_(z.at(-1)![k])}.`, popis: `Každý dom je jedno krajské mesto. ${n}: ${v_}.` }) : [];
+});
 ---
 <Base title="Porovnanie krajských miest – mestovcislach.sk" description="Bratislava, Košice, Prešov, Žilina, Banská Bystrica, Nitra, Trnava a Trenčín vedľa seba: obyvatelia, vek, vzdelanie, nezamestnanosť, voľby, výstavba a ceny bývania.">
-  <section class="hero">
+  <ScenaStranky druh="ulica" temy={temySc}>
     <p class="kicker">Porovnanie</p>
     <h1>Krajské mestá vedľa seba</h1>
     <p class="lead">Osem krajských miest, rovnaké ukazovatele z rovnakých zdrojov. Vyberte ukazovateľ alebo zoraďte tabuľku kliknutím na stĺpec.</p>
-  </section>
+  </ScenaStranky>
 
   {por.length ? (
     <>

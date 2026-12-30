@@ -1,6 +1,8 @@
 ---
 // Život v meste: školy, doprava, bezpečnosť, životné prostredie (ovzdušie, odpad, voda), kultúra a bývanie.
 // Zdroje: ŠÚ SR STATdata (scripts/zber_mesta_temy.py), EEA merania ovzdušia (scripts/zber_ovzdusie_eea.py).
+import ScenaStranky from '../../components/ScenaStranky.astro';
+import { temaRokov, cs } from '../../lib/scena-stranky';
 import Base from '../../layouts/Base.astro';
 import { MESTA, type Mesto } from '../../mesta';
 import { kriminalita, maZivot, ovzdusie, posledny, temy, ua, vlaky, mhd } from '../../lib/temy';
@@ -87,16 +89,22 @@ const grafPrenoc = graf({ typ: 'bar', labels: Object.keys(prenoc), rady: [{ n: '
 const cenaM2 = odRoku(ua(m.slug, 'Priemerná cena za kúpu bytu za m2'));
 const cenaM2Posl = posledny(cenaM2);
 const grafCena = graf({ typ: 'line', labels: Object.keys(cenaM2), jednotka: '€/m²', rady: [{ n: `Priemerná cena bytu za m² – ${m.nazov}`, d: Object.values(cenaM2) }] });
+const temySc = [
+  ...temaRokov('Školy', '#ffc14d', Object.fromEntries(Object.entries<any>(sk.zs ?? {}).map(([y, x]) => [y, x.ziakov])), (v) => cs(v), { veta: (r) => `žiakov v základných školách v roku ${r}.`, popis: 'Každý dom je jeden rok, výška je počet žiakov základných škôl.' }),
+  ...temaRokov('Autá', '#6fd3ff', autaRada, (v) => cs(v), { veta: (r) => `osobných áut na 1 000 obyvateľov k 1. 1. ${r}.`, popis: 'Každý dom je jeden rok, výška je počet súkromných osobných áut na 1 000 obyvateľov.' }),
+  ...temaRokov('Odpad', '#5fe3a1', odpad, (v) => `${cs(v)} kg`, { veta: (r) => `komunálneho odpadu na obyvateľa za rok ${r}.`, popis: 'Každý dom je jeden rok, výška je množstvo odpadu na obyvateľa.' }),
+  ...temaRokov('Turisti', '#ff8a5c', prenoc, (v) => cs(v), { veta: (r) => `prenocovaní v hoteloch a penziónoch za rok ${r}.`, popis: 'Každý dom je jeden rok, výška je počet prenocovaní.' }),
+];
 ---
 <Base title={`Život v meste – ${m.nazov} – mestovcislach.sk`} description={`${m.nazov}: školy a žiaci, doprava, kriminalita, kvalita ovzdušia, odpad, voda, kultúra a ceny bytov – porovnateľné údaje Štatistického úradu a EEA.`}>
-  <section class="hero">
+  <ScenaStranky druh="ulica" temy={temySc}>
     <p class="kicker">Život v meste</p>
     <h1>Školy, doprava, bezpečnosť a prostredie <span translate="no">{m.v}</span></h1>
     <p class="lead">Rovnaké ukazovatele pre všetky krajské mestá zo Štatistického úradu SR a z meraní ovzdušia – porovnanie nájdete v <a href={`/porovnanie#${m.slug}`}>Porovnaní miest</a>.</p>
     <nav class="kotvy" aria-label="Časti stránky">
       <a href="#skoly">Školy</a><a href="#doprava">Doprava</a><a href="#bezpecnost">Bezpečnosť</a><a href="#prostredie">Životné prostredie</a><a href="#kultura">Kultúra</a><a href="#byvanie">Bývanie</a>
     </nav>
-  </section>
+  </ScenaStranky>
 
   {(ms || zs) && (
     <>

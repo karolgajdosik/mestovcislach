@@ -1,5 +1,7 @@
 ---
 // Rozcestník 17 mestských častí: karty s hlavnými číslami, mapa a porovnávacia tabuľka.
+import ScenaStranky from '../../../components/ScenaStranky.astro';
+import { tema } from '../../../lib/scena-stranky';
 import Base from '../../../layouts/Base.astro';
 import MapaCasti from '../../../components/MapaCasti.astro';
 import { profily } from '../../../lib/profil-mc';
@@ -26,13 +28,18 @@ const STLPCE: [string, string, (x: any) => number | null, (n: number | null) => 
   ['dlh', 'Dlh / príjmy', (x) => x.financie.pomer, (n) => `${des(n)} %`],
   ['priestupky', 'Priestupky na 1 000', (x) => x.bezpecnost.na1000.hodnota, (n) => des(n)],
 ];
+const podlaSc = p.slice().sort((a: any, b: any) => b.obyvatelia.pocet - a.obyvatelia.pocet), rastSc = p.filter((x: any) => x.obyvatelia.zmena10 > 0).sort((a: any, b: any) => b.obyvatelia.zmena10 - a.obyvatelia.zmena10);
+const temySc = [
+  ...tema('Obyvatelia', '#ff8a5c', podlaSc.map((x: any) => [x.mc, x.obyvatelia.pocet, fmt(x.obyvatelia.pocet)]), { ja: 0, velke: String(p.length), veta: `mestských častí. Najviac ľudí žije v časti ${podlaSc[0]?.mc}: ${fmt(podlaSc[0]?.obyvatelia.pocet)}.`, popis: 'Každý dom je jedna mestská časť, výška je počet obyvateľov. Najväčších jedenásť častí.' }),
+  ...tema('Najrýchlejší rast', '#5fe3a1', rastSc.map((x: any) => [x.mc, x.obyvatelia.zmena10, znam(x.obyvatelia.zmena10)]), { ja: 0, velke: znam(rastSc[0]?.obyvatelia.zmena10 ?? null), veta: `obyvateľov za desať rokov pribudlo v časti ${rastSc[0]?.mc}.`, popis: 'Každý dom je jedna mestská časť, ktorá za desať rokov narástla.' }),
+];
 ---
 <Base title="Mestské časti Bratislavy – mestovcislach.sk" description="Profily všetkých 17 mestských častí Bratislavy: obyvatelia, voľby, peniaze, školy, bezpečnosť, klíma a prognóza s porovnaním.">
-  <section class="hero">
+  <ScenaStranky druh="ulica" temy={temySc}>
     <p class="kicker">Bratislava</p>
     <h1>Mestské časti</h1>
     <p class="lead">Sedemnásť častí, sedemnásť rôznych miest. Vyberte si svoju a uvidíte všetko, čo o nej hovoria otvorené dáta – a ako sa líši od zvyšku Bratislavy.</p>
-  </section>
+  </ScenaStranky>
 
   <ul class="karty">
     {p.map((x) => (

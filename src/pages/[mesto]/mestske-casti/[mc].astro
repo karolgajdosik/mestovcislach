@@ -1,5 +1,7 @@
 ---
 // Profil mestskej časti (Košice): obyvatelia a ich vývoj, kto tu býva (sčítanie 2021), voľby, dostupnosť služieb – s porovnaním s mestom.
+import ScenaStranky from '../../../components/ScenaStranky.astro';
+import { tema, temaRokov } from '../../../lib/scena-stranky';
 import Base from '../../../layouts/Base.astro';
 import PozriObec from '../../../components/PozriObec.astro';
 import { videoCasti } from '../../../lib/video-data';
@@ -73,12 +75,19 @@ const videoMc = videoCasti({ nazov: p.n, mesto: m.nazov, slug: `${m.slug}-${p.sl
   ucast: p.komunalne[0]?.ucast ?? null });
 const polMc = polohaCasti(m.slug, p.n);
 const preletMc = polMc ? { stred: polMc.stred, bbox: polMc.bbox, km2: p.km2, titulky: [[p.n, `mestská časť – ${m.nazov}`], [p.pocet != null ? `${p.pocet.toLocaleString('sk-SK')} obyvateľov` : p.n, p.zmena10.hodnota != null ? `${p.zmena10.hodnota > 0 ? '+' : ''}${p.zmena10.hodnota.toLocaleString('sk-SK')} % za 10 rokov` : ''], [p.n, 'Ďalšie čísla nájdete nižšie na stránke']] as [string, string][], pamiatky: pamiatkyPreletu(...[kodyCasti(m.slug)[p.n]].filter(Boolean)) } : null;
+const kandSc = (kom?.poradie ?? []).slice(0, 8);
+const temySc = [
+  ...temaRokov('Ľudia', '#ff8a5c', Object.fromEntries(p.rady), fmt, { veta: (r) => `obyvateľov (${r}).${p.zmena10.hodnota != null ? ` Za desať rokov ${znam(p.zmena10.hodnota)}.` : ''}`, popis: 'Každý dom je jeden rok, výška je počet obyvateľov.' }),
+  ...(kom ? tema('Voľby', '#ffd166', kandSc.map((x) => [meno(x.meno), x.podiel, `${des(x.podiel)} %`]), { ja: 0, velke: `${des(kandSc[0]?.podiel)} %`, veta: `hlasov tu vo voľbe primátora ${kom.rok} získal najsilnejší kandidát: ${meno(kandSc[0]?.meno ?? '')}.`, popis: 'Každý dom je jeden kandidát, výška je podiel hlasov v tejto časti.' }) : []),
+];
 ---
 <Base title={`${p.n} (${m.nazov}) – mestská časť v číslach – mestovcislach.sk`} description={popisStr}>
   <nav class="drobky" aria-label="Kde sa nachádzate"><a href={`/${m.slug}/mestske-casti`}>Mestské časti</a> <span aria-hidden="true">/</span> <span translate="no">{p.n}</span></nav>
-  <section class="hero">
+  <ScenaStranky druh="ulica" temy={temySc}>
     <p class="kicker">Mestská časť · <span translate="no">{m.nazov}</span></p>
     <h1 translate="no">{p.n}</h1>
+  </ScenaStranky>
+  <section class="hero hero-pod">
     <ul class="zakladne">
       <li><strong>{fmt(p.pocet)}</strong> obyvateľov ({p.rok})</li>
       {p.km2 != null && <li><strong>{des(p.km2)}</strong> km²</li>}

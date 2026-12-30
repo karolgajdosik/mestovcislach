@@ -1,5 +1,6 @@
 ---
 // Čo je nové v meste: zoznam noviniek z dát webu (src/lib/novinky.ts) + RSS (/<mesto>/novinky.xml) a odkaz na upozornenia.
+import ScenaStranky from '../../components/ScenaStranky.astro';
 import Base from '../../layouts/Base.astro';
 import '../../styles/stranka.css';
 import { MESTA, type Mesto } from '../../mesta';
@@ -18,7 +19,7 @@ for (const x of vsetky) { const k = mesiac(x.datum); const s = skupiny.at(-1); i
 const externy = (u: string) => /^https?:/.test(u);
 ---
 <Base title={`Čo je nové – ${m.nazov} – mestovcislach.sk`} description={`${m.nazov}: nové stavebné zámery, väčšie zmluvy mesta a zasadnutia zastupiteľstva na jednom mieste. Aj ako RSS.`}>
-  <section class="hero">
+  <ScenaStranky druh="tichy" mesto={m.slug}>
     <p class="kicker">Novinky</p>
     <h1>Čo je nové <span translate="no">{m.v}</span></h1>
     <p class="lead">Nové stavebné zámery, väčšie zmluvy mesta a zasadnutia zastupiteľstva za posledné pol roka – z otvorených dát, ktoré web priebežne zbiera.</p>
@@ -27,7 +28,7 @@ const externy = (u: string) => /^https?:/.test(u);
       <a class="nv-tl" href={`/${m.slug}/kalendar`}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Kalendár do telefónu</a>
       <a class="nv-tl" href={`/${m.slug}/upozornenia`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>Upozornenia e-mailom</a>
     </p>
-  </section>
+  </ScenaStranky>
 
   {typy.length > 1 && (
     <div class="nv-filter" role="group" aria-label="Zobraziť">

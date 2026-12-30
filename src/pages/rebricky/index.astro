@@ -1,5 +1,7 @@
 ---
 // Prehľad rebríčkov obcí – pri každom prvé tri obce zhora.
+import { MESTA } from '../../mesta';
+import ScenaStranky from '../../components/ScenaStranky.astro';
 import Base from '../../layouts/Base.astro';
 import { REBRICKY, poradie, jednotka } from '../../lib/rebricky';
 import '../../styles/stranka.css';
@@ -11,12 +13,12 @@ const karty = REBRICKY.map((r) => {
 });
 ---
 <Base title="Rebríčky obcí Slovenska – mestovcislach.sk" description="Najmladšie a najstaršie obce, najrýchlejšie rastúce, najvyššia účasť vo voľbách, najteplejšie, najviac vysokoškolákov a ďalšie rebríčky všetkých obcí Slovenska." drobceky={[['Rebríčky obcí', '/rebricky']]}>
-  <section class="hero">
+  <ScenaStranky druh="mapa" udaje={{ vsetko: true, menovky: MESTA.map((m) => `/${m.slug}`) }} velke={String(REBRICKY.length)} veta="rebríčkov zo všetkých obcí Slovenska." popis="Každý stĺp svetla je jedna obec. Kliknutím otvoríte jej stránku.">
     <p class="kicker">Rebríčky</p>
     <h1>Rebríčky obcí Slovenska</h1>
     <p class="lead">{REBRICKY.length} rebríčkov zo všetkých obcí – kde žijú najmladší ľudia, ktoré obce rastú, kde chodia najviac voliť, kde je najteplejšie. Pri percentách a hodnotách na obyvateľa sa porovnávajú obce s aspoň 300 obyvateľmi.</p>
     <p class="pozn" style="margin-top:8px"><a href="/datove-studio/">Dátové štúdio</a> – každá obec ako 3D mestečko postavené z údajov a mapa Slovenska, na ktorej je každá obec stĺp svetla.</p>
-  </section>
+  </ScenaStranky>
   <div class="rb-karty">
     {karty.map(({ r, co, top, n }) => (
       <a class="card rb-karta" href={`/rebricky/${r.slug}/`}>

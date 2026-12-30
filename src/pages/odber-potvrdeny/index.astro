@@ -1,14 +1,15 @@
 ---
 // Sem presmeruje Brevo po kliknutí na „Potvrdiť odber“ (functions/api/odber.ts, redirectionUrl).
+import ScenaStranky from '../../components/ScenaStranky.astro';
 import Base from '../../layouts/Base.astro';
 ---
 <Base title="Odber potvrdený – mestovcislach.sk" description="Odber e-mailových upozornení z mestovcislach.sk je potvrdený." noindex>
-  <section class="hero">
+  <ScenaStranky druh="tichy">
     <p class="kicker">Upozornenia</p>
     <h1>Odber je potvrdený</h1>
     <p class="lead" id="potvrdene-text">Ďakujeme. Ranný súhrn noviniek vám budeme posielať, len keď bude niečo nové. Odhlásiť sa môžete kedykoľvek odkazom v každom e-maile.</p>
     <p><a href="/" id="spat">Späť na mestovcislach.sk</a></p>
-  </section>
+  </ScenaStranky>
 </Base>
 <script>
   const k = new URLSearchParams(location.search).get('k');

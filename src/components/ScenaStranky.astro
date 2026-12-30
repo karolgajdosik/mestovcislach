@@ -1,0 +1,80 @@
+---
+// Horná časť podstránok v jednom vzhľade s profilom poslanca, stránkou mesta a úvodom. Vnútri (slot) je pôvodná hlavička stránky
+// (kicker, h1, lead, kotvy). druh: ulica = domy z čísel stránky, dedina = nízke domy, mince = stĺpce mincí, mapa = kraj alebo okres
+// na reliéfe, sala = zasadačka, tichy = nízky pás bez 3D (nástroje a texty, aby ostal obsah hneď pod ním).
+import '../styles/scena.css';
+import type { TemaMesta } from '../lib/scena-mesto';
+import { foto, fotoPreStranku } from '../lib/fotky';
+import { TEMY_MAPY } from '../lib/scena-stranky';
+interface Props {
+  druh: 'ulica' | 'dedina' | 'mince' | 'mapa' | 'sala' | 'tichy'; temy?: TemaMesta[]; udaje?: unknown;
+  /** mapa a sála: hlavné číslo, veta a vysvetlenie */ velke?: string; veta?: string; popis?: string;
+  dlazdice?: { s: string; b: string; e?: string; u?: string }[];
+  /** tichý pás s fotkou mesta (slug) */ mesto?: string; class?: string;
+}
+const { temy = [], velke, veta, popis, dlazdice = [], udaje, mesto } = Astro.props;
+// bez čísel ostane nízky pás, nikdy prázdna scéna
+const druh = ['ulica', 'dedina', 'mince'].includes(Astro.props.druh) && !temy.length ? 'tichy' : Astro.props.druh, tichy = druh === 'tichy';
+const obr = { ulica: 'mesto', dedina: 'mesto', mince: 'mesto', mapa: 'uvod', sala: 'poslanec', tichy: '' }[druh];
+const D = udaje ?? temy.map((t) => t.ulica), f = tichy && mesto ? foto(fotoPreStranku(Astro.url.pathname)?.kluc ?? mesto) ?? foto(mesto) : null;
+---
+<section class:list={['sc', 'ss', tichy && 'ss-tichy', Astro.props.class]} data-scena={tichy ? undefined : 'stranka'} data-druh={druh}>
+  <div class="sc-javisko">
+    <div class="sc-obraz">
+      {tichy ? <img class="sc-zaloha" src={f?.src ?? '/img/scena-uvod.webp'} srcset={f?.srcset} sizes="(max-width: 1400px) 100vw, 1400px" width={f ? 1600 : 1400} height={f ? 500 : 560} alt="" decoding="async" />
+        : <><img class="sc-zaloha" src={`/img/scena-${obr}.webp`} width="1400" height="560" alt="" decoding="async" />
+          <canvas tabindex="-1" aria-hidden="true"></canvas>
+          <div class="sc-menovky" aria-hidden="true" translate="no"></div></>}
+    </div>
+    <div class="sc-text">
+      <slot />
+      {temy.length > 0 ? <div class="sm-vety" aria-live="polite">{temy.map((t, i) => <div class:list={['sm-veta', { akt: i === 0 }]} data-veta={i}><p class="sc-velke">{t.velke}<small>{t.veta}</small></p><p class="sc-pod sc-male">{t.popis}</p></div>)}</div>
+        : velke && <><p class="sc-velke">{velke}<small>{veta}</small></p>{popis && <p class="sc-pod sc-male">{popis}</p>}</>}
+    </div>
+    {f && <p class="ss-foto">Foto: <a href={f.zdroj} rel="noopener">{f.autor}</a>, {f.licenciaUrl ? <a href={f.licenciaUrl} rel="noopener license">{f.licencia}</a> : f.licencia}, Wikimedia Commons, upravené</p>}
+  </div>
+  {(druh === 'mapa' || temy.length > 1) && <div class="sc-temy" role="group" aria-label="Témy">
+    {(druh === 'mapa' ? TEMY_MAPY : temy.map((t) => [t.n, t.farba])).map(([n, c], i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-tema={i} data-farba={c} style={`--c:${c}`}>{n}</button>)}
+  </div>}
+  {dlazdice.length > 0 && <div class="sc-dalej">{dlazdice.map((d) => d.u ? <a href={d.u}><span>{d.s}</span><b>{d.b}</b><em>{d.e} <span aria-hidden="true">→</span></em></a> : <div><span>{d.s}</span><b>{d.b}</b>{d.e && <span>{d.e}</span>}</div>)}</div>}
+  {!tichy && <script type="application/json" class="sc-udaje" set:html={JSON.stringify(D).replace(/</g, '\\u003c')} is:inline></script>}
+</section>
+<style is:global>
+  .js .ss .sm-veta:not(.akt) { display: none; } .ss .sm-veta p { margin: 0; } .ss .sm-veta p + p { margin-top: 8px; }
+  .ss { --sc-h: clamp(410px, calc(100svh - 290px), 600px); margin-bottom: 18px; }
+  .ss .sc-text .kicker, .ss .sc-text .ob-cesta { color: var(--muted) !important; font-family: inherit !important; font-weight: 400; font-size: .98rem !important; letter-spacing: 0 !important; text-transform: none !important; margin: 0; } .ss .sc-text .kicker::before { display: none; }
+  .ss .sc-text .ob-cesta a, .ss .sc-text .kicker a, .ss .sc-text .lead a { color: inherit; }
+  .ss .sc-text h1 { font-size: clamp(1.8rem, 2.7vw, 2.6rem); line-height: 1.06; margin: 0; color: #fff; max-width: none; }
+  .ss .sc-text .lead { font-size: .98rem; line-height: 1.42; color: var(--muted); margin: 0; max-width: none; }
+  .ss .sc-text .kotvy, .ss .sc-text .ob-studio { margin: 2px 0 0; }
+  .ss .sc-velke { font-size: clamp(2.3rem, 3.8vw, 3.5rem); }
+  .ss .sc-dalej > div { display: grid; align-content: start; gap: 2px; padding: 14px 24px; background: var(--card); }
+  .ss + .hero.hero { padding: 4px 0 8px; }
+  .ss-tichy { --sc-h: 210px; }
+  .ss-tichy .sc-text { width: min(760px, 92%); padding: 28px 0 28px 32px; } .ss-tichy .sc-text::before { inset: -60px -46% -60px 0; background: linear-gradient(90deg, #060a16f5 38%, #060a16b0 68%, transparent); }
+  .ss-tichy .sc-zaloha { filter: saturate(.8) brightness(.9); }
+  .ss-foto { position: absolute; right: 10px; bottom: 6px; margin: 0; font-size: .7rem; color: #fff; text-shadow: 0 1px 3px #000, 0 0 6px #000; } .ss-foto a { color: inherit; }
+  @media (max-width: 760px) {
+    .ss { --sc-o: min(36svh, 290px); } .ss .sc-dalej > div { padding: 12px 16px; }
+    .ss-tichy { position: relative; } .ss-tichy .sc-obraz { order: 1; height: 96px; } .ss-tichy .sc-text { width: auto; padding: 16px 16px 18px; } .ss-foto { top: 76px; bottom: auto; right: 8px; font-size: .64rem; }
+  }
+</style>
+<script>
+  import { scenaPoNacitani } from '../scripts/scena-spusti';
+  const host = document.querySelector<HTMLElement>('[data-scena="stranka"]');
+  if (host) {
+    const druh = host.dataset.druh!, D = JSON.parse(host.querySelector('.sc-udaje')!.textContent!), tl = [...host.querySelectorAll<HTMLButtonElement>('[data-tema]')]; let akt = 0, ukaz: ((i: number) => void) | null = null;
+    tl.forEach((b, i) => b.addEventListener('click', () => { akt = i; tl.forEach((x, j) => x.setAttribute('aria-pressed', String(i === j))); host.querySelectorAll<HTMLElement>('[data-veta]').forEach((v, j) => v.classList.toggle('akt', i === j)); ukaz?.(i); }));
+    scenaPoNacitani(host, async () => {
+      if (druh === 'mapa') {
+        const [{ mapaUvodu }, z, c] = await Promise.all([import('../scripts/scena-uvod'), fetch('/data/obce.json').then((r) => r.json()), fetch('/data/uvod-mapa.json').then((r) => r.json())]);
+        // čísla len pre obce kraja alebo okresu, ostatné obce ostanú na mape tmavé
+        const O = z.obce.map((x: any, i: number) => ({ n: x[0], ok: z.okresy[x[1]][1], u: x[2], lat: c[i][0], lon: c[i][1], h: D.vsetko || D.okresy.includes(z.okresy[x[1]][1]) ? c[i].slice(2) : c[i].slice(2).map(() => null) }));
+        const f = (n: number, d = 0) => n.toLocaleString('sk-SK', { minimumFractionDigits: d, maximumFractionDigits: d }), TXT = [(v: number) => `${f(v)} ľudí`, (v: number) => `${f(v, 2)} %`, (v: number) => `${f(v, 1)} roka`, (v: number) => `${f(v, 1)} %`, (v: number) => `${f(v)} %`, (v: number) => `${f(v, 1)} %`];
+        const mesta = D.menovky.map((u: string) => O.findIndex((x: any) => x.u.replace(/\/$/, '') === u.replace(/\/$/, ''))).filter((i: number) => i >= 0);
+        const m = await mapaUvodu(host, O, tl.map((b, i) => ({ farba: b.dataset.farba!, log: i === 0, t: TXT[i] })), mesta, akt, (i) => { if (O[i].h.some((v: any) => v != null)) location.href = O[i].u; }, D.vyrez); if (m) ukaz = m.tema;
+      } else if (druh === 'sala') { const { zasadacka } = await import('../scripts/scena-poslanec'); await zasadacka(host, D.clenovia, -1, false, (i) => { if (D.clenovia[i][3]) location.href = D.clenovia[i][3]; }, D.farby); }
+      else { const { ulica } = await import('../scripts/scena-mesto'); const u = await ulica(host, D, druh); if (u) { ukaz = (i) => u.ukaz(i); if (akt) u.ukaz(akt); } }
+    });
+  }
+</script>

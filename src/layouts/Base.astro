@@ -8,14 +8,12 @@ import Jazyk from '../components/Jazyk.astro';
 import { MESTA, mestoZCesty, jeSpolocna } from '../mesta';
 import { maMapu, maSamospravu } from '../lib/mapa';
 import { maZivot } from '../lib/temy';
-import FotoPas from '../components/FotoPas.astro';
 import Rozcestnik from '../components/Rozcestnik.astro';
 import Siete from '../components/Siete.astro';
 import CestaMesta from '../components/CestaMesta.astro';
 import { temyMesta, POPIS, klucStranky, NAVIGACIA } from '../lib/temy-mesta';
 import { zbery, vsetkyZdroje } from '../lib/synchronizacia';
 import { poslednaAktualizacia } from '../lib/aktualizacia';
-import { fotoPreStranku } from '../lib/fotky';
 import { obceSKvizom, zoznam } from '../lib/obce';
 import { VERZIA } from '../lib/verzia';
 // Písma dizajnu „Dátový radar“ – hostené u nás (žiadne Google Fonts, GDPR); stiahne sa len potrebná sada znakov
@@ -147,7 +145,6 @@ if (vlastneDrobceky) {
 const drobcekyLd = drobceky.length > 1 ? { '@type': 'BreadcrumbList', itemListElement: drobceky.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) } : null;
 const vsetkyLd = [...(Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []), ...(drobcekyLd ? [drobcekyLd] : [])];
 // na stránkach s mapou (vlastný ľavý panel) je bočné menu len pás ikon
-const fotoPas = fotoPreStranku(Astro.url.pathname);
 const uzkeBocne = /\/mapa\/?$/.test(Astro.url.pathname);
 // Dolná lišta: „Mestá“ svieti na úvode, na stránkach miest, krajov, okresov a obcí – nie v kvíze, štúdiu,
 // videozóne ani na servisných stránkach (súkromie, prístupnosť…)
@@ -280,7 +277,6 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|odtlacok-o
     {/* spoločné stránky (úvod, obce, štúdio, hry…) nemajú ľavý panel – navigácia je v hornej lište a v päte */}
     <div class={`telo bez-bocneho${uzkeBocne ? ' uzke' : ''}`}>
       <main class="wrap" id="obsah" tabindex="-1">
-        {!spolocna && fotoPas && <FotoPas kluc={fotoPas.kluc} popis={`${fotoPas.popis} – ${mesto.nazov}`} />}
         {!spolocna && <CestaMesta slug={mesto.slug} nazov={mesto.nazov} menu={MENU} />}
         <slot />
       </main>
@@ -807,14 +803,16 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|odtlacok-o
   .vlozit-zdroj b { color: var(--accent); }
 
   /* ---------- Veľké monitory: širší obsah (doteraz max. 1 340 px) ---------- */
+  /* --javisko: šírka scén, kvízu, štúdia a kina, rovnaká ako obsah pod nimi */
   @media (min-width: 1600px) {
+    :root { --javisko: 1608px; }
     .top .hlava, .zive .wrap, .mp-obsah { max-width: 1640px !important; }
     .telo { max-width: 1640px !important; grid-template-columns: 232px minmax(0, 1fr) !important; gap: 40px !important; }
     .telo > main.wrap { max-width: 1360px !important; }
     .telo.bez-bocneho > main.wrap { max-width: 1640px !important; }
   }
   @media (min-width: 2000px) {
-    html { font-size: 106.25%; }
+    html { font-size: 106.25%; } :root { --javisko: 1928px; }
     .top .hlava, .zive .wrap, .mp-obsah { max-width: 1960px !important; }
     .telo { max-width: 1960px !important; grid-template-columns: 250px minmax(0, 1fr) !important; gap: 48px !important; }
     .telo > main.wrap { max-width: 1640px !important; }
@@ -1006,6 +1004,4 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|odtlacok-o
   /* mono hlavičky sú širšie – na telefóne sa smú zalomiť, aby tabuľka nerozťahovala stránku */
   @media (max-width: 600px) { main table th { font-size: 0.64rem; letter-spacing: 0.02em; white-space: normal !important; overflow-wrap: anywhere; } }
   main input[type='search'], main input[type='text'], main select { border-radius: 12px; }
-  .foto-pas { border-radius: 22px !important; border: 1px solid var(--line); }
-  .foto-pas::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background-image: linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px); background-size: 32px 32px; mask-image: linear-gradient(to top, #000, transparent 85%); -webkit-mask-image: linear-gradient(to top, #000, transparent 85%); }
 </style>

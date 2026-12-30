@@ -7,7 +7,7 @@ export type Clen = [string, number | null, number | null, string];
 export type Zasadacka = { vyber(i: number, hyb?: boolean): void };
 const f = (n: number) => n.toLocaleString('sk-SK');
 
-export async function zasadacka(host: HTMLElement, P: Clen[], ja0: number, obvody: boolean, priKliku: (i: number) => void): Promise<Zasadacka | null> {
+export async function zasadacka(host: HTMLElement, P: Clen[], ja0: number, obvody: boolean, priKliku: (i: number) => void, /** bez vybraného člena: farba každého miesta (klub) */ farby?: string[]): Promise<Zasadacka | null> {
   let von: Zasadacka | null = null;
   const J = await spustiScenu(host, ({ V, menovka, zrus, let3, skok, luc }): Scena => {
     const S = new T.Scene(); S.background = new T.Color(0x070b18); S.fog = new T.Fog(0x070b18, 28, 64);
@@ -41,8 +41,9 @@ export async function zasadacka(host: HTMLElement, P: Clen[], ja0: number, obvod
     const kruh = new T.Mesh(new T.RingGeometry(0.62, 0.72, 48).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: 0xff4d5e, transparent: true })); S.add(kruh);
 
     const zdvih = new Float32Array(n), O = new T.Object3D(), Q = new T.Matrix4(); let ja = ja0, zn: Menovka[] = [];
-    const kam = (ms: number) => { const q = miesta[ja], k = R_.length === 4 ? 1.12 : 1; let3(new T.Vector3(q.x * 0.35 - 1.5, (V.mobil ? 9 : 6.6) * k, (V.mobil ? 9.5 : 6.4) * k), new T.Vector3(q.x * 0.25, 0.7, (V.mobil ? -4.6 : -5.6) * k), ms); };
+    const kam = (ms: number) => { const q = ja < 0 ? { x: 0 } : miesta[ja], k = R_.length === 4 ? 1.12 : 1; let3(new T.Vector3(q.x * 0.35 - 1.5, (V.mobil ? 9 : 6.6) * k, (V.mobil ? 9.5 : 6.4) * k), new T.Vector3(q.x * 0.25, 0.7, (V.mobil ? -4.6 : -5.6) * k), ms); };
     function vyber(i: number, hyb = true) {
+      if (i < 0) { P.forEach((_, j) => telo.setColorAt(j, F.set(farby?.[j] ?? '#46557f'))); zn = P.map((_, j) => j).slice(0, 9).map((j) => { const m = menovka(`${esc(P[j][0])}${P[j][1] != null ? `<b>${f(P[j][1]!)} hlasov</b>` : ''}`); m.bod.set(miesta[j].x, miesta[j].y + 1.75, miesta[j].z); return m; }); kuz.visible = kruh.visible = bodove.visible = false; return; }
       ja = i; zn.forEach(zrus); const o = P[i][2], spolu = (j: number) => obvody && o != null && P[j][2] === o;
       P.forEach((_, j) => telo.setColorAt(j, F.set(j === i ? 0xff1c30 : spolu(j) ? 0x2cc7e6 : 0x46557f))); telo.instanceColor!.needsUpdate = true;
       zn = P.map((_, j) => j).filter((j) => j === i || spolu(j)).sort((a, b) => Number(b === i) - Number(a === i)).slice(0, 12).map((j) => { const m = menovka(`${esc(P[j][0])}${P[j][1] != null ? `<b>${f(P[j][1]!)} hlasov</b>` : ''}`, j === i ? 'ja' : ''); m.bod.set(miesta[j].x, miesta[j].y + 1.75, miesta[j].z); return m; });

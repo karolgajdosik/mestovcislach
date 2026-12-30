@@ -1,5 +1,7 @@
 ---
 // Bezpečnosť a poriadok: udalosti mestskej polície 2017–2022 a podnety občanov magistrátu.
+import ScenaStranky from '../../components/ScenaStranky.astro';
+import { tema, temaRokov, cs } from '../../lib/scena-stranky';
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../../layouts/Base.astro';
@@ -26,13 +28,17 @@ const pokutyRok = b?.pokuty ? Object.keys(b.pokuty).sort().pop() : null;
 const pokuty = pokutyRok ? Object.entries<any>(b.pokuty[pokutyRok]) : [];
 const graf = pr ? JSON.stringify({ roky, priestupky: roky.map((r) => pr.roky[r]), hodiny: pr.hodiny, dni: pr.dni, dniNazvy: b.dni,
   podnety: pod ? { roky: Object.keys(pod.roky), pocty: Object.values(pod.roky) } : null }) : '';
+const temySc = pr ? [
+  ...temaRokov('Po rokoch', '#ff5d6c', pr.roky, (v) => cs(v), { veta: (y) => `priestupkov riešila mestská polícia v roku ${y}.`, popis: 'Každý dom je jeden rok, výška je počet priestupkov v evidencii mestskej polície.' }),
+  ...tema('Podľa častí', '#ffc14d', mcTab.map((c: any) => [c.mc, c.na1000, cs(Math.round(c.na1000 ?? 0))]), { ja: 0, velke: cs(Math.round(mcTab[0]?.na1000 ?? 0)), veta: `priestupkov na 1 000 obyvateľov v roku ${rok} v časti ${mcTab[0]?.mc}, najviac v meste.`, popis: 'Každý dom je jedna mestská časť, výška je počet priestupkov na 1 000 obyvateľov.' }),
+] : [];
 ---
 <Base title="Bezpečnosť a poriadok v Bratislave – mestovcislach.sk" description="Priestupky, trestné činy a zásahy mestskej polície v Bratislave podľa mestských častí, ulíc a hodín; podnety občanov magistrátu.">
-  <section class="hero">
+  <ScenaStranky druh="ulica" temy={temySc}>
     <p class="kicker">Bratislava</p>
     <h1>Bezpečnosť a poriadok</h1>
     <p class="lead">Čo rieši mestská polícia – podľa mestských častí, ulíc, hodín a dní – a s čím sa ľudia obracajú na magistrát.</p>
-  </section>
+  </ScenaStranky>
 
   {!pr ? <div class="card"><p>Dáta sa pripravujú.</p></div> : (
     <div id="bezpecnost" data-graf={graf}>

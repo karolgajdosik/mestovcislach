@@ -3,6 +3,8 @@
 // Podiel obcí na dani z príjmov FO: 53 % (zákon č. 564/2004 Z. z., § 2, v znení od 1. 1. 2026).
 // Štruktúra nákladov: účtovná závierka mesta (RÚZ, data/mesta/hospodarenie.json); Bratislava: výdavky podľa programov
 // zo záverečného účtu (data/rozpocet-bratislava.json, data.bratislava.sk).
+import ScenaStranky from '../../components/ScenaStranky.astro';
+import { tema, mil as milS } from '../../lib/scena-stranky';
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../../layouts/Base.astro';
@@ -50,13 +52,18 @@ const porovnanie = MESTA.filter((x) => x.aktivne).map((x) => {
 }).filter(Boolean).sort((a: any, b: any) => b.na - a.na) as { slug: string; nazov: string; rok: string; na: number }[];
 const eur = (n: number) => Math.round(n).toLocaleString('sk-SK') + ' €';
 const dvojmesto = m.slug === 'bratislava' || m.slug === 'kosice';
+const mojeI = porovnanie.findIndex((x) => x.slug === m.slug), moje = porovnanie[mojeI];
+const temySc = [
+  ...tema('Na čo mesto míňa', '#ffc14d', casti.slice(0, 8).map((x) => [x.n.startsWith('Školy, dop') ? 'Školy, MHD a organizácie' : x.n.length > 32 ? `${x.n.slice(0, 30).replace(/[\s,]+\S*$/, '')}…` : x.n, x.suma, milS(x.suma)]), { ja: 0, velke: `${Math.round(100 * casti[0].podiel)} %`, veta: `${roz ? 'výdavkov' : 'nákladov'} mesta v roku ${rokCasti} tvorí najväčšia oblasť: ${casti[0].n}.`, popis: 'Každý stĺpec mincí je jedna oblasť, výška je suma.' }),
+  ...(moje ? tema('Dane na obyvateľa', '#6fd3ff', porovnanie.map((x) => [x.nazov, x.na, eur(x.na)]), { ja: mojeI, velke: eur(moje.na), veta: `daňových výnosov na obyvateľa malo mesto v roku ${moje.rok}. Je to ${mojeI + 1}. najvyššia suma z ${porovnanie.length} krajských miest.`, popis: 'Každý stĺpec mincí je jedno krajské mesto.' }) : []),
+];
 ---
 <Base title={`Kam idú moje dane – ${m.nazov} – mestovcislach.sk`} description={`Kalkulačka: koľko z vašich daní a poplatkov dostane ${m.nazov} a na čo mesto peniaze míňa.`}>
-  <section class="hero">
+  <ScenaStranky druh="mince" temy={temySc}>
     <p class="kicker">Samospráva</p>
     <h1>Kam idú moje dane <span translate="no">{m.v}</span></h1>
     <p class="lead">Zadajte, koľko platíte, a uvidíte, aká časť pripadne mestu a na čo ju mesto podľa svojich účtov míňa.</p>
-  </section>
+  </ScenaStranky>
 
   <section class="card dn" id="dane" data-casti={JSON.stringify(casti.map((x) => [x.n, x.podiel]))} data-obce={PODIEL_OBCI}>
     <h2>Vaše dane a poplatky</h2>

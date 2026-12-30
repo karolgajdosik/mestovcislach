@@ -1,5 +1,6 @@
 ---
 // Katalóg dát mesta (portál ArcGIS Hub): všetky datasety a čo s nimi web robí (scripts/zber_katalog.py s MESTO=<slug>).
+import ScenaStranky from '../../../components/ScenaStranky.astro';
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../../../layouts/Base.astro';
@@ -24,11 +25,11 @@ const fmt = (n: number) => n?.toLocaleString('sk-SK');
 const datum = (ms: number) => (ms ? new Date(ms).toLocaleDateString('sk-SK') : '');
 ---
 <Base title={`Katalóg dát – ${m.nazov} – mestovcislach.sk`} description={`Otvorené dáta mesta ${m.nazov} na jednom mieste: tabuľky s grafmi a stiahnutie v CSV.`}>
-  <section class="hero">
+  <ScenaStranky druh="tichy" mesto={m.slug}>
     <p class="kicker"><span translate="no">{m.nazov}</span> · {m.katalog.nazov}</p>
     <h1>Katalóg dát</h1>
     <p class="lead">Všetkých {datasety.length} datasetov, ktoré mesto zverejňuje na portáli otvorených dát. Pri každom vidíte, kde ho na webe nájdete, alebo prečo sme ho vynechali.</p>
-  </section>
+  </ScenaStranky>
 
   {!stav ? <div class="card"><p>Katalóg sa pripravuje.</p></div> : (
     <>

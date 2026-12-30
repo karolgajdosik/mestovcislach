@@ -1,7 +1,7 @@
 /* Dátové štúdio, pohľady „Mesto“ a „Mapa“ (src/pages/datove-studio.astro, src/scripts/studio-svet*.ts).
    Karta so scénou je tmavá v každej téme (nočná scéna), okolie stránky a ostatné pohľady majú farby témy. */
 .ds { margin: 14px 0 0; }
-@media (min-width: 1100px) { html:not([data-vlozit]) .ds, html:not([data-vlozit]) .ds-dalej { width: min(100vw - 48px, 1400px); margin-left: 50%; transform: translateX(-50%); } }
+@media (min-width: 1100px) { html:not([data-vlozit]) .ds, html:not([data-vlozit]) .ds-dalej { width: min(100vw - 48px, var(--javisko, 1400px)); margin-left: 50%; transform: translateX(-50%); } }
 .ds-scena { position: relative; }
 .ds-karta { --ds-h: clamp(320px, 100svh - 272px, 820px); container: ds / inline-size; display: flex; flex-direction: column; position: relative; color-scheme: dark; --bg: #070b16; --card: #0e1629; --text: #eef3fb; --muted: #a9b6cc; --line: #26334d; --data: #5cb8ff; background: #070b16; color: var(--text); border: 1px solid #26334d; border-radius: 20px; overflow: hidden; }
 .ds-karta [hidden], .ds [hidden] { display: none !important; }

@@ -2,7 +2,7 @@
 // „Video a prelet“: krátke video „… v číslach“ (canvas, dá sa stiahnuť ako MP4/WebM) a 3D prelet nad územím (MapLibre, po kliknutí).
 // Údaje pripraví stránka (obec, mestská časť, mesto) – komponent nič nesťahuje pri načítaní stránky okrem fotky do videa.
 import type { VideoData } from '../scripts/video-obce';
-import { videaMiesta } from '../lib/videa';
+import { KANAL, videaMiesta } from '../lib/videa';
 import '../styles/obce.css';
 
 interface Props {
@@ -65,6 +65,7 @@ const yt = prazdny ? [] : videaMiesta(Astro.url.pathname);
       <span><b>{v.nazov}</b><small>Krátke video na YouTube</small></span>
     </a></li>)}
   </ul>}
+  {!prazdny && <p class="pv-kanal"><a href={KANAL} rel="noopener">Ďalšie videá o Slovensku na YouTube</a></p>}
 </section>
 
 <script>
@@ -73,6 +74,7 @@ const yt = prazdny ? [] : videaMiesta(Astro.url.pathname);
 </script>
 
 <style>
+  .pv-kanal { margin: 14px 0 0; }
   .pv-yt { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
   .pv-yt a { display: flex; align-items: center; gap: 12px; height: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--text); text-decoration: none; }
   .pv-yt a:hover b { text-decoration: underline; }
