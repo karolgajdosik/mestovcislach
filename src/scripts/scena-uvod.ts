@@ -35,7 +35,7 @@ export async function mapaUvodu(host: HTMLElement, O: ObecMapy[], TEMY: TemaMapy
       uu.f0.value.copy(uu.f1.value); uu.f1.value.set(TEMY[i].farba); uu.t.value = pokoj ? 9 : 0; znacky();
     }
     // celé Slovensko v zábere: na mobile kolmejšie a z diaľky, na úzkom okne ďalej
-    const celok = (ms: number) => let3(...((V.mobil ? [new T.Vector3(-0.8, 36, 42).multiplyScalar(Math.max(1, 1.42 / (V.w / V.h))), new T.Vector3(-0.1, 0.6, 0.2)] : [new T.Vector3(-3, 19, 29).multiplyScalar(Math.max(1, 2.6 / (V.w / V.h))), new T.Vector3(-0.4, 0.4, 0.2)]) as [T.Vector3, T.Vector3]), ms);
+    const celok = (ms: number) => let3(...((V.mobil ? [new T.Vector3(-0.8, 36, 42).multiplyScalar(Math.max(1, 1.42 / (V.w / V.h))), new T.Vector3(-0.1, 0.6, 0.2)] : [new T.Vector3(-3, 19, 29).multiplyScalar(Math.max(1, 3 / (V.w / V.h))), new T.Vector3(-0.4, 0.4, 0.2)]) as [T.Vector3, T.Vector3]), ms);
     function vyber(i: number | null, ms = 1600) { ja = i; znacky(); if (i == null || !naMape(i)) { celok(ms); return; } const x = po.array[i * 3], z = po.array[i * 3 + 2]; let3(new T.Vector3(x - 3, 16, z + 19), new T.Vector3(x, 1, z), ms); }
     tema(tema0); von = { tema, vyber };
     return {
