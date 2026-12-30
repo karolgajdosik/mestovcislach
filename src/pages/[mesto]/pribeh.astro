@@ -180,5 +180,13 @@ const ogPopis = `${m.nazov} za 10 rokov v číslach: obyvatelia, nové byty, cen
   .pr-dalej button:first-child { background: #fff; color: #111; }
   .pr-poc { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .pozn { font-size: 0.82rem; color: var(--muted); text-align: center; max-width: 460px; margin: 0 auto; }
+  /* počítač: snímka na šírku */
+  @media (min-width: 1100px) {
+    .pr { max-width: min(100%, 1400px); aspect-ratio: 16 / 9; } .pr-snimka { padding: 64px clamp(56px, 6vw, 110px) 52px; gap: 18px; }
+    .pr-uvod { background: linear-gradient(90deg, #000c, #0006 60%, #0003), var(--foto, none) center / cover, #111; }
+    .pr-uvod h1 { font-size: 4rem; max-width: 14em; } .pr-velke { font-size: 4.6rem; } .pr-text { font-size: 1.35rem; max-width: 36em; } .pr-kicker { font-size: 1rem; }
+    .pr-graf { height: 34%; gap: 10px; } .pr-graf small { font-size: .95rem; }
+    .pr-dalej { flex-flow: row wrap; } .pr-dalej a, .pr-dalej button { padding: 0 22px; } .pozn { max-width: 70em; }
+  }
   @media (prefers-reduced-motion: reduce) { .pr-pasy span[data-stav='teraz'] i { animation: none; width: 100%; } .pr-graf i { animation: none !important; } }
 </style>
