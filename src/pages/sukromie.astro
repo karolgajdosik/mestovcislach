@@ -101,6 +101,8 @@ const AKTUALIZOVANE = '27. decembra 2026';
   h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; letter-spacing: -0.03em; margin: 8px 0 12px; }
   .lead { color: var(--muted); font-size: 1.1rem; max-width: 42em; margin: 0; }
   .text { max-width: 46em; margin: 16px 0 40px; }
+  /* široký monitor: dva stĺpce, riadok ostane dobre čitateľný */
+  @media (min-width: 1400px) { .text { max-width: none; columns: 2; column-gap: 56px; padding: 28px 32px; } .text h2 { break-after: avoid; } .text li { break-inside: avoid; } }
   .text h2 { font-size: 1.2rem; margin: 28px 0 8px; }
   .text h2:first-child { margin-top: 0; }
   .text p, .text li { line-height: 1.65; }

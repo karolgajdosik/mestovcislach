@@ -24,7 +24,7 @@ const cislo = (href: string) => { const k = CISLO[klucStranky(href, nav!.slug)];
   <section class="card rm" id="vsetko" aria-labelledby="rm-nadpis">
     <h2 id="rm-nadpis">Všetko o meste <span translate="no">{nav!.nazov}</span></h2>
     {temy.map((t) => (
-      <div class="rm-tema">
+      <div class="rm-tema" style={`--n:${t.pol.filter(([href]) => href.replace(/\/$/, '') !== `/${nav!.slug}`).length}`}>
         <h3>{t.n}</h3>
         <ul>
           {t.pol.filter(([href]) => href.replace(/\/$/, '') !== `/${nav!.slug}`).map(([href, text, ikona]) => {
@@ -46,6 +46,8 @@ const cislo = (href: string) => { const k = CISLO[klucStranky(href, nav!.slug)];
   .rm ul a { display: grid; grid-template-columns: 22px 1fr; column-gap: 10px; row-gap: 2px; height: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); text-decoration: none; }
   .rm ul a:hover { border-color: var(--accent); }
   .rm ul a svg { grid-row: span 2; width: 20px; height: 20px; margin-top: 1px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  /* široký monitor: témy vedľa seba podľa počtu dlaždíc */
+  @media (min-width: 1400px) { .rm { display: flex; flex-wrap: wrap; gap: 20px 24px; } .rm > h2, .rm > p { flex: 0 0 100%; margin-bottom: 0; } .rm .rm-tema { flex: var(--n) 1 calc(var(--n) * 218px - 8px); min-width: 210px; max-width: 100%; margin: 0; } .rm ul { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); } }
   .rm-n { font-weight: 700; }
   .rm-c { font: 600 0.84rem var(--mono); color: var(--data); }
   .rm-p { font-size: 0.84rem; color: var(--muted); }

@@ -974,6 +974,10 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|odtlacok-o
   @keyframes pulz { 50% { box-shadow: 0 0 2px var(--data); } }
   /* pätička */
   .foot { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 28px; }
+  /* päta rovnako široká ako obsah */
+  @media (min-width: 1100px) { .wrap.foot { max-width: 1340px; } }
+  @media (min-width: 1600px) { .wrap.foot { max-width: 1640px; } }
+  @media (min-width: 2000px) { .wrap.foot { max-width: 1960px; } }
   .foot-odkazy a { color: var(--text); }
   .foot-sync { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: .82rem; color: var(--muted); }
   .foot-sync a { color: var(--data); font-weight: 600; }
