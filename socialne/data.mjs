@@ -136,6 +136,19 @@ export function januar3(koren, obce) {
   };
 }
 
+/** Dane a účty obcí, umelecké a stredné školy, výročia, názvy na Ľub a Testovanie 9 (1. až 14. februára 2027). */
+export function februar(koren, obce) {
+  const json = (f) => JSON.parse(fs.readFileSync(path.join(koren, 'data/obce', f), 'utf8')), PASMA = [['do 500', 0, 500], ['500 až 999', 500, 1000], ['1 000 až 1 999', 1000, 2000], ['2 000 až 4 999', 2000, 5000], ['5 000 a viac', 5000, Infinity]];
+  const hos = json('hospodarenie.json').obce, sk = json('skoly.json'), wiki = json('wiki.json').obce, mes = json('mesacne.json'), rok = '2025';
+  const median = (a) => { const s = [...a].sort((x, y) => x - y), i = s.length >> 1; return s.length % 2 ? s[i] : (s[i - 1] + s[i]) / 2; };
+  const naOsobu = (k) => { const a = obce.map((o) => ({ o: o.obyv, v: hos[o.kod]?.roky?.[rok]?.[k] })).filter((x) => x.v != null).map((x) => ({ o: x.o, v: x.v / x.o })); return { rok, pocet: a.length, v: median(a.map((x) => x.v)), pasma: PASMA.map(([n, od, po]) => { const s = a.filter((x) => x.o >= od && x.o < po); return { n, pocet: s.length, v: median(s.map((x) => x.v)) }; }) }; };
+  const typ = (t) => { const a = obce.map((o) => sk.obce[o.kod]?.typy[t]).filter((x) => x?.[0]); return { obci: a.length, skol: a.reduce((q, x) => q + x[0], 0), ziakov: a.reduce((q, x) => q + x[1], 0) }; }, zm = (r) => obce.filter((o) => wiki[o.kod]?.[0] === r).map((o) => o.n);
+  return {
+    dane: naOsobu('danove_vynosy'), ucty: naOsobu('financne_ucty'), zus: typ('zus'), stredne: typ('ss'), skolyDen: sk.aktualizovane.slice(0, 10).split('-').reverse().map(Number).join('. '),
+    vyrocia: { 800: zm(1227), 750: zm(1277) }, lub: obce.filter((o) => o.n.startsWith('Ľub')).map((o) => ({ n: o.n, obyv: o.obyv })).sort((a, b) => b.obyv - a.obyv),
+  };
+}
+
 export async function nacitaj(koren) {
   process.chdir(koren); // webové moduly čítajú data/ podľa pracovného priečinka
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'socialne-'));
@@ -158,5 +171,5 @@ export async function nacitaj(koren) {
   const kraje = mapa.kraje.map((k) => ({ n: k.nazov, r: (k.geom.type === 'Polygon' ? [k.geom.coordinates] : k.geom.coordinates).map((p) => p[0]) }));
   fs.rmSync(dir, { recursive: true, force: true });
   const dop = doplnky(koren, obce);
-  return { ...dop, ...januar(koren, dop.obce), ...januar2(koren, dop.obce), ...januar3(koren, dop.obce), ...januar5(koren, dop.obce), samosprava: samosprava(koren, obce), ...okresyAMesta(koren, obce), ...pracaOkresov(koren), kraje, roky: rokyUkazovatelov(), rokObyv: Number(his.roky[p]) };
+  return { ...dop, ...januar(koren, dop.obce), ...januar2(koren, dop.obce), ...januar3(koren, dop.obce), ...januar5(koren, dop.obce), ...februar(koren, dop.obce), samosprava: samosprava(koren, obce), ...okresyAMesta(koren, obce), ...pracaOkresov(koren), kraje, roky: rokyUkazovatelov(), rokObyv: Number(his.roky[p]) };
 }
