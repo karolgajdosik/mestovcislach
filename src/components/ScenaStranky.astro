@@ -4,7 +4,7 @@
 // na reliéfe, sala = zasadačka, tichy = nízky pás bez 3D (nástroje a texty, aby ostal obsah hneď pod ním).
 import '../styles/scena.css';
 import type { TemaMesta } from '../lib/scena-mesto';
-import { foto, fotoPreStranku } from '../lib/fotky';
+import { foto } from '../lib/fotky';
 import { TEMY_MAPY } from '../lib/scena-stranky';
 interface Props {
   druh: 'ulica' | 'dedina' | 'mince' | 'mapa' | 'sala' | 'tichy'; temy?: TemaMesta[]; udaje?: unknown;
@@ -16,7 +16,7 @@ const { temy = [], velke, veta, popis, dlazdice = [], udaje, mesto } = Astro.pro
 // bez čísel ostane nízky pás, nikdy prázdna scéna
 const druh = ['ulica', 'dedina', 'mince'].includes(Astro.props.druh) && !temy.length ? 'tichy' : Astro.props.druh, tichy = druh === 'tichy';
 const obr = { ulica: 'mesto', dedina: 'mesto', mince: 'mesto', mapa: 'uvod', sala: 'poslanec', tichy: '' }[druh];
-const D = udaje ?? temy.map((t) => t.ulica), f = tichy && mesto ? foto(fotoPreStranku(Astro.url.pathname)?.kluc ?? mesto) ?? foto(mesto) : null;
+const D = udaje ?? temy.map((t) => t.ulica), f = tichy && mesto ? foto(mesto) : null;
 ---
 <section class:list={['sc', 'ss', tichy && 'ss-tichy', Astro.props.class]} data-scena={tichy ? undefined : 'stranka'} data-druh={druh}>
   <div class="sc-javisko">

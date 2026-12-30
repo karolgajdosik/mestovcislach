@@ -75,7 +75,8 @@ const mesta = Object.fromEntries(MESTA.map((m) => [m.slug, m.nazov]));
     det.hidden = false;
     det.innerHTML = '<p>Načítavam…</p>';
     try {
-      const d = await fetch(`/data/dodavatelia/${ico}.json`).then((r) => { if (!r.ok) throw 0; return r.json(); });
+      const d = await fetch(`/data/dodavatelia/${ico.slice(-2)}.json`).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((x) => x[ico]);
+      if (!d) throw 0;
       det.innerHTML = `<h2>${hx(d.nazov)}</h2>
         <p class="dd-meta">IČO ${hx(d.ico)} · <a href="https://www.finstat.sk/${hx(d.ico)}" rel="noopener">FinStat</a> · <a href="https://www.orsr.sk/hladaj_ico.asp?ICO=${hx(d.ico)}&SID=0" rel="noopener">Obchodný register</a></p>
         <ul class="dd-kpi"><li><b>${d.pocet}</b><span>zmlúv od 2022</span></li><li><b>${eur(d.suma)}</b><span>spolu</span></li><li><b>${datum(d.posledna)}</b><span>posledná zmluva</span></li></ul>

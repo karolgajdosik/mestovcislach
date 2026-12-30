@@ -20,7 +20,6 @@ STRANKY = {
     "upozornenia": ("Čo je nové vo vašej štvrti", "Uzávierky, nové stavebné zámery a zmluvy mestskej časti – kanál bez registrácie"),
     "mapa": ("Mapa Bratislavy", "Školy, lekárne, fontány, športoviská, pamiatky, hluk, horúčavy a uzávierky na jednej mape"),
     "obyvatelia": ("Kto žije v Bratislave", "Sčítanie 2021 podľa mestských častí, prognóza do roku 2035, nezamestnanosť"),
-    "volby": ("Voľby a hlasovania", "Komunálne voľby 2026, výsledky volieb a ako hlasovali poslanci zastupiteľstva"),
     "financie": ("Financie mesta", "Rozpočet, zmluvy, faktúry, dotácie mestských častí a dlh"),
     "doprava": ("Doprava v Bratislave", "Uzávierky naživo, sčítače áut a cyklistov, MHD, cyklotrasy, nehody"),
     "vybavenost": ("Vybavenosť mesta", "Školy a spádové obvody, škôlky, lekárne, sociálne služby, nabíjanie"),
