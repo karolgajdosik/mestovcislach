@@ -236,9 +236,46 @@ def plan(vsetky: list[dict], teraz: dt.datetime, dni: int = 60) -> list[tuple[st
     return von
 
 
+def bloky(d: bytes, cesta: tuple[str, ...]) -> list[bytes]:
+    """Obsah MP4 blokov na danej ceste, napríklad ("moov", "trak", "tkhd")."""
+    von, i = [], 0
+    while i + 8 <= len(d):
+        n, typ, zac = int.from_bytes(d[i:i + 4], "big"), d[i + 4:i + 8].decode("latin-1"), 8
+        if n == 1:
+            n, zac = int.from_bytes(d[i + 8:i + 16], "big"), 16
+        n = n or len(d) - i
+        if n < zac:
+            break
+        if typ == cesta[0]:
+            von += bloky(d[i + zac:i + n], cesta[1:]) if len(cesta) > 1 else [d[i + zac:i + n]]
+        i += n
+    return von
+
+
+def pomer(video: bytes) -> tuple[int, int]:
+    """Rozmery, v akých sa video naozaj zobrazí. Chybný pomer bodov (115 : 1) YouTube 30. 12. 2026 prijal, ale nespracoval."""
+    for trak in bloky(video, ("moov", "trak")):
+        t = bloky(trak, ("tkhd",))[0]
+        sirka, vyska = int.from_bytes(t[-8:-6], "big"), int.from_bytes(t[-4:-2], "big")
+        if vyska:
+            i = trak.find(b"pasp")
+            if i > 0 and trak[i + 4:i + 8] != trak[i + 8:i + 12]:
+                raise s.Chyba(f"video má body v pomere {int.from_bytes(trak[i + 4:i + 8], 'big')} : {int.from_bytes(trak[i + 8:i + 12], 'big')}, majú byť 1 : 1")
+            return sirka, vyska
+    raise s.Chyba("súbor nemá obraz")
+
+
+def over_subor(p: dict, video: bytes) -> None:
+    sirka, vyska = pomer(video)
+    ma = 16 / 9 if p.get("film") else 9 / 16
+    if abs(sirka / vyska - ma) > 0.01:
+        raise s.Chyba(f"{p['id']}: video má rozmery {sirka} × {vyska}, čakám pomer {'16 : 9' if p.get('film') else '9 : 16'}")
+
+
 def zverejni(h: dict, p: dict, adresar: Path, ulozit, na_web: bool = True, cakat: bool = True) -> str:
     """`na_web` = web má video ukázať hneď, inak až pri ďalšom nasadení (každé nasadenie míňa mesačný limit Cloudflare)."""
     video = (adresar / "video.mp4").read_bytes()
+    over_subor(p, video)
     p["yt_nazov"] = nazov(p)  # web a appka ukazujú rovnaký názov; nevyhovujúci zastaví beh skôr, než sa niečo zapíše
     p["yt"] = s.PREBIEHA
     ulozit(p, "yt prebieha")  # keď toto zlyhá, nič sa nezverejní
@@ -290,7 +327,7 @@ def naraz(h: dict, vsetky: list[dict]) -> int:
     """Najprv zásoba od konca, naposledy najnovšie videá zo sietí, aby boli na kanáli navrchu. Web sa nasadí raz, na konci."""
     if any(p.get("yt") == s.PREBIEHA for p in vsetky):
         raise s.Chyba("Nejasný stav po prerušenom behu, treba skontrolovať kanál")
-    rad, hotove, chyba = sorted((p for p in vsetky if na_webe(p, dnes())), key=lambda p: (0, -p["poradie"], "") if p.get("zasoba") else (1, 0, p["datum"])), [], None
+    rad, hotove, chyba = sorted((p for p in vsetky if na_webe(p, dnes())), key=lambda p: (not p.get("yt_stare"), 0, -p["poradie"], "") if p.get("zasoba") else (True, 1, 0, p["datum"])), [], None
     print(f"Na rade: {len(rad)}")
     for p in rad[:NARAZ]:
         p["yt_naraz"] = True
@@ -302,19 +339,31 @@ def naraz(h: dict, vsetky: list[dict]) -> int:
             break
     if hotove:
         posli_commit(f"Sociálne siete: {len(hotove)} videí na YouTube, nasadenie webu")
-    pokusy = 40
-    for p in hotove:  # nahraté naraz sa spracúvajú pomalšie; po prvom zdržaní sa ďalšie už len raz pozrú
+    pomale, pokusy = [], 40
+    for p in hotove:  # po prvom zdržaní sa ďalšie už len raz pozrú
         try:
             pockaj(h, p["yt"], pokusy)
         except Pomale:
             pokusy = 1
-            print(f"::warning::{p['id']}: YouTube video ešte spracúva, treba pozrieť neskôr")
+            pomale.append(p["id"])
+    uprac(h, [p for p in vsetky if p.get("yt_stare") and p.get("yt") and p["id"] not in pomale])
     print(f"Zverejnené: {len(hotove)} z {len(rad)}")
     if chyba and not strop(chyba):
         raise chyba
+    if pomale:
+        raise Pomale(f"YouTube ešte nespracoval, na kanáli ich nevidno: {', '.join(pomale)}")
     if len(hotove) < len(rad):
         print("::notice::Zvyšok dohrá beh po 24 hodinách, kanál má denný strop.")
     return 0
+
+
+def uprac(h: dict, vymenene: list[dict]) -> None:
+    """Chybnú kópiu zmaže, až keď je nová nahratá a spracovaná."""
+    for p in vymenene:
+        pockaj(h, p["yt"], 1)
+        posli("DELETE", f"{API}/videos", headers=h, params={"id": p["yt_stare"]})
+        del p["yt_stare"]
+        uloz_bez_nasadenia(p, "chybná kópia na YouTube odstránená")
 
 
 def strop(e: Exception) -> bool:

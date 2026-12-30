@@ -133,13 +133,17 @@ class Naraz(unittest.TestCase):
     def test_strop_kanala_zastavi_a_ulozi_hotove(self):
         self.assertEqual(self.spusti(self.kusy(), "vydane"), ["z2", "z1", "Sociálne siete: 2 videí na YouTube, nasadenie webu"])
 
-    def test_pomale_spracovanie_nezhodi_davku_ale_odmietnute_video_ano(self):
-        for chyba, cakane in ((y.Pomale("včas"), 0), (s.Chyba("Video nie je verejné"), None)):
-            with mock.patch.multiple(y, zverejni=lambda h, q, *a, **k: q.update(yt="v"), posli_commit=mock.Mock(), pockaj=mock.Mock(side_effect=chyba), dnes=lambda: "2026-12-30"), mock.patch("builtins.print"):
-                if cakane is None:
-                    self.assertRaises(s.Chyba, y.naraz, {}, self.kusy())
+    def test_nespracovane_video_sa_nahlasi_a_stara_kopia_ostane(self):
+        """30. 12. 2026: YouTube videá prijal a hlásil ako verejné, ale nespracoval ich, a na kanáli ich nebolo."""
+        for chyba, zmazane in ((None, ["stare"]), (y.Pomale("včas"), [])):
+            kusy, mazanie = [{**self.Z, "id": "z1", "poradie": 1, "web": "2026-12-30", "yt_stare": "stare"}], []
+            with mock.patch.multiple(y, zverejni=lambda h, q, *a, **k: q.update(yt="v"), posli_commit=mock.Mock(), uloz_bez_nasadenia=mock.Mock(), pockaj=mock.Mock(side_effect=chyba), dnes=lambda: "2026-12-30",
+                                     posli=lambda m, a, **k: mazanie.append(k["params"]["id"])), mock.patch("builtins.print"):
+                if chyba:
+                    self.assertRaises(y.Pomale, y.naraz, {}, kusy)
                 else:
-                    self.assertEqual(y.naraz({}, self.kusy()), cakane)
+                    self.assertEqual(y.naraz({}, kusy), 0)
+            self.assertEqual((mazanie, "yt_stare" in kusy[0]), (zmazane, bool(chyba)))
 
     def test_kontrola_ukaze_stav_a_chybajuce_v_zozname(self):
         odpovede = {"channels": {"items": [{"contentDetails": {"relatedPlaylists": {"uploads": "UU"}}}]}, "playlistItems": {"items": [{"contentDetails": {"videoId": "a"}}]},
@@ -162,6 +166,32 @@ class Naraz(unittest.TestCase):
             y.uloz_bez_nasadenia({**p(), "zasoba": True}, "yt prebieha")
             self.assertNotIn("zasoba", json.loads((Path(t) / "reel.json").read_text(encoding="utf-8")))
         self.assertTrue(next(c.args[-1] for c in git.call_args_list if c.args[0] == "commit").startswith("[CF-Pages-Skip] "))
+
+
+def mp4(sirka=1080, vyska=1920, pasp=(1, 1)) -> bytes:
+    blok = lambda typ, d: (len(d) + 8).to_bytes(4, "big") + typ + d
+    tkhd = blok(b"tkhd", bytes(76) + (sirka << 16).to_bytes(4, "big") + (vyska << 16).to_bytes(4, "big"))
+    return blok(b"ftyp", b"isom") + blok(b"moov", blok(b"trak", tkhd + blok(b"pasp", b"".join(x.to_bytes(4, "big") for x in pasp))))
+
+
+class Subory(unittest.TestCase):
+    def test_chybny_pomer_sa_nenahra(self):
+        y.over_subor({"id": "a"}, mp4())
+        y.over_subor({"id": "a", "film": True}, mp4(1920, 1080))
+        for q, v in (({"id": "a"}, mp4(pasp=(115, 1))), ({"id": "a"}, mp4(1080, 1350)), ({"id": "a", "film": True}, mp4()), ({"id": "a"}, b"nie je video")):
+            with self.assertRaises(s.Chyba):
+                y.over_subor(q, v)
+
+    def test_vsetky_videa_maju_spravny_pomer_stran(self):
+        """Zlý pomer bodov prehrávač roztiahne a YouTube video nespracuje. Platí pre videá všetkých troch webov."""
+        koren = Path(y.__file__).resolve().parents[1] / "socialne"
+        subory = [*koren.glob("reels*/*/video.mp4"), *koren.glob("youtube/*/video.mp4"), *koren.glob("filmy/*/video.mp4"), *koren.glob("web/*.mp4")]
+        self.assertGreater(len(subory), 300)
+        for f in subory:
+            if "trencin-najmensie-obce" in str(f):  # partnerské video 4 : 5, na YouTube nejde
+                continue
+            with self.subTest(f.parent.name + "/" + f.name), f.open("rb") as v:
+                y.over_subor({"id": f.parent.name, "film": f.parent.parent.name == "filmy"}, v.read())
 
 
 class Texty(unittest.TestCase):
@@ -211,7 +241,7 @@ class Zverejnenie(unittest.TestCase):
         chyba = None
         with tempfile.TemporaryDirectory() as t, mock.patch.object(y.requests, "request", falosne), mock.patch("builtins.print"):
             for f in ("video.mp4", "obal.jpg"):
-                (Path(t) / f).write_bytes(b"x")
+                (Path(t) / f).write_bytes(mp4())
             try:
                 y.zverejni({}, q, Path(t), lambda r, popis: kroky.append(r["yt"]))
             except s.Chyba as e:
