@@ -53,7 +53,7 @@ Pozvánka na YouTube kanál (len Mesto, raz týždenne v nedeľu, len Instagram,
 
 Číslo musí byť správne v každom zábere, nikdy ho nedopočítavať od nuly: Facebook si náhľad vyberá sám a medzistav vyzerá ako hotové nesprávne číslo.
 
-Titulný obrázok kvízov v mriežke profilu (jasná scéna zblízka a krátky titulok, nesmie prezradiť odpoveď) robí `node socialne/vyrob-titulky.mjs [web/téma …]` zo zoznamu `titulky.json`; `reel.json` má potom `titulka: true` a robot ho pošle Instagramu, Facebooku aj YouTube namiesto záberu z videa. Každý nový kvíz tam pridaj.
+Titulný obrázok kvízov v mriežke profilu (jasná scéna zblízka a krátky titulok, nesmie prezradiť odpoveď) robí `node socialne/vyrob-titulky.mjs [web/téma …]` zo zoznamu `titulky.json`; `reel.json` má potom `titulka: true` a robot ho pošle Instagramu, Facebooku aj YouTube namiesto záberu z videa. Instagram si video aj obrázok sťahuje z adresy na GitHube (priame nahratie Meta často odmieta); posledný, tretí pokus ide priamym nahratím so záberom z videa. Každý nový kvíz tam pridaj.
 
 `reels/`, `reels-doplatky/`, `reels-fakticka/`: `video.mp4` (1080 × 1920), `obal.jpg` a `reel.json`. Výroba: `node socialne/vyrob-reels.mjs [web/téma …]` (`--nahlad` len päť snímok do dočasného priečinka, `--znova` aj schválené nezverejnené video s rovnakým textom)
 (potrebuje ffmpeg, `--nahlad` uloží len pár snímok do `/tmp`), texty a údaje sú v `temy-reels.mjs`, obraz v `reels.js`. Pre bežnú tému stačí vyplniť pole `obraz`
