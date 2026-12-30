@@ -4,7 +4,7 @@ import { CISLA, Platno, SLOVENSKO, css, mix, nabeh, orez, von, type Farba, type 
 import type { Film } from '../lib/filmy-zoznam';
 
 export type Veta = { od: number; text: string };
-export type Premietanie = { trv: number; vety: Veta[]; snimka: (t: number) => void; zastavky?: { t: number; n: string }[]; otoc?: (dx: number, dy: number) => void; zrus?: () => void };
+export type Premietanie = { trv: number; vety: Veta[]; snimka: (t: number) => void; zastavky?: { t: number; n: string }[]; rec?: { s: string; kusy: { t: number; od: number; do: number }[] }; otoc?: (dx: number, dy: number) => void; zrus?: () => void };
 export type Obec = { n: string; okres: string; kraj: string; u: string; ob: number; la: number; lo: number; mesto: boolean };
 type Rad = { roky: string[]; h: (number | null)[][] };
 

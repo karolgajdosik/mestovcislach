@@ -39,7 +39,7 @@ async function pusti(p: Polozka, o: { hraj?: boolean; zvuk?: boolean; t?: number
   $('.vz-info [data-k="prelet"]').hidden = !p.miesto; $('.vz-info [data-k="mapa"]').hidden = $('#vz-zdroj').hidden = !p.prelet; ukazZastavky([]); ram.toggleAttribute('data-prelet', !!p.prelet);
   if (url) { adresa(p.odkaz); document.title = `${p.nazov} – Videozóna – mestovcislach.sk`; }
   const cakaj = window.setTimeout(() => { nacitava.hidden = false; nacitava.textContent = p.prelet ? `Staviam ${p.prelet.n} z mapy` : 'Pripravujem film…'; }, 250);
-  try { if (await kino.pusti(p, hraj, t)) { pripravene = true; ukazZastavky(kino.zastavky); if (!hraj) ram.dataset.stav = 'stoji'; } } catch (e) { console.warn(e); if (teraz === p) { if (p.prelet) { clearTimeout(cakaj); nacitava.hidden = true; void ukazMiesto(p.prelet.u, p.prelet.n, true); return; } nacitava.textContent = 'Film sa nepodarilo načítať. Skúste to znova.'; nacitava.hidden = false; clearTimeout(cakaj); return; } }
+  try { if (await kino.pusti(p, hraj, t)) { pripravene = true; ukazZastavky(kino.zastavky); $('#vz-ai').hidden = !kino.maRec; if (!hraj) ram.dataset.stav = 'stoji'; } } catch (e) { console.warn(e); if (teraz === p) { if (p.prelet) { clearTimeout(cakaj); nacitava.hidden = true; void ukazMiesto(p.prelet.u, p.prelet.n, true); return; } nacitava.textContent = 'Film sa nepodarilo načítať. Skúste to znova.'; nacitava.hidden = false; clearTimeout(cakaj); return; } }
   clearTimeout(cakaj); if (teraz === p) nacitava.hidden = true;
 }
 const naKino = () => { const r = ram.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight + 40) $('#kino').scrollIntoView({ behavior: pokoj ? 'auto' : 'smooth', block: 'start' }); };
@@ -50,7 +50,7 @@ const slabsi = matchMedia('(pointer: coarse)').matches || (navigator.hardwareCon
 const udaje = new Map<string, Promise<any>>();
 const udajePreletu = (u: string) => { let p = udaje.get(u); if (!p) { p = fetch(u).then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status))))).then((t) => { const el = new DOMParser().parseFromString(t, 'text/html').querySelector<HTMLElement>('[data-prelet]'); if (!el) throw new Error('prelet'); return JSON.parse(el.dataset.prelet!); }); p.catch(() => udaje.delete(u)); udaje.set(u, p); } return p; };
 const preletFilm = (u: string, n: string): Polozka => ({ kluc: `prelet:${u}`, nazov: `${n}, 3D prelet`, popis: 'Model postavený z mapy, od rána do noci. Ťahaním po obraze sa pootočíte.', subor: `prelet-${subor(n)}`, odkaz: { m: u, prelet: '1' }, cisla: u, prelet: { u, n },
-  nacitaj: async (P, postup) => { const [F, d] = await Promise.all([import('./prelet-film'), udajePreletu(u)]); return F.filmPreletu(P, { ...d, url: u }, await F.verejneZdroje(), slabsi ? 'nizka' : 'plna', postup); } });
+  nacitaj: async (P, postup) => { const [F, d] = await Promise.all([import('./prelet-film'), udajePreletu(u)]); return F.filmPreletu(P, { ...d, url: u, hlas: await F.nacitajHlas(u) }, await F.verejneZdroje(), slabsi ? 'nizka' : 'plna', postup); } });
 function prelet(u: string, n: string, o: { hraj?: boolean; zvuk?: boolean } = { zvuk: true }) { if (!/^\/[a-z0-9/-]*$/i.test(u)) return Promise.resolve(); samych = 0; naKino(); return pusti(preletFilm(u, n), o); }
 
 function dalsi() {

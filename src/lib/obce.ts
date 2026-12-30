@@ -317,9 +317,10 @@ export const pamiatkyBodyInfo = () => (_pb === undefined ? (_pb = citaj('data', 
 export type PamiatkaPreletu = { n: string; p: [number, number]; t: string; q: string; f?: { u: string; a: string; l: string; s: string }; w?: string };
 // Wikidata pri časti pamiatok nemá slovenský názov druhu a vráti český alebo priveľmi všeobecný
 const DRUHY: Record<string, string> = { 'Lidový dům': 'Ľudový dom', 'Sídliště': 'Staré sídlisko', 'Pohřebiště': 'Pohrebisko', 'Školní budova': 'Školská budova', 'Skalní obydlí': 'Skalné obydlie', 'Zřícenina kostela': 'Zrúcanina kostola', 'Parní mlýn': 'Parný mlyn', 'Administrativní budova': 'Administratívna budova', 'Staniční budova': 'Staničná budova', 'Městské hradby': 'Mestské hradby', Sokl: 'Podstavec', Pilier: 'Stĺp', 'Stáj': 'Maštaľ', 'Miestnosť': 'Pamiatka', 'Geografický objekt': 'Pamiatka' };
+// okrúhle a priveľmi nové roky sú vo Wikidata len storočie alebo dátum zápisu, preto sa neuvádzajú
 const poslovensky = (p: PamiatkaPreletu): PamiatkaPreletu => {
   const n = p.n === 'Levoča, Spišský hrad a pamiatky okolia' ? 'Spišský hrad a pamiatky okolia' : p.n.replace(/^Synagogue in /, 'Synagóga, '), [d] = p.t.split(',');
-  return { ...p, n: n[0].toUpperCase() + n.slice(1), t: (DRUHY[d] ? DRUHY[d] + p.t.slice(d.length) : p.t).replace(/, z roku (\d+), národná/, ' z roku $1, národná') };
+  return { ...p, n: n[0].toUpperCase() + n.slice(1), t: (DRUHY[d] ? DRUHY[d] + p.t.slice(d.length) : p.t).replace(/, z roku (\d+), národná/, (_, r) => (r % 100 && r < 1990 ? ` z roku ${r}, národná` : ', národná')) };
 };
 /** Bežné domy, tabule a podstavce idú na koniec, aby prelet začal tým, čo obec odlišuje. */
 const zaujimave = (z: PamiatkaPreletu[]) => { const nudne = (p: PamiatkaPreletu) => !p.f && /tabuľa|podstavec|^ľudový dom|^dvojdom|^dom\b|^izba|^pilier|^stĺp|^hrob\b|^náhrob|oplotenie|^budova/i.test(p.n); return [...z.filter((p) => !nudne(p)), ...z.filter(nudne)]; };

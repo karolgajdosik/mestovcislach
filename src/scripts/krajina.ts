@@ -107,11 +107,25 @@ export class Krajina {
     this.svetlo(); this.obloha();
     const pauza = () => new Promise<void>((r) => setTimeout(r)); let k = 0;
     for (const t of T12) { if (t) this.teren(t, 4, blizke); if (k++ % 4 === 3) await pauza(); } postup(0.68);
+    this.opravMiesta(miesta, t14);
     const siroke = new Set<string>(); polomerSet(this.dl(this.stred), 1.35, siroke); for (const m of miesta) polomerSet(this.dl(m.p), 0.5, siroke);
     const maska: { t: Tl; m: Uint8ClampedArray }[] = [];
     for (const t of t14) { maska.push({ t, m: this.teren(t, 1, null, siroke.has(`${t.x}/${t.y}`))! }); postup(0.68 + (0.14 * maska.length) / t14.length); await pauza(); }
     for (const t of t14) { this.domy(t, miesta); await pauza(); } postup(0.92);
     this.stromy(maska, miesta); this.doprava(t14); await pauza(); this.nebo(); postup(1);
+  }
+
+  /** Wikidata má pri časti pamiatok polohu vedľa. Keď je na mape v okolí objekt s rovnakým menom, platí poloha z mapy. */
+  private opravMiesta(miesta: Miesto[], ts: Tl[]) {
+    const V = /^(kostol|chram|katedral|bazilik|konkatedral|kaplnk|kaplick|farsk|rimsk|grecko|svat|sv|hrad|zamok|kastiel|nazov|mest|star|nov)/;
+    const slova = (n: string) => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\([^)]*\)| v [a-z ]+$/g, '').split(/[^a-z]+/).filter((x) => x.length > 2 && !V.test(x)).map((x) => x.slice(0, 5));
+    const B: { s: string[]; p: [number, number]; k: boolean; h: boolean; z: boolean }[] = [];
+    for (const t of ts) for (const b of t.d.poi ?? []) if (b.t === 1 && /place_of_worship|castle|attraction|monument|museum/.test(String(b.v.class))) { const n = String(b.v['name:sk'] ?? b.v.name ?? ''); B.push({ s: slova(n), p: [t.x + b.g[0][0] / 4096, t.y + b.g[0][1] / 4096], k: b.v.class === 'place_of_worship', h: b.v.class === 'castle', z: /synag/i.test(n) }); }
+    for (const m of miesta) {
+      const s = slova(m.n), [x, y] = this.dl(m.p), z = /synag/i.test(m.n), dl = (b: { p: [number, number] }) => Math.hypot(b.p[0] - x, b.p[1] - y) * this.m; if (!s.length) continue;
+      const naj = B.filter((b) => (m.druh === 'kostol' ? b.k && !b.z : m.druh === 'hrad' ? b.h : z ? b.z : !b.k) && b.s.length && (s.length <= b.s.length ? s.every((w) => b.s.includes(w)) : b.s.every((w) => s.includes(w)))).sort((a, b) => dl(a) - dl(b))[0];
+      if (naj && dl(naj) > 45 && dl(naj) < 1200) m.p = [(Math.atan(Math.sinh(Math.PI * (1 - (2 * naj.p[1]) / N14))) * 180) / Math.PI, (naj.p[0] / N14) * 360 - 180];
+    }
   }
 
   private svetlo() {

@@ -6,8 +6,11 @@ import { Svet, type Kamera } from './prelet-svet';
 import type { Miesto, Zdroje } from './krajina';
 
 export type PamiatkaF = { n: string; p: [number, number]; t: string; f?: { u: string; a: string; l: string } };
-export type UdajePreletu = { nazov: string; stred: [number, number]; km2?: number | null; titulky: [string, string][]; pamiatky?: PamiatkaF[]; url: string };
-type Zastavka = { zac: number; let: number; stoj: number; k: Kamera; nadpis: string; text: string; foto?: HTMLImageElement; kredit?: string; pam?: string; uvod?: boolean; koniec?: boolean };
+export type UdajePreletu = { nazov: string; stred: [number, number]; km2?: number | null; titulky: [string, string][]; pamiatky?: PamiatkaF[]; url: string; hlas?: Hlas };
+/** nahovorené zastávky: [od, do, titulok] v zvukovom súbore (socialne/hlas_prelety.py) */
+export type Hlas = { s: string; z: Record<string, [number, number, string]> };
+export const nacitajHlas = async (u: string): Promise<Hlas | undefined> => { try { const r = await fetch('/data/prelety-hlasy.json'); return r.ok ? (await r.json())[u] : undefined; } catch { return undefined; } };
+type Zastavka = { zac: number; let: number; stoj: number; k: Kamera; nadpis: string; text: string; foto?: HTMLImageElement; kredit?: string; pam?: string; uvod?: boolean; koniec?: boolean; hl?: string };
 
 const orez = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x)), plyn = (x: number) => { const q = orez(x); return q * q * q * (q * (q * 6 - 15) + 10); };
 const druh = (n: string): Miesto['druh'] => (/kostol|katedrál|bazilik|chrám|\bdóm\b|kaplnk|kaplick/i.test(n) ? 'kostol' : /\bhrad\b|zámok|zámoč|kaštieľ/i.test(n) ? 'hrad' : '');
@@ -21,7 +24,7 @@ export async function verejneZdroje(): Promise<Zdroje> {
   return { dlazdica: (z, x, y) => s.replace('{z}', String(z)).replace('{x}', String(x)).replace('{y}', String(y)), vyska: (z, x, y) => `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png` };
 }
 
-export type FilmPreletu = Premietanie & { zastavky: { t: number; n: string }[]; svet: Svet; kamera(t: number): Kamera; zrus(): void };
+export type FilmPreletu = Premietanie & { zastavky: { t: number; n: string }[]; svet: Svet; miesta: Miesto[]; kamera(t: number): Kamera; zrus(): void };
 export async function filmPreletu(P: Platno, d: UdajePreletu, zdroje: Zdroje, kvalita: 'plna' | 'nizka' = 'plna', postup: (q: number) => void = () => {}): Promise<FilmPreletu> {
   const km = (p: [number, number]) => Math.hypot((p[0] - d.stred[0]) * 111.2, (p[1] - d.stred[1]) * 73.4), pam = (d.pamiatky ?? []).filter((p) => km(p.p) < 5.5).slice(0, 6);
   const c = document.createElement('canvas'), S = new Svet(c, d.stred, zdroje, kvalita), miesta: Miesto[] = pam.map((p) => ({ n: p.n, p: p.p, druh: druh(p.n) }));
@@ -30,17 +33,19 @@ export async function filmPreletu(P: Platno, d: UdajePreletu, zdroje: Zdroje, kv
     S.postav(miesta, postup, d.nazov),
   ]);
   const siroko = orez(Math.sqrt(d.km2 && d.km2 > 0 ? d.km2 : 12) * 330, 1250, 2700), Z: Zastavka[] = []; let t = 0;
-  const pridaj = (z: Omit<Zastavka, 'zac'>) => { Z.push({ zac: t, ...z }); t += z.let + z.stoj; };
+  // zastávka počká, kým komentátor dohovorí; začne hovoriť, keď sa kamera k miestu blíži
+  const nabeh = (z: { let: number }) => (z.let ? z.let * 0.68 : 0.9), rec: { t: number; od: number; do: number }[] = [];
+  const pridaj = (z: Omit<Zastavka, 'zac'>) => { const h = z.hl ? d.hlas?.z[z.hl] : undefined; if (h) { const L = h[1] - h[0]; z.stoj = Math.max(z.stoj, nabeh(z) + L + (z.koniec ? 2.2 : 0.9) - z.let); rec.push({ t: t + nabeh(z), od: h[0], do: h[1] }); if (!z.uvod && !z.koniec && z.hl !== 'cisla') z.text = h[2]; } Z.push({ zac: t, ...z }); t += z.let + z.stoj; };
   const tit = d.titulky.slice(1, -1);
-  pridaj({ let: 0, stoj: 7.5, k: { x: 0, z: 0, vzd: siroko, vyska: 0.42, uhol: 0 }, nadpis: d.nazov, text: d.titulky[0]?.[1] ?? '', uvod: true });
+  pridaj({ let: 0, stoj: 7.5, k: { x: 0, z: 0, vzd: siroko, vyska: 0.42, uhol: 0 }, nadpis: d.nazov, text: d.titulky[0]?.[1] ?? '', uvod: true, hl: 'uvod' });
   if (pam.length) {
-    if (tit[0]) pridaj({ let: 4, stoj: 3.5, k: { x: 0, z: 0, vzd: siroko * 0.52, vyska: 0.5, uhol: 0 }, nadpis: tit[0][0], text: tit[0][1] });
+    if (tit[0]) pridaj({ let: 4, stoj: 3.5, k: { x: 0, z: 0, vzd: siroko * 0.52, vyska: 0.5, uhol: 0 }, nadpis: tit[0][0], text: tit[0][1], hl: 'cisla' });
     // poradie zastávok podľa vzdialenosti, aby kamera nelietala tam a späť
-    const zv = pam.map((_, i) => i), por: number[] = []; let x = 0, z = 0; while (zv.length) { zv.sort((a, b) => { const A = S.K.xz(pam[a].p), B = S.K.xz(pam[b].p); return Math.hypot(A[0] - x, A[1] - z) - Math.hypot(B[0] - x, B[1] - z); }); const i = zv.shift()!; [x, z] = S.K.xz(pam[i].p); por.push(i); }
+    const zv = pam.map((_, i) => i), por: number[] = []; let x = 0, z = 0; while (zv.length) { zv.sort((a, b) => { const A = S.K.xz(miesta[a].p), B = S.K.xz(miesta[b].p); return Math.hypot(A[0] - x, A[1] - z) - Math.hypot(B[0] - x, B[1] - z); }); const i = zv.shift()!; [x, z] = S.K.xz(miesta[i].p); por.push(i); }
     let px = 0, pz = 0;
-    for (const i of por) { const p = pam[i], [x, z] = S.K.xz(p.p), h = S.K.h(x, z), v = S.K.vrchy.get(p.n), vys = v ? v - h : 14, dr = miesta[i].druh; pridaj({ let: orez(2.6 + Math.hypot(x - px, z - pz) / 900, 3.2, 6), stoj: 7, k: { x, z, y: h + vys * 0.45, vzd: (dr === 'hrad' ? 330 : /\bmost\b/i.test(p.n) ? 420 : 215) + vys * 2.2, vyska: 0.46, uhol: 0 }, nadpis: cisty(p.n), text: kratko(p.t), foto: fotky[i], kredit: p.f ? `Foto: ${p.f.a || 'Wikimedia Commons'}${p.f.l ? `, ${p.f.l}` : ''}` : '', pam: p.n }); px = x; pz = z; }
+    for (const i of por) { const p = pam[i], [x, z] = S.K.xz(miesta[i].p), h = S.K.h(x, z), v = S.K.vrchy.get(p.n), vys = v ? v - h : 14, dr = miesta[i].druh; pridaj({ let: orez(2.6 + Math.hypot(x - px, z - pz) / 900, 3.2, 6), stoj: 7, k: { x, z, y: h + vys * 0.45, vzd: (dr === 'hrad' ? 330 : /\bmost\b/i.test(p.n) ? 420 : 215) + vys * 2.2, vyska: 0.46, uhol: 0 }, nadpis: cisty(p.n), text: kratko(p.t), foto: fotky[i], kredit: p.f ? `Foto: ${p.f.a || 'Wikimedia Commons'}${p.f.l ? `, ${p.f.l}` : ''}` : '', pam: p.n, hl: p.n }); px = x; pz = z; }
   } else tit.slice(0, 4).forEach(([a, b], i) => { const u = 0.9 + i * 2.1, r = siroko * 0.13; pridaj({ let: 4.2, stoj: 4.4, k: { x: Math.sin(u) * r, z: Math.cos(u) * r, vzd: siroko * [0.46, 0.3, 0.38, 0.27][i], vyska: [0.5, 0.42, 0.6, 0.4][i], uhol: 0 }, nadpis: a, text: b }); });
-  pridaj({ let: 5.5, stoj: 7, k: { x: 0, z: 0, vzd: siroko * 0.82, vyska: 0.4, uhol: 0 }, nadpis: d.nazov, text: `mestovcislach.sk${d.url}`, koniec: true });
+  pridaj({ let: 5.5, stoj: 7, k: { x: 0, z: 0, vzd: siroko * 0.82, vyska: 0.4, uhol: 0 }, nadpis: d.nazov, text: `mestovcislach.sk${d.url}`, koniec: true, hl: 'koniec' });
   const trv = t, noc = Z.at(-1)!.zac, zlata = Math.max(noc * 0.62, 6);
   // svetlo dňa: ráno, poludnie, západ slnka pri posledných zastávkach a noc na konci
   const den = (t: number) => (t < zlata ? 0.05 + (t / zlata) * 0.5 : t < noc ? 0.55 + ((t - zlata) / (noc - zlata)) * 0.27 : 0.82 + orez((t - noc) / 6) * 0.18);
@@ -78,6 +83,7 @@ export async function filmPreletu(P: Platno, d: UdajePreletu, zdroje: Zdroje, kv
     const [x, zz] = [z.k.x, z.k.z], h = S.K.h(x, zz), top = S.K.vrchy.get(z.pam!) ?? h + 12, A = S.naPlatno(x, top + 3, zz), B = S.naPlatno(x, top + 3 + z.k.vzd * 0.085, zz); if (!A || !B) return; const U = P.U; g.save(); g.globalAlpha = a; g.strokeStyle = '#ffcf5a'; g.lineWidth = 3 * U; g.lineCap = 'round'; g.shadowColor = 'rgba(255,180,40,.9)'; g.shadowBlur = 14 * U; g.beginPath(); g.moveTo(...A); g.lineTo(...B); g.stroke();
     pismo(24 * U, 700); const w = g.measureText(z.nadpis).width + 34 * U, hh = 42 * U, lx = orez(B[0] - w / 2, 10 * U, P.W - w - 10 * U); zaobl(lx, B[1] - hh, w, hh, 21 * U); g.fillStyle = '#ffcf5a'; g.fill(); g.shadowColor = 'transparent'; g.fillStyle = '#1b1405'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(z.nadpis, lx + 17 * U, B[1] - hh / 2 + 1 * U); g.restore();
   }
+  const zdrojT = ZDROJ + (d.hlas ? ' Hlas: umelá inteligencia.' : '');
   const HOD = ['Ráno', 'Poludnie', 'Podvečer', 'Súmrak', 'Noc'];
   const snimka = (t: number) => {
     const dt = t - ruka.t; ruka.t = t; if (dt > 0 && dt < 0.5) { const q = Math.exp(-dt * 0.35); ruka.a *= q; ruka.b *= q; }
@@ -88,7 +94,7 @@ export async function filmPreletu(P: Platno, d: UdajePreletu, zdroje: Zdroje, kv
     if (z.pam && a > 0.01) pin(z, a); if (karta_ > 0.01) karta(z, karta_); if ((z.uvod || z.koniec) && a > 0.01) titul(z, z.uvod ? orez(t / 0.8 + 0.4) * orez((kon - u) / 0.6) : a, u);
     // značka webu, denná doba a zdroj
     g.save(); g.textBaseline = 'alphabetic'; g.textAlign = 'right'; g.shadowColor = 'rgba(0,8,30,.75)'; g.shadowBlur = 9 * U; pismo(23 * U, 700); const R = P.W - 40 * U, y = (P.vysoke ? 70 : 52) * U; g.fillStyle = '#fff'; g.fillText('číslach.sk', R, y); const w1 = g.measureText('číslach.sk').width; g.fillStyle = '#ff7a78'; g.fillText('v', R - w1, y); const w2 = g.measureText('v').width; g.fillStyle = '#fff'; g.fillText('mesto', R - w1 - w2, y);
-    pismo(18 * U, 600); g.fillStyle = '#ffe2a0'; g.fillText(HOD[D < 0.2 ? 0 : D < 0.55 ? 1 : D < 0.75 ? 2 : D < 0.88 ? 3 : 4], R, y + 28 * U); g.textAlign = P.vysoke ? 'left' : 'right'; pismo(13.5 * U, 500); g.fillStyle = 'rgba(255,255,255,.85)'; const zr = P.vysoke ? riadky(ZDROJ, P.W - 80 * U) : [ZDROJ]; zr.forEach((s, k) => g.fillText(s, P.vysoke ? 40 * U : R, P.H - (zr.length - k) * 18 * U + (P.vysoke ? -120 * U : 0))); g.restore();
+    pismo(18 * U, 600); g.fillStyle = '#ffe2a0'; g.fillText(HOD[D < 0.2 ? 0 : D < 0.55 ? 1 : D < 0.75 ? 2 : D < 0.88 ? 3 : 4], R, y + 28 * U); g.textAlign = P.vysoke ? 'left' : 'right'; pismo(13.5 * U, 500); g.fillStyle = 'rgba(255,255,255,.85)'; const zr = P.vysoke ? riadky(zdrojT, P.W - 80 * U) : [zdrojT]; zr.forEach((s, k) => g.fillText(s, P.vysoke ? 40 * U : R, P.H - (zr.length - k) * 18 * U + (P.vysoke ? -120 * U : 0))); g.restore();
   };
-  return { trv, vety: [], snimka, kamera, otoc: (dx, dy) => { ruka.a -= dx * 0.006; ruka.b = orez(ruka.b + dy * 0.004, -0.4, 0.8); }, svet: S, zastavky: Z.map((z) => ({ t: z.zac + (z.uvod ? 0 : z.let * 0.6), n: z.koniec ? 'Noc' : z.nadpis })), zrus: () => S.zrus() };
+  return { trv, vety: [], miesta, snimka, kamera, rec: d.hlas && rec.length ? { s: d.hlas.s, kusy: rec } : undefined, otoc: (dx, dy) => { ruka.a -= dx * 0.006; ruka.b = orez(ruka.b + dy * 0.004, -0.4, 0.8); }, svet: S, zastavky: Z.map((z) => ({ t: z.zac + (z.uvod ? 0 : z.let * 0.6), n: z.koniec ? 'Noc' : z.nadpis })), zrus: () => S.zrus() };
 }
