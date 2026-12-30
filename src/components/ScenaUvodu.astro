@@ -1,0 +1,82 @@
+---
+// Horná časť úvodu: 3D mapa Slovenska (stĺp svetla = jedna obec), šesť tém, hľadanie obce a krajské mestá v páse vedľa seba.
+import '../styles/scena.css';
+import { foto } from '../lib/fotky';
+import { nezamInfo } from '../lib/obce';
+interface Props { obci: number; mesta: { slug: string; nazov: string; obyv?: number; zmena?: string }[] }
+const { obci, mesta } = Astro.props;
+const f = (n: number) => n.toLocaleString('sk-SK');
+const MES = ['január', 'február', 'marec', 'apríl', 'máj', 'jún', 'júl', 'august', 'september', 'október', 'november', 'december'];
+const [y, m] = String(nezamInfo()?.mesiac ?? '').split('-');
+const TEMY: [string, string, string][] = [
+  ['Kde žijú ľudia', '#ff8a5c', 'počet obyvateľov'], ['Kde je ťažké nájsť prácu', '#ff5d6c', `nezamestnanosť${y ? `, ${MES[Number(m) - 1]} ${y}` : ''}`], ['Kde sú najstarší', '#b98cff', 'priemerný vek'],
+  ['Kde je najviac lesa', '#5fe3a1', 'podiel lesov na území'], ['Kde triedia odpad', '#ffc14d', 'vytriedený odpad'], ['Kde chodia voliť', '#6fd3ff', 'účasť v komunálnych voľbách 2026'],
+];
+const PRVA = 1;
+---
+<section class="sc uv" data-scena="uvod" data-mesta={mesta.map((x) => x.nazov).join('|')}>
+  <div class="sc-javisko">
+    <div class="sc-obraz">
+      <img class="sc-zaloha" src="/img/scena-uvod.webp" width="1400" height="560" alt="" decoding="async" />
+      <canvas tabindex="-1" aria-hidden="true"></canvas>
+      <div class="sc-menovky" aria-hidden="true" translate="no"></div>
+    </div>
+    <div class="sc-text">
+      <h1>Slovensko v číslach</h1>
+      <p class="sc-pod">Obyvatelia, voľby, rozpočty, doprava a stavby v každej z {f(obci)} obcí a miest. Bez registrácie, so zdrojom pri každom čísle.</p>
+      <div class="uv-hladaj">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="uv-q" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="uv-navrhy" aria-label="Nájdite svoju obec alebo mesto" placeholder="Nájdite svoju obec" />
+        <ul id="uv-navrhy" role="listbox" aria-label="Nájdené obce" hidden></ul>
+      </div>
+      <p class="sc-pod uv-veta" id="uv-veta" aria-live="polite">Každý stĺp svetla je jedna obec, výška je {TEMY[PRVA][2]}.</p>
+      <p class="uv-tl"><a id="uv-otvor" href="/mapa-obci/" hidden>Otvoriť <span translate="no"></span></a><button type="button" id="uv-spat" hidden>Celé Slovensko</button></p>
+    </div>
+  </div>
+  <div class="sc-temy" role="group" aria-label="Téma mapy">
+    {TEMY.map(([n, c, co], i) => <button type="button" aria-pressed={i === PRVA ? 'true' : 'false'} style={`--c:${c}`} data-farba={c} data-co={co}>{n}</button>)}
+  </div>
+</section>
+<p class="uv-zdroj">Zdroje mapy: ŠÚ SR, ÚPSVaR, ÚGKK SR. Terén: Terrain Tiles (AWS), hranice: © prispievatelia OpenStreetMap. <a href="/mapa-obci/">Podrobná mapa obcí</a></p>
+
+<h2 class="uv-n">Krajské mestá, najviac údajov</h2>
+<ul class="uv-mesta">
+  {mesta.map((x) => { const o = foto(x.slug); return (
+    <li><a href={`/${x.slug}`}>
+      {o && <img src={o.src} srcset={o.srcset} sizes="(max-width: 760px) 200px, 180px" alt="" loading="lazy" decoding="async" width="800" height="450" />}
+      <b translate="no">{x.nazov}</b>{x.obyv && <span>{f(x.obyv)} obyvateľov</span>}{x.zmena && <small>{x.zmena} za 10 rokov</small>}
+    </a></li>
+  ); })}
+</ul>
+
+<style>
+  .uv-hladaj { position: relative; z-index: 6; }
+  .uv-hladaj svg { position: absolute; left: 16px; top: 15px; width: 22px; height: 22px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+  .uv-hladaj input { width: 100%; height: 52px; padding: 0 14px 0 48px; border: 2px solid var(--accent); border-radius: 14px; background: #0a101cf0; color: #fff; font: inherit; font-size: 1.06rem; }
+  .uv-hladaj input::placeholder { color: #a9b6c8; opacity: 1; }
+  .uv-hladaj ul { position: absolute; left: 0; right: 0; top: 56px; margin: 0; padding: 6px; list-style: none; background: #0d1420; border: 1px solid #2b374a; border-radius: 14px; box-shadow: 0 14px 34px #000a; }
+  .uv-hladaj :global(li a) { display: block; padding: 9px 10px; border-radius: 9px; color: var(--text); text-decoration: none; }
+  .uv-hladaj :global(li a:hover), .uv-hladaj :global(li[aria-selected='true'] a) { background: #1b2636; }
+  .uv-hladaj :global(li span) { color: #9aa7b8; font-size: .88rem; } .uv-hladaj :global(.uv-nic) { padding: 9px 10px; color: var(--muted); }
+  .uv-veta { min-height: 2.8em; } .uv-veta :global(b) { color: #fff; }
+  .uv-tl { display: flex; flex-wrap: wrap; gap: 8px; min-height: 46px; }
+  .uv-tl a, .uv-tl button { display: inline-flex; align-items: center; gap: 5px; min-height: 46px; padding: 0 18px; border-radius: 12px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+  .uv-tl a { background: var(--accent); color: #0b0306; } .uv-tl button { border: 1px solid #33415a; background: #0a101cc0; color: var(--text); font-weight: 600; }
+  .uv :global(.sc-text)::before { background: linear-gradient(90deg, #060a16d0 34%, transparent); }
+  .uv-zdroj { margin: 8px 0 0; font-size: .78rem; color: var(--muted); } .uv-zdroj a { color: inherit; }
+  .uv-n { font-size: 1.5rem; letter-spacing: -.02em; margin: 26px 0 10px; }
+  .uv-mesta { display: flex; gap: 10px; margin: 0 0 22px; padding: 2px 0 6px; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
+  .uv-mesta li { flex: 1 0 150px; scroll-snap-align: start; }
+  .uv-mesta a { position: relative; isolation: isolate; display: grid; align-content: end; height: 100%; min-height: 128px; padding: 12px 14px; border-radius: 14px; overflow: hidden; color: #fff; text-decoration: none; text-shadow: 0 1px 5px #000; background: #101826; }
+  .uv-mesta a::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#060a1600 10%, #060a16e8); }
+  .uv-mesta img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-width: none; object-fit: cover; transition: transform .3s; }
+  .uv-mesta a:hover img { transform: scale(1.05); } .uv-mesta a:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .uv-mesta b { font-size: 1.12rem; line-height: 1.15; } .uv-mesta span { font-size: .86rem; } .uv-mesta small { font-size: .78rem; color: #d5deea; }
+  @media (max-width: 760px) { .uv { --sc-o: 270px; } .uv :global(.sc-text) { order: 0; padding: 18px 16px 14px; } .uv-tl:not(:has(> :not([hidden]))) { display: none; } .uv-mesta { margin-inline: -16px; padding-inline: 16px; scroll-padding: 16px; } .uv-mesta li { flex: 0 0 168px; } }
+  @media (prefers-reduced-motion: reduce) { .uv-mesta img { transition: none; } }
+</style>
+
+<script>
+  import { uvod } from '../scripts/scena-uvod-stranka';
+  uvod();
+</script>

@@ -1,13 +1,14 @@
 ---
 // Podmienky používania webu a aplikácie (Google Play ich od obchodníka vyžaduje pri každej appke). Text schválil majiteľ 28. 12. 2026.
+import ScenaStranky from '../components/ScenaStranky.astro';
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Podmienky používania – mestovcislach.sk" description="Podmienky používania webu mestovcislach.sk a aplikácie Mesto v číslach: kto ich prevádzkuje, odkiaľ sú údaje a za čo zodpovedáme.">
-  <section class="hero">
+  <ScenaStranky druh="tichy">
     <p class="kicker">mestovcislach.sk</p>
     <h1>Podmienky používania</h1>
     <p class="lead">Čo od webu a mobilnej aplikácie môžete čakať, odkiaľ sú údaje a kto za službu zodpovedá.</p>
-  </section>
+  </ScenaStranky>
 
   <article class="card text">
     <h2>Kto službu poskytuje</h2>
@@ -29,7 +30,7 @@ import Base from '../layouts/Base.astro';
     <p>Cestovné poriadky, uzávierky a poruchy sú informatívne. Pred cestou si ich overte u dopravcu alebo mesta.</p>
 
     <h2>Videá</h2>
-    <p>Videá sa prehrávajú na YouTube, kde platia podmienky služby YouTube.</p>
+    <p>Filmy a krátke videá vo Videozóne sa prehrávajú priamo na našom webe. Môžete ich zdieľať a sťahovať s uvedením zdroja mestovcislach.sk. Hovorené slovo vo filmoch a niektorých videách nahovorila umelá inteligencia. Na YouTube, Facebooku a Instagrame platia podmienky týchto služieb.</p>
 
     <h2>Používanie</h2>
     <p>Službu používajte v súlade so zákonom. Nepreťažujte ju automatickými požiadavkami a neobchádzajte jej ochranu. Údaje môžete citovať s uvedením zdroja. Práva k prevzatým údajom, mapám a fotografiám patria ich autorom a riadia sa ich licenciami.</p>
@@ -56,6 +57,8 @@ import Base from '../layouts/Base.astro';
   h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; letter-spacing: -0.03em; margin: 8px 0 12px; }
   .lead { color: var(--muted); font-size: 1.1rem; max-width: 42em; margin: 0; }
   .text { max-width: 46em; margin: 16px 0 40px; }
+  /* široký monitor: dva stĺpce, riadok ostane dobre čitateľný */
+  @media (min-width: 1400px) { .text { max-width: none; columns: 2; column-gap: 56px; padding: 28px 32px; } .text h2 { break-after: avoid; } .text li { break-inside: avoid; } }
   .text h2 { font-size: 1.2rem; margin: 28px 0 8px; }
   .text h2:first-child { margin-top: 0; }
   .text p { line-height: 1.65; }

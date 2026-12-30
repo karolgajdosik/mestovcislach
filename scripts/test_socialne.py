@@ -411,13 +411,14 @@ class Reels(unittest.TestCase):
                 if chyba_pri_obale and "cover_url" in d:
                     raise s.Odmietnute("obal nie")
             return {"id": "k", "uri": "https://rupload.facebook.com/a", "status_code": "FINISHED"}
-        with mock.patch.object(s, "volaj", falosne), mock.patch.object(s, "nahraj"), mock.patch.object(s.time, "sleep"):
-            self.assertEqual(s.reel_na_instagram({**U, "titulka": "https://x/obal.jpg"}, {**self.Q, "titulka": True}, Path("v.mp4")), "k")
-        return [("cover_url" in d, "thumb_offset" in d) for d in vol]
+        with mock.patch.object(s, "volaj", falosne), mock.patch.object(s, "nahraj") as n, mock.patch.object(s.time, "sleep"):
+            self.assertEqual(s.reel_na_instagram({**U, "titulka": "https://x/obal.jpg", "video": "https://x/video.mp4"}, {**self.Q, "titulka": True}, Path("v.mp4")), "k")
+        self.assertEqual(n.call_count, sum("upload_type" in d for d in vol))
+        return [("cover_url" in d, "thumb_offset" in d, "video_url" in d, "upload_type" in d) for d in vol]
 
     def test_titulka_na_instagram(self):
-        self.assertEqual(self.titulka(), [(True, False)])
-        self.assertEqual(self.titulka(True), [(True, False), (False, True)])
+        self.assertEqual(self.titulka(), [(True, False, True, False)])
+        self.assertEqual(self.titulka(True), [(True, False, True, False)] * 2 + [(False, True, False, True)])
 
     def test_titulka_na_facebook_nezhodi_zverejnene_video(self):
         with mock.patch.object(s, "titulka_na_facebook") as t, mock.patch.object(self, "Q", {**self.Q, "titulka": True}):

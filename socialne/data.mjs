@@ -44,11 +44,15 @@ export function pracaOkresov(koren) {
 /** Obce s kráľovským menom, základné školy, výmera a zrážky. */
 export function januar(koren, obce) {
   const json = (f) => JSON.parse(fs.readFileSync(path.join(koren, 'data/obce', f), 'utf8'));
-  const mesta = new Set(json('mesta-statut.json').kody), sk = json('skoly.json').obce, kl = json('klima.json'), zs = obce.filter((o) => sk[o.kod]?.typy?.zs?.[0]), spolu = (i) => zs.reduce((s, o) => s + sk[o.kod].typy.zs[i], 0);
+  const mesta = new Set(json('mesta-statut.json').kody), sk = json('skoly.json').obce, kl = json('klima.json'), pl = json('uzemie.json'), osm = json('osm.json'), hr = osm.kategorie.indexOf('hasici'), zs = obce.filter((o) => sk[o.kod]?.typy?.zs?.[0]), spolu = (i) => zs.reduce((s, o) => s + sk[o.kod].typy.zs[i], 0);
   const ha = obce.filter((o) => o.ha).map((o) => [o.n, o.ha]).sort((a, b) => b[1] - a[1]), KE = /^Košice-/, BA = /^Bratislava-/;
   if (ha.some(([n]) => KE.test(n) || BA.test(n))) throw new Error('Výmera je po mestských častiach');
   const zr = obce.filter((o) => o.p && kl.obce[o.kod]).map((o) => ({ n: o.n, p: o.p, v: kl.obce[o.kod][1], sneh: kl.obce[o.kod][5], mesto: mesta.has(o.kod) })), m = zr.filter((o) => o.mesto).sort((a, b) => b.v - a.v);
   return {
+    stromy: ['[Bb]rez', '[Dd]ub', '[Ll]ip(?!t)'].map((r) => obce.filter((o) => new RegExp(r).test(o.n)).length),
+    chmel: { rok: pl.rok, obce: obce.filter((o) => pl.obce[o.kod]?.p.chmel).map((o) => [o.n, (pl.obce[o.kod].ha * pl.obce[o.kod].p.chmel) / 100]).sort((a, b) => b[1] - a[1]) },
+    sady: obce.filter((o) => pl.obce[o.kod]?.p.sad).map((o) => ({ n: o.n, obyv: o.obyv, ha: pl.obce[o.kod].ha, sad: pl.obce[o.kod].p.sad })).sort((a, b) => b.sad - a.sad).slice(0, 3),
+    hasici: { obci: Object.values(osm.obce).filter((v) => v[hr] > 0).length, den: osm.datum },
     kralovske: obce.filter((o) => o.p && /^(Horná )?Kráľ/.test(o.n)).map((o) => [o.n, o.p]), mestaKody: [...mesta],
     skoly: { obci: zs.length, skol: spolu(0), ziakov: spolu(1), body: zs.filter((o) => o.p).map((o) => o.p) },
     rozloha: ha.slice(0, 10), rozlohaMin: ha.at(-1), klimaObdobie: kl.obdobie, tropicke: { sr: kl.sr[4], ...Object.fromEntries([['nz', '503011'], ['pp', '523381']].map(([k, kod]) => [k, kl.obce[kod][4]])) }, zrazkySR: kl.sr[1], zrazky: zr.map((o) => [...o.p, o.v]),
@@ -170,6 +174,8 @@ export async function nacitaj(koren) {
   const mapa = JSON.parse(fs.readFileSync(path.join(koren, 'data/obce/mapa.json'), 'utf8'));
   const kraje = mapa.kraje.map((k) => ({ n: k.nazov, r: (k.geom.type === 'Polygon' ? [k.geom.coordinates] : k.geom.coordinates).map((p) => p[0]) }));
   fs.rmSync(dir, { recursive: true, force: true });
+  const osm = JSON.parse(fs.readFileSync(path.join(koren, 'data/obce/osm.json'), 'utf8')), ih = osm.kategorie.indexOf('ihriska'), sIhr = obce.map((o) => ({ n: o.n, v: osm.obce[o.kod]?.[ih] ?? 0 })).filter((o) => o.v);
+  const ihriska = { obci: sIhr.length, spolu: sIhr.reduce((s, o) => s + o.v, 0), top: sIhr.sort((x, y) => y.v - x.v).slice(0, 5), den: osm.datum.split('-').reverse().map(Number).join('. ') };
   const dop = doplnky(koren, obce);
-  return { ...dop, ...januar(koren, dop.obce), ...januar2(koren, dop.obce), ...januar3(koren, dop.obce), ...januar5(koren, dop.obce), ...februar(koren, dop.obce), samosprava: samosprava(koren, obce), ...okresyAMesta(koren, obce), ...pracaOkresov(koren), kraje, roky: rokyUkazovatelov(), rokObyv: Number(his.roky[p]) };
+  return { ihriska, ...dop, ...januar(koren, dop.obce), ...januar2(koren, dop.obce), ...januar3(koren, dop.obce), ...januar5(koren, dop.obce), ...februar(koren, dop.obce), samosprava: samosprava(koren, obce), ...okresyAMesta(koren, obce), ...pracaOkresov(koren), kraje, roky: rokyUkazovatelov(), rokObyv: Number(his.roky[p]) };
 }

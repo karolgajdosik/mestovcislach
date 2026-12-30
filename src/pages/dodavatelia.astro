@@ -2,6 +2,7 @@
 // Sledovať dodávateľa miest: vyhľadanie firmy (názov alebo IČO), jej zmluvy s mestami z CRZ a prihlásenie na e-mail,
 // keď s ňou niektoré z miest uzavrie novú zmluvu (functions/api/odber.ts kanál „dodavatel“, scripts/odber_email.py).
 // Len právnické osoby s IČO – zmluvy s fyzickými osobami sa nezverejňujú ani neposielajú.
+import ScenaStranky from '../components/ScenaStranky.astro';
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../layouts/Base.astro';
@@ -15,11 +16,11 @@ const ine = ['bratislava', 'kosice'].filter((s) => fs.existsSync(path.join(proce
 const mesta = Object.fromEntries(MESTA.map((m) => [m.slug, m.nazov]));
 ---
 <Base title="Sledovať dodávateľa miest – zmluvy firiem s mestami – mestovcislach.sk" description={`Nájdite firmu podľa názvu alebo IČO a pozrite si jej zmluvy s mestami ${mestaCrz().join(', ')}. Pri novej zmluve vám pošleme e-mail.`}>
-  <section class="hero">
+  <ScenaStranky druh="tichy">
     <p class="kicker">Kontrola samosprávy</p>
     <h1>Sledovať dodávateľa miest</h1>
     <p class="lead">Ktoré firmy majú zmluvy s mestami a na koľko? Nájdite firmu podľa názvu alebo IČO – a ak chcete, pošleme vám e-mail vždy, keď s ňou niektoré mesto uzavrie novú zmluvu.</p>
-  </section>
+  </ScenaStranky>
 
   <div class="dd" id="dodavatelia" data-mesta={JSON.stringify(mesta)}>
     <section class="card">

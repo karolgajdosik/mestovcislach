@@ -1,4 +1,6 @@
 ---
+import { temyPanoramy } from '../../lib/scena-mesto';
+import ScenaStranky from '../../components/ScenaStranky.astro';
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../../layouts/Base.astro';
@@ -47,13 +49,14 @@ const pripravene = volby.map((v) => {
   };
   return { ...v, graf, mapa };
 });
+const temySc = temyPanoramy('bratislava', 'Bratislava', []).filter((t) => t.id === 'volby');
 ---
 <Base title="Voľby v Bratislave – mestovcislach.sk" description="Komunálne a krajské voľby v Bratislave (primátor, starostovia, BSK) a výsledky parlamentných a európskych volieb po mestských častiach.">
-  <section class="hero">
+  <ScenaStranky druh="ulica" temy={temySc}>
     <p class="kicker">Bratislava</p>
     <h1>Voľby</h1>
     <p class="lead">Komunálne a krajské voľby – primátor, starostovia, poslanci a predseda kraja – a ako volili Bratislavčania v parlamentných a európskych voľbách.</p>
-  </section>
+  </ScenaStranky>
 
   <KomunalneVolby />
   <Hlasovania />

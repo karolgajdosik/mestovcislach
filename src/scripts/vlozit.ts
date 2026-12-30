@@ -9,6 +9,7 @@ const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
 function kartyGrafov(): [HTMLElement, string][] {
   const karty = new Set<HTMLElement>();
   document.querySelectorAll<HTMLCanvasElement>('main canvas').forEach((c) => {
+    if (c.closest('.sc')) return; // 3D scéna nie je graf
     const k = c.closest<HTMLElement>('section, .card');
     if (k && !k.closest('.mapa-app, .leaflet-container')) karty.add(k);
   });
@@ -26,7 +27,8 @@ function kartyGrafov(): [HTMLElement, string][] {
 }
 
 function vlozenyRezim(id: string) {
-  const ciel = kartyGrafov().find(([, i]) => i === id)?.[0];
+  // karta „Práca a bývanie“ sa 30. 12. 2026 rozdelila, grafy ostali v časti Bývanie (staré vložené kódy fungujú ďalej)
+  const karty = kartyGrafov(), ciel = (karty.find(([, i]) => i === id) ?? (id === 'praca' ? karty.find(([, i]) => i === 'byvanie') : undefined))?.[0];
   const main = document.querySelector('main');
   if (!ciel || !main) {
     if (main) main.innerHTML = `<p style="padding:16px">Graf sa nenašiel. <a href="${location.pathname.replace(/^\/vlozit/, '')}">Otvoriť stránku na mestovcislach.sk</a></p>`;

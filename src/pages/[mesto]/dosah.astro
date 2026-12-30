@@ -1,6 +1,7 @@
 ---
 // Kam sa dostanem MHD za 15 / 30 / 45 / 60 minút zo zvolenej zastávky (pracovný deň ráno, podľa cestovného poriadku).
 // Výpočet: scripts/zber_odchody.py (Connection Scan, priemer cez 4 časy odchodu 8:00 – 8:22, prestupy pešo do 400 m).
+import ScenaStranky from '../../components/ScenaStranky.astro';
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../../layouts/Base.astro';
@@ -19,11 +20,11 @@ const predvolena = m.slug === 'bratislava' ? 'hodzovo-nam' : 'na-hlavnej';
 const PASMA = [[15, '#15803d', 'do 15 min'], [30, '#ca8a04', '15 – 30 min'], [45, '#ea580c', '30 – 45 min'], [60, '#b91c1c', '45 – 60 min']];
 ---
 <Base title={`Kam sa dostanem MHD ${m.v} – dosah za 15, 30 a 45 minút – mestovcislach.sk`} description={`${m.nazov}: mapa, kam sa dostanete mestskou dopravou zo zvolenej zastávky za 15, 30, 45 a 60 minút – podľa cestovného poriadku, s prestupmi.`}>
-  <section class="hero">
+  <ScenaStranky druh="tichy" mesto={m.slug}>
     <p class="kicker">Doprava</p>
     <h1>Kam sa dostanem MHD <span translate="no">{m.v}</span></h1>
     <p class="lead">Vyberte zastávku a mapa ukáže, kam sa z nej dostanete mestskou dopravou za 15, 30, 45 a 60 minút – aj s prestupmi. Hodí sa pri hľadaní bytu, škôlky či práce.</p>
-  </section>
+  </ScenaStranky>
 
   <div class="ds" id="dosah" data-slug={m.slug} data-predvolena={predvolena} data-stred={JSON.stringify((m as any).stred)}>
     <section class="card ds-ovl">

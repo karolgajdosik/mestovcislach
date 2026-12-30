@@ -1,6 +1,8 @@
 ---
 // Komunálne voľby 2026 v číslach – súhrn za všetky krajské mestá (primátori, obmena zastupiteľstiev, strany, ženy, vek).
 // Len verejné výsledky ŠÚ SR: mená zvolených primátorov, inak iba počty. Mená poslancov sú na stránkach Zastupiteľstvo.
+import ScenaStranky from '../components/ScenaStranky.astro';
+import { tema, tvar } from '../lib/scena-stranky';
 import Base from '../layouts/Base.astro';
 import PoslatZnamemu from '../components/PoslatZnamemu.astro';
 import { MESTA } from '../mesta';
@@ -59,14 +61,19 @@ const obmena = riadky.slice().sort((a, b) => b.novi / b.n.poslancov - a.novi / a
 const popis = hotovo
   ? `Komunálne voľby 2026 v ôsmich krajských mestách v číslach: ${noviPrim.length} z ${riadky.length} miest má nového primátora, ${des(pct(sum((r) => r.novi), posl), 0)} % poslancov je nových, nezávislí majú ${des(pct(sum((r) => r.nez), posl), 0)} % mandátov.`
   : 'Komunálne voľby 2026 v krajských mestách v číslach – primátori, obmena zastupiteľstiev, strany, ženy a vek poslancov.';
+const temySc = hotovo ? [
+  ...tema('Noví poslanci', '#ffd166', obmena.map((r) => [r.m.nazov, pct(r.novi, r.n.poslancov), `${Math.round(pct(r.novi, r.n.poslancov))} %`]), { ja: 0, velke: `${Math.round(pct(sum((r) => r.novi), posl))} %`, veta: `poslancov je v zastupiteľstvách nových. Najviac v meste ${obmena[0].m.nazov}.`, popis: 'Každý dom je jedno krajské mesto, výška je podiel nových poslancov.' }),
+  ...tema('Účasť', '#5fe3a1', sUcastou.slice().sort((a, b) => b.n.ucast! - a.n.ucast!).map((r) => [r.m.nazov, r.n.ucast!, `${des(r.n.ucast!)} %`]), { ja: 0, velke: `${des(ucast ?? 0)} %`, veta: 'bola priemerná účasť v ôsmich krajských mestách.', popis: 'Každý dom je jedno krajské mesto, výška je účasť voličov.' }),
+  ...tema('Strany', '#6fd3ff', topStrany.slice(0, 8).map((x) => [x.s, x.v, tvar(x.v, 'mandát', 'mandáty', 'mandátov')]), { ja: 0, velke: String(topStrany[0]?.v ?? ''), veta: `mandátov má najsilnejšia skupina: ${topStrany[0]?.s}.`, popis: 'Každý dom je jedna strana alebo nezávislí, výška je počet mandátov v ôsmich mestách.' }),
+] : [];
 ---
 <Base title="Voľby 2026 v číslach – krajské mestá – mestovcislach.sk" description={popis}>
-  <section class="hero">
+  <ScenaStranky druh="ulica" temy={temySc}>
     <p class="kicker">Komunálne voľby 24. októbra 2026</p>
     <h1>Voľby 2026 v číslach</h1>
     <p class="lead">Čo sa zmenilo v ôsmich krajských mestách: noví primátori, obmena zastupiteľstiev, sila strán a nezávislých, zastúpenie žien a vek poslancov. Porovnanie s voľbami 2022.</p>
     {hotovo && <p class="v26-poslat"><PoslatZnamemu text="Komunálne voľby 2026 v krajských mestách v číslach" /></p>}
-  </section>
+  </ScenaStranky>
 
   {!hotovo && <section class="card"><p>Konečné výsledky ešte nie sú spracované. Priebežný stav nájdete pri jednotlivých mestách na stránke Voľby.</p></section>}
 

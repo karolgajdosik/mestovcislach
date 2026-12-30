@@ -1,6 +1,8 @@
 ---
 // Profil obce: obyvatelia a vývoj, sčítanie 2021 v porovnaní s okresom, komunálne voľby 2026 (starosta/primátor, poslanci),
 // počasie teraz a obce v okolí. Krajské mestá sa negenerujú – majú vlastné stránky (/trnava …).
+import ScenaStranky from '../../../../components/ScenaStranky.astro';
+import { cs, mil, tema, temaRokov } from '../../../../lib/scena-stranky';
 import Base from '../../../../layouts/Base.astro';
 import '../../../../styles/stranka.css';
 import '../../../../styles/obce.css';
@@ -377,16 +379,27 @@ const BLOKY: [string, string, [string, string, unknown][]][] = [
 ];
 const obsah = BLOKY.map(([id, n, s_]) => ({ id, n, s: s_.filter(([, , ok]) => ok).map(([i, t_]) => ({ i, t: t_ })) })).filter((x) => x.s.length);
 const blok = (id: string) => obsah.find((x) => x.id === id);
+// 3D hlavička: ľudia každý tretí rok, kandidáti na starostu, nezamestnanosť v okrese a náklady obce
+const poslR = Number(rad.at(-1)?.[0]), kandSc = (v?.starosta ?? []).slice().sort((a, b) => b.podiel - a.podiel).slice(0, 8);
+const susSc = okresObce.filter((x) => nezI?.obce?.[x.kod]?.pdu != null).sort((a, b) => (posledne(b.obyvatelia)?.[1] ?? 0) - (posledne(a.obyvatelia)?.[1] ?? 0)).filter((x, i) => i < 7 || x.kod === o.kod).slice(0, 8).sort((a, b) => nezI!.obce[a.kod].pdu! - nezI!.obce[b.kod].pdu!);
+const temySc = [
+  ...temaRokov('Ľudia', '#ff8a5c', Object.fromEntries(rad.filter(([x]) => Number(x) >= 1995 && (poslR - Number(x)) % 3 === 0)), (n) => cs(n), { veta: (r) => `obyvateľov k 31. 12. ${r}.${z10 != null ? ` Za desať rokov o ${des(Math.abs(z10))} % ${z10 < 0 ? 'menej' : 'viac'}.` : ''}`, popis: 'Každý dom je jeden rok, výška je počet obyvateľov.' }),
+  ...(st ? tema('Voľby', '#ffd166', kandSc.map((x) => [bezTit(x.meno), x.podiel, `${des(x.podiel)} %`]), { ja: Math.max(0, kandSc.findIndex((x) => x.zvoleny)), velke: `${des(st.podiel)} %`, veta: `hlasov a víťazstvo vo voľbách 2026: ${bezTit(st.meno)}.`, popis: 'Každý dom je jeden kandidát, výška je podiel hlasov.' }) : []),
+  ...(nez?.pdu != null ? tema('Práca', '#5fe3a1', susSc.map((x) => [x.nazov, nezI!.obce[x.kod].pdu, `${des(nezI!.obce[x.kod].pdu!, 2)} %`]), { ja: susSc.findIndex((x) => x.kod === o.kod), velke: `${des(nez.pdu, 2)} %`, veta: `je nezamestnanosť ${mesto ? 'v meste' : 'v obci'}.${nezOkres != null ? ` V okrese ${o.okres} je to ${des(nezOkres, 2)} %.` : ''}`, popis: 'Každý dom je jedna obec okresu, výška je miera nezamestnanosti.' }) : []),
+  ...temaRokov('Peniaze', '#ffc14d', Object.fromEntries(hRoky.map((r) => [r, hosp![r].naklady])), mil, { veta: (r) => `boli náklady ${mesto ? 'mesta' : 'obce'} v roku ${r}.`, popis: 'Každý dom je jeden rok, výška sú náklady podľa účtovnej závierky.' }),
+];
 ---
 <Base title={`${titulokObce(udaje)} – mestovcislach.sk`} description={popisObce(udaje)} og={`/og/obec/${o.kod}.png`} jsonld={jsonld}
   drobceky={[[o.kraj, `/${o.kraj_slug}`], [`Okres ${o.okres}`, `/${o.kraj_slug}/${o.okres_slug}`], [o.nazov, `/${o.kraj_slug}/${o.okres_slug}/${o.slug}`]]}>
-  <section class={`hero ob-hero${obr?.foto ? ' s-fotkou' : ''}`} data-nazov={o.nazov} data-url={`/${o.kraj_slug}/${o.okres_slug}/${o.slug}`} data-okres={`okres ${o.okres}`} data-kraj={o.kraj} data-kod={o.kod} data-poloha={o.poloha ? JSON.stringify(o.poloha) : undefined}>
-    <div class="ob-hero-text">
+  <ScenaStranky druh={mesto ? 'ulica' : 'dedina'} temy={temySc}>
       <p class="ob-cesta"><a href="/">Slovensko</a> › <a href={`/${o.kraj_slug}`}>{o.kraj}</a> › <a href={`/${o.kraj_slug}/${o.okres_slug}`}>okres {o.okres}</a></p>
       <PonukaNazov typ={mesto ? 'mesta' : 'obce'} pre={`${o.nazov} (okres ${o.okres})`}>
         <h1 translate="no" class={obr?.erb ? 'ob-s-erbom' : ''}>{obr?.erb && <img class="ob-erb" src={obr.erb.u} alt={`Erb ${mesto ? 'mesta' : 'obce'} ${o.nazov}`} width="56" height="64" loading="eager" decoding="async" />}{o.nazov}</h1>
       </PonukaNazov>
-      <p class="lead">{mesto ? 'Mesto' : 'Obec'} v okrese {o.okres}{udaje.obyv != null ? <>, kde žije {obyvatelov(udaje.obyv)}</> : ''}.{st ? <> {titulStarostu} po voľbách 2026: <strong translate="no">{bezTit(st.meno)}</strong>.</> : ''}</p>
+      <p class="lead">{mesto ? 'Mesto' : 'Obec'} v okrese {o.okres}{udaje.obyv != null ? <>, kde žije {obyvatelov(udaje.obyv)}{mes != null && udaje.obyv === mes ? ` (ku ${mesText})` : ''}</> : ''}.{st ? <> {titulStarostu} po voľbách 2026: <strong translate="no">{bezTit(st.meno)}</strong>.</> : ''}</p>
+  </ScenaStranky>
+  <section class={`hero ob-hero${obr?.foto ? ' s-fotkou' : ''}`} data-nazov={o.nazov} data-url={`/${o.kraj_slug}/${o.okres_slug}/${o.slug}`} data-okres={`okres ${o.okres}`} data-kraj={o.kraj} data-kod={o.kod} data-poloha={o.poloha ? JSON.stringify(o.poloha) : undefined}>
+    <div class="ob-hero-text">
       <ul class="ob-cisla ob-hlavne">
         {mes != null ? <li><b>{fmt(mes)}</b><span>obyvateľov ku {mesText}</span></li> : p && <li><b>{fmt(p[1])}</b><span>obyvateľov k 31. 12. {p[0]}</span></li>}
         {z10 != null && <li><b>{z10 > 0 ? '+' : z10 < 0 ? '−' : ''}{des(Math.abs(z10))} %</b><span>obyvateľov za 10 rokov</span></li>}

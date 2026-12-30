@@ -1,10 +1,11 @@
 {
   "id": "obce-s-bankomatom",
-  "datum": null,
-  "schvalene": false,
+  "datum": "2027-02-09",
+  "schvalene": true,
   "nahlad_ms": 7500,
   "text": "V koľkých slovenských obciach si vyberiete peniaze z bankomatu?\n\nPodľa mapy OpenStreetMap v 276 z 2 887, teda asi v každej desiatej. Spolu je v nej 2 131 bankomatov.\n\nMapu dopĺňajú dobrovoľníci, niektorý bankomat v nej preto môže chýbať.\n\nAko ďaleko to máte k najbližšiemu?\n\nZdroj: © OpenStreetMap, 29. 12. 2026, vlastný výpočet\nHlas: umelá inteligencia.",
   "tagy": "#slovensko #mestovcislach #bankomat #obec #sluzby",
   "fb": null,
-  "ig": null
+  "ig": null,
+  "tema": "Služby"
 }

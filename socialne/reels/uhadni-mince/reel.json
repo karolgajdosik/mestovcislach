@@ -1,12 +1,15 @@
 {
   "id": "uhadni-mince",
-  "datum": null,
-  "schvalene": false,
+  "datum": "2027-01-21",
+  "schvalene": true,
   "nahlad_ms": 2600,
   "text": "Uhádni mesto: mincovňu tu majú od roku 1328.\n\nKremnica. Mince sa tu razia aj dnes. Mesto má 4 586 obyvateľov a lesy pokrývajú 68 % jeho územia.\n\nVyšiel ti tip na prvý pokus?\n\nZdroj: Mincovňa Kremnica; Štatistický úrad SR, 2025\nHlas: umelá inteligencia.",
   "tagy": "#slovensko #mestovcislach #kviz #kremnica #mince",
   "tema": "Mestá",
   "titulka": true,
   "fb": null,
-  "ig": null
+  "ig": null,
+  "miesta": {
+    "Kremnica": "/banskobystricky-kraj/ziar-nad-hronom/kremnica"
+  }
 }

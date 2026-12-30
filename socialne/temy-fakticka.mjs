@@ -386,6 +386,19 @@ export const TEMY = {
     };
   },
   // Zákon č. 350/1996 Z. z., § 33 a 34
+  // Náhrada za fakticka-poznamka (téma už bola 25. 12.). Text podľa § 7 zákona č. 120/1993 Z. z. a § 63 zákona č. 350/1996 Z. z., znenia od 15. 5. 2026.
+  'ked-poslanec-chyba': () => {
+    const b = body('n3-chy2'), z = 'Zdroj: zákon č. 120/1993 Z. z., § 7';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('n3-chy1'), nadpis: 'Čo hrozí poslancovi,<br>ktorý chýba?', velkost: 84, html: `<div class="tmd" style="height:400px"></div>${veta('Keď sa riadne neospravedlní, môže prísť o\u00a0polovicu platu alebo o\u00a0celý.', 1090)}`, zdroj: z },
+        { typ: 'g', obr: obr('n3-chy2'), nadpis: 'Rozhoduje počet dní<br>v jednom mesiaci', velkost: 80, p: [['od 2 dní', 'polovica platu preč', 'a', '#ffc04d'], ['od 4 dní', 'celý plat preč', 'b', '#ff8f84']].map(([v, t, k, f]) => [STRED(`<b style="font-size:58px;color:${f}">${v}</b><br>${t}`), b[k][0], b[k][1] + 45, 38, '#fff']), html: veta('Počítajú sa len neospravedlnené dni.', 1150), zdroj: z },
+      ],
+      text: `Čo hrozí poslancovi, ktorý chýba na schôdzi?\n\nZáleží na tom, či sa riadne ospravedlnil. Bez ospravedlnenia mu za jeden kalendárny mesiac hrozí:\n• aspoň 2 rokovacie dni: strata polovice platu a paušálnych náhrad\n• aspoň 4 rokovacie dni: strata celého platu a paušálnych náhrad\n\nPlatí to za schôdze parlamentu aj výborov, v ktorých je členom. Strhne sa to z nasledujúceho mesiaca.\n\nChorobu alebo iný závažný dôvod oznamuje poslanec písomne vopred. Či je dôvod naozaj závažný, posúdi predseda Národnej rady, pri výbore jeho predseda.\n\nVedeli ste o tom?\n\nZdroj: zákon č. 120/1993 Z. z., § 7, a zákon č. 350/1996 Z. z., § 63`,
+      tagy: `${TAGY} #poslanci #zakon`,
+      popisy: ['Lavice plné poslancov, jedno kreslo vpredu je prázdne.', 'Dva kalendáre: od dvoch dní neospravedlnenej neúčasti polovica platu, od štyroch celý plat.'],
+    };
+  },
   'fakticka-poznamka': (D) => {
     const F = D.faktickePoznamky, b = body('j4-fpo-2'), z = 'Zdroj: zákon č. 350/1996 Z. z.';
     return {

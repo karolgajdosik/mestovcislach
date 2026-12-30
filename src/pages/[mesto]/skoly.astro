@@ -1,6 +1,8 @@
 ---
 // Školy v meste: materské, základné, stredné, špeciálne a umelecké školy z Digitálnej mapy škôl (MŠVVaM SR)
 // a záujem o stredné školy z prijímacieho konania. Údaje o školách ako inštitúciách – žiadne osobné údaje.
+import ScenaStranky from '../../components/ScenaStranky.astro';
+import { tema, tvar } from '../../lib/scena-stranky';
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../../layouts/Base.astro';
@@ -25,14 +27,20 @@ const z1 = ss.reduce((a, x) => a + (x.z1 ?? 0), 0);
 const zaujem = ss.slice().sort((a, b) => b.z1 - a.z1).slice(0, 12);
 const maMC = skoly.some((x) => x.mc);
 const rzZS = (() => { const v = skoly.filter((x) => x.t === 'zs' && x.rz).map((x) => x.rz).sort((a, b) => a - b); return v.length ? v[Math.floor(v.length / 2)] : null; })();
+const kratka = (n: string) => (n.length > 24 ? `${n.slice(0, 23).replace(/[\s,.]+\S*$/, '')}…` : n);
+const zsSc = skoly.filter((x) => x.t === 'zs' && x.z > 0).sort((a, b) => b.z - a.z).slice(0, 8);
+const temySc = [
+  ...tema('Záujem o stredné školy', '#6fd3ff', zaujem.slice(0, 8).map((x) => [kratka(x.n), x.z1, tvar(x.z1, 'prihláška', 'prihlášky', 'prihlášok')]), { ja: 0, velke: fmt(z1), veta: `uchádzačov si dalo strednú školu v meste ako prvú voľbu. Najviac z nich: ${zaujem[0]?.n}.`, popis: 'Každý dom je jedna stredná škola, výška je počet prvých volieb.' }),
+  ...tema('Najväčšie základné školy', '#ffc14d', zsSc.map((x) => [kratka(x.n), x.z, tvar(x.z, 'žiak', 'žiaci', 'žiakov')]), { ja: 0, velke: fmt(suhrn.zs.ziakov), veta: `žiakov chodí do základných škôl v meste. Najviac ich má ${zsSc[0]?.n}.`, popis: 'Každý dom je jedna základná škola, výška je počet žiakov.' }),
+];
 ---
 <Base title={`Školy – ${m.nazov} – mestovcislach.sk`} description={`${m.nazov}: všetky materské, základné a stredné školy – počet žiakov, žiakov na učiteľa, rozpočet na žiaka a o ktoré stredné školy je najväčší záujem.`}>
-  <section class="hero">
+  <ScenaStranky druh="ulica" temy={temySc}>
     <p class="kicker">Život v meste</p>
     <h1>Školy <span translate="no">{m.v}</span></h1>
     <p class="lead">{fmt(skoly.length)} škôl a škôlok v meste: koľko majú žiakov, koľko žiakov pripadá na učiteľa, aký majú rozpočet
       a o ktoré stredné školy sa uchádzači hlásia najviac.</p>
-  </section>
+  </ScenaStranky>
 
   <section class="kpis">
     <div class="card kpi"><p class="label">Základné školy</p><p class="value">{suhrn.zs.skol}</p><p class="delta">{fmt(suhrn.zs.ziakov)} žiakov{suhrn.zs.ziakov_na_ucitela ? ` · ${des(suhrn.zs.ziakov_na_ucitela)} na učiteľa` : ''}</p></div>

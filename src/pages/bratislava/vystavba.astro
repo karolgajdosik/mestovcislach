@@ -1,5 +1,7 @@
 ---
 // Výstavba a bývanie: čo sa stavia (posudzovanie EIA/SEA z Enviroportálu) a údaje o bývaní.
+import ScenaStranky from '../../components/ScenaStranky.astro';
+import { tema, tvar } from '../../lib/scena-stranky';
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../../layouts/Base.astro';
@@ -22,9 +24,12 @@ const fmt = (n: number) => n.toLocaleString('sk-SK');
 const datum = (d?: string) => (d ? new Date(d).toLocaleDateString('sk-SK', { day: 'numeric', month: 'numeric', year: 'numeric' }) : '');
 const by = await byvanie();
 const znam = (n: number | null) => (n == null ? '–' : `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toLocaleString('sk-SK', { maximumFractionDigits: 1 })} %`);
+const temySc = [
+  ...tema('Zámery podľa častí', '#ffc14d', [...podlaMc.entries()].sort((a, b) => b[1] - a[1]).map(([n, v]) => [n, v, tvar(v, 'zámer', 'zámery', 'zámerov')]), { ja: 0, velke: fmt(aktivne.length), veta: `stavieb a plánov sa práve posudzuje. Najviac v časti ${najMc?.[0]}.`, popis: 'Každý dom je jedna mestská časť, výška je počet zámerov v posudzovaní.' }),
+];
 ---
 <Base title="Výstavba a bývanie v Bratislave – mestovcislach.sk" description="Čo sa v Bratislave stavia a plánuje: zámery v posudzovaní EIA/SEA na mape, ceny bytov, nové byty a mestské nájomné byty.">
-  <section class="hero">
+  <ScenaStranky druh="ulica" temy={temySc}>
     <p class="kicker">Výstavba a bývanie</p>
     <h1>Čo sa stavia a za koľko sa býva</h1>
     <p class="lead">Veľké stavby, nové štvrte, cesty aj územné plány musia prejsť posudzovaním vplyvov na životné prostredie. Tu ich nájdete skôr, než vyrastú – spolu s cenami bytov a tým, koľko bytov v meste naozaj pribúda.</p>
@@ -34,7 +39,7 @@ const znam = (n: number | null) => (n == null ? '–' : `${n > 0 ? '+' : n < 0 ?
       <a href="#nove-byty">Nové byty</a>
       <a href="#mestske-byty">Mestské a nájomné byty</a>
     </nav>
-  </section>
+  </ScenaStranky>
 
   <section id="co-sa-stavia">
     <h2 class="sekcia">Čo sa stavia</h2>

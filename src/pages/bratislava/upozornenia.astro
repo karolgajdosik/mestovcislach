@@ -1,5 +1,6 @@
 ---
 // Upozornenia bez registrácie: kanály Atom pre mestské časti (functions/kanal/[mc].ts).
+import ScenaStranky from '../../components/ScenaStranky.astro';
 import Base from '../../layouts/Base.astro';
 import OdberEmail from '../../components/OdberEmail.astro';
 
@@ -8,11 +9,11 @@ const CASTI = ['Staré Mesto', 'Ružinov', 'Vrakuňa', 'Podunajské Biskupice', 
 const slug = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, '-');
 ---
 <Base title="Upozornenia pre vašu mestskú časť – mestovcislach.sk" description="Odoberajte uzávierky na cestách, nové stavebné zámery a väčšie zmluvy vo vašej mestskej časti – bez registrácie a bez zbierania osobných údajov.">
-  <section class="hero">
+  <ScenaStranky druh="tichy" mesto="bratislava">
     <p class="kicker">Upozornenia</p>
     <h1>Čo je nové vo vašej štvrti</h1>
     <p class="lead">Uzávierky na cestách, nové stavebné zámery a väčšie zmluvy vašej mestskej časti – na jednom mieste, bez registrácie a bez osobných údajov.</p>
-  </section>
+  </ScenaStranky>
 
   <div class="rozlozenie">
     <section class="card" id="vyber" aria-labelledby="vyber-h">

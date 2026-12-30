@@ -1,5 +1,7 @@
 ---
 // Rebríček obcí podľa jedného ukazovateľa: 25 najvyšších a 25 najnižších hodnôt na Slovensku, najvyššia a najnižšia v každom kraji.
+import ScenaStranky from '../../components/ScenaStranky.astro';
+import { tema } from '../../lib/scena-stranky';
 import Base from '../../layouts/Base.astro';
 import { REBRICKY, poradie, jednotka, type Rebricek } from '../../lib/rebricky';
 import '../../styles/stranka.css';
@@ -19,14 +21,16 @@ const median = p.length ? p[Math.floor(p.length / 2)].h[r.k]! : null;
 const jsonld = { '@context': 'https://schema.org', '@type': 'ItemList', name: `${r.hore} – obce Slovenska`, itemListOrder: 'https://schema.org/ItemListOrderDescending', numberOfItems: hore.length,
   itemListElement: hore.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.o.nazov, url: `https://mestovcislach.sk${x.url}/` })) };
 const ostatne = REBRICKY.filter((x) => x.slug !== r.slug);
+const sc = (z: typeof p, n: string, farba: string) => { const minus = z.slice(0, 10).every((x) => x.h[r.k]! < 0), co = r.k === 'inv' ? 'stĺpec mincí' : 'dom'; return tema(n, farba, z.slice(0, 10).map((x) => [x.o.nazov, minus ? -x.h[r.k]! : x.h[r.k]!, h(x.h[r.k]!)]), { ja: 0, velke: z[0] ? h(z[0].h[r.k]!) : '', veta: `${z[0]?.o.nazov}, okres ${z[0]?.o.okres}.`, popis: `Každý ${co} je jedna obec z prvej desiatky.` }); };
+const temySc = [...sc(hore, r.hore, '#ff8a5c'), ...sc(dole, r.dole, '#6fd3ff')];
 ---
 <Base title={`${r.titulok ?? `${r.nadpis} na Slovensku – rebríček obcí`} – mestovcislach.sk`} description={`${r.hore}: ${hore.slice(0, 3).map((x) => `${x.o.nazov} (${h(x.h[r.k]!)})`).join(', ')}. Rebríček ${p.length.toLocaleString('sk-SK')} ${r.len === 'mesta' ? 'miest' : 'obcí'} Slovenska so zdrojmi.`} jsonld={jsonld}
   drobceky={[['Rebríčky obcí', '/rebricky'], [r.nadpis, `/rebricky/${r.slug}`]]}>
-  <section class="hero">
+  <ScenaStranky druh={r.k === 'inv' ? 'mince' : r.k === 'obyv' && r.len !== 'dediny' ? 'ulica' : 'dedina'} temy={temySc}>
     <p class="kicker"><a href="/rebricky/">Rebríčky obcí</a></p>
     <h1>{r.titulok ?? r.nadpis}</h1>
     <p class="lead">{r.popis} Porovnaných {p.length.toLocaleString('sk-SK')} {r.len === 'mesta' ? 'miest' : 'obcí'}{r.min ? ` s aspoň ${r.min.toLocaleString('sk-SK')} obyvateľmi` : ''}; medián {median != null ? h(median) : '–'}{h(0).endsWith('.') ? '' : '.'}</p>
-  </section>
+  </ScenaStranky>
 
   <div class="rb-dva">
     {[[r.hore, hore, 1], [r.dole, dole, -1]].map(([nadpis, zoz, smer]) => (

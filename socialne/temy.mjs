@@ -662,6 +662,34 @@ export const TEMY = {
       popisy: ['Školská tabuľa s otázkou, či Žilina dobieha Prešov.', 'Kriedou nakreslené domy podľa počtu obyvateľov: rozdiel medzi Prešovom a Žilinou sa zmenšil z 8 845 v roku 2015 na 1 136 v septembri 2026.', 'Výzva: napíš otázku do komentára.'],
     };
   },
+  // Náhrada za okruhle-vyrocia (rovnaké obce ako video z 1. 1.)
+  'typicka-obec': (D) => {
+    const O = D.obce.map((o) => o.obyv).filter(Boolean).sort((a, b) => a - b), med = O[O.length >> 1], pr = O.reduce((s, x) => s + x, 0) / O.length, pod = O.filter((x) => x < pr).length, b = body('n3-typ2'), z = `Zdroj: Štatistický úrad SR, koniec roka ${D.rokObyv ?? 2025}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('n3-typ1'), nadpis: 'Koľko ľudí má<br>typická slovenská obec?', velkost: 76, html: velke(med, 'Polovica obcí má menej, polovica viac. Na\u00a0obrázku stojí každý z\u00a0nich.', { v: 170, y: 1060, f: '#ffc04d', tien: 60 }), zdroj: z },
+        { typ: 'g', obr: obr('n3-typ2'), nadpis: 'Priemer je takmer<br>trikrát vyšší', velkost: 84, p: [[med, 'typická obec', 'a', '#7dffc0'], ['1 875', 'priemer', 'b', '#ffc04d']].map(([v, t, k, f]) => [STRED(`<b style="font-size:64px;color:${f}">${v}</b><br>${t}`), b[k][0], b[k][1] + 62, 38, '#fff']), html: veta('Zdvíhajú ho mestá. Jedna postava je desať ľudí.', 1105), zdroj: z },
+      ],
+      kontrola: med === 670 && Math.round(pr / 5) * 5 === 1875 && Math.round((100 * pod) / O.length) === 83,
+      text: `Koľko ľudí má typická slovenská obec?\n\nAsi ${med}. Polovica obcí je menšia, polovica väčšia.\n\nPriemer je pritom takmer trikrát vyšší, približne 1 875 ľudí na obec. Zdvíhajú ho mestá, najmä Bratislava a Košice. Až 83 zo 100 obcí má menej ľudí, než je priemer.\n\nJe tvoja obec väčšia alebo menšia ako typická?\n\nZdroj: Štatistický úrad SR, obyvatelia k 31. 12. 2025, vlastný výpočet`,
+      tagy: `${TAGY} #obec #obyvatelia`,
+      popisy: [`Dedina s kostolom, pred ním stojí ${med} ľudí, toľko má typická slovenská obec.`, `Vľavo typická obec so ${med} ľuďmi, vpravo priemer približne 1 875 ľudí.`],
+    };
+  },
+  // Náhrada za styri-lucky (rovnaká téma ako video kolko-je-luciek). Mapa nemusí byť úplná, preto „najmenej“.
+  'detske-ihriska': (D) => {
+    const I = D.ihriska, z = `Zdroj: © OpenStreetMap, ${I.den}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('n3-ihr1'), nadpis: 'Koľko slovenských obcí<br>má detské ihrisko?', velkost: 78, html: velke(cis(I.obci), 'obcí a\u00a0miest ho má určite, toľko ich je zakreslených na mape', { v: 170, y: 1060, f: '#ffc04d', tien: 60 }), zdroj: z },
+        { typ: 'g', obr: obr('n3-ihr2'), nadpis: 'Aspoň štyri obce<br>z desiatich', velkost: 88, html: veta(`Ihrísk je na mape spolu ${cis(I.spolu)}. Mapu kreslia dobrovoľníci, niektoré v\u00a0nej ešte chýbajú.`, 1060), zdroj: z },
+      ],
+      kontrola: I.obci >= 1180 && Math.round((10 * I.obci) / D.obce.length) === 4 && I.top[0].n === 'Bratislava' && I.top[1].n === 'Košice' && I.top[2].n === 'Prešov',
+      text: `Koľko slovenských obcí má detské ihrisko?\n\nNajmenej ${cis(I.obci)}, teda asi štyri z desiatich. Toľko ich má ihrisko zakreslené v mape OpenStreetMap.\n\nIhrísk je v nej spolu ${cis(I.spolu)}. Najviac ich majú:\n${I.top.slice(0, 3).map((o) => `• ${o.n}: ${cis(o.v)}`).join('\n')}\n\nMapu kreslia dobrovoľníci, preto v nej niektoré ihriská ešte chýbajú.\n\nKde majú deti u vás najlepšie ihrisko?\n\nZdroj: © prispievatelia OpenStreetMap, stav k ${I.den}, vlastný výpočet`,
+      tagy: `${TAGY} #ihrisko #deti #obec`,
+      popisy: [`Ihrisko s hojdačkou, šmykľavkou a pieskoviskom. Zakreslené ho má ${cis(I.obci)} obcí.`, 'Desať obcí vedľa seba, štyri z nich majú ihrisko.'],
+    };
+  },
   'umelecke-skoly': (D) => {
     const U = D.zus, p = Math.round((100 * U.obci) / D.obce.length), z = `Zdroj: MŠVVaM SR, ${D.skolyDen}`;
     return {

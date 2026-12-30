@@ -84,5 +84,16 @@
   "doplatky/polovica-baleni-do-eura": {"scena": "f1-dop", "text": ["Polovica balení", "Aký doplatok?"], "vyrez": [135, 896, 736, 1264]},
   "doplatky/najdrahsie-balenie": {"scena": "f1-naj", "text": ["Najdrahší liek", "Koľko stojí?"], "vyrez": [147, 908, 564, 1313]},
   "doplatky/co-znamena-rp": {"scena": "f1-rp", "text": ["Rp. na recepte", "Čo to znamená?"], "vyrez": [135, 970, 528, 1362]},
-  "doplatky/darca-krvi-vaha": {"scena": "f1-krv", "text": ["Darca krvi", "Koľko musí vážiť?"], "vyrez": [209, 896, 748, 1264]}
+  "doplatky/darca-krvi-vaha": {"scena": "f1-krv", "text": ["Darca krvi", "Koľko musí vážiť?"], "vyrez": [209, 896, 748, 1264]},
+  "doplatky/poistovna-novorodenca": {"scena": "n2-nov", "text": ["Bábätko", "Kde je poistené?"], "vyrez": [199, 910, 583, 1265]},
+  "doplatky/chory-a-poistovna": {"scena": "n2-poi", "text": ["Môže ťa poisťovňa", "odmietnuť?"], "vyrez": [128, 952, 611, 1265]},
+  "fakticka/hlavny-velitel": {"scena": "n2-vel", "text": ["Kto velí", "armáde?"], "vyrez": [199, 909, 654, 1307], "otaznik": [540, 1005, 95]},
+  "mesto/hasicske-zbrojnice": {"scena": "n2-has", "text": ["Koľko obcí má", "zbrojnicu?"], "vyrez": [142, 952, 480, 1293]},
+  "doplatky/fajcenie-na-nastupisti": {"scena": "n2-faj", "text": ["Kde sa už", "smie fajčiť?"], "vyrez": [60, 1000, 640, 1365]},
+  "fakticka/najdlhsia-rozprava": {"scena": "n2-roz", "text": ["Ako dlho môžu", "rozprávať?"], "vyrez": [85, 995, 540, 1320]},
+  "doplatky/pediater-doma": {"scena": "n2-ped", "text": ["Kedy príde", "pediater domov?"], "vyrez": [190, 890, 640, 1265]},
+  "fakticka/zamietnuty-zakon": {"scena": "n2-zam", "text": ["Zamietnutý zákon", "Kedy znova?"], "vyrez": [142, 1000, 750, 1290]},
+  "mesto/stromy-v-nazvoch": {"scena": "n2-str", "text": ["Aký strom je", "v názvoch obcí?"], "vyrez": [156, 966, 625, 1165]},
+  "doplatky/medici-pri-vysetreni": {"scena": "n2-med", "text": ["Medici pri tebe", "Môžeš povedať nie?"], "vyrez": [114, 924, 611, 1222]},
+  "fakticka/podklady-vopred": {"scena": "n2-pod", "text": ["Koľko času majú", "na prečítanie?"], "vyrez": [190, 890, 880, 1310], "zakry": true}
 }

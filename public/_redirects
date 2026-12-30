@@ -27,3 +27,20 @@
 /upozornenia/ /bratislava/upozornenia/ 301
 /katalog/* /bratislava/katalog/:splat/ 301
 /mestske-casti/* /bratislava/mestske-casti/:splat/ 301
+# Zoznam poslancov je na stránke zastupiteľstva (profily sú /<mesto>/poslanci/<meno>/)
+/bratislava/poslanci /bratislava/zastupitelstvo/ 301
+/bratislava/poslanci/ /bratislava/zastupitelstvo/ 301
+/trnava/poslanci /trnava/zastupitelstvo/ 301
+/trnava/poslanci/ /trnava/zastupitelstvo/ 301
+/nitra/poslanci /nitra/zastupitelstvo/ 301
+/nitra/poslanci/ /nitra/zastupitelstvo/ 301
+/trencin/poslanci /trencin/zastupitelstvo/ 301
+/trencin/poslanci/ /trencin/zastupitelstvo/ 301
+/zilina/poslanci /zilina/zastupitelstvo/ 301
+/zilina/poslanci/ /zilina/zastupitelstvo/ 301
+/banska-bystrica/poslanci /banska-bystrica/zastupitelstvo/ 301
+/banska-bystrica/poslanci/ /banska-bystrica/zastupitelstvo/ 301
+/presov/poslanci /presov/zastupitelstvo/ 301
+/presov/poslanci/ /presov/zastupitelstvo/ 301
+/kosice/poslanci /kosice/zastupitelstvo/ 301
+/kosice/poslanci/ /kosice/zastupitelstvo/ 301

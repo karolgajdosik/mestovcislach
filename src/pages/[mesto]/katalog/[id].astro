@@ -1,5 +1,6 @@
 ---
 // Detail datasetu z katalógu: popis, automatický graf, tabuľka a stiahnutie v CSV.
+import ScenaStranky from '../../../components/ScenaStranky.astro';
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../../../layouts/Base.astro';
@@ -25,8 +26,10 @@ const UKAZKA = 60;
 ---
 <Base title={`${t.nazov} – Katalóg dát – mestovcislach.sk`} description={t.popis ? (t.popis.startsWith(t.nazov) ? t.popis : `${t.nazov} – ${t.popis}`) : `${t.nazov} – otvorené dáta mesta ${m.nazov} s grafom a stiahnutím v CSV.`}
   jsonld={dataset(t, { url: `/${m.slug}/katalog/${id}/`, json: `/data/tabulky-${m.slug}/${id}.json`, mesto: m.nazov, vydavatel: `Mesto ${m.nazov}` })}>
-  <p class="spat"><a href={`/${m.slug}/katalog`}>← Katalóg dát</a> · {t.kategoria}</p>
+  <ScenaStranky druh="tichy" mesto={m.slug}>
+  <p class="kicker"><a href={`/${m.slug}/katalog`}>← Katalóg dát</a> · {t.kategoria}</p>
   <h1>{t.nazov}</h1>
+  </ScenaStranky>
   {t.popis && <p class="lead">{t.popis}</p>}
   <p class="meta">
     {t.riadky.length.toLocaleString('sk-SK')} riadkov{t.mesacne ? ' (hodinové údaje sčítané po mesiacoch)' : ''} ·

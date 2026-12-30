@@ -1,5 +1,7 @@
 ---
 // Prehľad mestských častí (Košice; Bratislava má vlastnú stránku /bratislava/mestske-casti): mapa podľa zvoleného ukazovateľa a tabuľka.
+import ScenaStranky from '../../../components/ScenaStranky.astro';
+import { tema } from '../../../lib/scena-stranky';
 import Base from '../../../layouts/Base.astro';
 import '../../../styles/stranka.css';
 import { MESTA, type Mesto } from '../../../mesta';
@@ -43,13 +45,17 @@ const cesta = (g: any) => kruhy(g).map((r) => { const n = Math.max(1, Math.floor
 const odkaz = (x: { slug: string }) => `/${m.slug}/mestske-casti/${x.slug}`;
 const najv = c.casti[0], najm = c.casti.at(-1)!;
 const rast = c.casti.filter((x) => x.zmena10.hodnota != null).sort((a, b) => b.zmena10.hodnota! - a.zmena10.hodnota!);
+const temySc = [
+  ...tema('Obyvatelia', '#ff8a5c', c.casti.map((x) => [x.n, x.pocet, fmt(x.pocet)]), { ja: 0, velke: String(c.pocet), veta: `mestských častí. Najviac ľudí žije v časti ${najv.n}: ${fmt(najv.pocet)}.`, popis: 'Každý dom je jedna mestská časť, výška je počet obyvateľov. Najväčších jedenásť častí.' }),
+  ...tema('Najrýchlejší rast', '#5fe3a1', rast.filter((x) => x.zmena10.hodnota! > 0).map((x) => [x.n, x.zmena10.hodnota, znam(x.zmena10.hodnota)]), { ja: 0, velke: znam(rast[0]?.zmena10.hodnota), veta: `obyvateľov za desať rokov pribudlo v časti ${rast[0]?.n}.`, popis: 'Každý dom je jedna mestská časť, ktorá za desať rokov narástla.' }),
+];
 ---
 <Base title={`Mestské časti ${m.nazov} – ${c.pocet} častí v číslach – mestovcislach.sk`} description={`${c.pocet} mestských častí ${m.v}: obyvatelia, vývoj, vek, vzdelanie, voľby a dostupnosť služieb – profil každej časti na jednom mieste.`}>
-  <section class="hero">
+  <ScenaStranky druh="ulica" temy={temySc}>
     <p class="kicker">Mestské časti</p>
     <h1>{c.pocet} mestských častí <span translate="no">{m.v}</span></h1>
     <p class="lead">Ako sa líšia časti mesta – koľko v nich žije ľudí, ako sa menia, kto v nich býva, ako volia a čo majú blízko. Kliknite na časť v mape alebo v tabuľke a otvorí sa jej profil.</p>
-  </section>
+  </ScenaStranky>
 
   <div class="kpis">
     <div class="card kpi"><p class="label">Najväčšia</p><p class="value" translate="no">{najv.n}</p><p class="delta">{fmt(najv.pocet)} obyvateľov</p></div>

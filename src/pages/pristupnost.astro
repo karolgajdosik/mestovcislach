@@ -1,14 +1,15 @@
 ---
 // Vyhlásenie o prístupnosti (dobrovoľné – web nie je webovým sídlom verejnej správy).
+import ScenaStranky from '../components/ScenaStranky.astro';
 import Base from '../layouts/Base.astro';
 const AKTUALIZOVANE = '16. októbra 2026';
 ---
 <Base title="Vyhlásenie o prístupnosti – mestovcislach.sk" description="Ako je web mestovcislach.sk prístupný ľuďom so zdravotným postihnutím, čo ešte nie je prístupné a ako nahlásiť problém.">
-  <section class="hero">
+  <ScenaStranky druh="tichy">
     <p class="kicker">mestovcislach.sk</p>
     <h1>Vyhlásenie o prístupnosti</h1>
     <p class="lead">Chceme, aby údaje o Bratislave mohol používať každý, aj s čítačkou obrazovky, len klávesnicou alebo so zhoršeným zrakom.</p>
-  </section>
+  </ScenaStranky>
 
   <article class="card text">
     <h2>Stav súladu</h2>
@@ -48,6 +49,8 @@ const AKTUALIZOVANE = '16. októbra 2026';
   h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; letter-spacing: -0.03em; margin: 8px 0 12px; }
   .lead { color: var(--muted); font-size: 1.1rem; max-width: 42em; margin: 0; }
   .text { max-width: 46em; margin: 16px 0 40px; }
+  /* široký monitor: dva stĺpce, riadok ostane dobre čitateľný */
+  @media (min-width: 1400px) { .text { max-width: none; columns: 2; column-gap: 56px; padding: 28px 32px; } .text h2 { break-after: avoid; } .text li { break-inside: avoid; } }
   .text h2 { font-size: 1.2rem; margin: 28px 0 8px; }
   .text h2:first-child { margin-top: 0; }
   .text p, .text li { line-height: 1.65; }

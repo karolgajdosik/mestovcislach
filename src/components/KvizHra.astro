@@ -2,6 +2,7 @@
 // Javisko všetkých kvízov: nočná mapa Slovenska a na nej otázka. Obsah riadi src/scripts/kviz-hra.ts.
 // Sloty: „hlava“ (nad otázkou), „odp“ (za tlačidlom Ďalšia otázka), „uvod“ (pred hrou, tlačidlo s data-kz="start"), „koniec“ (pod výsledkom), „pod“ (vedľa prehľadu odpovedí).
 import '../styles/kviz.css';
+import { KANAL } from '../lib/videa';
 import type { Otazka } from '../lib/kviz-typy';
 interface Props { kluc: string; nazov: string; titul: string; otazky: Otazka[]; stred?: number; naMape?: boolean; kolo?: number; bezNovej?: boolean; id?: string }
 const { kluc, nazov, titul, otazky, stred, naMape, kolo = 10, bezNovej, id = 'kviz' } = Astro.props;
@@ -35,6 +36,7 @@ const { kluc, nazov, titul, otazky, stred, naMape, kolo = 10, bezNovej, id = 'kv
           <button type="button" class="kz-vedl" data-kz="obrazok">Stiahnuť obrázok</button>
           {naMape && <button type="button" class="kz-vedl" data-kz="temy">Vybrať tému</button>}
         </div>
+        <p class="kz-yt"><a href={KANAL} rel="noopener">Videá o Slovensku na YouTube</a></p>
         <slot name="koniec" />
       </div>
     </div>

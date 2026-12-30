@@ -1,6 +1,7 @@
 ---
 // O dátach (reorganizácia webu 12/2026): jedno miesto pre zdroje, stav zberov, sťahovanie, katalógy, sledovanie dodávateľov,
 // prehľady (rebríčky, mapa obcí, porovnanie krajských miest) a odber e-mailom. Samotné stránky ostávajú na svojich adresách.
+import ScenaStranky from '../components/ScenaStranky.astro';
 import Base from '../layouts/Base.astro';
 import '../styles/stranka.css';
 import { MESTA } from '../mesta';
@@ -25,11 +26,11 @@ const odObec = (o: any) => odkaz({ nazov: o.nazov, url: urlObce(o) });
 const GH = 'https://github.com/karolgajdosik/mestovcislach';
 ---
 <Base title="O dátach – zdroje, stav, sťahovanie a odber – mestovcislach.sk" description="Odkiaľ sú čísla na mestovcislach.sk, kedy sa naposledy aktualizovali, ako si ich stiahnuť (CSV, katalóg) a ako dostávať upozornenia e-mailom.">
-  <section class="hero">
+  <ScenaStranky druh="tichy">
     <p class="kicker">O dátach</p>
     <h1>Odkiaľ sú čísla a ako s nimi pracovať</h1>
     <p class="lead">Všetky údaje sú z verejných otvorených zdrojov – Štatistický úrad SR, ÚPSVaR, ministerstvá, mestá, SHMÚ, OpenStreetMap a ďalšie. Pri každom čísle na webe je uvedený zdroj.</p>
-  </section>
+  </ScenaStranky>
 
   <dl class="od-suhrn">
     <div><dt>automatických zberov</dt><dd>{Z.length}</dd></div>

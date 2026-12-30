@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import PozriObec from '../../components/PozriObec.astro';
 import { videoObce } from '../../lib/video-data';
 import { ukazovatele as ukazObci } from '../../lib/ukazovatele-obci';
-import PonukaNazov from '../../components/PonukaNazov.astro';
+import ScenaMesta from '../../components/ScenaMesta.astro';
 import PasPodklady from '../../components/PasPodklady.astro';
 import path from 'node:path';
 import { castiMesta } from '../../lib/casti-mesta';
@@ -97,36 +97,9 @@ const kodMesta = ukazObci().find((x) => x.o.nazov === m.nazov)?.o.kod;
 const vid = kodMesta ? videoObce(kodMesta, `/${m.slug}`, 'mesto v číslach') : null;
 ---
 <Base jsonld={faqLd(m.slug) ?? undefined} title={`${m.nazov} – počet obyvateľov, primátor a mesto v číslach – mestovcislach.sk`} description={`${roky[posl] ? `${m.nazov} má ${fmt(roky[posl])} obyvateľov (31. 12. ${posl}). ` : `${m.nazov}: `}Vývoj obyvateľov, primátor a voľby 2026, nezamestnanosť, výstavba bytov, ceny bývania a stavebné zámery z otvorených dát.`}>
-  <FotoMesta slug={m.slug} nazov={m.nazov}>
-    <p class="kicker">{m.kraj}</p>
-    <PonukaNazov typ="mesta" pre={m.nazov}><h1><span translate="no">{m.nazov}</span> v číslach</h1></PonukaNazov>
-  </FotoMesta>
-  <section class="hero hero-pod">
-    <p class="lead">Údaje z celoštátnych zdrojov – Štatistického úradu, volieb, úradov práce a Enviroportálu. {maMapu(m.slug) ? <> Na <a href={`/${m.slug}/mapa`}>mape mesta</a> nájdete lekárne, školy, zastávky, ihriská či úrady.</> : ''}{maZivot(m.slug) ? <> Školy, vlaky, kriminalitu, ovzdušie a kultúru nájdete v časti <a href={`/${m.slug}/zivot`}>Život v meste</a>.</> : ''}{maSamospravu(m.slug) ? <> Zmluvy, faktúry a hlasovania poslancov sú na stránke <a href={`/${m.slug}/samosprava`}>Samospráva</a>.</> : ''} Podrobnejšie mestské dáta (rozpočet, doprava) pribudnú podľa toho, čo mesto zverejňuje.</p>
-  </section>
-  <RozcestnikMesta />
+  <ScenaMesta m={m} kicker={m.kraj} kod={kodMesta} stavby={aktivne.length} panely={[["teraz", "Teraz v meste", "#38dcf8"], ["vsetko", "Všetky stránky", "#e8edf4"]]} />
 
-  <div class="kpis">
-    <div class="card kpi"><p class="label">Obyvatelia {posl}</p><p class="value">{fmt(roky[posl])}</p><p class="delta">{znam(ja.zmena10)} za 10 rokov · {poradie('obyvatelia')} krajských miest</p></div>
-    <div class="card kpi"><p class="label">Seniori 65+</p><p class="value">{des(ja.seniori)} %</p><p class="delta">sčítanie 2021 · {poradie('seniori')} najstaršie</p></div>
-    <div class="card kpi"><p class="label">Vysokoškoláci</p><p class="value">{des(ja.vs)} %</p><p class="delta">všetkých obyvateľov · {poradie('vs')} najvzdelanejšie</p></div>
-    <div class="card kpi"><p class="label">Nezamestnanosť (PDU)</p><p class="value">{des(ja.pdu, 2)} %</p><p class="delta">okres{m.okresy.length > 1 ? 'y' : ''} {m.okresy.join(', ')} · {mesiace.length ? mesiac(mesiace[mesiace.length - 1]) : ''}</p></div>
-  </div>
-
-  <section class="card" id="teraz" data-mesto={m.slug} data-rieka={(m as any).rieka_id ?? ''}>
-    <h2>Teraz v meste</h2>
-    <div class="teraz">
-      <div class="blok"><h3>Výstrahy SHMÚ</h3><div id="t-vystrahy" aria-live="polite"><p class="pozn">Načítavam…</p></div></div>
-      <div class="blok"><h3>Ovzdušie</h3><ul id="t-ovzdusie" class="stanice"><li class="pozn">Načítavam…</li></ul><p class="zdroj">Index kvality ovzdušia (IKO) zo staníc SHMÚ: dobrá 0–33, zhoršená 34–66, zlá 67–100, veľmi zlá nad 100.</p></div>
-      {(m as any).rieka_id && <div class="blok"><h3>Rieka</h3><div id="t-rieka"><p class="pozn">Načítavam…</p></div></div>}
-    </div>
-  </section>
-
-  <Kalendar kraj={m.kraj} />
-
-  {vid && <PozriObec nazov={m.nazov} nad="nad mestom" video={vid.video} prelet={vid.prelet} />}
-  {kodMesta && <PasPodklady kod={kodMesta} nazov={m.nazov} />}
-
+  <div data-panel="ludia" class="akt">
   <section class="card" id="obyvatelia">
     <h2>Obyvatelia</h2>
     <p class="pozn">Počet obyvateľov k 31. 12. podľa Štatistického úradu SR.</p>
@@ -145,7 +118,6 @@ const vid = kodMesta ? videoObce(kodMesta, `/${m.slug}`, 'mesto v číslach') : 
     )}
     <p class="zdroj">Zdroj: ŠÚ SR – STATdata (om7101rr).</p>
   </section>
-
   {Object.keys(sc).length > 0 && (
     <section class="card" id="scitanie">
       <h2>Kto tu žije</h2>
@@ -161,7 +133,45 @@ const vid = kodMesta ? videoObce(kodMesta, `/${m.slug}`, 'mesto v číslach') : 
       <p class="zdroj">Zdroj: ŠÚ SR – Sčítanie obyvateľov, domov a bytov 2021 (STATdata), CC BY 4.0.</p>
     </section>
   )}
-
+  </div>
+  <div data-panel="byvanie">
+  <section class="card" id="byvanie">
+    <h2>Bývanie</h2>
+    {bytyRoky.length > 0 && (
+      <div class="blok">
+        <h3>Koľko bytov pribúda</h3>
+        <p class="pozn">Dokončené a začaté byty v okres{m.okresy.length > 1 ? 'och' : 'e'} {m.okresy.join(', ')}. Priemer za 10 rokov: {fmt(ja.byty_10r)} dokončených bytov ročne. Rok 2025 je z nového registra a nemusí byť porovnateľný.</p>
+        <div class="graf"><canvas id="g-byty" data-rad={JSON.stringify(bytyRoky.map((r) => [r, byty[r].DOKONC_BYT ?? null, byty[r].ZAC_BYT ?? null]))} role="img" aria-label="Dokončené a začaté byty podľa rokov"></canvas></div>
+        <p class="zdroj">Zdroj: ŠÚ SR – STATdata (st3004rr).</p>
+      </div>
+    )}
+      {cenyPosl && (
+        <div class="blok">
+          <h3>Ceny bývania v kraji</h3>
+          <p class="pozn">Medziročná zmena cien predaných bytov a domov – {m.kraj} ({cenyPosl.replace(/^(\d{4})-Q(\d)$/, '$2. Q $1')}: <strong>{znam(ceny[cenyPosl])}</strong>, Slovensko {znam(d.ceny?.sr?.[cenyPosl])}).</p>
+          <div class="graf maly"><canvas id="g-ceny" data-rad={JSON.stringify(cenyQ.map((q) => [q.replace(/^(\d{4})-Q(\d)$/, '$2Q $1'), ceny[q], d.ceny?.sr?.[q] ?? null]))} role="img" aria-label="Medziročná zmena cien bývania v kraji a na Slovensku"></canvas></div>
+          <p class="zdroj">Zdroj: ŠÚ SR – index realizačných cien nehnuteľností (sp3801qr). Ceny za mesto ani €/m² nie sú v otvorených dátach.</p>
+        </div>
+      )}
+  </section>
+  <section class="card" id="stavby">
+    <h2>Čo sa stavia</h2>
+    {zamery.length ? (
+      <>
+        <p class="pozn">Väčšie stavby a plány v posudzovaní vplyvov na životné prostredie (EIA/SEA). Práve sa posudzuje <strong>{aktivne.length}</strong> z {zamery.length} zámerov od roku 2000.</p>
+        <ol class="zamery">{zobrazit.map((z) => (
+          <li>
+            <span class="z-hlava"><span class="z-kat" style={`--f:${(KATEGORIE_EIA[z.kat] ?? KATEGORIE_EIA.ine)[1]}`}>{(KATEGORIE_EIA[z.kat] ?? KATEGORIE_EIA.ine)[0]}</span><span class={`z-stav ${z.ukoncene ? 'ukoncene' : 'aktivne'}`}>{z.ukoncene ? 'ukončené' : 'posudzuje sa'}</span></span>
+            <a href={`${eia.web}${z.seo}`} rel="noopener" translate="no">{z.nazov}</a>
+            <small>{z.stav} · zmena {datum(z.zmena)}{z.mc?.length ? ` · ${z.mc.join(', ')}` : ''}{z.navrhovatel ? ` · ${z.navrhovatel}` : ''}</small>
+          </li>
+        ))}</ol>
+        <p class="zdroj">Zdroj: Enviroportál MŽP SR – informačný systém EIA/SEA, aktualizované denne. Navrhovateľov uvádzame len pri firmách a inštitúciách. Nové zámery môžete <a href={`/${m.slug}/upozornenia`}>odoberať ako upozornenia</a>.</p>
+      </>
+    ) : <p class="pozn">Zámery z Enviroportálu sa práve zbierajú – pribudnú do jedného dňa.</p>}
+  </section>
+  </div>
+  <div data-panel="volby">
   <section class="card" id="volby">
     <h2>Voľby</h2>
     {!d.komunalne?.['2026'] && Date.now() < Date.parse('2026-11-15') && (
@@ -199,54 +209,36 @@ const vid = kodMesta ? videoObce(kodMesta, `/${m.slug}`, 'mesto v číslach') : 
     <p class="vb-viac"><a href={`/${m.slug}/volby`}>Komunálne voľby 2026 – podrobné výsledky {m.v} →</a></p>
     <p class="zdroj">Zdroj: Štatistický úrad SR – volby.statistics.sk a volbysr.sk. Pri kandidátoch uvádzame len meno, stranu a hlasy.</p>
   </section>
-
+  </div>
+  <div data-panel="praca">
   <section class="card" id="praca">
-    <h2>Práca a bývanie</h2>
-    <div class="dva">
-      {pracaPosl && (
+    <h2>Práca</h2>
+    {pracaPosl && (
         <div class="blok">
           <h3>Nezamestnanosť – {mesiac(mesiace[mesiace.length - 1])}</h3>
-          <p class="pozn">Podiel disponibilných uchádzačov o zamestnanie na obyvateľoch v produktívnom veku (PDU). Údaje sú za okres, teda aj s obcami okolo mesta.</p>
-          <ul class="pruhy">{Object.entries<any>(pracaPosl).map(([o, v]) => <li><span class="p-n">{/kraj|republika|Slovensko/i.test(o) ? o : `okres ${o}`}<small>{fmt(v.uoz)} uchádzačov</small></span><span class="p-h">{des(v.pdu, 2)} %</span><span class="p-p" aria-hidden="true"><i style={`width:${Math.min(100, v.pdu * 10)}%`}></i></span></li>)}</ul>
+          <p class="pozn">Podiel disponibilných uchádzačov o zamestnanie na obyvateľoch v produktívnom veku (PDU). {m.okresy.length > 1 ? 'Údaje sú za okresy mesta.' : 'Údaj je len za mesto, bez okolitých obcí okresu.'}</p>
+          <ul class="pruhy">{Object.entries<any>(pracaPosl).map(([o, v]) => <li><span class="p-n">{/kraj|republika|Slovensko/i.test(o) ? o : m.okresy.length > 1 ? `okres ${o}` : `mesto ${o}`}<small>{fmt(v.uoz)} uchádzačov</small></span><span class="p-h">{des(v.pdu, 2)} %</span><span class="p-p" aria-hidden="true"><i style={`width:${Math.min(100, v.pdu * 10)}%`}></i></span></li>)}</ul>
           <p class="zdroj">Zdroj: ÚPSVaR – mesačná štatistika.</p>
         </div>
       )}
-      {cenyPosl && (
-        <div class="blok">
-          <h3>Ceny bývania v kraji</h3>
-          <p class="pozn">Medziročná zmena cien predaných bytov a domov – {m.kraj} ({cenyPosl.replace(/^(\d{4})-Q(\d)$/, '$2. Q $1')}: <strong>{znam(ceny[cenyPosl])}</strong>, Slovensko {znam(d.ceny?.sr?.[cenyPosl])}).</p>
-          <div class="graf maly"><canvas id="g-ceny" data-rad={JSON.stringify(cenyQ.map((q) => [q.replace(/^(\d{4})-Q(\d)$/, '$2Q $1'), ceny[q], d.ceny?.sr?.[q] ?? null]))} role="img" aria-label="Medziročná zmena cien bývania v kraji a na Slovensku"></canvas></div>
-          <p class="zdroj">Zdroj: ŠÚ SR – index realizačných cien nehnuteľností (sp3801qr). Ceny za mesto ani €/m² nie sú v otvorených dátach.</p>
-        </div>
-      )}
+  </section>
+  </div>
+  <div data-panel="teraz">
+  <FotoMesta slug={m.slug} nazov={m.nazov}><h2 class="foto-n">Teraz v meste <span translate="no">{m.nazov}</span></h2></FotoMesta>
+  <section class="card" id="teraz" data-mesto={m.slug} data-rieka={(m as any).rieka_id ?? ''}>
+    <h2>Teraz v meste</h2>
+    <div class="teraz">
+      <div class="blok"><h3>Výstrahy SHMÚ</h3><div id="t-vystrahy" aria-live="polite"><p class="pozn">Načítavam…</p></div></div>
+      <div class="blok"><h3>Ovzdušie</h3><ul id="t-ovzdusie" class="stanice"><li class="pozn">Načítavam…</li></ul><p class="zdroj">Index kvality ovzdušia (IKO) zo staníc SHMÚ: dobrá 0–33, zhoršená 34–66, zlá 67–100, veľmi zlá nad 100.</p></div>
+      {(m as any).rieka_id && <div class="blok"><h3>Rieka</h3><div id="t-rieka"><p class="pozn">Načítavam…</p></div></div>}
     </div>
-    {bytyRoky.length > 0 && (
-      <div class="blok">
-        <h3>Koľko bytov pribúda</h3>
-        <p class="pozn">Dokončené a začaté byty v okres{m.okresy.length > 1 ? 'och' : 'e'} {m.okresy.join(', ')}. Priemer za 10 rokov: {fmt(ja.byty_10r)} dokončených bytov ročne. Rok 2025 je z nového registra a nemusí byť porovnateľný.</p>
-        <div class="graf"><canvas id="g-byty" data-rad={JSON.stringify(bytyRoky.map((r) => [r, byty[r].DOKONC_BYT ?? null, byty[r].ZAC_BYT ?? null]))} role="img" aria-label="Dokončené a začaté byty podľa rokov"></canvas></div>
-        <p class="zdroj">Zdroj: ŠÚ SR – STATdata (st3004rr).</p>
-      </div>
-    )}
   </section>
-
-  <section class="card" id="stavby">
-    <h2>Čo sa stavia</h2>
-    {zamery.length ? (
-      <>
-        <p class="pozn">Väčšie stavby a plány v posudzovaní vplyvov na životné prostredie (EIA/SEA). Práve sa posudzuje <strong>{aktivne.length}</strong> z {zamery.length} zámerov od roku 2000.</p>
-        <ol class="zamery">{zobrazit.map((z) => (
-          <li>
-            <span class="z-hlava"><span class="z-kat" style={`--f:${(KATEGORIE_EIA[z.kat] ?? KATEGORIE_EIA.ine)[1]}`}>{(KATEGORIE_EIA[z.kat] ?? KATEGORIE_EIA.ine)[0]}</span><span class={`z-stav ${z.ukoncene ? 'ukoncene' : 'aktivne'}`}>{z.ukoncene ? 'ukončené' : 'posudzuje sa'}</span></span>
-            <a href={`${eia.web}${z.seo}`} rel="noopener" translate="no">{z.nazov}</a>
-            <small>{z.stav} · zmena {datum(z.zmena)}{z.mc?.length ? ` · ${z.mc.join(', ')}` : ''}{z.navrhovatel ? ` · ${z.navrhovatel}` : ''}</small>
-          </li>
-        ))}</ol>
-        <p class="zdroj">Zdroj: Enviroportál MŽP SR – informačný systém EIA/SEA, aktualizované denne. Navrhovateľov uvádzame len pri firmách a inštitúciách. Nové zámery môžete <a href={`/${m.slug}/upozornenia`}>odoberať ako upozornenia</a>.</p>
-      </>
-    ) : <p class="pozn">Zámery z Enviroportálu sa práve zbierajú – pribudnú do jedného dňa.</p>}
-  </section>
-
+  <ZimaVMeste m={m} />
+  <Kalendar kraj={m.kraj} />
+  {vid && <PozriObec nazov={m.nazov} nad="nad mestom" video={vid.video} prelet={vid.prelet} />}
+  </div>
+  <div data-panel="vsetko">
+  <RozcestnikMesta />
   {katalog && (
     <section class="card porovnaj">
       <h2>Otvorené dáta mesta</h2>
@@ -254,13 +246,23 @@ const vid = kodMesta ? videoObce(kodMesta, `/${m.slug}`, 'mesto v číslach') : 
       <p><a class="tlacidlo" href={`/${m.slug}/katalog`}>Katalóg dát mesta</a></p>
     </section>
   )}
-
   <section class="card porovnaj">
     <h2>Ako si <span translate="no">{m.nazov}</span> stojí medzi krajskými mestami</h2>
     <p><a class="tlacidlo" href={`/porovnanie#${m.slug}`}>Porovnať všetkých 8 krajských miest</a></p>
   </section>
-  <ZimaVMeste m={m} />
+  </div>
+
+  <div class="kpis">
+    <div class="card kpi"><p class="label">Obyvatelia {posl}</p><p class="value">{fmt(roky[posl])}</p><p class="delta">{znam(ja.zmena10)} za 10 rokov · {poradie('obyvatelia')} krajských miest</p></div>
+    <div class="card kpi"><p class="label">Seniori 65+</p><p class="value">{des(ja.seniori)} %</p><p class="delta">sčítanie 2021 · {poradie('seniori')} najstaršie</p></div>
+    <div class="card kpi"><p class="label">Vysokoškoláci</p><p class="value">{des(ja.vs)} %</p><p class="delta">všetkých obyvateľov · {poradie('vs')} najvzdelanejšie</p></div>
+    <div class="card kpi"><p class="label">Nezamestnanosť (PDU)</p><p class="value">{des(ja.pdu, 2)} %</p><p class="delta">{m.okresy.length > 1 ? `okresy ${m.okresy.join(', ')}` : `mesto ${m.nazov}`} · {mesiace.length ? mesiac(mesiace[mesiace.length - 1]) : ''}</p></div>
+  </div>
+  <section class="hero hero-pod">
+    <p class="lead">Údaje z celoštátnych zdrojov – Štatistického úradu, volieb, úradov práce a Enviroportálu. {maMapu(m.slug) ? <> Na <a href={`/${m.slug}/mapa`}>mape mesta</a> nájdete lekárne, školy, zastávky, ihriská či úrady.</> : ''}{maZivot(m.slug) ? <> Školy, vlaky, kriminalitu, ovzdušie a kultúru nájdete v časti <a href={`/${m.slug}/zivot`}>Život v meste</a>.</> : ''}{maSamospravu(m.slug) ? <> Zmluvy, faktúry a hlasovania poslancov sú na stránke <a href={`/${m.slug}/samosprava`}>Samospráva</a>.</> : ''} Podrobnejšie mestské dáta (rozpočet, doprava) pribudnú podľa toho, čo mesto zverejňuje.</p>
+  </section>
   <RychleOdpovede slug={m.slug} />
+  {kodMesta && <PasPodklady kod={kodMesta} nazov={m.nazov} />}
   <OdberEmail kanal={m.slug} tyzdennik={m.slug} nadpis="Týždenník mesta e-mailom" popis="Raz týždenne zhrnieme, čo sa v meste udialo – bez reklamy a len z verejných údajov." />
 </Base>
 
@@ -300,7 +302,7 @@ const vid = kodMesta ? videoObce(kodMesta, `/${m.slug}`, 'mesto v číslach') : 
   const akc = css.getPropertyValue('--accent').trim();
   const modra = document.documentElement.dataset.tema === 'tmava' ? '#7cc4ff' : '#1f6fd1';
   const fmt = (n: number) => n.toLocaleString('sk-SK');
-  const osi = { x: { grid: { display: false }, ticks: { color: muted, maxRotation: 0, autoSkip: true } }, y: { ticks: { color: muted } } };
+  const osi = { x: { grid: { display: false }, ticks: { color: muted, maxRotation: 0, autoSkip: true } }, y: { ticks: { color: muted, callback: (v: string | number) => fmt(Number(v)) } } };
   // grafy sa vykreslia až keď sú blízko obrazovky (rýchlejšie načítanie na mobile)
   const kedViditelne = (el: Element, fn: () => void) => {
     if (!('IntersectionObserver' in window)) return fn();
@@ -336,13 +338,11 @@ const vid = kodMesta ? videoObce(kodMesta, `/${m.slug}`, 'mesto v číslach') : 
 </script>
 
 <style>
-  .hero { padding: 40px 0 20px; }
-  .hero.hero-pod { padding: 0 0 18px; }
-  .kicker { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; margin: 0; }
-  h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; letter-spacing: -0.03em; margin: 8px 0 12px; }
+  .hero.hero-pod { padding: 14px 0 0; }
+  .foto-n { margin: 0; font-size: 1.8rem; letter-spacing: -0.02em; color: #fff; }
   .lead { color: var(--muted); font-size: 1.1rem; max-width: 44em; margin: 0; }
   section { scroll-margin-top: var(--skok-okraj, calc(var(--vyska-hlavicky) + 12px)); }
-  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+  .kpis { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
   .kpi .label { color: var(--muted); font-size: 0.85rem; margin: 0; }
   .kpi .value { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0; }
   .kpi .delta { color: var(--muted); font-size: 0.8rem; margin: 0; }

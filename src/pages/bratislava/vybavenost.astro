@@ -1,4 +1,6 @@
 ---
+import ScenaStranky from '../../components/ScenaStranky.astro';
+import { tema, tvar } from '../../lib/scena-stranky';
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../../layouts/Base.astro';
@@ -33,13 +35,17 @@ const skolyTab = skoly ? casti.map((c: any) => {
 }) : [];
 const vybTab = vyb ? [...vyb.mestske_casti].sort((a: any, b: any) => (b.lekarne_na_10000 ?? 0) - (a.lekarne_na_10000 ?? 0)) : [];
 const stav = vyb?.zdroj?.stav_osm ? new Date(vyb.zdroj.stav_osm).toLocaleDateString('sk-SK') : '';
+const temySc = [
+  ...tema('Lekárne', '#5fe3a1', vybTab.slice().sort((a: any, b: any) => b.lekarne - a.lekarne).map((c: any) => [c.nazov, c.lekarne, tvar(c.lekarne ?? 0, 'lekáreň', 'lekárne', 'lekární')]), { ja: 0, velke: fmt(vyb?.mesto?.lekarne ?? 0), veta: 'lekární je v Bratislave podľa OpenStreetMap.', popis: 'Každý dom je jedna mestská časť, výška je počet lekární.' }),
+  ...tema('Žiaci základných škôl', '#ffc14d', zsMc.map((x) => [x.mc, x.zs, fmt(x.zs)]), { ja: 0, velke: fmt(zsMc.reduce((a, x) => a + x.zs, 0)), veta: `žiakov chodí do základných škôl. Najviac v časti ${zsMc[0]?.mc}.`, popis: 'Každý dom je jedna mestská časť, výška je počet žiakov základných škôl.' }),
+];
 ---
 <Base title="Vybavenosť Bratislavy – mestovcislach.sk" description="Školy a spádové obvody, jasle, sociálne služby, lekárne, zdravotníctvo a nabíjacie stanice v Bratislave podľa mestských častí.">
-  <section class="hero">
+  <ScenaStranky druh="ulica" temy={temySc}>
     <p class="kicker">Bratislava</p>
     <h1>Vybavenosť</h1>
     <p class="lead">Školy, škôlky a spádové obvody, jasle a sociálne služby, lekárne, zdravotníctvo a nabíjacie stanice v mestských častiach.</p>
-  </section>
+  </ScenaStranky>
 
   {skoly && (
     <>

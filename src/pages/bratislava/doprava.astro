@@ -1,4 +1,6 @@
 ---
+import ScenaStranky from '../../components/ScenaStranky.astro';
+import { tema, temaRokov, cs } from '../../lib/scena-stranky';
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../../layouts/Base.astro';
@@ -41,16 +43,20 @@ const csdCesty = (csd?.cesty ?? []).filter((c: any) => c['2015'] && /^(D|R|I\/|I
 const csdTis = (v: any) => (v?.priemer ? v.priemer.toLocaleString('sk-SK') : '–');
 const KAT: Record<string, [string, string]> = { auta: ['Autá', 'áut'], cyklisti: ['Cyklisti', 'cyklistov'], chodci: ['Chodci', 'chodcov'] };
 const obdobie = scitace ? `${new Date(scitace.obdobie.od).toLocaleDateString('sk-SK')} – ${new Date(scitace.obdobie.do).toLocaleDateString('sk-SK')}` : '';
+const temySc = [
+  ...temaRokov('Cestujúci v MHD', '#6fd3ff', cest, (v) => `${cs(v / 1e6)} mil.`, { veta: (y) => `prepravených osôb v MHD za rok ${y}.`, popis: 'Každý dom je jeden rok, výška je počet prepravených osôb.' }),
+  ...tema('Odchody podľa častí', '#ffc14d', casti.map((c: any) => [c.nazov, c.odchody, cs(c.odchody)]), { ja: 0, velke: cs(casti[0]?.odchody ?? 0), veta: `odchodov MHD za deň má mestská časť ${casti[0]?.nazov}, najviac v meste.`, popis: 'Každý dom je jedna mestská časť, výška je počet odchodov zo zastávok podľa cestovného poriadku.' }),
+];
 ---
 <Base title="Doprava v Bratislave – mestovcislach.sk" description="Doprava v Bratislave: aktuálne uzávierky a poruchy na cestách, kedy je najviac premávky podľa sčítačov, MHD a cyklotrasy.">
-  <section class="hero">
+  <ScenaStranky druh="ulica" temy={temySc}>
     <p class="kicker">Bratislava</p>
     <h1>Doprava</h1>
     <p class="lead">Aktuálne uzávierky a poruchy na cestách, kedy je najviac premávky, MHD podľa cestovných poriadkov a cyklotrasy.</p>
     <nav class="kotvy" aria-label="Na tejto stránke">
       <a href="#naozivo">Uzávierky dnes</a><a href="#premavka">Kedy je premávka</a><a href="#doprava">MHD</a><a href="#cyklo">Cyklotrasy</a>
     </nav>
-  </section>
+  </ScenaStranky>
 
   <div id="naozivo">
     <h2 class="sekcia">Uzávierky a poruchy dnes</h2>

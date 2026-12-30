@@ -1,0 +1,65 @@
+/* 3D scény na stránkach: profil poslanca, stránka mesta a úvod (src/scripts/scena*.ts). Pás je tmavý v každej téme webu (nočná scéna). */
+.sc { --sc-h: clamp(430px, calc(100svh - 236px), var(--sc-max, 680px)); position: relative; margin: 14px 0 0; color-scheme: dark; --bg: #07090d; --card: #0d1117; --text: #e8edf4; --muted: #b9c5d6; --line: #1f2733; --accent: #ff3b4e; --data: #38dcf8; background: #060a16; color: var(--text); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+@media (min-width: 1100px) { .sc { width: min(100vw - 48px, var(--javisko, 1400px)); margin-left: 50%; transform: translateX(-50%); } }
+@media (min-width: 1600px) { .sc { --sc-max: 740px; } } @media (min-width: 2000px) { .sc { --sc-max: 820px; } }
+.sc [hidden] { display: none !important; }
+.sc :focus-visible { outline: 2px solid var(--data); outline-offset: 2px; }
+.sc-javisko { position: relative; min-height: var(--sc-h); display: flex; align-items: center; isolation: isolate; overflow: hidden; }
+.sc-obraz { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.sc-obraz canvas, .sc-zaloha { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; max-width: none; }
+.sc-obraz canvas { opacity: 0; transition: opacity .7s; touch-action: pan-y; cursor: grab; }
+.sc-3d .sc-obraz canvas { opacity: 1; } .sc-bez3d .sc-obraz canvas { visibility: hidden; }
+.sc-obraz canvas:active { cursor: grabbing; } .sc-obraz canvas:focus-visible { outline-offset: -4px; }
+.sc-menovky { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.sc-menovky div { position: absolute; left: 0; top: 0; padding: 4px 9px; border-radius: 8px; background: #0a101ce0; font-size: 13px; line-height: 1.25; text-align: center; white-space: nowrap; will-change: transform; }
+.sc-menovky b { display: block; font-size: 15px; font-weight: 700; } .sc-menovky .ja { background: #d91f36; color: #fff; }
+.sc-lupa { position: absolute; z-index: 2; right: 14px; bottom: 14px; display: none; gap: 6px; } .sc-3d .sc-lupa { display: flex; }
+.sc-lupa button { width: 44px; height: 44px; border: 1px solid #ffffff2e; border-radius: 12px; background: #0a101ce0; color: #fff; font-family: inherit; font-size: 1.6rem; line-height: 1; padding: 0; cursor: pointer; } .sc-lupa button:hover { background: #1a2438; } .sc-lupa button:disabled { opacity: .45; cursor: default; }
+.sc-text { position: relative; width: min(440px, 44%); padding: 14px 0 14px 32px; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+.sc-text > * { pointer-events: auto; margin: 0; }
+.sc-text::before { content: ''; position: absolute; z-index: -1; inset: -500px -90px -500px 0; background: linear-gradient(90deg, #060a16f2 45%, transparent); pointer-events: none; }
+.sc h1 { font-size: clamp(1.9rem, 3vw, 2.9rem); line-height: 1.04; letter-spacing: -.03em; text-wrap: balance; margin: 0; color: #fff; overflow-wrap: anywhere; }
+.sc-pod { color: var(--muted); font-size: .98rem; line-height: 1.4; } .sc-pod a { color: inherit; }
+.sc-male { font-size: .88rem; }
+.sc-velke { font-size: clamp(2.7rem, 4.5vw, 4.2rem); line-height: .95; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.sc-velke small { display: block; margin-top: 6px; font-size: .96rem; font-weight: 500; letter-spacing: 0; line-height: 1.32; color: var(--muted); }
+
+.sc-riadky { display: grid; gap: 2px; }
+.sc-riadky a { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 3px 0; line-height: 1.25; color: var(--text); text-decoration: none; font-size: .94rem; }
+.sc-riadky a:hover span:first-child { text-decoration: underline; }
+.sc-riadky b { font-variant-numeric: tabular-nums; }
+.sc-riadky i { grid-column: 1 / -1; height: 6px; border-radius: 9px; background: #ffffff1c; overflow: hidden; }
+.sc-riadky u { display: block; height: 100%; border-radius: 9px; background: var(--data); }
+.sc-riadky .ja { font-weight: 700; } .sc-riadky .ja u { background: var(--accent); }
+
+.sc-temy { position: relative; display: flex; overflow-x: auto; border-top: 1px solid var(--line); background: #0a0e15; scrollbar-width: none; }
+.sc-temy button { flex: 1 0 auto; min-height: 56px; padding: 0 18px; border: 0; border-top: 3px solid transparent; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.sc-temy button:hover { background: #ffffff0a; }
+.sc-temy button:focus-visible { outline-offset: -4px; }
+.sc-temy button[aria-pressed='true'] { border-color: var(--c); background: linear-gradient(color-mix(in srgb, var(--c) 26%, transparent), transparent); }
+
+.sc-dalej { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1px; border-top: 1px solid var(--line); background: var(--line); }
+.sc-dalej > a { display: grid; align-content: start; gap: 2px; padding: 14px 24px; background: var(--card); color: var(--text); text-decoration: none; }
+.sc-dalej > a:hover { background: #151c28; } .sc-dalej > a:focus-visible { outline-offset: -4px; }
+.sc-dalej b { font-size: 1.35rem; line-height: 1.15; font-variant-numeric: tabular-nums; } .sc-dalej span { color: #9aa7b8; font-size: .88rem; }
+.sc-dalej em { font-style: normal; font-weight: 600; font-size: .88rem; color: var(--data); }
+
+@media (min-width: 2000px) { .sc-text { width: 500px; padding-left: 44px; } .sc-menovky div { font-size: 15px; } .sc-menovky b { font-size: 17px; } }
+@media (max-width: 760px) {
+  .sc { --sc-o: min(46svh, 380px); margin: 10px -8px 0; border-radius: 16px; }
+  /* poradie na mobile: obraz, témy, text (úvod má text s hľadaním hore) */
+  .sc { display: flex; flex-direction: column; } .sc-javisko { display: contents; }
+  .sc-zaloha { object-position: 72% 50%; }
+  .sc-obraz { position: relative; z-index: 0; inset: auto; order: 1; height: var(--sc-o); flex: none; }
+  .sc-temy { order: 2; border-bottom: 1px solid var(--line); } .sc-text { order: 3; } .sc-dalej { order: 4; }
+  .sc-menovky div { font-size: 12px; padding: 3px 7px; } .sc-menovky b { font-size: 13px; }
+  .sc-text { width: auto; padding: 16px 16px 20px; } .sc-text::before { display: none; }
+  .sc-lupa { right: 10px; bottom: 10px; }
+  .sc-dalej { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); } .sc-dalej > a:last-child:nth-child(odd) { grid-column: 1 / -1; } .sc-dalej > a { padding: 12px 16px; }
+  .sc-temy button { padding: 0 16px; min-height: 52px; }
+}
+/* bez 3D je na mieste scény len obrázok, vety o tom, čo ukazuje výška, by k nemu nesedeli */
+.sc-bez3d .sc-male, .sc-bez3d + .sc-pozn, .uv.sc-bez3d .sc-temy, .uv.sc-bez3d #uv-veta { display: none; } .sc-bez3d .sc-riadky .sc-male { display: block; }
+@media (prefers-reduced-motion: reduce) { .sc-obraz canvas { transition: none; } }
+@media print { .sc-obraz { display: none; } .sc { background: none; color: #000; } }
+html.vlozene .sc { display: none; }
