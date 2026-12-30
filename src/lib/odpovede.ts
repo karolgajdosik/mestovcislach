@@ -72,7 +72,7 @@ export function otazkyMesta(slug: string): Odpoved[] {
   const praca = dm?.praca;
   if (praca?.obdobie) {
     const mes = praca.mesacne?.[praca.obdobie] ?? {};
-    // mesto = jeden okres, Bratislava a Košice viac okresov → súčet (podiel cez ekonomicky aktívnych = disp / pdu)
+    // jeden okres = údaj ÚPSVaR za samotné mesto (nie okres), Bratislava a Košice viac okresov → súčet (podiel cez ekonomicky aktívnych = disp / pdu)
     const okresy: string[] = (dm?.mesto?.okresy ?? [m.nazov]).filter((k: string) => mes[k]?.pdu);
     if (okresy.length) {
       const disp = okresy.reduce((a, k) => a + mes[k].disp, 0), uoz = okresy.reduce((a, k) => a + mes[k].uoz, 0);
@@ -81,7 +81,7 @@ export function otazkyMesta(slug: string): Odpoved[] {
       const sr = mes['Slovenská republika']?.pdu;
       out.push({
         otazka: `Aká je nezamestnanosť v meste ${m.nazov}?`,
-        odpoved: `Podiel disponibilných uchádzačov o zamestnanie bol ${okresy.length > 1 ? `v okresoch ${okresy[0]} – ${okresy[okresy.length - 1].split(' ').pop()}` : `v okrese ${okresy[0]}`} za ${MESIACE[+mm - 1]} ${r} ${des((100 * disp) / ea, 2)} %${sr != null ? `, na Slovensku ${des(sr, 2)} %` : ''}. Na úrade práce bolo evidovaných ${cele(uoz)} uchádzačov.`,
+        odpoved: `Podiel disponibilných uchádzačov o zamestnanie bol ${okresy.length > 1 ? `v okresoch ${okresy[0]} – ${okresy[okresy.length - 1].split(' ').pop()}` : `v meste ${m.nazov}`} za ${MESIACE[+mm - 1]} ${r} ${des((100 * disp) / ea, 2)} %${sr != null ? `, na Slovensku ${des(sr, 2)} %` : ''}. Na úrade práce bolo evidovaných ${cele(uoz)} uchádzačov.`,
         zdroj: 'Ústredie práce, sociálnych vecí a rodiny', odkaz: ba ? '/bratislava/obyvatelia' : `/${slug}#praca`,
       });
     }

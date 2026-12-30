@@ -5,44 +5,61 @@ import Base from '../../../layouts/Base.astro';
 import '../../../styles/stranka.css';
 import PoslatZnamemu from '../../../components/PoslatZnamemu.astro';
 import { MESTA, type Mesto } from '../../../mesta';
-import { profily, type Profil } from '../../../lib/poslanci';
-import { skrat } from '../../../lib/zastupitelstvo';
+import { profily, kratkeMeno, type Profil } from '../../../lib/poslanci';
+import { skrat, obdobia } from '../../../lib/zastupitelstvo';
+import ScenaPoslanca from '../../../components/ScenaPoslanca.astro';
+import fs from 'node:fs';
+import path from 'node:path';
 
 export function getStaticPaths() {
   return MESTA.filter((m) => m.aktivne).flatMap((m) => profily(m.slug).map((p) => ({ params: { mesto: m.slug, id: p.id }, props: { m, p } })));
 }
 const { m, p } = Astro.props as { m: Mesto; p: Profil };
-const ostatni = profily(m.slug).filter((x) => x.obvod === p.obvod && x.id !== p.id);
+const vsetci = profily(m.slug).slice().sort((a, b) => (b.hlasy ?? 0) - (a.hlasy ?? 0));
+const ja = vsetci.findIndex((x) => x.id === p.id);
+const ostatni = vsetci.filter((x) => x.obvod === p.obvod && x.id !== p.id);
 const fmt = (n: number) => n.toLocaleString('sk-SK');
-const des = (n: number) => n.toLocaleString('sk-SK', { maximumFractionDigits: 1 });
+const des = (n: number, k = 1) => n.toLocaleString('sk-SK', { maximumFractionDigits: k });
 const meno = p.meno;
-const kratke = meno.split(/[\s,]+/).filter((s) => s && !s.includes('.') && !/^(PhD|MBA|LL|MPH|MPA|DiS|CSc|ArtD|MSc)$/i.test(s)).join(' ');
+const kratke = kratkeMeno(meno);
 const posl = p.hlasovania[0];
-const nezav = /^nezávisl/i.test(p.strany);
-const popis = `${kratke} – poslanec(-kyňa) mestského zastupiteľstva mesta ${m.nazov} ${p.obdobie}${p.obvod ? `, obvod ${p.obvod}` : ''}: ${nezav ? 'nezávislý kandidát' : skrat(p.strany)}, ${p.hlasy != null ? `${fmt(p.hlasy)} hlasov` : ''}${p.obhajil ? ', mandát obhájil(a)' : ''}.`;
+const strana = /^nezávisl/i.test(p.strany) ? 'nezávislý kandidát' : p.strany;
+// „obvod č. 6“ (väčšina miest) aj „Staré Mesto“ (Bratislava, Košice)
+const cislo = /^obvod č\. (\d+)$/.exec(p.obvod ?? '')?.[1];
+const obvod = p.obvod ? (cislo ? `obvod č. ${cislo}` : p.obvod) : null;
+const zObvodu = cislo ? `z obvodu č. ${cislo}` : `za ${p.obvod}`;
+const popis = `${kratke}, mestské zastupiteľstvo ${m.v} ${p.obdobie}${obvod ? `, ${cislo ? obvod : `obvod ${obvod}`}` : ''}: ${strana === 'nezávislý kandidát' ? strana : skrat(p.strany)}${p.hlasy != null ? `, ${fmt(p.hlasy)} hlasov` : ''}${p.obhajil ? ', mandát obhájený' : ''}.`;
+const obvodyC = [...new Set(vsetci.map((x) => x.obvod ?? ''))];
+const zm = p.hlasy != null && p.predHlasy != null ? p.hlasy - p.predHlasy : null;
+const predRok = Number(p.rok) - 4;
+const veta = [
+  p.poradieVObvode && p.vObvode > 1 ? `V obvode ${p.poradieVObvode}. z ${p.vObvode} zvolených.` : '',
+  p.obhajil == null ? '' : p.obhajil ? (zm != null ? `${zm >= 0 ? `O\u00a0${fmt(zm)} viac` : `O\u00a0${fmt(-zm)} menej`} než v roku ${predRok}, mandát obhájený.` : 'Mandát obhájený.') : `V zastupiteľstve zvolenom v roku ${predRok} toto meno nebolo.`,
+].filter(Boolean).join(' ');
+const prim = obdobia(m.slug).find((o) => o.rok === p.rok)?.primator;
+const por = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'mesta', 'porovnanie.json'), 'utf-8')).mesta.find((x: any) => x.slug === m.slug);
+const ba = m.slug === 'bratislava';
+const dlazdice = [
+  ...(p.hlasy != null ? [{ s: 'Poradie podľa hlasov', b: `${ja + 1}. z ${vsetci.length}`, e: 'Celé zastupiteľstvo', u: `/${m.slug}/zastupitelstvo` }] : []),
+  ...(prim?.podiel != null ? [{ s: `Voľba primátora: ${kratkeMeno(prim.meno)}`, b: `${des(prim.podiel)} %`, e: 'Výsledky volieb', u: `/${m.slug}/volby` }] : []),
+  ...(por?.obyvatelia ? [{ s: 'Obyvatelia mesta', b: fmt(por.obyvatelia), e: `${m.nazov} v číslach`, u: `/${m.slug}` }] : []),
+  ...(por?.pdu != null ? [{ s: 'Nezamestnanosť v meste', b: `${des(por.pdu, 2)} %`, e: ba ? 'Porovnanie miest' : 'Práca v meste', u: ba ? '/porovnanie' : `/${m.slug}#praca` }] : []),
+];
 ---
 <Base title={`${kratke} – poslanec ${m.nazov} ${p.obdobie} – mestovcislach.sk`} description={popis}>
-  <section class="hero">
-    <p class="kicker"><a href={`/${m.slug}/zastupitelstvo`}>Mestské zastupiteľstvo <span translate="no">{m.v}</span></a></p>
-    <h1 translate="no">{meno}</h1>
-    <p class="lead">Poslanec(-kyňa) mestského zastupiteľstva {p.obdobie} · <span translate="no">{nezav ? 'nezávislý kandidát' : p.strany}</span></p>
-    <p><PoslatZnamemu text={`${kratke} – poslanec(-kyňa) ${m.v}`} /></p>
-  </section>
+  <ScenaPoslanca meno={meno} kicker={{ t: `Mestské zastupiteľstvo ${m.v} ${p.obdobie}`, u: `/${m.slug}/zastupitelstvo` }} strana={strana} rok={p.rok}
+    clenovia={vsetci.map((x) => [kratkeMeno(x.meno), x.hlasy ?? null, x.obvod ? obvodyC.indexOf(x.obvod) : null, `/${m.slug}/poslanci/${x.id}`])} ja={ja} obvod={obvod} obvody={obvodyC.length > 1} veta={veta} dlazdice={dlazdice} />
+  <p class="pr-poslat"><PoslatZnamemu text={`${kratke}, mestské zastupiteľstvo ${m.v}`} /></p>
 
-  <section class="kpis">
-    {p.hlasy != null && <div class="card kpi"><p class="label">Hlasy vo voľbách {p.rok}</p><p class="value">{fmt(p.hlasy)}</p><p class="delta">{p.poradieVObvode ? `${p.poradieVObvode}. z ${p.vObvode} zvolených v obvode` : `jeden z ${p.poslancov} poslancov`}</p></div>}
-    {p.obvod && <div class="card kpi"><p class="label">Volebný obvod</p><p class="value pr-obvod" translate="no">{p.obvod}</p><p class="delta">{p.vObvode} {p.vObvode === 1 ? 'poslanec' : p.vObvode < 5 ? 'poslanci' : 'poslancov'} za obvod</p></div>}
-    {p.obhajil != null && <div class="card kpi"><p class="label">Mandát</p><p class="value">{p.obhajil ? 'obhájil(a)' : 'nový(-á)'}</p><p class="delta">{p.obhajil && p.predHlasy != null ? `v predchádzajúcich voľbách ${fmt(p.predHlasy)} hlasov` : 'v minulom období nebol(a) poslancom(-kyňou)'}</p></div>}
-  </section>
-
+  <div data-vymen="zvysok">
   {posl && (
     <section class="card">
-      <h2>Ako hlasoval(a) v období {posl.obdobie}</h2>
+      <h2>Hlasovania v období {posl.obdobie}</h2>
       <ul class="pr-cisla">
         <li><b>{des(posl.pritomnost)} %</b><span>prítomnosť na hlasovaniach ({fmt(posl.hlasovani)} hlasovaní)</span></li>
-        {posl.zhoda_s_vacsinou != null && <li><b>{des(posl.zhoda_s_vacsinou)} %</b><span>hlasoval(a) rovnako ako väčšina zastupiteľstva</span></li>}
-        {posl.zhoda_s_klubom != null && <li><b>{des(posl.zhoda_s_klubom)} %</b><span>hlasoval(a) rovnako ako poslanecký klub</span></li>}
-        <li><b>{fmt(posl.za)} / {fmt(posl.proti)} / {fmt(posl.zdrzal)}</b><span>za / proti / zdržal(a) sa</span></li>
+        {posl.zhoda_s_vacsinou != null && <li><b>{des(posl.zhoda_s_vacsinou)} %</b><span>hlasov rovnako ako väčšina zastupiteľstva</span></li>}
+        {posl.zhoda_s_klubom != null && <li><b>{des(posl.zhoda_s_klubom)} %</b><span>hlasov rovnako ako poslanecký klub</span></li>}
+        <li><b>{fmt(posl.za)} / {fmt(posl.proti)} / {fmt(posl.zdrzal)}</b><span>za / proti / zdržanie sa</span></li>
       </ul>
       {posl.klub && <p class="pozn">Poslanecký klub: <span translate="no">{posl.klub}</span>.</p>}
       <p class="pozn">Z otvorených dát mesta o hlasovaní poslancov. <a href={m.slug === 'bratislava' ? '/bratislava/volby#hlasovania' : `/${m.slug}/samosprava#hlasovania`}>Všetky hlasovania</a></p>
@@ -54,17 +71,17 @@ const popis = `${kratke} – poslanec(-kyňa) mestského zastupiteľstva mesta $
 
   {ostatni.length > 0 && (
     <section class="card">
-      <h2>Ďalší poslanci z obvodu <span translate="no">{p.obvod}</span></h2>
+      <h2>Ďalší zvolení {zObvodu}</h2>
       <ul class="pr-ostatni">{ostatni.map((x) => <li><a href={`/${m.slug}/poslanci/${x.id}`} translate="no">{x.meno}</a> <small translate="no">{skrat(x.strany)}{x.hlasy != null ? ` · ${fmt(x.hlasy)} hlasov` : ''}</small></li>)}</ul>
     </section>
   )}
 
   <p class="pozn">Zdroj: Štatistický úrad SR – výsledky komunálnych volieb {p.rok}{posl ? '; hlasovania z otvorených dát mesta' : ''}. Uvádzame len údaje o výkone verejnej funkcie (meno, strana, hlasy, hlasovania), kontakty zverejňuje mesto. <a href={`/${m.slug}/zastupitelstvo#moj-poslanec`}>Všetci poslanci podľa obvodov</a></p>
+  </div>
 </Base>
 
 <style>
-  .kicker a { color: inherit; text-decoration: none; }
-  .pr-obvod { font-size: 1.15rem !important; line-height: 1.3; }
+  .pr-poslat { margin: 14px 0 0; }
   .pr-cisla { list-style: none; padding: 0; margin: 8px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
   .pr-cisla li { display: flex; flex-direction: column; gap: 2px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
   .pr-cisla b { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
