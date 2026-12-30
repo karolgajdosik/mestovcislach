@@ -454,5 +454,22 @@
   "reels-fakticka/ziadost-o-schodzu": [
     [0.3, "Koľko poslancov si môže vyžiadať schôdzu?", "Koľko poslancov si môže vyžiadať schôdzu?"],
     [6.7, "Aspoň tridsať. Predseda ju potom zvolá do siedmich dní.", "Aspoň 30. Predseda ju potom zvolá do 7 dní."]
-  ]
+  ],
+  "reels-doplatky/chory-a-poistovna": [[0.3, "Môže ťa poisťovňa odmietnuť, keď si chorý?", "Môže ťa poisťovňa odmietnuť, keď si chorý?"], [6.7, "Nie. Zdravotnú poisťovňu si vyberáš ty.", "Nie. Zdravotnú poisťovňu si vyberáš ty."]],
+  "reels-doplatky/poistovna-novorodenca": [[0.3, "V ktorej poisťovni je bábätko po narodení?", "V ktorej poisťovni je bábätko po narodení?"], [6.7, "V maminej. Prihlášku podávať netreba.", "V maminej. Prihlášku podávať netreba."]],
+  "reels-doplatky/co-visi-v-cakarni": [[0.3, "Čo musí visieť v čakárni?", "Čo musí visieť v čakárni?"], [3.0, "Ordinačné hodiny, cenník a zoznam poisťovní.", "Ordinačné hodiny, cenník a zoznam poisťovní."], [8.6, "Cenník má byť aj na webe ambulancie.", "Cenník má byť aj na webe ambulancie."]],
+  "reels-doplatky/fajcenie-na-nastupisti": [[0.3, "Ako ďaleko od nástupišťa sa smie fajčiť?", "Ako ďaleko od nástupišťa sa smie fajčiť?"], [6.7, "Viac ako štyri metre. Na zastávke vôbec.", "Viac ako 4 metre. Na zastávke vôbec."]],
+  "reels-doplatky/kto-moze-byt-pri-porode": [[0.3, "Kto môže byť so ženou pri pôrode?", "Kto môže byť so ženou pri pôrode?"], [3.6, "Ten, koho si sama určí. Je to jej právo.", "Ten, koho si sama určí. Je to jej právo."], [8.6, "Obmedziť to možno len v nevyhnutnej miere.", "Obmedziť to možno len v nevyhnutnej miere."]],
+  "reels-doplatky/pediater-doma": [[0.3, "Dokedy má pediater prísť za novorodencom domov?", "Dokedy má pediater prísť za novorodencom domov?"], [6.7, "Do troch pracovných dní od doručenia správy.", "Do troch pracovných dní od doručenia správy."]],
+  "reels-doplatky/preukaz-v-lekarni": [[0.3, "Aký preukaz si vziať do lekárne?", "Aký preukaz si vziať do lekárne?"], [3.4, "Občiansky s čipom alebo preukaz poistenca.", "Občiansky s čipom alebo preukaz poistenca."], [8.6, "Ukážeš ho, keď ťa o to lekárnik požiada.", "Ukážeš ho, keď ťa o to lekárnik požiada."]],
+  "reels-doplatky/medici-pri-vysetreni": [[0.3, "Môžeš odmietnuť, aby sa na tebe učili medici?", "Môžeš odmietnuť, aby sa na tebe učili medici?"], [6.7, "Áno. O účasti na výučbe rozhoduje pacient.", "Áno. O účasti na výučbe rozhoduje pacient."]],
+  "reels-fakticka/zamietnuty-zakon": [[0.3, "Kedy možno zamietnutý zákon podať znova?", "Kedy možno zamietnutý zákon podať znova?"], [6.7, "Najskôr po šiestich mesiacoch.", "Najskôr po 6 mesiacoch."]],
+  "reels-fakticka/zakazane-v-sale": [[0.3, "Čo je v rokovacej sále zakázané?", "Čo je v rokovacej sále zakázané?"], [3.4, "Telefonovať, fotiť, nosiť plagáty aj jedlo.", "Telefonovať, fotiť, nosiť plagáty aj jedlo."], [8.6, "Fotiť môžu len novinári a kancelária parlamentu.", "Fotiť môžu len novinári a kancelária parlamentu."]],
+  "reels-fakticka/najdlhsia-rozprava": [[0.3, "Ako dlho môžu poslanci rozprávať o jednom bode?", "Ako dlho môžu poslanci rozprávať o jednom bode?"], [6.7, "Najviac tridsaťsedem a pol hodiny.", "Najviac 37,5 hodiny."]],
+  "reels-fakticka/hlavny-velitel": [[0.3, "Kto je hlavným veliteľom ozbrojených síl?", "Kto je hlavným veliteľom ozbrojených síl?"], [6.7, "Prezident. Vymenúva aj generálov.", "Prezident. Vymenúva aj generálov."]],
+  "reels-fakticka/podklady-vopred": [[0.3, "Ako dlho vopred majú poslanci dostať podklady?", "Ako dlho vopred majú poslanci dostať podklady?"], [6.7, "Aspoň dvadsaťštyri hodín pred rozpravou.", "Aspoň 24 hodín pred rozpravou."]],
+  "reels/stromy-v-nazvoch": [[0.3, "Ktorý strom je v názvoch obcí najčastejšie?", "Ktorý strom je v názvoch obcí najčastejšie?"], [6.7, "Breza. Má ju v názve dvadsaťsedem obcí.", "Breza. Má ju v názve 27 obcí."]],
+  "reels/kde-rastie-chmel": [[0.3, "Kde na Slovensku rastie chmeľ?", "Kde na Slovensku rastie chmeľ?"], [3.4, "Chmeľnice má len asi dvadsať obcí a miest.", "Chmeľnice má len asi 20 obcí a miest."], [8.6, "Najviac Trenčín, asi osemdesiatdva hektárov.", "Najviac Trenčín, asi 82 hektárov."]],
+  "reels/obec-v-sadoch": [[0.3, "Ktorá obec má najväčší podiel sadov?", "Ktorá obec má najväčší podiel sadov?"], [3.2, "Libichava. Sady tvoria tretinu jej územia.", "Libichava. Sady tvoria tretinu jej územia."], [8.6, "Žije tu len stotridsaťdeväť ľudí.", "Žije tu len 139 ľudí."]],
+  "reels/hasicske-zbrojnice": [[0.3, "Koľko našich obcí má hasičskú zbrojnicu?", "Koľko našich obcí má hasičskú zbrojnicu?"], [6.7, "Vyše tisícsedemsto. Asi šesť z desiatich.", "Vyše 1700. Asi 6 z desiatich."]]
 }

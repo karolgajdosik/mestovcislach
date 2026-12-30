@@ -701,4 +701,116 @@ export const REELS = {
     text: 'Koľko poslancov si môže vyžiadať schôdzu Národnej rady?\n\nAspoň tridsať, teda pätina zo všetkých 150. Predseda ju potom zvolá tak, aby sa začala do siedmich dní.\n\nTipli ste si správne?\n\nZdroj: Ústava Slovenskej republiky, čl. 83',
     tagy: '#slovensko #parlament #narodnarada #kviz #ustava',
   }),
+
+  // Náhrady videí s opakovanou témou, druhé kolo (scény n2.py)
+  'doplatky/chory-a-poistovna': () => ({
+    obraz: { typ: 'kviz3d', scena: ['n2-poi-0', 'n2-poi'], posun: -92, nadpis: 'Môže ťa poisťovňa odmietnuť, keď si chorý?', velkostNadpisu: 80, moznosti: ['Áno', 'Nie', 'Len nad 65 rokov'], spravna: 1, vysvetlenie: 'Choroba ani vek nie sú medzi dôvodmi, ktoré uvádza zákon.', zdroj: 'Zdroj: zákon č. 580/2004 Z. z., § 6' },
+    text: 'Môže zdravotná poisťovňa odmietnuť človeka, lebo je chorý alebo starý?\n\nNie. Zákon presne vymenúva, kedy prihlášku odmietne. Ide najmä o formálne veci, napríklad keď v nej chýbajú údaje alebo doklad, alebo keď si ju už podal inde. Choroba ani vek medzi nimi nie sú.\n\nZdravotnú poisťovňu si teda vyberáš ty, nie ona teba.\n\nVedel si to?\n\nZdroj: zákon č. 580/2004 Z. z., § 6 ods. 6 a § 22',
+    tagy: '#slovensko #doplatkyliekov #zdravie #kviz #poistovna',
+  }),
+  'doplatky/poistovna-novorodenca': () => ({
+    obraz: { typ: 'kviz3d', scena: ['n2-nov-0', 'n2-nov'], posun: -78, nadpis: 'V ktorej poisťovni je bábätko po narodení?', velkostNadpisu: 80, moznosti: ['V maminej', 'V otcovej', 'V hociktorej'], spravna: 0, vysvetlenie: 'Prihlášku netreba, narodenie oznámi matrika.', zdroj: 'Zdroj: zákon č. 580/2004 Z. z., § 4 a 6' },
+    text: 'V ktorej zdravotnej poisťovni je bábätko hneď po narodení?\n\nV tej istej ako mama. Poistenie dieťaťa s trvalým pobytom na Slovensku vzniká narodením a poisťovňa je jeho odo dňa narodenia.\n\nPrihlášku rodičia podávať nemusia, nahrádza ju oznámenie z matriky.\n\nPošli to niekomu, kto čaká bábätko.\n\nZdroj: zákon č. 580/2004 Z. z., § 4 ods. 1, § 6 ods. 4 a 5',
+    tagy: '#slovensko #doplatkyliekov #zdravie #kviz #babatko',
+  }),
+  'doplatky/co-visi-v-cakarni': () => {
+    const b = body('n2-cak');
+    return {
+      obraz: { typ: 'scena', scena: ['n2-cak-0', 'n2-cak'], posun: 60, nadpis: 'Čo musí visieť v čakárni?', velkostNadpisu: 84, body: ['ordinačné<br>hodiny', 'cenník<br>výkonov', 'zmluvné<br>poisťovne'].map((x, i) => [x, b['abc'[i]][0], b['abc'[i]][1] + 52, '#fff']), vy: 1385, veta: 'Na viditeľnom mieste, určuje to zákon.', zaver: 'Cenník má byť aj na webe ambulancie.', zdroj: 'Zdroj: zákon č. 578/2004 Z. z., § 79' },
+      text: 'Tri veci, ktoré má mať ambulancia na viditeľnom mieste:\n\n1. ordinačné hodiny schválené krajom,\n2. cenník všetkých zdravotných výkonov,\n3. zoznam poisťovní, s ktorými má zmluvu.\n\nAk má ambulancia vlastný web, cenník patrí aj tam.\n\nVisí to všetko aj u tvojho lekára?\n\nZdroj: zákon č. 578/2004 Z. z., § 79 ods. 1',
+      tagy: '#slovensko #doplatkyliekov #zdravie #lekar #cakaren',
+    };
+  },
+  'doplatky/fajcenie-na-nastupisti': () => ({
+    obraz: { typ: 'kviz3d', scena: ['n2-faj-0', 'n2-faj'], posun: -85, nadpis: 'Ako ďaleko od nástupišťa sa smie fajčiť?', velkostNadpisu: 82, moznosti: ['Aspoň 1 meter', 'Aspoň 4 metre', 'Aspoň 20 metrov'], spravna: 1, vysvetlenie: 'Na zastávke a v prístrešku je fajčenie zakázané úplne.', zdroj: 'Zdroj: zákon č. 377/2004 Z. z., § 7' },
+    text: 'Ako ďaleko od otvoreného nástupišťa sa smie fajčiť?\n\nViac ako štyri metre od jeho okraja. Zakázané je to aj:\n• na zastávkach a v prístreškoch,\n• v čakárňach a na krytých nástupištiach,\n• v zdravotníckych zariadeniach, okrem vyhradených fajčiarní.\n\nVedel si to?\n\nZdroj: zákon č. 377/2004 Z. z. o ochrane nefajčiarov, § 7 ods. 1',
+    tagy: '#slovensko #doplatkyliekov #zdravie #kviz #fajcenie',
+  }),
+  'doplatky/kto-moze-byt-pri-porode': () => ({
+    obraz: { typ: 'scena', scena: ['n2-por-0', 'n2-por'], posun: 75, nadpis: 'Kto môže byť so ženou pri pôrode?', velkostNadpisu: 84, vy: 1385, veta: 'Ten, koho si sama určí. Je to jej právo.', zaver: 'Obmedziť to možno len v nevyhnutnej miere.', zdroj: 'Zdroj: zákon č. 576/2004 Z. z., § 11' },
+    text: 'Kto môže byť so ženou pri pôrode?\n\nOsoba, ktorú si sama určí. Nemusí to byť manžel, môže to byť aj mama, sestra alebo kamarátka. Ak to podmienky v nemocnici dovoľujú, môže ich byť viac.\n\nLekár to môže obmedziť len v nevyhnutnej miere a na nevyhnutný čas.\n\nPošli to niekomu, kto čaká bábätko.\n\nZdroj: zákon č. 576/2004 Z. z., § 11 ods. 17',
+    tagy: '#slovensko #doplatkyliekov #zdravie #porod #nemocnica',
+  }),
+  'doplatky/pediater-doma': () => ({
+    obraz: { typ: 'kviz3d', scena: ['n2-ped-0', 'n2-ped'], posun: -108, nadpis: 'Dokedy má pediater prísť za novorodencom domov?', velkostNadpisu: 78, moznosti: ['Do 3 pracovných dní', 'Do 2 týždňov', 'Do 6 týždňov'], spravna: 0, vysvetlenie: 'Ráta sa to od doručenia prepúšťacej správy.', zdroj: 'Zdroj: zákon č. 578/2004 Z. z., § 79' },
+    text: 'Dokedy má pediater po návrate z pôrodnice prezrieť bábätko doma?\n\nDo troch pracovných dní od doručenia prepúšťacej správy. Je to preventívna prehliadka priamo v domácnosti.\n\nPrepúšťaciu správu preto pošli alebo odovzdaj pediatrovi čo najskôr.\n\nPošli to čerstvým rodičom.\n\nZdroj: zákon č. 578/2004 Z. z., § 79 ods. 1 písm. zn)',
+    tagy: '#slovensko #doplatkyliekov #zdravie #kviz #pediater',
+  }),
+  'doplatky/preukaz-v-lekarni': () => {
+    const b = body('n2-lek');
+    return {
+      obraz: { typ: 'scena', scena: ['n2-lek-0', 'n2-lek'], posun: 25, nadpis: 'Aký preukaz si vziať do lekárne?', velkostNadpisu: 84, body: ['občiansky<br>s čipom', 'preukaz<br>poistenca'].map((x, i) => [x, b['ab'[i]][0], b['ab'[i]][1] + 40, '#fff']), vy: 1385, veta: 'Stačí jeden z nich.', zaver: 'Ukážeš ho, keď ťa o to lekárnik požiada.', zdroj: 'Zdroj: zákon č. 362/2011 Z. z.' },
+      text: 'Čo si vziať do lekárne, keď ideš po liek na recept?\n\nObčiansky preukaz s čipom, a ak ho nemáš, preukaz poistenca. Pri liekoch, ktoré celkom alebo čiastočne hradí poisťovňa, ho na požiadanie treba ukázať. Lekárnik podľa neho overí, či údaje na recepte sedia.\n\nKoľko za liek doplatíš a či má lacnejšiu náhradu, zistíš vopred u nás na webe.\n\nNosíš ho pri sebe?\n\nZdroj: zákon č. 362/2011 Z. z. o liekoch a zdravotníckych pomôckach',
+      tagy: '#slovensko #doplatkyliekov #lieky #lekaren #recept',
+    };
+  },
+  'doplatky/medici-pri-vysetreni': () => ({
+    obraz: { typ: 'kviz3d', scena: ['n2-med-0', 'n2-med'], posun: -72, nadpis: 'Môžeš odmietnuť, aby sa na tebe učili medici?', velkostNadpisu: 78, moznosti: ['Nie', 'Áno', 'Len pri operácii'], spravna: 1, vysvetlenie: 'O svojej účasti na výučbe rozhoduje pacient.', zdroj: 'Zdroj: zákon č. 576/2004 Z. z., § 11' },
+    text: 'Pri vyšetrení stoja okrem lekára aj medici. Môžeš to odmietnuť?\n\nÁno. Každý má právo rozhodnúť o svojej účasti na výučbe. Stačí to povedať lekárovi.\n\nNa druhej strane, práve takto sa učia budúci lekári, ktorých všetci potrebujeme.\n\nMal si už pri vyšetrení medikov?\n\nZdroj: zákon č. 576/2004 Z. z., § 11',
+    tagy: '#slovensko #doplatkyliekov #zdravie #kviz #medici',
+  }),
+  'fakticka/zamietnuty-zakon': () => ({
+    obraz: { typ: 'kviz3d', scena: ['n2-zam-0', 'n2-zam'], posun: -110, nadpis: 'Kedy možno zamietnutý zákon podať znova?', velkostNadpisu: 80, moznosti: ['Hneď na ďalší deň', 'Po 6 mesiacoch', 'Až po voľbách'], spravna: 1, vysvetlenie: 'Neplatí to napríklad pre štátny rozpočet.', zdroj: 'Zdroj: zákon č. 350/1996 Z. z., § 96' },
+    text: 'Parlament návrh zákona neschválil. Kedy možno prísť s novým v tej istej veci?\n\nNajskôr o šesť mesiacov odo dňa, keď neprešiel. Výnimkou je návrh štátneho rozpočtu a návrh, ktorý parlament vrátil na dopracovanie.\n\nTipli ste si správne?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 96 ods. 3',
+    tagy: '#slovensko #parlament #narodnarada #kviz #zakony',
+  }),
+  'fakticka/zakazane-v-sale': () => {
+    const b = body('n2-zak');
+    return {
+      obraz: { typ: 'scena', scena: ['n2-zak-0', 'n2-zak'], posun: 70, nadpis: 'Čo je v rokovacej sále zakázané?', velkostNadpisu: 84, body: ['telefo-<br>novať', 'fotiť', 'plagáty', 'jedlo'].map((x, i) => [x, b['d' + i][0] + [-14, -4, 4, 14][i], b['d' + i][1] + (i % 3 ? 22 : 22), '#fff']), vy: 1385, veta: 'Platí to aj pre poslancov.', zaver: 'Fotiť smú len novinári a kancelária parlamentu.', zdroj: 'Zdroj: zákon č. 350/1996 Z. z., § 32' },
+      text: 'Čo je v rokovacej sále Národnej rady zakázané?\n\n• telefonovať mobilom,\n• fotiť, nahrávať zvuk alebo video, to smú len novinári a kancelária parlamentu,\n• nosiť transparenty, plagáty a letáky,\n• nosiť reklamu a materiály strán,\n• nosiť jedlo,\n• nosiť zbrane a výbušniny.\n\nKto zákaz poruší, toho predsedajúci vyzve na poriadok.\n\nKtorý zákaz vás prekvapil?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 32 ods. 3 a 4',
+      tagy: '#slovensko #parlament #narodnarada #poslanci #pravidla',
+    };
+  },
+  'fakticka/najdlhsia-rozprava': () => ({
+    obraz: { typ: 'kviz3d', scena: ['n2-roz-0', 'n2-roz'], posun: -50, nadpis: 'Ako dlho môžu poslanci rozprávať o jednom bode?', velkostNadpisu: 78, moznosti: ['Najviac 8 hodín', 'Najviac 37,5 hodiny', 'Bez obmedzenia'], spravna: 1, vysvetlenie: 'Pri rozpočte a programe vlády je to až dvojnásobok.', zdroj: 'Zdroj: zákon č. 350/1996 Z. z., § 30' },
+    text: 'Ako dlho môže trvať rozprava k jednému bodu programu?\n\nSpravidla najviac 37,5 hodiny. V treťom čítaní a pri návrhu na skrátené konanie je to tretina. Pri programovom vyhlásení vlády a pri štátnom rozpočte v druhom čítaní až dvojnásobok, teda 75 hodín.\n\nTipli ste si správne?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 30 ods. 1',
+    tagy: '#slovensko #parlament #narodnarada #kviz #rozprava',
+  }),
+  'fakticka/hlavny-velitel': () => ({
+    obraz: { typ: 'kviz3d', scena: ['n2-vel-0', 'n2-vel'], posun: -100, nadpis: 'Kto je hlavným veliteľom ozbrojených síl?', velkostNadpisu: 80, moznosti: ['Minister obrany', 'Predseda vlády', 'Prezident'], spravna: 2, vysvetlenie: 'Určuje to Ústava. Prezident vymenúva aj generálov.', zdroj: 'Zdroj: Ústava SR, čl. 102' },
+    text: 'Kto je na Slovensku hlavným veliteľom ozbrojených síl?\n\nPrezident. Vymenúva a povyšuje aj generálov. Vojnu však môže vypovedať len na základe rozhodnutia Národnej rady.\n\nTipli ste si správne?\n\nZdroj: Ústava SR, čl. 102 ods. 1 písm. h), k) a l)',
+    tagy: '#slovensko #kviz #prezident #ustava #armada',
+  }),
+  'fakticka/podklady-vopred': () => ({
+    obraz: { typ: 'kviz3d', scena: ['n2-pod-0', 'n2-pod'], posun: -95, nadpis: 'Ako dlho vopred majú poslanci dostať podklady?', velkostNadpisu: 78, moznosti: ['Aspoň 1 hodinu', 'Aspoň 24 hodín', 'Aspoň 7 dní'], spravna: 1, vysvetlenie: 'Parlament môže rozhodnúť aj inak.', zdroj: 'Zdroj: zákon č. 350/1996 Z. z., § 25' },
+    text: 'Koľko času majú poslanci na prečítanie podkladov?\n\nVšetky písomné materiály k bodu programu majú dostať najneskôr 24 hodín pred začiatkom rozpravy. Inak o ňom nemožno začať rokovať, ak Národná rada bez rozpravy nerozhodne inak.\n\nStačí podľa vás jeden deň?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 25',
+    tagy: '#slovensko #parlament #narodnarada #kviz #poslanci',
+  }),
+  'mesto/stromy-v-nazvoch': (D) => {
+    const [b, d, l] = D.stromy;
+    return {
+      kontrola: b === 27 && d === 19 && l === 15,
+      obraz: { typ: 'kviz3d', scena: ['n2-str-0', 'n2-str'], posun: -80, nadpis: 'Ktorý strom je v názvoch obcí najčastejšie?', velkostNadpisu: 80, moznosti: ['Dub', 'Lipa', 'Breza'], spravna: 2, vysvetlenie: `Breza je v ${b} názvoch, dub v ${d} a lipa v ${l}.`, zdroj: 'Zdroj: ŠÚ SR, zoznam obcí, vlastný výpočet' },
+      text: `Ktorý strom sa v názvoch slovenských obcí skrýva najčastejšie?\n\n1. breza: ${b} obcí, napríklad Brezno, Breznica či Podbrezová\n2. dub: ${d}, napríklad Dubnica nad Váhom či Dubovany\n3. lipa: ${l}, napríklad Lipany či Lipovec\n\nObce na Liptove sme k lipe nerátali.\n\nMá strom v názve aj tvoja obec?\n\nZdroj: Štatistický úrad SR, zoznam obcí, vlastný výpočet`,
+      tagy: '#slovensko #mestovcislach #kviz #obec #stromy',
+    };
+  },
+  'mesto/kde-rastie-chmel': (D) => {
+    const C = D.chmel.obce, s = C.reduce((a, [, h]) => a + h, 0), t = Math.round(C[0][1]);
+    return {
+      kontrola: C[0][0] === 'Trenčín' && t === 82 && C.length === 21 && s > 395 && s < 415,
+      obraz: { typ: 'scena', scena: ['n2-chm-0', 'n2-chm'], posun: 20, nadpis: 'Kde na Slovensku rastie chmeľ?', velkostNadpisu: 88, vy: 1385, veta: 'Chmeľnice má len asi 20 obcí a miest.', zaver: `Najviac Trenčín, asi ${t} hektárov.`, zdroj: `Zdroj: ŠÚ SR, ${D.chmel.rok}` },
+      text: `Chmeľ dáva pivu horkosť. Kde u nás rastie?\n\nChmeľnice má v katastri len asi 20 slovenských obcí a miest, väčšina leží v okolí Trenčína. Spolu je to asi 400 hektárov.\n\nNajviac ich majú:\n${C.slice(0, 5).map(([n, h], i) => `${i + 1}. ${n}: asi ${Math.round(h)} ha`).join('\n')}\n\nVidel si už chmeľnicu zblízka?\n\nZdroj: Štatistický úrad SR, využitie pôdy ${D.chmel.rok}, vlastný prepočet na hektáre`,
+      tagy: '#slovensko #mestovcislach #chmel #trencin #priroda',
+    };
+  },
+  'mesto/obec-v-sadoch': (D) => {
+    const [a, b, c] = D.sady, h = Math.round((a.ha * a.sad) / 100);
+    return {
+      kontrola: a.n === 'Libichava' && Math.round(a.sad) === 34 && a.obyv === 139 && h === 90,
+      obraz: { typ: 'scena', scena: ['n2-sad-0', 'n2-sad'], posun: 40, nadpis: 'Ktorá obec má najväčší podiel sadov?', velkostNadpisu: 88, body: [['Libichava <b style="font-size:58px">34 %</b>', 540, 632, '#ffd84d']], vy: 1385, veta: 'Zo 100 dielov jej územia je 34 sad.', zaver: `Na obyvateľa je to ${cis(h / a.obyv, 1)} hektára.`, zdroj: `Zdroj: ŠÚ SR, ${D.chmel.rok}` },
+      text: `Ktorá slovenská obec má najväčší podiel sadov?\n\n1. Libichava pri Bánovciach nad Bebravou: ${cis(a.sad, 1)} %\n2. ${b.n}: ${cis(b.sad, 1)} %\n3. ${c.n}: ${cis(c.sad, 1)} %\n\nLibichava má len ${a.obyv} obyvateľov a asi ${h} hektárov sadov. Políčka na obrázku zodpovedajú skutočnému využitiu jej územia, jedno políčko je jedno percento.\n\nKde rastú najlepšie jablká podľa teba?\n\nZdroj: Štatistický úrad SR, využitie pôdy ${D.chmel.rok}, vlastný výpočet`,
+      tagy: '#slovensko #mestovcislach #libichava #sad #obec',
+    };
+  },
+  'mesto/hasicske-zbrojnice': (D) => {
+    const n = D.hasici.obci;
+    return {
+      kontrola: n > 1700 && n < 1800 && Math.round((10 * n) / D.obci) === 6,
+      obraz: { typ: 'kviz3d', scena: ['n2-has-0', 'n2-has'], posun: -105, nadpis: 'Koľko našich obcí má hasičskú zbrojnicu?', velkostNadpisu: 82, moznosti: ['Asi 300', 'Asi 900', 'Vyše 1 700'], spravna: 2, vysvetlenie: 'Je to asi šesť obcí z desiatich.', zdroj: 'Zdroj: © prispievatelia OpenStreetMap' },
+      text: `Koľko slovenských obcí má hasičskú zbrojnicu alebo stanicu?\n\nNajmenej ${cis(n)}, teda asi šesť z desiatich. Toľko ich je zakreslených v mape OpenStreetMap, skutočný počet môže byť vyšší.\n\nVo väčšine z nich pôsobia dobrovoľní hasiči.\n\nMáte zbrojnicu aj u vás?\n\nZdroj: © prispievatelia OpenStreetMap, stav k 29. 12. 2026, vlastný výpočet`,
+      tagy: '#slovensko #mestovcislach #kviz #hasici #obec',
+    };
+  },
 };
