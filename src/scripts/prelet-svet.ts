@@ -11,7 +11,7 @@ import { Krajina, KVALITA, type Miesto, type Zdroje } from './krajina';
 class Vrstva extends RenderPass { maska = 1; render(...a: Parameters<RenderPass['render']>) { const m = this.camera.layers.mask; this.camera.layers.mask = this.maska; super.render(...a); this.camera.layers.mask = m; } }
 const UTLM = {
   uniforms: { tDiffuse: { value: null }, r: { value: new T.Vector2() }, q: { value: 0 } }, vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader: 'varying vec2 vUv;uniform sampler2D tDiffuse;uniform vec2 r;uniform float q;void main(){vec4 c=vec4(0.);for(int i=0;i<21;i++){float g=float(i)*2.39996,d=sqrt(float(i)/21.)*q*6.5;c+=min(texture2D(tDiffuse,vUv+vec2(cos(g),sin(g))*d*r),vec4(8.));}c/=21.;float l=dot(c.rgb,vec3(.3,.59,.11));c.rgb=mix(c.rgb,mix(vec3(l),c.rgb,.78)*vec3(.47,.53,.64),q);gl_FragColor=vec4(c.rgb,1.);}',
+  fragmentShader: 'varying vec2 vUv;uniform sampler2D tDiffuse;uniform vec2 r;uniform float q;vec4 cisto(vec2 u){vec4 s=texture2D(tDiffuse,u);return s.r>=0.&&s.g>=0.&&s.b>=0.&&s.r+s.g+s.b<1e4?min(s,vec4(8.)):vec4(.25,.28,.3,1.);}void main(){if(q<.001){gl_FragColor=cisto(vUv);return;}vec4 c=vec4(0.);for(int i=0;i<21;i++){float g=float(i)*2.39996,d=sqrt(float(i)/21.)*q*6.5;c+=cisto(vUv+vec2(cos(g),sin(g))*d*r);}c/=21.;float l=dot(c.rgb,vec3(.3,.59,.11));c.rgb=mix(c.rgb,mix(vec3(l),c.rgb,.78)*vec3(.47,.53,.64),q);gl_FragColor=vec4(c.rgb,1.);}',
 };
 export type Kamera = { x: number; z: number; y?: number; vzd: number; vyska: number; uhol: number };
 const MINI = {
@@ -41,10 +41,10 @@ export class Svet {
   rozmer(w: number, h: number) { this.W = w; this.H = h; this.R.setPixelRatio(1); this.R.setSize(w, h, false); this.comp.setPixelRatio(1); this.comp.setSize(w, h); this.mini.uniforms.r.value.set(1 / w, 1 / h); this.mini.uniforms.r.value.multiplyScalar(h / 900); this.utlm.uniforms.r.value.copy(this.mini.uniforms.r.value); this.cam.aspect = w / h; this.cam.fov = w >= h ? 38 : 52; this.cam.updateProjectionMatrix(); }
   /** posun = kam v obraze umiestniť cieľ (podiel šírky a výšky), aby ho nezakryl text */
   snimka(t: number, den: number, k: Kamera, posun: [number, number] = [0, 0], zdvih?: { n: string; q: number; mier: number; vys: number }) {
-    const q = zdvih?.q ?? 0; for (const [n, D] of this.K.detail) this.K.zdvihni(D, zdvih?.n === n ? q : 0, zdvih?.mier ?? 1, zdvih?.vys ?? 0);
-    this.mesto.maska = q > 0.001 ? 1 : 3; this.pamiatka.enabled = this.utlm.enabled = q > 0.001; this.utlm.uniforms.q.value = q; if (this.foto) this.K.slnko.shadow.intensity = 0.5 + 0.32 * q;
+    const q = zdvih?.q ?? 0, D = zdvih && this.K.detail.get(zdvih.n); this.K.aktivuj(D ?? null); if (D) this.K.zdvihni(D, q, zdvih.mier, zdvih.vys);
+    this.mesto.maska = q > 0.001 ? 1 : 3; this.pamiatka.enabled = q > 0.001; this.utlm.enabled = this.foto; this.utlm.uniforms.q.value = q; if (this.foto) this.K.slnko.shadow.intensity = 0.5 + 0.32 * q;
     const y0 = this.K.h(k.x, k.z), y = k.y ?? y0 + 10; this.ciel.set(k.x, y, k.z); const v = k.vzd * Math.cos(k.vyska), px = k.x + Math.sin(k.uhol) * v, pz = k.z + Math.cos(k.uhol) * v;
-    this.cam.position.set(px, Math.max(y + k.vzd * Math.sin(k.vyska), this.K.h(px, pz) + 35), pz); this.cam.near = Math.max(3, k.vzd * 0.03); this.cam.setViewOffset(this.W, this.H, -posun[0] * this.W, -posun[1] * this.H, this.W, this.H); this.cam.lookAt(this.ciel); this.cam.updateMatrixWorld();
+    this.cam.position.set(px, Math.max(y + k.vzd * Math.sin(k.vyska), this.K.h(px, pz) + 35), pz); this.cam.near = Math.max(3, k.vzd * 0.03); this.cam.setViewOffset(this.W, this.H, -posun[0] * this.W, -posun[1] * this.H, this.W, this.H); this.cam.lookAt(this.ciel); this.cam.updateMatrixWorld(); if (D) { D.U.oko.value.copy(this.cam.position); D.U.na.value.copy(this.ciel); D.U.sirka.value = D.R * 0.3 * D.U.mier.value * q; }
     this.K.krok(t, den, this.ciel, k.vzd, this.cam.position); this.R.toneMappingExposure = this.K.exp * (this.foto ? 1.1 : 1); this.bloom.strength = 0.16 + 0.5 * this.K.noc; this.bloom.threshold = 0.95 - 0.35 * this.K.noc; this.mini.uniforms.noc.value = this.K.noc; this.mini.uniforms.sila.value = this.foto ? 0.12 : orez(1.25 - k.vzd / 2600, 0.25, 1); this.comp.render();
   }
   /** poloha bodu v obraze (body plátna); null za kamerou */

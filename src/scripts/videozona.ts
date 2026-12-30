@@ -2,6 +2,7 @@
 import { Kino, type Format, type Snimka } from './kino';
 import { oziv } from './pozri-obec';
 import { FILMY } from '../lib/filmy-zoznam';
+import { mestoZ, zdrojeMesta } from './prelet-mesta';
 
 type Riadok = [string, number, string, string, number]; // názov, typ (0 obec, 1 mesto, 2 mestská časť), adresa, okres alebo mesto, počet pamiatok
 const $ = <T extends Element = HTMLElement>(s: string, k: ParentNode = document): T => k.querySelector<T>(s)!;
@@ -49,12 +50,12 @@ function ukazZastavky(z: { t: number; n: string }[]) { const b = $('#vz-zast'); 
 const slabsi = matchMedia('(pointer: coarse)').matches || (navigator.hardwareConcurrency || 8) <= 4 || ((navigator as any).deviceMemory ?? 8) <= 4;
 const udaje = new Map<string, Promise<any>>();
 const udajePreletu = (u: string) => { let p = udaje.get(u); if (!p) { p = fetch(u).then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status))))).then((t) => { const el = new DOMParser().parseFromString(t, 'text/html').querySelector<HTMLElement>('[data-prelet]'); if (!el) throw new Error('prelet'); return JSON.parse(el.dataset.prelet!); }); p.catch(() => udaje.delete(u)); udaje.set(u, p); } return p; };
-const preletFilm = (u: string, n: string): Polozka => ({ kluc: `prelet:${u}`, nazov: `${n}, 3D prelet`, popis: 'Model postavený z mapy, od rána do noci. Ťahaním po obraze sa pootočíte.', subor: `prelet-${subor(n)}`, odkaz: { m: u, prelet: '1' }, cisla: u, prelet: { u, n },
-  nacitaj: async (P, postup) => { const [F, d] = await Promise.all([import('./prelet-film'), udajePreletu(u)]); return F.filmPreletu(P, { ...d, url: u, hlas: await F.nacitajHlas(u) }, await F.verejneZdroje(), slabsi ? 'nizka' : 'plna', postup); } });
-function prelet(u: string, n: string, o: { hraj?: boolean; zvuk?: boolean } = { zvuk: true }) { if (!/^\/[a-z0-9/-]*$/i.test(u)) return Promise.resolve(); samych = 0; naKino(); return pusti(preletFilm(u, n), o); }
+const preletFilm = (u: string, n: string): Polozka => ({ kluc: `prelet:${u}`, nazov: `${n}, 3D prelet`, popis: 'Letecké snímky mesta a 3D modely pamiatok s komentárom. Ťahaním po obraze sa pootočíte.', subor: `prelet-${subor(n)}`, odkaz: { m: u, prelet: '1' }, cisla: u, prelet: { u, n },
+  nacitaj: async (P, postup) => { const m = mestoZ(u)!, [F, d, hlas, z, s] = await Promise.all([import('./prelet-film'), udajePreletu(u), import('./prelet-film').then((x) => x.nacitajHlas(u)), import('./prelet-film').then((x) => x.verejneZdroje()), zdrojeMesta(m, slabsi, (q) => postup(q * 0.4))]); return F.filmPreletu(P, { ...d, url: u, hlas }, { ...z, ...s }, slabsi ? 'nizka' : 'plna', (q) => postup(0.4 + q * 0.6)); } });
+function prelet(u: string, n: string, o: { hraj?: boolean; zvuk?: boolean } = { zvuk: true }) { if (!/^\/[a-z0-9/-]*$/i.test(u)) return Promise.resolve(); samych = 0; if (!mestoZ(u)) return ukazMiesto(u, n, true); naKino(); return pusti(preletFilm(u, n), o); }
 
 function dalsi() {
-  if (teraz.prelet) { const k = $$<HTMLAnchorElement>('#vz-tipy a[data-prelet]'), a = k[(k.findIndex((x) => x.dataset.prelet === teraz.prelet!.u) + 1) % k.length]; if (a) return preletFilm(a.dataset.prelet!, a.dataset.n!); }
+  if (teraz.prelet) { const k = $$<HTMLAnchorElement>('#vz-tipy a[data-prelet]'), a = k[(k.findIndex((x) => x.dataset.prelet === teraz.prelet!.u) + 1) % k.length]; if (a && mestoZ(a.dataset.prelet!)) return preletFilm(a.dataset.prelet!, a.dataset.n!); }
   const i = FILMY.findIndex((f) => f.id === teraz.kluc); return film(FILMY[(i + 1) % FILMY.length].id); }
 function skryKoniec() { clearInterval(odpocet); koniec.hidden = true; }
 function ponukniDalsi() {

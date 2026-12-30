@@ -5,19 +5,27 @@ import type { Premietanie } from './filmy';
 import { Svet, type Kamera } from './prelet-svet';
 import type { Miesto, Zdroje } from './krajina';
 import type { Model3D } from './pamiatka-3d';
-/** detail pamiatky: koľkokrát sa zväčší, o koľko metrov sa zdvihne, a dráha obletu [podiel času, vzdialenosť, sklon] */
-const MIER = 2.4, ZDVIH = 70, STRED: [number, number] = [4, -18], OBLET = [[0, 310, 0.5], [0.13, 235, 0.42], [0.3, 158, 0.3], [0.45, 130, 0.22], [0.6, 150, 0.36], [0.76, 138, 0.2], [0.9, 225, 0.36], [1, 310, 0.5]];
+/** detail pamiatky: o koľko metrov sa zdvihne a dráha obletu [podiel času, vzdialenosť, sklon] pre výrez s polomerom 160 m; menšie výrezy sa zväčšia viac, aby zaplnili rovnaký kus obrazu */
+const ZDVIH = 70, mierka = (D: Model3D) => 384 / D.R, OBLET = [[0, 310, 0.5], [0.13, 235, 0.42], [0.3, 158, 0.3], [0.45, 130, 0.22], [0.6, 150, 0.36], [0.76, 138, 0.2], [0.9, 225, 0.36], [1, 310, 0.5]];
 
 export type PamiatkaF = { n: string; p: [number, number]; t: string; f?: { u: string; a: string; l: string } };
 export type UdajePreletu = { nazov: string; stred: [number, number]; km2?: number | null; titulky: [string, string][]; pamiatky?: PamiatkaF[]; url: string; hlas?: Hlas };
 /** nahovorené zastávky: [od, do, titulok] v zvukovom súbore (socialne/hlas_prelety.py) */
 export type Hlas = { s: string; z: Record<string, [number, number, string, [number, string][]?]> };
 export const nacitajHlas = async (u: string): Promise<Hlas | undefined> => { try { const r = await fetch('/data/prelety-hlasy.json'); return r.ok ? (await r.json())[u] : undefined; } catch { return undefined; } };
-type Zastavka = { zac: number; let: number; stoj: number; k: Kamera; nadpis: string; text: string; foto?: HTMLImageElement; kredit?: string; pam?: string; uvod?: boolean; koniec?: boolean; hl?: string; det?: Model3D; vety?: [number, string][] };
+type Zastavka = { zac: number; let: number; stoj: number; k: Kamera; nadpis: string; text: string; foto?: HTMLImageElement; kredit?: string; pam?: string; uvod?: boolean; koniec?: boolean; hl?: string; det?: Model3D; sk?: number[]; ot?: (x: number) => number; vety?: [number, string][] };
 
 const orez = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x)), plyn = (x: number) => { const q = orez(x); return q * q * q * (q * (q * 6 - 15) + 10); };
 const druh = (n: string): Miesto['druh'] => (/kostol|katedrál|bazilik|chrám|\bdóm\b|kaplnk|kaplick/i.test(n) ? 'kostol' : /\bhrad\b|zámok|zámoč|kaštieľ/i.test(n) ? 'hrad' : '');
 const cisty = (n: string) => { const s = n.replace(/\s*\([^()]*\)$/, ''); return s[0].toUpperCase() + s.slice(1); };
+/** vyhladí sklony kamery dookola, aby sa počas obletu menili pomaly */
+const hladke = (s: number[]) => { const n = s.length; return s.map((_, i) => [1, 2, 3, 2, 1].reduce((a, w, j) => a + w * s[(i + j - 2 + n) % n], 0) / 9); };
+/** otočka, ktorá sa pri čelnej strane pamiatky spomalí; a = o koľko je čelo pootočené od začiatku */
+const otacanie = (a: number) => {
+  const s = orez((((a / 6.283185) % 1) + 1) % 1, 0.12, 0.88), x1 = 0.06 + 0.42 * (s - 0.06), x2 = 0.94 - 0.42 * (0.94 - s), N = 240, p = (x: number) => (x < x1 ? ((s - 0.06) * x) / x1 : x < x2 ? s - 0.06 + (0.12 * (x - x1)) / (x2 - x1) : s + 0.06 + ((0.94 - s) * (x - x2)) / (1 - x2));
+  const v = Array.from({ length: N + 1 }, (_, i) => { const x = i / N, w = Math.min(0.16, x, 1 - x); let r = 0; for (let j = -12; j <= 12; j++) r += p(orez(x + (w * j) / 12)); return r / 25; });
+  return (x: number) => { const e = orez(x), f = (e - (Math.sin(2 * Math.PI * e) / (2 * Math.PI)) * 0.8) * N, i = Math.min(N - 1, Math.floor(f)); return v[i] + (v[i + 1] - v[i]) * (f - i); };
+};
 const kratko = (t: string) => { const v = t.replace(/\s+/g, ' ').trim().match(/[^.!?]+(?:\.(?=\s*[a-z0-9])[^.!?]*)*[.!?]/g) ?? [t]; let o = v[0].trim(); if (o.length > 215) o = o.slice(0, 210).replace(/[\s,;–-]+\S*$/, '') + '…'; return o; };
 const ZDROJ = 'Mapa: OpenFreeMap © OpenMapTiles, údaje © prispievatelia OpenStreetMap. Terén: Terrain Tiles. Strechy, farby a stromy sú dokreslené.';
 const ZDROJ_FOTO = 'Letecké snímky: © GKÚ Bratislava, NLC (Freemap Slovakia). Budovy: © prispievatelia OpenStreetMap, OpenFreeMap. Terén: Terrain Tiles. Steny, okná, skaly a stromy sú dokreslené.';
@@ -39,14 +47,15 @@ export async function filmPreletu(P: Platno, d: UdajePreletu, zdroje: Zdroje, kv
   const siroko = orez(Math.sqrt(d.km2 && d.km2 > 0 ? d.km2 : 12) * 330, 1250, 2700), Z: Zastavka[] = []; let t = 0;
   // zastávka počká, kým komentátor dohovorí; začne hovoriť, keď sa kamera k miestu blíži
   const nabeh = (z: { let: number }) => (z.let ? z.let * 0.68 : 0.9), rec: { t: number; od: number; do: number }[] = [];
-  const pridaj = (z: Omit<Zastavka, 'zac'>) => { const h = z.hl ? d.hlas?.z[z.hl] : undefined; if (h) { const L = h[1] - h[0]; z.stoj = Math.max(z.stoj, nabeh(z) + L + (z.koniec ? 2.2 : 0.9) - z.let); rec.push({ t: t + nabeh(z), od: h[0], do: h[1] }); if (!z.uvod && !z.koniec && z.hl !== 'cisla') z.text = h[2]; if (z.det) z.vety = (h[3] ?? []).map(([o, v]) => [nabeh(z) - z.let + o - h[0], v]); } Z.push({ zac: t, ...z }); t += z.let + z.stoj; };
+  const cielD = (D: Model3D, q: number) => { const [x, y, z] = D.ciel; return D.bodPri([x, z], y, q, mierka(D), ZDVIH); };
+  const pridaj = (z: Omit<Zastavka, 'zac'>) => { const h = z.hl ? d.hlas?.z[z.hl] : undefined; if (h) { const L = h[1] - h[0]; z.stoj = Math.max(z.stoj, nabeh(z) + L + (z.koniec ? 2.2 : 0.9) - z.let); rec.push({ t: t + nabeh(z), od: h[0], do: h[1] }); if (!z.uvod && !z.koniec && z.hl !== 'cisla') z.text = h[2]; if (z.det) z.vety = (h[3] ?? []).map(([o, v]) => [nabeh(z) - z.let + o - h[0], v]); } if (z.det?.d.celo !== undefined) z.ot = otacanie(z.det.d.celo - (0.5 + (t + z.let) * 0.062)); Z.push({ zac: t, ...z }); t += z.let + z.stoj; };
   const tit = d.titulky.slice(1, -1);
   pridaj({ let: 0, stoj: 7.5, k: { x: 0, z: 0, vzd: siroko, vyska: 0.42, uhol: 0 }, nadpis: d.nazov, text: d.titulky[0]?.[1] ?? '', uvod: true, hl: 'uvod' });
   if (pam.length) {
     if (tit[0]) pridaj({ let: 4, stoj: 3.5, k: { x: 0, z: 0, vzd: siroko * 0.52, vyska: 0.5, uhol: 0 }, nadpis: tit[0][0], text: tit[0][1], hl: 'cisla' });
     // poradie zastávok podľa vzdialenosti, aby kamera nelietala tam a späť
     const zv = pam.map((_, i) => i), por: number[] = []; let x = 0, z = 0; while (zv.length) { zv.sort((a, b) => { const A = S.K.xz(miesta[a].p), B = S.K.xz(miesta[b].p); return Math.hypot(A[0] - x, A[1] - z) - Math.hypot(B[0] - x, B[1] - z); }); const i = zv.shift()!; [x, z] = S.K.xz(miesta[i].p); por.push(i); }
-    let px = 0, pz = 0; const detail = (n: string) => { const D = S.K.detail.get(n); if (!D) return {}; const [x, y, z] = D.bodPri(STRED, 14, 0, MIER, ZDVIH); return { det: D, stoj: 30, k: { x, y, z, vzd: OBLET[0][1], vyska: OBLET[0][2], uhol: 0 } }; };
+    let px = 0, pz = 0; const detail = (n: string) => { const D = S.K.detail.get(n); if (!D) return {}; const [x, y, z] = cielD(D, 0); return { det: D, sk: hladke(D.sklony(135 * D.me * (D.d.kam ?? 1))), stoj: D.d.cas ?? 15, k: { x, y, z, vzd: OBLET[0][1] * D.me * (D.d.kam ?? 1), vyska: OBLET[0][2], uhol: 0 } }; };
     for (const i of por) { const p = pam[i], [x, z] = S.K.xz(miesta[i].p), h = S.K.h(x, z), v = S.K.vrchy.get(p.n), vys = v ? v - h : 14, dr = miesta[i].druh; pridaj({ let: orez(2.6 + Math.hypot(x - px, z - pz) / 900, 3.2, 6), stoj: 7, k: { x, z, y: h + vys * 0.45, vzd: (dr === 'hrad' ? 330 : /\bmost\b/i.test(p.n) ? 420 : 215) + vys * 2.2, vyska: 0.46, uhol: 0 }, nadpis: cisty(p.n), text: kratko(p.t), ...detail(p.n), foto: fotky[i], kredit: p.f ? `Foto: ${p.f.a || 'Wikimedia Commons'}${p.f.l ? `, ${p.f.l}` : ''}` : '', pam: p.n, hl: p.n }); px = x; pz = z; }
   } else tit.slice(0, 4).forEach(([a, b], i) => { const u = 0.9 + i * 2.1, r = siroko * 0.13; pridaj({ let: 4.2, stoj: 4.4, k: { x: Math.sin(u) * r, z: Math.cos(u) * r, vzd: siroko * [0.46, 0.3, 0.38, 0.27][i], vyska: [0.5, 0.42, 0.6, 0.4][i], uhol: 0 }, nadpis: a, text: b }); });
   pridaj({ let: 5.5, stoj: 7, k: { x: 0, z: 0, vzd: siroko * 0.82, vyska: 0.4, uhol: 0 }, nadpis: d.nazov, text: `mestovcislach.sk${d.url}`, koniec: true, hl: 'koniec' });
@@ -58,16 +67,17 @@ export async function filmPreletu(P: Platno, d: UdajePreletu, zdroje: Zdroje, kv
   const oblet = (z: Zastavka, u: number, uhol: number): Kamera => {
     const q = zvacs(z, u), x = orez(u / z.stoj), i = Math.max(0, OBLET.findIndex((b) => b[0] >= x) - 1), P0 = OBLET[Math.max(0, i - 1)], A = OBLET[i], B = OBLET[i + 1], P1 = OBLET[Math.min(OBLET.length - 1, i + 2)], L = B[0] - A[0], w = (x - A[0]) / L, w2 = w * w, w3 = w2 * w;
     const kr = (n: number) => { const ma = i ? ((B[n] - P0[n]) / (B[0] - P0[0])) * L : 0, mb = i + 2 < OBLET.length ? ((P1[n] - A[n]) / (P1[0] - A[0])) * L : 0; return (2 * w3 - 3 * w2 + 1) * A[n] + (w3 - 2 * w2 + w) * ma + (3 * w2 - 2 * w3) * B[n] + (w3 - w2) * mb; };
-    const [a, b, c] = z.det!.bodPri(STRED, 14, q, MIER, ZDVIH); return { x: a, y: b, z: c, vzd: kr(1) * (1 + (MIER - 1) * q), vyska: kr(2), uhol: uhol + 2 * Math.PI * (x - (Math.sin(2 * Math.PI * x) / (2 * Math.PI)) * 0.55) };
+    const D = z.det!, [a, b, c] = cielD(D, q); const ug = uhol + 2 * Math.PI * (z.ot ? z.ot(x) : x - (Math.sin(2 * Math.PI * x) / (2 * Math.PI)) * 0.55), sk = z.sk!, n = sk.length, f = (((ug / (2 * Math.PI)) % 1) + 1) % 1 * n, f0 = Math.floor(f), f1 = f - f0, mn = sk[f0 % n] + (sk[(f0 + 1) % n] - sk[f0 % n]) * f1 * f1 * (3 - 2 * f1);
+    return { x: a, y: b, z: c, vzd: kr(1) * D.me * (D.d.kam ?? 1) * (1 + (mierka(D) - 1) * q), vyska: Math.log(Math.exp(kr(2) * 9) + Math.exp(mn * 9)) / 9, uhol: ug };
   };
   // pootočenie ťahaním: pripočíta sa k dráhe kamery a pri hraní sa pomaly vráti
   const ruka = { a: 0, b: 0, t: -1 };
   const kamera = (t: number): Kamera => { const k = draha(t); return { ...k, uhol: k.uhol + ruka.a, vyska: orez(k.vyska + ruka.b, 0.16, 1.25) }; };
   const draha = (t: number): Kamera => {
-    let i = Z.length - 1; while (i && t < Z[i].zac) i--; const z = Z[i], u = t - z.zac - z.let, uhol = 0.5 + t * 0.062, sir = P.vysoke ? 1.35 : 1;
+    let i = Z.length - 1; while (i && t < Z[i].zac) i--; const z = Z[i], u = t - z.zac - z.let, uhol = 0.5 + t * 0.062, sir = P.vysoke ? (P.H > P.W * 1.7 ? 1.5 : 1.35) : 1;
     if (z.det && u >= 0) { const k = oblet(z, u, uhol); return { ...k, vzd: k.vzd * sir }; }
     if (u >= 0 || !i) { const k = na(z, u); if (z.uvod) { const q = 1 - plyn(t / 6.5); k.vzd *= 1 + q * 0.75; k.vyska += q * 0.24; } return { ...k, vzd: k.vzd * sir, uhol }; }
-    const a = na(Z[i - 1], 1e9), b = na(z, 0), q = plyn((t - z.zac) / z.let), m = (x: number, y: number) => x + (y - x) * q, dl = Math.hypot(a.x - b.x, a.z - b.z), ya = a.y ?? S.K.h(a.x, a.z) + 10, yb = b.y ?? S.K.h(b.x, b.z) + 10;
+    const p = Z[i - 1], a = p.det ? oblet(p, p.stoj, uhol) : na(p, 1e9), b = z.det ? oblet(z, 0, uhol) : na(z, 0), q = plyn((t - z.zac) / z.let), m = (x: number, y: number) => x + (y - x) * q, dl = Math.hypot(a.x - b.x, a.z - b.z), ya = a.y ?? S.K.h(a.x, a.z) + 10, yb = b.y ?? S.K.h(b.x, b.z) + 10;
     return { x: m(a.x, b.x), z: m(a.z, b.z), y: m(ya, yb), vzd: (Math.exp(m(Math.log(a.vzd), Math.log(b.vzd))) + Math.sin(Math.PI * q) * Math.min(900, dl * 0.32)) * sir, vyska: m(a.vyska, b.vyska) + Math.sin(Math.PI * q) * 0.07, uhol };
   };
 
@@ -100,18 +110,20 @@ export async function filmPreletu(P: Platno, d: UdajePreletu, zdroje: Zdroje, kv
   /** pomenuje časť pamiatky, o ktorej sa práve hovorí */
   function popisy(z: Zastavka, u: number) {
     const v = z.vety ?? [], i = v.findLastIndex((x) => u >= x[0]); if (i < 0) return; const od = v[i][0], po = v[i + 1]?.[0] ?? z.stoj - 3, a = orez((u - od) / 0.45) * orez((po - u) / 0.35); if (a <= 0) return;
-    for (const p of z.det!.d.popisy) { if (!v[i][1].includes(p.n)) continue; const A = S.naPlatno(...z.det!.bodS(p.p, p.y)), B = S.naPlatno(...z.det!.bodS(p.p, p.y + 9)); if (A && B) stitok(p.n, A, B, a); }
+    for (const p of z.det!.d.popisy) { if (!v[i][1].includes(p.n)) continue; const A = S.naPlatno(...z.det!.bodS(p.p, p.y)), B = S.naPlatno(...z.det!.bodS(p.p, p.y + 9 * z.det!.me)); if (A && B) stitok(p.n, A, B, a); }
   }
   const zdrojT = (zdroje.foto ? ZDROJ_FOTO : ZDROJ) + (d.hlas ? ' Hlas: umelá inteligencia.' : '');
   const HOD = ['Ráno', 'Poludnie', 'Podvečer', 'Súmrak', 'Noc'];
   // kam v obraze patrí cieľ; medzi zastávkami sa mení plynulo, inak by obraz poskočil
-  const miestoV = (z: Zastavka): [number, number] => (P.vysoke ? [0, z.pam ? -0.07 : 0] : z.det ? [0, 0.02] : z.pam ? [0.09, -0.05] : [0, 0]);
+  const miestoV = (z: Zastavka): [number, number] => (P.vysoke ? [0, z.pam ? -0.07 : 0] : z.det ? [0.07, -0.04] : z.pam ? [0.09, -0.05] : [0, 0]);
   const posun = (i: number, u: number): [number, number] => { const z = Z[i], b = miestoV(z); if (u >= 0 || !i) return b; const a = miestoV(Z[i - 1]), q = plyn((u + z.let) / z.let); return [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q]; };
   const snimka = (t: number) => {
     const dt = t - ruka.t; ruka.t = t; if (dt > 0 && dt < 0.5) { const q = Math.exp(-dt * 0.35); ruka.a *= q; ruka.b *= q; }
     const kv = Math.min(1, P.kvalita), w = Math.round(P.W * kv), h = Math.round(P.H * kv); if (S.W !== w || S.H !== h) S.rozmer(w, h);
     let i = Z.length - 1; while (i && t < Z[i].zac) i--; const z = Z[i], u = t - z.zac - z.let, D = den(t), kon = z.stoj, a = orez((u + 0.9) / 0.7) * (z.koniec ? 1 : orez((kon - u) / 0.5)), karta_ = z.uvod || z.koniec ? 0 : a;
-    S.snimka(t, D, kamera(t), posun(i, u), z.det ? { n: z.pam!, q: u > 0 ? zvacs(z, u) : 0, mier: MIER, vys: ZDVIH } : undefined);
+    // podrobný model sa vymení za ďalší v polovici letu, keď je kamera ďaleko
+    const zd = i && u < -z.let / 2 ? Z[i - 1] : z, zM = zd.det ? zd : Z.find((x) => x.det && x.zac > t && !zd.pam);
+    S.snimka(t, D, kamera(t), posun(i, u), zM?.det ? { n: zM.pam!, q: zM === z && u > 0 ? zvacs(z, u) : 0, mier: mierka(zM.det), vys: ZDVIH } : undefined);
     g.globalAlpha = 1; g.drawImage(c, 0, 0, P.W, P.H); const U = P.U;
     if (z.det) { const v = z.vety ?? [], i = Math.max(0, v.findLastIndex((x) => u >= x[0])); popisy(z, u); if (karta_ > 0.01) karta({ ...z, foto: undefined, text: v[i]?.[1] ?? z.text }, karta_); } else { if (z.pam && a > 0.01) pin(z, a); if (karta_ > 0.01) karta(z, karta_); } if ((z.uvod || z.koniec) && a > 0.01) titul(z, z.uvod ? orez(t / 0.8 + 0.4) * orez((kon - u) / 0.6) : a, u);
     // značka webu, denná doba a zdroj
