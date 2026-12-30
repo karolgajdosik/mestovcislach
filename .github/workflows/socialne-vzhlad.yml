@@ -1,0 +1,47 @@
+name: Sociálne siete – vzhľad profilov
+
+# Raz za týždeň prečíta mriežku, prvé sekundy videí a popis sledovaných profilov aj našich účtov na porovnanie vzhľadu.
+# Obrázky sú cudzie, preto idú na vetvu siete-vzhlad len zašifrované (jeden commit, prepisuje sa). Nič nezverejňuje.
+on:
+  schedule:
+    - cron: "10 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: socialne-vzhlad
+  cancel-in-progress: false
+
+jobs:
+  vzhlad:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            scripts
+            socialne
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: (command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) && pip install -q "requests>=2.34.2"
+      - name: Prečítať vzhľad
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          FB_STRANKA_ID: ${{ secrets.FB_STRANKA_ID }}
+        run: |
+          mkdir "$RUNNER_TEMP/von"
+          python scripts/socialne_vzhlad.py "$RUNNER_TEMP/von"
+      - name: Uložiť na vetvu siete-vzhlad
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/von"
+          git init -q -b siete-vzhlad
+          git add .
+          git -c user.name="mestovcislach-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Vzhľad profilov"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" siete-vzhlad
