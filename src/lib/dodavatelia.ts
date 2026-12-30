@@ -7,6 +7,9 @@ import { MESTA } from '../mesta';
 export type Zmluva = { id: string; d: string; m: string; s: number; pr: string; url: string };
 export type Dodavatel = { ico: string; nazov: string; pocet: number; suma: number; posledna: string; mesta: Record<string, number>; zmluvy: Zmluva[] };
 
+/** Súbor /data/dodavatelia/<skupina>.json, v ktorom je firma; rovnaké pravidlo majú src/pages/dodavatelia.astro a functions/api/odber.ts. */
+export const skupinaIco = (ico: string) => ico.slice(-2);
+
 let cache: Map<string, Dodavatel> | null = null;
 export function dodavatelia(): Map<string, Dodavatel> {
   if (cache) return cache;

@@ -33,8 +33,8 @@ export const onRequestPost = async ({ request, env, waitUntil }: any) => {
   if (kanal === 'dodavatel') {
     const ico = String(d.ico ?? '');
     if (!/^\d{8}$/.test(ico)) return odpoved(400, 'Vyberte firmu zo zoznamu.');
-    const znamy = await env.ASSETS.fetch(new URL(`/data/dodavatelia/${ico}.json`, request.url));
-    if (!znamy.ok) return odpoved(400, 'Túto firmu nepoznáme.');
+    const firmy = await (await env.ASSETS.fetch(new URL(`/data/dodavatelia/${ico.slice(-2)}.json`, request.url))).json().catch(() => null);
+    if (!firmy?.[ico]) return odpoved(400, 'Túto firmu nepoznáme.');
     let doteraz: string[] = [];
     const k = await fetch(`https://api.brevo.com/v3/contacts/${encodeURIComponent(email)}`, { headers: { 'api-key': env.BREVO_API_KEY, accept: 'application/json' } });
     if (k.ok) {
