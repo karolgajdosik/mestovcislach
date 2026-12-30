@@ -23,9 +23,10 @@ const { slug, otazky = slug ? otazkyMesta(slug) : [] } = Astro.props as { slug?:
 <style>
   .ro { margin-top: 16px; }
   .ro-zoznam { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px 16px; }
-  .ro details { border-bottom: 1px solid var(--line); padding: 10px 0; }
-  .ro summary { cursor: pointer; font-weight: 600; list-style-position: outside; }
+  .ro details { border-bottom: 1px solid var(--line); padding: 10px 0 10px 1.1em; }
+  .ro summary { cursor: pointer; font-weight: 600; }
   .ro summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ro summary { margin-left: -1.1em; padding-left: 1.1em; list-style-position: inside; text-indent: -1.1em; }
   .ro details p { margin: 8px 0 0; }
   .ro .ro-zdroj { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
 </style>
