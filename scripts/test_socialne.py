@@ -370,6 +370,40 @@ class Reels(unittest.TestCase):
     def test_instagram(self):
         self.assertEqual(self.posli(s.reel_na_instagram, {}), ("k", ["2/media", "2/media_publish"], 1))
 
+    def titulka(self, chyba_pri_obale=False):
+        vol = []
+
+        def falosne(m, c, t, **d):
+            if c == "2/media":
+                vol.append(d)
+                if chyba_pri_obale and "cover_url" in d:
+                    raise s.Odmietnute("obal nie")
+            return {"id": "k", "uri": "https://rupload.facebook.com/a", "status_code": "FINISHED"}
+        with mock.patch.object(s, "volaj", falosne), mock.patch.object(s, "nahraj"), mock.patch.object(s.time, "sleep"):
+            self.assertEqual(s.reel_na_instagram({**U, "titulka": "https://x/obal.jpg"}, {**self.Q, "titulka": True}, Path("v.mp4")), "k")
+        return [("cover_url" in d, "thumb_offset" in d) for d in vol]
+
+    def test_titulka_na_instagram(self):
+        self.assertEqual(self.titulka(), [(True, False)])
+        self.assertEqual(self.titulka(True), [(True, False), (False, True)])
+
+    def test_titulka_na_facebook_nezhodi_zverejnene_video(self):
+        with mock.patch.object(s, "titulka_na_facebook") as t, mock.patch.object(self, "Q", {**self.Q, "titulka": True}):
+            self.assertEqual(self.posli(s.reel_na_facebook, {"publishing_phase": {"status": "complete"}})[0], "v1")
+        self.assertEqual(t.call_args.args[2:], ("v1", Path("obal.jpg")))
+        with mock.patch.object(s.requests, "post", side_effect=s.requests.ConnectionError):
+            s.titulka_na_facebook(U, self.Q, "v1", s.KOREN / "socialne" / "reels" / "najnizsie-mesto" / "obal.jpg")
+
+    def test_titulky(self):
+        zoznam = json.loads((s.KOREN / "socialne" / "titulky.json").read_text(encoding="utf-8"))
+        oznacene = {f"{w.id}/{p['id']}" for w in s.REELS for p in s.nacitaj(w) if p.get("titulka")}
+        self.assertEqual(oznacene - set(zoznam), set())
+        for w in s.REELS:
+            for p in s.nacitaj(w):
+                if p.get("titulka"):
+                    self.assertTrue((w.priecinok / p["id"] / "obal.jpg").exists(), p["id"])
+                    self.assertFalse(p.get("spoluautori"), p["id"])
+
     def test_nahratie_na_instagram_sa_opakuje(self):
         vol = lambda m, c, t, **d: volania.append(c) or {"id": "k", "uri": "x", "status_code": "FINISHED"}  # noqa: E731
         for chyb, vyjde in ((2, True), (3, False)):
