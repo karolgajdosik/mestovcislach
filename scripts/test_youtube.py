@@ -133,6 +133,22 @@ class Naraz(unittest.TestCase):
     def test_strop_kanala_zastavi_a_ulozi_hotove(self):
         self.assertEqual(self.spusti(self.kusy(), "vydane"), ["z2", "z1", "Sociálne siete: 2 videí na YouTube, nasadenie webu"])
 
+    def test_pomale_spracovanie_nezhodi_davku_ale_odmietnute_video_ano(self):
+        for chyba, cakane in ((y.Pomale("včas"), 0), (s.Chyba("Video nie je verejné"), None)):
+            with mock.patch.multiple(y, zverejni=lambda h, q, *a, **k: q.update(yt="v"), posli_commit=mock.Mock(), pockaj=mock.Mock(side_effect=chyba), dnes=lambda: "2026-12-30"), mock.patch("builtins.print"):
+                if cakane is None:
+                    self.assertRaises(s.Chyba, y.naraz, {}, self.kusy())
+                else:
+                    self.assertEqual(y.naraz({}, self.kusy()), cakane)
+
+    def test_kontrola_ukaze_stav_a_chybajuce_v_zozname(self):
+        odpovede = {"channels": {"items": [{"contentDetails": {"relatedPlaylists": {"uploads": "UU"}}}]}, "playlistItems": {"items": [{"contentDetails": {"videoId": "a"}}]},
+                    "videos": {"items": [{"id": q, "status": {"privacyStatus": "public", "uploadStatus": "uploaded"}, "processingDetails": {"processingStatus": "processing"}} for q in "ab"]}}
+        with mock.patch.object(y, "posli", lambda m, a, **k: mock.Mock(json=lambda: odpovede[a.rsplit("/", 1)[-1]])), mock.patch("builtins.print") as vypis:
+            y.stavy({}, [p("prve", yt="a"), p("druhe", yt="b"), p("nenahrate")])
+        riadky = [c.args[0] for c in vypis.call_args_list]
+        self.assertEqual([("CHÝBA" in q, "processing" in q) for q in riadky], [(False, True), (True, True)])
+
     def test_ina_chyba_beh_zastavi_nacerveno(self):
         self.assertEqual(self.spusti(self.kusy(), "z1", "403, forbidden"), ["z2", "Sociálne siete: 1 videí na YouTube, nasadenie webu", "chyba"])
 

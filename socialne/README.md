@@ -73,7 +73,7 @@ Video v inom pomere než 9 : 16 potrebuje pre Facebook aj `video-fb.mp4` (1080 �
 Videá Mesta v číslach vie na kanál „Mesto v číslach“ nahrať `scripts/youtube.py` (workflow `youtube.yml`): od 1. 1. 2027 dve krátke denne, hneď po videách na Facebooku a Instagrame (od 15:23 a od 19:23). Web sa nasadí len po prvom z nich, druhé ukáže pri najbližšom nasadení. Ručne `kontrola`, `video` s id, `dalsie` alebo `naraz` (všetky videá, ktoré už sú na webe, s jedným nasadením); čo vyjde v najbližších dňoch, vypíše `python scripts/youtube.py plan`.
 Keď na daný čas nie je žiadne video zo sietí, ide video zo zásoby `youtube/<téma>/` (len pre YouTube, podľa poľa `poradie`, inak rovnaké súbory). Má tam byť aspoň desať nezverejnených.
 Dlhší film na šírku (1920 × 1080, len YouTube) je vo `filmy/<id>/`: `video.mp4`, `obal.jpg` a `reel.json` s `film: true` a `datum`; vyjde v ten deň navyše. Vyrobí ho `node socialne/film-youtube.mjs <id>` z filmov Videozóny,
-kapitoly vypíše skript a patria do `text`. Každý nový film najprv ukáž majiteľovi, až potom `schvalene: true`.
+kapitoly vypíše skript a patria do `text` (`fb` a `ig` ostávajú `null`). Každý nový film najprv ukáž majiteľovi, až potom `schvalene: true`.
 Pole `yt_prednost: true` posunie video na YouTube pred ostatné ako kreslené, napríklad keď ho ukazuje pozvánka v príbehu.
 Pole `miesta` ({"Nitra": "/nitra"}) pridá mestá do značiek na YouTube a po zverejnení odkaz na video na ich stránky.
 Berie len schválené videá; `dalsie` vyberie najstaršie, ktoré už vyšlo na Facebooku aj Instagrame. Spoločné videá (`spoluautori`) nejdú, partner ich schválil len pre Instagram.

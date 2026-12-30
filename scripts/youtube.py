@@ -115,6 +115,29 @@ def zaciatok(h: dict, p: dict, velkost: int) -> str:
     return adresa
 
 
+def stavy(h: dict, vsetky: list[dict]) -> None:
+    """Vypíše, v akom stave sú naše videá na YouTube a či sú v zozname nahratých videí kanála."""
+    nase = {p["yt"]: p["id"] for p in vsetky if p.get("yt") and p["yt"] != s.PREBIEHA}
+    zoznam = posli("GET", f"{API}/channels", headers=h, params={"part": "contentDetails", "mine": "true"}).json()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    v_zozname, dalej = set(), {}
+    while dalej is not None:
+        d = posli("GET", f"{API}/playlistItems", headers=h, params={"part": "contentDetails", "playlistId": zoznam, "maxResults": 50, **dalej}).json()
+        v_zozname |= {v["contentDetails"]["videoId"] for v in d.get("items", [])}
+        dalej = {"pageToken": d["nextPageToken"]} if d.get("nextPageToken") else None
+    ids, videa = list(nase), {}
+    for i in range(0, len(ids), 50):
+        videa |= {v["id"]: v for v in posli("GET", f"{API}/videos", headers=h, params={"part": "status,processingDetails,contentDetails", "id": ",".join(ids[i:i + 50])}).json().get("items", [])}
+    for i in ids:
+        v = videa.get(i, {})
+        st, c = v.get("status", {}), v.get("contentDetails", {})
+        print(f"{nase[i]}: {i} | {st.get('privacyStatus')} | nahratie {st.get('uploadStatus')} {st.get('rejectionReason') or st.get('failureReason') or ''}| spracovanie {v.get('processingDetails', {}).get('processingStatus')}"
+              f" | {c.get('duration')} {c.get('definition')} | obmedzenie {c.get('regionRestriction') or c.get('contentRating') or 'žiadne'} | {'v zozname' if i in v_zozname else 'CHÝBA v zozname kanála'}")
+
+
+class Pomale(s.Chyba):
+    """YouTube video ešte spracúva; nahraté je, len sa zatiaľ nedá overiť."""
+
+
 def pockaj(h: dict, video: str, pokusy: int = 40) -> None:
     """Počká na spracovanie a overí, že je video naozaj verejné."""
     for _ in range(pokusy):
@@ -128,7 +151,7 @@ def pockaj(h: dict, video: str, pokusy: int = 40) -> None:
                     raise s.Chyba(f"Video nie je verejné ({stav.get('privacyStatus')})")
                 return
         time.sleep(15)
-    raise s.Chyba("YouTube nespracoval video včas")
+    raise Pomale("YouTube nespracoval video včas")
 
 
 def nacitaj() -> list[dict]:
@@ -279,8 +302,13 @@ def naraz(h: dict, vsetky: list[dict]) -> int:
             break
     if hotove:
         posli_commit(f"Sociálne siete: {len(hotove)} videí na YouTube, nasadenie webu")
-    for p in hotove:
-        pockaj(h, p["yt"])
+    pokusy = 40
+    for p in hotove:  # nahraté naraz sa spracúvajú pomalšie; po prvom zdržaní sa ďalšie už len raz pozrú
+        try:
+            pockaj(h, p["yt"], pokusy)
+        except Pomale:
+            pokusy = 1
+            print(f"::warning::{p['id']}: YouTube video ešte spracúva, treba pozrieť neskôr")
     print(f"Zverejnené: {len(hotove)} z {len(rad)}")
     if chyba and not strop(chyba):
         raise chyba
@@ -344,11 +372,10 @@ def main() -> int:
     try:
         vsetky = nacitaj()
         if rezim == "kontrola":
-            k = over_kanal(prihlas())
+            h = prihlas()
+            k = over_kanal(h)
             print(f"Kanál: {k['snippet']['title']} https://www.youtube.com/channel/{k['id']} {k['snippet'].get('customUrl')} | videí: {k['statistics'].get('videoCount')}")
-            for p in vsetky:
-                if p.get("yt"):
-                    print(f"{p['id']}: {p['yt']}")
+            stavy(h, vsetky)
             print("Údaje o dopozeraní:", f"dajú sa čítať, videí {len(dopozeranie(prihlas()))}")
             return 0
         if rezim == "naraz":
