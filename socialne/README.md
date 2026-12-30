@@ -39,6 +39,15 @@ Pozvánka na YouTube kanál (len Mesto, raz týždenne v nedeľu, len Instagram,
 `node socialne/youtube-pribeh.mjs <dátum> <stred> <vľavo> <vpravo>`. Vyberaj videá, ktoré už budú v ten deň na kanáli
 (`python scripts/youtube.py plan`), spoločné videá s partnermi nie. Do nedele s pozvánkou nedávaj iný príbeh.
 
+## Videozóna na webe (`/videozona/`)
+
+- **Krátke videá** z `reels/` a `youtube/` sa prehrávajú priamo na webe z menších kópií v `socialne/web/` (720 × 1280, do 5 MB). Po každej novej várke spusti
+  `python scripts/videa_na_web.py`, vyrobí len chýbajúce kópie a dĺžky (`dlzky.json`). Video bez kópie sa na webe neukáže. Do `public/` ich nedávaj.
+- Na webe sa video ukáže po vydaní na sieťach, alebo od dátumu v poli `web` v `reel.json` (len so súhlasom majiteľa). Kusy z `dohody.json` sa vo Videozóne samy neukážu.
+- **Filmy z dát** kreslí prehliadač: texty sú v `src/lib/filmy-zoznam.ts`, scény v `src/scripts/filmy.ts` (`PRIBEHY`), prehrávač v `src/scripts/kino.ts`.
+  Nový film: pridaj ho do oboch súborov, hlas vyrob `python3 socialne/hlas_filmy.py <id>` a náhľad `NODE_PATH=$(npm root -g) node scripts/nahlady_filmov.mjs` (pri spustenom `npx astro dev --port 4400`).
+- Cloudflare Pages dovolí 20 000 súborov, každé krátke video pridá dva (mp4 a obal), najviac 150 videí naraz.
+
 ## Videá (reels)
 
 Číslo musí byť správne v každom zábere, nikdy ho nedopočítavať od nuly: Facebook si náhľad vyberá sám a medzistav vyzerá ako hotové nesprávne číslo.

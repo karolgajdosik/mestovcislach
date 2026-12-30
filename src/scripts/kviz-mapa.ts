@@ -2,12 +2,10 @@
 // rozsvecujú za správne odpovede a rozsvietené mestá svietia aj na okolitý terén.
 // Terén a svetlá kreslí WebGL2, hranice, stĺpy a popisy plátno nad ním. Bez WebGL2 zostane plochá mapa s rovnakým ovládaním.
 import type { Bod } from './../lib/kviz-typy';
+import { geometriaTerenu, vyskaTerenu, KX, X, Z, type Relief } from './teren';
 
-const KX = Math.cos((48.7 * Math.PI) / 180), VYS = 0.000085; // výška terénu je zveličená
-const X = (lo: number) => (lo - 19.7) * KX, Z = (la: number) => 48.7 - la;
 const LO0 = 16.8, LO1 = 22.6, LA0 = 47.7, LA1 = 49.65; // výrez textúry so žiarou
 const TW = 1024, TH = Math.round((TW * (LA1 - LA0)) / ((LO1 - LO0) * KX));
-type Relief = { w: number; h: number; lo: number; la: number; dlo: number; dla: number; v: string; okraj: number[]; hranica: number[]; kraje: number[][]; okresy: number[][] };
 export type Obce = { n: number; lo: Float32Array; la: Float32Array; ob: Float32Array; mesta: Map<number, [string, string]> };
 export type Ram = { x: number; y: number; w: number; h: number };
 type Kamera = { x: number; z: number; d: number; sx: number; sy: number };
@@ -79,12 +77,7 @@ export class NocnaMapa {
   private constructor(el: HTMLElement, r: Relief, o: Obce) {
     this.el = el; this.r = r; this.o = o;
     this.svieti = new Uint8Array(o.n); this.stav = new Float32Array(o.n); this.druh = new Float32Array(o.n);
-    const v = new Uint16Array(Uint8Array.from(atob(r.v), (c) => c.charCodeAt(0)).buffer);
-    this.vyska = (lo, la) => {
-      const x = (lo - r.lo) / r.dlo, y = (r.la - la) / r.dla, i = Math.max(0, Math.min(r.w - 2, Math.floor(x))), j = Math.max(0, Math.min(r.h - 2, Math.floor(y)));
-      const q = [v[j * r.w + i], v[j * r.w + i + 1], v[(j + 1) * r.w + i], v[(j + 1) * r.w + i + 1]].filter((a) => a < 65535);
-      return q.length ? (q.reduce((a, b) => a + b, 0) / q.length) * VYS : 0.02;
-    };
+    this.vyska = vyskaTerenu(r);
     this.gc = document.createElement('canvas'); this.c = document.createElement('canvas');
     this.gc.className = 'nm-teren'; this.c.className = 'nm-popisy'; el.append(this.gc, this.c);
     this.g = this.c.getContext('2d')!;
@@ -94,7 +87,7 @@ export class NocnaMapa {
     const sg = this.svetlo.getContext('2d')!, gr = sg.createRadialGradient(32, 32, 0, 32, 32, 32);
     gr.addColorStop(0, 'rgba(255,190,96,1)'); gr.addColorStop(0.25, 'rgba(255,150,54,.45)'); gr.addColorStop(0.6, 'rgba(214,92,30,.12)'); gr.addColorStop(1, 'rgba(160,60,20,0)');
     sg.fillStyle = gr; sg.fillRect(0, 0, 64, 64);
-    try { this.gl = this.gc.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'low-power' }); if (this.gl) this.priprav(v); } catch { this.gl = null; }
+    try { this.gl = this.gc.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'low-power' }); if (this.gl) this.priprav(); } catch { this.gl = null; }
     if (!this.gl) { this.naklon = Math.PI / 2 - 0.001; this.gc.remove(); }
     this.gc.addEventListener('webglcontextlost', () => { this.gl = null; this.gc.remove(); this.naklon = Math.PI / 2 - 0.001; this.prekresli(); });
     new ResizeObserver(() => this.rozmer()).observe(el);
@@ -106,29 +99,13 @@ export class NocnaMapa {
   }
 
   // ---------- WebGL ----------
-  private priprav(v: Uint16Array) {
-    const gl = this.gl!, r = this.r, n = r.w * r.h, id = new Int32Array(n).fill(-1), P: number[] = [], H: number[] = [], kraj = new Map<number, [number, number]>();
-    for (let q = 0; q < r.okraj.length; q += 3) kraj.set(r.okraj[q], [r.okraj[q + 1], r.okraj[q + 2]]);
-    for (let i = 0; i < n; i++) { if (v[i] === 65535) continue; const k = kraj.get(i); id[i] = P.length / 3; P.push(X(k ? k[0] : r.lo + (i % r.w) * r.dlo), v[i] * VYS, Z(k ? k[1] : r.la - Math.floor(i / r.w) * r.dla)); H.push(v[i]); }
-    const I: number[] = [];
-    for (let j = 0; j < r.h - 1; j++) for (let i = 0; i < r.w - 1; i++) { const a = id[j * r.w + i], b = id[j * r.w + i + 1], d = id[(j + 1) * r.w + i], e = id[(j + 1) * r.w + i + 1]; if (a >= 0 && b >= 0 && d >= 0) I.push(a, d, b); if (b >= 0 && d >= 0 && e >= 0) I.push(b, d, e); }
-    const N = new Float32Array(P.length);
-    for (let i = 0; i < I.length; i += 3) {
-      const [a, b, c] = [I[i] * 3, I[i + 1] * 3, I[i + 2] * 3], ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], wx = P[c] - P[a], wy = P[c + 1] - P[a + 1], wz = P[c + 2] - P[a + 2];
-      const nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx;
-      for (const q of [a, b, c]) { N[q] += nx; N[q + 1] += ny; N[q + 2] += nz; }
-    }
-    // bočná stena, aby krajina vyzerala ako doska v priestore
-    const hr = r.hranica, S = P.length / 3, NS: number[] = [];
-    for (let i = 0; i < hr.length; i += 2) { const y = this.vyska(hr[i], hr[i + 1]); P.push(X(hr[i]), y, Z(hr[i + 1]), X(hr[i]), -0.13, Z(hr[i + 1])); H.push(120, 0); NS.push(0, 0.35, 0.9, 0, 0.35, 0.9); }
-    let plocha = 0; for (let i = 0; i + 3 < hr.length; i += 2) plocha += hr[i] * hr[i + 3] - hr[i + 2] * hr[i + 1]; // smer obiehania hranice, aby stenu bolo vidno len zvonka
-    for (let i = 0; i < hr.length / 2 - 1; i++) { const a = S + 2 * i; if (plocha > 0) I.push(a, a + 1, a + 2, a + 2, a + 1, a + 3); else I.push(a, a + 2, a + 1, a + 2, a + 3, a + 1); }
-    const NN = new Float32Array(P.length); NN.set(N.subarray(0, S * 3)); NN.set(NS, S * 3);
+  private priprav() {
+    const gl = this.gl!, G = geometriaTerenu(this.r);
     const program = (vs: string, fs: string) => { const p = gl.createProgram()!; for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]] as const) { const x = gl.createShader(t)!; gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x) ?? 'shader'); gl.attachShader(p, x); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('program'); return p; };
     const atr = (p: WebGLProgram, m: string, d: Float32Array, k: number, dyn = false) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, dyn ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW); const l = gl.getAttribLocation(p, m); if (l >= 0) { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, k, gl.FLOAT, false, 0, 0); } return b; };
     const pt = program(VS_T, FS_T), va = gl.createVertexArray(); gl.bindVertexArray(va);
-    atr(pt, 'p', new Float32Array(P), 3); atr(pt, 'n', NN, 3); atr(pt, 'h', new Float32Array(H), 1);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(I), gl.STATIC_DRAW);
+    atr(pt, 'p', G.P, 3); atr(pt, 'n', G.N, 3); atr(pt, 'h', G.H, 1);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, G.I, gl.STATIC_DRAW);
     const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
     const pb = program(VS_B, FS_B), vb = gl.createVertexArray(); gl.bindVertexArray(vb);
     const o = this.o, Q = new Float32Array(o.n * 3), R = new Float32Array(o.n);
@@ -136,7 +113,7 @@ export class NocnaMapa {
     atr(pb, 'p', Q, 3); atr(pb, 'r', R, 1); const bs = atr(pb, 's', this.stav, 1, true), bd = atr(pb, 'd', this.druh, 1, true);
     gl.bindVertexArray(null);
     const u = (p: WebGLProgram, m: string) => gl.getUniformLocation(p, m);
-    this.prog = { pt, va, pocet: I.length, tex, pb, vb, bs, bd, tm: u(pt, 'm'), tv: u(pt, 'v'), ts: u(pt, 'sila'), tj: u(pt, 'jas'), bm: u(pb, 'm'), bk: u(pb, 'k'), bt: u(pb, 'tlm') };
+    this.prog = { pt, va, pocet: G.I.length, tex, pb, vb, bs, bd, tm: u(pt, 'm'), tv: u(pt, 'v'), ts: u(pt, 'sila'), tj: u(pt, 'jas'), bm: u(pb, 'm'), bk: u(pb, 'k'), bt: u(pb, 'tlm') };
   }
   private velkost(i: number) { return Math.min(8.5, Math.max(1.5, 1.5 + 1.75 * Math.log10(Math.max(1, this.o.ob[i] / 350)))); }
 
