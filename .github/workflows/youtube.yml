@@ -1,23 +1,23 @@
 name: YouTube
 
-# Videá Mesta v číslach na YouTube (socialne/README.md). Každý deň jedno, hneď po videu na Facebooku a Instagrame (15:23).
-# Spúšťa sa po dobehnutí workflowu „Sociálne siete“. Plánované behy sú poistka: GitHub ich spúšťa aj o 7 hodín neskôr, preto začínajú
-# už ráno. Skript pred 15:23 a po dnešnom videu nič nezverejní.
+# Videá Mesta v číslach na YouTube (socialne/README.md). Od 1. 1. 2027 dve krátke denne, hneď po videách na Facebooku a Instagrame
+# (15:23 a 19:23), a dlhší film v jeho deň. Spúšťa sa po dobehnutí workflowov „Sociálne siete“ a „Sociálne siete – druhé video“. Plánované behy sú poistka: GitHub ich spúšťa aj o 7 hodín neskôr, preto začínajú
+# už ráno. Skript pred 15:23 a po dnešných videách nič nezverejní.
 on:
   workflow_run:
-    workflows: ["Sociálne siete"]
+    workflows: ["Sociálne siete", "Sociálne siete – druhé video"]
     types: [completed]
   schedule:  # časy sú v UTC
     - cron: "41 5-21/2 * * *"
   workflow_dispatch:
     inputs:
       rezim:
-        description: "kontrola = len overí kľúč a kanál; video = zverejní jedno schválené video podľa id; dalsie = zverejní ďalšie v poradí"
+        description: "kontrola = len overí kľúč a kanál; video = zverejní jedno schválené video podľa id; dalsie = zverejní ďalšie v poradí; naraz = všetky, ktoré už sú na webe"
         type: choice
-        options: [kontrola, video, dalsie]
+        options: [kontrola, video, dalsie, naraz]
         default: kontrola
       id:
-        description: "id videa (priečinok v socialne/reels alebo socialne/youtube), len pre režim video"
+        description: "id videa (priečinok v socialne/reels, socialne/youtube alebo socialne/filmy), len pre režim video"
         type: string
         default: ""
 
@@ -44,7 +44,7 @@ jobs:
     needs: cas
     if: needs.cas.outputs.ide == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     concurrency:  # spoločné s Facebookom a Instagramom, zapisujú do tých istých súborov
       group: socialne-siete
       cancel-in-progress: false
