@@ -109,7 +109,7 @@ const zostavene = new Date().toISOString();
     const kz = document.getElementById('kz-stav')!;
     const mes = document.getElementById('kz-mes') as HTMLTableElement, top = document.getElementById('kz-top') as HTMLTableElement;
     const e = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
-    const nazov = (k: string) => k === '/sutaz' ? 'Súťaž miest' : k === '/hadaj-obec' ? 'Uhádni obec' : k.replace(/\/kviz$/, '').split('/').pop()!.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
+    const nazov = (k: string) => k === '/sutaz' ? 'Súťaž miest' : k === '/hadaj-obec' ? 'Uhádni obec' : k === '/kviz' ? 'Kvíz o Slovensku' : k.replace(/\/kviz$/, '').split('/').pop()!.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
     const M = ['január', 'február', 'marec', 'apríl', 'máj', 'jún', 'júl', 'august', 'september', 'október', 'november', 'december'];
     fetch('/api/kviz?mesiace=6').then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((d) => {
       const m = Object.entries(d.mesiace as Record<string, any>).filter(([, v]) => v.spustene || v.dohrane);

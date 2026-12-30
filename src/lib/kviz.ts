@@ -7,10 +7,8 @@ import { MESTA } from '../mesta';
 import { obdobia, skrat } from './zastupitelstvo';
 import { hospodarenie, mapaMesta } from './mapa';
 
-export type Graf =
-  | { typ: 'stlpce'; nadpis: string; jednotka?: string; des?: number; polozky: { n: string; v: number; ja?: boolean }[] }
-  | { typ: 'ciara'; nadpis: string; roky: string[]; hodnoty: number[]; pozn?: string };
-export type Otazka = { id: string; q: string; moznosti: string[]; spravna: number; vysvetlenie: string; tema: string; graf?: Graf };
+import type { Graf, Otazka } from './kviz-typy';
+export type { Graf, Otazka };
 
 // deterministický generátor (mulberry32 zo zahašovaného textu)
 const nahoda = (seed: string) => {

@@ -146,34 +146,34 @@ export function kvizObce(o: Obec): OtazkaObce[] {
   if (z != null) {
     const mozn = ['Vzrástol o viac ako 5 %', 'Vzrástol o 0 – 5 %', 'Klesol o 0 – 5 %', 'Klesol o viac ako 5 %'];
     const sp = z > 5 ? 0 : z >= 0 ? 1 : z > -5 ? 2 : 3;
-    out.push({ q: `Ako sa za posledných 10 rokov zmenil počet obyvateľov – ${o.nazov}?`, moznosti: mozn, spravna: sp, vysv: `Zmena za 10 rokov: ${z > 0 ? '+' : ''}${des(z)} %.` });
+    out.push({ q: `Ako sa tu za posledných 10 rokov zmenil počet obyvateľov?`, moznosti: mozn, spravna: sp, vysv: `Zmena za 10 rokov: ${z > 0 ? '+' : ''}${des(z)} %.` });
   }
   const sc = o.scitanie;
   const podiel = (t: string, f: (k: string) => boolean) => sc?.[t]?.Spolu ? (100 * Object.entries(sc[t]).filter(([k]) => k !== 'Spolu' && f(k)).reduce((a, [, x]) => a + x, 0)) / sc[t].Spolu : null;
   const sen = podiel('vek', (k) => k === '65 rokov alebo viac');
   if (sen != null) {
     const m = varianty(sen, [0.55, 1.6, 2.2], (x) => `${Math.round(x)} %`);
-    if (m) out.push({ q: `Aký podiel obyvateľov – ${o.nazov} – má 65 a viac rokov?`, moznosti: m, spravna: 0, vysv: `Podľa sčítania 2021 je to ${des(sen)} %.` });
+    if (m) out.push({ q: `Koľko percent obyvateľov tu má 65 a viac rokov?`, moznosti: m, spravna: 0, vysv: `Podľa sčítania 2021 je to ${des(sen)} %.` });
   }
   const vs = podiel('vzdelanie', (k) => /vysokoškolsk/i.test(k));
   if (vs != null && vs > 2) {
     const m = varianty(vs, [0.5, 1.7, 2.5], (x) => `${Math.round(x)} %`);
-    if (m) out.push({ q: `Koľko percent obyvateľov – ${o.nazov} – má vysokoškolské vzdelanie?`, moznosti: m, spravna: 0, vysv: `Podľa sčítania 2021 je to ${des(vs)} %.` });
+    if (m) out.push({ q: `Koľko percent obyvateľov tu má vysokoškolské vzdelanie?`, moznosti: m, spravna: 0, vysv: `Podľa sčítania 2021 je to ${des(vs)} %.` });
   }
   const v = o.volby2026;
   const bt = (m: string) => m.split(/[\s,]+/).filter((s) => s && !s.includes('.') && !/^(PhD|MBA|LL|MPH|MPA|DiS|CSc|ArtD|MSc)$/i.test(s)).join(' ');
   if (v && v.starosta.length >= 2) {
     const k = v.starosta.slice(0, 4);
-    out.push({ q: `Kto vyhral voľbu starostu/primátora – ${o.nazov} – v roku 2026?`, moznosti: k.map((x) => bt(x.meno)), spravna: Math.max(0, k.findIndex((x) => x.zvoleny)),
-      vysv: `Zvolený(-á) bol(a) ${bt(k.find((x) => x.zvoleny)?.meno ?? k[0].meno)} so ziskom ${des(k.find((x) => x.zvoleny)?.podiel ?? k[0].podiel)} % hlasov.` });
+    out.push({ q: `Kto tu vyhral voľby na čelo samosprávy v roku 2026?`, moznosti: k.map((x) => bt(x.meno)), spravna: Math.max(0, k.findIndex((x) => x.zvoleny)),
+      vysv: `${bt(k.find((x) => x.zvoleny)?.meno ?? k[0].meno)}, zisk ${des(k.find((x) => x.zvoleny)?.podiel ?? k[0].podiel)} % hlasov.` });
   }
   if (v?.ucast) {
     const m = varianty(v.ucast.ucast_pct, [0.6, 1.35, 1.7], (x) => `${Math.round(Math.min(x, 95))} %`);
-    if (m) out.push({ q: `Aká bola účasť v komunálnych voľbách 2026 – ${o.nazov}?`, moznosti: m, spravna: 0, vysv: `Voliť prišlo ${des(v.ucast.ucast_pct)} % voličov.` });
+    if (m) out.push({ q: `Aká tu bola účasť v komunálnych voľbách 2026?`, moznosti: m, spravna: 0, vysv: `Voliť prišlo ${des(v.ucast.ucast_pct)} % voličov.` });
   }
   if (v && v.poslanci.length >= 5) {
     const n = v.poslanci.length;
-    out.push({ q: `Koľko poslancov má zastupiteľstvo – ${o.nazov}?`, moznosti: [n, n + 6, Math.max(3, n - 4), n + 12].map(String), spravna: 0, vysv: `V komunálnych voľbách 2026 sa volilo ${n} poslancov.` });
+    out.push({ q: `Koľko poslancov má miestne zastupiteľstvo?`, moznosti: [n, n + 6, Math.max(3, n - 4), n + 12].map(String), spravna: 0, vysv: `V komunálnych voľbách 2026 sa volilo ${n} poslancov.` });
   }
   const vac = okres.filter((x) => posledne(x.obyvatelia)).sort((a, b) => posledne(b.obyvatelia)![1] - posledne(a.obyvatelia)![1]).slice(0, 4);
   if (vac.length === 4) out.push({ q: `Ktorá obec je najväčšia v okrese ${o.okres}?`, moznosti: vac.map((x) => x.nazov), spravna: 0, vysv: `${vac[0].nazov} má ${fmt(posledne(vac[0].obyvatelia)![1])} obyvateľov.` });
