@@ -6,10 +6,11 @@ import { citaj, plocha, type Dlazdica } from './mvt';
 
 const Z = 14, N14 = 2 ** Z, OBVOD = 40075016.686, PREV = 1.3;
 export type Miesto = { n: string; p: [number, number]; druh?: 'kostol' | 'hrad' | '' };
-export type Zdroje = { dlazdica: (z: number, x: number, y: number) => string; vyska: (z: number, x: number, y: number) => string };
+export type Zdroje = { dlazdica: (z: number, x: number, y: number) => string; vyska: (z: number, x: number, y: number) => string; foto?: (z: number, x: number, y: number) => string; detail?: Record<string, Pamiatka3D> };
 export type Kvalita = { textura: number; stromy: number; tien: number; auta: number };
 export const KVALITA: Record<'plna' | 'nizka', Kvalita> = { plna: { textura: 1024, stromy: 26000, tien: 4096, auta: 220 }, nizka: { textura: 512, stromy: 8000, tien: 2048, auta: 90 } };
 
+import { Model3D, type Pamiatka3D } from './pamiatka-3d';
 const orez = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const nah = (n: number) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 const nah2 = (x: number, y: number) => nah(x * 1.37 + y * 57.31);
@@ -37,6 +38,13 @@ const FASADY = [0xfff1d6, 0xf8dca6, 0xf4c78f, 0xf1b59b, 0xf6e3c8, 0xe9ecd2, 0xc9
 const PANELAKY = [0xffffff, 0xf7e9c8, 0xf4d27e, 0xf0a67c, 0x9fcbe0, 0xa9d3a0, 0xf2f2ee].map(F);
 const SKRIDLA = [0xe0704e, 0xd45d42, 0xec8a5c, 0xc9563f, 0xdd8560, 0xb9685a, 0xa9786a, 0x8b91a3].map(F);
 const PLOCHE = [0xe3dccb, 0xcbd3d6, 0xe8cdb4, 0xb7cbbd, 0xd9c3b2, 0xc3d6a4, 0xe0d5d0].map(F);
+/* skutočné mapové podklady: omietky a kameň v tlmených farbách, strechy a zem sú z leteckej snímky */
+/** snímka presahuje mapový diel, aby strechy na jeho okraji mali z čoho brať farbu */
+const PRESAH = 1 / 32;
+const PRESVETLI = 'vec3 presvetli(vec3 c){float l=dot(c,vec3(.25,.65,.1));c.b*=mix(.52,.96,smoothstep(.01,.2,l));c.r*=mix(1.18,1.03,smoothstep(.01,.2,l));c.b=mix(min(c.b,c.g*.7),c.b,smoothstep(.02,.17,l));c=mix(pow(max(c,vec3(0.)),vec3(.56))*.74,c,smoothstep(.0,.42,l));float m=dot(c,vec3(.3,.59,.11));return max(vec3(0.),mix(vec3(m),c,1.04));}';
+/** pamiatky, ktoré majú v skutočnosti kupolu */
+const KUPOLY = new Set(['Synagóga v Trenčíne']);
+const OMIETKY = [0xe6dfd0, 0xd9ccb2, 0xd4d1ca, 0xe2d4a9, 0xcbc3b6, 0xd3b698, 0xebe6dc, 0xc6cacc].map(F);
 const POLIA = ['#a9d468', '#8fc95a', '#e8cf6a', '#dcb95c', '#c8d977', '#7dbb55', '#cfa36d', '#b9dc80', '#f0dd7d'];
 
 type Vyska = { d: Float32Array; n: number };
@@ -51,6 +59,9 @@ export class Krajina {
   private vlaky: { o: T.InstancedMesh; trasy: { p: Float32Array; d: Float32Array; L: number }[] } | null = null;
   private oblaky: T.InstancedMesh | null = null; private balony: T.Group[] = []; private vtaky: T.InstancedMesh | null = null;
   private pevne: T.Object3D | null = null;
+  private fotky = new Map<string, { c: HTMLCanvasElement; tx: T.CanvasTexture }>();
+  /** podrobné modely pamiatok, okolo ktorých kamera obletí */
+  readonly detail = new Map<string, Model3D>(); private vyrez = { value: new T.Vector4(0, 0, 0, 0) };
   /** kostoly a hrady s dokreslenou vežou: výška vrcholu pre kameru a popis */
   readonly vrchy = new Map<string, number>();
   constructor(public stred: [number, number], private z: Zdroje, private q: Kvalita) { this.vycentruj(stred); }
@@ -106,13 +117,66 @@ export class Krajina {
     this.h0 = this.h(0, 0) / PREV;
     this.svetlo(); this.obloha();
     const pauza = () => new Promise<void>((r) => setTimeout(r)); let k = 0;
+    if (this.z.foto && this.z.detail) for (const m of miesta) { const d = this.z.detail[m.n]; if (!d) continue; const D = new Model3D(d, this.xz(d.stred), (x, z) => this.h(x, z)); this.detail.set(m.n, D); this.vyrez.value.set(D.x, D.z, D.R - 1.5, 1); }
+    if (this.z.foto) await this.nacitajFotky(miesta, t14, T12.filter((t): t is Tl => !!t), postup);
     for (const t of T12) { if (t) this.teren(t, 4, blizke); if (k++ % 4 === 3) await pauza(); } postup(0.68);
-    this.opravMiesta(miesta, t14);
+    if (!this.z.foto) this.opravMiesta(miesta, t14);
     const siroke = new Set<string>(); polomerSet(this.dl(this.stred), 1.35, siroke); for (const m of miesta) polomerSet(this.dl(m.p), 0.5, siroke);
     const maska: { t: Tl; m: Uint8ClampedArray }[] = [];
     for (const t of t14) { maska.push({ t, m: this.teren(t, 1, null, siroke.has(`${t.x}/${t.y}`))! }); postup(0.68 + (0.14 * maska.length) / t14.length); await pauza(); }
     for (const t of t14) { this.domy(t, miesta); await pauza(); } postup(0.92);
+    if (this.z.foto) { this.stromyZFotky(maska, miesta); for (const D of this.detail.values()) await this.postavDetail(D); postup(1); return; }
     this.stromy(maska, miesta); this.doprava(t14); await pauza(); this.nebo(); postup(1);
+  }
+
+  /* ---------- skutočné letecké snímky ---------- */
+  private async nacitajFotky(miesta: Miesto[], t14: Tl[], t12: Tl[], postup: (q: number) => void) {
+    this.opravMiesta(miesta, t14);
+    const blob = (z: number, x: number, y: number) => fetch(this.z.foto!(z, x, y), { mode: 'cors' }).then((r) => (r.ok ? r.blob() : Promise.reject(new Error('snímka')))).then((b) => createImageBitmap(b)).catch(() => null);
+    const praca: (() => Promise<void>)[] = [], ciele = miesta.map((m) => ({ p: this.xz(m.p), r: m.druh === 'hrad' ? 330 : 240 }));
+    const priprav = (t: Tl, s: number, z: number, R: number) => {
+      const zt = s === 4 ? 12 : 14, n = 2 ** (z - zt), c = document.createElement('canvas'); c.width = c.height = R; const g = c.getContext('2d', { willReadFrequently: true })!, e = s === 1 ? PRESAH : 0, k = R / (n * (1 + 2 * e)), o0 = n * e, l = e ? 1 : 0; g.fillStyle = '#5d6b4c'; g.fillRect(0, 0, R, R);
+      for (let j = -l; j < n + l; j++) for (let i = -l; i < n + l; i++) praca.push(async () => { const o = await blob(z, t.x * n + i, t.y * n + j); if (o) g.drawImage(o, (i + o0) * k, (j + o0) * k, k + 0.6, k + 0.6); });
+      this.fotky.set(`${s}/${t.x}/${t.y}`, { c, tx: null as any }); return { g, k: k / 2, n: n * 2, o: o0 * 2, z: z + 1 };
+    };
+    const cx = this.tx0 / 4, cy = this.ty0 / 4, detail: (() => Promise<void>)[] = [];
+    for (const t of t12) { const b = Math.hypot(t.x + 0.5 - cx, t.y + 0.5 - cy) < 1.6; priprav(t, 4, b ? 14 : 13, b ? 1024 : 512); }
+    for (const t of t14) {
+      const x0 = (t.x - this.tx0) * this.m, z0 = (t.y - this.ty0) * this.m, blizko = ciele.some((q) => q.p[0] > x0 - q.r && q.p[0] < x0 + this.m + q.r && q.p[1] > z0 - q.r && q.p[1] < z0 + this.m + q.r), stredne = Math.hypot(x0 + this.m / 2, z0 + this.m / 2) < this.m * 1.3;
+      if (!blizko) { priprav(t, 1, stredne ? 17 : 16, stredne ? 2048 : 1024); continue; }
+      const D = priprav(t, 1, 17, this.q.textura >= 1024 ? 4096 : 2048), w = this.m / D.n;
+      for (let j = 0; j < D.n; j++) for (let i = 0; i < D.n; i++) { const x = x0 + (i + 0.5) * w, y = z0 + (j + 0.5) * w; if (ciele.some((q) => Math.hypot(q.p[0] - x, q.p[1] - y) < q.r)) detail.push(async () => { const o = await blob(D.z, t.x * D.n + i, t.y * D.n + j); if (o) D.g.drawImage(o, (i + D.o) * D.k, (j + D.o) * D.k, D.k + 0.6, D.k + 0.6); }); }
+    }
+    let h = 0; const spolu = praca.length + detail.length; for (const rad of [praca, detail]) await Promise.all(Array.from({ length: 8 }, async () => { for (let p = rad.shift(); p; p = rad.shift()) { await p(); postup(0.6 + (0.08 * ++h) / spolu); } }));
+    for (const f of this.fotky.values()) { f.tx = new T.CanvasTexture(f.c); f.tx.colorSpace = T.SRGBColorSpace; f.tx.anisotropy = 12; }
+  }
+
+  private vDetaile(x: number, z: number) { for (const D of this.detail.values()) if (Math.hypot(x - D.x, z - D.z) < D.R - 1) return true; return false; }
+  /** snímka v najväčšom priblížení (asi 20 cm na bod) len pre výrez pamiatky */
+  private async postavDetail(D: Model3D) {
+    const pol = D.R + 2, n = 2048, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d', { willReadFrequently: true })!, k = 32, a0 = ((D.x - pol) / this.m + this.tx0) * k, b0 = ((D.z - pol) / this.m + this.ty0) * k, sir = ((2 * pol) / this.m) * k, px = n / sir, praca: (() => Promise<void>)[] = [];
+    for (let i = Math.floor(a0); i < a0 + sir; i++) for (let j = Math.floor(b0); j < b0 + sir; j++) praca.push(async () => { const o = await fetch(this.z.foto!(19, i, j), { mode: 'cors' }).then((r) => (r.ok ? r.blob() : Promise.reject(new Error('snímka')))).then((b) => createImageBitmap(b)).catch(() => null); if (o) g.drawImage(o, (i - a0) * px, (j - b0) * px, px + 0.6, px + 0.6); });
+    await Promise.all(Array.from({ length: 6 }, async () => { for (let p = praca.shift(); p; p = praca.shift()) await p(); })); D.postav(c, pol, PRESVETLI); this.S.add(D.G);
+  }
+  /** Stromy stoja tam, kde ich vidno na snímke, a majú z nej farbu. */
+  private stromyZFotky(ts: { t: Tl; m: Uint8ClampedArray }[], miesta: Miesto[]) {
+    const zast = [[0, 0], ...miesta.map((m) => this.xz(m.p))], A: number[][] = [], n = 512, k = this.m / n;
+    for (const { t, m: les } of ts) {
+      const f = this.fotky.get(`1/${t.x}/${t.y}`); if (!f) continue; const x0 = (t.x - this.tx0) * this.m, z0 = (t.y - this.ty0) * this.m, c = document.createElement('canvas'), b = document.createElement('canvas'); c.width = c.height = b.width = b.height = n;
+      const g = c.getContext('2d', { willReadFrequently: true })!, w = b.getContext('2d', { willReadFrequently: true })!; g.imageSmoothingQuality = 'high'; const po = (f.c.width * PRESAH) / (1 + 2 * PRESAH), pw = f.c.width / (1 + 2 * PRESAH); g.drawImage(f.c, po, po, pw, pw, 0, 0, n, n); w.scale(n / 4096, n / 4096); w.lineWidth = 14; w.strokeStyle = w.fillStyle = '#fff'; for (const p of t.d.building ?? []) if (p.t === 3) { w.beginPath(); for (const r of p.g) { w.moveTo(r[0], r[1]); for (let i = 2; i < r.length; i += 2) w.lineTo(r[i], r[i + 1]); w.closePath(); } w.fill('evenodd'); w.stroke(); }
+      const a = g.getImageData(0, 0, n, n).data, d = w.getImageData(0, 0, n, n).data;
+      for (let j = 1; j < n; j += 2) for (let i = 1; i < n; i += 2) {
+        const o = (j * n + i) * 4, R = a[o], G = a[o + 1], B = a[o + 2], j0 = 0.3 * R + 0.59 * G + 0.11 * B; if (d[o] || ((G < R * 1.02 || G < B * 1.04 || j0 > 92 || j0 < 26) && !(les[(j >> 1) * 256 + (i >> 1)] > 200 && j0 < 92))) continue;
+        const x = x0 + (i + nah2(i, j) * 1.6) * k, z = z0 + (j + nah2(j, i) * 1.6) * k, v = Math.min(...zast.map((q) => Math.hypot(x - q[0], z - q[1]))); if (v > 1500 || this.vDetaile(x, z) || nah2(x, z) > (v < 520 ? 1 : 1 - (v - 520) / 1000)) continue; const u = 1 + 0.9 * orez(1 - j0 / 70); A.push([x, z, (R * u) * 0.72 + 34, (G * u) * 0.72 + 28, (B * u) * 0.45 + 12, v]);
+      }
+    }
+    A.sort((a, b) => a[5] - b[5]); A.length = Math.min(A.length, this.q.stromy); if (!A.length) return;
+    const koruna = (r: number, x: number, y: number, z: number) => { const g = new T.IcosahedronGeometry(r, 1), p = g.getAttribute('position'), nn = g.getAttribute('normal'); for (let i = 0; i < p.count; i++) { const a = p.getX(i), b = p.getY(i), c = p.getZ(i), q = 1 + 0.16 * Math.sin(a * 2.3 + b * 3.1) * Math.sin(c * 2.7 + b * 1.7); p.setXYZ(i, a * q + x, b * q * 0.95 + y, c * q + z); const l = Math.hypot(a, b + r * 0.5, c); const w = 0.35 * (nah2(a * 5, c * 7 + b) - 0.5); nn.setXYZ(i, a / l + w, (b + r * 0.5) / l, c / l - w); } return g; };
+    const cs = [[1.75, 0, 5.9, 0.2], [1.5, 1.35, 4.7, 0.6], [1.45, -1.25, 4.6, -0.5], [1.35, 0.3, 4.4, -1.45], [1.4, -0.5, 4.5, 1.4], [1.1, 0.9, 6.3, -0.8]].map(([r, x, y, z]) => koruna(r, x, y, z).toNonIndexed()), P = new Float32Array(cs.reduce((s, g) => s + g.getAttribute('position').array.length, 0)), N = new Float32Array(P.length), C = new Float32Array(P.length); let i0 = 0;
+    for (const g of cs) { const p = g.getAttribute('position').array; P.set(p, i0); N.set(g.getAttribute('normal').array, i0); i0 += p.length; } for (let i = 0; i < P.length; i += 3) C.fill((0.5 + 0.42 * orez((P[i + 1] - 2.8) / 4.4)) * (0.72 + 0.5 * nah2(P[i] * 3.1, P[i + 2] * 2.7 + P[i + 1])), i, i + 3);
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(N, 3)); g.setAttribute('color', new T.BufferAttribute(C, 3));
+    const o = new T.InstancedMesh(g, new T.MeshLambertMaterial({ vertexColors: true }), A.length), d = new T.Object3D(), f = new T.Color(); A.forEach(([x, z, R, G, B], i) => { const q = nah2(x, z), s = 0.75 + q * 0.6; d.position.set(x, this.h(x, z) - 1.2, z); d.rotation.set(0, q * 40, 0); d.scale.set(s, s * (0.85 + nah(q * 71) * 0.5), s); d.updateMatrix(); o.setMatrixAt(i, d.matrix); const j = 1.12 + nah(q * 9) * 0.22; o.setColorAt(i, f.setRGB(Math.min(1, (R * j) / 255), Math.min(1, (G * j) / 255), Math.min(1, (B * j) / 255), T.SRGBColorSpace)); });
+    o.castShadow = o.receiveShadow = true; o.frustumCulled = false; this.S.add(o);
   }
 
   /** Wikidata má pri časti pamiatok polohu vedľa. Keď je na mape v okolí objekt s rovnakým menom, platí poloha z mapy. */
@@ -129,7 +193,7 @@ export class Krajina {
   }
 
   private svetlo() {
-    const s = this.slnko; s.castShadow = true; s.shadow.mapSize.set(this.q.tien, this.q.tien); s.shadow.bias = -0.0004; s.shadow.normalBias = 1.2; this.S.add(s, s.target, this.obl); this.S.fog = new T.Fog(0xffffff, 2500, 15000);
+    const s = this.slnko; s.castShadow = true; s.shadow.mapSize.set(this.q.tien, this.q.tien); s.shadow.bias = -0.0004; s.shadow.normalBias = 1.2; this.S.add(s, s.target, this.obl); s.layers.enable(1); this.obl.layers.enable(1); this.S.fog = new T.Fog(0xffffff, 2500, 15000);
   }
   private obloha() {
     const m = new T.Mesh(new T.SphereGeometry(16000, 48, 24), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, depthTest: false, fog: false, uniforms: { hore: this.U.hore, dole: this.U.dole, noc: this.U.noc, s: this.U.slnkoV, sf: this.U.slnkoF, cas: this.U.cas },
@@ -143,26 +207,27 @@ export class Krajina {
   /** Kus terénu s namaľovanou mapou. s = koľko dlaždíc úrovne 14 má na šírku (1 blízko, 4 v diaľke). Vráti masku pre stromy. */
   private teren(t: Tl, s: number, vynechaj: Set<string> | null, jemne = true): Uint8ClampedArray | null {
     const R = s === 1 ? (jemne ? this.q.textura : this.q.textura / 2) : 512, { mapa, svit, maska } = this.maluj(t, s, R), n = s === 1 ? (jemne ? 72 : 48) : 64, x0 = (t.x * s - this.tx0) * this.m, z0 = (t.y * s - this.ty0) * this.m, w = this.m * s;
-    const p: number[] = [], u: number[] = [], ix: number[] = [], ok = (n + 1) * (n + 1);
-    for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const x = x0 + (w * i) / n, z = z0 + (w * j) / n; p.push(x, this.h(x, z), z); u.push(i / n, 1 - j / n); }
+    const e0 = s === 1 && this.fotky.has(`1/${t.x}/${t.y}`) ? PRESAH : 0, p: number[] = [], u: number[] = [], ix: number[] = [], ok = (n + 1) * (n + 1);
+    for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const x = x0 + (w * i) / n, z = z0 + (w * j) / n; p.push(x, this.h(x, z), z); u.push((i / n + e0) / (1 + 2 * e0), 1 - (j / n + e0) / (1 + 2 * e0)); }
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { if (vynechaj && vynechaj.has(`${t.x * 4 + Math.floor((i * 4) / n)}/${t.y * 4 + Math.floor((j * 4) / n)}`)) continue; const a = j * (n + 1) + i, b = a + n + 1; ix.push(a, b, a + 1, a + 1, b, b + 1); }
     // lem nadol zakryje škáry medzi kusmi s rôznou hustotou
     const lem = (a: number[]) => { let pr = -1; for (const i of a) { const k = p.length / 3; p.push(p[i * 3], p[i * 3 + 1] - 45, p[i * 3 + 2]); u.push(u[i * 2], u[i * 2 + 1]); if (pr >= 0) ix.push(pr, k - 1, i, i, k - 1, k, i, k - 1, pr, k, k - 1, i); pr = i; } };
     if (s === 1) { const r = Array.from({ length: n + 1 }, (_, i) => i); lem(r); lem(r.map((i) => n * (n + 1) + i)); lem(r.map((i) => i * (n + 1))); lem(r.map((i) => i * (n + 1) + n)); }
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(u, 2)); g.setIndex(ix);
-    const nn = new Float32Array(p.length), e = w / n; for (let i = 0; i < p.length / 3; i++) { const q = i < ok ? i : i, x = p[q * 3], z = p[q * 3 + 2], a = this.h(x - e, z) - this.h(x + e, z), b = this.h(x, z - e) - this.h(x, z + e), l = Math.hypot(a, 2 * e, b); nn[i * 3] = a / l; nn[i * 3 + 1] = (2 * e) / l; nn[i * 3 + 2] = b / l; } g.setAttribute('normal', new T.BufferAttribute(nn, 3));
-    const tx = new T.CanvasTexture(mapa); tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = 8; const sv = new T.CanvasTexture(svit); sv.anisotropy = 4;
+    const nn = new Float32Array(p.length), e = w / n; for (let i = 0; i < p.length / 3; i++) { const q = i < ok ? i : i, x = p[q * 3], z = p[q * 3 + 2], a = this.h(x - e, z) - this.h(x + e, z), b = this.h(x, z - e) - this.h(x, z + e), l = Math.hypot(a, 2 * e, b); nn[i * 3] = a / l; nn[i * 3 + 1] = (2 * e) / l; nn[i * 3 + 2] = b / l; if (this.fotky.size) { const y = nn[i * 3 + 1] + 1.6, m = Math.hypot(nn[i * 3], y, nn[i * 3 + 2]); nn[i * 3] /= m; nn[i * 3 + 1] = y / m; nn[i * 3 + 2] /= m; } } g.setAttribute('normal', new T.BufferAttribute(nn, 3));
+    const tx = this.fotky.get(`${s}/${t.x}/${t.y}`)?.tx ?? new T.CanvasTexture(mapa); tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = 8; const sv = new T.CanvasTexture(svit); sv.anisotropy = 4;
     const mt = new T.MeshLambertMaterial({ map: tx }), U = this.U;
     mt.onBeforeCompile = (sh) => {
-      Object.assign(sh.uniforms, { svit: { value: sv }, cas: U.cas, noc: U.noc, slV: U.slnkoV, slF: U.slnkoF, dole: U.dole, hore: U.hore });
+      Object.assign(sh.uniforms, { svit: { value: sv }, vyrez: this.vyrez, cas: U.cas, noc: U.noc, slV: U.slnkoV, slF: U.slnkoF, dole: U.dole, hore: U.hore });
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <fog_vertex>', '#include <fog_vertex>\nvW=(modelMatrix*vec4(transformed,1.)).xyz;');
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vW;uniform sampler2D svit;uniform float cas,noc;uniform vec3 slV,slF,dole,hore;
         float hv(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float sv(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hv(i),hv(i+vec2(1.,0.)),f.x),mix(hv(i+vec2(0.,1.)),hv(i+1.),f.x),f.y);}float vl(vec2 p){return sv(p*.09+vec2(cas*.35,cas*.2))*.9+sv(p*.23-vec2(cas*.5,-cas*.3))*.5;}`)
-        .replace('#include <fog_fragment>', `vec3 mm=texture2D(svit,vMapUv).rgb;
+        .replace('#include <fog_fragment>', `vec3 mm=texture2D(svit,(vMapUv-.5)*${(1 + 2 * e0).toFixed(5)}+.5).rgb;
         if(mm.g>.02){vec3 V=normalize(cameraPosition-vW);float e=1.5,a=vl(vW.xz),dx=vl(vW.xz+vec2(e,0.))-a,dz=vl(vW.xz+vec2(0.,e))-a;vec3 nw=normalize(vec3(-dx*.5,1.,-dz*.5));vec3 r=reflect(-V,nw);float fr=.12+.88*pow(1.-clamp(dot(nw,V),0.,1.),4.);
           vec3 ob=mix(dole,hore,clamp(r.y*1.4,0.,1.));vec3 vo=mix(gl_FragColor.rgb*.75,ob,clamp(fr,0.,.85))+slF*pow(max(dot(r,slV),0.),160.)*1.6*(1.-noc*.6);gl_FragColor.rgb=mix(gl_FragColor.rgb,vo,clamp(mm.g*1.2,0.,1.));}
         gl_FragColor.rgb+=(vec3(1.,.55,.2)*min(mm.r,.75)*mix(.55,1.,mm.r)*.95+vec3(1.,.66,.36)*mm.b*.13)*noc*(1.-mm.g);\n#include <fog_fragment>`);
     };
+    if (this.fotky.size) { const z = mt.onBeforeCompile; mt.customProgramCacheKey = () => `zemFoto${e0}`; mt.onBeforeCompile = (sh, r) => { z.call(mt, sh, r); sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\n${PRESVETLI}`).replace('#include <map_fragment>', `#include <map_fragment>\nif(vyrez.w>.5&&distance(vW.xz,vyrez.xy)<vyrez.z)discard;\ndiffuseColor.rgb=presvetli(diffuseColor.rgb);{float lz=dot(diffuseColor.rgb,vec3(.3,.59,.11));vec3 z=mix(diffuseColor.rgb,vec3(1.02,1.06,.62)*lz*1.05,(1.-smoothstep(.1,.3,lz))*.85);diffuseColor.rgb=mix(z,diffuseColor.rgb,smoothstep(.02,.2,texture2D(svit,(vMapUv-.5)*${(1 + 2 * e0).toFixed(5)}+.5).g));}`).replace('uniform sampler2D svit;', 'uniform sampler2D svit;uniform vec4 vyrez;'); }; }
     const o = new T.Mesh(g, mt); o.receiveShadow = true; this.S.add(o); return maska;
   }
 
@@ -224,13 +289,24 @@ export class Krajina {
     };
     return (this.matDomu = m);
   }
+  /** steny ako pri kreslenom meste, strechy z leteckej snímky */
+  private materialFoto(tx: T.Texture) {
+    const m = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }), z = this.material().onBeforeCompile; m.customProgramCacheKey = () => 'foto';
+    m.onBeforeCompile = (sh, r) => {
+      z.call(m, sh, r); sh.uniforms.fotoT = { value: tx };
+      sh.vertexShader = sh.vertexShader.replace('attribute float pam;', 'attribute float pam;attribute vec3 foto;varying vec3 vF;').replace('vP=pam;', 'vP=pam*.0;vF=foto;');
+      sh.fragmentShader = sh.fragmentShader.replace('varying float vP;', 'varying float vP;varying vec3 vF;uniform sampler2D fotoT;' + PRESVETLI + '\n').replace('if(vO.w>0.', 'if(vF.z>.5)diffuseColor.rgb=presvetli(texture2D(fotoT,vF.xy).rgb);else diffuseColor.rgb*=mix(.72,1.,smoothstep(0.,5.,vO.z>0.?vO.y:5.));\n        if(vO.w>0.').replace('vec2(.24,.24)-w,vec2(.24,.24)+w', 'vec2(.31,.2)-w,vec2(.31,.2)+w').replace('vec2(.76,.8)-w,vec2(.76,.8)+w', 'vec2(.69,.76)-w,vec2(.69,.76)+w').replace('mix(vec3(.30,.42,.56),dole*.75,.35),ok*.82)', 'mix(vec3(.07,.085,.1),dole*.62,.08+.5*pow(hs(c+floor(vO.w*61.)),3.)),ok*.9)').replace('#include <emissivemap_fragment>', `if(vF.z<.2&&vO.z>0.){float py=fwidth(vO.y)+.02;diffuseColor.rgb*=1.-.34*(1.-smoothstep(.5,.5+py,vO.y));diffuseColor.rgb*=1.+.16*smoothstep(vO.z-.55-py,vO.z-.55,vO.y)-.22*smoothstep(vO.z-.62-py,vO.z-.62,vO.y)*(1.-smoothstep(vO.z-.55-py,vO.z-.55,vO.y));diffuseColor.rgb*=.93+.12*hs(floor(vec2(vO.x*1.3,vO.y*1.1)));}\n#include <emissivemap_fragment>`).replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nif(vF.z>.2)normal=normalize(vNormal);');
+    };
+    return m;
+  }
   private domy(t: Tl, miesta: Miesto[]) {
-    const P: number[] = [], C: number[] = [], O: number[] = [], Q: number[] = [], M = this.m / 4096, x0 = (t.x - this.tx0) * this.m, z0 = (t.y - this.ty0) * this.m, sv = new T.Color(); let znak = 0;
-    const tri = (a: number[], b: number[], c: number[], f: T.Color, o?: number[][]) => { P.push(...a, ...b, ...c); Q.push(znak, znak, znak); for (let i = 0; i < 3; i++) { C.push(f.r, f.g, f.b); O.push(...(o ? o[i] : [0, 0, 0, 0])); } };
+    const foto = this.fotky.get(`1/${t.x}/${t.y}`);
+    const P: number[] = [], C: number[] = [], O: number[] = [], Q: number[] = [], M = this.m / 4096, x0 = (t.x - this.tx0) * this.m, z0 = (t.y - this.ty0) * this.m, sv = new T.Color(), bezFoto: number[] = []; let znak = 0, kupola = false;
+    const tri = (a: number[], b: number[], c: number[], f: T.Color, o?: number[][]) => { if (kupola) bezFoto.push(P.length, P.length + 3, P.length + 6); P.push(...a, ...b, ...c); Q.push(znak, znak, znak); for (let i = 0; i < 3; i++) { C.push(f.r, f.g, f.b); O.push(...(o ? o[i] : [0, 0, 0, 0])); } };
     const stena = (a: [number, number], b: [number, number], y0: number, y1: number, od: number, f: T.Color, se: number) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), h = y1 - od, d0 = y0 - od, u0 = (L % 2.7) / -2 + 2.7 * 40, A = [a[0], y0, a[1]], B = [b[0], y0, b[1]], A1 = [a[0], y1, a[1]], B1 = [b[0], y1, b[1]], sq = L < 2 ? 0 : se, o = (u: number, v: number) => [u0 + u, v, h, sq]; tri(A, B, B1, f, [o(0, d0), o(L, d0), o(L, h)]); tri(A, B1, A1, f, [o(0, d0), o(L, h), o(0, h)]); };
     const veza = (x: number, z: number, w: number, od: number, h: number, sp: number, uhol: number, st: T.Color, str: T.Color, hrany = 4) => {
       const b: [number, number][] = Array.from({ length: hrany }, (_, i) => { const a = uhol + ((i + 0.5) / hrany) * Math.PI * 2, r = w / 2 / Math.cos(Math.PI / hrany); return [x + Math.cos(a) * r, z + Math.sin(a) * r]; }), s: [number, number][] = b.map(([p, q]) => [x + (p - x) * 1.14, z + (q - z) * 1.14]);
-      for (let i = 0; i < hrany; i++) { const j = (i + 1) % hrany; stena(b[i], b[j], od - 6, od + h, od, st, hrany === 4 ? 0.35 : 0); tri([s[i][0], od + h, s[i][1]], [s[j][0], od + h, s[j][1]], [x, od + h + sp, z], str); }
+      for (let i = 0; i < hrany; i++) { const j = (i + 1) % hrany; stena(b[i], b[j], od - 6, od + h, od, st, hrany === 4 ? 0.35 : 0); kupola = true; tri([s[i][0], od + h, s[i][1]], [s[j][0], od + h, s[j][1]], [x, od + h + sp, z], str); kupola = false; }
       const zl = F(0xffc94d); tri([x - 0.35, od + h + sp - 0.6, z], [x + 0.35, od + h + sp - 0.6, z], [x, od + h + sp + 3, z], zl); return od + h + sp;
     };
     // kostoly podľa bodov mapy a zoznamu pamiatok
@@ -248,34 +324,40 @@ export class Krajina {
         let r = rovne(pre(kr.v)); if (r.length < 3) continue; const A = Math.abs(obsah(r)); if (A < 12) continue;
         const cx = r.reduce((a, q) => a + q[0], 0) / r.length, cz = r.reduce((a, q) => a + q[1], 0) / r.length, se = nah2(Math.round(cx), Math.round(cz)) * 0.98 + 0.01, vs = r.map(([x, z]) => this.h(x, z)), od = Math.max(...vs) * 0.6 + Math.min(...vs) * 0.4, spod = Math.min(...vs) - 2;
         const os = obdlznik(r), sir = Math.min(os.a, os.b), dlz = Math.max(os.a, os.b), hrana = A / (os.a * os.b), pam = mm.find((q) => vnutri(r, q.p[0], q.p[1])) ?? mm.find((q) => q.m.druh && A > 60 && Math.hypot(q.p[0] - cx, q.p[1] - cz) < 28), kostol0 = pam?.m.druh === 'kostol' || (!pam && kost.some((q) => vnutri(r, q[0], q[1]))), hrad = pam?.m.druh === 'hrad', obvod = r.reduce((a, q, i) => a + Math.hypot(q[0] - r[(i + 1) % r.length][0], q[1] - r[(i + 1) % r.length][1]), 0), mur = (2 * A) / obvod < 5.6 && obvod > 70 && hrady.some((q) => Math.hypot(q[0] - cx, q[1] - cz) < 380), kostol = kostol0 && !mur;
+        if (this.detail.size && this.vDetaile(cx, cz)) { if (pam) this.vrchy.set(pam.m.n, this.h(cx, cz) + 60); continue; }
         znak = pam ? 1 : 0; let H = Number(b.v.render_height ?? 5); const od0 = Number(b.v.render_min_height ?? 0), neznama = H === 5; if (neznama) H = A > 900 ? 9 : A > 320 ? 7.5 + se * 3 : 5.4 + se * 2; if (kostol && neznama) H = 11 + sir * 0.35; if (hrad && neznama) H = 13;
-        if (mur) H = Math.min(H, 7); const velky = H > 15 || A > 900, fas = mur ? F(0xe6d3ad) : b.v.colour && !kostol && CSS.supports('color', String(b.v.colour)) ? sv.set(String(b.v.colour)).lerp(F(0xffffff), 0.2).clone() : kostol ? F([0xfff6e0, 0xf9e3b0, 0xffffff][Math.floor(se * 3)]) : hrad ? F(0xfff4dd) : velky ? PANELAKY[Math.floor(se * 991) % PANELAKY.length] : FASADY[Math.floor(se * 991) % FASADY.length], str = kostol ? F(se > 0.45 ? 0xb8452f : 0x5aa58d) : SKRIDLA[Math.floor(se * 577) % (hrad ? 4 : SKRIDLA.length)];
+        if (mur) H = Math.min(H, 7); const velky = H > 15 || A > 900, fas = foto ? (mur ? F(0xb3a68e) : kostol ? F(0xe9e3d3) : OMIETKY[Math.floor(se * 991) % OMIETKY.length].clone()) : mur ? F(0xe6d3ad) : b.v.colour && !kostol && CSS.supports('color', String(b.v.colour)) ? sv.set(String(b.v.colour)).lerp(F(0xffffff), 0.2).clone() : kostol ? F([0xfff6e0, 0xf9e3b0, 0xffffff][Math.floor(se * 3)]) : hrad ? F(0xfff4dd) : velky ? PANELAKY[Math.floor(se * 991) % PANELAKY.length] : FASADY[Math.floor(se * 991) % FASADY.length], str = kostol ? F(se > 0.45 ? 0xb8452f : 0x5aa58d) : SKRIDLA[Math.floor(se * 577) % (hrad ? 4 : SKRIDLA.length)];
         const sedl = !mur && !naHrane && !kr.d.length && hrana > 0.82 && sir < 17 && A < 620 && H < 15 && os.a > 3, stan = !mur && !sedl && !naHrane && (H < 24 || hrad || kostol) && A < 3200 && sir > 5 && (kostol || hrad || se > 0.22) && !(A > 700 && !kostol && !hrad && neznama && se < 0.6);
-        const vyskaS = sedl ? Math.min(kostol ? sir * 0.75 : sir * 0.42, kostol ? 11 : 5.5) : stan ? Math.min(kostol ? 7 : hrad ? 7 : 4.2, sir * 0.3) : 0, rims = od + (neznama ? H : Math.max(H * 0.62, H - vyskaS)), y0 = od0 > 0 ? od + od0 : spod;
-        if (sedl) r = os.r; const n = r.length, seO = kostol || mur ? 0 : se;
+        const priHrade = !!foto && (hrad || hrady.some((q) => Math.hypot(q[0] - cx, q[1] - cz) < 190)), vyskaS = sedl ? Math.min(kostol ? sir * 0.75 : sir * 0.42, kostol ? 11 : 5.5) : stan ? Math.min(kostol ? 7 : hrad ? 7 : 4.2, sir * 0.3) : 0, rims = od + (neznama ? H : Math.max(H * 0.62, H - vyskaS)), y0 = od0 > 0 ? od + od0 : spod;
+        if (sedl) r = os.r; const n = r.length, seO = kostol || mur || priHrade ? 0 : se; if (priHrade && !mur) fas.copy(F([0xd2c8b4, 0xc4b89f, 0xdad2c2][Math.floor(se * 3)]));
         for (const q of [r, ...kr.d.map((d) => rovne(pre(d)))]) for (let i = 0; i < q.length; i++) stena(q[i], q[(i + 1) % q.length], y0, rims, od, fas, seO);
         if (sedl) {
           // sedlová strecha: hrebeň po dlhšej osi, presah 0,5 m
           const dl = os.a >= os.b, [e, f] = dl ? [os.u, os.v] : [os.v, os.u], L = dlz / 2, S = sir / 2, pr = 0.55, bod = (a: number, c: number, y: number) => [os.x + e[0] * a + f[0] * c, y, os.z + e[1] * a + f[1] * c], h1 = rims + vyskaS, sk = (vyskaS / S) * pr;
           for (const k of [-1, 1]) { const a = bod(-L - pr, k * (S + pr), rims - sk), c = bod(L + pr, k * (S + pr), rims - sk), d = bod(L + pr, 0, h1), g = bod(-L - pr, 0, h1); tri(a, c, d, str); tri(a, d, g, str); tri(bod(k * L, -S, rims), bod(k * L, S, rims), bod(k * L, 0, h1), fas); }
-          if (!kostol && se > 0.35) { const a = bod((se - 0.5) * L, S * 0.4, 0), w = 0.45, y1 = h1 + 0.7, f2 = F(0xa35a45), R4: [number, number][] = [[a[0] - w, a[2] - w], [a[0] + w, a[2] - w], [a[0] + w, a[2] + w], [a[0] - w, a[2] + w]]; for (let i = 0; i < 4; i++) stena(R4[i], R4[(i + 1) % 4], rims, y1, rims, f2, 0); tri([R4[0][0], y1, R4[0][1]], [R4[1][0], y1, R4[1][1]], [R4[2][0], y1, R4[2][1]], f2); tri([R4[0][0], y1, R4[0][1]], [R4[2][0], y1, R4[2][1]], [R4[3][0], y1, R4[3][1]], f2); }
+          if (!foto && !kostol && se > 0.35) { const a = bod((se - 0.5) * L, S * 0.4, 0), w = 0.45, y1 = h1 + 0.7, f2 = F(0xa35a45), R4: [number, number][] = [[a[0] - w, a[2] - w], [a[0] + w, a[2] - w], [a[0] + w, a[2] + w], [a[0] - w, a[2] + w]]; for (let i = 0; i < 4; i++) stena(R4[i], R4[(i + 1) % 4], rims, y1, rims, f2, 0); tri([R4[0][0], y1, R4[0][1]], [R4[1][0], y1, R4[1][1]], [R4[2][0], y1, R4[2][1]], f2); tri([R4[0][0], y1, R4[0][1]], [R4[2][0], y1, R4[2][1]], [R4[3][0], y1, R4[3][1]], f2); }
         } else {
           let vrch = r, yv = rims, plo = mur ? F(0xd2bd94) : A < 700 && H < 16 && se > 0.3 ? str : PLOCHE[Math.floor(se * 313) % PLOCHE.length];
           if (stan) { const d = Math.min(sir * 0.3, 5.5), v = dovnutra(r, d); if (v) { yv = rims + vyskaS; for (let i = 0; i < n; i++) { const j = (i + 1) % n; tri([r[i][0], rims, r[i][1]], [r[j][0], rims, r[j][1]], [v[j][0], yv, v[j][1]], str); tri([r[i][0], rims, r[i][1]], [v[j][0], yv, v[j][1]], [v[i][0], yv, v[i][1]], str); } vrch = v; plo = str; } }
           const di = kr.d.map((d) => rovne(pre(d))).filter((d) => d.length > 2), v2 = (q: [number, number][]) => q.map(([x, z]) => new T.Vector2(x, z)), vs2 = [...vrch, ...di.flat()]; for (const [a, c, d] of T.ShapeUtils.triangulateShape(v2(vrch), di.map(v2))) if (vs2[a] && vs2[c] && vs2[d]) tri([vs2[a][0], yv, vs2[a][1]], [vs2[d][0], yv, vs2[d][1]], [vs2[c][0], yv, vs2[c][1]], plo);
-          if (yv === rims && A > 260 && H > 12) { const w = 3.2, f2 = F(0xe8e8e4), R4: [number, number][] = [[cx - w, cz - w], [cx + w, cz - w], [cx + w, cz + w], [cx - w, cz + w]]; if (R4.every((q) => vnutri(r, q[0], q[1]))) { for (let i = 0; i < 4; i++) stena(R4[i], R4[(i + 1) % 4], yv, yv + 2.8, yv, f2, 0); tri([R4[0][0], yv + 2.8, R4[0][1]], [R4[1][0], yv + 2.8, R4[1][1]], [R4[2][0], yv + 2.8, R4[2][1]], f2); tri([R4[0][0], yv + 2.8, R4[0][1]], [R4[2][0], yv + 2.8, R4[2][1]], [R4[3][0], yv + 2.8, R4[3][1]], f2); } }
+          if (!foto && yv === rims && A > 260 && H > 12) { const w = 3.2, f2 = F(0xe8e8e4), R4: [number, number][] = [[cx - w, cz - w], [cx + w, cz - w], [cx + w, cz + w], [cx - w, cz + w]]; if (R4.every((q) => vnutri(r, q[0], q[1]))) { for (let i = 0; i < 4; i++) stena(R4[i], R4[(i + 1) % 4], yv, yv + 2.8, yv, f2, 0); tri([R4[0][0], yv + 2.8, R4[0][1]], [R4[1][0], yv + 2.8, R4[1][1]], [R4[2][0], yv + 2.8, R4[2][1]], f2); tri([R4[0][0], yv + 2.8, R4[0][1]], [R4[2][0], yv + 2.8, R4[2][1]], [R4[3][0], yv + 2.8, R4[3][1]], f2); } }
         }
         let top = rims + vyskaS;
         if (kostol && A > 45 && !vysoke.some((q) => Math.hypot(q[0] - cx, q[1] - cz) < dlz * 0.5 + 22)) { // veža na západnom konci dlhšej osi
-          const e = os.a >= os.b ? os.u : os.v, sm = e[0] > 0 ? -1 : 1, w = orez(sir * 0.42, 3, 9), px = os.x + e[0] * sm * (dlz / 2 - w * 0.55), pz = os.z + e[1] * sm * (dlz / 2 - w * 0.55), hv = Math.max(H * 1.15, 9 + w * 2.6); top = veza(px, pz, w, od, hv, w * 1.7, Math.atan2(e[1], e[0]), fas, se > 0.45 ? F(0x4f9c86) : F(0xa83c2c)); }
-        if (hrad && !mur && hrana > 0.7 && A > 700) for (const q of os.r) top = Math.max(top, veza(os.x + (q[0] - os.x) * 0.93, os.z + (q[1] - os.z) * 0.93, 8, od, rims - od + 3, 8, Math.atan2(os.u[1], os.u[0]), fas, str));
+          const e = os.a >= os.b ? os.u : os.v, sm = e[0] > 0 ? -1 : 1, w = orez(sir * 0.42, 3, 9), px = os.x + e[0] * sm * (dlz / 2 - w * 0.55), pz = os.z + e[1] * sm * (dlz / 2 - w * 0.55), hv = Math.max(H * 1.15, 9 + w * 2.6); top = veza(px, pz, w, od, hv, w * 1.7, Math.atan2(e[1], e[0]), fas, foto ? F(se > 0.45 ? 0x5d7f72 : 0x6b4a3c) : se > 0.45 ? F(0x4f9c86) : F(0xa83c2c)); }
+        if (!foto && hrad && !mur && hrana > 0.7 && A > 700) for (const q of os.r) top = Math.max(top, veza(os.x + (q[0] - os.x) * 0.93, os.z + (q[1] - os.z) * 0.93, 8, od, rims - od + 3, 8, Math.atan2(os.u[1], os.u[0]), fas, str));
+        if (foto && pam && KUPOLY.has(pam.m.n)) { // kupola na nízkom tambure
+          const R0 = sir * 0.31, M0 = F(0x8fb9a6), B0 = F(0xe4d9c0), y1 = rims + 3.2, kr0 = (a: number, b: number): number[] => [os.x + Math.cos(a) * Math.cos(b) * R0, y1 + Math.sin(b) * R0 * 0.92, os.z + Math.sin(a) * Math.cos(b) * R0], p2: (i: number) => [number, number] = (i) => [os.x + Math.cos((i / 20) * 6.2832) * R0, os.z + Math.sin((i / 20) * 6.2832) * R0]; kupola = true;
+          for (let i = 0; i < 20; i++) { stena(p2(i), p2(i + 1), rims - 1, y1, rims, B0, 0); for (let j = 0; j < 7; j++) { const a = (i / 20) * 6.2832, b = ((i + 1) / 20) * 6.2832, c = (j / 7) * 1.5708, e = ((j + 1) / 7) * 1.5708; tri(kr0(a, c), kr0(b, c), kr0(b, e), M0); if (j < 6) tri(kr0(a, c), kr0(b, e), kr0(a, e), M0); } } kupola = false; top = Math.max(top, y1 + R0);
+        }
         if (pam) this.vrchy.set(pam.m.n, Math.max(top, this.vrchy.get(pam.m.n) ?? -1e9));
       }
     }
     if (!P.length) return; const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.setAttribute('okno', new T.Float32BufferAttribute(O, 4)); g.setAttribute('pam', new T.Float32BufferAttribute(Q, 1));
     // normály vždy von: steny podľa poradia bodov, strechy nahor
     g.computeVertexNormals(); const N = g.getAttribute('normal') as T.BufferAttribute; for (let i = 0; i < N.count; i += 3) if (N.getY(i) < -0.01) for (let k = 0; k < 3; k++) N.setXYZ(i + k, -N.getX(i + k), -N.getY(i + k), -N.getZ(i + k));
-    const o = new T.Mesh(g, this.material()); o.castShadow = o.receiveShadow = true; this.S.add(o);
+    if (foto) { const a = new Float32Array(P.length); for (let i = 0; i < P.length; i += 3) { a[i] = ((P[i] - x0) / this.m + PRESAH) / (1 + 2 * PRESAH); a[i + 1] = 1 - ((P[i + 2] - z0) / this.m + PRESAH) / (1 + 2 * PRESAH); const st = N.getY(i / 3) > 0.12; a[i + 2] = st ? 1 : 0; if (st) { const x = N.getX(i / 3) * 0.45, y = N.getY(i / 3) + 0.7, z = N.getZ(i / 3) * 0.45, l = Math.hypot(x, y, z); N.setXYZ(i / 3, x / l, y / l, z / l); } } for (const i of bezFoto) a[i + 2] = 0.3; g.setAttribute('foto', new T.BufferAttribute(a, 3)); }
+    const o = new T.Mesh(g, foto ? this.materialFoto(foto.tx) : this.material()); o.castShadow = o.receiveShadow = true; this.S.add(o);
   }
 
   /* ---------- stromy ---------- */
@@ -348,6 +430,8 @@ export class Krajina {
     this.balony.forEach((g, i) => { const a = i * 2.1 + 0.7 + t * 0.006, r = 620 + i * 260; g.position.set(Math.cos(a) * r, 210 + i * 55 + Math.sin(t * 0.25 + i) * 9 + this.h(0, 0), Math.sin(a) * r); g.rotation.y = t * 0.05 + i; ((g.children[0] as T.Mesh).material as T.MeshLambertMaterial).emissiveIntensity = D.noc * (0.35 + 0.25 * Math.sin(t * 1.7 + i * 2)); });
     if (this.vtaky) { for (let i = 0; i < 26; i++) { const a = t * 0.12 + i * 0.035 + (i % 2) * 0.03, r = 380 + (i % 7) * 9, kr2 = Math.sin(t * 8 + i); o.position.set(ciel.x * 0.6 + Math.cos(a) * r, 150 + (i % 5) * 6 + Math.sin(a * 3) * 14, ciel.z * 0.6 + Math.sin(a) * r); o.rotation.set(0, -a, 0); o.scale.set(1.1, 0.4 + kr2 * 1.6, 1.1); o.updateMatrix(); this.vtaky.setMatrixAt(i, o.matrix); } this.vtaky.instanceMatrix.needsUpdate = true; this.vtaky.visible = D.noc < 0.6; }
   }
+  /** rozlož = pamiatka je zdvihnutá, pod ňou ostáva terén mesta */
+  zdvihni(D: Model3D, q: number, mier: number, zdvih: number) { D.nastav(q, mier, zdvih); this.vyrez.value.w = q > 0.001 ? 0 : 1; D.U.hore.value.copy(this.U.hore.value); D.U.dole.value.copy(this.U.dole.value); }
   zrus() { this.S.traverse((o: any) => { o.geometry?.dispose?.(); if (o.material) { o.material.map?.dispose?.(); o.material.dispose?.(); } }); this.S.clear(); }
 }
 

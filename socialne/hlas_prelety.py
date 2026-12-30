@@ -64,12 +64,13 @@ if __name__ == "__main__":
         nazov, stopa, t, z = u.strip("/").replace("/", "-"), [], 0.0, {}
         print(u, flush=True)
         for kluc, vety in texty[u]["vety"].items():
-            od = t
+            od, casti = t, []
             for v in vety:
+                casti.append([round(t, 2), v[-1]])
                 x = np.concatenate([veta(v), np.zeros(int(SR * 0.28), np.float32)])
                 stopa.append(x)
                 t += len(x) / SR
-            z[kluc] = [round(od, 2), round(t, 2), " ".join(v[-1] for v in vety)]
+            z[kluc] = [round(od, 2), round(t, 2), " ".join(v[-1] for v in vety)] + ([casti] if len(vety) > 3 else [])
             stopa.append(np.zeros(int(SR * 0.3), np.float32))
             t += 0.3
         with tempfile.TemporaryDirectory() as tmp:
