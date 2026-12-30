@@ -16,14 +16,17 @@ robot jedným kľúčom. Každý má tri obrázky (1080 × 1350) a text.
    Výroba 3D pozadí (`pip install bpy numpy pillow`, pre sanitku aj `scikit-image scipy`, bez grafickej karty asi minúta na obrázok): `cd socialne/grafika/sceny`, `node data.mjs`, `python3 teren.py`,
    `PCT=40 python3 mesto-prehliadky.py m29` (rýchly náhľad), potom bez `PCT` a `python3 vloz.py m29-1 m29-2 m29-3`. Pracovný priečinok je `$GRAFIKA` (inak `/tmp/grafika`).
    Zasnežená dedina, volebné schránky, sto obcí a mesto s kontajnermi: `PCT=40 python3 dedina.py volby|schranky|dedina|sto|pezinok`, potom bez `PCT`. V príbehu ide obrázok do poľa `obr`, posun scény nahor je `hore`.
-   Séria pre samosprávy: `starostovia.py uver|uver2|odpad|odpad2`. Scény na 1. až 3. januára: `januar-1.py`, na 4. až 10. januára `januar-2.py`, na 11. až 17. januára `januar-3.py` (Mesto a spoločné pomôcky), `januar-3-doplatky.py` a `januar-3-fakticka.py`, na 18. až 24. januára rovnako `januar-4*.py` (zoznam je na začiatku súboru), vysoké 1080 × 1920 slúžia videu aj príspevku. Zhasnutú verziu pre video (`<názov>-0`) pridá `python3 vloz.py --tma <názov>`.
-   Séria „Pýtate sa, čísla odpovedajú“ (soboty, otázka z diskusií vždy bez mena a skupiny): školská tabuľa `tabula.py ot|odp|vlaky1|vlaky2|pet1|pet2|vyzva`, snímka výzvy je spoločná (`VYZVA` v `temy.mjs`). Ukážky pre partnerov: `partneri.py vinice|kupele`.
+   Séria pre samosprávy: `starostovia.py uver|uver2|odpad|odpad2`. Scény na 1. až 3. januára: `januar-1.py`, na 4. až 10. januára `januar-2.py`, na 11. až 17. januára `januar-3.py` (Mesto a spoločné pomôcky), `januar-3-doplatky.py` a `januar-3-fakticka.py`, na 18. až 24. januára rovnako `januar-4*.py` a na 25. až 31. januára `januar-5*.py` (zoznam je na začiatku súboru), vysoké 1080 × 1920 slúžia videu aj príspevku. Zhasnutú verziu pre video (`<názov>-0`) pridá `python3 vloz.py --tma <názov>`.
+   Séria „Pýtate sa, čísla odpovedajú“ (soboty, otázka z diskusií vždy bez mena a skupiny): školská tabuľa `tabula.py ot|odp|vlaky1|vlaky2|pet1|pet2|chodci1|chodci2|vyzva`, snímka výzvy je spoločná (`VYZVA` v `temy.mjs`). Ukážky pre partnerov: `partneri.py vinice|kupele`.
    Séria „Práve vyšlo“ (čísla v deň vydania Štatistickým úradom): prepísať `ubytovanie.json`, `hotel.py okna` a `hotel.py roky`, `vloz.py`, `vyrob.mjs hostia-v-hoteloch`, potom zapnúť a spustiť `socialne.yml` s režimom `prispevky`. Do prepísania ostáva `schvalene: false`, v repozitári sú čísla z minulého mesiaca.
    Video s vlakmi: `pip install osmium`, `python3 vlak3d.py <slovakia.osm.pbf>`, `node vlak3d.mjs` (snímky do `$VLAK/fr`), v `temy-reels.mjs` typ `film`. Silvester v dedine a ohňostroj nad obcami: `SCENA=silvester3d node vlak3d.mjs`. Číslo musí byť správne v každej snímke.
 3. **Zverejnenie:** workflow `socialne.yml` o 9:23 (slovenský čas, rovnako deň aj hodina) spustí `scripts/socialne.py prispevky` (na každý web jeden príspevok a príbeh)
    a o 15:23 `reels` (na každý web jedno video). GitHub plánované behy spúšťa aj o hodiny neskôr, preto sa beh spustí s predstihom a na čas počká (`scripts/socialne_cas.py`). Ručne sa dá spustiť aj `zverejni` (všetko naraz) a `kontrola`, ktorá len overí kľúč a nič nezverejní.
+   Druhé video dňa má v `reel.json` pole `cas: "19:23"` a vydá ho samostatný workflow `socialne-vecer.yml` (režim `vecer`), len v deň svojho dátumu; zmeškané sa nedoháňa a treba mu dať nový dátum. Spoločné kusy s partnermi patria vždy na 15:23, nikdy na večer.
+   Keď Meta ohlási limit alebo blok, robot zapíše `pauza.json` a druhé video tri dni nejde. Príspevky, prvé videá a dohodnuté kusy idú ďalej. Skôr sa obnoví zmazaním súboru.
+   `schvalene: true` s `datum: null` znamená schválené video v zásobe, ktoré ešte nemá miesto v kalendári.
    Vecnú chybu v už zverejnenom popise na Facebooku opraví `oprav-popis` (v `prispevok.json` pole `oprava`: chybný a správny text); na Instagrame sa popis cez API meniť nedá.
-   Na web a deň patrí najviac jeden príspevok, jeden príbeh a jedno video, kontroluje to test.
+   Na web a deň patrí najviac jeden príspevok, jeden príbeh, jedno video o 15:23 a jedno o 19:23, kontroluje to test. V jeden deň nesmú mať dva kusy webu rovnakú tému, číslo ani scénu.
 
 ## Príbehy
 
@@ -57,6 +60,7 @@ Video v inom pomere než 9 : 16 potrebuje pre Facebook aj `video-fb.mp4` (1080 �
 
 Videá Mesta v číslach vie na kanál „Mesto v číslach“ nahrať `scripts/youtube.py` (workflow `youtube.yml`): každý deň jedno, hneď po videu na Facebooku a Instagrame (od 15:23). Ručne `kontrola`, `video` s id alebo `dalsie`; čo vyjde v najbližších dňoch, vypíše `python scripts/youtube.py plan`.
 Keď v ten deň nie je žiadne video zo sietí, ide video zo zásoby `youtube/<téma>/` (len pre YouTube, podľa poľa `poradie`, inak rovnaké súbory). Má tam byť aspoň desať nezverejnených.
+Pole `yt_prednost: true` posunie video na YouTube pred ostatné ako kreslené, napríklad keď ho ukazuje pozvánka v príbehu.
 Pole `miesta` ({"Nitra": "/nitra"}) pridá mestá do značiek na YouTube a po zverejnení odkaz na video na ich stránky.
 Berie len schválené videá; `dalsie` vyberie najstaršie, ktoré už vyšlo na Facebooku aj Instagrame. Spoločné videá (`spoluautori`) nejdú, partner ich schválil len pre Instagram.
 Názov je prvá veta textu, iný sa dá zadať poľom `yt_nazov` (najviac 100 znakov). Stav je v poli `yt` rovnako ako `fb` a `ig`; keď YouTube nahratie odmietne hneď na začiatku, vráti sa `null`.

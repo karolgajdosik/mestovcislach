@@ -1,4 +1,4 @@
-"""Séria „Pýtate sa, čísla odpovedajú“, školská tabuľa s kriedovými domami: PCT=40 python3 tabula.py ot|odp|vyzva|vlaky1|vlaky2|pet1|pet2 (potrebuje bpy)"""
+"""Séria „Pýtate sa, čísla odpovedajú“, školská tabuľa s kriedovými domami: PCT=40 python3 tabula.py ot|odp|vyzva|vlaky1|vlaky2|pet1|pet2|chodci1|chodci2 (potrebuje bpy)"""
 import os,random,sys
 from kit import *
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
@@ -66,6 +66,24 @@ if V=='vlaky1':
 if V=='vlaky2':
     krieda(lambda d:[vlacik(d,130+(i%20)*108,790+(i//20)*128) for i in range(100) if i<90],'#e9f0ea');krieda(lambda d:[vlacik(d,130+(i%20)*108,790+(i//20)*128,8) for i in range(90,100)],'#ff8a7a')
     krieda(lambda d:d.text((1200,360),'90 zo 100',font=F(520),fill=255,anchor='mm'),'#ffd84a')
+def panak(d,x,y,k=1,w=10):
+    """Chodec kriedou v pohybe, (x, y) je stred pri nohách"""
+    d.ellipse((x-22*k,y-210*k,x+22*k,y-166*k),outline=245,width=w);ciara(d,(x,y-166*k),(x-4*k,y-82*k),w);ciara(d,(x-4*k,y-82*k),(x+34*k,y),w);ciara(d,(x-4*k,y-82*k),(x-40*k,y-6*k),w);ciara(d,(x,y-146*k),(x+42*k,y-104*k),w);ciara(d,(x,y-146*k),(x-40*k,y-100*k),w)
+def auto(d,x,y,k=1,w=11):
+    """Auto kriedou, (x, y) je ľavý dolný roh"""
+    P=[(0,-30),(0,-90),(70,-100),(130,-165),(290,-165),(350,-100),(420,-88),(420,-30),(0,-30)]
+    for a,b in zip(P,P[1:]):ciara(d,(x+a[0]*k,y+a[1]*k),(x+b[0]*k,y+b[1]*k),w)
+    for a,b in(((142,-150),(200,-105)),((215,-150),(285,-105))):d.rounded_rectangle((x+a[0]*k,y+a[1]*k,x+b[0]*k,y+b[1]*k),6,outline=225,width=6,fill=110)
+    for c in(95,325):d.ellipse((x+(c-36)*k,y-66*k,x+(c+36)*k,y+6*k),fill=0,outline=245,width=w);d.ellipse((x+(c-9)*k,y-39*k,x+(c+9)*k,y-21*k),fill=240)
+if V=='chodci1':
+    krieda(lambda d:(ciara(d,(90,Z0+60),(2310,Z0+60),11),ciara(d,(90,Z0-330),(820,Z0-330),7),ciara(d,(1580,Z0-330),(2310,Z0-330),7)),'#e9f0ea')
+    krieda(lambda d:[d.polygon([(900+i*118,Z0+30),(972+i*118,Z0+30),(952+i*92,Z0-300),(896+i*92,Z0-300)],fill=70) for i in range(6)],'#e9f0ea')
+    krieda(lambda d:auto(d,170,Z0-20,1.45,14),'#ff9a8a');krieda(lambda d:(panak(d,1130,Z0-20,1.4,19),panak(d,1420,Z0-50,1.0,16)),'#ffd84a')
+    krieda(lambda d:(ciara(d,(1960,Z0-20),(1960,Z0-500),12),d.rounded_rectangle((1840,Z0-760,2080,Z0-500),18,outline=245,width=13),d.polygon([(1960,Z0-725),(2045,Z0-540),(1875,Z0-540)],outline=245,width=9),panak(d,1960,Z0-548,.62,8)),'#e9f0ea')
+    krieda(lambda d:d.text((1010,360),'Koľko zrážok',font=F(270),fill=255,anchor='mm'),'#ffd84a');krieda(lambda d:d.text((1010,630),'s chodcami?',font=F(270),fill=255,anchor='mm'),'#ffd84a')
+if V=='chodci2': # 100 chodcov, 92 v obci
+    krieda(lambda d:[panak(d,190+(i%20)*106,760+(i//20)*158,.62,7) for i in range(92)],'#e9f0ea');krieda(lambda d:[panak(d,190+(i%20)*106,760+(i//20)*158,.62,8) for i in range(92,100)],'#ff8a7a')
+    krieda(lambda d:d.text((1200,330),'92 zo 100 v obci',font=F(350),fill=255,anchor='mm'),'#ffd84a')
 if V=='vyzva':
     krieda(lambda d:d.text((1200,640),'?',font=F(1150),fill=255,anchor='mm'),'#ffd84a')
     for t,x,y,v,c in(('Koľko nás je?',480,300,175,'#e9f0ea'),('Kam ide vlak?',1900,330,175,'#8fdcff'),('Kde je škôlka?',500,1230,175,'#8fdcff'),('Kto triedi najviac?',1810,1230,165,'#ff9a8a'),('Koľko stojí byt?',440,760,160,'#ff9a8a'),('Kde prší?',1960,790,185,'#e9f0ea')):krieda(lambda d:d.text((x,y),t,font=F(v),fill=250,anchor='mm'),c)

@@ -149,8 +149,8 @@ def dnes() -> str:
 
 
 def poradie(p: dict) -> tuple:
-    """Kreslené, ostatné zo sietí podľa dátumu, nakoniec zásoba podľa poradia."""
-    return (2, p["poradie"], p["id"]) if p.get("zasoba") else (0 if p.get("kreslene") else 1, p["datum"], p["id"])
+    """Kreslené a tie s prednosťou (pole yt_prednost, napr. kvôli pozvánke v príbehu), ostatné zo sietí podľa dátumu, nakoniec zásoba podľa poradia."""
+    return (2, p["poradie"], p["id"]) if p.get("zasoba") else (0 if p.get("kreslene") or p.get("yt_prednost") else 1, p["datum"], p["id"])
 
 
 def vyslo(p: dict) -> bool:
@@ -171,7 +171,8 @@ def plan(vsetky: list[dict], teraz: dt.datetime, dni: int = 60) -> list[tuple[st
     ostava = [p for p in vsetky if moze_ist(p) and (vyslo(p) or p["datum"])]
     for i in range(int(hotove), dni):
         den = (teraz.date() + dt.timedelta(days=i)).isoformat()
-        p = min((p for p in ostava if vyslo(p) or p["datum"] <= den), key=poradie, default=None)
+        # druhé video dňa vychádza až po videu na YouTube, je preto na rade najskôr na druhý deň
+        p = min((p for p in ostava if vyslo(p) or (p["datum"] < den if p.get("cas") else p["datum"] <= den)), key=poradie, default=None)
         if p:
             ostava.remove(p)
             von.append((den, p))

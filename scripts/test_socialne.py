@@ -263,8 +263,65 @@ class Odkazy(unittest.TestCase):
 class Kalendar(unittest.TestCase):
     def test_jeden_denne(self):
         for w in s.WEBY + s.REELS + s.PRIBEHY:
-            dni = [q["datum"] for q in s.nacitaj(w) if q["datum"] and not q["fb"]]
-            self.assertEqual(len(dni), len(set(dni)), f"{w.nazov} {w.subor}: dva v jeden deň")
+            dni = [(q["datum"], w.reel and bool(q.get("cas"))) for q in s.nacitaj(w) if q["datum"] and not q["fb"]]
+            self.assertEqual(len(dni), len(set(dni)), f"{w.nazov} {w.subor}: dva v jeden deň a čas")
+
+    def test_druhe_video(self):
+        """Druhé video má vždy ten istý čas a nie je spoločné (dohody platia na 15:23)."""
+        for w in s.REELS:
+            for q in s.nacitaj(w):
+                if q.get("cas"):
+                    self.assertEqual(q["cas"], s.socialne_cas.VECER.strftime("%H:%M"), q["id"])
+                    self.assertFalse(q.get("spoluautori"), q["id"])
+
+
+class DruheVideo(unittest.TestCase):
+    def setUp(self):
+        s.obmedzenia.clear()
+        self.addCleanup(s.obmedzenia.clear)
+
+    def beh(self, rezim, kusy, pauza="", dnes=DNES):
+        """Vráti id videí, ktoré robot na webe Mesto poslal."""
+        von = []
+        with mock.patch.object(s, "nacitaj", return_value=kusy), mock.patch.object(s, "den_planu", return_value=dnes), mock.patch.object(s, "bez_zvuku", return_value=[]), \
+                mock.patch.object(s, "ucty", return_value=dict(U)), mock.patch.object(s.socialne_cas, "pauza_do", return_value=pauza), \
+                mock.patch.object(s, "zverejni", lambda u, q, *a: von.append(q["id"]) or []), mock.patch("builtins.print"):
+            self.assertTrue(s.spusti(s.REZIMY[rezim][0], rezim, "t", ""))
+        return von
+
+    def test_kazde_vo_svojom_case(self):
+        kusy = [p("a", datum="2027-01-10"), p("b"), p("c", cas="19:23"), p("d", datum="2027-01-10", cas="19:23"), p("e", datum=None), p("f", datum=None, cas="19:23")]
+        self.assertEqual(self.beh("reels", kusy), ["a"])
+        self.assertEqual(self.beh("vecer", kusy), ["c"])  # zmeškané d sa nedoháňa
+        self.assertEqual(self.beh("vecer", kusy, dnes=dt.date(2027, 1, 12)), [])
+        self.assertEqual({r for r, w in s.REZIMY.items() if s.VECER[0] in w}, {"vecer"})
+
+    def test_zaseknute_vecerne_nezdrzi_prve(self):
+        kusy = [p("a"), p("b", datum="2027-01-10", cas="19:23", fb=s.PREBIEHA), p("c", cas="19:23")]
+        self.assertEqual(self.beh("reels", kusy), ["a"])
+        with self.assertRaises(s.Chyba):
+            self.beh("vecer", kusy)
+
+    def test_po_obmedzeni_stoji_len_druhe(self):
+        kusy = [p("a"), p("c", cas="19:23")]
+        for pauza, ma in (("2027-01-10", ["c"]), ("2027-01-11", []), ("2027-01-13", [])):
+            self.assertEqual((self.beh("reels", kusy, pauza), self.beh("vecer", kusy, pauza)), (["a"], ma), pauza)
+        s.obmedzenia.append("x")  # blok pri prvom webe zastaví aj druhé videá ďalších webov
+        self.assertEqual((self.beh("reels", kusy), self.beh("vecer", kusy)), (["a"], []))
+
+    def test_obmedzenie_zapise_pauzu(self):
+        for kod, podkod, ma in ((200, 5258005, 1), (4, None, 1), (9, 2207042, 1), (100, None, 0), (190, None, 0)):
+            s.obmedzenia.clear()
+            odp = mock.Mock(ok=False, status_code=400, json=lambda: {"error": {"message": "x", "code": kod, "error_subcode": podkod}})
+            with mock.patch.object(s.requests, "request", return_value=odp), self.assertRaises(s.Chyba):
+                s.volaj("GET", "1", "t")
+            self.assertEqual(len(s.obmedzenia), ma, kod)
+        s.obmedzenia.append("x")
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(s.socialne_cas, "PAUZA", Path(t) / "p.json"), mock.patch.object(s, "odosli") as von, mock.patch("builtins.print"):
+            s.zapis_pauzu(DNES)
+            s.zapis_pauzu(DNES)
+            self.assertEqual(s.socialne_cas.pauza_do(), "2027-01-14")
+            von.assert_called_once()
 
 
 class Ankety(unittest.TestCase):
@@ -366,7 +423,7 @@ class Reels(unittest.TestCase):
                 self.assertLessEqual(len(q.get("spoluautori", [])), 3)
                 for meno in q.get("spoluautori", []):
                     self.assertRegex(meno, r"^[a-z0-9._]{1,30}$")
-                if q["schvalene"]:
+                if q["schvalene"] and q["datum"]:  # schválené bez dátumu = v zásobe, čaká na miesto v kalendári
                     dt.date.fromisoformat(q["datum"])
                 if q["schvalene"] and not (q["fb"] and q["ig"]):
                     self.assertEqual([c for f in s.zvuk.subory(d) if (c := s.zvuk.chyba(f))], [], q["id"])
