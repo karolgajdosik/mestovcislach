@@ -1,15 +1,15 @@
-// Anonymné počítadlo kvízov (kvíz mesta, kvíz obce, Súťaž miest, Uhádni obec): koľko kvízov sa spustilo (prvá odpoveď) a dohralo.
+// Anonymné počítadlo kvízov (kvíz o Slovensku, kvíz mesta, kvíz obce, Súťaž miest, Uhádni obec): koľko kvízov sa spustilo (prvá odpoveď) a dohralo.
 // Ukladajú sa LEN počty za kvíz a mesiac – žiadne IP adresy, identifikátory ani odpovede. Roboty sa nepočítajú
 // (kvíz spúšťa až kliknutie na odpoveď; navyše filter User-Agent a pôvodu požiadavky).
 // KV väzba SUBOJ (rovnaká ako Súboj miest), kľúč kviz:<RRRR-MM> → { "/trencin/kviz": [spustené, dohrané], … }.
 const json = (stav: number, d: unknown, cache = 'no-store') => new Response(JSON.stringify(d), { status: stav, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': cache } });
 const mesiac = (posun = 0) => { const d = new Date(); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + posun); return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Bratislava', year: 'numeric', month: '2-digit' }).format(d); };
-const PLATNY = /^\/(?:[a-z0-9-]+\/){1,3}kviz$|^\/sutaz$|^\/hadaj-obec$/;
+const PLATNY = /^\/(?:[a-z0-9-]+\/){1,3}kviz$|^\/kviz$|^\/sutaz$|^\/hadaj-obec$/;
 const ROBOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|curl|wget|python|go-http/i;
 const MAX_KVIZOV = 4000; // ochrana pred zaplnením KV podvrhnutými adresami (obcí je ~2 900, miest a súťaže pár)
 
 type Tab = Record<string, [number, number]>;
-const druh = (k: string) => (k === '/sutaz' ? 'sutaz' : k === '/hadaj-obec' ? 'hadaj' : k.split('/').length === 3 ? 'krajske' : 'obce');
+const druh = (k: string) => (k === '/sutaz' ? 'sutaz' : k === '/hadaj-obec' ? 'hadaj' : k === '/kviz' ? 'slovensko' : k.split('/').length === 3 ? 'krajske' : 'obce');
 
 export const onRequestPost = async ({ request, env }: any) => {
   if (!env.SUBOJ) return json(503, { ok: false });

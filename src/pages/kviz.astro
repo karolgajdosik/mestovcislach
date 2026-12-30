@@ -1,0 +1,33 @@
+---
+// Kvíz o celom Slovensku: otázky zo src/lib/kviz-slovensko.ts a hľadanie miest ťuknutím do mapy. ?t=<téma> otvorí rovno tému.
+import Base from '../layouts/Base.astro';
+import '../styles/stranka.css';
+import KvizHra from '../components/KvizHra.astro';
+import { kvizSlovensko } from '../lib/kviz-slovensko';
+import { MESTA } from '../mesta';
+const otazky = kvizSlovensko();
+const temy = [...new Set(otazky.map((o) => o.tema)), 'Na mape'];
+---
+<Base title="Kvíz o Slovensku: rozsvieťte mapu – mestovcislach.sk" description={`${otazky.length} otázok o slovenských mestách, obciach a ľuďoch a hľadanie 141 miest na mape. Každá správna odpoveď rozsvieti ďalšie obce.`} og="/og/kviz-slovensko.jpg">
+  <KvizHra kluc="slovensko" nazov="Slovensko" titul="Kvíz o Slovensku" otazky={otazky} naMape>
+    <Fragment slot="uvod">
+      <h1>Rozsvieťte Slovensko</h1>
+      <p>Desať otázok o našich mestách, obciach a ľuďoch. Mapa zhasne a každá správna odpoveď na nej rozsvieti ďalších 289 obcí.</p>
+      <button type="button" class="kz-hlavne" data-kz="start">Začať kvíz</button>
+      <p class="kz-rekord" hidden></p>
+      <div class="kz-temy" role="group" aria-label="Alebo si vyberte tému">{temy.map((t) => <button type="button" data-kz="start" data-tema={t}>{t}</button>)}</div>
+    </Fragment>
+    <section slot="pod">
+      <h2>Kvíz o jednom meste</h2>
+      <ul class="kz-ine">{MESTA.filter((m) => m.aktivne).map((m) => <li><a href={`/${m.slug}/kviz`} translate="no">{m.nazov}</a></li>)}<li><a href="/hry/">Všetky hry</a></li></ul>
+    </section>
+  </KvizHra>
+</Base>
+
+<script>
+  import { Hra } from '../scripts/kviz-hra';
+  const el = document.getElementById('kviz')!, h = new Hra(el);
+  const t = new URLSearchParams(location.search).get('t');
+  if (t && t !== 'Na mape') el.querySelector<HTMLElement>(`[data-tema="${CSS.escape(t)}"]`)?.click();
+  if (import.meta.env.DEV) (window as any).__hra = h;
+</script>
