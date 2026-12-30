@@ -5,6 +5,10 @@ const cis = (v, d = 0) => v.toLocaleString('sk-SK', { minimumFractionDigits: d, 
 // Popis posunutý od bodu, s vodiacou čiarou (pole body v šablóne scena)
 const popisBodu = ([x, y], [dx, dy], farba) => [x + dx, y + dy, farba, [x, y]];
 
+// Farebná legenda namiesto vety a veľké číslo s popisom pod ním (pole body)
+const farby = (z) => z.map(([t, f]) => `<span style="position:static;color:${f};margin-right:30px">● ${t}</span>`).join('');
+const velke = (v, t) => `<b style="font:700 68px/1 JB;letter-spacing:-.06em">${v}</b>${t && `<br>${t}`}`;
+
 export const REELS = {
   'mesto/obce-od-1993': (D) => {
     const n = D.roky.length - 1, x = D.historia.filter((o) => o.r[0] && o.r[n]), hore = x.filter((o) => o.r[n] > o.r[0]).length, dole = x.filter((o) => o.r[n] < o.r[0]).length;
@@ -701,4 +705,187 @@ export const REELS = {
     text: 'Koľko poslancov si môže vyžiadať schôdzu Národnej rady?\n\nAspoň tridsať, teda pätina zo všetkých 150. Predseda ju potom zvolá tak, aby sa začala do siedmich dní.\n\nTipli ste si správne?\n\nZdroj: Ústava Slovenskej republiky, čl. 83',
     tagy: '#slovensko #parlament #narodnarada #kviz #ustava',
   }),
+  // Mesto v číslach, 17. až 31. 1. 2027, scény januar-6.py
+  'mesto/hranica-alebo-krajske': (D) => ({
+    kontrola: D.obci === 2887,
+    obraz: { typ: 'scena', scena: ['j6-hran-0', 'j6-hran'], posun: 90, nadpis: 'Máš bližšie do cudziny, či do krajského mesta?', velkostNadpisu: 78, cislo: 1869, velkost: 150, vy: 1385, veta: farby([['bližšie k hranici', '#ff9a4d'], ['ku krajskému mestu', '#7f9dff']]), zaver: 'Hranicu má bližšie takmer 65\u00a0% obcí.', zdroj: 'Zdroj: hranice © OpenStreetMap, výpočet' },
+    text: 'Máš to bližšie do cudziny, alebo do krajského mesta?\n\nZ 2 887 obcí má hranicu bližšie až 1 869, teda takmer 65 %. Na mape sú oranžové. Modré majú bližšie krajské mesto.\n\nNajďalej od hranice je Krahule pri Kremnici, asi 72 km.\n\nNapíš svoju obec a tipni si, na ktorej strane je.\n\nZdroj: hranice a poloha obcí © OpenStreetMap, vzdušná vzdialenosť od stredu obce, vlastný výpočet',
+    tagy: '#slovensko #mestovcislach #mapa #hranica #obec',
+  }),
+  'mesto/najmensie-mesto': (D) => {
+    const o = (n) => D.obce.find((x) => x.n === n).obyv;
+    return {
+      kontrola: o('Dudince') === 1377 && o('Modrý Kameň') === 1634 && o('Spišská Stará Ves') === 2131,
+      obraz: { typ: 'kviz3d', scena: ['j6-dudi-0', 'j6-dudi'], posun: -125, nadpis: 'Ktoré slovenské mesto je najmenšie?', velkostNadpisu: 84, moznosti: ['Modrý Kameň', 'Spišská Stará Ves', 'Dudince'], spravna: 2, vysvetlenie: 'Dudince majú 1\u00a0377\u00a0obyvateľov, Modrý Kameň 1\u00a0634.', zdroj: 'Zdroj: ŠÚ SR, 31. 12. 2025' },
+      text: `Ktoré slovenské mesto je najmenšie?\n\nDudince. Kúpeľné mestečko na juhu má ${cis(o('Dudince'))} obyvateľov. Nasleduje Modrý Kameň (${cis(o('Modrý Kameň'))}) a Spišská Stará Ves (${cis(o('Spišská Stará Ves'))}).\n\nMestom sa obec nestane sama od seba, musí ju zaň vyhlásiť parlament.\n\nVyšiel ti tip?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025`,
+      tagy: '#slovensko #mestovcislach #kviz #dudince #mesto',
+    };
+  },
+  'mesto/kde-sa-zosuva-svah': () => {
+    const b = body('j6-zosu');
+    return {
+      obraz: { typ: 'scena', scena: ['j6-zosu-0', 'j6-zosu'], posun: 90, nadpis: 'Kde sa na Slovensku zosúva svah?', velkostNadpisu: 84, body: [['Nová Bystrica<br><b>230</b>', ...popisBodu(b['Nová Bystrica'], [150, -110], '#ffd84d')], ['Oščadnica<br><b>123</b>', ...popisBodu(b['Oščadnica'], [-190, -60], '#ffffff')], ['Zázrivá<br><b>141</b>', ...popisBodu(b['Zázrivá'], [290, -60], '#ffffff')], ['Handlová<br><b>175</b>', ...popisBodu(b['Handlová'], [-200, 250], '#ffffff')], ['Stakčín<br><b>139</b>', ...popisBodu(b['Stakčín'], [-75, -130], '#ffffff')]], vy: 1385, veta: 'Čím červenšie, tým viac zosuvov.', zaver: 'Geológovia ich evidujú 16\u00a0142 v\u00a01\u00a0449\u00a0obciach.', zdroj: 'Zdroj: ŠGÚDŠ, Atlas máp stability svahov' },
+      text: 'Kde sa na Slovensku zosúva svah?\n\nGeológovia evidujú 16 142 zosuvov v 1 449 obciach. Najviac ich majú:\n• Nová Bystrica 230\n• Handlová 175\n• Zázrivá 141\n• Stakčín 139\n• Oščadnica 123\n\nVäčšina zosuvov je dnes pokojná. Pred stavbou domu sa však oplatí pozrieť, či niektorý nie je pod pozemkom.\n\nMáte zosuv vo svojej obci?\n\nZdroj: Štátny geologický ústav Dionýza Štúra, Atlas máp stability svahov, vlastný výpočet podľa hraníc obcí',
+      tagy: '#slovensko #mestovcislach #mapa #priroda #kysuce',
+    };
+  },
+  'mesto/zilinsky-kraj': (D) => {
+    const b = body('j6-zilk');
+    return {
+      kontrola: D.obce.filter((o) => o.kraj === 'Žilinský kraj').length === 315 && D.obce.filter((o) => o.kraj === 'Žilinský kraj').reduce((a, o) => a + o.obyv, 0) === 684190 && D.mestaKraje.find((k) => k.n === 'Žilinský kraj').p === 19,
+      obraz: { typ: 'scena', scena: ['j6-zilk-0', 'j6-zilk'], posun: 60, nadpis: 'Žilinský kraj v\u00a0troch\u00a0číslach', velkostNadpisu: 88, body: [[velke('684 190', 'obyvateľov'), b.u[0], b.u[1] - 75, '#ffd84d'], [velke('315', 'obcí, z toho 19 miest'), b.l[0] + 20, b.l[1] + 60, '#7dffb4'], [velke('−6 244', 'ľudí za 10 rokov'), b.r[0], b.r[1] + 60, '#ff8a9a']], vy: 1395, veta: '', zaver: 'Býva tu každý ôsmy človek na Slovensku.', zdroj: 'Zdroj: ŠÚ SR, 31. 12. 2025' },
+      text: 'Žilinský kraj za 15 sekúnd:\n\n• 684 190 obyvateľov, teda asi každý ôsmy človek na Slovensku\n• 315 obcí, z toho 19 miest\n• za desať rokov o 6 244 ľudí menej\n\nČasť rozdielu spravilo sčítanie v roku 2021, ktoré počty obyvateľov spresnilo.\n\nČo ešte by mal o Žilinskom kraji každý vedieť?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025 a 31. 12. 2015',
+      tagy: '#slovensko #mestovcislach #zilina #zilinskykraj #obec',
+    };
+  },
+  'mesto/obce-s-vodou': (D) => {
+    const b = body('j6-voda'), O = [['Hamuliakovo', '39,5'], ['Kalinkovo', '36,3'], ['Šamorín', '33,6'], ['Zalužice', '27,1']];
+    return {
+      kontrola: O.every(([n]) => D.obce.some((o) => o.n === n && o.obyv > 1000)),
+      obraz: { typ: 'scena', scena: ['j6-voda-0', 'j6-voda'], posun: -30, nadpis: 'Kde voda zaberá aj tretinu obce?', velkostNadpisu: 84, body: O.map(([n, v], i) => [`${n} <b style="font-size:40px">${v} %</b>`, b['d' + i][0], b['d' + i][1] - (i < 2 ? 4 : -22), i ? '#ffffff' : '#ffd84d']), vy: 1378, veta: 'Sto štvorčekov je celá obec, modré sú voda.', zaver: 'Najviac vody má Hamuliakovo pri Dunaji.', zdroj: `Zdroj: ŠÚ SR, ${D.rokUzemia}` },
+      text: 'Predstav si obec, kde voda zaberá viac než tretinu územia.\n\nMedzi obcami nad 1 000 obyvateľov majú najviac vody:\n• Hamuliakovo 39,5 %\n• Kalinkovo 36,3 %\n• Šamorín 33,6 %\n• Zalužice 27,1 %\n\nPrvé tri ležia pri Dunaji a vodnom diele Gabčíkovo, Zalužice pri Zemplínskej šírave.\n\nKde máš k vode najbližšie ty?\n\nZdroj: Štatistický úrad SR, druhy pozemkov, 2025',
+      tagy: '#slovensko #mestovcislach #voda #dunaj #zemplinskasirava',
+    };
+  },
+  'mesto/uhadni-mince': (D) => {
+    const n = D.obce.find((x) => x.n === 'Kremnica').obyv;
+    return {
+      kontrola: n === 4586,
+      obraz: { typ: 'kviz3d', scena: ['j6-krem-0', 'j6-krem'], posun: -135, nadpis: 'Uhádni mesto: mincovňu tu majú od roku\u00a01328', velkostNadpisu: 78, moznosti: ['Banská Štiavnica', 'Kremnica', 'Nová Baňa'], spravna: 1, vysvetlenie: 'Je to Kremnica. Má 4\u00a0586\u00a0obyvateľov a les na 68\u00a0% územia.', zdroj: 'Zdroj: Mincovňa Kremnica; ŠÚ SR, 31. 12. 2025' },
+      text: `Uhádni mesto: mincovňu tu majú od roku 1328.\n\nKremnica. Mince sa tu razia aj dnes. Mesto má ${cis(n)} obyvateľov a lesy pokrývajú 68 % jeho územia.\n\nVyšiel ti tip na prvý pokus?\n\nZdroj: Mincovňa Kremnica; Štatistický úrad SR, 2025`,
+      tagy: '#slovensko #mestovcislach #kviz #kremnica #mince',
+    };
+  },
+  'mesto/kolko-ludi-sa-pristahovalo': (D) => {
+    const b = body('j6-migr'), V = [3950, 3724, 3953, 3646, 4359, 2334, 998, 1393, 2412, 1455];
+    return {
+      kontrola: D.rokyPohyb.join() === '2016,2017,2018,2019,2020,2021,2022,2023,2024,2025',
+      obraz: { typ: 'scena', scena: ['j6-migr-0', 'j6-migr'], posun: 40, nadpis: 'O koľko ľudí viac sa k nám prisťahovalo, než odišlo?', velkostNadpisu: 74, body: D.rokyPohyb.flatMap((r, i) => [[`<b style="font-size:25px;letter-spacing:-.07em;word-spacing:-.3em">${cis(V[i])}</b>`, b['h' + r][0], b['h' + r][1] - 14, i === 4 ? '#ffd84d' : '#ffffff'], [`<span style="position:static;font-size:23px">${r}</span>`, b['r' + r][0], b['r' + r][1] + 50, '#b9c6dd']]), vy: 1385, veta: 'Jeden kufor je 100\u00a0ľudí.', zaver: 'Za desať rokov spolu o 28\u00a0224\u00a0ľudí viac.', zdroj: 'Zdroj: ŠÚ SR, zmena trvalého pobytu' },
+      text: 'O koľko ľudí viac sa k nám prisťahovalo, než sa odsťahovalo?\n\nNajviac v roku 2020, o 4 359. V roku 2025 to bolo 1 455. Za desať rokov spolu 28 224 ľudí.\n\nRáta sa len trvalý pobyt. Kto odišiel do zahraničia a pobyt si nezrušil, v číslach chýba.\n\nPrekvapilo ťa to?\n\nZdroj: Štatistický úrad SR, zahraničné sťahovanie 2016 až 2025',
+      tagy: '#slovensko #mestovcislach #stahovanie #obyvatelia #statistika',
+    };
+  },
+  'mesto/drevene-kostoly-unesco': () => {
+    const b = body('j6-kost'), P = { Tvrdošín: [-50, -145], Leštiny: [-215, -30], Hronsek: [-120, 150], Kežmarok: [0, -165], Hervartov: [-165, 160], Ladomirová: [-55, 260], Bodružal: [-25, -135], 'Ruská Bystrá': [-85, 125] };
+    return {
+      obraz: { typ: 'scena', scena: ['j6-kost-0', 'j6-kost'], posun: 80, nadpis: 'Kde stojí osem drevených kostolov z UNESCO?', velkostNadpisu: 80, body: Object.entries(P).map(([n, d]) => [n, ...popisBodu(b[d[1] > 0 ? n + '_d' : n], d, '#ffd84d')]), vy: 1385, veta: 'Postavili ich od 16. do 18. storočia.', zaver: 'V zozname UNESCO sú od roku\u00a02008.', zdroj: 'Zdroj: UNESCO, Svetové dedičstvo' },
+      text: 'Osem drevených kostolov zo Slovenska je v zozname svetového dedičstva UNESCO. Pribudli v roku 2008.\n\n• rímskokatolícke: Hervartov, Tvrdošín\n• evanjelické: Kežmarok, Leštiny, Hronsek\n• gréckokatolícke: Bodružal, Ladomirová, Ruská Bystrá\n\nPostavili ich od 16. do 18. storočia.\n\nKtorý z nich poznáš?\n\nZdroj: UNESCO, Drevené chrámy v slovenskej časti Karpatského oblúka',
+      tagy: '#slovensko #mestovcislach #unesco #drevenekostoly #pamiatky',
+    };
+  },
+  'mesto/jediny-kandidat': () => {
+    const b = body('j6-kand');
+    return {
+      obraz: { typ: 'scena', scena: ['j6-kand-0', 'j6-kand'], posun: 40, nadpis: 'V 1\u00a0007\u00a0obciach bol na starostu jediný kandidát', velkostNadpisu: 80, body: [[velke('49,6 %', 'obcí do 500 ľudí'), b.l[0] - 5, b.l[1] + 25, '#ffd84d'], [velke('5,1 %', 'obcí nad 5 000 ľudí'), b.r[0], b.r[1] + 25, '#7dffb4']], vy: 1395, veta: '', zaver: 'Je to viac než tretina všetkých obcí.', zdroj: 'Zdroj: ŠÚ SR, komunálne voľby 2026' },
+      text: 'V 1 007 obciach a mestách mal vo voľbách 24. októbra 2026 post starostu či primátora jediného kandidáta. Je to viac než tretina.\n\nZáleží na veľkosti:\n• do 500 obyvateľov: takmer každá druhá obec (49,6 %)\n• nad 5 000 obyvateľov: 7 zo 137 (5,1 %)\n\nKoľko kandidátov bolo u vás?\n\nZdroj: Štatistický úrad SR, výsledky volieb do orgánov samosprávy obcí 2026, 2 881 obcí',
+      tagy: '#slovensko #mestovcislach #volby #starosta #obec',
+    };
+  },
+  'mesto/susedia-vysokych-tatier': () => ({
+    obraz: { typ: 'kviz3d', scena: ['j6-sus-0', 'j6-sus'], posun: -190, nadpis: 'S koľkými obcami susedia Vysoké Tatry?', velkostNadpisu: 82, moznosti: ['S deviatimi', 'S osemnástimi', 'S dvadsiatimi siedmimi'], spravna: 2, vysvetlenie: 'Je ich 27. Košice majú susedov 26, Bratislava 10.', zdroj: 'Zdroj: hranice obcí © OpenStreetMap' },
+    text: 'S koľkými obcami susedí mesto Vysoké Tatry?\n\nS dvadsiatimi siedmimi, viac než hociktoré iné na Slovensku. Košice majú susedov 26 a Bratislava 10. Rátame len slovenské obce.\n\nMesto je totiž natiahnuté popod celé pohorie a má 360 km².\n\nKoľko susedov má tvoja obec?\n\nZdroj: hranice obcí © OpenStreetMap, vlastný výpočet; rozloha ŠÚ SR',
+    tagy: '#slovensko #mestovcislach #kviz #vysoketatry #tatry',
+  }),
+  'mesto/presovsky-kraj': (D) => {
+    const b = body('j6-pres'), K = D.obce.filter((o) => o.kraj === 'Prešovský kraj');
+    return {
+      kontrola: K.length === 664 && K.reduce((a, o) => a + o.obyv, 0) === 810075,
+      obraz: { typ: 'scena', scena: ['j6-pres-0', 'j6-pres'], posun: 38, nadpis: 'Prešovský kraj v\u00a0troch\u00a0číslach', velkostNadpisu: 88, body: [[velke('810 075', 'obyvateľov'), b.u[0], b.u[1] - 65, '#ffd84d'], [velke('664', 'obcí'), b.l[0], b.l[1] - 5, '#7dffb4'], [velke('146 555', 'detí do 15 rokov'), b.deti[0], b.deti[1] + 60, '#8fd0ff']], vy: 1395, veta: '', zaver: 'Všetko tri je najviac zo všetkých krajov.', zdroj: 'Zdroj: ŠÚ SR, 31. 12. 2025' },
+      text: 'Prešovský kraj za 15 sekúnd:\n\n• 810 075 obyvateľov\n• 664 obcí\n• 146 555 detí do 15 rokov, teda 18,1 % ľudí\n\nVo všetkých troch číslach je prvý medzi krajmi.\n\nČo ešte by mal o Prešovskom kraji každý vedieť?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025',
+      tagy: '#slovensko #mestovcislach #presov #presovskykraj #deti',
+    };
+  },
+  'mesto/vyrobene-u-nas': () => {
+    const b = body('j6-vyro'), O = ['Modranská<br>majolika', 'Piešťanské<br>bahno', 'Zázrivský<br>korbáčik', 'Trstenská<br>keramika', 'Detvianska<br>výšivka', 'Kyjatické<br>hračky', 'Bardejovský<br>med', 'Tkanina<br>z Kostolian'];
+    return {
+      obraz: { typ: 'scena', scena: ['j6-vyro-0', 'j6-vyro'], posun: 70, nadpis: 'Ktoré výrobky majú chránené meno?', velkostNadpisu: 84, body: O.map((t, i) => [t, Math.min(915, Math.max(150, b['d' + i][0])), b['d' + i][1] + (i < 4 ? -320 : 25), ['#ffd84d', '#ffffff', '#7dffb4', '#ffffff'][i % 4]]), vy: 1395, veta: '', zaver: 'Chráni ich slovenský alebo európsky register.', zdroj: 'Zdroj: ÚPV SR; register EÚ eAmbrosia' },
+      text: 'Tieto výrobky majú v mene miesto, odkiaľ pochádzajú, a to meno je chránené:\n\n• Modranská majolika\n• Piešťanské bahno\n• Zázrivský korbáčik\n• Trstenská keramika\n• Detvianska výšivka\n• Kyjatické hračky\n• Bardejovský med\n• Tkanina z Kostolian nad Hornádom\n\nNie je to celý zoznam. Ktorý výrobok by sme mali doplniť od vás?\n\nZdroj: Úrad priemyselného vlastníctva SR; register zemepisných označení EÚ',
+      tagy: '#slovensko #mestovcislach #remesla #tradicie #vyrobeneNaSlovensku',
+    };
+  },
+  'mesto/starosta-o-jeden-hlas': () => {
+    const b = body('j6-hlas');
+    return {
+      obraz: { typ: 'scena', scena: ['j6-hlas-0', 'j6-hlas'], posun: 40, nadpis: 'Keď na starostovi rozhodne jediný hlas', velkostNadpisu: 82, body: [[velke('145', 'hlasov'), b.a[0], b.a[1] + 55, '#ffd84d'], [velke('144', 'hlasov'), b.b[0], b.b[1] + 55, '#8fd0ff']], vy: 1395, veta: '', zaver: 'Jeden hlas rozhodol v\u00a018\u00a0obciach.', zdroj: 'Zdroj: ŠÚ SR, komunálne voľby 2026; na obrázku Šumiac' },
+      text: 'Má tvoj hlas váhu? Vo voľbách 24. októbra 2026 rozhodol o starostovi jediný hlas v 18 obciach.\n\nNapríklad:\n• Šumiac 145 : 144\n• Veľké Kapušany 1 315 : 1 314\n• Jalová 19 : 18\n\nV ďalších šiestich obciach skončili prví dvaja úplne rovnako.\n\nPoznáš podobný príbeh aj zo svojho okolia?\n\nZdroj: Štatistický úrad SR, výsledky volieb do orgánov samosprávy obcí 2026, vlastný výpočet',
+      tagy: '#slovensko #mestovcislach #volby #starosta #hlasovanie',
+    };
+  },
+  'mesto/radon-pod-nohami': () => {
+    const b = body('j6-rado');
+    return {
+      obraz: { typ: 'scena', scena: ['j6-rado-0', 'j6-rado'], posun: 80, nadpis: 'Kde je pod nohami najviac radónu?', velkostNadpisu: 84, body: [['Marianka', ...popisBodu(b.Marianka, [150, -150], '#ff9aa6')], ['Dobšiná', ...popisBodu(b['Dobšiná'], [-60, 240], '#ff9aa6')], ['Spišská Nová Ves', ...popisBodu(b['Spišská Nová Ves'], [-40, -190], '#ff9aa6')], ['Viničky', ...popisBodu(b['Viničky'], [-40, 190], '#ff9aa6')]], vy: 1385, veta: farby([['vysoké', '#ff7a86'], ['stredné', '#ffb04d'], ['nízke riziko', '#5fd0b0']]), zaver: 'Vysoké riziko prevažuje v\u00a04\u00a0obciach.', zdroj: 'Zdroj: ŠGÚDŠ, mapa radónového rizika' },
+      text: 'Radón je plyn z hornín, ktorý nevidno ani necítiť. Do domu sa dostáva z podložia.\n\nPodľa geologickej mapy prevažuje:\n• vysoké riziko v 4 obciach: Marianka, Dobšiná, Spišská Nová Ves a Viničky\n• stredné v 1 808 obciach\n• nízke v 1 073 obciach\n\nMapa ukazuje podložie, nie konkrétny dom. Ten povie až meranie.\n\nMáte doma radón zmeraný?\n\nZdroj: Štátny geologický ústav Dionýza Štúra, mapa radónového rizika, prevládajúca kategória na území obce',
+      tagy: '#slovensko #mestovcislach #mapa #radon #byvanie',
+    };
+  },
+  'mesto/uhadni-pralesy': (D) => {
+    const n = D.obce.find((x) => x.n === 'Snina').obyv;
+    return {
+      kontrola: n === 17612,
+      obraz: { typ: 'kviz3d', scena: ['j6-snin-0', 'j6-snin'], posun: -200, nadpis: 'Uhádni mesto: najbližšie k pralesom Polonín', velkostNadpisu: 78, moznosti: ['Medzilaborce', 'Snina', 'Stropkov'], spravna: 1, vysvetlenie: 'Je to Snina. Má 17\u00a0612\u00a0ľudí a les na 61\u00a0% územia.', zdroj: 'Zdroj: ŠÚ SR, 2025' },
+      text: `Uhádni mesto: má najbližšie k pralesom Polonín.\n\nSnina. Bukové pralesy v Národnom parku Poloniny patria do svetového dedičstva UNESCO. Samotné mesto má ${cis(n)} obyvateľov a lesy pokrývajú 61 % jeho územia.\n\nPoznáš Poloniny?\n\nZdroj: Štatistický úrad SR, 2025; UNESCO`,
+      tagy: '#slovensko #mestovcislach #kviz #snina #poloniny',
+    };
+  },
+  'mesto/most-na-jednom-pylone': () => {
+    const b = body('j6-most');
+    return {
+      obraz: { typ: 'scena', scena: ['j6-most-0', 'j6-most'], posun: 40, nadpis: 'Most, ktorý drží na jedinom pylóne', velkostNadpisu: 84, body: [['pylón<br><b style="font-size:44px">84,6 m</b>', ...popisBodu(b.pylon, [210, -60], '#ffd84d')], ['dĺžka<br><b style="font-size:44px">430,8 m</b>', b.dlzka[0], b.dlzka[1] - 60, '#ffffff'], ['v Dunaji <b style="font-size:44px">0</b> pilierov', b.dunaj[0], b.dunaj[1] + 60, '#8fd0ff']], vy: 1395, veta: '', zaver: 'Otvorili ho 26. augusta 1972, váži 7\u00a0537\u00a0ton.', zdroj: 'Zdroj: TASR' },
+      text: 'Most SNP v Bratislave drží na jedinom pylóne a v Dunaji nemá ani jeden pilier.\n\n• otvorený 26. augusta 1972\n• dĺžka 430,8 metra\n• hmotnosť ocele 7 537 ton\n• pylón vysoký 84,6 metra\n\nV jednej nohe pylónu je výťah, v druhej schodisko so 430 schodmi.\n\nVyhliadka hore, alebo pohľad z nábrežia?\n\nZdroj: TASR',
+      tagy: '#slovensko #mestovcislach #bratislava #mostsnp #dunaj',
+    };
+  },
+  'mesto/trnavsky-kraj': (D) => {
+    const b = body('j6-trna'), K = D.obce.filter((o) => o.kraj === 'Trnavský kraj');
+    return {
+      kontrola: K.length === 251 && K.reduce((a, o) => a + o.obyv, 0) === 565462,
+      obraz: { typ: 'scena', scena: ['j6-trna-0', 'j6-trna'], posun: 60, nadpis: 'Trnavský kraj v\u00a0troch\u00a0číslach', velkostNadpisu: 88, body: [[velke('565 462', 'obyvateľov'), b.u[0], b.u[1] - 65, '#ffd84d'], [velke('251', 'obcí'), b.l[0] - 60, b.l[1] + 60, '#8fd0ff'], [velke('+5 765', 'ľudí za 10 rokov'), b.r[0] + 20, b.r[1] + 60, '#7dffb4']], vy: 1395, veta: '', zaver: 'Okrem neho za 10 rokov narástol len Bratislavský.', zdroj: 'Zdroj: ŠÚ SR, 31. 12. 2025' },
+      text: 'Trnavský kraj za 15 sekúnd:\n\n• 565 462 obyvateľov\n• 251 obcí\n• za desať rokov o 5 765 ľudí viac\n\nOkrem neho za ten čas narástol už len Bratislavský kraj. Časť zmien spravilo sčítanie v roku 2021, ktoré počty spresnilo.\n\nČo ešte by mal o Trnavskom kraji každý vedieť?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025 a 31. 12. 2015',
+      tagy: '#slovensko #mestovcislach #trnava #trnavskykraj #obec',
+    };
+  },
+  'mesto/najsevernejsia-obec': (D) => {
+    const s = D.obce.filter((o) => o.p).sort((a, b) => b.p[0] - a.p[0]);
+    return {
+      kontrola: s[0].n === 'Oravská Polhora' && s.at(-1).n === 'Patince',
+      obraz: { typ: 'kviz3d', scena: ['j6-sev-0', 'j6-sev'], posun: -160, nadpis: 'Ktorá obec je na Slovensku najsevernejšie?', velkostNadpisu: 80, moznosti: ['Skalité', 'Oravská Polhora', 'Ždiar'], spravna: 1, vysvetlenie: 'Na opačnom konci, najjužnejšie, sú Patince.', zdroj: 'Zdroj: poloha obcí © OpenStreetMap' },
+      text: 'Ktorá obec je na Slovensku najsevernejšie?\n\nOravská Polhora pod Babou horou. Najjužnejšie sú Patince pri Dunaji, najzápadnejšie Záhorská Ves a najvýchodnejšie Nová Sedlica.\n\nKtorú z týchto štyroch poznáš?\n\nZdroj: poloha obcí © OpenStreetMap',
+      tagy: '#slovensko #mestovcislach #kviz #orava #oravskapolhora',
+    };
+  },
+  'mesto/skoly-do-20-ziakov': (D) => {
+    const b = body('j6-skol');
+    return {
+      kontrola: D.skoly.obci === 1385,
+      obraz: { typ: 'scena', scena: ['j6-skol-0', 'j6-skol'], posun: 95, nadpis: 'Celá škola sa zmestí do jednej triedy', velkostNadpisu: 82, body: [[velke('102 obcí', ''), b.trieda[0], b.trieda[1] - 75, '#ffd84d']], vy: 1385, veta: 'má v základnej škole najviac 20\u00a0žiakov.', zaver: 'Vyšná Sitnica má v škole len päť žiakov.', zdroj: 'Zdroj: MŠVVaM SR, mapa škôl, 6. 11. 2026' },
+      text: 'Celá škola sa zmestí do jednej triedy. V 102 obciach má základná škola najviac 20 žiakov.\n\nNajmenej ich má Vyšná Sitnica (5) a Oľšov (6). Základnú školu má spolu 1 385 obcí.\n\nKoľko vás bolo v triede?\n\nZdroj: Ministerstvo školstva SR, Digitálna mapa škôl, 6. 11. 2026, súčet za obec',
+      tagy: '#slovensko #mestovcislach #skola #ziaci #obec',
+    };
+  },
+  'mesto/uhadni-bazilika': (D) => {
+    const n = D.obce.find((x) => x.n === 'Štúrovo').obyv;
+    return {
+      kontrola: n === 9221,
+      obraz: { typ: 'kviz3d', scena: ['j6-stur-0', 'j6-stur'], posun: -105, nadpis: 'Uhádni mesto: z nábrežia vidno baziliku', velkostNadpisu: 80, moznosti: ['Komárno', 'Štúrovo', 'Šamorín'], spravna: 1, vysvetlenie: 'Je to Štúrovo. Na druhom brehu Dunaja leží Ostrihom.', zdroj: 'Zdroj: ŠÚ SR, 31. 12. 2025' },
+      text: `Uhádni mesto: z nábrežia vidno baziliku v susednom štáte.\n\nŠtúrovo. Na druhom brehu Dunaja leží maďarský Ostrihom, spája ich Most Márie Valérie. Štúrovo má ${cis(n)} obyvateľov a voda zaberá 16 % jeho územia.\n\nKtorý breh máš radšej?\n\nZdroj: Štatistický úrad SR, 2025`,
+      tagy: '#slovensko #mestovcislach #kviz #sturovo #dunaj',
+    };
+  },
+  'mesto/chranene-stromy': () => ({
+    obraz: { typ: 'kviz3d', scena: ['j6-stro-0', 'j6-stro'], posun: -190, nadpis: 'Ktorá obec má najviac chránených stromov?', velkostNadpisu: 80, moznosti: ['Banská Bystrica', 'Komárno', 'Ľubochňa'], spravna: 2, vysvetlenie: 'Má ich 111, Banská Bystrica 83 a Komárno 67.', zdroj: 'Zdroj: ŠOP SR, 6. 11. 2026' },
+    text: 'Ktorá obec má najviac chránených stromov?\n\nĽubochňa v okrese Ružomberok, je ich tam 111. Predbehla aj krajské mestá:\n• Ľubochňa 111\n• Banská Bystrica 83\n• Komárno 67\n• Revúca 40\n• Košice 37\n\nPoznáš chránený strom vo svojom okolí?\n\nZdroj: Štátna ochrana prírody SR, chránené stromy, 6. 11. 2026',
+    tagy: '#slovensko #mestovcislach #kviz #stromy #priroda',
+  }),
+  'mesto/kolko-sme-zastavali': () => ({
+    obraz: { typ: 'scena', scena: ['j6-zast-0', 'j6-zast'], posun: 40, nadpis: 'Koľko Slovenska zastaviame za jeden deň?', velkostNadpisu: 82, vy: 1370, veta: 'Priemerne plochu troch futbalových ihrísk.', zaver: 'Za desať rokov pribudlo 7\u00a0772\u00a0hektárov.', zdroj: 'Zdroj: ŠÚ SR, 2015 až 2025' },
+    text: 'Koľko Slovenska zastaviame za jeden deň?\n\nPriemerne 2,1 hektára, teda asi tri futbalové ihriská. Za desať rokov pribudlo 7 772 hektárov zastavaných plôch a nádvorí.\n\nNajviac pribudlo:\n• Bratislava 411 ha\n• Nitra 171 ha\n• Prešov 131 ha\n• Senec 124 ha\n\nKde je tá zmena najviac vidieť u vás?\n\nZdroj: Štatistický úrad SR, druhy pozemkov 2015 až 2025, vlastný výpočet. Do zastavaných plôch patria aj dvory a cesty.',
+    tagy: '#slovensko #mestovcislach #vystavba #priroda #obec',
+  }),
+  'mesto/kam-tecie-poprad': () => ({
+    obraz: { typ: 'kviz3d', scena: ['j6-popr-0', 'j6-popr'], posun: -110, nadpis: 'Do ktorého mora tečie rieka Poprad?', velkostNadpisu: 84, moznosti: ['Do Čierneho', 'Do Baltského', 'Do Severného'], spravna: 1, vysvetlenie: 'Cez Dunajec a Vislu. Ostatné veľké rieky tečú do Čierneho.', zdroj: 'Zdroj: MŽP SR; rieky © OpenStreetMap' },
+    text: 'Do ktorého mora tečie rieka Poprad?\n\nDo Baltského. Poprad sa v Poľsku vlieva do Dunajca a ten do Visly. Aj časť dažďa z Tatier tak skončí pri Gdansku.\n\nVäčšina Slovenska, asi 96 % územia, patrí k Dunaju a k Čiernemu moru.\n\nVyšiel ti tip?\n\nZdroj: Ministerstvo životného prostredia SR, Plán manažmentu povodia Visly; rieky © OpenStreetMap',
+    tagy: '#slovensko #mestovcislach #kviz #poprad #rieka',
+  }),
+  // Koniec videí 17. až 31. 1. 2027
 };
