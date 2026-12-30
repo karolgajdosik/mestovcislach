@@ -1,7 +1,7 @@
 {
   "id": "kod-na-krabicke",
-  "datum": null,
-  "schvalene": false,
+  "datum": "2027-02-10",
+  "schvalene": true,
   "nahlad_ms": 2000,
   "text": "Načo je malý štvorcový kód na krabičke lieku?\n\nJe v ňom kód výrobku, číslo šarže, dátum spotreby a jedinečné číslo práve tejto krabičky. Lekárnik ho pri výdaji naskenuje, systém overí pravosť a krabičku označí ako vydanú.\n\nNa krabičke je aj prvok, na ktorom vidno, či ju už niekto otvoril. Všimni si ho, keď si liek preberáš.\n\nNa Slovensku to platí od 9. februára 2019, a to takmer pre všetky lieky na predpis.\n\nVšimol si si ho už?\n\nZdroj: zákon č. 362/2011 Z. z., § 61, a ŠÚKL, stav k 30. 12. 2026\nHlas: umelá inteligencia.",
   "tagy": "#doplatkyliekov #lieky #lekaren #bezpecnost #slovensko",

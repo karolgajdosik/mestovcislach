@@ -11,7 +11,7 @@ import NajdiObec from '../components/NajdiObec.astro';
 import MojPrehlad from '../components/MojPrehlad.astro';
 import MojaObec from '../components/MojaObec.astro';
 import PasPodklady from '../components/PasPodklady.astro';
-import RadarMapa from '../components/RadarMapa.astro';
+import ScenaUvodu from '../components/ScenaUvodu.astro';
 import { VSETKY_POLIA } from '../lib/studio-ukazovatele';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -46,28 +46,24 @@ const teraz = new Date();
 const volby = teraz >= new Date('2026-10-17') && teraz < new Date('2027-01-01');
 const rozpocty = teraz < new Date('2027-04-01');
 const ukazka = obceVsetky.find((o) => o.nazov === 'Miloslavov'); // príklad v páse pre samosprávy
-const pripravujeme = MESTA.filter((m) => !m.aktivne);
 ---
 <Base title="mestovčíslach.sk – slovenské mestá v číslach" description="Otvorené dáta o slovenských mestách prehľadne a so zdrojmi: obyvatelia, voľby, peniaze, doprava, výstavba a živé údaje." jsonld={webSite()}>
-  <section class="hero">
-    <div class="hero-text">
-      <p class="kicker mono">Otvorené dáta · aktualizované {aktualizovane}</p>
-      <h1>Slovensko <span>v číslach.</span></h1>
-      <p class="lead">Každá obec a každé mesto – obyvatelia, voľby, rozpočet, zmluvy, doprava, výstavba aj živé údaje. Bez registrácie, so zdrojom pri každom čísle.</p>
-      <p class="skuste"><span class="mono">Skúste:</span>
-        {volby && <a href="/volby-2026" class="skuste-sezona">Voľby 2026 v číslach</a>}
-        {rozpocty && <a href="/rozpocty-2027" class="skuste-sezona">Rozpočty miest 2027</a>}
-        <a href="/bratislava/dane">Kam idú moje dane</a>
-        <a href="/datove-studio/">Porovnať obce v 3D</a>
-        <a href="/podklady-pre-samospravy/">Ponuka pre mestá a obce</a>
-      </p>
-      <dl class="pocitadla">
-        <div><dt>obyvateľov</dt><dd class="mono">{spoluObyv.toLocaleString('sk-SK')}</dd></div>
-        <div><dt>obcí a miest</dt><dd class="mono">{obceVsetky.length.toLocaleString('sk-SK')}</dd></div>
-        <div><dt>ukazovateľov v štúdiu</dt><dd class="mono data"><a href="/datove-studio/">{pocetUkaz}</a></dd></div>
-      </dl>
-    </div>
-    <RadarMapa />
+  <ScenaUvodu obci={obceVsetky.length} mesta={aktivne.map((m) => ({ slug: m.slug, nazov: m.nazov, obyv: udaje(m.slug)?.obyvatelia, zmena: udaje(m.slug) ? znam(udaje(m.slug).zmena10) : undefined }))} />
+  <section class="hero-pod">
+    <p class="skuste"><span class="mono">Skúste:</span>
+      {volby && <a href="/volby-2026" class="skuste-sezona">Voľby 2026 v číslach</a>}
+      {rozpocty && <a href="/rozpocty-2027" class="skuste-sezona">Rozpočty miest 2027</a>}
+      <a href="/bratislava/dane">Kam idú moje dane</a>
+      <a href="/datove-studio/">Porovnať obce v 3D</a>
+      <a href="/porovnanie">Porovnať krajské mestá</a>
+      <a href="/podklady-pre-samospravy/">Ponuka pre mestá a obce</a>
+    </p>
+    <dl class="pocitadla">
+      <div><dt>obyvateľov</dt><dd class="mono">{spoluObyv.toLocaleString('sk-SK')}</dd></div>
+      <div><dt>obcí a miest</dt><dd class="mono">{obceVsetky.length.toLocaleString('sk-SK')}</dd></div>
+      <div><dt>ukazovateľov v štúdiu</dt><dd class="mono data"><a href="/datove-studio/">{pocetUkaz}</a></dd></div>
+    </dl>
+    <p class="kicker mono">Otvorené dáta · aktualizované {aktualizovane}</p>
   </section>
   {pas.length > 0 && (
     <section class="pas-cisel mono" aria-label="Nezamestnanosť v krajských mestách">
@@ -85,32 +81,6 @@ const pripravujeme = MESTA.filter((m) => !m.aktivne);
   <VolebnaNoc />
   <SutazPas />
 
-  <h2 class="mesta-nadpis">Krajské mestá – najviac údajov</h2>
-  <p class="mesta-pozn">Doprava, rozpočet, zmluvy, mapy, mestské časti, živé údaje a ďalšie.</p>
-  <ul class="mesta">
-    {aktivne.map((m) => (
-      <li>
-        <a class={`mesto card aktivne${m.plne ? ' plne' : ''}`} href={`/${m.slug}`}>
-          {foto(m.slug) && <span class="m-foto-obal"><img class="m-foto" src={foto(m.slug)!.src} srcset={foto(m.slug)!.srcset} sizes="(max-width: 600px) 100vw, 300px" alt="" loading="lazy" decoding="async" width="800" height="450" /></span>}
-          <span class="m-kraj">{m.kraj}</span>
-          <span class="m-nazov" translate="no">{m.nazov}</span>
-          {udaje(m.slug) && <span class="m-cislo"><strong>{fmt(udaje(m.slug).obyvatelia)}</strong> obyvateľov · {znam(udaje(m.slug).zmena10)} za 10 rokov</span>}
-          <span class="m-popis">{m.popis ?? 'Obyvatelia, voľby, práca, bývanie a stavby z celoštátnych zdrojov'}</span>
-          <span class="m-dalej">Otvoriť <span aria-hidden="true">→</span></span>
-        </a>
-      </li>
-    ))}
-    {pripravujeme.map((m) => (
-      <li>
-        <div class="mesto card" aria-disabled="true">
-          <span class="m-kraj">{m.kraj}</span>
-          <span class="m-nazov" translate="no">{m.nazov}</span>
-          <span class="m-stitok">Pripravujeme</span>
-        </div>
-      </li>
-    ))}
-  </ul>
-
   <a class="card porovnaj" href="/porovnanie"><strong>Porovnanie krajských miest</strong><span>Obyvatelia, vek, vzdelanie, nezamestnanosť, účasť vo voľbách, výstavba a ceny bývania vedľa seba</span><span class="m-dalej">Porovnať <span aria-hidden="true">→</span></span></a>
 
   <section class="card info">
@@ -122,16 +92,8 @@ const pripravujeme = MESTA.filter((m) => !m.aktivne);
 </Base>
 
 <style>
-  .mesta-nadpis { font-size: 1.6rem; margin: 28px 0 2px; }
-  .mesta-pozn { color: var(--muted); font-size: 0.9rem; margin: 0 0 12px; }
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center; padding: 40px 0 20px; }
-  @media (min-width: 960px) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px; padding: 56px 0 28px; } }
-  .hero-text { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .hero-pod { display: grid; gap: 14px; margin: 0 0 20px; }
   .kicker { display: inline-flex; align-items: center; gap: 10px; color: var(--data); text-transform: uppercase; letter-spacing: 0.05em !important; font-size: 0.78rem; font-weight: 500 !important; margin: 0; }
-  .kicker i { width: 8px; height: 8px; border-radius: 50%; background: var(--data); box-shadow: 0 0 12px var(--data); flex: none; }
-  .hero-text h1 { font-size: clamp(3rem, 8.5vw, 5.6rem); line-height: 0.92; letter-spacing: -0.05em; margin: 0; }
-  .hero-text h1 span { display: block; color: var(--accent); }
-  .lead { color: var(--muted); font-size: 1.12rem; line-height: 1.55; max-width: 34em; margin: 0; }
   .skuste { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
   .skuste .mono { font-size: 0.72rem; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-right: 2px; }
   .skuste a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); text-decoration: none; font-size: 0.92rem; font-weight: 500; }
@@ -141,6 +103,8 @@ const pripravujeme = MESTA.filter((m) => !m.aktivne);
   .pocitadla div { background: var(--card); padding: 14px 16px; display: flex; flex-direction: column-reverse; gap: 2px; min-width: 0; }
   .pocitadla dt { font-size: 0.8rem; color: var(--muted); }
   .pocitadla dd { margin: 0; font-size: clamp(1.1rem, 2.6vw, 1.65rem); white-space: nowrap; }
+  @media (max-width: 760px) { .skuste { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 2px 16px 6px; scrollbar-width: none; } .skuste > * { flex: none; } }
+  @media (max-width: 400px) { .pocitadla div { padding: 12px 10px; } .pocitadla dd { font-size: 1rem; } }
   .pocitadla .data, .pocitadla .data a { color: var(--data); text-decoration: none; }
   .pas-cisel { display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 12px 0; margin: 0 0 24px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 0.82rem; font-weight: 500 !important; color: var(--muted); }
   .pas-cisel b { color: var(--text); font-weight: 600; margin-right: 4px; }
@@ -148,35 +112,14 @@ const pripravujeme = MESTA.filter((m) => !m.aktivne);
   .pas-cisel .dole { color: var(--data); }
   .pas-cisel .hore { color: var(--accent); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .mesta { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
-  .mesto { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 18px; text-decoration: none; color: var(--text); overflow: hidden; }
-  .m-foto-obal { position: relative; display: block; width: calc(100% + 36px); margin: -18px -18px 10px; aspect-ratio: 16 / 9; overflow: hidden; background: var(--line); isolation: isolate; }
-  .m-foto-obal::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgba(19, 33, 63, 0.45), rgba(179, 18, 46, 0.25)); mix-blend-mode: multiply; transition: opacity 0.3s; }
-  .m-foto { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; filter: saturate(0.65) contrast(1.18) brightness(1.02); transition: transform 0.3s, filter 0.3s; }
-  /* pri prejdení myšou fotka ožije – skutočné farby */
-  .mesto.aktivne:hover .m-foto { transform: scale(1.03); filter: none; }
-  .mesto.aktivne:hover .m-foto-obal::after { opacity: 0; }
   .kredity { margin: 18px 0 0; font-size: 0.75rem; color: var(--muted); }
   .kredity a { color: inherit; }
-  @media (prefers-reduced-motion: reduce) { .m-foto, .m-foto-obal::after { transition: none; } }
-  .mesto.aktivne { transition: transform 0.15s, border-color 0.15s; }
-  .mesto.aktivne:hover { border-color: var(--accent); }
-  .mesto.plne { border: 2px solid var(--accent); }
   .porovnaj { display: flex; flex-direction: column; gap: 4px; margin-top: 14px; text-decoration: none; color: var(--text); padding: 18px; }
   .porovnaj strong { font-size: 1.2rem; }
   .porovnaj span { color: var(--muted); }
   .porovnaj .m-dalej { color: var(--accent); }
   .porovnaj:hover { border-color: var(--accent); }
-  .mesto.aktivne:hover { transform: translateY(-2px); }
-  @media (prefers-reduced-motion: reduce) { .mesto.aktivne, .mesto.aktivne:hover { transition: none; transform: none; } }
-  .mesto[aria-disabled='true'] { color: var(--muted); }
-  .m-kraj { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-  .m-nazov { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.03em; }
-  .m-cislo { font-size: 0.9rem; color: var(--muted); }
-  .m-cislo strong { color: var(--text); }
-  .m-popis { font-size: 0.85rem; color: var(--muted); }
   .m-dalej { margin-top: auto; padding-top: 10px; font-weight: 700; color: var(--accent); }
-  .m-stitok { margin-top: auto; align-self: flex-start; font-size: 0.75rem; padding: 2px 9px; border-radius: 999px; background: var(--line); color: var(--muted); }
   .info { margin-top: 24px; }
   .info h2 { font-size: 1.15rem; margin: 0 0 6px; }
   .info p { margin: 0; max-width: 52em; color: var(--muted); }

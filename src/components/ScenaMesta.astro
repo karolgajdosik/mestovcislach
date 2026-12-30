@@ -1,0 +1,84 @@
+---
+// Horná časť stránky krajského mesta: panoráma postavená z čísel a témy. panely = tlačidlá prepínajú aj obsah pod scénou
+// (prvky [data-panel]); bez skriptu je na stránke všetko pod sebou. Texty všetkých tém sú v HTML.
+import '../styles/scena.css';
+import PonukaNazov from './PonukaNazov.astro';
+import type { Mesto } from '../mesta';
+import { temyPanoramy } from '../lib/scena-mesto';
+import { riadkyStudia } from '../lib/studio-ukazovatele';
+import { maSamospravu } from '../lib/mapa';
+import { obdobia } from '../lib/zastupitelstvo';
+import { maZivot } from '../lib/temy';
+interface Props { m: Mesto; kicker: string; kod?: string; panely?: [string, string, string][]; stavby?: number }
+const { m, kicker, kod, panely = [], stavby } = Astro.props;
+const temy = temyPanoramy(m.slug, m.nazov, m.okresy ?? []);
+const h = riadkyStudia().find((r) => r.kod === kod)?.h ?? {};
+const f = (n: number) => Math.round(n).toLocaleString('sk-SK');
+const ba = m.slug === 'bratislava';
+const dl: { s: string; b: string; e: string; u: string }[] = [
+  ...(typeof h.inv === 'number' && (ba || maSamospravu(m.slug)) ? [{ s: 'Investície mesta', b: `${f(h.inv)} € na obyvateľa`, e: ba ? 'Financie' : 'Samospráva', u: ba ? '/bratislava/financie' : `/${m.slug}/samosprava` }] : []),
+  ...(typeof h.dan === 'number' ? [{ s: 'Daňové príjmy', b: `${f(h.dan)} € na obyvateľa`, e: 'Kam idú dane', u: `/${m.slug}/dane` }] : []),
+  ...(stavby ? [{ s: 'Práve sa posudzuje', b: `${f(stavby)} ${stavby === 1 ? 'zámer' : stavby < 5 ? 'zámery' : 'zámerov'}`, e: 'Čo sa stavia', u: '#stavby' }] : ba ? [{ s: 'Mestské časti', b: '17', e: 'Profily častí', u: '/bratislava/mestske-casti' }, { s: 'Mestské zastupiteľstvo', b: `${obdobia('bratislava')[0]?.poslancov ?? ''} poslancov`, e: 'Kto je vo vedení', u: '/bratislava/zastupitelstvo' }] : []),
+  ...(typeof h.lekarne === 'number' && (ba || maZivot(m.slug)) ? [{ s: 'Lekárne', b: f(h.lekarne), e: ba ? 'Vybavenosť' : 'Život v meste', u: ba ? '/bratislava/vybavenost' : `/${m.slug}/zivot` }] : []),
+];
+---
+<section class="sc sm" data-scena="mesto" data-mesto-sc={m.slug}>
+  <div class="sc-javisko">
+    <div class="sc-obraz">
+      <img class="sc-zaloha" src="/img/scena-mesto.webp" width="1400" height="560" alt="" decoding="async" />
+      <canvas tabindex="-1" aria-hidden="true"></canvas>
+      <div class="sc-menovky" aria-hidden="true" translate="no"></div>
+    </div>
+    <div class="sc-text">
+      <p class="sc-pod">{kicker}</p>
+      <PonukaNazov typ="mesta" pre={m.nazov}><h1><span translate="no">{m.nazov}</span> v číslach</h1></PonukaNazov>
+      <div class="sm-vety" aria-live="polite">
+        {temy.map((t, i) => <div class:list={['sm-veta', { akt: i === 0 }]} data-veta={t.id}><p class="sc-velke">{t.velke}<small>{t.veta}</small></p><p class="sc-pod sc-male">{t.popis}</p></div>)}
+      </div>
+    </div>
+  </div>
+  <div class="sc-temy" role="group" aria-label="Témy">
+    {temy.map((t, i) => <button type="button" data-tema={t.id} aria-pressed={i === 0 ? 'true' : 'false'} style={`--c:${t.farba}`}>{t.n}</button>)}
+    {panely.map(([id, n, c]) => <button type="button" data-tema={id} aria-pressed="false" style={`--c:${c}`}>{n}</button>)}
+  </div>
+  <script type="application/json" class="sc-udaje" set:html={JSON.stringify(temy.map((t) => [t.id, t.ulica])).replace(/</g, '\\u003c')} is:inline></script>
+</section>
+{dl.length > 0 && <nav class="sc sm-dalej" aria-label="Ďalej o meste"><div class="sc-dalej">{dl.map((d) => <a href={d.u}><span>{d.s}</span><b>{d.b}</b><em>{d.e} <span aria-hidden="true">→</span></em></a>)}</div></nav>}
+
+<style>
+  .sm { border-radius: 20px 20px 0 0; }
+  .sm-dalej { margin-top: 0; border-top: 0; border-radius: 0 0 20px 20px; }
+  .sm :global(.pn) { margin: 0; gap: 10px 20px; }
+  .sm :global(.pn-ponuka) { min-height: 52px; padding: 6px 16px 6px 10px; }
+  .sm :global(.pn-ponuka svg) { width: 42px; height: 34px; }
+  .sm-veta p { margin: 0; } .sm-veta p + p { margin-top: 8px; }
+  :global(.js) .sm-veta:not(.akt) { display: none; }
+  @media (max-width: 760px) { .sm { --sc-o: min(40svh, 310px); border-radius: 16px 16px 0 0; } .sm-dalej { margin-top: 0; border-radius: 0 0 16px 16px; } }
+</style>
+<style is:global>
+  .js [data-panel]:not(.akt) { display: none; }
+  html.vlozene [data-panel][data-panel] { display: contents; }
+</style>
+
+<script>
+  import { scenaPoNacitani } from '../scripts/scena-spusti';
+  import type { TemaUlice, Ulica } from '../scripts/scena-mesto';
+  const host = document.querySelector<HTMLElement>('[data-scena="mesto"]');
+  if (host) {
+    const U: [string, TemaUlice][] = JSON.parse(host.querySelector('.sc-udaje')!.textContent!), tl = [...host.querySelectorAll<HTMLButtonElement>('[data-tema]')], panely = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
+    let akt = U[0]?.[0] ?? '', ulica: Ulica | null = null;
+    const prepni = (id: string) => {
+      if (id === akt) return; akt = id; const i = U.findIndex(([k]) => k === id);
+      tl.forEach((b) => { const j = b.dataset.tema === id; b.setAttribute('aria-pressed', String(j)); if (j) { const p = b.parentElement!; p.scrollTo({ left: b.offsetLeft - (p.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); } });
+      if (i >= 0) { host.querySelectorAll<HTMLElement>('[data-veta]').forEach((v) => v.classList.toggle('akt', v.dataset.veta === id)); ulica?.ukaz(i); }
+      panely.forEach((p) => p.classList.toggle('akt', p.dataset.panel === id));
+      dispatchEvent(new Event('resize')); // grafy a tabuľky v práve odkrytej časti si zmerajú miesto
+    };
+    tl.forEach((b) => b.addEventListener('click', () => prepni(b.dataset.tema!)));
+    // odkaz na časť stránky (#volby, #stavby, #vsetko…) otvorí tému, v ktorej časť je
+    const poKotve = (h: string, rolovat = false) => { const e = h.length > 1 ? document.getElementById(decodeURIComponent(h.slice(1))) : null, p = e?.closest<HTMLElement>('[data-panel]'); if (!e || !p) return; prepni(p.dataset.panel!); if (rolovat) e.scrollIntoView({ block: 'start' }); };
+    poKotve(location.hash); addEventListener('hashchange', () => poKotve(location.hash, true));
+    document.addEventListener('click', (e) => { const a = (e.target as Element).closest<HTMLAnchorElement>('a[href*="#"]'); if (a && a.hash && a.pathname.replace(/\/$/, '') === location.pathname.replace(/\/$/, '')) poKotve(a.hash, a.hash === location.hash); });
+    scenaPoNacitani(host, async () => { const { ulica: postav } = await import('../scripts/scena-mesto'); ulica = await postav(host, U.map(([, u]) => u), host.dataset.mestoSc!); const i = U.findIndex(([k]) => k === akt); if (i > 0) ulica?.ukaz(i); });
+  }
+</script>

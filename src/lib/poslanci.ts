@@ -40,6 +40,9 @@ function hlasovaniaMesta(slug: string): Map<string, Hlasovanie[]> {
   return out;
 }
 
+/** Meno na čítanie: bez titulov, s veľkými písmenami. */
+export const kratkeMeno = (meno: string) => meno.split(/[\s,]+/).filter((s) => s && !s.includes('.') && !/^(PhD|MBA|LL|MPH|MPA|DiS|CSc|ArtD|MSc|et)$/i.test(s)).join(' ');
+
 const cache = new Map<string, Profil[]>();
 export function profily(slug: string): Profil[] {
   if (cache.has(slug)) return cache.get(slug)!;

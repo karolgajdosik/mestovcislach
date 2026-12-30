@@ -4,8 +4,10 @@
 import Base from '../../../../../layouts/Base.astro';
 import '../../../../../styles/stranka.css';
 import '../../../../../styles/obce.css';
-import { vacsieObce, idsPoslancov, urlObce, type Obec } from '../../../../../lib/obce';
-import { skrat } from '../../../../../lib/zastupitelstvo';
+import { vacsieObce, idsPoslancov, urlObce, jeMesto, posledne, type Obec } from '../../../../../lib/obce';
+import { kratkeMeno } from '../../../../../lib/poslanci';
+import { riadkyStudia } from '../../../../../lib/studio-ukazovatele';
+import ScenaPoslanca from '../../../../../components/ScenaPoslanca.astro';
 
 export function getStaticPaths() {
   return vacsieObce().flatMap((o) => {
@@ -19,33 +21,42 @@ const fmt = (n: number) => n.toLocaleString('sk-SK');
 const vsetci = o.volby2026!.poslanci;
 const obvody = o.volby2026!.obvodov > 1;
 const vObvode = vsetci.filter((x) => x.obvod_c === p.obvod_c).sort((a, b) => b.hlasy - a.hlasy);
-const poradie = (obvody ? vObvode : [...vsetci].sort((a, b) => b.hlasy - a.hlasy)).indexOf(p) + 1;
-const kratke = p.meno.split(/[\s,]+/).filter((s) => s && !s.includes('.') && !/^(PhD|MBA|LL|MPH|MPA|DiS|CSc|ArtD|MSc|et)$/i.test(s)).join(' ');
+const kratke = kratkeMeno(p.meno);
 const ids = idsPoslancov(vsetci);
 const idOf = (x: typeof p) => ids[vsetci.indexOf(x)];
+const zoradeni = vsetci.slice().sort((a, b) => b.hlasy - a.hlasy);
+const ja = zoradeni.indexOf(p);
+const starosta = o.volby2026!.starosta?.find((k) => k.zvoleny);
+const mesto = jeMesto(o.kod);
+const ob = posledne(o.obyvatelia);
+const pdu = riadkyStudia().find((r) => r.kod === o.kod)?.h.nez;
 const obv = obvody ? ` (obvod č. ${p.obvod_c})` : '';
 // menovci v tom istom zastupiteľstve – rozlíšime počtom hlasov
 const menovec = vsetci.filter((x) => idsPoslancov([x])[0] === idsPoslancov([p])[0]).length > 1;
 const obvM = `${obv}${menovec ? ` – ${fmt(p.hlasy)} hlasov` : ''}`;
 const strana = /^nezávisl/i.test(p.strany) ? 'nezávislý kandidát' : p.strany;
 const u = urlObce(o);
+const veta = obvody && vObvode.length > 1 ? `V obvode ${vObvode.indexOf(p) + 1}. z ${vObvode.length} zvolených.` : '';
+const des = (n: number) => n.toLocaleString('sk-SK', { maximumFractionDigits: 1 });
+const dlazdice = [
+  { s: 'Poradie podľa hlasov', b: `${ja + 1}. z ${zoradeni.length}`, e: 'Výsledky volieb', u: `${u}#volby` },
+  ...(starosta ? [{ s: `${mesto ? 'Voľba primátora' : 'Voľba starostu'}: ${kratkeMeno(starosta.meno)}`, b: `${des(starosta.podiel)} %`, e: 'Všetci kandidáti', u: `${u}#volby` }] : []),
+  ...(ob ? [{ s: `Obyvatelia ${ob[0]}`, b: fmt(ob[1]), e: `${o.nazov} v číslach`, u }] : []),
+  ...(typeof pdu === 'number' ? [{ s: 'Nezamestnanosť', b: `${des(pdu)} %`, e: mesto ? 'Práca v meste' : 'Práca v obci', u: `${u}#nezamestnanost` }] : []),
+];
 ---
-<Base title={`${kratke} – poslanec ${o.nazov}${obvM} 2026–2030 – mestovcislach.sk`} description={`${kratke} – poslanec(-kyňa) zastupiteľstva ${o.nazov}${obvM}, okres ${o.okres}, 2026–2030: ${strana}, ${fmt(p.hlasy)} hlasov${obvody ? `, obvod č. ${p.obvod_c}` : ''}.`}
+<Base title={`${kratke} – poslanec ${o.nazov}${obvM} 2026–2030 – mestovcislach.sk`} description={`${kratke}, zastupiteľstvo ${o.nazov}${obvM}, okres ${o.okres}, 2026–2030: ${strana}, ${fmt(p.hlasy)} hlasov${obvody ? `, obvod č. ${p.obvod_c}` : ''}.`}
   drobceky={[[o.kraj, `/${o.kraj_slug}`], [`Okres ${o.okres}`, `/${o.kraj_slug}/${o.okres_slug}`], [o.nazov, u], [kratke, `${u}/poslanci/${Astro.params.id}`]]}>
-  <section class="hero">
-    <p class="ob-cesta"><a href="/">Slovensko</a> › <a href={`/${o.kraj_slug}`}>{o.kraj}</a> › <a href={`/${o.kraj_slug}/${o.okres_slug}`}>okres {o.okres}</a> › <a href={u}>{o.nazov}</a></p>
-    <h1 translate="no">{p.meno}</h1>
-    <p class="lead">Poslanec(-kyňa) zastupiteľstva <span translate="no">{o.nazov}</span> 2026 – 2030 · <span translate="no">{strana}</span></p>
-  </section>
-  <ul class="ob-cisla">
-    <li><b>{fmt(p.hlasy)}</b><span>hlasov vo voľbách 2026</span></li>
-    <li><b>{poradie}.</b><span>{obvody ? `najviac hlasov v obvode č. ${p.obvod_c} (${vObvode.length} poslancov)` : `najviac hlasov z ${vsetci.length} poslancov`}</span></li>
-  </ul>
+  <p class="ob-cesta"><a href="/">Slovensko</a> › <a href={`/${o.kraj_slug}`}>{o.kraj}</a> › <a href={`/${o.kraj_slug}/${o.okres_slug}`}>okres {o.okres}</a> › <a href={u}>{o.nazov}</a></p>
+  <ScenaPoslanca meno={p.meno} kicker={{ t: `${mesto ? 'Mestské' : 'Obecné'} zastupiteľstvo ${o.nazov} 2026–2030`, u: `${u}#volby` }} strana={strana} rok="2026"
+    clenovia={zoradeni.map((x) => [kratkeMeno(x.meno), x.hlasy, x.obvod_c ?? null, `${u}/poslanci/${idOf(x)}`])} ja={ja} obvod={obvody ? `obvod č. ${p.obvod_c}` : null} obvody={obvody} veta={veta} dlazdice={dlazdice} />
+  <div data-vymen="zvysok">
   <section class="card">
-    <h2>{obvody ? `Ďalší poslanci z obvodu č. ${p.obvod_c}` : 'Ďalší poslanci'}</h2>
+    <h2>{obvody ? `Ďalší zvolení z obvodu č. ${p.obvod_c}` : 'Ďalší zvolení'}</h2>
     <ul class="ob-zoznam">
       {(obvody ? vObvode : vsetci).filter((x) => x !== p).map((x) => <li><a href={`${u}/poslanci/${idOf(x)}`}><span translate="no">{x.meno}</span><small>{fmt(x.hlasy)}</small></a></li>)}
     </ul>
   </section>
   <p class="zdroj">Zdroj: Štatistický úrad SR – výsledky komunálnych volieb 24. 10. 2026. Uvádzame len meno, stranu a hlasy; kontakty zverejňuje obec. <a href={`${u}#volby`}>Všetky výsledky volieb – {o.nazov}</a></p>
+  </div>
 </Base>
