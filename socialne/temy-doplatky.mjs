@@ -614,14 +614,14 @@ export const TEMY = {
     };
   },
   'darca-kostnej-drene': () => {
-    const b = body('f1-dren-2'), z = 'Zdroj: Národný register darcov drene', zt = 'Zdroj: Národný register darcov kostnej drene, mateslinu.sk';
+    const b = body('f1-dren-2'), z = 'Zdroj: Národný register darcov drene', zt = 'Zdroj: Národný register darcov kostnej drene, kampaň Máte slinu';
     return {
       snimky: [
         { typ: 'g', obr: obr('f1-dren-1'), nadpis: 'Niekto čaká práve<br>na tvoju kostnú dreň', velkost: 84, html: veta('Pacient potrebuje darcu, ktorý sa s ním zhoduje v znakoch zapísaných v DNA.', 1080), zdroj: z },
         { typ: 'g', obr: obr('f1-dren-2'), nadpis: 'Kto sa môže zapísať do registra', velkost: 60, p: [['18 až 45 rokov', '#ffd27a'], ['viac ako 50 kg', '#8fe0ff'], ['dobré zdravie', '#ffb0b8'], ['vzorka slín', '#7dffc0']].map(([t, f], i) => [t, b[`d${i}`][0], b[`d${i}`][1] + (i < 2 ? -50 : 40), 38, f, 1]), html: veta('Na zápis stačia sliny. Kostná dreň sa odoberá, až keď sa nájde zhoda.', 1130), zdroj: z },
       ],
       kontrola: true,
-      text: `Transplantácia kostnej drene je pre časť ľudí s chorobami krvi jedinou šancou. Pacient však potrebuje darcu, ktorý sa s ním zhoduje.\n\nDo registra sa môžeš zapísať, ak:\n• máš 18 až 45 rokov\n• vážiš viac ako 50 kg\n• si v dobrom zdravotnom stave\n• si zdravotne poistený na Slovensku\n\nPrihlášku nájdeš na mateslinu.sk, súpravu na odber slín ti pošlú domov. Samotný odber drene príde na rad, až keď sa nájde pacient, s ktorým sa zhoduješ.\n\nSi už v registri? Napíš do komentára, aké to bolo.\n\n${zt}`,
+      text: `Transplantácia kostnej drene je pre časť ľudí s chorobami krvi jedinou šancou. Pacient však potrebuje darcu, ktorý sa s ním zhoduje.\n\nDo registra sa môžeš zapísať, ak:\n• máš 18 až 45 rokov\n• vážiš viac ako 50 kg\n• si v dobrom zdravotnom stave\n• si zdravotne poistený na Slovensku\n\nPrihlášku nájdeš na webe kampane Máte slinu, súpravu na odber slín ti pošlú domov. Samotný odber drene príde na rad, až keď sa nájde pacient, s ktorým sa zhoduješ.\n\nSi už v registri? Napíš do komentára, aké to bolo.\n\n${zt}`,
       tagy: `${TAGY} #kostnadren #darcovstvo`,
       popisy: ['Darkyňa a pacient, medzi nimi žiari dvojitá špirála DNA so srdcom.', 'Do registra: 18 až 45 rokov, viac ako 50 kg, dobré zdravie, vzorka slín.'],
     };
