@@ -115,6 +115,10 @@ def zaciatok(h: dict, p: dict, velkost: int) -> str:
     return adresa
 
 
+class Pomale(s.Chyba):
+    """YouTube video ešte spracúva; nahraté je, len sa zatiaľ nedá overiť."""
+
+
 def pockaj(h: dict, video: str, pokusy: int = 40) -> None:
     """Počká na spracovanie a overí, že je video naozaj verejné."""
     for _ in range(pokusy):
@@ -128,7 +132,7 @@ def pockaj(h: dict, video: str, pokusy: int = 40) -> None:
                     raise s.Chyba(f"Video nie je verejné ({stav.get('privacyStatus')})")
                 return
         time.sleep(15)
-    raise s.Chyba("YouTube nespracoval video včas")
+    raise Pomale("YouTube nespracoval video včas")
 
 
 def nacitaj() -> list[dict]:
@@ -279,8 +283,13 @@ def naraz(h: dict, vsetky: list[dict]) -> int:
             break
     if hotove:
         posli_commit(f"Sociálne siete: {len(hotove)} videí na YouTube, nasadenie webu")
-    for p in hotove:
-        pockaj(h, p["yt"])
+    pokusy = 40
+    for p in hotove:  # nahraté naraz sa spracúvajú pomalšie; po prvom zdržaní sa ďalšie už len raz pozrú
+        try:
+            pockaj(h, p["yt"], pokusy)
+        except Pomale:
+            pokusy = 1
+            print(f"::warning::{p['id']}: YouTube video ešte spracúva, treba pozrieť neskôr")
     print(f"Zverejnené: {len(hotove)} z {len(rad)}")
     if chyba and not strop(chyba):
         raise chyba
