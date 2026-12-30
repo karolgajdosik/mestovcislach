@@ -115,6 +115,25 @@ def zaciatok(h: dict, p: dict, velkost: int) -> str:
     return adresa
 
 
+def stavy(h: dict, vsetky: list[dict]) -> None:
+    """Vypíše, v akom stave sú naše videá na YouTube a či sú v zozname nahratých videí kanála."""
+    nase = {p["yt"]: p["id"] for p in vsetky if p.get("yt") and p["yt"] != s.PREBIEHA}
+    zoznam = posli("GET", f"{API}/channels", headers=h, params={"part": "contentDetails", "mine": "true"}).json()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    v_zozname, dalej = set(), {}
+    while dalej is not None:
+        d = posli("GET", f"{API}/playlistItems", headers=h, params={"part": "contentDetails", "playlistId": zoznam, "maxResults": 50, **dalej}).json()
+        v_zozname |= {v["contentDetails"]["videoId"] for v in d.get("items", [])}
+        dalej = {"pageToken": d["nextPageToken"]} if d.get("nextPageToken") else None
+    ids, videa = list(nase), {}
+    for i in range(0, len(ids), 50):
+        videa |= {v["id"]: v for v in posli("GET", f"{API}/videos", headers=h, params={"part": "status,processingDetails,contentDetails", "id": ",".join(ids[i:i + 50])}).json().get("items", [])}
+    for i in ids:
+        v = videa.get(i, {})
+        st, c = v.get("status", {}), v.get("contentDetails", {})
+        print(f"{nase[i]}: {i} | {st.get('privacyStatus')} | nahratie {st.get('uploadStatus')} {st.get('rejectionReason') or st.get('failureReason') or ''}| spracovanie {v.get('processingDetails', {}).get('processingStatus')}"
+              f" | {c.get('duration')} {c.get('definition')} | obmedzenie {c.get('regionRestriction') or c.get('contentRating') or 'žiadne'} | {'v zozname' if i in v_zozname else 'CHÝBA v zozname kanála'}")
+
+
 class Pomale(s.Chyba):
     """YouTube video ešte spracúva; nahraté je, len sa zatiaľ nedá overiť."""
 
@@ -353,11 +372,10 @@ def main() -> int:
     try:
         vsetky = nacitaj()
         if rezim == "kontrola":
-            k = over_kanal(prihlas())
+            h = prihlas()
+            k = over_kanal(h)
             print(f"Kanál: {k['snippet']['title']} https://www.youtube.com/channel/{k['id']} {k['snippet'].get('customUrl')} | videí: {k['statistics'].get('videoCount')}")
-            for p in vsetky:
-                if p.get("yt"):
-                    print(f"{p['id']}: {p['yt']}")
+            stavy(h, vsetky)
             print("Údaje o dopozeraní:", f"dajú sa čítať, videí {len(dopozeranie(prihlas()))}")
             return 0
         if rezim == "naraz":

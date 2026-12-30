@@ -141,6 +141,14 @@ class Naraz(unittest.TestCase):
                 else:
                     self.assertEqual(y.naraz({}, self.kusy()), cakane)
 
+    def test_kontrola_ukaze_stav_a_chybajuce_v_zozname(self):
+        odpovede = {"channels": {"items": [{"contentDetails": {"relatedPlaylists": {"uploads": "UU"}}}]}, "playlistItems": {"items": [{"contentDetails": {"videoId": "a"}}]},
+                    "videos": {"items": [{"id": q, "status": {"privacyStatus": "public", "uploadStatus": "uploaded"}, "processingDetails": {"processingStatus": "processing"}} for q in "ab"]}}
+        with mock.patch.object(y, "posli", lambda m, a, **k: mock.Mock(json=lambda: odpovede[a.rsplit("/", 1)[-1]])), mock.patch("builtins.print") as vypis:
+            y.stavy({}, [p("prve", yt="a"), p("druhe", yt="b"), p("nenahrate")])
+        riadky = [c.args[0] for c in vypis.call_args_list]
+        self.assertEqual([("CHÝBA" in q, "processing" in q) for q in riadky], [(False, True), (True, True)])
+
     def test_ina_chyba_beh_zastavi_nacerveno(self):
         self.assertEqual(self.spusti(self.kusy(), "z1", "403, forbidden"), ["z2", "Sociálne siete: 1 videí na YouTube, nasadenie webu", "chyba"])
 
