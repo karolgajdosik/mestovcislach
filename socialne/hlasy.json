@@ -454,5 +454,122 @@
   "reels-fakticka/ziadost-o-schodzu": [
     [0.3, "Koľko poslancov si môže vyžiadať schôdzu?", "Koľko poslancov si môže vyžiadať schôdzu?"],
     [6.7, "Aspoň tridsať. Predseda ju potom zvolá do siedmich dní.", "Aspoň 30. Predseda ju potom zvolá do 7 dní."]
+  ],
+  "reels-doplatky/laktoza-v-liekoch": [
+    [0.3, "Ako často je v lieku mliečny cukor?", "Ako často je v lieku mliečny cukor?"],
+    [6.7, "Spomína ho každý tretí leták. Volá sa laktóza.", "Spomína ho každý tretí leták. Volá sa laktóza."]
+  ],
+  "reels-doplatky/detsky-psychiater": [
+    [0.3, "Koľko ambulancií má u nás detský psychiater?", "Koľko ambulancií má u nás detský psychiater?"],
+    [3.9, "Šesťdesiat. Každý balónik je jedna.", "60. Každý balónik je jedna."],
+    [8.5, "Odporúčanie od pediatra netreba.", "Odporúčanie od pediatra netreba."]
+  ],
+  "reels-doplatky/kto-lieci-klby": [
+    [0.3, "Ktorý lekár lieči zápal kĺbov?", "Ktorý lekár lieči zápal kĺbov?"],
+    [6.7, "Reumatológ. Pošle ťa k nemu tvoj lekár.", "Reumatológ. Pošle ťa k nemu tvoj lekár."]
+  ],
+  "reels-doplatky/na-co-je-najviac-baleni": [
+    [0.3, "Na čo je v zozname liekov najviac balení?", "Na čo je v zozname liekov najviac balení?"],
+    [6.7, "Na srdce a cievy. Je ich vyše osemsto.", "Na srdce a cievy. Je ich vyše 800."]
+  ],
+  "reels-doplatky/pobocky-poistovni": [
+    [0.3, "Kde nájdeš pobočku zdravotnej poisťovne?", "Kde nájdeš pobočku zdravotnej poisťovne?"],
+    [3.8, "V sedemdesiatich siedmich mestách a obciach.", "V 77 mestách a obciach."],
+    [8.5, "Pred cestou si over otváracie hodiny.", "Pred cestou si over otváracie hodiny."]
+  ],
+  "reels-doplatky/kto-lieci-stitnu-zlazu": [
+    [0.3, "Ktorý lekár sa stará o štítnu žľazu?", "Ktorý lekár sa stará o štítnu žľazu?"],
+    [6.7, "Endokrinológ. Venuje sa žľazám a hormónom.", "Endokrinológ. Venuje sa žľazám a hormónom."]
+  ],
+  "reels-doplatky/odkial-su-firmy": [
+    [0.3, "Odkiaľ sú firmy, ktoré k nám dodávajú lieky?", "Odkiaľ sú firmy, ktoré k nám dodávajú lieky?"],
+    [4.1, "Z dvadsiatich piatich krajín. Všetky sú v Európe.", "Z 25 krajín. Všetky sú v Európe."],
+    [8.5, "Najviac balení majú Nemecko a Česko.", "Najviac balení majú Nemecko a Česko."]
+  ],
+  "reels-doplatky/kozni-lekari": [
+    [0.3, "Kde je najviac kožných ambulancií?", "Kde je najviac kožných ambulancií?"],
+    [3.7, "V Bratislavskom kraji. Je tam takmer tretina.", "V Bratislavskom kraji. Je tam takmer tretina."],
+    [8.5, "Odporúčanie ku kožnému lekárovi netreba.", "Odporúčanie ku kožnému lekárovi netreba."]
+  ],
+  "reels-doplatky/kto-plati-pn": [
+    [0.3, "Kto ti platí prvých štrnásť dní péenky?", "Kto ti platí prvých 14 dní PNky?"],
+    [4.0, "Zamestnávateľ. Na kalendári sú to oranžové dni.", "Zamestnávateľ. Na kalendári sú to oranžové dni."],
+    [8.5, "Od pätnásteho dňa platí Sociálna poisťovňa.", "Od 15. dňa platí Sociálna poisťovňa."]
+  ],
+  "reels-doplatky/kto-lieci-bolest": [
+    [0.3, "Ku komu sa chodí s dlhodobou bolesťou?", "Ku komu sa chodí s dlhodobou bolesťou?"],
+    [6.7, "Je to algeziológ. Lekár, ktorý lieči bolesť.", "Je to algeziológ. Lekár, ktorý lieči bolesť."]
+  ],
+  "reels-doplatky/magneticka-rezonancia": [
+    [0.3, "Kam sa u nás chodí na magnetickú rezonanciu?", "Kam sa u nás chodí na magnetickú rezonanciu?"],
+    [4.0, "Do dvadsiatich štyroch miest po celom Slovensku.", "Do 24 miest po celom Slovensku."],
+    [8.5, "Najviac pracovísk je v Bratislave.", "Najviac pracovísk je v Bratislave."]
+  ],
+  "reels-doplatky/rastlina-v-nazve-lekarne": [
+    [0.3, "Ktorú rastlinu majú lekárne v názve najčastejšie?", "Ktorú rastlinu majú lekárne v názve najčastejšie?"],
+    [6.7, "Arniku. Tesne za ňou je lipa.", "Arniku. Tesne za ňou je lipa."]
+  ],
+  "reels-doplatky/kto-pomoze-s-recou": [
+    [0.3, "Dieťa zle vyslovuje. Kto mu pomôže?", "Dieťa zle vyslovuje. Kto mu pomôže?"],
+    [3.9, "Klinický logopéd. Opýtaj sa svojho pediatra.", "Klinický logopéd. Opýtaj sa svojho pediatra."],
+    [8.5, "Pomáha deťom aj dospelým.", "Pomáha deťom aj dospelým."]
+  ],
+  "reels-doplatky/lieky-od-odbornika": [
+    [0.3, "Prečo ti niektoré lieky predpíše len odborník?", "Prečo ti niektoré lieky predpíše len odborník?"],
+    [4.0, "Zoznam určuje, ktorý lekár ich môže predpísať.", "Zoznam určuje, ktorý lekár ich môže predpísať."],
+    [8.5, "Platí to pre takmer dve tretiny balení.", "Platí to pre takmer dve tretiny balení."]
+  ],
+  "reels-doplatky/oznamit-zmenu-poistovne": [
+    [0.3, "Zmenil si poisťovňu. Dokedy to povieš v práci?", "Zmenil si poisťovňu. Dokedy to povieš v práci?"],
+    [4.0, "Do ôsmich dní od zmeny.", "Do 8 dní od zmeny."],
+    [8.5, "Povedz to každému svojmu zamestnávateľovi.", "Povedz to každému svojmu zamestnávateľovi."]
+  ],
+  "reels-doplatky/sestra-pride-domov": [
+    [0.3, "Môže zdravotná sestra prísť až k tebe domov?", "Môže zdravotná sestra prísť až k tebe domov?"],
+    [4.0, "Áno. Návštevu navrhne tvoj lekár.", "Áno. Návštevu navrhne tvoj lekár."],
+    [8.5, "Opýtaj sa naňho aj pre svojich blízkych.", "Opýtaj sa naňho aj pre svojich blízkych."]
+  ],
+  "reels-doplatky/alergia-na-pel": [
+    [0.3, "Kto zistí, z ktorého peľu kýchaš?", "Kto zistí, z ktorého peľu kýchaš?"],
+    [3.8, "Alergológ. Objednaj sa ešte pred jarou.", "Alergológ. Objednaj sa ešte pred jarou."],
+    [8.5, "Niektoré stromy kvitnú už koncom zimy.", "Niektoré stromy kvitnú už koncom zimy."]
+  ],
+  "reels-doplatky/co-je-kontraindikacia": [
+    [0.3, "Čo znamená slovo kontraindikácia?", "Čo znamená slovo kontraindikácia?"],
+    [3.7, "Je to dôvod, pre ktorý liek užívať nesmieš.", "Je to dôvod, pre ktorý liek užívať nesmieš."],
+    [8.5, "V letáku ju hľadaj v druhej časti.", "V letáku ju hľadaj v druhej časti."]
+  ],
+  "reels-doplatky/ocni-lekari": [
+    [0.3, "Koľko očných ambulancií je v tvojom kraji?", "Koľko očných ambulancií je v tvojom kraji?"],
+    [3.9, "Najviac ich má Bratislavský, najmenej Trenčiansky.", "Najviac ich má Bratislavský, najmenej Trenčiansky."],
+    [8.5, "Na celom Slovensku ich je takmer šesťsto.", "Na celom Slovensku ich je takmer 600."]
+  ],
+  "reels-doplatky/kto-hlasi-ucinky": [
+    [0.3, "Kto hlási nežiaduce účinky liekov?", "Kto hlási nežiaduce účinky liekov?"],
+    [3.7, "Zelené obálky poslali pacienti a rodičia.", "Zelené obálky poslali pacienti a rodičia."],
+    [8.5, "Nahlásiť ich môžeš aj ty.", "Nahlásiť ich môžeš aj ty."]
+  ],
+  "reels-doplatky/kolko-je-tabliet": [
+    [0.3, "Akú časť zoznamu liekov tvoria tablety?", "Akú časť zoznamu liekov tvoria tablety?"],
+    [6.7, "Viac ako polovicu. Zvyšok sú kapsuly, sirupy a ďalšie.", "Viac ako polovicu. Zvyšok sú kapsuly, sirupy a ďalšie."]
+  ],
+  "reels-doplatky/lekar-pre-seniorov": [
+    [0.3, "Vieš, že seniori majú vlastného špecialistu?", "Vieš, že seniori majú vlastného špecialistu?"],
+    [4.0, "Volá sa geriater. Rozumie chorobám vo vyššom veku.", "Volá sa geriater. Rozumie chorobám vo vyššom veku."],
+    [8.5, "Na Slovensku má sto ambulancií.", "Na Slovensku má 100 ambulancií."]
+  ],
+  "reels-doplatky/operacia-a-domov": [
+    [0.3, "Operácia ráno a večer už doma. Dá sa to?", "Operácia ráno a večer už doma. Dá sa to?"],
+    [4.2, "Áno. Volá sa to jednodňová starostlivosť.", "Áno. Volá sa to jednodňová starostlivosť."],
+    [8.5, "Či je vhodná pre teba, rozhodne lekár.", "Či je vhodná pre teba, rozhodne lekár."]
+  ],
+  "reels-doplatky/kto-dava-strojcek": [
+    [0.3, "Kto ti nasadí strojček na zuby?", "Kto ti nasadí strojček na zuby?"],
+    [6.7, "Čeľustný ortopéd. Na cenu sa pýtaj vopred.", "Čeľustný ortopéd. Na cenu sa pýtaj vopred."]
+  ],
+  "reels-doplatky/prevoz-sanitkou": [
+    [0.3, "Koľko zaplatíš za prevoz k lekárovi sanitkou?", "Koľko zaplatíš za prevoz k lekárovi sanitkou?"],
+    [4.0, "Desať centov za každý kilometer.", "10 centov za každý kilometer."],
+    [8.5, "Niektorí pacienti neplatia nič.", "Niektorí pacienti neplatia nič."]
   ]
 }
