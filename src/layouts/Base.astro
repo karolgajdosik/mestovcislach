@@ -954,13 +954,12 @@ const mestaAktivne = !/\/kviz\/?$/.test(cesta) && !/^\/(datove-studio|odtlacok-o
     .hlava { gap: 4px; }
     .hlava .logo { font-size: 0.98rem; }
     .hlava .siete-hlava a { width: 26px; }
-    .hlava .zvoncek { width: 34px; height: 34px; margin-right: 0; }
+    .hlava .zvoncek { display: none; } /* prekrýval lupu; upozornenia sú v menu mesta aj v pätičke */
     .hlava .jz-obal, .hlava .zb-obal { margin-left: 4px; }
     .hlava .jz-tlacidlo svg { display: none; }
   }
   @media (max-width: 375px) { .hlava .logo { font-size: 0.88rem; padding-left: 27px; } .hlava .hl-tlacidlo { flex-basis: 36px; width: 36px; height: 36px; } }
   @media (max-width: 365px) { .hlava .logo { font-size: 0.8rem; } .hlava .siete-hlava a { width: 24px; } }
-  @media (max-width: 350px) { .hlava .zvoncek { display: none; } }
   .hlava-kviz { border-radius: 12px; }
   @media (min-width: 1100px) { .hlava-video { border-radius: 12px; border-width: 1px; } }
   .hlava-studio { background: var(--data); border-color: var(--data); color: var(--na-datach); }

@@ -45,7 +45,7 @@ const UKAZ: [string, string, (n: number | null) => string, string][] = [
   ['seniori', 'Seniori 65+', (n) => `${des(n)} %`, 'sčítanie 2021'],
   ['deti', 'Deti do 14', (n) => `${des(n)} %`, 'sčítanie 2021'],
   ['vs', 'Vysokoškoláci', (n) => `${des(n)} %`, 'všetkých obyvateľov, sčítanie 2021'],
-  ['pdu', 'Nezamestnanosť', (n) => `${des(n, 2)} %`, 'PDU v okrese/okresoch mesta'],
+  ['pdu', 'Nezamestnanosť', (n) => `${des(n, 2)} %`, 'PDU v meste, v Bratislave a Košiciach v okresoch mesta'],
   ['ucast_komunalne', 'Účasť v komunálnych voľbách', (n) => `${des(n)} %`, 'voľba primátora 2022'],
   ['byty_1000', 'Nové byty ročne', (n) => des(n), 'dokončené byty na 1 000 obyvateľov, priemer 10 rokov (okres)'],
   ['ceny_kraj', 'Ceny bývania za rok', znam, 'medziročná zmena v kraji'],
@@ -94,7 +94,7 @@ const odkaz = (slug: string) => (MESTA.find((m) => m.slug === slug)?.aktivne ? `
             </tbody>
           </table>
         </div>
-        <p class="zdroj">Zdroje: ŠÚ SR (STATdata, sčítanie 2021, index cien sp3801qr, byty st3004rr), ÚPSVaR, volby.statistics.sk. Nezamestnanosť, byty a ceny sú za okres alebo kraj – zahŕňajú aj obce okolo mesta. Bratislava a Košice sú súčtom mestských častí; pri hospodárení ide len o mesto (magistrát) bez mestských častí – <a href="https://www.registeruz.sk">Register účtovných závierok</a> a <a href="https://opendata.mfsr.sk">MF SR</a>.</p>
+        <p class="zdroj">Zdroje: ŠÚ SR (STATdata, sčítanie 2021, index cien sp3801qr, byty st3004rr), ÚPSVaR, volby.statistics.sk. Nezamestnanosť je za mesto; byty a ceny sú za okres alebo kraj – zahŕňajú aj obce okolo mesta. Bratislava a Košice sú súčtom mestských častí; pri hospodárení ide len o mesto (magistrát) bez mestských častí – <a href="https://www.registeruz.sk">Register účtovných závierok</a> a <a href="https://opendata.mfsr.sk">MF SR</a>.</p>
       </section>
     </>
   ) : <p class="card">Údaje sa práve zbierajú.</p>}

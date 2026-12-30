@@ -110,7 +110,7 @@ const vid = kodMesta ? videoObce(kodMesta, `/${m.slug}`, 'mesto v číslach') : 
     <div class="card kpi"><p class="label">Obyvatelia {posl}</p><p class="value">{fmt(roky[posl])}</p><p class="delta">{znam(ja.zmena10)} za 10 rokov · {poradie('obyvatelia')} krajských miest</p></div>
     <div class="card kpi"><p class="label">Seniori 65+</p><p class="value">{des(ja.seniori)} %</p><p class="delta">sčítanie 2021 · {poradie('seniori')} najstaršie</p></div>
     <div class="card kpi"><p class="label">Vysokoškoláci</p><p class="value">{des(ja.vs)} %</p><p class="delta">všetkých obyvateľov · {poradie('vs')} najvzdelanejšie</p></div>
-    <div class="card kpi"><p class="label">Nezamestnanosť (PDU)</p><p class="value">{des(ja.pdu, 2)} %</p><p class="delta">okres{m.okresy.length > 1 ? 'y' : ''} {m.okresy.join(', ')} · {mesiace.length ? mesiac(mesiace[mesiace.length - 1]) : ''}</p></div>
+    <div class="card kpi"><p class="label">Nezamestnanosť (PDU)</p><p class="value">{des(ja.pdu, 2)} %</p><p class="delta">{m.okresy.length > 1 ? `okresy ${m.okresy.join(', ')}` : `mesto ${m.nazov}`} · {mesiace.length ? mesiac(mesiace[mesiace.length - 1]) : ''}</p></div>
   </div>
 
   <section class="card" id="teraz" data-mesto={m.slug} data-rieka={(m as any).rieka_id ?? ''}>
@@ -206,8 +206,8 @@ const vid = kodMesta ? videoObce(kodMesta, `/${m.slug}`, 'mesto v číslach') : 
       {pracaPosl && (
         <div class="blok">
           <h3>Nezamestnanosť – {mesiac(mesiace[mesiace.length - 1])}</h3>
-          <p class="pozn">Podiel disponibilných uchádzačov o zamestnanie na obyvateľoch v produktívnom veku (PDU). Údaje sú za okres, teda aj s obcami okolo mesta.</p>
-          <ul class="pruhy">{Object.entries<any>(pracaPosl).map(([o, v]) => <li><span class="p-n">{/kraj|republika|Slovensko/i.test(o) ? o : `okres ${o}`}<small>{fmt(v.uoz)} uchádzačov</small></span><span class="p-h">{des(v.pdu, 2)} %</span><span class="p-p" aria-hidden="true"><i style={`width:${Math.min(100, v.pdu * 10)}%`}></i></span></li>)}</ul>
+          <p class="pozn">Podiel disponibilných uchádzačov o zamestnanie na obyvateľoch v produktívnom veku (PDU). {m.okresy.length > 1 ? 'Údaje sú za okresy mesta.' : 'Údaj je len za mesto, bez okolitých obcí okresu.'}</p>
+          <ul class="pruhy">{Object.entries<any>(pracaPosl).map(([o, v]) => <li><span class="p-n">{/kraj|republika|Slovensko/i.test(o) ? o : m.okresy.length > 1 ? `okres ${o}` : `mesto ${o}`}<small>{fmt(v.uoz)} uchádzačov</small></span><span class="p-h">{des(v.pdu, 2)} %</span><span class="p-p" aria-hidden="true"><i style={`width:${Math.min(100, v.pdu * 10)}%`}></i></span></li>)}</ul>
           <p class="zdroj">Zdroj: ÚPSVaR – mesačná štatistika.</p>
         </div>
       )}
