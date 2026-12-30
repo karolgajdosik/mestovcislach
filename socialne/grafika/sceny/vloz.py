@@ -12,8 +12,18 @@ def bez_hrany(im):
     if not r:return im
     h=r[0];k=min(h,460);p=a[h+4:h+16,[*range(4,24),*range(-24,-4)]].mean((0,1));x=np.clip((np.arange(a.shape[0])-h+k)/k,0,1);x=(x*x*(3-2*x))[:,None,None];x[h+2:]=0
     m=np.clip((9-np.abs(a-o).max(2,keepdims=True))/5,0,1);return Image.fromarray((a+(p-o)*x*m+.5).clip(0,255).astype(np.uint8))
+def bez_kraja(im):
+    """Keď kamera dole dovidí za kraj podlahy, posledný pás nahradí plynulý prechod do jej farby (video ho pri posune naťahuje nižšie)."""
+    a=np.asarray(im.convert('RGB')).astype(np.float32);H=a.shape[0];r=a.mean((1,2));o=range(H*24//25,H-1)
+    if H<1900:return im
+    k=max(o,key=lambda y:abs(r[y+1]-r[y]))-14
+    if abs(r[k+15]-r[k+14])<8:return im
+    c=a[k-30:k].mean((0,1));w=300
+    for y in range(k-w,H):
+        x=min(1,(y-k+w)/w);x=x*x*(3-2*x);a[y]=a[min(y,k)]*(1-x)+c*x
+    return Image.fromarray((a+.5).clip(0,255).astype(np.uint8))
 for n in [a for a in sys.argv[1:] if a!='--tma']:
-    im=bez_hrany(Image.open(f'{PRAC}/o/{n}.jpg'));im.save(f'{KAM}/{n}.jpg',quality=88)
+    im=bez_kraja(bez_hrany(Image.open(f'{PRAC}/o/{n}.jpg')));im.save(f'{KAM}/{n}.jpg',quality=88)
     if TMA:ImageEnhance.Brightness(ImageEnhance.Color(im).enhance(.25)).enhance(.34).save(f'{KAM}/{n}-0.jpg',quality=88)
     j=json.load(open(f'{PRAC}/o/{n}.json'))
     if j:open(f'{KAM}/{n}.json','w').write(json.dumps(j,ensure_ascii=False)+'\n')

@@ -703,7 +703,7 @@ export const REELS = {
   }),
 
   'fakticka/plna-sala': () => ({
-    obraz: { typ: 'scena', scena: ['f2-sal-0', 'f2-sal'], posun: 95, body: [['49 zo 4 757 hlasovaní', 540, 740, '#fff']], nadpis: "Koľkokrát hlasovalo všetkých 150 poslancov?", velkostNadpisu: 78, vy: 1385, veta: "Len 49-krát od októbra 2023.", zaver: "Podarilo sa to len v piatich dňoch.", zdroj: "Zdroj: nrsr.sk, stav k 15. 12. 2026" },
+    obraz: { typ: 'scena', scena: ['f2-sal-0', 'f2-sal'], posun: 95, body: [['49 zo 4 757 hlasovaní', 540, 740, '#fff']], nadpis: "Koľkokrát bolo v sále všetkých 150 poslancov?", velkostNadpisu: 78, vy: 1385, veta: "Len pri 49 hlasovaniach od októbra 2023.", zaver: "Podarilo sa to len v piatich dňoch.", zdroj: "Zdroj: nrsr.sk, stav k 15. 12. 2026" },
     text: "Všetkých 150 poslancov bolo prítomných len pri 49 zo 4 757 hlasovaní od októbra 2023.\n\nPodarilo sa to v piatich dňoch. Najviac takých hlasovaní, 23, bolo 1. decembra 2026.\n\nČakali by ste viac alebo menej?\n\nZdroj: hlasovania Národnej rady na nrsr.sk, stav k 15. 12. 2026, prezentácie sa nepočítajú",
     tagy: "#slovensko #parlament #narodnarada #hlasovanie #cisla",
   }),
@@ -763,7 +763,7 @@ export const REELS = {
     tagy: "#slovensko #parlament #narodnarada #rozprava #zakony",
   }),
   'fakticka/kandidatka-150': () => ({
-    obraz: { typ: 'kviz3d', scena: ['f2-kan-0', 'f2-kan'], posun: -140, nadpis: "Koľko ľudí môže strana dať na kandidátku?", velkostNadpisu: 82, moznosti: ["Najviac 100", "Najviac 150", "Bez obmedzenia"], spravna: 1, vysvetlenie: "Toľko, koľko je kresiel v parlamente.", zdroj: "Zdroj: zákon č. 180/2014 Z. z., § 50 ods. 5" },
+    obraz: { typ: 'kviz3d', scena: ['f2-kan-0', 'f2-kan'], posun: -185, nadpis: "Koľko ľudí môže strana dať na kandidátku?", velkostNadpisu: 82, moznosti: ["Najviac 100", "Najviac 150", "Bez obmedzenia"], spravna: 1, vysvetlenie: "Toľko, koľko je kresiel v parlamente.", zdroj: "Zdroj: zákon č. 180/2014 Z. z., § 50 ods. 5" },
     text: "Koľko kandidátov môže mať strana vo voľbách do parlamentu?\n\nNajviac 150, teda toľko, koľko je poslaneckých kresiel. Platí to aj pre koalíciu viacerých strán.\n\nČítate kandidátku až do konca?\n\nZdroj: zákon č. 180/2014 Z. z., § 50 ods. 5",
     tagy: "#slovensko #parlament #kviz #volby #kandidati",
   }),
