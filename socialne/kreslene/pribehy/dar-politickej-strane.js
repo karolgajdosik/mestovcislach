@@ -1,0 +1,77 @@
+import{T,PI,clamp,os,mix,R,pruz,mat,lesk,sv,kus,kv,gu,va,ka,kan,svit,poza,clovek,izba,svet,chodnik,strom,smrek,dom,kam,pohlad,napis,riadok,titul,zdroj,film,adresa}from'stavebnica';
+import{navrh,sien,obcan,obklad,DR,TD}from'../svet-fakticka.js';
+const Z='Zdroj: zákon č. 85/2005 Z. z., § 22 až 24',ZL=()=>lesk(0xf0bf45),k0=t=>Math.max(.001,t),DEN={n:['#2b62c0','#8cc4f0','#ffe0b8'],hm:0xcfe0ee,si:2.7,sl:[-6,10,8]};
+const platno=(g,w,h,pw,ph,f,x=0,y=0,z=0)=>{const t=kan(pw,ph,f);t.anisotropy=8;const e=kus(g,new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t,transparent:true,toneMapped:false}),x,y,z);e.castShadow=e.receiveShadow=false;return e};
+const maskot=(m=1)=>{const n=navrh('ZMLUVA');n.g.scale.setScalar(m);return n};
+const podlaha=(s,c)=>{kus(s,new T.BoxGeometry(30,.1,30),mat(c,{roughness:1}),0,-.05,2).castShadow=false};
+const kvet=(s,x,z,m=1,y=0)=>{const g=new T.Group();kus(g,va(.24,.17,.4,20),lesk(0xc2573c),0,.2,0);for(let i=0;i<9;i++){const a=i*2.4;kus(g,gu(.19,14),mat(i%2?0x3f8a48:0x57a34c),.17*Math.cos(a),.52+.3*R(i),.17*Math.sin(a),0,0,0,[1,1.4,1])}g.position.set(x,y,z);g.scale.setScalar(m);s.add(g)};
+const minca=(r=.23)=>{const g=new T.Group();kus(g,va(r,r,r*.38,32),ZL());for(const s of[-1,1]){kus(g,new T.TorusGeometry(r*.74,r*.055,6,28),lesk(0xc48e1f),0,s*r*.19,0,PI/2);napis(g,'€',0,s*(r*.2+.002),0,r*1.3,{v:200,f:'#8a5e08',rx:-s*PI/2,pomer:1.6})}return g};
+/** Pokladnička: kovová kazeta s otvorom, bez značiek. */
+const pokladnicka=()=>{const g=new T.Group();kus(g,kv(1.9,1.15,1.15,.12),lesk(0x2f78e0),0,.6,0);kus(g,kv(2,.16,1.25,.06),lesk(0x1c4aa0),0,1.22,0);kus(g,kv(.75,.04,.13,.015),mat(0x081030),0,1.31,0);for(const x of[-.88,.88])for(const y of[.12,1.05])kus(g,gu(.05,10),ZL(),x,y,.58);kus(g,va(.13,.13,.07,24),ZL(),0,.82,.59,PI/2);kus(g,kv(.04,.11,.02,.005),mat(0x3a2a10),0,.82,.64);napis(g,'DARY STRANE',0,.35,.59,1.5,{v:80,f:'#ffffff',pomer:5});return g};
+// ---------- 1: pokladnička, ruka s mincou, stopka ----------
+const A=sien({R0:8}),kA=kam();
+for(let r=0;r<2;r++)for(let i=0;i<15;i++){const e=kus(A,new T.ConeGeometry(.19,.4,3),lesk([0xe8433f,0xffd23e,0x3fbf7f,0x8ab4ff,0xffffff][(i+r*2)%5]),-4.2+i*.6,5.6-r*1.1-.35*Math.sin((i+.5)/15*PI),-3.3+r*.3,PI,0,0,[1,1,.2])}
+kus(A,va(1.5,1.6,.7,48),mat(DR,{roughness:.5}),-.45,.35,.2);kus(A,new T.TorusGeometry(1.5,.05,10,70),ZL(),-.45,.71,.2,PI/2);
+const PK=pokladnicka();PK.position.set(-.55,.71,.2);A.add(PK);
+const RU=new T.Group();A.add(RU);{const k=mat(0xf0b98f,{roughness:.55}),r=mat(0x3d8a98,{roughness:.9});kus(RU,ka(.3,2.4),r,2,0,0,0,0,PI/2);kus(RU,va(.34,.34,.2,28),mat(0xffffff),.78,0,0,0,0,PI/2);kus(RU,gu(.33),k,.42,0,0,0,0,0,[1.15,.82,.9]);
+ kus(RU,ka(.1,.42),k,.06,.17,0,0,0,PI/2-.25);kus(RU,ka(.1,.38),k,.1,-.2,.12,0,0,PI/2+.3);for(let i=0;i<3;i++)kus(RU,ka(.085,.25),k,.2+.03*i,-.2-.02*i,-.04-.17*i,0,0,PI/2+.55)}
+const MiA=minca(.34);MiA.rotation.x=PI/2;A.add(MiA);
+const stp=new T.Group();kus(stp,va(.8,.8,.1,8),lesk(0xffffff),0,0,0,PI/2,PI/8);kus(stp,va(.72,.72,.13,8),lesk(0xd81f2f),0,0,0,PI/2,PI/8);napis(stp,'STOP',0,0,.08,1.2,{v:190,pomer:2.4});A.add(stp);
+const mA=maskot(.75);A.add(mA.g);for(const x of[-3.3,3.3])kvet(A,x,-2.4,1.8);
+// ---------- 2: strop 300 000 ----------
+const B=izba({bg:['#06243a','#0f4a6a','#2a7aa0'],kon:0x86d0ff,R0:8,si:2.7}),kB=kam();podlaha(B,0x1d4a6a);kus(B,kv(14,10,.2,.02),mat(0x1c4560,{roughness:.8}),0,5,-2.8);
+const TRZ=new T.Group();TRZ.position.set(0,2.4,-2.65);B.add(TRZ);kus(TRZ,va(2.5,2.5,.3,64),lesk(0x8d97a5),0,0,0,PI/2);kus(TRZ,va(2.1,2.1,.36,64),lesk(0xaab4c4),0,0,0,PI/2);for(let i=0;i<16;i++)kus(TRZ,gu(.09,10),lesk(0x59657a),2.3*Math.cos(i/16*2*PI),2.3*Math.sin(i/16*2*PI),.18);const KOL=new T.Group();KOL.position.z=.3;TRZ.add(KOL);kus(KOL,new T.TorusGeometry(.8,.08,12,48),lesk(0x59657a));for(let i=0;i<3;i++)kus(KOL,ka(.06,1.6),lesk(0x59657a),0,0,0,0,0,i*PI/3);kus(KOL,gu(.2),ZL());
+kus(B,kv(4.6,.3,1.8,.06),mat(DR,{roughness:.5}),0,.15,0);
+const KOP=[[-1.6,7],[-1.05,11],[-.5,9],[.05,13],[.6,10],[1.15,12]].map(([x,n],j)=>[...Array(n)].map((_,i)=>{const m=minca(.25);m.position.set(x+.02*Math.sin(i*3+j),.35+i*.097,(j%2?.25:-.2));B.add(m);return m}));
+const YL=.35+13*.097+.22,LIM=new T.Group();for(let i=0;i<13;i++)kus(LIM,kv(.26,.07,.07,.025),sv(0xff4a3a),-2.04+i*.34,0,.55);for(const x of[-2.25,2.25]){kus(B,va(.07,.07,YL+.2,12),ZL(),x,(YL+.2)/2,.55);kus(B,gu(.12),sv(0xff4a3a),x,YL+.25,.55)}LIM.position.y=YL;B.add(LIM);
+const MiB=minca(.3);B.add(MiB);const mB=maskot(.8);B.add(mB.g);
+// ---------- 3: písomná zmluva ----------
+const C=izba({bg:['#4a2410','#a0582a','#f0a860'],kon:0xffd0a0,R0:8,si:2.6,hem:[0xfff0d8,0x5a3a20]}),kC=kam();podlaha(C,0x7a4a2a);
+kus(C,kv(14,10,.2,.02),mat(0x8a5030,{roughness:.9}),0,5,-3.2);{const o=new T.Group();o.position.set(-1.7,3.1,-3.05);C.add(o);kus(o,kv(2.1,2.4,.12,.04),mat(0xfaf4e8));platno(o,1.9,2.2,256,296,q=>{const a=q.createLinearGradient(0,0,0,296);a.addColorStop(0,'#3a78d0');a.addColorStop(1,'#ffd8a0');q.fillStyle=a;q.fillRect(0,0,256,296);q.fillStyle='#3f8a48';q.beginPath();q.ellipse(60,300,160,90,0,0,7);q.fill();q.fillStyle='#57a34c';q.beginPath();q.ellipse(220,310,150,70,0,0,7);q.fill()},0,0,.07);kus(o,kv(.07,2.2,.05,.01),mat(0xfaf4e8),0,0,.1);kus(o,kv(1.9,.07,.05,.01),mat(0xfaf4e8),0,0,.1)}
+for(let v=0;v<3;v++){kus(C,kv(2.3,.09,.55,.02),mat(TD),1.9,1.5+v*1.15,-2.9);for(let i=0;i<8;i++){const h=.65+.25*R(i+v*13);kus(C,kv(.22,h,.4,.03),mat([0x2757c4,0x7c2f3c,0x2f7a5a,0xc48e1f,0x55628c][Math.floor(R(i*5+v*3)*5)]),1+i*.26,1.55+v*1.15+h/2,-2.9)}}
+kus(C,kv(5.2,.22,2.6,.05),mat(DR,{roughness:.4}),0,.95,.2);for(const x of[-2.4,2.4])kus(C,kv(.2,.9,2.2,.04),mat(TD),x,.45,.2);
+{const l=new T.Group();l.position.set(-1.9,1.06,-.4);C.add(l);kus(l,va(.3,.34,.08,24),mat(0x24305c),0,.04,0);kus(l,va(.035,.035,1,10),ZL(),0,.55,0);kus(l,new T.ConeGeometry(.4,.45,28,1,true),lesk(0x2f7a5a),.1,1.15,0,0,0,-.35);kus(l,gu(.13),sv(0xfff0b8),.14,1.02,0);svit(l,0xffc060,.14,.9,.2,2.6,.55)}
+const PERO=new T.Group();kus(PERO,va(.11,.11,1.5,20),lesk(0x1c2c55),0,.95,0);kus(PERO,va(.115,.115,.16,20),ZL(),0,.3,0);kus(PERO,new T.ConeGeometry(.11,.22,20),ZL(),0,.11,0,PI);kus(PERO,gu(.11),ZL(),0,1.7,0);C.add(PERO);
+const PEC=new T.Group();kus(PEC,va(.14,.14,.35,20),lesk(0x7c2f3c),0,.5,0);kus(PEC,gu(.17),lesk(0x7c2f3c),0,.75,0);kus(PEC,va(.34,.36,.22,28),mat(TD),0,.22,0);PEC.position.set(1.85,1.06,.6);C.add(PEC);
+const mC=maskot(1.12);mC.pec.visible=false;C.add(mC.g);
+// ---------- 4: kto, komu, koľko ----------
+const D=izba({bg:['#0b1236','#2a3a78','#5468b4'],kon:0x86a8ff,R0:8}),kD=kam();podlaha(D,0x2f4f9a);obklad(D,-3.2);
+const KAR=['kto dáva','komu','koľko'].map((n,i)=>{const g=new T.Group(),y=(2-i)*1.55+.25;g.position.set(0,y,0);D.add(g);kus(g,kv(4,1.35,.18,.14),lesk(0xfffdf4),0,.62,-.25);kus(g,kv(4.1,.12,.8,.04),ZL(),0,-.08,0);kus(g,va(.55,.55,.05,36),lesk([0x8ab4ff,0x7fd8a0,0xffb060][i]),-1.2,.62,-.13,PI/2);napis(g,n,.55,.62,-.14,2.3,{v:110,f:'#1c2250',pomer:3.4,sv:false});return g});
+{const p=obcan(1);p.g.position.set(-1.2,-.02,.15);p.g.scale.setScalar(.62);KAR[0].add(p.g);KAR[0].userData.p=p;const k=pokladnicka();k.position.set(-1.2,-.03,.15);k.scale.setScalar(.52);KAR[1].add(k);[[-1.45,5],[-1.05,8]].forEach(([x,n])=>{for(let i=0;i<n;i++){const m=minca(.19);m.position.set(x,.02+i*.076,.15);KAR[2].add(m)}})}
+const mD=maskot(.6);D.add(mD.g);
+// ---------- 5: zatvorená brána ----------
+const E=svet({R0:9,...DEN}),kE=kam();chodnik(E,1.6,2.6);
+{const g=new T.Group(),b=mat(0xf6eedc);g.position.set(-1.75,0,-2);g.scale.setScalar(1.1);E.add(g);for(let i=0;i<3;i++)kus(g,kv(1.6-i*.1,.14,1-i*.1,.03),b,0,.07+i*.13,0);kus(g,kv(1.35,1.4,.4,.04),mat(0xd8d0c0),0,1.05,-.2);for(let i=0;i<4;i++)kus(g,va(.08,.09,1.4,16),b,(i-1.5)*.36,1.05,.2);kus(g,kv(1.55,.3,.8,.04),b,0,1.9,0);const s=new T.Shape([new T.Vector2(-.8,0),new T.Vector2(.8,0),new T.Vector2(0,.5)]);kus(g,new T.ExtrudeGeometry(s,{depth:.6,bevelEnabled:false}),b,0,2.05,-.3);kus(g,va(.025,.025,.8,8),ZL(),0,2.85,0);
+ // vlajka SR aj so znakom (bez znaku by to bola vlajka iného štátu)
+ platno(g,.66,.44,330,220,q=>{['#ffffff','#0b4ea2','#ee1c25'].forEach((c,i)=>{q.fillStyle=c;q.fillRect(0,i*220/3,330,74)});const st=()=>{q.beginPath();q.moveTo(48,48);q.lineTo(158,48);q.lineTo(158,116);q.quadraticCurveTo(154,160,103,184);q.quadraticCurveTo(52,160,48,116);q.closePath()};st();q.fillStyle='#ee1c25';q.fill();q.save();q.clip();q.fillStyle='#0b4ea2';for(const[x,y,r]of[[70,184,30],[136,184,30],[103,170,34]]){q.beginPath();q.arc(x,y,r,0,7);q.fill()}q.restore();q.fillStyle='#fff';q.fillRect(96,62,14,84);q.fillRect(78,80,50,13);q.fillRect(70,106,66,13);st();q.strokeStyle='#fff';q.lineWidth=8;q.stroke()},.35,3.02,.01)}
+dom(E,-.38,-2.3,.25,0xf2c879,0xc2503c,.25);dom(E,.45,-1.6,-.2,0xbfe0c0,0x9a3a3a,.27);{const g=new T.Group();kus(g,kv(.3,1.2,.3,.03),mat(0xf4efe2),0,.6,0);kus(g,new T.ConeGeometry(.26,.55,4),mat(0x9a3a3a),0,1.47,0,0,PI/4);kus(g,gu(.05,10),ZL(),0,1.8,0);g.position.set(0,0,-2.9);g.scale.setScalar(1.3);E.add(g)}
+const AN=new T.Group();{const m=mat(0x55628c,{roughness:.55});kus(AN,new T.LatheGeometry([[0,0],[.34,.02],[.3,.5],[.36,1.05],[.3,1.3],[.1,1.42],[0,1.43]].map(q=>new T.Vector2(...q)),36),m,0,0,0,0,0,0,[1,1,.75]);kus(AN,gu(.3),m,0,1.72,0);napis(AN,'?',0,1.72,.31,.5,{v:300,f:'#ffd23e',pomer:1.2});napis(AN,'?',0,.85,.3,.8,{v:300,f:'#ffffff',pomer:1.2})}AN.position.set(1.75,0,-1.6);AN.scale.setScalar(1.12);E.add(AN);
+const BR=new T.Group();BR.position.z=.2;E.add(BR);{const m=lesk(0x24305c);for(const x of[-2.75,2.75]){kus(BR,kv(.36,2,.36,.05),mat(0xd8d0c0),x,1,0);kus(BR,gu(.2),ZL(),x,2.14,0)}}
+const KR=[-1,1].map(s=>{const g=new T.Group(),m=lesk(0x24305c);for(let i=0;i<8;i++){const x=s*(.14+i*.32),h=.95+.18*Math.cos(i/7*PI/2);kus(g,va(.032,.032,h,10),m,x,h/2+.08,0);kus(g,new T.ConeGeometry(.065,.17,10),ZL(),x,h+.16,0)}for(const y of[.28,.85])kus(g,kv(2.45,.09,.08,.02),m,s*1.3,y,0);BR.add(g);return{g,s}});
+const ZAM=new T.Group();kus(ZAM,kv(.46,.4,.16,.07),ZL(),0,0,0);kus(ZAM,new T.TorusGeometry(.14,.04,10,24,PI),lesk(0xb9c3d0),0,.2,0);kus(ZAM,va(.05,.05,.02,16),mat(0x3a2a10),0,0,.09,PI/2);ZAM.position.set(0,.62,.34);E.add(ZAM);
+const CED=['štát','obec','anonym'].map((n,i)=>{const g=new T.Group();napis(g,n,0,0,0,1.3,{v:100,f:'#1c2250',bg:'#ffd76a',pomer:3.2});g.position.set((i-1)*1.75,[3.6,2.7,2.75][i],-1.8);E.add(g);return g});
+const mE=maskot(.66);E.add(mE.g);for(const[x,z,i]of[[-4,-3.5,1],[4,-3.5,3]])strom(E,x,z,1.2,i);for(let i=0;i<10;i++)smrek(E,-12+i*2.7,-11-2*R(i),1.4+.7*R(i+2));
+// ---------- 6: pozvanie ----------
+const F=sien({R0:7}),kF=kam(),mF=maskot(1.15),OF=[obcan(3),obcan(6)];mF.g.position.set(0,.2,.9);F.add(mF.g);kus(F,va(.85,.95,.2,40),mat(DR,{roughness:.5}),0,.1,.9);OF.forEach((p,i)=>{p.g.position.set(i?1.45:-1.45,0,-.2);p.g.scale.setScalar(1.05);p.g.rotation.y=i?-.3:.3;F.add(p.g)});for(const x of[-2.7,2.7])kvet(F,x,-2.5,1.5);
+film('fakticka',[
+{kres:(t,d)=>{const pr=os(t,0,1.7),stoj=t>2.75,odr=os(t,2.75,3.15);const hx=mix(mix(2.9,.02,pr),.55,odr),hy=mix(3.5,2.75,pr)+.05*Math.sin(t*5)+.2*odr;RU.position.set(hx,hy,.35);RU.rotation.z=mix(.35,.12,pr);MiA.position.set(hx-.38,hy,.36);MiA.rotation.z=stoj?.2*Math.sin(t*20)*Math.exp(-(t-2.75)*3):.15*Math.sin(t*4);
+ const s=pruz(t,2.6,.35);stp.visible=s>0;stp.scale.setScalar(k0(s)*.95);stp.position.set(-1.35,2.6,.8);stp.rotation.z=.08*Math.sin(t*5);PK.scale.y=1+.03*Math.sin(t*6)*(1-odr);
+ mA.z(t);mA.g.position.set(1.3,.08*Math.abs(Math.sin(t*5)),1.9);mA.g.rotation.y=-.4;const ne=t>2.9;poza(mA,[.3,.6],ne?[1.5,.3+.35*Math.sin(t*11),.3]:[.3,1.5+.2*Math.sin(t*6)]);mA.g.rotation.y+=ne?.2*Math.sin(t*11):0;
+ const u=t/d;pohlad(kA,[mix(-1,.6,u),3.6,mix(14.8,13.8,u)],[0,1.85,0],-180);return[A,kA]},text:t=>{titul(t+1,['Darovať strane','koľko chce?'],440,104);riadok('Nie.',64,700,110,'#ff9a8a',700,os(t,2.8,3.05));zdroj(Z)}},
+{veta:1,kres:(t,d)=>{KOL.rotation.z=t*1.4;KOP.forEach((s,j)=>s.forEach((m,i)=>{const a=-.4+j*.13+i*.12,k=os(t,a,a+.35);m.visible=t>a;m.position.y=.35+i*.097+(1-k*k)*(YL-.55-i*.097)}));
+ const u1=clamp((t-2.3)/.45),u2=clamp((t-2.75)/.8);MiB.visible=t>2.3&&u2<1;MiB.position.set(u2>0?mix(.05,2.9,u2):.05,u2>0?YL+.3+1.2*u2-3.4*u2*u2:mix(YL+2,YL+.3,u1*u1),.55);MiB.rotation.set(PI/2,0,t*6);LIM.scale.y=1+1.4*Math.max(0,Math.sin(clamp((t-2.7)/.4)*PI));
+ mB.z(t);mB.g.position.set(1.7,.05*Math.abs(Math.sin(t*4)),1.3);mB.g.rotation.y=-.4;poza(mB,[.3,.4],[.3,1.9+.15*Math.sin(t*7),.2]);
+ const u=t/d;pohlad(kB,[mix(1.3,-.9,u),3.4,mix(17,16,u)],[0,1.8,0],-180);return[B,kB]},text:t=>{titul(t+.2,['najviac','300 000 € za rok'],440,100,'#ffd76a');riadok('od jedného darcu',64,660,54,'#fff',700,os(t,.3,.6));riadok('ukážka',64,1555,34,'#fff',500);zdroj(Z)}},
+{veta:2,kres:(t,d)=>{const sk=os(t,0,.6);mC.z(t);mC.g.position.set(-.25,1.06+.6*Math.sin(clamp(t/.6)*PI)+.04*Math.abs(Math.sin(t*4)),mix(-1,.1,sk));mC.g.rotation.y=.16*Math.sin(t*1.5);
+ const pis=os(t,1,1.5),w=pis*(1-os(t,3.6,4));poza(mC,[.3,.7+.2*Math.sin(t*5)],[mix(.3,.7,pis),mix(.6,1.1,pis),.3]);
+ PERO.position.set(mix(2.6,1.05,pis)+.12*Math.sin(t*11)*w,1.12+.9*(1-pis)+.06*Math.abs(Math.sin(t*15))*w,mix(.3,.9,pis));PERO.rotation.set(.1,0,-.45+.08*Math.sin(t*11)*w);
+ const p=os(t,3.7,4);PEC.position.y=1.06+.45*(1-p*p)+.25*os(t,3.4,3.7)*(1-p);mC.pec.visible=t>4.05;
+ const u=t/d;pohlad(kC,[mix(-1.4,.8,u),mix(4,3.5,u),mix(14.4,13.2,u)],[0,2.05,0],-170);return[C,kC]},text:t=>{titul(t,['nad 1 000 €','za rok?'],440,108,'#ffd76a');riadok('od jedného darcu',64,660,48,'#fff',500,os(t,.4,.7));riadok('treba písomnú zmluvu',64,724,56,'#fff',700,os(t,2.6,2.9));zdroj(Z)}},
+{veta:3,kres:(t,d)=>{KAR.forEach((g,i)=>{const a=[0,.55,1.05][i],k=pruz(t,a,.3);g.position.x=(1-os(t,a,a+.25))*(i%2?-1.2:1.2);g.scale.setScalar(.84+.16*k)});const p=KAR[0].userData.p;p.z(1,t,1);poza(p,[.2,.25],[.3,2.3+.3*Math.sin(t*9),.2]);
+ mD.z(t);mD.g.position.set(1.8,.14*Math.abs(Math.sin(t*7)),1.7);mD.g.rotation.y=-.5;poza(mD,[1.2,.3,.4],[.3,.6]);
+ const u=t/d;pohlad(kD,[mix(1.6,-.3,u),3,mix(17,16,u)],[0,2.25,0],-175);return[D,kD]},text:t=>{titul(t+.3,['Čo je v zmluve?'],470,96);zdroj(Z)}},
+{veta:4,kres:(t,d)=>{const zav=os(t,0,1.1),tr=Math.exp(-Math.max(0,t-1.1)*6)*Math.sin((t-1.1)*30)*(t>1.1);KR.forEach(({g,s})=>g.position.x=s*mix(1.6,0,zav*zav)+s*.03*tr);const z=pruz(t,1.1,.35);ZAM.visible=z>0;ZAM.scale.setScalar(k0(z));ZAM.rotation.z=.12*Math.sin(t*5)*Math.exp(-(t-1.1)*.8);
+ CED.forEach((g,i)=>{const a=[2.2,2.7,3.2][i],k=pruz(t,a,.35);g.visible=k>0;g.scale.setScalar(k0(k)*(1+.04*Math.sin(t*4+i)))});AN.position.y=.06*Math.abs(Math.sin(t*3));AN.rotation.y=.2*Math.sin(t*1.7);
+ mE.z(t);mE.g.position.set(1.55,.06*Math.abs(Math.sin(t*4)),2);mE.g.rotation.y=-.35+.15*Math.sin(t*6)*os(t,1.2,1.5);poza(mE,[1.4,.3,.4],[.3,.7]);
+ const u=t/d;pohlad(kE,[mix(-1.4,1,u),mix(6.6,5.8,u),mix(16.6,15.4,u)],[0,1.6,0],-245);return[E,kE]},text:t=>{titul(t,['Niektorí','nesmú vôbec'],440,112,'#ff9a8a');riadok('štát, obce či anonymný darca',64,666,52,'#fff',700,os(t,2.2,2.5));zdroj(Z)}},
+{veta:5,kres:(t,d)=>{mF.z(t);mF.g.position.y=.2+.1*Math.abs(Math.sin(t*3.6))*(1-.5*os(t,2.5,4));mF.g.rotation.y=.14*Math.sin(t*1.6);poza(mF,[.4,.5],[.4,2.85+.18*Math.sin(t*8),.1]);mF.ru[1].a.scale.setScalar(1.4);OF.forEach((p,i)=>{p.z(1,t,i);p.h.rotation.z=.07*Math.sin(t*3+i);const w=.22*Math.sin(t*7+i*2);poza(p,i?[.3,.3]:[1,.2,.6],i?[.3,.6+w,.6]:[.3,.3])});const u=t/d;pohlad(kF,[mix(1,-.9,u),2.8,mix(13.4,12.4,u)],[0,1.5,0],-105);return[F,kF]},text:t=>{titul(t,['Ako pracuje','parlament?'],440,108);riadok('Faktická poznámka',64,676,72,'#8ab4ff',700,os(t,.6,.9));adresa(t-1,'fakticka');zdroj('Hlas: umelá inteligencia',os(t,1.2,1.5))}}]);

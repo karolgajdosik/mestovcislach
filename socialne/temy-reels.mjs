@@ -1185,4 +1185,115 @@ export const REELS = {
     text: "Voľby do parlamentu vyhlasuje predseda Národnej rady, a to najneskôr 110 dní predo dňom ich konania.\n\nCesta vo videu má presne 110 kameňov, jeden za každý deň.\n\nTipli by ste si viac alebo menej?\n\nZdroj: zákon č. 180/2014 Z. z., § 56 ods. 1",
     tagy: "#slovensko #parlament #volby #narodnarada #kalendar",
   }),
+  // 1. až 14. 2. 2027, scény f3.py
+  'fakticka/smiech-v-sale': () => ({
+    obraz: { typ: "scena", scena: ["f3-smi-0", "f3-smi"], posun: 40, body: [["rečník", 355, 600, "#fff"], ["sála", 813, 840, "#fff"]], nadpis: "Kto sa v parlamente smeje častejšie?", velkostNadpisu: 84, vy: 1385, veta: "Rečník. Prepisy to zachytili 1 413-krát.", zaver: "Smiech v sále zapísali 430-krát.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, k 15. 12. 2026" },
+    text: "Kto sa v parlamente smeje častejšie, rečník alebo sála?\n\nZapisovatelia v prepisoch značia aj smiech. Od októbra 2023 je v nich 1 413-krát poznámka, že rečník niečo povedal so smiechom. Smiech v sále zapísali 430-krát.\n\nČo naposledy rozosmialo vás?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet",
+    tagy: "#slovensko #parlament #narodnarada #rozprava #smiech",
+  }),
+  'fakticka/kolko-ministerstiev': () => ({
+    obraz: { typ: "kviz3d", scena: ["f3-min-0", "f3-min"], posun: -185, nadpis: "Koľko ministerstiev má Slovensko?", velkostNadpisu: 86, moznosti: ["13", "15", "17"], spravna: 1, vysvetlenie: "Na čele každého je člen vlády.", zdroj: "Zdroj: zákon č. 575/2001 Z. z., § 3" },
+    text: "Koľko ministerstiev má Slovensko?\n\nPätnásť. Vymenúva ich zákon o organizácii činnosti vlády a na čele každého je člen vlády.\n\nKoľko z nich by ste vymenovali spamäti?\n\nZdroj: zákon č. 575/2001 Z. z., § 3",
+    tagy: "#slovensko #parlament #kviz #vlada #ministerstvo",
+  }),
+  'fakticka/overovatel': () => ({
+    obraz: { typ: "scena", scena: ["f3-ove-0", "f3-ove"], posun: 50, nadpis: "Kto dáva pozor na správnosť hlasovania?", velkostNadpisu: 82, vy: 1385, veta: "Overovatelia Národnej rady.", zaver: "Podpisujú aj uznesenia parlamentu.", zdroj: "Zdroj: zákon č. 350/1996 Z. z., § 62" },
+    text: "Kto v parlamente dohliada na to, či hlasovanie prebehlo správne?\n\nOverovatelia Národnej rady. Zodpovedajú aj za správnosť zápisníc zo schôdzí a podpisujú uznesenia. Keď je o výsledku pochybnosť, môžu hlasy spočítať.\n\nPočuli ste už o tejto úlohe?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 62",
+    tagy: "#slovensko #parlament #narodnarada #hlasovanie #vedeliste",
+  }),
+  'fakticka/posledny-clanok-ustavy': () => ({
+    obraz: { typ: "kviz3d", scena: ["f3-cla-0", "f3-cla"], posun: -160, nadpis: "Aké číslo má posledný článok ústavy?", velkostNadpisu: 84, moznosti: ["112", "134", "156"], spravna: 2, vysvetlenie: "Hovorí, odkedy ústava platí.", zdroj: "Zdroj: Ústava SR, čl. 156" },
+    text: "Aké číslo má posledný článok slovenskej ústavy?\n\nJe to 156. Hovorí o tom, kedy ústava nadobudla účinnosť. Pribudli k nej aj články s písmenom, napríklad 7a, a tie toto číslo nezvýšili.\n\nČítali ste niekedy celú ústavu?\n\nZdroj: Ústava Slovenskej republiky č. 460/1992 Zb., čl. 156",
+    tagy: "#slovensko #parlament #kviz #ustava #vedeliste",
+  }),
+  'fakticka/zviera-v-parlamente': () => ({
+    obraz: { typ: "scena", scena: ["f3-zvi-0", "f3-zvi"], posun: 60, body: [["medveď 1 151", 171, 540, "#ffd27a"], ["pes 326", 363, 926, "#fff"], ["vlk 205", 540, 955, "#fff"], ["kôň 187", 717, 933, "#fff"], ["krava 176", 891, 993, "#fff"]], nadpis: "Ktoré zviera zaznelo v parlamente najčastejšie?", velkostNadpisu: 78, vy: 1385, veta: "Medveď. Viac ako tisíckrát.", zaver: "Vlk je až tretí.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, k 15. 12. 2026" },
+    text: "Ktoré zviera spomínajú rečníci v parlamente najčastejšie?\n\nMedveďa. Od októbra 2023 zaznel 1 151-krát.\n\n• medveď: 1 151\n• pes: 326\n• vlk: 205\n• kôň: 187\n• krava: 176\n\nSlová rátame vo všetkých tvaroch. Tipli by ste si medveďa?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet",
+    tagy: "#slovensko #parlament #narodnarada #medved #cisla",
+  }),
+  'fakticka/statny-smutok': () => ({
+    obraz: { typ: "kviz3d", scena: ["f3-smu-0", "f3-smu"], posun: -235, nadpis: "Kto vyhlasuje štátny smútok?", velkostNadpisu: 90, moznosti: ["Prezident", "Vláda", "Parlament"], spravna: 1, vysvetlenie: "Vlajky vtedy spúšťajú do pol žrde.", zdroj: "Zdroj: zákon č. 63/1993 Z. z., § 8 a 9a" },
+    text: "Kto vyhlasuje štátny smútok?\n\nVláda. Vyhlási ho pri úmrtí prezidenta, predsedu Národnej rady alebo predsedu vlády. Môže tak urobiť aj po tragédii, ktorá otriasla celou spoločnosťou.\n\nŠtátna vlajka sa vtedy spúšťa do pol žrde.\n\nTipli ste si správne?\n\nZdroj: zákon č. 63/1993 Z. z. o štátnych symboloch, § 8 a 9a",
+    tagy: "#slovensko #parlament #kviz #vlada #vlajka",
+  }),
+  'fakticka/statny-tajomnik': () => ({
+    obraz: { typ: "scena", scena: ["f3-sta-0", "f3-sta"], posun: 50, nadpis: "Kto zastupuje ministra?", velkostNadpisu: 96, vy: 1385, veta: "Štátny tajomník. Vymenúva ho vláda.", zaver: "Na vláde má len poradný hlas.", zdroj: "Zdroj: zákon č. 575/2001 Z. z., § 4" },
+    text: "Kto zastupuje ministra, keď nemôže prísť?\n\nŠtátny tajomník. Vymenúva a odvoláva ho vláda na návrh ministra. Keď zastupuje ministra na rokovaní vlády, má len poradný hlas.\n\nVedeli ste, čo táto funkcia znamená?\n\nZdroj: zákon č. 575/2001 Z. z. o organizácii činnosti vlády, § 4",
+    tagy: "#slovensko #parlament #vlada #minister #vedeliste",
+  }),
+  'fakticka/mesto-v-parlamente': () => ({
+    obraz: { typ: "scena", scena: ["f3-mes-0", "f3-mes"], posun: 60, body: [["Bratislava 1 848", 240, 765, "#ffd27a"], ["Košice 984", 891, 828, "#fff"], ["Prešov 429", 742, 874, "#fff"], ["B. Bystrica 267", 540, 1014, "#fff"], ["Nitra 162", 343, 1106, "#fff"], ["Žilina 161", 442, 872, "#fff"]], nadpis: "Ktoré mesto zaznelo v parlamente najčastejšie?", velkostNadpisu: 78, vy: 1385, veta: "Bratislava. Druhé sú Košice, tretí je Prešov.", zaver: "Takmer dvakrát častejšie než Košice.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, k 15. 12. 2026" },
+    text: "Ktoré mesto spomínajú v parlamente najčastejšie?\n\n• Bratislava: 1 848\n• Košice: 984\n• Prešov: 429\n• Banská Bystrica: 267\n• Nitra: 162\n• Žilina: 161\n\nRátame názov mesta vo všetkých tvaroch od októbra 2023.\n\nNájdete vo výbere svoje mesto?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet",
+    tagy: "#slovensko #parlament #narodnarada #mesta #cisla",
+  }),
+  'fakticka/kolko-komor': () => ({
+    obraz: { typ: "kviz3d", scena: ["f3-kom-0", "f3-kom"], posun: -205, nadpis: "Koľko komôr má náš parlament?", velkostNadpisu: 88, moznosti: ["Jednu", "Dve", "Tri"], spravna: 0, vysvetlenie: "Senát na Slovensku nemáme.", zdroj: "Zdroj: Ústava SR, čl. 72 a 73" },
+    text: "Koľko komôr má slovenský parlament?\n\nJednu. Národná rada má 150 poslancov a je jediným ústavodarným a zákonodarným orgánom. V niektorých krajinách, napríklad v Česku či Poľsku, je popri nej aj senát.\n\nTipli ste si správne?\n\nZdroj: Ústava Slovenskej republiky, čl. 72 a 73",
+    tagy: "#slovensko #parlament #kviz #narodnarada #ustava",
+  }),
+  'fakticka/generalny-prokurator': () => ({
+    obraz: { typ: "kviz3d", scena: ["f3-pro-0", "f3-pro"], posun: -240, nadpis: "Kto vymenúva generálneho prokurátora?", velkostNadpisu: 80, moznosti: ["Vláda", "Prezident", "Minister spravodlivosti"], spravna: 1, vysvetlenie: "Navrhuje ho Národná rada.", zdroj: "Zdroj: Ústava SR, čl. 150" },
+    text: "Kto vymenúva generálneho prokurátora?\n\nPrezident, a to na návrh Národnej rady. Rovnako ho aj odvoláva.\n\nGenerálny prokurátor stojí na čele prokuratúry, ktorá chráni práva a zákonom chránené záujmy ľudí aj štátu.\n\nTipli ste si správne?\n\nZdroj: Ústava Slovenskej republiky, čl. 149 a 150",
+    tagy: "#slovensko #parlament #kviz #prezident #ustava",
+  }),
+  'fakticka/demisia': () => ({
+    obraz: { typ: "scena", scena: ["f3-dem-0", "f3-dem"], posun: 55, nadpis: "Čo sa stane, keď premiér podá demisiu?", velkostNadpisu: 82, vy: 1385, veta: "Končí celá vláda, nielen on.", zaver: "Pracuje ďalej, kým nepríde nová.", zdroj: "Zdroj: Ústava SR, čl. 115 až 117" },
+    text: "Demisia je odstúpenie z funkcie. Člen vlády ju podáva prezidentovi.\n\nKeď ju podá predseda vlády, podáva ju celá vláda. Prezident ju potom poverí, aby pracovala až do vymenovania novej.\n\nVláda podá demisiu aj vždy po ustanovujúcej schôdzi nového parlamentu.\n\nVedeli ste to?\n\nZdroj: Ústava Slovenskej republiky, čl. 115 až 117",
+    tagy: "#slovensko #parlament #vlada #demisia #ustava",
+  }),
+  'fakticka/najdlhsie-slovo': () => ({
+    obraz: { typ: "scena", scena: ["f3-slo-0", "f3-slo"], posun: 40, nadpis: "Aké najdlhšie slovo zaznelo v parlamente?", velkostNadpisu: 82, vy: 1385, veta: "Má 26 písmen.", zaver: "Skúste ho povedať nahlas.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, k 15. 12. 2026" },
+    text: "Najdlhšie slovo, ktoré sme našli v prepisoch z parlamentu od októbra 2023, má 26 písmen: najkonkurencieschopnejších.\n\nHľadali sme jedno slovo bez spojovníka.\n\nPoznáte ešte dlhšie slovenské slovo?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet",
+    tagy: "#slovensko #parlament #narodnarada #slovencina #slova",
+  }),
+  'fakticka/sidlo-ustavneho-sudu': () => ({
+    obraz: { typ: "kviz3d", scena: ["f3-usu-0", "f3-usu"], posun: -215, nadpis: "V ktorom meste sídli Ústavný súd?", velkostNadpisu: 86, moznosti: ["Bratislava", "Banská Bystrica", "Košice"], spravna: 2, vysvetlenie: "Sídlo mu určuje zákon.", zdroj: "Zdroj: zákon č. 314/2018 Z. z., § 2" },
+    text: "V ktorom meste sídli Ústavný súd Slovenskej republiky?\n\nV Košiciach. Sídlo má určené priamo v zákone. Súd rozhoduje napríklad o tom, či sú zákony v súlade s ústavou.\n\nTipli ste si správne?\n\nZdroj: zákon č. 314/2018 Z. z. o Ústavnom súde, § 2; Ústava SR, čl. 125",
+    tagy: "#slovensko #parlament #kviz #kosice #ustavnysud",
+  }),
+  'fakticka/parlamentna-tlac': () => ({
+    obraz: { typ: "scena", scena: ["f3-tla-0", "f3-tla"], posun: 45, nadpis: "Čo je parlamentná tlač?", velkostNadpisu: 96, vy: 1385, veta: "Číslo, pod ktorým návrh nájdete.", zaver: "Dostanú ho všetci poslanci.", zdroj: "Zdroj: zákon č. 350/1996 Z. z., § 26" },
+    text: "Pri návrhoch zákonov často vidíte slová „parlamentná tlač“ a číslo. Čo to znamená?\n\nKaždý návrh podaný do parlamentu označí Kancelária Národnej rady číslom a doručí ho všetkým poslancom. Podľa čísla sa dá návrh ľahko nájsť.\n\nVšimli ste si už toto označenie?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 26",
+    tagy: "#slovensko #parlament #narodnarada #zakony #vedeliste",
+  }),
+  'fakticka/volebne-prieskumy': () => ({
+    obraz: { typ: "kviz3d", scena: ["f3-pri-0", "f3-pri"], posun: -240, nadpis: "Odkedy sa pred voľbami nesmú zverejniť prieskumy?", velkostNadpisu: 76, moznosti: ["Týždeň predtým", "48 hodín predtým", "Len v deň volieb"], spravna: 1, vysvetlenie: "Zákaz trvá do konca hlasovania.", zdroj: "Zdroj: zákon č. 181/2014 Z. z., § 17" },
+    text: "Odkedy sa pred voľbami nesmú zverejňovať výsledky volebných prieskumov?\n\nZákaz platí 48 hodín predo dňom volieb a v deň volieb až do skončenia hlasovania. Týka sa aj volebných ankiet.\n\nSledujete prieskumy pred voľbami?\n\nZdroj: zákon č. 181/2014 Z. z. o volebnej kampani, § 17 ods. 3",
+    tagy: "#slovensko #parlament #kviz #volby #prieskum",
+  }),
+  'fakticka/sused-v-parlamente': () => ({
+    obraz: { typ: "scena", scena: ["f3-sse-0", "f3-sse"], posun: 60, body: [["2 028", 170, 1238, "#fff"], ["1 992", 355, 1238, "#fff"], ["1 000", 540, 1238, "#fff"], ["941", 725, 1238, "#fff"], ["670", 910, 1238, "#fff"]], nadpis: "Ktorý sused zaznel v parlamente najčastejšie?", velkostNadpisu: 80, vy: 1385, veta: "Ukrajina, tesne pred Českom.", zaver: "Najmenej často Rakúsko.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, k 15. 12. 2026" },
+    text: "Ktorého zo susedov spomínajú v parlamente najčastejšie?\n\n• Ukrajina: 2 028\n• Česko: 1 992\n• Poľsko: 1 000\n• Maďarsko: 941\n• Rakúsko: 670\n\nRátame názvy krajín vo všetkých tvaroch od októbra 2023.\n\nČakali by ste iné poradie?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet",
+    tagy: "#slovensko #parlament #narodnarada #susedia #cisla",
+  }),
+  'fakticka/farby-vlajky': () => ({
+    obraz: { typ: "kviz3d", scena: ["f3-vla-0", "f3-vla2"], posun: -180, nadpis: "V akom poradí idú farby na vlajke zhora?", velkostNadpisu: 82, moznosti: ["Červená, modrá, biela", "Modrá, biela, červená", "Biela, modrá, červená"], spravna: 2, vysvetlenie: "Pruhy sú rovnako široké.", zdroj: "Zdroj: zákon č. 63/1993 Z. z., § 7" },
+    text: "V akom poradí idú zhora farby na slovenskej vlajke?\n\nBiela, modrá, červená. Všetky tri pruhy sú rovnako široké a na prednej časti je štátny znak.\n\nVedeli by ste ju nakresliť spamäti?\n\nZdroj: zákon č. 63/1993 Z. z. o štátnych symboloch, § 7",
+    tagy: "#slovensko #parlament #kviz #vlajka #symboly",
+  }),
+  'fakticka/sprava-o-stave-republiky': () => ({
+    obraz: { typ: "scena", scena: ["f3-spr-0", "f3-spr"], posun: 72, nadpis: "Kto podáva správu o stave republiky?", velkostNadpisu: 84, vy: 1385, veta: "Prezident. A podáva ju parlamentu.", zaver: "Určuje to ústava.", zdroj: "Zdroj: Ústava SR, čl. 102" },
+    text: "Kto podáva správu o stave republiky?\n\nPrezident. Podľa ústavy podáva Národnej rade správy o stave Slovenskej republiky a o závažných politických otázkach.\n\nPočúvali ste ju už niekedy celú?\n\nZdroj: Ústava Slovenskej republiky, čl. 102 ods. 1 písm. p)",
+    tagy: "#slovensko #parlament #narodnarada #prezident #ustava",
+  }),
+  'fakticka/co-si-vziat-k-volbam': () => ({
+    obraz: { typ: "kviz3d", scena: ["f3-oby-0", "f3-oby"], posun: -200, nadpis: "Čo musíte ukázať vo volebnej miestnosti?", velkostNadpisu: 80, moznosti: ["Rodný list", "Občiansky preukaz", "Oznámenie z pošty"], spravna: 1, vysvetlenie: "Bez neho voliť nemôžete.", zdroj: "Zdroj: zákon č. 180/2014 Z. z., § 24" },
+    text: "Čo si treba vziať do volebnej miestnosti?\n\nObčiansky preukaz. Volič ním preukazuje svoju totožnosť. Potom dostane hlasovací lístok a obálku. Kto totožnosť nepreukáže do skončenia hlasovania, voliť nemôže.\n\nMáte svoj preukaz platný?\n\nZdroj: zákon č. 180/2014 Z. z. o podmienkach výkonu volebného práva, § 24 ods. 2",
+    tagy: "#slovensko #parlament #kviz #volby #obciansky",
+  }),
+  'fakticka/ratifikacia': () => ({
+    obraz: { typ: "scena", scena: ["f3-rat-0", "f3-rat"], posun: 45, nadpis: "Čo je ratifikácia?", velkostNadpisu: 100, vy: 1385, veta: "Potvrdenie medzinárodnej zmluvy.", zaver: "Dôležité zmluvy najprv schváli parlament.", zdroj: "Zdroj: Ústava SR, čl. 7, 86 a 102" },
+    text: "Čo je ratifikácia?\n\nZáverečné potvrdenie medzinárodnej zmluvy, ktorým sa ňou štát zaviaže. Ratifikuje ju prezident, ktorý to môže preniesť na vládu.\n\nPri dôležitých zmluvách, napríklad o ľudských právach alebo vojenských, musí najprv vysloviť súhlas Národná rada.\n\nPočuli ste už toto slovo v správach?\n\nZdroj: Ústava Slovenskej republiky, čl. 7 ods. 4, čl. 86 a 102",
+    tagy: "#slovensko #parlament #narodnarada #ustava #vedeliste",
+  }),
+  'fakticka/sudca-ustavneho-sudu': () => ({
+    obraz: { typ: "kviz3d", scena: ["f3-sud-0", "f3-sud"], posun: -240, nadpis: "Na koľko rokov je vo funkcii ústavný sudca?", velkostNadpisu: 80, moznosti: ["Na 5 rokov", "Na 12 rokov", "Doživotne"], spravna: 1, vysvetlenie: "Druhýkrát ho vymenovať nemožno.", zdroj: "Zdroj: Ústava SR, čl. 134" },
+    text: "Na koľko rokov je vo funkcii sudca Ústavného súdu?\n\nNa dvanásť. Vymenúva ho prezident na návrh Národnej rady a ten istý človek ním môže byť len raz. Súd má trinásť sudcov.\n\nTipli ste si správne?\n\nZdroj: Ústava Slovenskej republiky, čl. 134",
+    tagy: "#slovensko #parlament #kviz #ustava #ustavnysud",
+  }),
+  'fakticka/sviatky-v-praci': () => ({
+    obraz: { typ: "scena", scena: ["f3-svi-0", "f3-svi"], posun: 60, nadpis: "Koľko štátnych sviatkov je pracovných?", velkostNadpisu: 84, vy: 1385, veta: "Tri zo šiestich, od septembra do novembra.", zaver: "Napríklad 17. november.", zdroj: "Zdroj: zákon č. 241/1993 Z. z., § 1 a 2" },
+    text: "Štátny sviatok nemusí znamenať voľno.\n\nSlovensko má šesť štátnych sviatkov. Tri z nich sú dňami pracovného pokoja: 1. január, 5. júl a 29. august.\n\nPri zvyšných troch sa pracuje: 1. september, 28. október a 17. november.\n\nVedeli by ste povedať, čo si v tie dni pripomíname?\n\nZdroj: zákon č. 241/1993 Z. z. o štátnych sviatkoch, § 1 a 2, v znení od 29. 10. 2026",
+    tagy: "#slovensko #parlament #sviatky #volno #vedeliste",
+  }),
 };
