@@ -1061,7 +1061,6 @@ export const REELS = {
     tagy: '#slovensko #mestovcislach #kviz #poprad #rieka',
   }),
   // Koniec videí 17. až 31. 1. 2027
-  }),
 
   'fakticka/plna-sala': () => ({
     obraz: { typ: 'scena', scena: ['f2-sal-0', 'f2-sal'], posun: 95, body: [['49 zo 4 757 hlasovaní', 540, 740, '#fff']], nadpis: "Koľkokrát bolo v sále všetkých 150 poslancov?", velkostNadpisu: 78, vy: 1385, veta: "Len pri 49 hlasovaniach od októbra 2023.", zaver: "Podarilo sa to len v piatich dňoch.", zdroj: "Zdroj: nrsr.sk, stav k 15. 12. 2026" },
@@ -1150,7 +1149,7 @@ export const REELS = {
   }),
   'fakticka/vlada-styri-mesiace': () => ({
     obraz: { typ: 'scena', scena: ['f2-vla-0', 'f2-vla'], posun: 30, nadpis: "Čo prebrala vláda za štyri mesiace?", velkostNadpisu: 86, cislo: 382, velkost: 150, vy: 1385, veta: "bodov na 20 schôdzach. Stĺpec je schôdza.", zaver: "Najviac, 54, ich bolo 26. augusta 2026.", zdroj: "Zdroj: rokovania.gov.sk, 19. 8. až 16. 12. 2026" },
-    text: "Od 19. augusta do 16. decembra 2026 mala vláda 20 schôdzí a na nich 382 bodov.\n\nNajviac bodov, 54, bolo na programe 26. augusta. Naopak, na jednej schôdzi sa rozhodovalo len o jedinom.\n\nPozeráte si program vlády?\n\nZdroj: rokovania.gov.sk, 19. 8. až 16. 12. 2026",
+    text: "Od 19. augusta do 16. decembra 2026 mala vláda 20 schôdzí a na nich 382 bodov.\n\nNajviac bodov, 54, bolo na programe 26. augusta. Naopak, na jednej schôdzi sa rozhodovalo len o jedinom.\n\nPozeráte si program vlády?\n\nZdroj: programy rokovaní vlády, Úrad vlády SR, 19. 8. až 16. 12. 2026",
     tagy: "#slovensko #parlament #vlada #rozhodnutia #cisla",
   }),
   'fakticka/statna-komisia': () => ({
