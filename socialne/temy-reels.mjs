@@ -1121,7 +1121,7 @@ export const REELS = {
   'mesto/uhadni-pevnost': (D) => ({
     kontrola: D.obce.some((o) => o.n === 'Komárno' && o.obyv === 31560),
     obraz: { typ: 'kviz3d', scena: ['f1-koma-0', 'f1-koma'], posun: -120, nadpis: "Uhádni mesto: pevnosť na sútoku dvoch riek", velkostNadpisu: 78, moznosti: ["Komárno", "Trenčín", "Hlohovec"], spravna: 0, vysvetlenie: "Váh sa tu vlieva do Dunaja.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
-    text: "Uhádni mesto: pevnosť stojí na sútoku dvoch riek.\n\nKomárno. Váh sa tu vlieva do Dunaja. Starú pevnosť začali stavať v polovici 16. storočia, neskôr k nej pribudla Nová. Mesto má 31 560 obyvateľov.\n\nVyšiel ti tip na prvý pokus?\n\nZdroj: slovensko.sk; Štatistický úrad SR, 31. 12. 2025",
+    text: "Uhádni mesto: pevnosť stojí na sútoku dvoch riek.\n\nKomárno. Váh sa tu vlieva do Dunaja. Starú pevnosť začali stavať v polovici 16. storočia, neskôr k nej pribudla Nová. Mesto má 31 560 obyvateľov.\n\nVyšiel ti tip na prvý pokus?\n\nZdroj: portál Slovensko; Štatistický úrad SR, 31. 12. 2025",
     tagy: "#slovensko #mestovcislach #kviz #komarno #dunaj",
   }),
   'mesto/najvacsie-domacnosti': (D) => {
