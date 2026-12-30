@@ -1,0 +1,70 @@
+name: Mesto dňa
+
+# Séria na Instagrame: o 12:23 najviac jeden schválený kus zo socialne/mesto-dna (socialne/README.md). Bez schváleného kusu nerobí nič.
+# GitHub plánované behy spúšťa s meškaním, preto sa ich spustí viac s predstihom a beh na presný čas počká (scripts/socialne_cas.py).
+on:
+  schedule:  # časy sú v UTC
+    - cron: "47 3 * * *"
+    - cron: "47 5 * * *"
+    - cron: "47 7 * * *"
+    - cron: "47 9 * * *"
+    - cron: "23 11 * * *"
+  workflow_dispatch:
+    inputs:
+      rezim:
+        description: "kontrola = overí profily a vypíše stav pozvánok, nič nezverejní; podla-planu = ako plánovaný beh; mesto-dna = hneď zverejní schválený kus, ktorému prišiel dátum"
+        type: choice
+        options: [kontrola, podla-planu, mesto-dna]
+        default: kontrola
+
+permissions:
+  contents: write
+
+jobs:
+  cas:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      hned: ${{ steps.plan.outputs.hned }}
+      potom: ${{ steps.plan.outputs.potom }}
+      kedy: ${{ steps.plan.outputs.kedy }}
+      den: ${{ steps.plan.outputs.den }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: plan
+        env:
+          REZIM: ${{ inputs.rezim || 'podla-planu' }}
+        run: |
+          if [ "$REZIM" = podla-planu ]; then python3 scripts/socialne_cas.py mesto-dna; else echo "hned=$REZIM"; fi | tee -a "$GITHUB_OUTPUT"
+
+  hned:
+    needs: cas
+    if: needs.cas.outputs.hned != ''
+    uses: ./.github/workflows/socialne-zverejni.yml
+    with:
+      rezim: ${{ needs.cas.outputs.hned }}
+      den: ${{ needs.cas.outputs.den }}
+    secrets: inherit
+
+  cakaj:
+    needs: cas
+    if: needs.cas.outputs.potom != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    concurrency:  # stačí, keď čaká jeden beh
+      group: mesto-dna-cakanie
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/socialne_cas.py cakaj "$KEDY"
+        env:
+          KEDY: ${{ needs.cas.outputs.kedy }}
+
+  nacas:
+    needs: [cas, cakaj]
+    uses: ./.github/workflows/socialne-zverejni.yml
+    with:
+      rezim: ${{ needs.cas.outputs.potom }}
+      den: ${{ needs.cas.outputs.den }}
+    secrets: inherit

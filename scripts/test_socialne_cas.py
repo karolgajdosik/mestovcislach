@@ -39,6 +39,37 @@ class Cas(unittest.TestCase):
                 v = c.plan(polnoc + dt.timedelta(minutes=m))
                 self.assertEqual((v["hned"], v["potom"], v["den"][-2:]), ma, (mesiac, m))
 
+    def test_mesto_dna(self):
+        kus = {"schvalene": True, "datum": "2026-12-27", "ig": None}
+
+        def plan_serie(m, kusy):
+            v = c.plan_serie(dt.datetime(2026, 12, 27, m // 60, m % 60, tzinfo=dt.timezone.utc), kusy)
+            return v["hned"], v["potom"]
+        od, do = 11 * 60 + 23, 13 * 60 + 45  # 12:23 a 14:45 slovenského času
+        for m in range(0, 23 * 60):
+            ma = ("", "") if m < od - 345 or m >= do else ("", "mesto-dna") if m < od else ("mesto-dna", "")
+            self.assertEqual(plan_serie(m, [kus]), ma, m)
+        for zle in ({"schvalene": False}, {"datum": "2026-12-28"}, {"ig": "1"}, {"vyslo": "2026-12-27"}):
+            self.assertEqual(plan_serie(od, [{**kus, **zle}]), ("", ""), zle)
+        for meskanie in range(0, 7 * 60 + 1, 5):  # časy z mesto-dna.yml
+            self.assertTrue(any(plan_serie(b + meskanie, [kus]) != ("", "") for b in (227, 347, 467, 587, 683)), meskanie)
+
+    def test_vecer(self):
+        kus = {"schvalene": True, "datum": "2026-12-27", "cas": "19:23", "fb": None, "ig": None}
+
+        def plan_vecera(m, kusy, do=""):
+            v = c.plan_vecera(dt.datetime(2026, 12, 27, m // 60, m % 60, tzinfo=dt.timezone.utc), kusy, do)
+            return v["hned"], v["potom"]
+        od, do = 18 * 60 + 23, 21 * 60  # 19:23 a 22:00 slovenského času
+        for m in range(0, 23 * 60):
+            ma = ("", "") if m < od - 345 or m >= do else ("", "vecer") if m < od else ("vecer", "")
+            self.assertEqual(plan_vecera(m, [kus]), ma, m)
+        for zle in ({"schvalene": False}, {"datum": "2026-12-26"}, {"datum": None}, {"cas": None}, {"fb": "1", "ig": "1"}):
+            self.assertEqual(plan_vecera(od, [{**kus, **zle}]), ("", ""), zle)
+        self.assertEqual((plan_vecera(od, [kus], "2026-12-27"), plan_vecera(od, [kus], "2026-12-26")), (("", ""), ("vecer", "")))
+        for meskanie in range(0, 7 * 60 + 1, 5):  # časy zo socialne-vecer.yml
+            self.assertTrue(any(plan_vecera((b + meskanie) % 1440, [kus]) != ("", "") for b in (277, 397, 517, 637, 757, 877, 997, 1103)), meskanie)
+
     def test_cakaj(self):
         hodiny = [1000.0]
         with mock.patch.object(c.time, "time", lambda: hodiny[0]), mock.patch.object(c.time, "sleep", lambda s: hodiny.__setitem__(0, hodiny[0] + s)):

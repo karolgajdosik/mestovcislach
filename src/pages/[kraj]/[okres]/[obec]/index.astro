@@ -489,6 +489,7 @@ const blok = (id: string) => obsah.find((x) => x.id === id);
           {st22.length === 1 && <p class="pozn">Kandidoval jediný kandidát.</p>}
         </details>
       )}
+      <p class="pozn">Kto z poslancov Národnej rady býva v obci, v okrese a v kraji a ako hlasuje, ukazuje <a href={`https://faktickapoznamka.sk/moj-poslanec/?${new URLSearchParams({ obec: o.nazov, okres: o.okres })}`} rel="noopener">Môj poslanec na faktickapoznamka.sk</a>.</p>
       <details class="zdroj"><summary>Zdroj a poznámky</summary><p>Zdroj: Štatistický úrad SR – výsledky komunálnych volieb 24. 10. 2026{st22 ? ' a 29. 10. 2022' : ''}. Uvádzame len meno, stranu a hlasy.</p></details>
     </section>
   )}

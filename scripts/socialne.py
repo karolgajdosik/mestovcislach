@@ -3,6 +3,8 @@
 python scripts/socialne.py kontrola   – overí kľúč, stránku a účet na Instagrame, nič nezverejní
 python scripts/socialne.py zverejni   – zverejní na web najviac jeden schválený príspevok, príbeh a video, ktorým už nastal dátum
 python scripts/socialne.py prispevky  – to isté, len príspevky a príbehy (doobeda); reels – len videá (poobede)
+python scripts/socialne.py vecer      – druhé video dňa: videá s poľom `cas`, len vo svoj deň (workflow socialne-vecer.yml)
+python scripts/socialne.py mesto-dna  – séria Mesto dňa na Instagrame, najviac jeden kus za deň (workflow mesto-dna.yml)
 Prostredie: META_TOKEN, FB_STRANKA_ID (nepovinné, len Mesto v číslach; inak sa stránka nájde podľa názvu), GITHUB_REPOSITORY
 """
 from __future__ import annotations
@@ -22,12 +24,18 @@ from zoneinfo import ZoneInfo
 import requests
 
 import dohody
+import socialne_cas
 import zvuk
 
 API = "https://graph.facebook.com/v27.0"
 KOREN = Path(__file__).resolve().parent.parent
 PREBIEHA = "prebieha"
 POKUSY_VIDEA = 3
+# Meta hlási vyčerpaný limit alebo dočasný blok (posledné tri sú podkódy: zablokovaný prístup, denný limit Instagramu, zablokovaná akcia).
+OBMEDZENIE = {4, 9, 17, 32, 341, 368, 613, 80001, 80002, 5258005, 2207042, 2207051}
+PAUZA_DNI = 3  # po obmedzení druhé video toľko dní nejde, ostatné áno
+obmedzenia: list[str] = []
+ZLY_UDAJ = {100, 110}  # kódy Mety pre neplatný údaj v požiadavke
 MAX_ONESKORENIE = 14  # dní; starší nezverejnený príspevok sa už sám nepošle, dáta by mohli byť neaktuálne
 
 
@@ -38,6 +46,8 @@ class Web:
     priecinok: Path
     id: str  # rovnaké ako v Riadiacom centre
     subor: str = "prispevok.json"
+    vecer: bool = False  # druhé video dňa
+    seria: bool = False  # vlastný čas, len Instagram, pozvánky bez dohody vopred
 
     @property
     def pribeh(self) -> bool:
@@ -56,7 +66,10 @@ WEBY = [
 # Príbehy majú vlastné priečinky (pribehy, pribehy-doplatky, pribehy-fakticka), inak sa schvaľujú a zverejňujú rovnako.
 PRIBEHY = [replace(w, priecinok=w.priecinok.with_name(w.priecinok.name.replace("prispevky", "pribehy")), subor="pribeh.json") for w in WEBY]
 REELS = [replace(w, priecinok=w.priecinok.with_name(w.priecinok.name.replace("prispevky", "reels")), subor="reel.json") for w in WEBY]
-REZIMY = {"kontrola": WEBY + PRIBEHY + REELS, "zverejni": WEBY + PRIBEHY + REELS, "prispevky": WEBY + PRIBEHY, "reels": REELS, "oprav-popis": WEBY}
+# Mesto dňa: každý kus označí a za spoluautora pozve jedno mesto. Ide mimo denných časov, preto nie je v režimoch zverejni ani prispevky.
+MESTO_DNA = replace(WEBY[0], priecinok=KOREN / "socialne" / "mesto-dna", seria=True)
+VECER = [replace(w, vecer=True) for w in REELS]
+REZIMY = {"vecer": VECER, "kontrola": WEBY + PRIBEHY + REELS + [MESTO_DNA], "mesto-dna": [MESTO_DNA], "zverejni": WEBY + PRIBEHY + REELS, "prispevky": WEBY + PRIBEHY, "reels": REELS, "oprav-popis": WEBY}
 # Posledná veta každého textu vedie na web. Na Instagrame sa na adresu v texte nedá kliknúť, preto spomína aj profil.
 VYZVY = {
     "mesto": ("Svoju obec nájdeš na {}", "adresu máš na obrázku aj v profile"),
@@ -77,6 +90,8 @@ class Chyba(Exception):
 class Odmietnute(Chyba):
     """Meta požiadavku prijala a odmietla, takže určite nič nevzniklo (na rozdiel od výpadku spojenia)."""
 
+    kod: int | None = None
+
 
 class Nezverejnene(Chyba):
     """Zlyhala príprava pred zverejnením, takže určite nič nevyšlo a ďalší beh to smie skúsiť znova."""
@@ -92,7 +107,11 @@ def volaj(metoda: str, cesta: str, token: str, **data) -> dict:
         raise Chyba(f"{metoda} {cesta.split('/')[-1]}: {type(e).__name__}") from None
     if "error" in telo or not r.ok:
         e = telo.get("error", {})
-        raise (Odmietnute if 400 <= r.status_code < 500 and e else Chyba)(f"{metoda} {cesta.split('/')[-1]}: {e.get('message', r.status_code)} (kód {e.get('code')}/{e.get('error_subcode')})")
+        chyba = (Odmietnute if 400 <= r.status_code < 500 and e else Chyba)(f"{metoda} {cesta.split('/')[-1]}: {e.get('message', r.status_code)} (kód {e.get('code')}/{e.get('error_subcode')})")
+        chyba.kod = e.get("code")
+        if OBMEDZENIE & {e.get("code"), e.get("error_subcode")}:
+            obmedzenia.append(str(chyba))
+        raise chyba
     return telo
 
 
@@ -196,10 +215,23 @@ def na_instagram(u: dict, p: dict, obrazky: list[str]) -> str:
     # Pozvaný profil dostane pozvánku za spoluautora. Keď ju Meta odmietne, príspevok nevyjde: bez partnera nemá zmysel.
     if p.get("spoluautori"):
         obsah["collaborators"] = json.dumps(p["spoluautori"])
+    if p.get("znacka"):  # označenie profilu priamo na obrázku; na pozvánku cez API nemusí Instagram upozorniť
+        obsah["user_tags"] = json.dumps([{"username": p["spoluautori"][0], "x": p["znacka"][0], "y": p["znacka"][1]}])
 
     def priprav(text: str, **navyse) -> str:
         return volaj("POST", f"{u['ig']}/media", u["token"], caption=text_instagram(u, p, text), **obsah, **navyse)["id"]
     a = p.get("anketa")
+    if p.get("znacka"):
+        try:
+            k = priprav("")
+        except Odmietnute as e:
+            if e.kod not in ZLY_UDAJ:  # obmedzenie alebo zákaz sa neobchádza, séria zastane
+                raise
+            print(f"::warning::{p['id']}: označenie na obrázku Meta nepovolila: {e}")
+            del obsah["user_tags"]
+            k = priprav("")
+        pockaj(u, k)
+        return volaj("POST", f"{u['ig']}/media_publish", u["token"], creation_id=k)["id"]
     try:
         k = priprav(f"\n\n{a['otazka']}", poll_attachment=json.dumps(dict(zip(("option_a", "option_b", "option_c", "option_d"), a["moznosti"])), ensure_ascii=False)) if a else priprav("")
     except Chyba as e:
@@ -344,6 +376,44 @@ def vyber(vsetky: list[dict], dnes: dt.date) -> dict | None:
     return min(cakaju, key=lambda p: (p["datum"], p["id"]), default=None)
 
 
+def vyber_vecer(vsetky: list[dict], dnes: dt.date) -> dict | None:
+    """Druhé video ide len vo svoj deň: posunuté by sa mohlo stretnúť s podobnou témou alebo sa nahromadiť."""
+    return vyber([p for p in vsetky if p["datum"] == dnes.isoformat() or PREBIEHA in (p["fb"], p["ig"])], dnes)
+
+
+def vecer_stoji(dnes: dt.date) -> bool:
+    return bool(obmedzenia) or dnes.isoformat() <= socialne_cas.pauza_do()
+
+
+def zapis_pauzu(dnes: dt.date) -> None:
+    """Po obmedzení od Mety druhé video pár dní nejde, aby bežné a dohodnuté kusy mali voľno."""
+    do = max(socialne_cas.pauza_do(), (dnes + dt.timedelta(days=PAUZA_DNI)).isoformat())
+    print(f"::error::Meta ohlásila obmedzenie, druhé video dňa stojí do {do}: {obmedzenia[0]}")
+    if do != socialne_cas.pauza_do():
+        socialne_cas.PAUZA.write_text(json.dumps({"do": do, "dovod": obmedzenia[0]}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        odosli(socialne_cas.PAUZA, f"druhé video dňa stojí do {do}")
+
+
+def vyber_seriu(vsetky: list[dict], dnes: dt.date) -> dict | None:
+    """Ďalší kus série. Po akejkoľvek chybe séria stojí, kým ju niekto neskontroluje, a za deň vyjde najviac jeden."""
+    if zaseknute := [p["id"] for p in vsetky if p["ig"] == PREBIEHA]:
+        raise Chyba(f"Séria stojí, treba skontrolovať ručne: {', '.join(zaseknute)}")
+    if any(p.get("vyslo") == dnes.isoformat() for p in vsetky):
+        return None
+    cakaju = [p for p in vsetky if p["schvalene"] is True and p["datum"] and not hotove(p) and 0 <= (dnes - dt.date.fromisoformat(p["datum"])).days <= MAX_ONESKORENIE]
+    return min(cakaju, key=lambda p: (p["datum"], p["id"]), default=None)
+
+
+def over_profily(u: dict, kusy: list[dict]) -> None:
+    """Vypíše, či profily čakajúcich kusov existujú. Meta takto vráti len profesionálne účty, preto osobný profil (kód 110) nie je chyba behu, len varovanie."""
+    for ucet in sorted({m for p in kusy if not hotove(p) for m in p["spoluautori"]}):
+        try:
+            x = volaj("GET", u["ig"], u["token"], fields=f"business_discovery.username({ucet}){{username,name,followers_count,media_count}}")["business_discovery"]
+            print(f"profil {ucet}: {x.get('name')}, sledovateľov {x.get('followers_count')}, príspevkov {x.get('media_count')}")
+        except Chyba as e:
+            print(f"::warning::profil {ucet} sa nedá overiť: {e}")
+
+
 def bez_zvuku(w: Web, kusy: list[dict], dnes: dt.date) -> list[str]:
     """Videá na rade, ktoré nemajú zvuk alebo by ich na mobile nebolo počuť. Von nejdú, ostatné nezdržia."""
     return [f"{p['id']}: {c}" for p in kusy if vyber([p], dnes) for f in zvuk.subory(w.priecinok / p["id"]) if (c := zvuk.chyba(f))]
@@ -397,8 +467,12 @@ def git(*a: str) -> str:
 def uloz(w: Web, p: dict, popis: str) -> None:
     f = w.priecinok / p["id"] / w.subor
     f.write_text(json.dumps(p, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    odosli(f, f"{p['id']} – {popis}")
+
+
+def odosli(f: Path, popis: str) -> None:
     git("add", str(f))
-    git("commit", "-q", "-m", f"Sociálne siete: {p['id']} – {popis}")
+    git("commit", "-q", "-m", f"Sociálne siete: {popis}")
     for i in range(5):
         try:
             git("pull", "--rebase", "-q")
@@ -440,6 +514,11 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
             if u["ig"]:
                 aktivne_pribehy(u)
             return bool(u["ig"])
+        if w.seria:
+            for p in (kusy := nacitaj(w)):
+                odkazy(u, p)
+            over_profily(u, kusy)
+            return True
         if not w.reel:
             print(f"Stránka: {u['nazov']} | Instagram: {u['ig_meno'] or 'NEPREPOJENÝ'}")
             for siet in ("fb", "ig"):  # odkaz na web v profile
@@ -458,7 +537,13 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
                 oprav_popis(u, p)
         return True
     dnes = den_planu()
-    kusy, porusene = podla_dohod(w, nacitaj(w), dt.datetime.now(dt.timezone.utc))
+    if w.vecer and vecer_stoji(dnes):
+        print(f"::warning::{w.nazov}: druhé video dnes nejde, Meta ohlásila obmedzenie.")
+        return True
+    vsetky = [p for p in nacitaj(w) if bool(p.get("cas")) == w.vecer] if w.reel else nacitaj(w)
+    if w.vecer and (zmeskane := [p["id"] for p in vsetky if p["schvalene"] is True and p["datum"] and p["datum"] < dnes.isoformat() and not hotove(p)]):
+        print(f"::warning::{w.nazov}: druhé videá, ktoré nevyšli a potrebujú nový dátum: {', '.join(zmeskane)}")
+    kusy, porusene = (vsetky, []) if w.seria else podla_dohod(w, vsetky, dt.datetime.now(dt.timezone.utc))
     for c in porusene:
         print(f"::error::{w.nazov}, dohoda s partnerom: {c}")
     if w.reel:
@@ -466,13 +551,15 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
         kusy = [p for p in kusy if not any(c.startswith(f"{p['id']}: ") for c in neme)]
         for c in neme:
             print(f"::error::{w.nazov}, zvuk: {c}")
-    p = vyber(kusy, dnes)
+    p = (vyber_seriu if w.seria else vyber_vecer if w.vecer else vyber)(kusy, dnes)
     if not p:
-        print(f"{w.nazov}{', príbehy' if w.pribeh else ', videá' if w.reel else ''}: dnes nie je čo zverejniť.")
+        print(f"{w.nazov}{', Mesto dňa' if w.seria else ', príbehy' if w.pribeh else ', videá' if w.reel else ''}: dnes nie je čo zverejniť.")
         return not porusene
     u = ucty(token, w, stranka)
     if not u["ig"]:
         raise Chyba("K stránke nie je prepojený profesionálny účet na Instagrame")
+    if w.seria:
+        p["vyslo"] = dnes.isoformat()  # uloží sa spolu so stavom ešte pred zverejnením
     u["odkaz_volny"] = odkazov_v_mesiaci(w.id, dnes) < MAX_ODKAZOV
     if w.reel:
         chyby = zverejni(u, p, w.priecinok / p["id"] / "video.mp4", lambda q, popis: uloz(w, q, popis), SIETE_REELS)
@@ -496,12 +583,19 @@ def main() -> int:
         print("::notice::META_TOKEN nie je nastavený, nič sa nerobí.")
         return 1 if rezim == "kontrola" else 0
     ok = True
+    obmedzenia.clear()
     for w in REZIMY[rezim]:
         try:
             ok &= spusti(w, rezim, token, stranka if w.id == "mesto" else "")
         except Chyba as e:  # chyba jedného webu, príbehu ani videa nezastaví ostatné
             print(f"::error::{w.nazov}: {e}")
             ok = False
+    if obmedzenia:
+        ok = False
+        try:
+            zapis_pauzu(den_planu())
+        except (Chyba, subprocess.CalledProcessError) as e:
+            print(f"::error::Pauza sa nezapísala, druhé video treba zastaviť ručne: {type(e).__name__}")
     return 0 if ok else 1
 
 

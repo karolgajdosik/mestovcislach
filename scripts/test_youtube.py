@@ -38,6 +38,12 @@ class Vyber(unittest.TestCase):
         self.assertEqual(y.vyber([*z, p("b")])["id"], "b")
         self.assertEqual(y.vyber([*z, p("b", ig=None)])["id"], "z1")
 
+    def test_druhe_video_a_prednost(self):
+        """Druhé video dňa vychádza až večer, na YouTube je preto najskôr na druhý deň; yt_prednost predbehne staršie."""
+        kusy = [p("prve", datum="2027-01-02", fb=None, ig=None), p("druhe", datum="2027-01-01", cas="19:23", fb=None, ig=None)]
+        self.assertEqual([(d, q["id"]) for d, q in y.plan(kusy, dt.datetime(2027, 1, 1, 9))], [("2027-01-02", "druhe"), ("2027-01-03", "prve")])
+        self.assertEqual(y.vyber([p("stare", datum="2027-01-01"), p("skor", datum="2027-01-02", yt_prednost=True)])["id"], "skor")
+
     def test_plan_ma_video_na_kazdy_den(self):
         z = [{"id": f"z{n}", "schvalene": True, "poradie": n, "zasoba": True} for n in (1, 2)]
         reely = [p("r", datum="2027-01-03", fb=None, ig=None), p("k", datum="2027-01-04", fb=None, ig=None, kreslene=True), p("partner", datum="2027-01-02", spoluautori=["x"])]
