@@ -1221,4 +1221,128 @@ export const REELS = {
     };
   },
   // Koniec videí 1. až 14. 2. 2027
+
+  'fakticka/plna-sala': () => ({
+    obraz: { typ: 'scena', scena: ['f2-sal-0', 'f2-sal'], posun: 95, body: [['49 zo 4 757 hlasovaní', 540, 740, '#fff']], nadpis: "Koľkokrát bolo v sále všetkých 150 poslancov?", velkostNadpisu: 78, vy: 1385, veta: "Len pri 49 hlasovaniach od októbra 2023.", zaver: "Podarilo sa to len v piatich dňoch.", zdroj: "Zdroj: nrsr.sk, stav k 15. 12. 2026" },
+    text: "Všetkých 150 poslancov bolo prítomných len pri 49 zo 4 757 hlasovaní od októbra 2023.\n\nPodarilo sa to v piatich dňoch. Najviac takých hlasovaní, 23, bolo 1. decembra 2026.\n\nČakali by ste viac alebo menej?\n\nZdroj: hlasovania Národnej rady na nrsr.sk, stav k 15. 12. 2026, prezentácie sa nepočítajú",
+    tagy: "#slovensko #parlament #narodnarada #hlasovanie #cisla",
+  }),
+  'fakticka/styri-symboly': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f2-sym-0', 'f2-sym'], posun: -190, nadpis: "Koľko štátnych symbolov má Slovensko?", velkostNadpisu: 84, moznosti: ["Dva", "Tri", "Štyri"], spravna: 2, vysvetlenie: "Znak, vlajka, pečať a hymna.", zdroj: "Zdroj: Ústava SR, čl. 8" },
+    text: "Koľko štátnych symbolov má Slovenská republika?\n\nŠtyri: štátny znak, štátnu vlajku, štátnu pečať a štátnu hymnu. Vymenúva ich ústava v článku 8.\n\nNa ktorý by ste zabudli?\n\nZdroj: Ústava SR, čl. 8",
+    tagy: "#slovensko #parlament #kviz #ustava #symboly",
+  }),
+  'fakticka/volebne-hodiny': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f2-hod-0', 'f2-hod'], posun: -205, nadpis: "Do koľkej sú otvorené volebné miestnosti?", velkostNadpisu: 84, moznosti: ["Do 20.00", "Do 22.00", "Do polnoci"], spravna: 1, vysvetlenie: "Volí sa v sobotu od 7.00 do 22.00.", zdroj: "Zdroj: zákon č. 180/2014 Z. z., § 20" },
+    text: "Dokedy sa dá prísť voliť?\n\nVolí sa v jeden deň, v sobotu od 7.00 do 22.00. Ak si to vyžadujú miestne podmienky, starosta môže začiatok posunúť na skoršiu hodinu, najviac o dve hodiny.\n\nChodíte voliť ráno alebo večer?\n\nZdroj: zákon č. 180/2014 Z. z., § 20 ods. 3",
+    tagy: "#slovensko #parlament #kviz #volby #hlasovanie",
+  }),
+  'fakticka/rokovanie-po-polnoci': () => ({
+    obraz: { typ: 'scena', scena: ['f2-noc-0', 'f2-noc'], posun: 45, body: [['7 nocí', 540, 1010, '#fff']], nadpis: "V koľkých nociach poslanci rečnili po polnoci?", velkostNadpisu: 76, vy: 1385, veta: "V 7 nociach od októbra 2023.", zaver: "Zaznamenali to prepisy rozpravy.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, december 2026" },
+    text: "Od októbra 2023 pokračovala rozprava v parlamente po polnoci v siedmich nociach.\n\nSpočítali sme to z časov jednotlivých vystúpení v prepisoch Národnej rady.\n\nDokážete o polnoci ešte sústredene počúvať?\n\nZdroj: prepisy rozpravy na nrsr.sk, december 2026",
+    tagy: "#slovensko #parlament #narodnarada #rozprava #noc",
+  }),
+  'fakticka/spravodajca': () => ({
+    obraz: { typ: 'scena', scena: ['f2-spr-0', 'f2-spr'], posun: 60, nadpis: "Kto hovorí hneď po autorovi zákona?", velkostNadpisu: 86, vy: 1385, veta: "Spravodajca. Určí ho gestorský výbor.", zaver: "Povie, ako návrh vidí výbor.", zdroj: "Zdroj: zákon č. 350/1996 Z. z., § 26 a 46" },
+    text: "Keď sa v parlamente začne prerokúvať zákon, ako prvý hovorí jeho navrhovateľ. A po ňom?\n\nSpravodajca. Je to poslanec, ktorého určí gestorský výbor, teda výbor, ktorý má návrh na starosti. Musí byť v sále počas celej rozpravy.\n\nPočuli ste už o tejto úlohe?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 26, 27 a 46",
+    tagy: "#slovensko #parlament #narodnarada #zakony #vybor",
+  }),
+  'fakticka/asistenti-poslanca': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f2-asi-0', 'f2-asi'], posun: -215, nadpis: "Koľko asistentov môže mať poslanec?", velkostNadpisu: 86, moznosti: ["Jedného", "Najviac troch", "Najviac piatich"], spravna: 1, vysvetlenie: "Asistent pracuje len pre jedného poslanca.", zdroj: "Zdroj: zákon č. 120/1993 Z. z., § 4a" },
+    text: "Koľko asistentov môže mať poslanec Národnej rady?\n\nNajviac troch. Asistent musí byť bezúhonný, mať aspoň úplné stredné vzdelanie a môže pracovať len pre jedného poslanca. Zmluvu s ním uzatvára Kancelária Národnej rady.\n\nTipli ste si správne?\n\nZdroj: zákon č. 120/1993 Z. z. o platových pomeroch, § 4a ods. 2",
+    tagy: "#slovensko #parlament #kviz #narodnarada #poslanci",
+  }),
+  'fakticka/potlesk-v-sale': () => ({
+    obraz: { typ: 'scena', scena: ['f2-pot-0', 'f2-pot'], posun: 100, body: [['5 108-krát', 540, 1040, '#fff']], nadpis: "Koľkokrát zapísali v prepisoch potlesk?", velkostNadpisu: 84, vy: 1385, veta: "Viac ako 5-tisíckrát od októbra 2023.", zaver: "Aj dlhotrvajúci či búrlivý.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, december 2026" },
+    text: "V prepisoch z Národnej rady je potlesk zapísaný 5 108-krát. Počítali sme od októbra 2023 do decembra 2026.\n\nZapisovatelia pritom rozlišujú aj dlhotrvajúci či búrlivý potlesk.\n\nKedy ste naposledy tlieskali vy?\n\nZdroj: prepisy rozpravy na nrsr.sk, vlastný výpočet, december 2026",
+    tagy: "#slovensko #parlament #narodnarada #rozprava #cisla",
+  }),
+  'fakticka/volebna-kaucia': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f2-kau-0', 'f2-kau'], posun: -190, nadpis: "Od koľkých percent hlasov sa strane vráti kaucia?", velkostNadpisu: 78, moznosti: ["Od 2 %", "Od 3 %", "Od 5 %"], spravna: 0, vysvetlenie: "Menej ako 2 %? Peniaze ostanú štátu.", zdroj: "Zdroj: zákon č. 180/2014 Z. z., § 50" },
+    text: "Strana, ktorá chce kandidovať do parlamentu, musí zložiť kauciu. Je to 25-násobok priemernej mesačnej mzdy.\n\nPeniaze sa jej vrátia, ak získa aspoň 2 % hlasov. Inak ostanú v štátnom rozpočte.\n\nTipli ste si správne?\n\nZdroj: zákon č. 180/2014 Z. z., § 50, v znení od 1. 1. 2027",
+    tagy: "#slovensko #parlament #kviz #volby #kaucia",
+  }),
+  'fakticka/volby-v-piatok': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f2-pia-0', 'f2-pia'], posun: -190, nadpis: "Kde sa vo voľbách do parlamentu volí už v piatok?", velkostNadpisu: 78, moznosti: ["V nemocniciach", "V malých obciach", "Na úradoch v Amerike"], spravna: 2, vysvetlenie: "Na slovenských zastupiteľských úradoch.", zdroj: "Zdroj: zákon č. 180/2014 Z. z., § 20 ods. 4" },
+    text: "Voľby do parlamentu sú v sobotu. Na jednom mieste sa však začína už v piatok.\n\nSú to slovenské zastupiteľské úrady v štátoch Ameriky. Volí sa tam v piatok od 15.00 do 22.00 a v sobotu od 6.00 do 14.00 miestneho času. V ostatných štátoch sa na úradoch volí v sobotu od 6.00 do 21.00.\n\nVolili ste už v zahraničí?\n\nZdroj: zákon č. 180/2014 Z. z., § 20 ods. 4, v znení od 1. 1. 2027",
+    tagy: "#slovensko #parlament #kviz #volby #zahranicie",
+  }),
+  'fakticka/hymna-slohy': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f2-hym-0', 'f2-hym'], posun: -230, nadpis: "Koľko slôh piesne tvorí našu hymnu?", velkostNadpisu: 86, moznosti: ["Jedna", "Prvé dve", "Všetky"], spravna: 1, vysvetlenie: "Prvé dve slohy piesne Nad Tatrou sa blýska.", zdroj: "Zdroj: zákon č. 63/1993 Z. z., § 13" },
+    text: "Štátnou hymnou nie je celá pieseň Nad Tatrou sa blýska, len jej prvé dve slohy.\n\nHrá sa alebo spieva napríklad pri štátnych sviatkoch, pamätných dňoch a výročiach.\n\nViete ich obe naspamäť?\n\nZdroj: zákon č. 63/1993 Z. z. o štátnych symboloch, § 13",
+    tagy: "#slovensko #parlament #kviz #hymna #symboly",
+  }),
+  'fakticka/gestorsky-vybor': () => ({
+    obraz: { typ: 'scena', scena: ['f2-ges-0', 'f2-ges'], posun: 25, nadpis: "Čo je gestorský výbor?", velkostNadpisu: 96, vy: 1385, veta: "Výbor, ktorý má návrh zákona na starosti.", zaver: "Navrhne ho predseda Národnej rady.", zdroj: "Zdroj: zákon č. 350/1996 Z. z., § 71 a 79" },
+    text: "Každý návrh zákona môžu prerokovať viaceré výbory. Jeden z nich je však hlavný a volá sa gestorský.\n\nNavrhne ho predseda Národnej rady, keď návrh prideľuje výborom. Gestorský výbor rokuje o návrhu ako posledný a pripraví spoločnú správu pre plénum.\n\nPočuli ste už toto slovo?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 71 a 79",
+    tagy: "#slovensko #parlament #narodnarada #vybor #zakony",
+  }),
+  'fakticka/desat-minut': () => ({
+    obraz: { typ: 'scena', scena: ['f2-min-0', 'f2-min'], posun: 60, nadpis: "Koľko času má autor zákona na úvodnú reč?", velkostNadpisu: 82, vy: 1385, veta: "Najviac 10 minút. Rovnako aj spravodajca.", zaver: "Potom predsedajúci otvorí rozpravu.", zdroj: "Zdroj: zákon č. 350/1996 Z. z., § 26" },
+    text: "Navrhovateľ zákona má na úvodné vystúpenie najviac desať minút. Rovnako dlho môže hovoriť aj spravodajca výboru, ktorý vystúpi po ňom.\n\nAž potom predsedajúci otvorí rozpravu.\n\nStačilo by vám desať minút na vysvetlenie nového zákona?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 26 ods. 1",
+    tagy: "#slovensko #parlament #narodnarada #rozprava #zakony",
+  }),
+  'fakticka/kandidatka-150': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f2-kan-0', 'f2-kan'], posun: -185, nadpis: "Koľko ľudí môže strana dať na kandidátku?", velkostNadpisu: 82, moznosti: ["Najviac 100", "Najviac 150", "Bez obmedzenia"], spravna: 1, vysvetlenie: "Toľko, koľko je kresiel v parlamente.", zdroj: "Zdroj: zákon č. 180/2014 Z. z., § 50 ods. 5" },
+    text: "Koľko kandidátov môže mať strana vo voľbách do parlamentu?\n\nNajviac 150, teda toľko, koľko je poslaneckých kresiel. Platí to aj pre koalíciu viacerých strán.\n\nČítate kandidátku až do konca?\n\nZdroj: zákon č. 180/2014 Z. z., § 50 ods. 5",
+    tagy: "#slovensko #parlament #kviz #volby #kandidati",
+  }),
+  'fakticka/pokuta-za-hlas': () => ({
+    obraz: { typ: 'scena', scena: ['f2-pok-0', 'f2-pok'], posun: 50, nadpis: "Čo hrozí poslancovi, ktorý hlasuje za iného?", velkostNadpisu: 80, vy: 1385, veta: "Pokarhanie a pokuta 1 000 eur.", zaver: "Navrhne ju mandátový a imunitný výbor.", zdroj: "Zdroj: zákon č. 350/1996 Z. z., § 139 ods. 2" },
+    text: "Poslanec môže hlasovať len sám za seba.\n\nAk mandátový a imunitný výbor zistí, že hlasoval za iného poslanca, odporučí Národnej rade, aby mu udelila pokarhanie a pokutu 1 000 eur.\n\nJe to podľa vás primerané?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 139 ods. 2",
+    tagy: "#slovensko #parlament #narodnarada #hlasovanie #pravidla",
+  }),
+  'fakticka/otazniky': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f2-ota-0', 'f2-ota'], posun: -190, nadpis: "Koľko otáznikov je v prepisoch z parlamentu?", velkostNadpisu: 82, moznosti: ["Asi 5-tisíc", "Asi 54-tisíc", "Asi 540-tisíc"], spravna: 1, vysvetlenie: "Presne 54 311 od októbra 2023.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, december 2026" },
+    text: "V prepisoch vystúpení z Národnej rady je 54 311 otáznikov. Počítali sme od októbra 2023 do decembra 2026.\n\nKoľko z tých otázok malo podľa vás odpoveď?\n\nZdroj: prepisy rozpravy na nrsr.sk, vlastný výpočet, december 2026",
+    tagy: "#slovensko #parlament #kviz #narodnarada #rozprava",
+  }),
+  'fakticka/dovodova-sprava': () => ({
+    obraz: { typ: 'scena', scena: ['f2-dov-0', 'f2-dov'], posun: 60, nadpis: "Čo musí byť pri každom návrhu zákona?", velkostNadpisu: 84, vy: 1385, veta: "Dôvodová správa. Vysvetľuje, prečo ho treba.", zaver: "Má všeobecnú a osobitnú časť.", zdroj: "Zdroj: zákony č. 350/1996 a 400/2015 Z. z." },
+    text: "Ku každému návrhu zákona patrí dôvodová správa.\n\nVšeobecná časť opisuje súčasný stav a vysvetľuje, prečo je zmena potrebná. Osobitná časť zdôvodňuje jednotlivé ustanovenia.\n\nPrečítali ste si už niekedy nejakú?\n\nZdroj: zákon č. 350/1996 Z. z., § 68, a zákon č. 400/2015 Z. z., § 7",
+    tagy: "#slovensko #parlament #narodnarada #zakony #legislativa",
+  }),
+  'fakticka/koniec-kampane': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f2-kon-0', 'f2-kon'], posun: -235, nadpis: "Kedy sa pred voľbami končí kampaň?", velkostNadpisu: 88, moznosti: ["24 hodín vopred", "48 hodín vopred", "Týždeň vopred"], spravna: 1, vysvetlenie: "48 hodín predo dňom volieb.", zdroj: "Zdroj: zákon č. 181/2014 Z. z., § 2" },
+    text: "Kedy sa končí volebná kampaň?\n\n48 hodín predo dňom konania volieb. Začína sa dňom, keď v Zbierke zákonov vyjde rozhodnutie o vyhlásení volieb.\n\nTipli ste si správne?\n\nZdroj: zákon č. 181/2014 Z. z. o volebnej kampani, § 2 ods. 2",
+    tagy: "#slovensko #parlament #kviz #volby #kampan",
+  }),
+  'fakticka/vlada-styri-mesiace': () => ({
+    obraz: { typ: 'scena', scena: ['f2-vla-0', 'f2-vla'], posun: 30, nadpis: "Čo prebrala vláda za štyri mesiace?", velkostNadpisu: 86, cislo: 382, velkost: 150, vy: 1385, veta: "bodov na 20 schôdzach. Stĺpec je schôdza.", zaver: "Najviac, 54, ich bolo 26. augusta 2026.", zdroj: "Zdroj: rokovania.gov.sk, 19. 8. až 16. 12. 2026" },
+    text: "Od 19. augusta do 16. decembra 2026 mala vláda 20 schôdzí a na nich 382 bodov.\n\nNajviac bodov, 54, bolo na programe 26. augusta. Naopak, na jednej schôdzi sa rozhodovalo len o jedinom.\n\nPozeráte si program vlády?\n\nZdroj: programy rokovaní vlády, Úrad vlády SR, 19. 8. až 16. 12. 2026",
+    tagy: "#slovensko #parlament #vlada #rozhodnutia #cisla",
+  }),
+  'fakticka/statna-komisia': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f2-sta-0', 'f2-sta'], posun: -295, nadpis: "Koľko členov má štátna volebná komisia?", velkostNadpisu: 84, moznosti: ["10", "14", "20"], spravna: 1, vysvetlenie: "Desať delegujú strany, štyroch štátne inštitúcie.", zdroj: "Zdroj: zákon č. 180/2014 Z. z., § 13" },
+    text: "Štátna komisia pre voľby má 14 členov.\n\nDesať delegujú politické strany zastúpené v parlamente. Po jednom vyberú predseda Ústavného súdu, predseda Najvyššieho správneho súdu, generálny prokurátor a predseda Najvyššieho kontrolného úradu.\n\nSpočítali ste ich vo videu?\n\nZdroj: zákon č. 180/2014 Z. z., § 13",
+    tagy: "#slovensko #parlament #kviz #volby #komisia",
+  }),
+  'fakticka/krstne-mena': () => {
+    const b = body('f2-men');
+    return {
+      obraz: { typ: 'scena', scena: ['f2-men-0', 'f2-men'], posun: -5, nadpis: 'Ktoré krstné meno je medzi poslancami najčastejšie?', velkostNadpisu: 76, body: [["Peter", 11], ["Michal", 10], ["Ján", 10], ["Jozef", 8], ["Igor", 7], ["Richard", 7]].map(([n, p], i) => [`${n} ${p}`, 172, b['r' + i][1], '#fff']), vy: 1400, veta: 'Zo 190 poslancov od októbra 2023.', zaver: 'Peter. Medzi 190 poslancami ich je 11.', zdroj: 'Zdroj: nrsr.sk, december 2026' },
+      text: 'Od októbra 2023 bolo poslancom Národnej rady 190 ľudí vrátane náhradníkov. Najčastejšie krstné meno je Peter.\n\n• Peter: 11\n• Michal a Ján: po 10\n• Jozef: 8\n• Igor a Richard: po 7\n\nJe medzi nimi aj vaše meno?\n\nZdroj: zoznam poslancov na nrsr.sk, december 2026',
+      tagy: '#slovensko #parlament #narodnarada #mena #poslanci',
+    };
+  },
+  'fakticka/nova-strana': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f2-pod-0', 'f2-pod'], posun: -235, nadpis: "Koľko podpisov treba na novú politickú stranu?", velkostNadpisu: 80, moznosti: ["1 000", "10 000", "100 000"], spravna: 1, vysvetlenie: "Podpísať môže každý občan od 15 rokov.", zdroj: "Zdroj: zákon č. 85/2005 Z. z., § 6" },
+    text: "Kto chce založiť politickú stranu, potrebuje podpisy najmenej 10 000 občanov.\n\nPodpísať sa môže každý, kto dovŕšil 15 rokov. K podpisu treba uviesť meno, adresu trvalého pobytu a číslo občianskeho preukazu.\n\nTipli ste si správne?\n\nZdroj: zákon č. 85/2005 Z. z. o politických stranách, § 6 ods. 4",
+    tagy: "#slovensko #parlament #kviz #politika #obcan",
+  }),
+  'fakticka/casomer': () => ({
+    obraz: { typ: 'scena', scena: ['f2-cas-0', 'f2-cas'], posun: 60, body: [['2 892-krát', 540, 905, '#fff']], nadpis: "Koľkokrát rečníka zastavil časomer?", velkostNadpisu: 78, vy: 1385, veta: "Takmer 2 900-krát od októbra 2023.", zaver: "Po vypršaní času ho preruší.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, december 2026" },
+    text: "Keď poslancovi v parlamente vyprší čas, časomer ho preruší.\n\nV prepisoch od októbra 2023 do decembra 2026 je to zapísané 2 892-krát.\n\nZmestíte sa do času, keď niečo vysvetľujete?\n\nZdroj: prepisy rozpravy na nrsr.sk, vlastný výpočet, december 2026",
+    tagy: "#slovensko #parlament #narodnarada #rozprava #cisla",
+  }),
+  'fakticka/trojvrsie': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f2-tro-0', 'f2-tro'], posun: -225, nadpis: "Akej farby je trojvršie v štátnom znaku?", velkostNadpisu: 84, moznosti: ["Zelené", "Modré", "Biele"], spravna: 1, vysvetlenie: "Dvojkríž na ňom je strieborný.", zdroj: "Zdroj: Ústava SR, čl. 9" },
+    text: "Akú farbu má trojvršie v slovenskom štátnom znaku?\n\nModrú. Na strednom, vyvýšenom vŕšku stojí dvojitý strieborný kríž a štít je červený.\n\nTipli ste si správne bez pozerania?\n\nZdroj: Ústava SR, čl. 9",
+    tagy: "#slovensko #parlament #kviz #znak #symboly",
+  }),
+  'fakticka/vyhlasenie-volieb': () => ({
+    obraz: { typ: 'scena', scena: ['f2-dni-0', 'f2-dni'], posun: 10, body: [['110 dní', 740, 640, '#fff']], nadpis: "Koľko dní vopred sa vyhlasujú voľby?", velkostNadpisu: 88, vy: 1385, veta: "Najneskôr 110. Každý kameň je jeden deň.", zaver: "Vyhlási ich predseda Národnej rady.", zdroj: "Zdroj: zákon č. 180/2014 Z. z., § 56" },
+    text: "Voľby do parlamentu vyhlasuje predseda Národnej rady, a to najneskôr 110 dní predo dňom ich konania.\n\nCesta vo videu má presne 110 kameňov, jeden za každý deň.\n\nTipli by ste si viac alebo menej?\n\nZdroj: zákon č. 180/2014 Z. z., § 56 ods. 1",
+    tagy: "#slovensko #parlament #volby #narodnarada #kalendar",
+  }),
 };
