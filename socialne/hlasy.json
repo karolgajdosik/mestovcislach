@@ -882,5 +882,105 @@
     [0.3, "Koľko dní vopred sa vyhlasujú voľby do parlamentu?", "Koľko dní vopred sa vyhlasujú voľby do parlamentu?"],
     [4.1, "Najneskôr stodesať. Každý kameň je jeden deň.", "Najneskôr 110. Každý kameň je jeden deň."],
     [8.7, "Vyhlási ich predseda Národnej rady.", "Vyhlási ich predseda Národnej rady."]
+  ],
+  "reels-fakticka/smiech-v-sale": [
+    [0.3, "Kto sa v parlamente smeje častejšie?", "Kto sa v parlamente smeje častejšie?"],
+    [4, "Rečník. Prepisy to zachytili tisícštyristotrinásťkrát.", "Rečník. Prepisy to zachytili 1413-krát."],
+    [8.8, "Smiech v sále zapísali štyristotridsaťkrát.", "Smiech v sále zapísali 430-krát."]
+  ],
+  "reels-fakticka/kolko-ministerstiev": [
+    [0.3, "Koľko ministerstiev má Slovensko?", "Koľko ministerstiev má Slovensko?"],
+    [6.7, "Pätnásť. Na čele každého je člen vlády.", "15. Na čele každého je člen vlády."]
+  ],
+  "reels-fakticka/overovatel": [
+    [0.3, "Kto dáva pozor na správnosť hlasovania?", "Kto dáva pozor na správnosť hlasovania?"],
+    [4, "Overovatelia Národnej rady.", "Overovatelia Národnej rady."],
+    [8.6, "Podpisujú aj uznesenia parlamentu.", "Podpisujú aj uznesenia parlamentu."]
+  ],
+  "reels-fakticka/posledny-clanok-ustavy": [
+    [0.3, "Aké číslo má posledný článok ústavy?", "Aké číslo má posledný článok ústavy?"],
+    [6.7, "Stopäťdesiatšesť. Hovorí, odkedy ústava platí.", "156. Hovorí, odkedy ústava platí."]
+  ],
+  "reels-fakticka/zviera-v-parlamente": [
+    [0.3, "Ktoré zviera zaznelo v parlamente najčastejšie?", "Ktoré zviera zaznelo v parlamente najčastejšie?"],
+    [4.2, "Medveď. Viac ako tisíckrát.", "Medveď. Viac ako tisíckrát."],
+    [8.6, "Vlk je až tretí.", "Vlk je až tretí."]
+  ],
+  "reels-fakticka/statny-smutok": [
+    [0.3, "Kto vyhlasuje štátny smútok?", "Kto vyhlasuje štátny smútok?"],
+    [6.7, "Vláda. Vlajky vtedy spúšťajú do pol žrde.", "Vláda. Vlajky vtedy spúšťajú do pol žrde."]
+  ],
+  "reels-fakticka/statny-tajomnik": [
+    [0.3, "Kto zastupuje ministra?", "Kto zastupuje ministra?"],
+    [3.8, "Štátny tajomník. Vymenúva ho vláda.", "Štátny tajomník. Vymenúva ho vláda."],
+    [8.6, "Na vláde má len poradný hlas.", "Na vláde má len poradný hlas."]
+  ],
+  "reels-fakticka/mesto-v-parlamente": [
+    [0.3, "Ktoré mesto zaznelo v parlamente najčastejšie?", "Ktoré mesto zaznelo v parlamente najčastejšie?"],
+    [4.1, "Bratislava. Druhé sú Košice, tretí je Prešov.", "Bratislava. Druhé sú Košice, tretí je Prešov."],
+    [8.8, "Takmer dvakrát častejšie než Košice.", "Takmer dvakrát častejšie než Košice."]
+  ],
+  "reels-fakticka/kolko-komor": [
+    [0.3, "Koľko komôr má náš parlament?", "Koľko komôr má náš parlament?"],
+    [6.7, "Jednu. Senát na Slovensku nemáme.", "Jednu. Senát na Slovensku nemáme."]
+  ],
+  "reels-fakticka/generalny-prokurator": [
+    [0.3, "Kto vymenúva generálneho prokurátora?", "Kto vymenúva generálneho prokurátora?"],
+    [6.7, "Prezident. Navrhuje ho Národná rada.", "Prezident. Navrhuje ho Národná rada."]
+  ],
+  "reels-fakticka/demisia": [
+    [0.3, "Čo sa stane, keď premiér podá demisiu?", "Čo sa stane, keď premiér podá demisiu?"],
+    [4, "Končí celá vláda, nielen on.", "Končí celá vláda, nielen on."],
+    [8.4, "Pracuje ďalej, kým nepríde nová.", "Pracuje ďalej, kým nepríde nová."]
+  ],
+  "reels-fakticka/najdlhsie-slovo": [
+    [0.3, "Aké najdlhšie slovo zaznelo v parlamente?", "Aké najdlhšie slovo zaznelo v parlamente?"],
+    [4, "Najkonkurencieschopnejších. Má dvadsaťšesť písmen.", "Najkonkurencieschopnejších. Má 26 písmen."],
+    [9, "Skúste ho povedať nahlas.", "Skúste ho povedať nahlas."]
+  ],
+  "reels-fakticka/sidlo-ustavneho-sudu": [
+    [0.3, "V ktorom meste sídli Ústavný súd?", "V ktorom meste sídli Ústavný súd?"],
+    [6.7, "V Košiciach. Sídlo mu určuje zákon.", "V Košiciach. Sídlo mu určuje zákon."]
+  ],
+  "reels-fakticka/parlamentna-tlac": [
+    [0.3, "Čo je parlamentná tlač?", "Čo je parlamentná tlač?"],
+    [3.8, "Číslo, pod ktorým návrh nájdete.", "Číslo, pod ktorým návrh nájdete."],
+    [8.4, "Návrh dostanú všetci poslanci.", "Návrh dostanú všetci poslanci."]
+  ],
+  "reels-fakticka/volebne-prieskumy": [
+    [0.3, "Odkedy sa pred voľbami nesmú zverejniť prieskumy?", "Odkedy sa pred voľbami nesmú zverejniť prieskumy?"],
+    [6.7, "Štyridsaťosem hodín predo dňom volieb.", "48 hodín predo dňom volieb."]
+  ],
+  "reels-fakticka/sused-v-parlamente": [
+    [0.3, "Ktorý sused zaznel v parlamente najčastejšie?", "Ktorý sused zaznel v parlamente najčastejšie?"],
+    [4.1, "Ukrajina, tesne pred Českom.", "Ukrajina, tesne pred Českom."],
+    [8.6, "Najmenej často Rakúsko.", "Najmenej často Rakúsko."]
+  ],
+  "reels-fakticka/farby-vlajky": [
+    [0.3, "V akom poradí idú farby na vlajke zhora?", "V akom poradí idú farby na vlajke zhora?"],
+    [6.7, "Biela, modrá, červená.", "Biela, modrá, červená."]
+  ],
+  "reels-fakticka/sprava-o-stave-republiky": [
+    [0.3, "Kto podáva správu o stave republiky?", "Kto podáva správu o stave republiky?"],
+    [4, "Prezident. A podáva ju parlamentu.", "Prezident. A podáva ju parlamentu."],
+    [8.5, "Určuje to ústava.", "Určuje to ústava."]
+  ],
+  "reels-fakticka/co-si-vziat-k-volbam": [
+    [0.3, "Čo musíte ukázať vo volebnej miestnosti?", "Čo musíte ukázať vo volebnej miestnosti?"],
+    [6.7, "Občiansky preukaz. Bez neho voliť nemôžete.", "Občiansky preukaz. Bez neho voliť nemôžete."]
+  ],
+  "reels-fakticka/ratifikacia": [
+    [0.3, "Čo je ratifikácia?", "Čo je ratifikácia?"],
+    [3.7, "Potvrdenie medzinárodnej zmluvy.", "Potvrdenie medzinárodnej zmluvy."],
+    [8.3, "Dôležité zmluvy najprv schváli parlament.", "Dôležité zmluvy najprv schváli parlament."]
+  ],
+  "reels-fakticka/sudca-ustavneho-sudu": [
+    [0.3, "Na koľko rokov je vo funkcii ústavný sudca?", "Na koľko rokov je vo funkcii ústavný sudca?"],
+    [6.7, "Na dvanásť rokov. Druhýkrát ho vymenovať nemožno.", "Na 12 rokov. Druhýkrát ho vymenovať nemožno."]
+  ],
+  "reels-fakticka/sviatky-v-praci": [
+    [0.3, "Koľko štátnych sviatkov je pracovných?", "Koľko štátnych sviatkov je pracovných?"],
+    [4, "Tri zo šiestich, od septembra do novembra.", "3 zo 6, od septembra do novembra."],
+    [8.6, "Napríklad sedemnásty november.", "Napríklad 17. november."]
   ]
 }

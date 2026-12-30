@@ -548,4 +548,187 @@ export const TEMY = {
       popisy: ['Poslanec hlasuje pod priehľadnou kupolou.', 'Hlasovanie, výroky v sále a väzba: tri pravidlá imunity podľa článku 78 ústavy.'],
     };
   },
+  // 1. až 14. 2. 2027, scény f3.py
+  'volia-prvykrat': () => {
+    const b = body('f3-prv2'), z = 'Zdroj: zákon č. 180/2014 Z. z., § 3';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('f3-prv1'), nadpis: 'Kto pôjde voliť<br>do parlamentu prvýkrát?', velkost: 72, html: veta('Najbližšie voľby majú byť v roku 2027.', 1090), zdroj: z },
+        { typ: 'g', obr: obr('f3-prv2'), nadpis: 'Kto v roku 2023<br>nemal 18 rokov', velkost: 80, p: [[STRED('<b style="font-size:40px;color:#ffd27a">narodení po tomto dni</b>'), b.k[0] + 20, b.k[1] - 40, 40, '#ffd27a']], html: veta('Naposledy sa do parlamentu volilo 30. septembra 2023. V deň volieb treba mať 18 rokov.', 1050), zdroj: z },
+      ],
+      kontrola: true,
+      text: `Kto pôjde v roku 2027 voliť do parlamentu prvýkrát?\n\nPrávo voliť má každý, kto najneskôr v deň volieb dovŕši 18 rokov. Naposledy sa do Národnej rady volilo 30. septembra 2023.\n\nPrvú možnosť teda dostanú tí, ktorí sa narodili po 30. septembri 2005 a do dňa volieb dovŕšia 18 rokov.\n\nMáte doma prvovoliča? Označte ho.\n\nZdroj: zákon č. 180/2014 Z. z. o podmienkach výkonu volebného práva, § 3; výsledky volieb 2023, Štatistický úrad SR`,
+      tagy: `${TAGY} #volby #prvovolic`,
+      popisy: ['Mladí ľudia s balónmi pri volebnej urne a číslo 18.', 'Kalendár s dátumom 30. september 2005 a šípka k volebnej urne.'],
+    };
+  },
+  'nudzovy-stav': () => {
+    const z = 'Zdroj: zákon č. 227/2002 Z. z., čl. 5';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('f3-nud1'), nadpis: 'Kto vyhlasuje<br>núdzový stav?', velkost: 84, html: veta('Vláda. A len na území, ktoré je ohrozené alebo postihnuté.', 1090), zdroj: z },
+        { typ: 'g', obr: obr('f3-nud2'), nadpis: 'Trvá najviac<br>90 dní', velkost: 88, html: veta('Pri pandémii ho vláda môže predĺžiť, vždy najviac o 40 dní. Súhlasiť musí parlament.', 1050), zdroj: z },
+      ],
+      kontrola: true,
+      text: `Kto môže vyhlásiť núdzový stav a ako dlho smie trvať?\n\n• Vyhlasuje ho vláda, keď je ohrozený život a zdravie ľudí, životné prostredie alebo veľký majetok.\n• Platí len na postihnutom alebo bezprostredne ohrozenom území.\n• Trvá len nevyhnutný čas, najdlhšie 90 dní.\n• Pri pandémii ho vláda môže predĺžiť najviac o 40 dní, aj opakovane. Národná rada musí s predĺžením vysloviť súhlas do 20 dní.\n\nVedeli ste, že má pevnú hranicu?\n\nZdroj: ústavný zákon č. 227/2002 Z. z. o bezpečnosti štátu, čl. 5`,
+      tagy: `${TAGY} #vlada #vedeliste`,
+      popisy: ['Dedina v noci, búrkové mraky a červený maják.', 'Kalendár s deväťdesiatimi políčkami, jedno za každý deň.'],
+    };
+  },
+  'prve-slovo': () => {
+    const z = 'Zdroj: prepisy nrsr.sk k 15. 12. 2026';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('f3-dak1'), nadpis: 'Ktorým slovom rečníci<br>začínajú najčastejšie?', velkost: 72, html: veta('Prešli sme takmer 34-tisíc vystúpení od októbra 2023.', 1090), zdroj: z },
+        { typ: 'g', obr: obr('f3-dak2'), nadpis: 'Slovom<br>ďakujem', velkost: 100, html: velke('6 z 10', 'vystúpení sa začína poďakovaním za slovo.', { v: 130, y: 1050, f: '#ffd27a' }), zdroj: z },
+      ],
+      kontrola: Math.round(203130 / 33877) === 6,
+      text: `Ako sa začína vystúpenie v parlamente? Najčastejšie slovom ďakujem.\n\nOd októbra 2023 do 15. decembra 2026 ním rečníci začali 20 313 z 33 877 vystúpení. To je 60 %, teda šesť z desiatich.\n\nVedenie schôdze sme nerátali, len vystúpenia poslancov, ministrov a ďalších rečníkov.\n\nAký začiatok by ste čakali vy?\n\nZdroj: prepisy rozpravy na nrsr.sk, vlastný výpočet`,
+      tagy: `${TAGY} #rozprava #slova`,
+      popisy: ['Rečník za pultom a nad ním bublina s otáznikom.', 'Desať rečníkov, šesť z nich má rozsvietenú bublinu.'],
+    };
+  },
+  'cislo-strany-zreb': () => {
+    const z = 'Zdroj: zákon č. 180/2014 Z. z., § 53';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('f3-zre1'), nadpis: 'Ako dostane strana<br>svoje číslo vo voľbách?', velkost: 72, html: veta('Žrebom. Nerozhoduje abeceda ani to, kto sa prihlásil prvý.', 1090), zdroj: z },
+        { typ: 'g', obr: obr('f3-zre2'), nadpis: 'Žrebuje<br>štátna komisia', velkost: 88, html: veta('Číslo potom nájdete na hlasovacom lístku aj v zozname, ktorý príde domov.', 1050), zdroj: z },
+      ],
+      kontrola: true,
+      text: `Prečo má strana vo voľbách práve to číslo, ktoré má?\n\nUrčí ho žreb. Po zaregistrovaní kandidátnych listín ho vykoná Štátna komisia pre voľby a kontrolu financovania politických strán.\n\n• Číslo dostane každá strana aj koalícia.\n• Vyžrebované čísla zverejní ministerstvo vnútra na svojom webe.\n• Listina, ktorú zaregistruje až súd, dostane číslo nasledujúce za najvyšším vyžrebovaným.\n\nPamätáte si číslo podľa názvu alebo naopak?\n\nZdroj: zákon č. 180/2014 Z. z. o podmienkach výkonu volebného práva, § 53`,
+      tagy: `${TAGY} #volby #vedeliste`,
+      popisy: ['Žrebovací bubon plný farebných gúľ a ľudia okolo neho.', 'Štyri kandidátne listiny s číslami 1 až 4.'],
+    };
+  },
+  'kedy-vznikla-ustava': () => {
+    const b = body('f3-ust2'), z = 'Zdroj: Ústava SR, č. 460/1992 Zb.';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('f3-ust1'), nadpis: 'Kedy vznikla<br>naša ústava?', velkost: 88, html: veta('Skôr než samostatné Slovensko, ešte v roku 1992.', 1090), zdroj: z },
+        { typ: 'g', obr: obr('f3-ust2'), nadpis: 'Má dva dôležité<br>dátumy', velkost: 84, p: [['schválená', b.s, '#ff9d90'], ['účinná', b.o, '#8fb4ff']].map(([t, [x, y], f]) => [STRED(`<b style="font-size:46px;color:${f}">${t}</b>`), x, 965, 46, f]), html: veta('1. september je preto Dňom Ústavy a štátnym sviatkom.', 1060), zdroj: 'Zdroj: č. 460/1992 Zb., 241/1993 Z. z.' },
+      ],
+      kontrola: true,
+      text: `Slovenská ústava je staršia než samostatné Slovensko.\n\n• 1. septembra 1992 ju schválila Slovenská národná rada.\n• 1. októbra 1992 bola vyhlásená v zbierke zákonov a nadobudla účinnosť.\n• Samostatná Slovenská republika vznikla 1. januára 1993.\n\nNiektoré články začali platiť až so vznikom samostatného štátu.\n\nPamätáte si september 1992?\n\nZdroj: Ústava Slovenskej republiky č. 460/1992 Zb., čl. 156; zákon č. 241/1993 Z. z. o štátnych sviatkoch`,
+      tagy: `${TAGY} #ustava #historia`,
+      popisy: ['Kniha ústavy na pódiu medzi dvoma vlajkami.', 'Dva kalendáre: 1. september 1992 a 1. október 1992.'],
+    };
+  },
+  'poslanecky-prieskum': () => {
+    const b = body('f3-pzk2'), z = 'Zdroj: zákon č. 350/1996 Z. z., § 63a';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('f3-pzk1'), nadpis: 'Môže poslanec prísť<br>na úrad na kontrolu?', velkost: 74, html: veta('Áno, volá sa to poslanecký prieskum. Musí ho ním však poveriť parlament alebo výbor.', 1050), zdroj: z },
+        { typ: 'g', obr: obr('f3-pzk2'), nadpis: 'Ako prebieha<br>poslanecký prieskum', velkost: 74, p: [['Poverenie', 'od Národnej rady<br>alebo výboru', '#ffd27a'], ['Podklady', 'úrad ich musí<br>poskytnúť', '#8fb4ff'], ['Zistenie', 'či sa dodržiava<br>zákon', '#7dffc0']].map(([n, t, f], i) => [STRED(`<b style="font-size:40px;color:${f}">${n}</b><br>${t}`), b[`d${i}`][0], b[`d${i}`][1] + 130, 32, '#fff']), html: veta('Zisťuje sa aj hospodárenie s verejnými peniazmi.', 1100), zdroj: z },
+      ],
+      kontrola: true,
+      text: `Čo je poslanecký prieskum?\n\nPoslanec alebo skupina poslancov ním zisťuje, ako sa dodržiavajú zákony a ako sa hospodári s verejnými prostriedkami.\n\n• Poslanec naň nemôže ísť sám od seba. Poveriť ho musí Národná rada alebo jej výbor.\n• Kontrolovaní musia poskytnúť potrebné informácie, vysvetlenia a podklady.\n\nPočuli ste už o ňom?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 63a`,
+      tagy: `${TAGY} #poslanci #vedeliste`,
+      popisy: ['Dvaja poslanci s lupou pred budovou úradu.', 'Tri kroky: poverenie, podklady a zistenie.'],
+    };
+  },
+  'kedy-veju-vlajky': () => {
+    const b = body('f3-vej2'), z = 'Zdroj: zákon č. 63/1993 Z. z., § 8';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('f3-vej1'), nadpis: 'Kedy sa vyvesujú<br>štátne vlajky?', velkost: 80, html: `<div class="tmd" style="height:300px"></div>${veta('Úrady nimi zdobia budovy najmä pri štátnych sviatkoch.', 1090)}`, zdroj: z },
+        { typ: 'g', obr: obr('f3-vej2'), nadpis: 'Od večera predtým<br>do rána potom', velkost: 78, p: [['18.00', 'najneskôr,<br>deň vopred', b.a, '#d3b8ff'], ['8.00', 'najskôr,<br>deň po sviatku', b.b, '#ffd27a']].map(([n, t, [x], f]) => [STRED(`<b style="font-size:52px;color:${f}">${n}</b><br>${t}`), x, 1010, 34, '#fff']), html: veta('Obce môžu trvanie výzdoby primerane upraviť.', 1130), zdroj: 'Zdroj: zákon č. 63/1993 Z. z., § 9' },
+      ],
+      kontrola: true,
+      text: `Kedy na úradoch vejú štátne vlajky?\n\nPri štátnych sviatkoch, a tiež keď na to vyzve ministerstvo vnútra alebo obec. Vlajkovú výzdobu treba:\n• vyvesiť najneskôr o 18.00 deň vopred,\n• zvesiť najskôr o 8.00 deň po sviatku.\n\nVlajkou označujú svoje sídla štátne orgány aj samospráva.\n\nVyvesujete vlajku aj doma?\n\nZdroj: zákon č. 63/1993 Z. z. o štátnych symboloch, § 8 a 9`,
+      tagy: `${TAGY} #vlajka #symboly`,
+      popisy: ['Radnica s tromi vlajkami a ľudia na námestí.', 'Hodiny o 18.00 večer a o 8.00 ráno, medzi nimi vlajka.'],
+    };
+  },
+  'zakon-nariadenie-vyhlaska': () => {
+    const b = body('f3-pra2'), z = 'Zdroj: Ústava SR, čl. 72, 120 a 123';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('f3-pra1'), nadpis: 'Aký je rozdiel medzi<br>zákonom a vyhláškou?', velkost: 72, html: veta('Líšia sa tým, kto ich vydáva a čo smú upraviť.', 1090), zdroj: z },
+        { typ: 'g', obr: obr('f3-pra2'), nadpis: 'Kto čo vydáva', velkost: 92, p: [['zákon', 'Národná rada', b.p2], ['nariadenie', 'vláda', b.p1], ['vyhláška', 'ministerstvo', b.p0]].map(([n, t, [x, y]]) => [STRED(`<b style="font-size:40px">${n}</b><br>${t}`), x, y, 32, '#fff']), html: veta('Nariadenie aj vyhláška sa musia opierať o zákon.', 1100), zdroj: z },
+      ],
+      kontrola: true,
+      text: `Zákon, nariadenie, vyhláška. Kto ich vydáva?\n\n• Zákon schvaľuje Národná rada.\n• Nariadenie vydáva vláda, aby sa zákon dal vykonať.\n• Vyhlášku vydáva ministerstvo alebo iný ústredný úrad, a to len vtedy, keď ho na to zákon splnomocní.\n\nPravidlo je jednoduché: vyhláška ani nariadenie nemôžu ísť proti zákonu.\n\nPlietli ste si ich niekedy?\n\nZdroj: Ústava Slovenskej republiky, čl. 72, 120 a 123`,
+      tagy: `${TAGY} #zakony #ustava`,
+      popisy: ['Tri listiny rôznej veľkosti: zákon, nariadenie a vyhláška.', 'Tri stupne: zákon Národnej rady, nariadenie vlády a vyhláška ministerstva.'],
+    };
+  },
+  'cenzura-sa-zakazuje': () => {
+    const z = 'Zdroj: Ústava SR, čl. 26';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('f3-cen1'), nadpis: 'Čo hovorí ústava<br>o cenzúre?', velkost: 84, html: veta('Stačia jej na to tri slová.', 1090), zdroj: z },
+        { typ: 'g', obr: obr('f3-cen2'), nadpis: 'Jedna z najkratších<br>viet v ústave', velkost: 76, html: veta('Každý môže svoje názory vyjadriť slovom, písmom, tlačou, obrazom aj inak.', 1050), zdroj: z },
+      ],
+      kontrola: 'Cenzúra sa zakazuje.'.split(' ').length === 3,
+      text: `„Cenzúra sa zakazuje.“\n\nTri slová, článok 26 ods. 3 slovenskej ústavy. Ten istý článok zaručuje:\n• slobodu prejavu a právo na informácie,\n• právo vyjadrovať názory slovom, písmom, tlačou, obrazom alebo iným spôsobom,\n• slobodne vyhľadávať, prijímať a rozširovať informácie.\n\nSloboda prejavu má aj hranice. Obmedziť ju možno len zákonom, napríklad na ochranu práv iných alebo bezpečnosti štátu.\n\nPoznali ste túto vetu?\n\nZdroj: Ústava Slovenskej republiky, čl. 26`,
+      tagy: `${TAGY} #ustava #slobodaprejavu`,
+      popisy: ['Tri mikrofóny s bublinami a vedľa odložené nožnice.', 'Tabuľa s vetou Cenzúra sa zakazuje.'],
+    };
+  },
+  'navrh-na-webe': () => {
+    const z = 'Zdroj: zákon č. 350/1996 Z. z., § 72';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('f3-web1'), nadpis: 'Kde si prečítate zákon,<br>ktorý ešte neplatí?', velkost: 70, html: `<div class="tmd" style="height:300px"></div>${veta('Na webe Národnej rady. Návrh tam musí byť vopred.', 1090)}`, zdroj: z },
+        { typ: 'g', obr: obr('f3-web2'), nadpis: 'Najmenej 15 dní<br>pred schôdzou', velkost: 80, html: `<div class="tmd" style="height:300px"></div>${veta('Kým lehota neuplynie, návrh sa nesmie zaradiť do programu.', 1090)}`, zdroj: z },
+      ],
+      kontrola: true,
+      text: `Návrh zákona si môžete prečítať skôr, než sa o ňom začne rokovať.\n\nNa webe Národnej rady musí byť zverejnený najmenej 15 dní pred schôdzou, na ktorej bude jeho prvé čítanie. Kým táto lehota neuplynie, do programu sa zaradiť nemôže.\n\nVýnimkou je skrátené konanie, pri ktorom sa lehoty nepoužijú.\n\nČítali ste už niekedy celý návrh zákona?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 72 a 89`,
+      tagy: `${TAGY} #zakony #vedeliste`,
+      popisy: ['Ľudia pri veľkom notebooku, na ktorom je návrh zákona.', 'Pätnásť očíslovaných políčok vedie k budove parlamentu.'],
+    };
+  },
+  'co-pripravuju-ministerstva': () => {
+    const b = body('f3-mnu2'), z = 'Zdroj: Slov-Lex, stav k 29. 12. 2026', R = [['vyhlášok', 42, '#8fb4ff'], ['zákonov', 20, '#ff9d90'], ['nariadení', 9, '#ffd27a'], ['opatrení', 8, '#7fe9cf']];
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('f3-mnu1'), nadpis: 'Aké predpisy sa práve<br>pripravujú?', velkost: 76, html: velke('79', 'návrhov čakalo koncom decembra na dokončenie.', { v: 150, y: 1010, f: '#ffd27a' }), zdroj: z },
+        { typ: 'g', obr: obr('f3-mnu2'), nadpis: 'Najviac je<br>vyhlášok', velkost: 88, p: R.map(([n, v, f], i) => [STRED(`<b style="font-size:54px;color:${f}">${v}</b><br>${n}`), b[`d${i}`][0], b[`d${i}`][1] + 90, 34, '#fff']), html: veta('Jeden zošit je jeden návrh.', 1100), zdroj: z },
+      ],
+      kontrola: R.reduce((a, x) => a + x[1], 0) === 79,
+      text: `Čo sa práve pripravuje? Koncom decembra sme sledovali 79 návrhov, ktoré ešte neboli hotové:\n\n• 42 vyhlášok\n• 20 zákonov\n• 9 nariadení vlády\n• 8 opatrení\n\nNajviac návrhov, 21, malo na starosti ministerstvo zdravotníctva.\n\nNávrhy sú verejné a mnohé z nich môžete pripomienkovať aj vy.\n\nKtorú oblasť si sledujete?\n\nZdroj: Slov-Lex, stav k 29. 12. 2026, návrhy, ktoré sledujeme na našom webe`,
+      tagy: `${TAGY} #zakony #slovlex`,
+      popisy: ['Vyhláška, zákon a nariadenie pred budovou úradu.', 'Štyri stohy zošitov: 42 vyhlášok, 20 zákonov, 9 nariadení a 8 opatrení.'],
+    };
+  },
+  'plat-poslanca': () => {
+    const b1 = body('f3-pla1'), b2 = body('f3-pla2'), z = 'Zdroj: zákon č. 120/1993 Z. z., § 2';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('f3-pla1'), nadpis: 'Ako sa počíta<br>plat poslanca?', velkost: 84, p: [0, 1, 2].map((i) => [STRED('<b>1 mzda</b>'), b1[`d${i}`][0], 985, 36, '#ffd27a']), html: veta('Je to trojnásobok priemernej mzdy za minulý rok.', 1090), zdroj: z },
+        { typ: 'g', obr: obr('f3-pla2'), nadpis: 'Keď má štát veľký<br>schodok, plat klesne', velkost: 74, p: [['o 5 %', 'schodok<br>od 3 do 5 %', '#7fe9cf'], ['o 10 %', 'schodok<br>od 5 do 7 %', '#ffd27a'], ['o 15 %', 'schodok<br>7 % a viac', '#ff9d90']].map(([n, t, f], i) => [STRED(`<b style="font-size:46px;color:${f}">${n}</b><br>${t}`), b2[`d${i}`][0], 985, 32, '#fff']), html: veta('Schodok sa počíta z hrubého domáceho produktu.', 1110), zdroj: z },
+      ],
+      kontrola: true,
+      text: `Plat poslanca neurčuje dohoda, ale vzorec v zákone.\n\nZáklad je trojnásobok priemernej mesačnej mzdy v hospodárstve za predchádzajúci rok. Znižuje sa podľa schodku verejných financií:\n• schodok od 3 do 5 % HDP: o 5 %\n• schodok od 5 do 7 % HDP: o 10 %\n• schodok 7 % HDP a viac: o 15 %\n\nVýsledok sa zaokrúhli nahor na celé euro. Okrem platu patria poslancovi aj náhrady, tie zákon rieši osobitne.\n\nPoznali ste tento vzorec?\n\nZdroj: zákon č. 120/1993 Z. z. o platových pomeroch niektorých ústavných činiteľov, § 2`,
+      tagy: `${TAGY} #poslanci #plat`,
+      popisy: ['Tri stohy mincí, každý je jedna priemerná mzda.', 'Tri stohy mincí znížené o 5, 10 a 15 percent podľa schodku.'],
+    };
+  },
+  'mesiac-narodenia': () => {
+    const b = body('f3-nar2'), z = 'Zdroj: nrsr.sk, k 15. 12. 2026', M = [13, 12, 15, 18, 16, 18, 20, 18, 17, 17, 10, 16];
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('f3-nar1'), nadpis: 'V ktorom mesiaci majú<br>poslanci narodeniny?', velkost: 72, html: veta('Pozreli sme sa na 190 ľudí, ktorí boli poslancami od októbra 2023.', 1090), zdroj: z },
+        { typ: 'g', obr: obr('f3-nar2'), nadpis: 'Najčastejšie<br>v júli', velkost: 92, p: M.map((v, i) => [STRED(`<b style="font-size:32px;color:${i === 6 ? '#ffd27a' : '#fff'}">${v}</b><br>${i + 1}.`), b[`d${i}`][0], b[`d${i}`][1] + 105, 28, i === 6 ? '#ffd27a' : '#c9d6ee']), html: veta('Hore je počet poslancov, dole mesiac.', 1085), zdroj: z },
+      ],
+      kontrola: M.reduce((a, x) => a + x) === 190 && Math.max(...M) === M[6],
+      text: `Kedy majú poslanci narodeniny? Najčastejšie v júli.\n\nOd októbra 2023 bolo v Národnej rade spolu 190 poslancov vrátane náhradníkov. V júli sa ich narodilo 20, najmenej, 10, v novembri.\n\nRozdiely medzi mesiacmi sú malé, je to teda skôr zaujímavosť než pravidlo.\n\nV ktorom mesiaci oslavujete vy?\n\nZdroj: nrsr.sk, profily poslancov, vlastný výpočet`,
+      tagy: `${TAGY} #poslanci #cisla`,
+      popisy: ['Trojposchodová torta so sviečkami a otáznikom.', `Dvanásť stĺpcov so sviečkami podľa mesiacov: ${M.join(', ')}.`],
+    };
+  },
+  'laska-v-parlamente': () => {
+    const b = body('f3-las2'), z = 'Zdroj: prepisy nrsr.sk k 15. 12. 2026';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('f3-las1'), nadpis: 'Koľkokrát v parlamente<br>zaznela láska?', velkost: 72, html: veta('Spočítali sme všetky vystúpenia od októbra 2023.', 1090), zdroj: z },
+        { typ: 'g', obr: obr('f3-las2'), nadpis: '214-krát láska,<br>746-krát nenávisť', velkost: 76, p: [['láska', 214, b.ld, '#ff8fa0'], ['nenávisť', 746, b.nd, '#aab6cc']].map(([n, v, [x], f]) => [STRED(`<b style="font-size:58px;color:${f}">${v}</b><br>${n}`), x, 985, 38, '#fff']), html: veta('Jedno srdce aj jedna kocka je desať vyslovení.', 1110), zdroj: z },
+      ],
+      kontrola: Math.round(214 / 10) === 21 && Math.round(746 / 10) === 75,
+      text: `Na Valentína jedno číslo z parlamentu: slovo láska zaznelo od októbra 2023 presne 214-krát.\n\nSlovo nenávisť 746-krát, teda viac ako trikrát častejšie.\n\nSlová rátame vo všetkých tvaroch. Nehovorí to nič o tom, čo rečník myslel, len ako často ich vyslovil.\n\nKtoré slovo by ste v parlamente chceli počuť častejšie?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet`,
+      tagy: `${TAGY} #valentin #slova`,
+      popisy: ['Rečník, nad ktorým sa vznáša veľké srdce.', 'Dvadsaťjeden sŕdc a sedemdesiatpäť kociek, jedna značka je desať vyslovení.'],
+    };
+  },
 };
