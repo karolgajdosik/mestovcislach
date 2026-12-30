@@ -33,18 +33,25 @@ s.headers.update({"User-Agent": "Mozilla/5.0 (compatible; mestovcislach.sk; info
 
 
 def get(cesta: str) -> dict:
+    dovod = ""
     for pokus in range(4):
         try:
             r = s.get(API + cesta, timeout=60)
             if r.status_code == 200 and r.text.startswith("{"):
                 return r.json()
+            dovod = f"HTTP {r.status_code}, nečakaná odpoveď"
             if "Request Rejected" in r.text:
+                dovod = "Request Rejected"
                 time.sleep(20 * (pokus + 1))
                 continue
             r.raise_for_status()
-        except requests.RequestException:
+        except (requests.ConnectionError, requests.Timeout) as e:
+            dovod = f"server neodpovedá: {API}{cesta} ({type(e).__name__})"
             time.sleep(10 * (pokus + 1))
-    raise RuntimeError(f"rozpocet.sk: {cesta}")
+        except requests.RequestException as e:
+            dovod = str(e)
+            time.sleep(10 * (pokus + 1))
+    raise RuntimeError(f"rozpocet.sk: {cesta} – {dovod}")
 
 
 def posledny_rok() -> int:
