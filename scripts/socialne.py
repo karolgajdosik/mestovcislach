@@ -58,6 +58,8 @@ class Web:
         return self.subor == "reel.json"
 
 
+BEZ_NASADENIA = "[CF-Pages-Skip] "  # značka pre Cloudflare Pages na začiatku správy commitu
+
 WEBY = [
     Web("Mesto v číslach", "mestovcislach.sk", KOREN / "socialne" / "prispevky", "mesto"),
     Web("doplatkyliekov.sk", "doplatkyliekov.sk", KOREN / "socialne" / "prispevky-doplatky", "doplatky"),
@@ -488,12 +490,18 @@ def git(*a: str) -> str:
 def uloz(w: Web, p: dict, popis: str) -> None:
     f = w.priecinok / p["id"] / w.subor
     f.write_text(json.dumps(p, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    odosli(f, f"{p['id']} – {popis}")
+    odosli(f, f"{p['id']} – {popis}", nasadit=meni_web(w, popis))
 
 
-def odosli(f: Path, popis: str) -> None:
+def meni_web(w: Web, popis: str) -> bool:
+    """Web ukazuje len zverejnené videá Mesta v číslach (src/lib/videa.ts), ostatné stavy nasadenie nepotrebujú."""
+    return w.reel and w.id == "mesto" and popis.endswith(" zverejnené")
+
+
+def odosli(f: Path, popis: str, nasadit: bool = False) -> None:
+    """Bez `nasadit` Cloudflare Pages commit preskočí, každé nasadenie trvá asi 9 minút a míňa mesačný limit."""
     git("add", str(f))
-    git("commit", "-q", "-m", f"Sociálne siete: {popis}")
+    git("commit", "-q", "-m", f"{'' if nasadit else BEZ_NASADENIA}Sociálne siete: {popis}")
     for i in range(5):
         try:
             git("pull", "--rebase", "-q")

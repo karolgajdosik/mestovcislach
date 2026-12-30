@@ -127,7 +127,7 @@ treba pozrieť stránku: keď príspevok na nej nie je, vrátiť `null`; keď je
 Keď Instagram odmietne nahrať video, robot to skúsi trikrát. Ak neuspeje, vráti `null` sám (nič nevyšlo) a skúsi to ďalší beh.
 
 Secrets repozitára: `META_TOKEN` (kľúč s právami na stránku a Instagram) a nepovinné `FB_STRANKA_ID` (inak sa stránka nájde podľa názvu). Účet na Instagrame sa nájde cez prepojenú stránku.
-Obrázky si Meta sťahuje z verejného repozitára (raw.githubusercontent.com), preto nezaberajú limit súborov Cloudflare Pages.
+Obrázky si Meta sťahuje z verejného repozitára (raw.githubusercontent.com), preto nezaberajú limit súborov Cloudflare Pages. Stavy zverejnenia robot ukladá so značkou `[CF-Pages-Skip]`, aby sa kvôli nim nenasadzoval web. Bez značky idú len zverejnené videá Mesta v číslach, tie web ukazuje. Keď web začne ukazovať aj niečo iné z `socialne/`, treba upraviť `meni_web` v `scripts/socialne.py`.
 
 ## Čísla z príspevkov
 
