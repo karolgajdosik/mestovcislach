@@ -1456,4 +1456,129 @@ export const REELS = {
     text: "Štátny sviatok nemusí znamenať voľno.\n\nSlovensko má šesť štátnych sviatkov. Tri z nich sú dňami pracovného pokoja: 1. január, 5. júl a 29. august.\n\nPri zvyšných troch sa pracuje: 1. september, 28. október a 17. november.\n\nVedeli by ste povedať, čo si v tie dni pripomíname?\n\nZdroj: zákon č. 241/1993 Z. z. o štátnych sviatkoch, § 1 a 2, v znení od 29. 10. 2026",
     tagy: "#slovensko #parlament #sviatky #volno #vedeliste",
   }),
+  // Doplatky na 1. až 14. februára 2027 (scény februar-1-doplatky.py). Čísla zo zoznamu liekov po 1. 2. prepočítať.
+  ...Object.fromEntries([
+    ['kto-lieci-migrenu', 'mig', 'neuro', -180, 'Ku komu ísť s\u00a0častou migrénou?', 88, ['Urológ', 'Dermatológ', 'Neurológ'], 2, 553, 113, 'Hlava ťa bolí tak, že ti prekáža svetlo aj hluk, a vracia sa to. Ku komu ísť?', 'Neurológ. Venuje sa chorobám mozgu a nervov a patrí k nim aj migréna.', 'Začni u svojho všeobecného lekára, na vyšetrenie ťa pošle on. Zapisuj si, kedy ťa hlava bolí a čo tomu predchádzalo, lekárovi to pomôže.\n\nNajsilnejšia bolesť hlavy v živote, ochrnutie, porucha reči alebo vedomia je dôvod volať 155.', 'Trápi migréna aj teba?', '#migrena'],
+    ['kto-lieci-koleno', 'kol', 'ortoped', -195, 'Ktorý lekár sa stará o\u00a0boľavé koleno?', 86, ['Kardiológ', 'Ortopéd', 'Endokrinológ'], 1, 515, 115, 'Koleno bolí po behu, na schodoch aj v noci. Kto sa oň postará?', 'Ortopéd. Lieči kosti, kĺby, šľachy a väzy.', 'S dlhšou bolesťou začni u všeobecného lekára. Po čerstvom úraze, keď sa na nohu nevieš postaviť, choď na chirurgiu alebo úrazovú ambulanciu.', 'Čo dalo tvojmu kolenu najviac zabrať?', '#koleno'],
+    ['kto-lieci-ucho', 'ucho', 'orl', -165, 'Ku komu ísť, keď ťa dlho bolí ucho?', 86, ['ORL lekár', 'Očný lekár', 'Alergológ'], 0, 354, 100, 'Ucho bolí už niekoľko dní. Ku komu ísť?', 'ORL lekár. Skratka znamená otorinolaryngológia, teda ucho, nos a hrdlo.', 'Začni u svojho všeobecného lekára, dieťa vezmi k pediatrovi. Do ucha nič nestrkaj, ani vatovú tyčinku.\n\nNáhla strata sluchu alebo opuch za uchom nepočká, k lekárovi choď ešte v ten deň.', 'Vedel si, čo znamená skratka ORL?', '#orl'],
+    ['kto-lieci-pluca', 'plu', 'pneumo', -190, 'Ktorý lekár sa stará o\u00a0pľúca?', 88, ['Pneumológ', 'Hematológ', 'Nefrológ'], 0, 192, 75, 'Kašeľ trvá týždne alebo ti dochádza dych. Kto sa venuje pľúcam?', 'Pneumológ. Po starom sa mu hovorí aj pľúcny lekár.', 'Hematológ sa venuje krvi a nefrológ obličkám. S kašľom, ktorý trvá viac ako tri týždne, choď k všeobecnému lekárovi, ten rozhodne o ďalšom vyšetrení.\n\nKeď sa ti náhle zle dýcha alebo vykašliavaš krv, volaj 155.', 'Kedy si si naposledy nechal vypočuť pľúca?', '#pluca'],
+    ['kto-lieci-krcove-zily', 'zil', 'angio', -185, 'Ktorý lekár sa venuje kŕčovým žilám?', 84, ['Hepatológ', 'Reumatológ', 'Angiológ'], 2, 110, 44, 'Nohy sú večer ťažké a na lýtku sa vlnia žily. Ktorý lekár sa im venuje?', 'Angiológ, lekár pre cievy.', 'Keď treba zákrok, pokračuje cievny chirurg. Hepatológ sa venuje pečeni a reumatológ kĺbom.\n\nJedna noha zrazu opuchnutá, teplá a boľavá môže znamenať zrazeninu. S tým choď k lekárovi hneď.', 'Poznal si toto slovo?', '#cievy'],
+    ['co-je-fblr', 'reh', 'rehab', -205, 'Čomu sa venuje lekár so\u00a0skratkou FBLR?', 84, ['Röntgenu', 'Rehabilitácii', 'Krvi'], 1, 455, 140, 'Na dverách ambulancie visí skratka FBLR. Čo znamená?', 'Fyziatria, balneológia a liečebná rehabilitácia. Tento lekár navrhuje cvičenie, elektroliečbu aj kúpele.', 'Zájdeš k nemu napríklad po operácii, úraze alebo s bolesťou chrbta. Procedúry potom robí fyzioterapeut.', 'Bol si už na rehabilitácii?', '#rehabilitacia'],
+  ].map(([id, sc, odb, posun, nadpis, velkostNadpisu, moznosti, spravna, pocet, miest, uvod, odpoved, rada, otazka, tag]) => [`doplatky/${id}`, (D) => {
+    const O = D.odbory[odb];
+    return {
+      kontrola: O.pocet === pocet && O.miest === miest,
+      obraz: { typ: 'kviz3d', scena: [`f1-${sc}-0`, `f1-${sc}`], posun, nadpis, velkostNadpisu, moznosti, spravna, vysvetlenie: `Ambulancií má ${pocet} v ${miest} mestách a obciach.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `${uvod}\n\n${odpoved} Na Slovensku má ${pocet} ambulancií v ${miest} mestách a obciach, najviac v kraji ${O.kraje[0][0].replace(/ý$/, 'om')} (${O.kraje[0][1]}) a ${O.kraje[1][0].replace(/ý$/, 'om')} (${O.kraje[1][1]}).\n\n${rada}\n\n${otazka}\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`.replace(/v kraji (\S+) \((\d+)\) a (\S+) \((\d+)\)/, 'v $1 ($2) a $3 kraji ($4)'),
+      tagy: `#slovensko #doplatkyliekov #zdravie #kviz ${tag}`,
+    };
+  }])),
+  'doplatky/kde-sa-da-rodit': (D) => {
+    const P = D.februar.porodnice, m = [...new Set(P.map((x) => x.m))].sort((a, b) => a.localeCompare(b, 'sk'));
+    return {
+      kontrola: P.length === 42 && m.length === 40,
+      obraz: { typ: 'scena', scena: ['f1-por-0', 'f1-por'], nadpis: 'Kde všade sa na Slovensku dá rodiť?', velkostNadpisu: 84, vy: 1385, veta: `V ${P.length} nemocniciach. Kočík je jedna z nich.`, zaver: `Nájdeš ich v ${m.length} mestách.`, zdroj: 'Zdroj: MZ SR, programy nemocníc 2026' },
+      text: `Pôrodnícky program má na Slovensku ${P.length} nemocníc v ${m.length} mestách:\n\n${m.join(', ')}.\n\nPôrodnicu si môžeš vybrať, nemusí byť tá najbližšia. Pri rizikovom tehotenstve ti lekár odporučí väčšiu nemocnicu.\n\nV ktorej z nich si sa narodil ty?\n\nZdroj: Ministerstvo zdravotníctva SR, programy nemocníc, rok 2026, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #porodnica #mapa',
+    };
+  },
+  'doplatky/polovica-baleni-do-eura': (D) => ({
+    kontrola: D.februar.doEura > 0.5 && D.februar.doEura < 0.55,
+    obraz: { typ: 'kviz3d', scena: ['f1-dop-0', 'f1-dop'], posun: -185, nadpis: 'Koľko najviac doplatíš za polovicu balení v zozname?', velkostNadpisu: 76, moznosti: ['1 euro', '5 eur', '10 eur'], spravna: 0, vysvetlenie: 'Druhá polovica balení má doplatok vyšší.', zdroj: `Zdroj: MZ SR, zoznam od ${D.zoznam.den}` },
+    text: `Zoradili sme všetky balenia liekov, ktoré prepláca poisťovňa, od najnižšieho doplatku po najvyšší. Ako vyzerá prvá polovica?\n\nZa každé balenie v nej doplatíš najviac jedno euro. Pri mnohých je to rovných 0 €.\n\nAk je tvoj liek v tej drahšej polovici, spýtaj sa lekára alebo lekárnika na náhradu s rovnakou látkou.\n\nTipol si správne?\n\nZdroj: MZ SR, zoznam kategorizovaných liekov platný od ${D.zoznam.den}, vlastný výpočet`,
+    tagy: '#slovensko #doplatkyliekov #lieky #kviz #doplatok',
+  }),
+  'doplatky/kde-lieci-onkolog': (D) => {
+    const O = D.odbory.onko;
+    return {
+      kontrola: O.pocet === 188 && O.miest === 50,
+      obraz: { typ: 'scena', scena: ['f1-onk-0', 'f1-onk'], nadpis: 'Kde má ambulanciu onkológ?', velkostNadpisu: 90, vy: 1385, veta: `V ${O.miest} mestách a obciach. Tam je stužka.`, zaver: `Ambulancií je na Slovensku ${O.pocet}.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `Dnes je Svetový deň proti rakovine.\n\nKlinický onkológ má na Slovensku ${O.pocet} ambulancií v ${O.miest} mestách a obciach. Čím väčšia stužka, tým viac ich v meste je.\n\n${O.kraje.map(([n, p]) => `• ${n}: ${p}`).join('\n')}\n\nK onkológovi ťa pošle lekár. Cestu na onkologickú liečbu sanitkou ti môže navrhnúť, za ňu nedoplácaš.\n\nPošli to niekomu, kto práve potrebuje podporu.\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, zákon č. 577/2004 Z. z., § 3, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #denprotirakovine #onkologia',
+    };
+  },
+  'doplatky/velmi-caste-v-letaku': () => ({
+    obraz: { typ: 'scena', scena: ['f1-vel-0', 'f1-vel'], posun: 20, nadpis: 'Čo v letáku znamená „veľmi časté“?', velkostNadpisu: 86, vy: 1385, veta: 'Účinok má viac ako jeden z desiatich ľudí.', zaver: 'Zriedkavý má menej ako jeden z tisíc.', zdroj: 'Zdroj: príbalové letáky, ŠÚKL' },
+    text: 'Leták píše „veľmi časté nežiaduce účinky“. Koľko ľudí to je?\n\n• veľmi časté: viac ako 1 z 10\n• časté: najviac 1 z 10\n• menej časté: najviac 1 zo 100\n• zriedkavé: najviac 1 z 1 000\n• veľmi zriedkavé: najviac 1 z 10 000\n\nDvadsať postáv vo videu je príklad, tri z nich účinok majú. Aj pri častom účinku ho väčšina ľudí nemusí pocítiť.\n\nKeď ťa niečo v letáku vystraší, liek sám nevysaď a zavolaj lekárovi alebo lekárnikovi.\n\nČítaš leták celý?\n\nZdroj: príbalové letáky liekov, ŠÚKL',
+    tagy: '#slovensko #doplatkyliekov #lieky #letak #lekarnik',
+  }),
+  'doplatky/najdrahsie-balenie': (D) => ({
+    kontrola: D.februar.najdrahsie[0] > 300000 && D.februar.najdrahsie[0] < 320000 && D.februar.najdrahsie[1] === 0,
+    obraz: { typ: 'kviz3d', scena: ['f1-naj-0', 'f1-naj'], posun: -185, nadpis: 'Koľko stojí najdrahšie balenie v zozname liekov?', velkostNadpisu: 78, moznosti: ['Vyše 3-tisíc eur', 'Vyše 30-tisíc eur', 'Vyše 300-tisíc eur'], spravna: 2, vysvetlenie: 'Pacient naň nedopláca, hradí ho poisťovňa.', zdroj: `Zdroj: MZ SR, zoznam od ${D.zoznam.den}` },
+    text: `Koľko stojí najdrahšie balenie v zozname liekov, ktoré hradí poisťovňa?\n\nVyše 300-tisíc eur. Doplatok pacienta je 0 €, celú sumu platí poisťovňa z odvodov nás všetkých.\n\nTakéto lieky sú pre ľudí s vážnymi chorobami. Predpisujú ich len špecialisti a liečbu vopred schvaľuje poisťovňa.\n\nTipol si si toľko?\n\nZdroj: MZ SR, zoznam kategorizovaných liekov platný od ${D.zoznam.den}`,
+    tagy: '#slovensko #doplatkyliekov #lieky #kviz #poistovna',
+  }),
+  'doplatky/kolko-je-latok': (D) => ({
+    kontrola: D.februar.latok > 900 && D.februar.latok < 950,
+    obraz: { typ: 'scena', scena: ['f1-lat-0', 'f1-lat'], posun: 40, nadpis: 'Koľko rôznych látok je v liekoch zo zoznamu?', velkostNadpisu: 80, vy: 1385, veta: 'Vyše deväťsto. Guľôčka je jedna látka.', zaver: 'Rovnaká látka býva vo viacerých liekoch.', zdroj: `Zdroj: MZ SR, zoznam od ${D.zoznam.den}` },
+    text: `V zozname liekov, ktoré prepláca poisťovňa, je vyše 4 500 balení. Rôznych účinných látok a ich kombinácií je v nich však len niečo vyše 900.\n\nPrečo? Tú istú látku predáva viac výrobcov, v rôznej sile a veľkosti balenia. Názov na krabičke je iný, látka rovnaká.\n\nÚčinnú látku nájdeš na krabičke hneď pod názvom lieku. Oplatí sa ju poznať, aby si nebral to isté dvakrát.\n\nVieš, aká látka je v tvojom lieku?\n\nZdroj: MZ SR, zoznam kategorizovaných liekov platný od ${D.zoznam.den}, vlastný výpočet`,
+    tagy: '#slovensko #doplatkyliekov #lieky #ucinnalatka #lekaren',
+  }),
+  'doplatky/zubar-len-pre-deti': (D) => {
+    const O = D.odbory.detskyZubar, b = body('f1-zub');
+    return {
+      kontrola: O.pocet === 22 && O.miest === 10,
+      obraz: { typ: 'scena', scena: ['f1-zub-0', 'f1-zub'], nadpis: 'Kde má ambulanciu zubár len pre deti?', velkostNadpisu: 84, body: O.mesta.slice(0, 2).map(([n, p]) => [`<b>${p}</b>`, b[n][0] + (n === 'Bratislava' ? 58 : 0), b[n][1] - 62, '#ffd1f0']), vy: 1385, veta: `V ${O.miest} mestách a obciach, spolu ich je ${O.pocet}.`, zaver: 'Inde deti ošetrí aj bežný zubár.', zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `Detský zubár, celým názvom špecialista na detské zubné lekárstvo, má na Slovensku ${O.pocet} ambulancií:\n\n${O.mesta.map(([n, p]) => `• ${n}: ${p}`).join('\n')}\n\nAk ho nemáte nablízku, dieťa ošetrí aj bežný zubár. Prvú prehliadku netreba odkladať, najlepšie je prísť skôr, ako niečo zabolí.\n\nBojí sa tvoje dieťa zubára?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #deti #zubar',
+    };
+  },
+  'doplatky/co-je-interakcia': () => ({
+    obraz: { typ: 'scena', scena: ['f1-int-0', 'f1-int'], nadpis: 'Čo znamená slovo interakcia?', velkostNadpisu: 88, vy: 1385, veta: 'Jeden liek zmení účinok druhého.', zaver: 'Lekárovi povedz všetko, čo\u00a0užívaš.', zdroj: 'Zdroj: ŠÚKL, členenie príbalového letáka' },
+    text: 'Interakcia znamená, že sa dva lieky v tele ovplyvnia. Jeden môže účinok druhého zosilniť, zoslabiť alebo pridať nežiaduci účinok.\n\nNemusí ísť len o lieky na predpis. Patria sem aj voľnopredajné lieky, bylinky, výživové doplnky a niektoré jedlá.\n\nČo pomáha:\n• maj pri sebe zoznam všetkého, čo užívaš,\n• ukáž ho každému lekárovi aj lekárnikovi,\n• v letáku si prečítaj časť „Iné lieky a…“ v druhej kapitole.\n\nMáš taký zoznam v telefóne?\n\nZdroj: ŠÚKL, členenie príbalového letáka',
+    tagy: '#slovensko #doplatkyliekov #lieky #letak #lekarnik',
+  }),
+  'doplatky/co-znamena-rp': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f1-rp-0', 'f1-rp'], posun: -215, nadpis: 'Na recepte býva skratka Rp. Čo\u00a0znamená?', velkostNadpisu: 82, moznosti: ['Recept platí', 'Vezmi', 'Rýchla pomoc'], spravna: 1, vysvetlenie: 'Z latinského recipe. Je to odkaz pre lekárnika.', zdroj: 'Zdroj: latinské recipe, teda „vezmi“' },
+    text: 'Skratka Rp. sa na recepty píše celé stáročia. Čo znamená?\n\n„Vezmi.“ Pochádza z latinského slova recipe. Lekár ňou kedysi hovoril lekárnikovi, aby vzal vymenované prísady a liek z nich pripravil. Od toho istého slova máme aj recept.\n\nDnes chodí väčšina receptov elektronicky a papier k nim netreba.\n\nTipol si správne?\n\nZdroj: latinské recipe, rozkazovací spôsob slovesa recipere (vziať, prijať)',
+    tagy: '#slovensko #doplatkyliekov #lekaren #kviz #recept',
+  }),
+  'doplatky/kde-robia-ct': (D) => {
+    const O = D.odbory.ct, b = body('f1-ct');
+    return {
+      kontrola: O.pocet === 68 && O.miest === 33 && O.mesta[0][1] === 12 && O.mesta[1][1] === 8 && O.mesta[2][1] === 7,
+      obraz: { typ: 'scena', scena: ['f1-ct-0', 'f1-ct'], nadpis: 'Kam sa chodí na\u00a0CT vyšetrenie?', velkostNadpisu: 88, body: O.mesta.slice(0, 3).map(([n, p]) => [`<b>${p}</b>`, b[n][0] + (n === 'Bratislava' ? 58 : 0), b[n][1] - 34, '#ffd27a']), vy: 1385, veta: 'Každý prstenec je jedno pracovisko.', zaver: `Spolu ich je ${O.pocet} v ${O.miest} mestách.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `Na počítačovú tomografiu, teda CT, sa na Slovensku chodí do ${O.miest} miest. Pracovísk je spolu ${O.pocet}:\n\n${O.mesta.slice(0, 5).map(([n, p]) => `• ${n}: ${p}`).join('\n')}\n\nČo je iné ako pri magnetickej rezonancii? CT používa röntgenové žiarenie a trvá kratšie. Na vyšetrenie ťa pošle lekár.\n\nPovedz vopred, ak si tehotná, máš choré obličky alebo alergiu na kontrastnú látku.\n\nBol si už na CT?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #ct #vysetrenie',
+    };
+  },
+  'doplatky/lieky-bez-nahrady': (D) => ({
+    kontrola: D.februar.jediny / D.zoznam.spolu > 0.33 && D.februar.jediny / D.zoznam.spolu < 0.37,
+    obraz: { typ: 'scena', scena: ['f1-nah-0', 'f1-nah'], nadpis: 'Má každý liek v zozname lacnejšiu náhradu?', velkostNadpisu: 80, vy: 1385, veta: 'Nie. Asi tretina balení nemá dvojníka.', zaver: 'Ostatné sa oplatí porovnať.', zdroj: `Zdroj: MZ SR, zoznam od ${D.zoznam.den}` },
+    text: `„Nemáte niečo lacnejšie?“ Pri mnohých liekoch lekárnik náhradu ponúkne, no nie pri všetkých.\n\nAsi tretina balení, ktoré prepláca poisťovňa, je v zozname jediná svojho druhu. Niet pri nich iné balenie s rovnakou látkou, silou a veľkosťou.\n\nPri zvyšných dvoch tretinách je na výber a doplatky sa môžu líšiť.\n\nO výmene lieku sa vždy poraď s lekárom alebo lekárnikom.\n\nPýtaš sa v lekárni na náhradu?\n\nZdroj: MZ SR, zoznam kategorizovaných liekov platný od ${D.zoznam.den}, vlastný výpočet`,
+    tagy: '#slovensko #doplatkyliekov #lieky #nahrada #lekaren',
+  }),
+  'doplatky/co-je-biologicky-liek': () => ({
+    obraz: { typ: 'scena', scena: ['f1-bio-0', 'f1-bio'], posun: 20, nadpis: 'Čo je to biologický liek?', velkostNadpisu: 94, vy: 1385, veta: 'Jeho účinnú látku vytvorili živé bunky.', zaver: 'Nie je to liek z byliniek.', zdroj: 'Zdroj: EMA a Európska komisia' },
+    text: 'Slovo „biologický“ tu neznamená z prírody ani z byliniek.\n\nBiologický liek má účinnú látku, ktorú vytvorili živé bunky alebo organizmy. Často sú to veľké bielkoviny, oveľa zložitejšie než látka v bežnej tabletke. Pomáhajú napríklad pri niektorých zápalových a nádorových chorobách.\n\nKeď originálnemu lieku skončí ochrana, môže prísť podobný biologický liek. Aj ten musí dokázať rovnakú kvalitu, bezpečnosť a účinnosť.\n\nPočul si o nich už?\n\nZdroj: Európska agentúra pre lieky a Európska komisia, informácie pre pacientov o biologicky podobných liekoch',
+    tagy: '#slovensko #doplatkyliekov #lieky #biologickaliecba #ema',
+  }),
+  'doplatky/reprodukcna-medicina': (D) => {
+    const O = D.odbory.repro, b = body('f1-rep');
+    return {
+      kontrola: O.pocet === 27 && O.miest === 9,
+      obraz: { typ: 'scena', scena: ['f1-rep-0', 'f1-rep'], nadpis: 'Kam ísť, keď sa\u00a0nedarí počať dieťa?', velkostNadpisu: 84, body: O.mesta.slice(0, 1).map(([n, p]) => [`<b>${p}</b>`, b[n][0] + (n === 'Bratislava' ? 58 : 0), b[n][1] - 62, '#ffb0cf']), vy: 1385, veta: `Reprodukčnú medicínu nájdeš v ${O.miest} mestách.`, zaver: `Ambulancií je spolu ${O.pocet}.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `Keď sa bábätko nedarí, nie ste v tom sami. Ambulancie reprodukčnej medicíny sú na Slovensku v ${O.miest} mestách a je ich ${O.pocet}:\n\n${O.mesta.map(([n, p]) => `• ${n}: ${p}`).join('\n')}\n\nPrvý krok býva rozhovor s gynekológom, muž sa môže obrátiť na urológa. Vyšetrenie sa týka oboch.\n\nNa podmienky úhrady sa pýtaj svojej poisťovne ešte pred začiatkom liečby.\n\nPošli to niekomu, komu to môže pomôcť.\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #rodina #babatko',
+    };
+  },
+  'doplatky/darca-krvi-vaha': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f1-krv-0', 'f1-krv'], posun: -175, nadpis: 'Koľko musíš vážiť, aby si mohol darovať krv?', velkostNadpisu: 80, moznosti: ['Aspoň 40 kg', 'Aspoň 50 kg', 'Aspoň 60 kg'], spravna: 1, vysvetlenie: 'Treba byť aj zdravý a mať aspoň 18\u00a0rokov.', zdroj: 'Zdroj: Slovenský Červený kríž' },
+    text: 'Koľko musíš vážiť, aby si mohol darovať krv?\n\nAspoň 50 kilogramov. Darcom môže byť zdravý človek od 18 do 60 rokov.\n\nPred odberom vyplníš dotazník a krv ti skontroluje lekár, ten aj rozhodne, či môžeš darovať. Zober si doklad totožnosti a kartičku poistenca, dosť pi a ľahko sa najedz.\n\nUž si niekedy daroval? Napíš, ako to bolo prvýkrát.\n\nZdroj: Slovenský Červený kríž, informácie pre prvodarcov',
+    tagy: '#slovensko #doplatkyliekov #darcovstvokrvi #kviz #pomoc',
+  }),
+  'doplatky/kde-je-kardiolog': (D) => {
+    const O = D.odbory.kardio;
+    return {
+      kontrola: O.pocet === 385 && O.miest === 98,
+      obraz: { typ: 'scena', scena: ['f1-kar-0', 'f1-kar'], nadpis: 'Kde sa ti lekár pozrie na\u00a0srdce?', velkostNadpisu: 88, vy: 1385, veta: `Kardiológa má ${O.miest} miest a obcí.`, zaver: `Ambulancií je na Slovensku ${O.pocet}.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `Na Valentína o srdci trochu inak. Kardiológ má na Slovensku ${O.pocet} ambulancií v ${O.miest} mestách a obciach:\n\n${O.kraje.map(([n, p]) => `• ${n}: ${p}`).join('\n')}\n\nPošle ťa k nemu tvoj všeobecný lekár. Ten ti vie aj zmerať tlak a skontrolovať cholesterol.\n\nTlak na hrudi, ktorý neprechádza, dýchavica alebo studený pot je dôvod volať 155.\n\nKomu dnes pošleš srdce z tejto mapy?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #srdce #valentin',
+    };
+  },
+  'doplatky/homeopaticky-liek': () => ({
+    obraz: { typ: 'scena', scena: ['f1-hom-0', 'f1-hom'], posun: 10, nadpis: 'Čo znamená nápis „homeopatický liek“?', velkostNadpisu: 82, vy: 1385, veta: 'Úrad pri ňom často neposudzuje účinnosť.', zaver: 'Vtedy to musí byť napísané na\u00a0obale.', zdroj: 'Zdroj: zákon č. 362/2011 Z. z., § 50 a § 53' },
+    text: 'Na krabičke je napísané „homeopatický liek“. Čo to znamená?\n\nTakýto liek môže získať zjednodušenú registráciu. Úrad pri nej kontroluje kvalitu a stupeň zriedenia, výrobca však nemusí dokazovať, že liek účinkuje. Na obale preto musí byť napísané „Homeopatický liek bez schválených terapeutických indikácií“.\n\nVo videu je nakreslené postupné riedenie látky.\n\nHomeopatickým liekom si nenahrádzaj liečbu, ktorú ti určil lekár. Poraď sa s ním alebo s lekárnikom.\n\nVšimol si si už tento nápis?\n\nZdroj: zákon č. 362/2011 Z. z., § 50 a § 53, stav k 30. 12. 2026',
+    tagy: '#slovensko #doplatkyliekov #lieky #homeopatia #lekaren',
+  }),
 };

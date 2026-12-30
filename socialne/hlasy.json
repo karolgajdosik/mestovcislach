@@ -982,5 +982,105 @@
     [0.3, "Koľko štátnych sviatkov je pracovných?", "Koľko štátnych sviatkov je pracovných?"],
     [4, "Tri zo šiestich, od septembra do novembra.", "3 zo 6, od septembra do novembra."],
     [8.6, "Napríklad sedemnásty november.", "Napríklad 17. november."]
+  ],
+  "reels-doplatky/kto-lieci-migrenu": [
+    [0.3, "Ku komu ísť s častou migrénou?", "Ku komu ísť s častou migrénou?"],
+    [6.7, "Neurológ. Lieči choroby mozgu a nervov.", "Neurológ. Lieči choroby mozgu a nervov."]
+  ],
+  "reels-doplatky/kto-lieci-koleno": [
+    [0.3, "Ktorý lekár sa stará o boľavé koleno?", "Ktorý lekár sa stará o boľavé koleno?"],
+    [6.7, "Ortopéd. Lieči kosti, kĺby aj väzy.", "Ortopéd. Lieči kosti, kĺby aj väzy."]
+  ],
+  "reels-doplatky/kto-lieci-ucho": [
+    [0.3, "Ku komu ísť, keď ťa dlho bolí ucho?", "Ku komu ísť, keď ťa dlho bolí ucho?"],
+    [6.7, "Ó er el lekár. Stará sa o ucho, nos aj hrdlo.", "ORL lekár. Stará sa o ucho, nos aj hrdlo."]
+  ],
+  "reels-doplatky/kto-lieci-pluca": [
+    [0.3, "Ktorý lekár sa stará o pľúca?", "Ktorý lekár sa stará o pľúca?"],
+    [6.7, "Pneumológ. Hovorí sa mu aj pľúcny lekár.", "Pneumológ. Hovorí sa mu aj pľúcny lekár."]
+  ],
+  "reels-doplatky/kto-lieci-krcove-zily": [
+    [0.3, "Ktorý lekár sa venuje kŕčovým žilám?", "Ktorý lekár sa venuje kŕčovým žilám?"],
+    [6.7, "Angiológ. Je to lekár pre cievy.", "Angiológ. Je to lekár pre cievy."]
+  ],
+  "reels-doplatky/co-je-fblr": [
+    [0.3, "Čomu sa venuje lekár so skratkou ef bé el er?", "Čomu sa venuje lekár so skratkou FBLR?"],
+    [6.7, "Rehabilitácii. Pomáha po úraze alebo operácii.", "Rehabilitácii. Pomáha po úraze alebo operácii."]
+  ],
+  "reels-doplatky/kde-sa-da-rodit": [
+    [0.3, "Kde všade sa na Slovensku dá rodiť?", "Kde všade sa na Slovensku dá rodiť?"],
+    [4.0, "V štyridsiatich dvoch nemocniciach. Každý kočík je jedna z nich.", "V 42 nemocniciach. Každý kočík je jedna z nich."],
+    [8.5, "V ktorej si sa narodil ty?", "V ktorej si sa narodil ty?"]
+  ],
+  "reels-doplatky/polovica-baleni-do-eura": [
+    [0.3, "Koľko najviac doplatíš za polovicu balení v zozname?", "Koľko najviac doplatíš za polovicu balení v zozname?"],
+    [6.7, "Jedno euro. Mnohé sú dokonca bez doplatku.", "Jedno euro. Mnohé sú dokonca bez doplatku."]
+  ],
+  "reels-doplatky/kde-lieci-onkolog": [
+    [0.3, "Kde má na Slovensku ambulanciu onkológ?", "Kde má na Slovensku ambulanciu onkológ?"],
+    [4.0, "V päťdesiatich mestách a obciach. Všade tam svieti stužka.", "V 50 mestách a obciach. Všade tam svieti stužka."],
+    [8.5, "Dnes je Svetový deň proti rakovine.", "Dnes je Svetový deň proti rakovine."]
+  ],
+  "reels-doplatky/velmi-caste-v-letaku": [
+    [0.3, "Čo v letáku znamená veľmi časté?", "Čo v letáku znamená veľmi časté?"],
+    [4.0, "Účinok má viac ako jeden z desiatich ľudí.", "Účinok má viac ako jeden z desiatich ľudí."],
+    [8.5, "Zriedkavý má menej ako jeden z tisíc.", "Zriedkavý má menej ako jeden z tisíc."]
+  ],
+  "reels-doplatky/najdrahsie-balenie": [
+    [0.3, "Koľko stojí najdrahšie balenie v zozname liekov?", "Koľko stojí najdrahšie balenie v zozname liekov?"],
+    [6.7, "Vyše tristotisíc eur. Pacient naň nedopláca.", "Vyše 300 000 eur. Pacient naň nedopláca."]
+  ],
+  "reels-doplatky/kolko-je-latok": [
+    [0.3, "Koľko rôznych látok je v liekoch zo zoznamu?", "Koľko rôznych látok je v liekoch zo zoznamu?"],
+    [4.0, "Vyše deväťsto. Každá guľôčka je jedna látka.", "Vyše 900. Každá guľôčka je jedna látka."],
+    [8.5, "Rovnaká látka býva vo viacerých liekoch.", "Rovnaká látka býva vo viacerých liekoch."]
+  ],
+  "reels-doplatky/zubar-len-pre-deti": [
+    [0.3, "Kde má ambulanciu zubár len pre deti?", "Kde má ambulanciu zubár len pre deti?"],
+    [4.0, "V desiatich mestách a obciach. Najviac ich je v Košiciach.", "V desiatich mestách a obciach. Najviac ich je v Košiciach."],
+    [8.5, "Inde deti ošetrí aj bežný zubár.", "Inde deti ošetrí aj bežný zubár."]
+  ],
+  "reels-doplatky/co-je-interakcia": [
+    [0.3, "Čo znamená slovo interakcia?", "Čo znamená slovo interakcia?"],
+    [4.0, "Jeden liek zmení účinok druhého.", "Jeden liek zmení účinok druhého."],
+    [8.5, "Lekárovi preto povedz všetko, čo užívaš.", "Lekárovi preto povedz všetko, čo užívaš."]
+  ],
+  "reels-doplatky/co-znamena-rp": [
+    [0.3, "Čo znamená skratka er pé na recepte?", "Čo znamená skratka RP na recepte?"],
+    [6.7, "Vezmi. Je to odkaz pre lekárnika.", "Vezmi. Je to odkaz pre lekárnika."]
+  ],
+  "reels-doplatky/kde-robia-ct": [
+    [0.3, "Kam sa chodí na cé té vyšetrenie?", "Kam sa chodí na CT vyšetrenie?"],
+    [4.0, "Do tridsiatich troch miest. Každý prstenec je jedno pracovisko.", "Do 33 miest. Každý prstenec je jedno pracovisko."],
+    [8.5, "Najviac ich je v Bratislave.", "Najviac ich je v Bratislave."]
+  ],
+  "reels-doplatky/lieky-bez-nahrady": [
+    [0.3, "Má každý liek v zozname lacnejšiu náhradu?", "Má každý liek v zozname lacnejšiu náhradu?"],
+    [4.0, "Nie. Asi tretina balení nemá dvojníka.", "Nie. Asi tretina balení nemá dvojníka."],
+    [8.5, "Pri ostatných sa oplatí porovnať doplatok.", "Pri ostatných sa oplatí porovnať doplatok."]
+  ],
+  "reels-doplatky/co-je-biologicky-liek": [
+    [0.3, "Čo je to biologický liek?", "Čo je to biologický liek?"],
+    [4.0, "Jeho účinnú látku vytvorili živé bunky.", "Jeho účinnú látku vytvorili živé bunky."],
+    [8.5, "S bylinkami teda nemá nič spoločné.", "S bylinkami teda nemá nič spoločné."]
+  ],
+  "reels-doplatky/reprodukcna-medicina": [
+    [0.3, "Kam ísť, keď sa nedarí počať dieťa?", "Kam ísť, keď sa nedarí počať dieťa?"],
+    [4.0, "Ambulancie reprodukčnej medicíny sú v deviatich mestách.", "Ambulancie reprodukčnej medicíny sú v deviatich mestách."],
+    [8.5, "Prvý krok je rozhovor s gynekológom.", "Prvý krok je rozhovor s gynekológom."]
+  ],
+  "reels-doplatky/darca-krvi-vaha": [
+    [0.3, "Koľko musíš vážiť, aby si mohol darovať krv?", "Koľko musíš vážiť, aby si mohol darovať krv?"],
+    [6.7, "Aspoň päťdesiat kilogramov. A musíš byť zdravý.", "Aspoň 50 kilogramov. A musíš byť zdravý."]
+  ],
+  "reels-doplatky/kde-je-kardiolog": [
+    [0.3, "Kde sa ti lekár pozrie na srdce?", "Kde sa ti lekár pozrie na srdce?"],
+    [4.0, "Kardiológ je v deväťdesiatich ôsmich mestách a obciach.", "Kardiológ je v 98 mestách a obciach."],
+    [8.5, "Komu pošleš jedno z týchto sŕdc?", "Komu pošleš jedno z týchto sŕdc?"]
+  ],
+  "reels-doplatky/homeopaticky-liek": [
+    [0.3, "Čo znamená nápis homeopatický liek?", "Čo znamená nápis homeopatický liek?"],
+    [4.0, "Úrad pri ňom často neposudzuje, či účinkuje.", "Úrad pri ňom často neposudzuje, či účinkuje."],
+    [8.5, "Vtedy to musí byť napísané na obale.", "Vtedy to musí byť napísané na obale."]
   ]
 }
