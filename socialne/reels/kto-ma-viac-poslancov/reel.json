@@ -9,5 +9,9 @@
   "titulka": true,
   "fb": null,
   "ig": null,
-  "tema": "Samospráva"
+  "tema": "Samospráva",
+  "miesta": {
+    "Bratislava": "/bratislava",
+    "Košice": "/kosice"
+  }
 }

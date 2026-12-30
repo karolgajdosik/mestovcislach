@@ -108,19 +108,19 @@ class Vyber(unittest.TestCase):
 class Naraz(unittest.TestCase):
     Z = {"schvalene": True, "zasoba": True, "text": "T", "tagy": ""}
 
-    def spusti(self, vsetky, zlyha=None):
+    def spusti(self, vsetky, zlyha=None, dovod="400, uploadLimitExceeded"):
         kroky = []
 
         def zverejni(h, q, d, ulozit, cakat=True):
             if q["id"] == zlyha:
-                raise s.Odmietnute("uploadLimitExceeded")
+                raise s.Odmietnute(dovod)
             q["yt"] = "v"
             kroky.append(q["id"])
         with mock.patch.multiple(y, zverejni=zverejni, posli_commit=lambda m: kroky.append(m), pockaj=mock.Mock(), dnes=lambda: "2026-12-30"), mock.patch("builtins.print"):
             try:
-                y.naraz({}, vsetky)
+                self.assertEqual(y.naraz({}, vsetky), 0)
             except s.Odmietnute:
-                kroky.append("strop")
+                kroky.append("chyba")
         return kroky
 
     def kusy(self):
@@ -131,7 +131,15 @@ class Naraz(unittest.TestCase):
         self.assertEqual(self.spusti(self.kusy()), ["z2", "z1", "vydane", "Sociálne siete: 3 videí na YouTube, nasadenie webu"])
 
     def test_strop_kanala_zastavi_a_ulozi_hotove(self):
-        self.assertEqual(self.spusti(self.kusy(), "vydane"), ["z2", "z1", "Sociálne siete: 2 videí na YouTube, nasadenie webu", "strop"])
+        self.assertEqual(self.spusti(self.kusy(), "vydane"), ["z2", "z1", "Sociálne siete: 2 videí na YouTube, nasadenie webu"])
+
+    def test_ina_chyba_beh_zastavi_nacerveno(self):
+        self.assertEqual(self.spusti(self.kusy(), "z1", "403, forbidden"), ["z2", "Sociálne siete: 1 videí na YouTube, nasadenie webu", "chyba"])
+
+    def test_nahravanie_naraz_nechava_miesto_dvom_dennym(self):
+        v = [{**self.Z, "id": f"z{i}", "poradie": i, "web": "2026-12-30"} for i in range(12)]
+        self.assertEqual(len(self.spusti(v)), y.NARAZ + 1)
+        self.assertEqual(y.dnesne([{**q, "yt": "v", "yt_datum": "2026-12-31"} for q in v[-y.NARAZ:]], "2026-12-31"), 0)
 
     def test_stavy_nenasadzuju_web(self):
         with tempfile.TemporaryDirectory() as t, mock.patch.object(y, "priecinok", lambda q: Path(t)), mock.patch.object(s, "git") as git:
