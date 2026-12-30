@@ -1,9 +1,13 @@
-"""Hotové obrázky z $GRAFIKA/o prenesie do socialne/grafika: python3 vloz.py d28-1 d28-2 … (--tma pridá aj zhasnutú verziu <názov>-0 pre videá, --tma=0.55 ju nechá svetlejšiu)"""
+"""Hotové obrázky z $GRAFIKA/o prenesie do socialne/grafika: python3 vloz.py d28-1 d28-2 … (--dole=60 posunie obrázok aj body o 60 px nižšie, aby scéna nesiahala do nadpisu; --tma pridá aj zhasnutú verziu <názov>-0 pre videá, --tma=0.55 ju nechá svetlejšiu)"""
 import json,os,sys
 import numpy as np
 from PIL import Image,ImageEnhance
 PRAC=os.environ.get('GRAFIKA','/tmp/grafika');KAM=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TMA=next((float(a[6:] or .34) for a in sys.argv if a.startswith('--tma')),0)
+DOLE=next((int(a[7:]) for a in sys.argv if a.startswith('--dole=')),0)
+def nizsie(im):
+    if not DOLE:return im
+    a=np.asarray(im.convert('RGB'));return Image.fromarray(np.concatenate([a[:DOLE][::-1],a[:-DOLE]]))
 def bez_hrany(im):
     """Jednofarebná obloha štúdia sa na horizonte láme do tmavšej podlahy, prechod sa vyhladí. Predmety pred oblohou ostanú."""
     a=np.asarray(im.convert('RGB')).astype(np.float32);o=a[:12].mean((0,1))
@@ -23,7 +27,7 @@ def bez_kraja(im):
         x=min(1,(y-k+w)/w);x=x*x*(3-2*x);a[y]=a[min(y,k)]*(1-x)+c*x
     return Image.fromarray((a+.5).clip(0,255).astype(np.uint8))
 for n in [a for a in sys.argv[1:] if a[:2]!='--']:
-    im=bez_kraja(bez_hrany(Image.open(f'{PRAC}/o/{n}.jpg')));im.save(f'{KAM}/{n}.jpg',quality=88)
+    im=nizsie(bez_kraja(bez_hrany(Image.open(f'{PRAC}/o/{n}.jpg'))));im.save(f'{KAM}/{n}.jpg',quality=88)
     if TMA:ImageEnhance.Brightness(ImageEnhance.Color(im).enhance(TMA*.74)).enhance(TMA).save(f'{KAM}/{n}-0.jpg',quality=88)
-    j=json.load(open(f'{PRAC}/o/{n}.json'))
+    j={k:[v[0],v[1]+DOLE] for k,v in json.load(open(f'{PRAC}/o/{n}.json')).items()}
     if j:open(f'{KAM}/{n}.json','w').write(json.dumps(j,ensure_ascii=False)+'\n')
