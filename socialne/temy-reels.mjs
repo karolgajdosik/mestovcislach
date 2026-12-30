@@ -1061,4 +1061,164 @@ export const REELS = {
     tagy: '#slovensko #mestovcislach #kviz #poprad #rieka',
   }),
   // Koniec videí 17. až 31. 1. 2027
+  'mesto/najvacsia-zakladna-skola': (D) => ({
+    kontrola: D.obce.length === 2887,
+    obraz: { typ: 'kviz3d', scena: ['f1-stup-0', 'f1-stup'], posun: -120, nadpis: "Kde je najväčšia základná škola?", velkostNadpisu: 80, moznosti: ["V Košiciach", "V Stupave", "V Senci"], spravna: 1, vysvetlenie: "Chodí do nej 1 463 žiakov.", zdroj: "Zdroj: MŠVVaM SR, mapa škôl, 6. 11. 2026" },
+    text: "Kde je najväčšia základná škola na Slovensku?\n\nV Stupave. Má 1 463 žiakov, teda viac, než koľko ľudí žije v prostrednej slovenskej obci.\n\nPre porovnanie:\n• Bernolákovo 1 163\n• Myjava 1 118\n• Senec 1 022\n\nKoľko žiakov má vaša škola?\n\nZdroj: Ministerstvo školstva SR, Digitálna mapa škôl, 6. 11. 2026",
+    tagy: "#slovensko #mestovcislach #kviz #skola #stupava",
+  }),
+  'mesto/uhadni-kalvaria': (D) => ({
+    kontrola: D.obce.some((o) => o.n === 'Banská Štiavnica' && o.obyv === 9208),
+    obraz: { typ: 'kviz3d', scena: ['f1-bsti-0', 'f1-bsti'], posun: -115, nadpis: "Uhádni mesto: Kalvária a dva zámky", velkostNadpisu: 80, moznosti: ["Kremnica", "Levoča", "Banská Štiavnica"], spravna: 2, vysvetlenie: "Od roku 1993 je v zozname UNESCO.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+    text: "Uhádni mesto: nad domami stojí Kalvária a v meste sú dva zámky, Starý a Nový.\n\nBanská Štiavnica. Historické mesto s technickými pamiatkami v okolí je od roku 1993 v zozname svetového dedičstva UNESCO. Dnes má 9 208 obyvateľov.\n\nTipovali ste správne?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025; Pamiatkový úrad SR",
+    tagy: "#slovensko #mestovcislach #kviz #banskastiavnica #unesco",
+  }),
+  'mesto/kto-ma-viac-poslancov': (D) => ({
+    kontrola: D.obce.length === 2887,
+    obraz: { typ: 'kviz3d', scena: ['f1-posl-0', 'f1-posl'], posun: -150, nadpis: "Kde majú viac mestských poslancov?", velkostNadpisu: 80, moznosti: ["V Bratislave", "V Košiciach", "Rovnako"], spravna: 1, vysvetlenie: "Košice ich majú 51, Bratislava 45.", zdroj: "Zdroj: ŠÚ SR, voľby 2026" },
+    text: "Kde majú viac mestských poslancov, v Bratislave či v Košiciach?\n\nV Košiciach. Mestské zastupiteľstvo tam má 51 poslancov, v Bratislave 45, hoci má viac než dvakrát toľko obyvateľov.\n\nPočet poslancov určuje zastupiteľstvo pred voľbami, v rozpätí podľa zákona. Miestni poslanci mestských častí tu nie sú zarátaní.\n\nČakali ste to?\n\nZdroj: Štatistický úrad SR, voľby do orgánov samosprávy obcí 2026",
+    tagy: "#slovensko #mestovcislach #kviz #kosice #bratislava",
+  }),
+  'mesto/nitriansky-kraj': (D) => {
+    const b = body('f1-nitr');
+    return {
+      kontrola: D.obce.filter((o) => o.kraj === 'Nitriansky kraj').length === 354 && D.obce.filter((o) => o.kraj === 'Nitriansky kraj').reduce((a, o) => a + o.obyv, 0) === 661995,
+      obraz: { typ: 'scena', scena: ['f1-nitr-0', 'f1-nitr'], posun: 60, nadpis: "Nitriansky kraj v troch číslach", velkostNadpisu: 88, body: [[velke('661 995', 'obyvateľov'), b.u[0], b.u[1] - 65, '#ffd84d'], [velke('354', 'obcí, z toho 16 miest'), b.l[0] + 20, b.l[1] + 60, '#7dffb4'], [velke('−20 532', 'ľudí za 10 rokov'), b.r[0] - 10, b.r[1] + 60, '#ff8a9a']], vy: 1395, veta: "", zaver: "Mestom je tu len každá 22. obec.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+      text: "Nitriansky kraj za 15 sekúnd:\n\n• 661 995 obyvateľov\n• 354 obcí, z toho 16 miest\n• za desať rokov o 20 532 ľudí menej\n\nČasť rozdielu spravilo sčítanie v roku 2021, ktoré počty obyvateľov spresnilo.\n\nČo ešte by mal o Nitrianskom kraji každý vedieť?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025 a 31. 12. 2015",
+      tagy: "#slovensko #mestovcislach #nitra #nitrianskykraj #obec",
+    };
+  },
+  'mesto/kde-su-nabijacky': (D) => {
+    const b = body('f1-nabi');
+    return {
+      kontrola: D.obce.length === 2887,
+      obraz: { typ: 'scena', scena: ['f1-nabi-0', 'f1-nabi'], posun: 60, nadpis: "Kde nabijú elektromobil?", velkostNadpisu: 84, body: [[velke('185', 'Bratislava'), b.Bratislava[0] + 170, b.Bratislava[1] + 150, '#7dffb4'], [velke('94', 'Košice'), b['Košice'][0], b['Košice'][1] + 140, '#ffd84d'], [velke('32', 'Prešov'), b['Prešov'][0], b['Prešov'][1] - 190, '#ffffff'], [velke('28', 'Žilina'), b['Žilina'][0] - 10, b['Žilina'][1] - 190, '#ffffff'], [velke('25', 'Ružomberok'), b['Ružomberok'][0] + 20, b['Ružomberok'][1] + 170, '#8fd0ff']], vy: 1385, veta: "Stanice sú v 316 obciach.", zaver: "Aspoň jednu má asi každá deviata obec.", zdroj: "Zdroj: © OpenStreetMap, 29. 12. 2026" },
+      text: "Kde na Slovensku nabijete elektromobil?\n\nV mape OpenStreetMap je 1 171 nabíjacích staníc v 316 obciach. Najviac ich majú:\n• Bratislava 185\n• Košice 94\n• Prešov 32\n• Žilina 28\n• Ružomberok 25\n\nMapu dopĺňajú dobrovoľníci, niektorá stanica v nej preto môže chýbať.\n\nMáte nabíjačku aj vo vašej obci?\n\nZdroj: © OpenStreetMap, 29. 12. 2026, vlastný výpočet",
+      tagy: "#slovensko #mestovcislach #elektromobil #nabijacka #doprava",
+    };
+  },
+  'mesto/farby-v-nazvoch': (D) => ({
+    kontrola: D.obce.length === 2887,
+    obraz: { typ: 'kviz3d', scena: ['f1-farb-0', 'f1-farb'], posun: -195, nadpis: "Aká farba je v názvoch obcí najčastejšia?", velkostNadpisu: 78, moznosti: ["Zlatá", "Červená", "Čierna"], spravna: 2, vysvetlenie: "V 16 názvoch, zlatá len v piatich.", zdroj: "Zdroj: ŠÚ SR, zoznam obcí" },
+    text: "Aká farba je v názvoch slovenských obcí najčastejšia?\n\nČierna, ako samostatné slovo je v 16 názvoch. Napríklad Čierny Balog, Čierna Voda alebo Čierne Kľačany.\n\n• čierna 16\n• zlatá 5\n• červená 4\n• modrá 3\n• biela 2\n\nAkú farbu by mala v názve vaša obec?\n\nZdroj: Štatistický úrad SR, zoznam obcí, vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #obec #nazvy",
+  }),
+  'mesto/mesto-restauracii': (D) => ({
+    kontrola: D.obce.some((o) => o.n === 'Bojnice' && o.obyv === 5049),
+    obraz: { typ: 'kviz3d', scena: ['f1-rest-0', 'f1-rest'], posun: -120, nadpis: "Kde majú na počet ľudí najviac reštaurácií?", velkostNadpisu: 78, moznosti: ["Banská Štiavnica", "Bojnice", "Štúrovo"], spravna: 1, vysvetlenie: "Na 1 000 ľudí ich majú desať.", zdroj: "Zdroj: © OpenStreetMap, 29. 12. 2026; ŠÚ SR" },
+    text: "Ktoré mesto má na počet ľudí najviac reštaurácií a kaviarní?\n\nBojnice. Na 5 049 obyvateľov ich tam pripadá 51, teda desať na tisíc ľudí. Porovnali sme mestá nad 5 000 obyvateľov:\n• Bojnice 10,1\n• Banská Štiavnica 8,7\n• Štúrovo 6,8\n\nVšetky tri žijú aj z návštevníkov.\n\nKam chodíte na kávu vy?\n\nZdroj: © OpenStreetMap, 29. 12. 2026; Štatistický úrad SR, 31. 12. 2025, vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #bojnice #kaviaren",
+  }),
+  'mesto/kosicky-kraj': (D) => {
+    const b = body('f1-kosi');
+    return {
+      kontrola: D.obce.filter((o) => o.kraj === 'Košický kraj').length === 440 && D.obce.filter((o) => o.kraj === 'Košický kraj').reduce((a, o) => a + o.obyv, 0) === 777933,
+      obraz: { typ: 'scena', scena: ['f1-kosi-0', 'f1-kosi'], posun: 60, nadpis: "Košický kraj v štyroch číslach", velkostNadpisu: 86, body: [[velke('777 933', 'obyvateľov'), b.u[0], b.u[1] - 65, '#ffd84d'], [velke('440', 'obcí, 17 miest'), b.l[0] + 10, b.l[1] + 45, '#7dffb4'], [velke('7 517', 'narodených'), b.deti[0], b.deti[1] + 40, '#8fd0ff'], [velke('7 537', 'zomrelých'), b.r[0] + 10, b.r[1] + 45, '#e3e9f5']], vy: 1395, veta: "", zaver: "Pribudlo tu skoro toľko ľudí, koľko ubudlo.", zdroj: "Zdroj: ŠÚ SR, 2025" },
+      text: "Košický kraj za 15 sekúnd:\n\n• 777 933 obyvateľov\n• 440 obcí, z toho 17 miest\n• 7 517 narodených a 7 537 zomrelých v roku 2025\n\nRozdiel medzi narodenými a zomrelými bol len 20 ľudí, najmenej zo všetkých krajov.\n\nČo ešte by mal o Košickom kraji každý vedieť?\n\nZdroj: Štatistický úrad SR, 2025",
+      tagy: "#slovensko #mestovcislach #kosice #kosickykraj #obec",
+    };
+  },
+  'mesto/uhadni-pevnost': (D) => ({
+    kontrola: D.obce.some((o) => o.n === 'Komárno' && o.obyv === 31560),
+    obraz: { typ: 'kviz3d', scena: ['f1-koma-0', 'f1-koma'], posun: -120, nadpis: "Uhádni mesto: pevnosť na sútoku dvoch riek", velkostNadpisu: 78, moznosti: ["Komárno", "Trenčín", "Hlohovec"], spravna: 0, vysvetlenie: "Váh sa tu vlieva do Dunaja.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+    text: "Uhádni mesto: pevnosť stojí na sútoku dvoch riek.\n\nKomárno. Váh sa tu vlieva do Dunaja. Starú pevnosť začali stavať v polovici 16. storočia, neskôr k nej pribudla Nová. Mesto má 31 560 obyvateľov.\n\nVyšiel ti tip na prvý pokus?\n\nZdroj: slovensko.sk; Štatistický úrad SR, 31. 12. 2025",
+    tagy: "#slovensko #mestovcislach #kviz #komarno #dunaj",
+  }),
+  'mesto/najvacsie-domacnosti': (D) => {
+    const b = body('f1-rodi');
+    return {
+      kontrola: D.obce.length === 2887,
+      obraz: { typ: 'scena', scena: ['f1-rodi-0', 'f1-rodi'], posun: 120, nadpis: "Kde žije pod jednou strechou najviac ľudí?", velkostNadpisu: 80, body: [[velke('2,99', 'okres Námestovo'), b['Námestovo'][0], b['Námestovo'][1] - 155, '#ffd84d'], [velke('2,76', 'okres Sabinov'), b.Sabinov[0] + 20, b.Sabinov[1] + 170, '#ffb24d'], [velke('1,83', 'Bratislava'), b.Bratislava[0] + 210, b.Bratislava[1] + 130, '#8fd0ff']], vy: 1385, veta: "Toľko ľudí má priemerná domácnosť.", zaver: "Priemer Slovenska je 2,21.", zdroj: "Zdroj: ŠÚ SR, sčítanie 2021" },
+      text: "Kde žije v jednej domácnosti najviac ľudí?\n\nV okrese Námestovo, priemerne 2,99. V Bratislave je to 1,83 a priemer Slovenska je 2,21.\n\nNajväčšie domácnosti podľa okresov:\n• Námestovo 2,99\n• Sabinov 2,76\n• Kežmarok 2,75\n\nKoľko vás je doma?\n\nZdroj: Štatistický úrad SR, sčítanie obyvateľov, domov a bytov 2021, vlastný výpočet",
+      tagy: "#slovensko #mestovcislach #rodina #orava #domacnost",
+    };
+  },
+  'mesto/kde-hraju-divadlo': (D) => {
+    return {
+      kontrola: D.obce.length === 2887,
+      obraz: { typ: 'scena', scena: ['f1-diva-0', 'f1-diva'], posun: 45, nadpis: "Kde majú najviac divadelných scén?", velkostNadpisu: 84, body: [...[['51', 'Bratislava', 540, 1130, '#ffd84d'], ['12', 'Banská Bystrica', 235, 1290, '#8fd0ff'], ['10', 'Košice', 845, 1290, '#7dffb4']].map(([v, n, x, y, f]) => [velke(v, n), x, y, f])], vy: 1395, veta: "", zaver: "Spolu ich je 115 v 18 obciach.", zdroj: "Zdroj: ŠÚ SR, 2025" },
+      text: "Kde majú najviac divadelných scén?\n\n• Bratislava 51\n• Banská Bystrica 12\n• Košice 10\n• Nitra 9\n• Prešov 7\n\nSpolu ich je na Slovensku 115 a nájdete ich v 18 obciach. Jedno divadlo môže mať viac scén.\n\nNa akom predstavení ste sa najviac zasmiali?\n\nZdroj: Štatistický úrad SR, kultúra 2025",
+      tagy: "#slovensko #mestovcislach #divadlo #kultura #bratislava",
+    };
+  },
+  'mesto/uhadni-mlyn': (D) => ({
+    kontrola: D.obce.some((o) => o.n === 'Holíč' && o.obyv === 10735),
+    obraz: { typ: 'kviz3d', scena: ['f1-holi-0', 'f1-holi'], posun: -130, nadpis: "Uhádni mesto: veterný mlyn a zámok", velkostNadpisu: 80, moznosti: ["Skalica", "Holíč", "Galanta"], spravna: 1, vysvetlenie: "Mlyn je z konca 19. storočia.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+    text: "Uhádni mesto: má zámok aj veterný mlyn.\n\nHolíč. Mlyn holandského typu je jediný historický veterný mlyn, ktorý sa na Slovensku zachoval na pôvodnom mieste. Mesto má 10 735 obyvateľov.\n\nVyšiel ti tip na prvý pokus?\n\nZdroj: TASR; Štatistický úrad SR, 31. 12. 2025",
+    tagy: "#slovensko #mestovcislach #kviz #holic #zahorie",
+  }),
+  'mesto/obce-s-bankomatom': (D) => {
+    return {
+      kontrola: D.obce.length === 2887,
+      obraz: { typ: 'scena', scena: ['f1-bank-0', 'f1-bank'], posun: 90, nadpis: "V koľkých obciach si vyberiete peniaze z bankomatu?", velkostNadpisu: 74, body: [...[[velke('276', 'obcí z 2 887'), 250, 800, '#ffd84d']]], vy: 1385, veta: "Bankomat má asi každá desiata obec.", zaver: "Ako ďaleko to máte vy?", zdroj: "Zdroj: © OpenStreetMap, 29. 12. 2026" },
+      text: "V koľkých slovenských obciach si vyberiete peniaze z bankomatu?\n\nPodľa mapy OpenStreetMap v 276 z 2 887, teda asi v každej desiatej. Spolu je v nej 2 131 bankomatov.\n\nMapu dopĺňajú dobrovoľníci, niektorý bankomat v nej preto môže chýbať.\n\nAko ďaleko to máte k najbližšiemu?\n\nZdroj: © OpenStreetMap, 29. 12. 2026, vlastný výpočet",
+      tagy: "#slovensko #mestovcislach #bankomat #obec #sluzby",
+    };
+  },
+  'mesto/meno-starostu': (D) => ({
+    kontrola: D.obce.length === 2887,
+    obraz: { typ: 'kviz3d', scena: ['f1-star-0', 'f1-star'], posun: -185, nadpis: "Ako sa najčastejšie volá starosta?", velkostNadpisu: 82, moznosti: ["Ján", "Jozef", "Peter"], spravna: 2, vysvetlenie: "Petrov je 176, Jánov 144.", zdroj: "Zdroj: ŠÚ SR, voľby 2026" },
+    text: "Ako sa najčastejšie volá starosta alebo primátor?\n\nPeter. Vo voľbách v roku 2026 ich bolo zvolených 176.\n\n• Peter 176\n• Ján 144\n• Jozef 123\n• Martin 88\n• Michal 70\n\nAko sa volá ten váš?\n\nZdroj: Štatistický úrad SR, voľby do orgánov samosprávy obcí 2026, vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #starosta #mena",
+  }),
+  'mesto/kde-je-najviac-zivnostnikov': (D) => ({
+    kontrola: D.obce.length === 2887,
+    obraz: { typ: 'kviz3d', scena: ['f1-zivn-0', 'f1-zivn'], posun: -150, nadpis: "V ktorom okrese je na počet ľudí najviac živnostníkov?", velkostNadpisu: 72, moznosti: ["Bratislava", "Námestovo", "Stará Ľubovňa"], spravna: 1, vysvetlenie: "Na 1 000 ľudí ich je 137.", zdroj: "Zdroj: ŠÚ SR, 2025" },
+    text: "V ktorom okrese je na počet ľudí najviac živnostníkov?\n\nV okrese Námestovo, 137 na tisíc obyvateľov.\n\n• Námestovo 137\n• Tvrdošín 101\n• Stará Ľubovňa 101\n• Bratislava 87\n\nPoznáte šikovného remeselníka? Pokojne ho pochváľte v komentári.\n\nZdroj: Štatistický úrad SR, 2025, vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #zivnostnik #orava",
+  }),
+  'mesto/trenciansky-kraj': (D) => {
+    const b = body('f1-tren');
+    return {
+      kontrola: D.obce.filter((o) => o.kraj === 'Trenčiansky kraj').length === 276 && D.obce.filter((o) => o.kraj === 'Trenčiansky kraj').reduce((a, o) => a + o.obyv, 0) === 562536 && D.obce.some((o) => o.n === 'Piešťany' && o.obyv === 26086),
+      obraz: { typ: 'scena', scena: ['f1-tren-0', 'f1-tren'], posun: 60, nadpis: "Trenčiansky kraj v troch číslach", velkostNadpisu: 84, body: [[velke('562 536', 'obyvateľov'), b.u[0], b.u[1] - 65, '#ffd84d'], [velke('276', 'obcí, z toho 18 miest'), b.l[0] + 20, b.l[1] + 60, '#7dffb4'], [velke('−27 399', 'ľudí za 10 rokov'), b.r[0] - 10, b.r[1] + 60, '#ff8a9a']], vy: 1395, veta: "", zaver: "Akoby zmizlo celé mesto veľké ako Piešťany.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+      text: "Trenčiansky kraj za 15 sekúnd:\n\n• 562 536 obyvateľov\n• 276 obcí, z toho 18 miest\n• za desať rokov o 27 399 ľudí menej, viac, než koľko ich žije v Piešťanoch (26 086)\n\nČasť rozdielu spravilo sčítanie v roku 2021, ktoré počty obyvateľov spresnilo.\n\nČo ešte by mal o Trenčianskom kraji každý vedieť?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025 a 31. 12. 2015",
+      tagy: "#slovensko #mestovcislach #trencin #trencianskykraj #obec",
+    };
+  },
+  'mesto/krajske-mesto-v-lese': (D) => ({
+    kontrola: D.obce.length === 2887,
+    obraz: { typ: 'kviz3d', scena: ['f1-lesk-0', 'f1-lesk'], posun: -130, nadpis: "Ktoré krajské mesto má najviac lesa?", velkostNadpisu: 80, moznosti: ["Banská Bystrica", "Trenčín", "Žilina"], spravna: 0, vysvetlenie: "Les pokrýva 45 % jej územia.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+    text: "Ktoré krajské mesto má najviac lesa?\n\nBanská Bystrica, lesy pokrývajú 44,8 % jej územia.\n\n• Banská Bystrica 44,8 %\n• Trenčín 38,1 %\n• Prešov 31,3 %\n• Košice 30,8 %\n\nNa opačnom konci je Trnava, lesné pozemky tam nie sú takmer žiadne.\n\nKam chodíte do lesa vy?\n\nZdroj: Štatistický úrad SR, druhy pozemkov, 31. 12. 2025",
+    tagy: "#slovensko #mestovcislach #kviz #les #banskabystrica",
+  }),
+  'mesto/jaskyne-vo-februari': (D) => {
+    return {
+      kontrola: D.obce.length === 2887,
+      obraz: { typ: 'scena', scena: ['f1-jask-0', 'f1-jask'], posun: 0, nadpis: "Do ktorých jaskýň sa dá ísť aj vo februári?", velkostNadpisu: 80, body: [...['Belianska', 'Bystrianska', 'Demänovská jaskyňa slobody', 'Brestovská', 'Domica'].map((n, i) => [`<span style='position:static;font-size:40px'>${n}</span>`, 540, 690 + i * 78, i % 2 ? '#8fe0ff' : '#ffd84d'])], vy: 1430, veta: "", zaver: "V pondelok majú zatvorené.", zdroj: "Zdroj: Správa slovenských jaskýň" },
+      text: "Do ktorých jaskýň sa dá ísť aj vo februári?\n\nSpráva slovenských jaskýň má v zozname otváracích hodín 13 sprístupnených jaskýň a vo februári je otvorených päť:\n• Belianska\n• Bystrianska\n• Demänovská jaskyňa slobody\n• Brestovská\n• Domica\n\nV pondelok majú zatvorené. Pred cestou si overte časy vstupov na stránke Správy slovenských jaskýň.\n\nV ktorej jaskyni sa vám páčilo najviac?\n\nZdroj: Správa slovenských jaskýň, otváracie hodiny",
+      tagy: "#slovensko #mestovcislach #jaskyna #vylet #priroda",
+    };
+  },
+  'mesto/uhadni-sturovo-mesto': (D) => ({
+    kontrola: D.obce.some((o) => o.n === 'Modra' && o.obyv === 9055),
+    obraz: { typ: 'kviz3d', scena: ['f1-modr-0', 'f1-modr'], posun: -130, nadpis: "Uhádni mesto: posledný domov Ľudovíta Štúra", velkostNadpisu: 80, moznosti: ["Modra", "Pezinok", "Svätý Jur"], spravna: 0, vysvetlenie: "Je tu aj pochovaný.", zdroj: "Zdroj: SNM; ŠÚ SR, 31. 12. 2025" },
+    text: "Uhádni mesto: prežil v ňom posledné roky života Ľudovít Štúr.\n\nModra. Štúr tu zomrel v januári 1856 a je tu aj pochovaný. Mesto má 9 055 obyvateľov.\n\nVyšiel ti tip na prvý pokus?\n\nZdroj: Slovenské národné múzeum; Štatistický úrad SR, 31. 12. 2025",
+    tagy: "#slovensko #mestovcislach #kviz #modra #stur",
+  }),
+  'mesto/okresy-s-jednym-mestom': (D) => ({
+    kontrola: D.obce.length === 2887,
+    obraz: { typ: 'kviz3d', scena: ['f1-okre-0', 'f1-okre'], posun: -50, nadpis: "Koľko okresov má len jediné mesto?", velkostNadpisu: 84, moznosti: ["8", "28", "48"], spravna: 1, vysvetlenie: "Je ich 28, viac než tretina.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+    text: "Koľko slovenských okresov má len jediné mesto?\n\n28 zo 72, ak Bratislavu aj Košice rátame ako jeden okres. Patria k nim napríklad Námestovo, Ružomberok, Bardejov či Snina.\n\nKoľko miest je vo vašom okrese?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025, vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #okres #mesto",
+  }),
+  'mesto/muzi-a-zeny': (D) => {
+    const b = body('f1-muzi');
+    return {
+      kontrola: D.obce.length === 2887,
+      obraz: { typ: 'scena', scena: ['f1-muzi-0', 'f1-muzi'], posun: 60, nadpis: "Koľko mužov pripadá na sto žien?", velkostNadpisu: 84, body: [[velke('100', 'žien'), b.zh[0], b.zh[1] - 70, '#ff8fb5'], [velke('96', 'mužov'), b.mh[0], b.mh[1] - 70, '#6fc3ff']], vy: 1395, veta: "Do 54 rokov je však mužov viac.", zaver: "Po 85. roku ich je na sto žien už len 41.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+      text: "Koľko mužov pripadá na Slovensku na sto žien?\n\n96. Pomer sa však s vekom mení:\n• do 54 rokov je viac mužov\n• vo veku 85 a viac rokov pripadá na sto žien len 41 mužov\n\nJe vás doma viac mužov alebo žien?\n\nZdroj: Štatistický úrad SR, vekové skupiny obyvateľov, 31. 12. 2025, vlastný výpočet",
+      tagy: "#slovensko #mestovcislach #muziazeny #obyvatelia #demografia",
+    };
+  },
+  'mesto/banskobystricky-kraj': (D) => {
+    const b = body('f1-bans');
+    return {
+      kontrola: D.obce.filter((o) => o.kraj === 'Banskobystrický kraj').length === 515 && D.obce.filter((o) => o.kraj === 'Banskobystrický kraj').reduce((a, o) => a + o.obyv, 0) === 608308 && D.mestaKraje[0].n === 'Banskobystrický kraj' && D.mestaKraje[0].p === 24,
+      obraz: { typ: 'scena', scena: ['f1-bans-0', 'f1-bans'], posun: 60, nadpis: "Banskobystrický kraj v troch číslach", velkostNadpisu: 76, body: [[velke('608 308', 'obyvateľov'), b.u[0], b.u[1] - 65, '#ffd84d'], [velke('515', 'obcí, z toho 24 miest'), b.l[0] + 20, b.l[1] + 60, '#7dffb4'], [velke('−45 374', 'ľudí za 10 rokov'), b.r[0] - 10, b.r[1] + 60, '#ff8a9a']], vy: 1395, veta: "", zaver: "Miest má najviac zo všetkých krajov.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+      text: "Banskobystrický kraj za 15 sekúnd:\n\n• 608 308 obyvateľov\n• 515 obcí, z toho 24 miest, najviac zo všetkých krajov\n• za desať rokov o 45 374 ľudí menej\n\nČasť rozdielu spravilo sčítanie v roku 2021, ktoré počty obyvateľov spresnilo.\n\nČo ešte by mal o Banskobystrickom kraji každý vedieť?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025 a 31. 12. 2015",
+      tagy: "#slovensko #mestovcislach #banskabystrica #banskobystrickykraj #obec",
+    };
+  },
+  // Koniec videí 1. až 14. 2. 2027
 };
