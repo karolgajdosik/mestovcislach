@@ -1,322 +1,219 @@
 ---
-// Videozóna: videá „… v číslach“ a 3D prelety všetkých obcí, miest a mestských častí na jednom mieste.
-// Žiadne stránky navyše (limit súborov): po výbere sa sekcia „Video a prelet“ načíta zo stránky obce a oživí sa tu.
-// Index na vyhľadávanie: /data/videozona.json (načíta sa až pri písaní).
+// Videozóna: filmy z dát (počítajú sa v prehliadači), film o každej obci, okrese a kraji, súboj dvoch miest, krátke videá a 3D prelety.
+// Žiadna stránka navyše (limit súborov). Kino: src/scripts/kino.ts a filmy.ts, správanie stránky: src/scripts/videozona.ts.
 import Base from '../layouts/Base.astro';
 import PozriObec from '../components/PozriObec.astro';
-import { kraje, odkaz, pamiatkyPreletu } from '../lib/obce';
+import { kraje, krajeMapy, obrazkyInfo, odkaz, pamiatkyPreletu, SIRKA, VYSKA } from '../lib/obce';
 import { pamiatkyMesta } from '../lib/video-data';
 import { MESTA } from '../mesta';
-import { KANAL, VIDEA } from '../lib/videa';
+import { FILMY } from '../lib/filmy-zoznam';
+import { KRATKE, PREMIERY } from '../lib/videa';
+import { SIETE } from '../lib/siete';
 import '../styles/stranka.css';
 import '../styles/studio3d.css';
+import '../styles/videozona.css';
 
-// Odporúčané: obce s najviac pamiatkami s fotkou (najviac 2 z kraja, aby bol výber pestrý)
+// Prelety: v každom kraji mesto s prehľadom a obce s najväčším počtom pamiatok s fotkou
 const mestaUrl = new Map(MESTA.filter((m) => m.aktivne).map((m) => [`/${m.slug}`, m]));
-type Tip = { n: string; u: string; k: string; pocet: number; foto: string; pam: string[] };
-const kandidati: (Tip & { kraj: string; obyv: number })[] = [];
+type Tip = { n: string; u: string; k: string; pocet: number; foto: string; autor: string; pam: string[]; kraj: string; obyv: number; mesto: boolean };
+const kandidati: Tip[] = [];
 let spolu = 0, sPamiatkami = 0;
-for (const kr of kraje()) for (const ok of kr.okresy) for (const o of ok.obce) {
-  spolu++;
-  const u = odkaz(o).replace(/\/$/, '');
-  const m = mestaUrl.get(u);
-  const p = m ? pamiatkyMesta(o.kod, u) : pamiatkyPreletu(o.kod);
-  if (p.length) sPamiatkami++;
-  const sFotkou = p.filter((x) => x.f?.u);
-  if (sFotkou.length < 3 || m) continue; // mestá sú v riadku „Mestá“ – tipy sú menšie obce a mestečká
-  kandidati.push({ n: m ? m.nazov : o.nazov, u: `${u}/`, k: m ? m.kraj : `okres ${ok.nazov}`, pocet: p.length, foto: sFotkou[0].f!.u, pam: sFotkou.slice(0, 3).map((x) => x.n.replace(/\s*\([^()]*\)$/, '')), kraj: kr.nazov, obyv: o.obyvatelia ?? 0 });
+const okresy: { nazov: string; kraj: string }[] = [];
+for (const kr of kraje()) for (const ok of kr.okresy) {
+  okresy.push({ nazov: ok.nazov, kraj: kr.nazov });
+  for (const o of ok.obce) {
+    spolu++;
+    const u = odkaz(o).replace(/\/$/, ''), m = mestaUrl.get(u), p = m ? pamiatkyMesta(o.kod, u) : pamiatkyPreletu(o.kod), sFotkou = p.filter((x) => x.f?.u), fo = obrazkyInfo()?.obce?.[o.kod]?.foto, f = sFotkou[0]?.f ?? (fo && { u: fo.u, a: fo.a, l: fo.l });
+    if (p.length) sPamiatkami++;
+    if (p.length < 3 || !f) continue;
+    kandidati.push({ n: m ? m.nazov : o.nazov, u: `${u}/`, k: m ? m.kraj : `okres ${ok.nazov}`, pocet: p.length, foto: f.u, autor: [f.a, f.l].filter(Boolean).join(', '), pam: (sFotkou.length ? sFotkou : p).slice(0, 3).map((x) => x.n.replace(/\s*\([^()]*\)$/, '')), kraj: kr.nazov, obyv: o.obyvatelia ?? 0, mesto: !!m });
+  }
 }
-kandidati.sort((a, b) => b.pocet - a.pocet || b.obyv - a.obyv);
-const naKraj = new Map<string, number>();
-const tipy: Tip[] = [];
-for (const x of kandidati) {
-  if ((naKraj.get(x.kraj) ?? 0) >= 2) continue;
-  naKraj.set(x.kraj, (naKraj.get(x.kraj) ?? 0) + 1);
-  tipy.push(x);
-  if (tipy.length >= 12) break;
-}
-const mesta = MESTA.filter((m) => m.aktivne).sort((a, b) => a.nazov.localeCompare(b.nazov, 'sk'));
+kandidati.sort((a, b) => Number(b.mesto) - Number(a.mesto) || b.pocet - a.pocet || b.obyv - a.obyv);
+const tipy = [...new Set(kandidati.map((x) => x.kraj))].sort((a, b) => a.localeCompare(b, 'sk')).map((k) => kandidati.filter((x) => x.kraj === k).slice(0, 8));
+// na úvod striedavo zo všetkých krajov
+const poradieTipov = tipy[0].map((_, i) => tipy.map((k) => k[i]).filter(Boolean)).flat();
+
+const temy = [...KRATKE.reduce((m, v) => m.set(v.tema, (m.get(v.tema) ?? 0) + 1), new Map<string, number>())].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'sk'));
+const mapa = krajeMapy();
+const cas = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const pocetText = (n: number, a: string, b: string, c: string) => `${n} ${n === 1 ? a : n < 5 ? b : c}`;
+const den = (d: string) => { const [r, m, x] = d.split('-').map(Number); return `${x}. ${m}. ${r}`; };
+const web = Astro.site?.href.replace(/\/$/, '') ?? 'https://mestovcislach.sk';
+const popis = `${FILMY.length} filmov z dát o Slovensku, film o každej z ${spolu.toLocaleString('sk-SK')} obcí, súboj dvoch miest, krátke videá a 3D prelety nad obcami s pamiatkami.`;
+const jsonld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Krátke videá Mesta v číslach', itemListElement: KRATKE.map((v, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'VideoObject', name: v.nazov, description: v.popis.replace(/\n/g, ' '), thumbnailUrl: `${web}${v.obal}`, contentUrl: `${web}${v.mp4}`, uploadDate: `${v.datum}T09:00:00+01:00`, ...(v.trv ? { duration: `PT${v.trv}S` } : {}), inLanguage: 'sk' } })) };
+const PARY: [string, string, string, string][] = [['Bratislava', '/bratislava/', 'Košice', '/kosice/'], ['Nitra', '/nitra/', 'Žilina', '/zilina/'], ['Trnava', '/trnava/', 'Trenčín', '/trencin/'], ['Prešov', '/presov/', 'Banská Bystrica', '/banska-bystrica/']];
+const LUPA = '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>';
 ---
-<Base title="Videozóna – videá a 3D prelety obcí a miest – mestovcislach.sk" description={`Krátke videá „v číslach“ a 3D prelety nad ${spolu.toLocaleString('sk-SK')} obcami a mestami Slovenska – s pamiatkami, titulkami a hovoreným slovom. Nájdite obec a pustite si ju.`}>
-  <section class="hero">
-    <p class="kicker">Videozóna</p>
-    <h1>Videá a 3D prelety obcí a miest</h1>
-    <p class="lead">Ku každej z {spolu.toLocaleString('sk-SK')} obcí, k mestám aj mestským častiam: krátke video „v číslach“ s hudbou na stiahnutie a 3D prelet nad územím. V {sPamiatkami.toLocaleString('sk-SK')} obciach sa kamera zastaví pri významných pamiatkach.</p>
-  </section>
+<Base title="Videozóna – filmy z dát, videá a 3D prelety – mestovcislach.sk" description={popis} jsonld={jsonld} og="/videozona/og.jpg">
+  <div class="vz" id="vz">
+    <section class="vz-kino" id="kino" data-vlozit-vlastne aria-labelledby="vz-h1">
+      <div class="vz-uvod">
+        <h1 id="vz-h1">Videozóna</h1>
+        <p>Slovensko vo filmoch z dát. Pustite si ich, alebo si vyrobte vlastný.</p>
+        <a class="vz-hl" href="#vyrob" data-vz="vyrob">Film o mojej obci</a>
+      </div>
 
-  <section class="card vz-hladaj" aria-labelledby="vz-h">
-    <h2 id="vz-h" class="vz-skryty">Vyhľadať obec</h2>
-    <div class="vz-pole" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-owns="vz-navrhy">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-      <input id="vz-q" type="search" autocomplete="off" placeholder="Napíšte obec, mesto alebo mestskú časť…" aria-label="Obec, mesto alebo mestská časť" aria-autocomplete="list" aria-controls="vz-navrhy" />
-    </div>
-    <ul id="vz-navrhy" class="vz-navrhy" role="listbox" hidden></ul>
-    <div class="vz-filtre" role="group" aria-label="Filter">
-      <button type="button" class="vz-cip" data-typ="" aria-pressed="true">Všetko</button>
-      <button type="button" class="vz-cip" data-typ="0" aria-pressed="false">Obce</button>
-      <button type="button" class="vz-cip" data-typ="1" aria-pressed="false">Mestá</button>
-      <button type="button" class="vz-cip" data-typ="2" aria-pressed="false">Mestské časti</button>
-      <label class="vz-pam"><input type="checkbox" id="vz-pam" /> len s pamiatkami</label>
-      <button type="button" class="vz-nahoda" id="vz-nahoda">🎲 Náhodná obec s pamiatkami</button>
-    </div>
-    <p class="vz-mesta"><span>Mestá:</span>{mesta.map((m) => <a href={`/videozona/?m=${encodeURIComponent(`/${m.slug}/`)}`} data-u={`/${m.slug}/`} data-n={m.nazov} translate="no">{m.nazov}</a>)}</p>
-  </section>
+      <div class="vz-plocha">
+        <div class="vz-ram" id="vz-ram" data-stav="obal" tabindex="0" role="group" aria-label="Prehrávač filmov">
+          <picture><source media="(max-width: 860px)" srcset="/videozona/kino-mobil.jpg" width="800" height="1000" /><img class="vz-obal" src="/videozona/kino.jpg" alt="" width="1280" height="720" fetchpriority="high" /></picture>
+          <canvas id="vz-platno" width="1600" height="900" role="img" aria-label="Film z dát"></canvas>
+          <button type="button" class="vz-velke" data-k="hraj" aria-label="Prehrať film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg></button>
+          <p class="vz-nacitava" aria-live="polite" hidden></p>
+          <div class="vz-koniec" hidden>
+            <p>Nasleduje <b></b></p>
+            <div><button type="button" class="vz-hl" data-k="dalsi">Pustiť hneď</button><button type="button" class="vz-ve" data-k="znova">Znova</button><button type="button" class="vz-ve" data-k="stop">Zostať tu</button></div>
+          </div>
+          <div class="vz-nahr" hidden role="status">
+            <canvas></canvas>
+            <div><p><b>Nahrávam film</b><span></span></p><progress max="1" value="0"></progress><p class="vz-nahr-p">Nechajte túto kartu otvorenú, film sa nahráva v skutočnom čase.</p>
+              <div class="vz-nahr-tl"><button type="button" class="vz-ve" data-k="zrus">Zrušiť</button><a class="vz-hl" hidden>Uložiť súbor</a><button type="button" class="vz-ve" data-k="posli" hidden>Poslať ďalej</button><button type="button" class="vz-ve" data-k="hotovo" hidden>Zavrieť</button></div></div>
+          </div>
+        </div>
+        <div class="vz-lista" id="vz-lista">
+          <button type="button" data-k="hraj" class="vz-ik" aria-label="Prehrať"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p i-hraj" d="M8 5.2v13.6L19 12z"/><path class="p i-pauza" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+          <input type="range" id="vz-cas" min="0" max="1000" value="0" step="1" aria-label="Pozícia vo filme" />
+          <span class="vz-hod" id="vz-hod">0:00 / {cas(FILMY[0].trv)}</span>
+          <button type="button" data-k="zvuk" class="vz-ik vz-zvuk" aria-pressed="false" aria-label="Zapnúť zvuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="i-zvuk" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.5 7.5 0 0 1 0 10.4"/><path class="i-nemy" d="m15.5 9.5 5 5M20.5 9.5l-5 5"/></svg><span>Zapnúť zvuk</span></button>
+          <button type="button" data-k="cela" class="vz-ik" aria-label="Na celú obrazovku"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+        </div>
+      </div>
 
-  <p class="vz-stav" id="vz-stav" aria-live="polite" hidden></p>
-  <div id="vz-prehravac" class="vz-prehravac">
-    <PozriObec prazdny nazov="Video a prelet" nad="" />
+      <div class="vz-program" aria-labelledby="vz-prog-h">
+        <h2 id="vz-prog-h">Program <small>{FILMY.length} filmov</small></h2>
+        <ol>
+          {FILMY.map((f, i) => (
+            <li><button type="button" data-film={f.id} aria-current={i === 0 ? 'true' : undefined}>
+              <img src={`/videozona/${f.id}.jpg`} alt="" width="480" height="270" loading={i < 5 ? 'eager' : 'lazy'} decoding="async" />
+              <span><b>{f.nazov}</b><small>{f.tema}, {cas(f.trv)}</small></span>
+            </button></li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="vz-info">
+        <div><h2 id="vz-nazov">{FILMY[0].nazov}</h2><p id="vz-popis">{FILMY[0].popis}</p></div>
+        <div class="vz-akcie">
+          <a class="vz-ve" id="vz-cisla" hidden>Všetky čísla</a>
+          <button type="button" class="vz-ve" data-k="prelet" hidden>3D prelet</button>
+          <button type="button" class="vz-ve" data-k="zdielaj">Zdieľať</button>
+          <button type="button" class="vz-ve vz-len-sirka" data-k="nahraj" data-format="16x9">Stiahnuť na šírku</button>
+          <button type="button" class="vz-ve" data-k="nahraj" data-format="9x16">Stiahnuť na výšku</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="vz-vyrob" id="vyrob" aria-labelledby="vz-vyrob-h">
+      <h2 id="vz-vyrob-h">Vyrobte si film</h2>
+      <div class="vz-tri">
+        <div class="vz-blok vz-b-obec">
+          <h3>O svojej obci</h3>
+          <p>Pol minúty o každej z {spolu.toLocaleString('sk-SK')} obcí a miest: ľudia, krajina, počasie a v čom obec vyniká.</p>
+          <div class="vz-pole"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={LUPA} /><input id="vz-q" type="search" role="combobox" aria-expanded="false" aria-controls="vz-q-n" aria-autocomplete="list" autocomplete="off" placeholder="Napíšte názov obce" aria-label="Obec, mesto alebo mestská časť" /><ul id="vz-q-n" role="listbox" aria-label="Nájdené obce" hidden></ul></div>
+          <p class="vz-skuste">{[...mestaUrl.values()].map((m) => <button type="button" data-miesto={`/${m.slug}/`} data-n={m.nazov} translate="no">{m.nazov}</button>)}<button type="button" class="vz-nahoda" data-vz="nahoda">Náhodná obec</button></p>
+        </div>
+        <div class="vz-blok vz-b-kraj">
+          <h3>O kraji alebo okrese</h3>
+          <svg class="vz-mapa" viewBox={`0 0 ${SIRKA} ${VYSKA}`} role="group" aria-label="Mapa krajov">
+            {mapa.map((k) => <a href={`/videozona/?kraj=${encodeURIComponent(k.nazov)}`} data-kraj={k.nazov} aria-label={`Film o kraji: ${k.nazov}`}><title>{k.nazov}</title><path d={k.d} /></a>)}
+          </svg>
+          <p class="vz-kraj-n" aria-hidden="true">Ťuknite na kraj</p>
+          <label class="vz-vyber"><span>alebo okres</span><select id="vz-okres"><option value="">Vyberte okres</option>{[...new Set(okresy.map((o) => o.kraj))].map((k) => <optgroup label={k}>{okresy.filter((o) => o.kraj === k).map((o) => <option value={o.nazov}>{o.nazov}</option>)}</optgroup>)}</select></label>
+        </div>
+        <form class="vz-blok vz-b-suboj" id="vz-suboj">
+          <h3>Súboj dvoch miest</h3>
+          <p>Dvanásť čísel proti sebe: kto rastie, kde je viac lesa, vlakov či tropických dní.</p>
+          <div class="vz-duel">
+            {(['a', 'b'] as const).map((x, i) => <>{i === 1 && <i aria-hidden="true">proti</i>}<div class={`vz-pole vz-pole-${x}`}><input id={`vz-${x}`} type="search" role="combobox" aria-expanded="false" aria-controls={`vz-${x}-n`} aria-autocomplete="list" autocomplete="off" placeholder={i ? 'Druhá obec' : 'Prvá obec'} aria-label={i ? 'Druhá obec' : 'Prvá obec'} /><ul id={`vz-${x}-n`} role="listbox" aria-label="Nájdené obce" hidden></ul></div></>)}
+          </div>
+          <button type="submit" class="vz-hl">Spustiť súboj</button>
+          <p class="vz-skuste">{PARY.map(([a, ua, b, ub]) => <button type="button" data-a={ua} data-b={ub} data-an={a} data-bn={b} translate="no">{a} – {b}</button>)}</p>
+          <p class="vz-chyba" role="alert" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="vz-miesto" id="vz-miesto" hidden aria-labelledby="vz-miesto-h">
+      <h2 id="vz-miesto-h"></h2>
+      <p class="vz-stav" id="vz-stav" aria-live="polite" hidden></p>
+      <div id="vz-prehravac" class="vz-prehravac"><PozriObec prazdny nazov="Prelet" nad="" /></div>
+      <div class="vz-dm" id="vz-dm" hidden>
+        <div><h3>Dátové mesto</h3><p id="vz-dm-stav" aria-live="polite">Obec ako 3D mesto postavené z čísel, s prehliadkou po štvrtiach, v ktorých je najvýnimočnejšia.</p></div>
+        <div class="vz-akcie"><button type="button" class="vz-ve" id="vz-dm-hraj">Pustiť prehliadku</button><button type="button" class="vz-ve" id="vz-dm-nahraj">Nahrať video</button></div>
+        <div id="vz-dm-model"></div>
+      </div>
+    </section>
+
+    <section class="vz-kratke" id="kratke" aria-labelledby="vz-kr-h">
+      <div class="vz-hlava">
+        <h2 id="vz-kr-h">Krátke videá</h2>
+        <p>{pocetText(KRATKE.length, 'video', 'videá', 'videí')} do pol minúty, jedno číslo a jeden príbeh. Nové pribúdajú každý deň.</p>
+      </div>
+      <div class="vz-cipy" role="group" aria-label="Téma videí">
+        <button type="button" data-tema="" aria-pressed="true">Všetko <small>{KRATKE.length}</small></button>
+        {temy.map(([t, n]) => <button type="button" data-tema={t} aria-pressed="false">{t} <small>{n}</small></button>)}
+      </div>
+      <ul class="vz-reg" id="vz-reg">
+        {KRATKE.map((v, i) => (
+          <li data-tema={v.tema} hidden={i >= 12}>
+            <a href={v.mp4} data-video={v.id} data-yt={v.yt ?? undefined} data-popis={v.popis} data-zdroj={v.zdroj} data-hlas={v.hlas ? '1' : undefined} data-den={den(v.datum)}>
+              <span class="vz-reel"><img src={v.obal} alt="" loading="lazy" decoding="async" width="480" height="853" />{v.trv > 0 && <time datetime={`PT${v.trv}S`}>{cas(v.trv)}</time>}</span>
+              <b>{v.nazov}</b><small>{v.tema}</small>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {KRATKE.length > 12 && <button type="button" class="vz-ve vz-viac" id="vz-viac">Ukázať všetky videá</button>}
+      {PREMIERY.length > 0 && (
+        <div class="vz-premiery" id="vz-premiery" hidden>
+          <h3>Najbližšie premiéry</h3>
+          <ul>{PREMIERY.map((p) => <li data-kedy={p.kedy} hidden><time datetime={p.kedy}></time><b>{p.nazov}</b></li>)}</ul>
+        </div>
+      )}
+    </section>
+
+    <section class="vz-prelety" id="prelety" aria-labelledby="vz-pr-h">
+      <div class="vz-hlava">
+        <h2 id="vz-pr-h">3D prelety cez pamiatky</h2>
+        <p>Kamera preletí nad skutočným terénom a zastaví sa pri hradoch, kostoloch a kaštieľoch. Pamiatky na zastavenie má {sPamiatkami.toLocaleString('sk-SK')} obcí.</p>
+      </div>
+      <div class="vz-cipy" role="group" aria-label="Kraj">
+        <button type="button" data-krajp="" aria-pressed="true">Celé Slovensko</button>
+        {tipy.map((k) => <button type="button" data-krajp={k[0].kraj} aria-pressed="false">{k[0].kraj.replace(' kraj', '')}</button>)}
+      </div>
+      <ul class="vz-mriezka" id="vz-tipy">
+        {poradieTipov.map((t, i) => (
+          <li data-kraj={t.kraj} data-i={i} hidden={i >= 12}>
+            <a href={`/videozona/?m=${encodeURIComponent(t.u)}&prelet=1`} data-prelet={t.u} data-n={t.n}>
+              <img src={t.foto} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="200" />
+              <span><b translate="no">{t.n}</b><small><span translate="no">{t.k}</span>, {pocetText(t.pocet, 'pamiatka', 'pamiatky', 'pamiatok')}</small><small class="vz-pam" translate="no">{t.pam.join(', ')}</small>{t.autor && <small class="vz-autor" translate="no">Foto: {t.autor}</small>}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="zdroj">Pamiatky a fotky: Wikidata, Wikipédia, Wikimedia Commons.</p>
+    </section>
+
+    <section class="vz-siete" aria-labelledby="vz-s-h">
+      <h2 id="vz-s-h">Nové video každý deň</h2>
+      <p>{SIETE.map((s) => <a href={s.url} rel="me noopener" target="_blank" translate="no"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={s.ikona} />{s.nazov}</a>)}</p>
+    </section>
+    <p class="zdroj">Filmy kreslí váš prehliadač priamo z údajov webu, zdroj je uvedený v každom z nich. Hudba vzniká v prehliadači, hovorené slovo nahovorila umelá inteligencia. Filmy aj videá môžete zdieľať, uveďte mestovcislach.sk.</p>
   </div>
 
-  <section class="vz-dm card" id="vz-dm" aria-labelledby="vz-dm-h" hidden>
-    <div class="vz-dm-hlava">
-      <div>
-        <h2 id="vz-dm-h">Dátové mesto</h2>
-        <p class="pozn">Krátka prehliadka obce ako 3D mesta z čísel – štvrte, v ktorých je obec najvýnimočnejšia. Dá sa nahrať ako video.</p>
-      </div>
-      <div class="vz-dm-tl">
-        <button type="button" id="vz-dm-hraj">▶ Prehrať prehliadku</button>
-        <button type="button" id="vz-dm-nahraj">Nahrať video</button>
-      </div>
+  <dialog class="vz-okno" id="vz-okno" aria-labelledby="vz-o-n">
+    <div class="vz-o-video"><video playsinline controls preload="metadata"></video></div>
+    <div class="vz-o-text">
+      <button type="button" class="vz-o-x" data-o="zavri" aria-label="Zavrieť"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <h2 id="vz-o-n"></h2>
+      <p class="vz-o-popis"></p>
+      <p class="vz-o-zdroj"></p>
+      <div class="vz-akcie"><button type="button" class="vz-ve" data-o="zdielaj">Zdieľať</button><a class="vz-ve" data-o="stiahni" download>Stiahnuť</a><a class="vz-ve" data-o="yt" rel="noopener" target="_blank">Na YouTube</a></div>
+      <div class="vz-o-nav"><button type="button" class="vz-ve" data-o="spat">Predošlé</button><button type="button" class="vz-hl" data-o="dalej">Ďalšie video</button></div>
     </div>
-    <p class="vz-dm-stav pozn" id="vz-dm-stav" aria-live="polite"></p>
-    <div id="vz-dm-model"></div>
-  </section>
-
-  {VIDEA.length > 0 && (
-    <section class="vz-tipy" aria-labelledby="vz-yt-h">
-      <h2 id="vz-yt-h">Slovensko v krátkych videách</h2>
-      <ul class="vz-mriezka vz-yt">
-        {VIDEA.map((v) => (
-          <li>
-            <a class="vz-karta" href={`https://www.youtube.com/shorts/${v.id}`} rel="noopener" target="_blank">
-              <img src={v.obal} alt="" loading="lazy" decoding="async" width="480" height="853" />
-              <span class="vz-k-text"><b>{v.nazov}</b><small>{v.tema} · na YouTube</small></span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p class="zdroj">Nové videá pribúdajú na <a href={KANAL} rel="me noopener" target="_blank">našom kanáli na YouTube</a>.</p>
-    </section>
-  )}
-
-  {tipy.length > 0 && (
-    <section class="vz-tipy" aria-labelledby="vz-tipy-h">
-      <h2 id="vz-tipy-h">Prelety cez pamiatky – tipy</h2>
-      <ul class="vz-mriezka">
-        {tipy.map((t) => (
-          <li>
-            <a class="vz-karta" href={`/videozona/?m=${encodeURIComponent(t.u)}`} data-u={t.u} data-n={t.n}>
-              <img src={t.foto} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="200" />
-              <span class="vz-k-text"><b translate="no">{t.n}</b><small><span translate="no">{t.k}</span> · {t.pocet} {t.pocet >= 5 ? 'pamiatok' : 'pamiatky'}</small><small class="vz-k-pam" translate="no">{t.pam.join(' · ')}</small></span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p class="zdroj">Pamiatky a fotky: Wikidata, Wikipédia, Wikimedia Commons (autori fotiek sú uvedení vo videu a v prelete).</p>
-    </section>
-  )}
+  </dialog>
 </Base>
 
 <script>
-  import { oziv } from '../scripts/pozri-obec';
-
-  type Riadok = [string, number, string, string, number];
-  const TYP = ['obec', 'mesto', 'mestská časť'];
-  let index: Promise<Riadok[]> | null = null;
-  const nacitajIndex = () => (index ??= fetch('/data/videozona.json').then((r) => r.json()));
-  const bez = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  const hx = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
-
-  const q = document.getElementById('vz-q') as HTMLInputElement;
-  const nav = document.getElementById('vz-navrhy') as HTMLUListElement;
-  const pole = q.closest('.vz-pole')!;
-  const stav = document.getElementById('vz-stav')!;
-  const prehravac = document.getElementById('vz-prehravac')!;
-  const sekcia = prehravac.querySelector<HTMLElement>('#video')!;
-  const nadpis = sekcia.querySelector('h2')!;
-  const mriezka = sekcia.querySelector<HTMLElement>('.pv-mriezka')!;
-  const chkPam = document.getElementById('vz-pam') as HTMLInputElement;
-  let typ = '';
-  let aktivny = -1;
-  let vysledky: Riadok[] = [];
-
-  const hladaj = async () => {
-    const d = await nacitajIndex();
-    const v = bez(q.value.trim());
-    aktivny = -1;
-    const filt = (r: Riadok) => (typ === '' || String(r[1]) === typ) && (!chkPam.checked || r[4] > 0);
-    if (!v) { vysledky = []; nav.hidden = true; pole.setAttribute('aria-expanded', 'false'); return; }
-    const zac: Riadok[] = [], obs: Riadok[] = [];
-    for (const r of d) {
-      if (!filt(r)) continue;
-      const n = bez(r[0]);
-      if (n.startsWith(v) || n.split(/[\s-]+/).some((s) => s.startsWith(v))) zac.push(r);
-      else if (n.includes(v)) obs.push(r);
-    }
-    const pod = (a: Riadok, b: Riadok) => a[1] === 1 && b[1] !== 1 ? -1 : b[1] === 1 && a[1] !== 1 ? 1 : b[4] - a[4] || a[0].localeCompare(b[0], 'sk');
-    vysledky = [...zac.sort(pod), ...obs.sort(pod)].slice(0, 12);
-    nav.innerHTML = vysledky.length
-      ? vysledky.map((r, i) => `<li role="option" id="vz-n${i}" data-i="${i}"><b translate="no">${hx(r[0])}</b><span>${TYP[r[1]]} · <span translate="no">${hx(r[3])}</span></span>${r[4] ? `<em>🏛 ${r[4]} ${r[4] >= 5 ? 'pamiatok' : r[4] > 1 ? 'pamiatky' : 'pamiatka'}</em>` : ''}</li>`).join('')
-      : '<li class="vz-nic">Nič sa nenašlo – skúste iný názov alebo zrušte filter.</li>';
-    nav.hidden = false; pole.setAttribute('aria-expanded', 'true');
-  };
-  const oznac = () => { nav.querySelectorAll('li[data-i]').forEach((li, i) => li.classList.toggle('vz-akt', i === aktivny)); q.setAttribute('aria-activedescendant', aktivny >= 0 ? `vz-n${aktivny}` : ''); };
-  const vyber = (r: Riadok) => { nav.hidden = true; pole.setAttribute('aria-expanded', 'false'); q.value = r[0]; nacitajMiesto(r[2], r[0]); };
-
-  q.addEventListener('focus', () => { nacitajIndex(); }, { once: true });
-  q.addEventListener('input', hladaj);
-  q.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown' && vysledky.length) { aktivny = Math.min(vysledky.length - 1, aktivny + 1); oznac(); e.preventDefault(); }
-    else if (e.key === 'ArrowUp' && vysledky.length) { aktivny = Math.max(0, aktivny - 1); oznac(); e.preventDefault(); }
-    else if (e.key === 'Enter' && vysledky.length) { vyber(vysledky[Math.max(0, aktivny)]); e.preventDefault(); }
-    else if (e.key === 'Escape') { nav.hidden = true; }
-  });
-  nav.addEventListener('click', (e) => { const li = (e.target as HTMLElement).closest<HTMLElement>('li[data-i]'); if (li) vyber(vysledky[Number(li.dataset.i)]); });
-  document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.vz-hladaj')) nav.hidden = true; });
-  document.querySelectorAll<HTMLButtonElement>('.vz-cip').forEach((b) => b.addEventListener('click', () => {
-    typ = b.dataset.typ ?? '';
-    document.querySelectorAll('.vz-cip').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    hladaj(); q.focus();
-  }));
-  chkPam.addEventListener('change', hladaj);
-  document.getElementById('vz-nahoda')!.addEventListener('click', async () => {
-    const d = (await nacitajIndex()).filter((r) => r[1] === 0 && r[4] >= 2);
-    const r = d[Math.floor(Math.random() * d.length)];
-    if (r) { q.value = r[0]; nacitajMiesto(r[2], r[0]); }
-  });
-  // karty tipov a mestá: načítať tu, bez prechodu na inú stránku
-  document.querySelectorAll<HTMLAnchorElement>('a[data-u]').forEach((a) => a.addEventListener('click', (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault(); nacitajMiesto(a.dataset.u!, a.dataset.n!);
-  }));
-
-  /** Zastaví video a prelet, ktoré práve bežia (pred výmenou obsahu). */
-  const zastavStare = () => {
-    mriezka.querySelectorAll<HTMLElement>('.pv-video').forEach((b) => (b as any).__zastav?.());
-    mriezka.querySelectorAll<HTMLElement>('.pr').forEach((el) => {
-      el.querySelector<HTMLButtonElement>('.pr-okno:not([hidden]) [data-pr="zavriet"]')?.click();
-      try { (el as any).__mapa?.remove(); } catch { /* nič */ }
-    });
-    if ('speechSynthesis' in window) speechSynthesis.cancel();
-  };
-
-  let poradie = 0;
-  async function nacitajMiesto(u: string, n: string) {
-    if (!/^\/[a-z0-9/-]*$/i.test(u)) return; // len vlastné stránky webu
-    const moje = ++poradie;
-    stav.hidden = false; stav.textContent = `Načítavam ${n}…`;
-    try {
-      const r = await fetch(u);
-      if (!r.ok) throw new Error(String(r.status));
-      const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
-      if (moje !== poradie) return;
-      const zdroj = doc.querySelector('#video .pv-mriezka');
-      if (!zdroj || !zdroj.children.length) { stav.textContent = `Pre ${n} video ani prelet zatiaľ nie sú.`; return; }
-      zastavStare();
-      mriezka.innerHTML = zdroj.innerHTML;
-      nadpis.innerHTML = `${hx(n)} <a class="vz-odkaz" href="${hx(u)}">všetky čísla →</a>`;
-      sekcia.hidden = false;
-      stav.hidden = true;
-      oziv(sekcia);
-      history.replaceState(null, '', `/videozona/?m=${encodeURIComponent(u)}`);
-      document.title = `${n} – video a 3D prelet – Videozóna – mestovcislach.sk`;
-      sekcia.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      dmMiesto(u, n);
-    } catch {
-      if (moje === poradie) stav.textContent = `${n} sa nepodarilo načítať. Skúste to znova.`;
-    }
-  }
-
-  // ---------- Dátové mesto: 3D model obce s prehliadkou kamerou (údaje a three.js sa načítajú až po kliknutí) ----------
-  let dmU = '', dmN = '', dmOv: import('../scripts/studio3d').Ovladac | null = null, dmBezi = false;
-  const dmStav = document.getElementById('vz-dm-stav')!;
-  function dmMiesto(u: string, n: string) {
-    dmU = u; dmN = n; dmOv?.zrus(); dmOv = null;
-    document.getElementById('vz-dm-model')!.innerHTML = '';
-    dmStav.textContent = '';
-    document.getElementById('vz-dm')!.hidden = false;
-  }
-  async function dmSpusti(nahrat: boolean) {
-    if (dmBezi) return;
-    dmBezi = true;
-    try {
-      dmStav.textContent = 'Načítavam čísla obce…';
-      const [{ nacitajData, model }, mod] = await Promise.all([import('../scripts/studio-data'), import('../scripts/studio3d')]);
-      const D = await nacitajData();
-      const cesta = (x: string) => x.replace(/^https?:\/\/[^/]+/, '').replace(/\/+$/, '');
-      let i = D.OBCE.findIndex((o) => cesta(o.u) === cesta(dmU));
-      if (i < 0) i = D.OBCE.findIndex((o) => o.n === dmN);
-      if (i < 0) { dmStav.textContent = `Pre ${dmN} dátové mesto nie je (mestské časti nemajú vlastné ukazovatele obce).`; return; }
-      if (!dmOv) dmOv = mod.zobraz3D(document.getElementById('vz-dm-model')!, model(D, { typ: 'obec', n: D.OBCE[i].n, obce: [i] }, true), { otacat: false });
-      document.getElementById('vz-dm-model')!.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      if (nahrat && !('MediaRecorder' in window)) { dmStav.textContent = 'Tento prehliadač nevie nahrávať video – prehliadka sa len prehrá.'; nahrat = false; }
-      dmStav.textContent = nahrat ? 'Nahrávam… (asi 20 sekúnd)' : 'Prehliadka beží…';
-      const video = await dmOv.prehliadka(nahrat, (t) => { dmStav.textContent = `${nahrat ? 'Nahrávam' : 'Prehliadka'}: ${t}`; });
-      if (video) {
-        const a = document.createElement('a'); a.href = URL.createObjectURL(video);
-        a.download = `datove-mesto-${dmN.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.${video.type.includes('mp4') ? 'mp4' : 'webm'}`;
-        document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-        dmStav.textContent = 'Video je stiahnuté. Pokračovať môžete 3D preletom nad skutočnou obcou vyššie.';
-      } else dmStav.textContent = 'Hotovo. Pokračovať môžete 3D preletom nad skutočnou obcou vyššie.';
-    } catch {
-      dmStav.textContent = 'Dátové mesto sa nepodarilo načítať. Skúste to znova.';
-    } finally { dmBezi = false; }
-  }
-  document.getElementById('vz-dm-hraj')!.addEventListener('click', () => dmSpusti(false));
-  document.getElementById('vz-dm-nahraj')!.addEventListener('click', () => dmSpusti(true));
-
-  // odkaz na konkrétne miesto: /videozona/?m=/kosice/
-  const m = new URLSearchParams(location.search).get('m');
-  if (m) {
-    const a = document.querySelector<HTMLAnchorElement>(`a[data-u="${CSS.escape(m)}"]`);
-    if (a) nacitajMiesto(m, a.dataset.n!);
-    else nacitajIndex().then((d) => { const r = d.find((x) => x[2] === m); nacitajMiesto(m, r?.[0] ?? 'Obec'); });
-  }
+  import '../scripts/videozona';
 </script>
-
-<style>
-  .vz-dm { margin-top: 20px; }
-  .vz-dm-hlava { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 20px; margin-bottom: 8px; }
-  .vz-dm-hlava h2 { margin: 0 0 4px; }
-  .vz-dm-hlava .pozn { margin: 0; max-width: 60ch; }
-  .vz-dm-tl { display: flex; flex-wrap: wrap; gap: 8px; }
-  .vz-dm-tl button { min-height: 42px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
-  .vz-dm-tl button:first-child { background: var(--data); color: var(--na-datach); border-color: var(--data); }
-  .vz-dm-stav { min-height: 1.4em; margin: 0 0 8px; }
-  .vz-skryty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .vz-hladaj { position: relative; }
-  .vz-pole { display: flex; align-items: center; gap: 10px; padding: 0 16px; height: 56px; border: 2px solid var(--line); border-radius: 16px; background: var(--card); }
-  .vz-pole:focus-within { border-color: var(--accent); }
-  .vz-pole svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--muted, #667); stroke-width: 2; stroke-linecap: round; }
-  .vz-pole input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 1.08rem; outline: none; }
-  .vz-navrhy { position: absolute; left: 20px; right: 20px; z-index: 30; margin: 6px 0 0; padding: 6px; list-style: none; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16); max-height: 420px; overflow-y: auto; }
-  .vz-navrhy[hidden] { display: none; }
-  .vz-navrhy :global(li) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 9px 12px; border-radius: 10px; cursor: pointer; }
-  .vz-navrhy :global(li span) { color: var(--muted, #667); font-size: 0.85rem; }
-  .vz-navrhy :global(li em) { margin-left: auto; font-style: normal; font-size: 0.8rem; font-weight: 600; color: var(--accent); }
-  .vz-navrhy :global(li:hover), .vz-navrhy :global(li.vz-akt) { background: var(--bg); }
-  .vz-navrhy :global(li.vz-nic) { cursor: default; color: var(--muted, #667); }
-  .vz-filtre { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
-  .vz-cip { min-height: 34px; padding: 0 14px; border: 1px solid var(--line); border-radius: 17px; background: var(--card); color: var(--text); font: inherit; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
-  .vz-cip[aria-pressed='true'] { background: var(--text); color: var(--card); border-color: var(--text); }
-  .vz-pam { display: inline-flex; align-items: center; gap: 6px; font-size: 0.86rem; font-weight: 600; margin-left: 4px; }
-  .vz-nahoda { margin-left: auto; min-height: 34px; padding: 0 14px; border: 0; border-radius: 17px; background: var(--accent); color: var(--na-akcente, #fff); font: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
-  .vz-mesta { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 14px 0 0; font-size: 0.88rem; }
-  .vz-mesta span { color: var(--muted, #667); font-weight: 600; }
-  .vz-mesta a { color: var(--accent); font-weight: 600; text-decoration: none; }
-  .vz-mesta a:hover { text-decoration: underline; }
-  .vz-stav { margin: 12px 0; font-weight: 600; }
-  .vz-prehravac :global(#video) { scroll-margin-top: 150px; }
-  .vz-prehravac :global(.vz-odkaz) { margin-left: 10px; font-size: 0.9rem; font-weight: 600; color: var(--accent); text-decoration: none; }
-  .vz-tipy { margin-top: 28px; }
-  .vz-mriezka { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
-  .vz-karta { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--card); color: var(--text); text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; }
-  .vz-karta:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12); }
-  .vz-karta img { width: 100%; height: 150px; object-fit: cover; background: #2a3142; }
-  .vz-yt { grid-template-columns: repeat(auto-fill, minmax(170px, 210px)); }
-  .vz-yt img { height: auto; aspect-ratio: 9 / 16; }
-  .vz-k-text { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px 12px; }
-  .vz-k-text small { color: var(--muted, #667); font-size: 0.8rem; }
-  .vz-k-pam { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  @media (max-width: 600px) { .vz-nahoda { margin-left: 0; } .vz-navrhy { left: 12px; right: 12px; } }
-</style>

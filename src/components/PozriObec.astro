@@ -19,7 +19,7 @@ const yt = prazdny ? [] : videaMiesta(Astro.url.pathname);
 ---
 <section class="card pv" id="video" aria-labelledby="pv-h" hidden={prazdny}>
   <h2 id="pv-h">{prazdny ? nazov : `Video a prelet ${nad}`}</h2>
-  {!prazdny && <p class="pv-vz"><a href={`/videozona/`}>Videozóna – videá a prelety všetkých obcí a miest →</a></p>}
+  {!prazdny && <p class="pv-vz">{/časť/.test(nad) ? <a href="/videozona/">Filmy z dát a krátke videá vo Videozóne →</a> : <a href={`/videozona/?m=${encodeURIComponent(Astro.url.pathname.replace(/\/?$/, '/'))}`}>Pozrite si aj nový film vo Videozóne →</a>}</p>}
   <div class="pv-mriezka">
     {video && <div class="pv-video" data-video={JSON.stringify(video)}>
       <div class="pv-platno"><canvas width="1280" height="720" aria-label={`Video ${nazov} v číslach`} role="img"></canvas>
