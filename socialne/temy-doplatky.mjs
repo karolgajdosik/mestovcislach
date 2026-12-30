@@ -561,6 +561,34 @@ export const TEMY = {
       popisy: [`Od 1. februára stúpol doplatok pri ${n.up} a klesol pri ${n.down} baleniach liekov.`, `Do zoznamu pribudlo ${n.nove} balení a vypadlo ${n.gone}.`],
     };
   },
+  // Náhrada za limit-tzp (ochranný limit už bol 26. 12. a 4. 1.). Obce overené podľa adresy a polohy lekárne, zhodu mien (napr. Lúčka) stroj nerozozná.
+  'najmensia-obec-s-lekarnou': (D) => {
+    const L = D.maleLekarne, b = body('n3-lek2'), z = `Zdroj: registre krajov, ŠÚ SR`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('n3-lek1'), nadpis: 'Najmenšia obec,<br>ktorá má lekáreň', velkost: 88, html: `<div class="tmd" style="height:430px"></div>${velke(L[0].v, `ľudí má ${L[0].n} v\u00a0okrese Rožňava`, { v: 180, y: 1060, f: '#7dffc0', tien: 90 })}`, zdroj: z },
+        { typ: 'g', obr: obr('n3-lek2'), nadpis: 'Lekáreň majú,<br>hoci nemajú ani 500 ľudí', velkost: 72, p: L.map((o, i) => [STRED(`<b style="font-size:40px;color:#7dffc0">${o.v}</b><br>${o.n}`), b[`d${i}`][0], b[`d${i}`][1] + 22, 32, '#fff']), zdroj: z },
+      ],
+      kontrola: L.map((o) => o.v).join() === '413,422,464,496' && L.every((o) => o.je),
+      text: `Ktorá najmenšia obec na Slovensku má vlastnú lekáreň?\n\nVyšná Slaná v okrese Rožňava. Žije v nej ${L[0].v} ľudí.\n\nVerejnú lekáreň majú aj ďalšie obce, v ktorých nežije ani 500 ľudí:\n• Rakovo pri Martine: ${L[1].v}\n• Vojka nad Dunajom: ${L[2].v}\n• Šišov pri Bánovciach nad Bebravou: ${L[3].v}\n\nPobočky lekární do poradia nerátame.\n\nMáš lekáreň vo svojej obci, alebo za ňou cestuješ?\n\nZdroj: registre samosprávnych krajov k ${D.lekarneDen}, Štatistický úrad SR, obyvatelia k 31. 12. 2025, vlastný výpočet`,
+      tagy: `${TAGY} #lekaren #obec`,
+      popisy: [`Malá dedina pod lesom so svietiacou lekárňou. Vyšná Slaná má ${L[0].v} ľudí.`, 'Štyri malé obce s lekárňou: Vyšná Slaná, Rakovo, Vojka nad Dunajom a Šišov.'],
+    };
+  },
+  // Náhrada za urologicka-prehliadka (rovnaká téma ako video zo 4. 1.)
+  'pomocky-pri-unikani-mocu': (D) => {
+    const I = D.inkont, n = I.reduce((s, x) => s + x.p, 0), b = body('n3-ink2'), z = `Zdroj: MZ SR, zoznam pomôcok od ${datum(D.pomocky.od)}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('n3-ink1'), nadpis: 'Únik moču?<br>Vložky a plienky hradí poisťovňa', velkost: 62, html: velke(n, 'druhov je v\u00a0úradnom zozname bez doplatku', { v: 180, y: 1060, f: '#7dffc0', tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr('n3-ink2'), nadpis: 'Z čoho sa vyberá', velkost: 88, p: I.map((x, i) => [STRED(`<b style="font-size:70px;color:${['#8fc8ff', '#ffb0d0', '#7dffc0'][i]}">${x.p}</b><br>${['vložky', 'vkladacie<br>plienky', 'plienkové<br>nohavičky'][i]}`), b[`d${i}`][0], b[`d${i}`][1] + 75, 34, '#fff']), html: veta('Nárok je od druhého stupňa inkontinencie a od troch rokov veku.', 1130), zdroj: z },
+      ],
+      kontrola: I.map((x) => x.p).join() === '74,54,324' && I.every((x) => x.bez === x.p),
+      text: `Únik moču trápi veľa ľudí, no málokto o ňom hovorí. Na pomôcky pritom prispieva zdravotná poisťovňa.\n\nV úradnom zozname je ${n} druhov a všetky sú bez doplatku:\n• ${I[0].p} vložiek\n• ${I[1].p} vkladacích plienok\n• ${I[2].p} plienkových nohavičiek\n\nNárok je od druhého stupňa inkontinencie a od troch rokov veku. Pomôcky predpisuje na poukaz lekár, napríklad urológ, gynekológ, neurológ alebo geriater.\n\nÚnik moču sa často dá aj liečiť, preto sa oplatí povedať o ňom lekárovi.\n\nPošli to niekomu, kto sa o blízkeho stará doma.\n\nZdroj: Ministerstvo zdravotníctva SR, zoznam zdravotníckych pomôcok platný od ${datum(D.pomocky.od)}`,
+      tagy: `${TAGY} #inkontinencia #starostlivost`,
+      popisy: [`Lekárnik podáva balenie pomôcok staršiemu človeku. V zozname je ${n} druhov bez doplatku.`, `Vložiek je ${I[0].p}, vkladacích plienok ${I[1].p} a plienkových nohavičiek ${I[2].p}.`],
+    };
+  },
   'cukrovka-pomocky': (D) => {
     const n = D.februar.cukrovka, b = body('f1-cuk-2'), z = `Zdroj: MZ SR, zoznam pomôcok od ${datum(D.pomocky.od)}`;
     return {

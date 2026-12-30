@@ -174,6 +174,8 @@ export async function nacitaj(koren) {
   const mapa = JSON.parse(fs.readFileSync(path.join(koren, 'data/obce/mapa.json'), 'utf8'));
   const kraje = mapa.kraje.map((k) => ({ n: k.nazov, r: (k.geom.type === 'Polygon' ? [k.geom.coordinates] : k.geom.coordinates).map((p) => p[0]) }));
   fs.rmSync(dir, { recursive: true, force: true });
+  const osm = JSON.parse(fs.readFileSync(path.join(koren, 'data/obce/osm.json'), 'utf8')), ih = osm.kategorie.indexOf('ihriska'), sIhr = obce.map((o) => ({ n: o.n, v: osm.obce[o.kod]?.[ih] ?? 0 })).filter((o) => o.v);
+  const ihriska = { obci: sIhr.length, spolu: sIhr.reduce((s, o) => s + o.v, 0), top: sIhr.sort((x, y) => y.v - x.v).slice(0, 5), den: osm.datum.split('-').reverse().map(Number).join('. ') };
   const dop = doplnky(koren, obce);
-  return { ...dop, ...januar(koren, dop.obce), ...januar2(koren, dop.obce), ...januar3(koren, dop.obce), ...januar5(koren, dop.obce), ...februar(koren, dop.obce), samosprava: samosprava(koren, obce), ...okresyAMesta(koren, obce), ...pracaOkresov(koren), kraje, roky: rokyUkazovatelov(), rokObyv: Number(his.roky[p]) };
+  return { ihriska, ...dop, ...januar(koren, dop.obce), ...januar2(koren, dop.obce), ...januar3(koren, dop.obce), ...januar5(koren, dop.obce), ...februar(koren, dop.obce), samosprava: samosprava(koren, obce), ...okresyAMesta(koren, obce), ...pracaOkresov(koren), kraje, roky: rokyUkazovatelov(), rokObyv: Number(his.roky[p]) };
 }
