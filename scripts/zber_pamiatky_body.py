@@ -169,12 +169,18 @@ def main() -> int:
     subory = sorted({x["img"] for x in vybrane.values() if x.get("img")})
     for i in range(0, len(subory), 50):
         davka = subory[i:i + 50]
-        try:
-            r = s.post("https://commons.wikimedia.org/w/api.php", data={
-                "action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": 480,
-                "titles": "|".join("File:" + requests.utils.unquote(f) for f in davka)}, timeout=120).json()
-        except (requests.RequestException, ValueError) as e:
-            print(f"  Commons: {type(e).__name__}")
+        for pokus in range(4):
+            try:
+                o = s.get("https://commons.wikimedia.org/w/api.php", params={
+                    "action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": 480,
+                    "iiextmetadatafilter": "Artist|LicenseShortName", "titles": "|".join("File:" + requests.utils.unquote(f) for f in davka)}, timeout=120)
+                o.raise_for_status()
+                r = o.json()
+                break
+            except (requests.RequestException, ValueError) as e:
+                print(f"  Commons: {type(e).__name__} {str(e)[:80]}")
+                time.sleep(15 * (pokus + 1))
+        else:
             continue
         for st in (r.get("query", {}).get("pages") or {}).values():
             ii = (st.get("imageinfo") or [{}])[0]
@@ -182,7 +188,7 @@ def main() -> int:
             cist = lambda k: re.sub(r"<[^>]+>", "", H.unescape((em.get(k) or {}).get("value", ""))).strip()  # noqa: E731
             if ii.get("thumburl"):
                 fotky[st["title"][5:].replace(" ", "_")] = {"u": ii["thumburl"], "a": re.sub(r"\s*[,;]?\s*[\w.+-]+@[\w-]+(\.[\w-]+)+", "", cist("Artist")).strip(" ,;")[:80], "l": cist("LicenseShortName")[:40], "s": ii.get("descriptionurl", "")}
-        time.sleep(0.3)
+        time.sleep(1)
     print(f"Fotky s licenciou: {len(fotky)}")
 
     obce: dict[str, list] = {}
@@ -201,6 +207,9 @@ def main() -> int:
         obce[k] = zoz
     if len(obce) < 500:
         raise RuntimeError(f"pamiatky-body: len {len(obce)} obcí")
+    # pri výpadku Commons ostanú predošlé údaje, inak by prelety prišli o fotky (stalo sa 19. 12. 2026)
+    if len(fotky) < len(subory) * 0.7:
+        raise RuntimeError(f"pamiatky-body: len {len(fotky)} fotiek z {len(subory)}")
     zapis_ak_zmena(DATA / "obce" / "pamiatky-body.json", {
         "aktualizovane": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "zdroj": {"nazov": "Wikidata (chránené pamiatky so súradnicami), Wikipédia (úvod článku), Wikimedia Commons (fotky)", "url": "https://www.wikidata.org"},

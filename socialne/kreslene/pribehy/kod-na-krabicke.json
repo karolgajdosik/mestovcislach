@@ -1,0 +1,34 @@
+{
+  "web": "doplatky",
+  "nazov": "Tajný kód na krabičke lieku",
+  "tema": "Lieky",
+  "nahlad": 2,
+  "vety": [
+    [
+      "Na krabičke lieku na predpis je malý štvorcový kód. Čo v ňom je?",
+      "Na krabičke lieku na predpis je malý štvorcový kód. Čo v ňom je?"
+    ],
+    [
+      "Kód výrobku, šarža, dátum spotreby a číslo, ktoré má len táto jedna krabička.",
+      "Kód výrobku, šarža, dátum spotreby a číslo, ktoré má len táto jedna krabička."
+    ],
+    [
+      "Lekárnik ho pri výdaji naskenuje a počítač overí, či je krabička pravá.",
+      "Lekárnik ho pri výdaji naskenuje a počítač overí, či je krabička pravá."
+    ],
+    [
+      "Potom ju označí ako vydanú.",
+      "Potom ju označí ako vydanú."
+    ],
+    [
+      "Keby niekto číslo skopíroval na falošnú krabičku, systém spustí poplach.",
+      "Keby niekto číslo skopíroval na falošnú krabičku, systém spustí poplach."
+    ],
+    [
+      "Koľko za liek doplatíš, zistíš na webe Doplatky liekov.",
+      "Koľko za liek doplatíš, zistíš na webe Doplatky liekov."
+    ]
+  ],
+  "text": "Načo je malý štvorcový kód na krabičke lieku?\n\nJe v ňom kód výrobku, číslo šarže, dátum spotreby a jedinečné číslo práve tejto krabičky. Lekárnik ho pri výdaji naskenuje, systém overí pravosť a krabičku označí ako vydanú.\n\nNa krabičke je aj prvok, na ktorom vidno, či ju už niekto otvoril. Všimni si ho, keď si liek preberáš.\n\nNa Slovensku to platí od 9. februára 2019, a to takmer pre všetky lieky na predpis.\n\nVšimol si si ho už?\n\nZdroj: zákon č. 362/2011 Z. z., § 61, a ŠÚKL, stav k 30. 12. 2026",
+  "tagy": "#doplatkyliekov #lieky #lekaren #bezpecnost #slovensko"
+}

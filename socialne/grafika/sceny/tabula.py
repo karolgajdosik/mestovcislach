@@ -1,4 +1,4 @@
-"""Séria „Pýtate sa, čísla odpovedajú“, školská tabuľa s kriedovými domami: PCT=40 python3 tabula.py ot|odp|vyzva|vlaky1|vlaky2|pet1|pet2|chodci1|chodci2 (potrebuje bpy)"""
+"""Séria „Pýtate sa, čísla odpovedajú“, školská tabuľa s kriedovými domami: PCT=40 python3 tabula.py ot|odp|vyzva|vlaky1|vlaky2|pet1|pet2|chodci1|chodci2|zapo1|zapo2|naj1|naj2 (potrebuje bpy)"""
 import os,random,sys
 from kit import *
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
@@ -19,7 +19,7 @@ def c80(d):
     for x in range(110,2290,75):ciara(d,(x,y80),(x+42,y80),8)
     d.text((120,y80-20),'80 000?',font=F(135),fill=245,anchor='ls')
 if V=='odp':krieda(c80,'#ff9a8a')
-if V in('ot','odp','vlaky1','pet1','pet2'):krieda(lambda d:ciara(d,(90,Z0),(2310,Z0),11),'#e9f0ea')
+if V in('ot','odp','vlaky1','pet1','pet2','zapo1','zapo2','naj1'):krieda(lambda d:ciara(d,(90,Z0),(2310,Z0),11),'#e9f0ea')
 def panelak(d,x,w,y,plne=.5):
     for a,b in(((x,Z0),(x,y)),((x,y),(x+w,y)),((x+w,y),(x+w,Z0))):ciara(d,a,b,11)
     ry=y+45
@@ -87,6 +87,28 @@ if V=='chodci2': # 100 chodcov, 92 v obci
 if V=='vyzva':
     krieda(lambda d:d.text((1200,640),'?',font=F(1150),fill=255,anchor='mm'),'#ffd84a')
     for t,x,y,v,c in(('Koľko nás je?',480,300,175,'#e9f0ea'),('Kam ide vlak?',1900,330,175,'#8fdcff'),('Kde je škôlka?',500,1230,175,'#8fdcff'),('Kto triedi najviac?',1810,1230,165,'#ff9a8a'),('Koľko stojí byt?',440,760,160,'#ff9a8a'),('Kde prší?',1960,790,185,'#e9f0ea')):krieda(lambda d:d.text((x,y),t,font=F(v),fill=250,anchor='mm'),c)
+ZAPO=[('1993',85686,90963),('2015',81114,89959),('2025',79873,81223),('sept. 2026',79680,80816)]
+if V=='zapo1': # dve mestá bežia dopredu, Žilina a Prešov
+    krieda(lambda d:[panelak(d,x,w,y,.6) for x,w,y in((130,270,800),(430,210,930),(670,250,860))],'#8fdcff')
+    krieda(lambda d:[panelak(d,x,w,y,.6) for x,w,y in((1490,250,820),(1770,210,900),(2010,270,740))],'#ff9a8a')
+    krieda(lambda d:(ciara(d,(1010,1080),(1390,1080),14),ciara(d,(1390,1080),(1310,1015),14),ciara(d,(1390,1080),(1310,1145),14)),'#ffd84a')
+    krieda(lambda d:(d.text((1200,250),'Dobieha Žilina',font=F(300),fill=255,anchor='mm'),d.text((1200,520),'Prešov?',font=F(300),fill=255,anchor='mm')),'#ffd84a')
+if V=='zapo2': # výška domov od nuly, dvojice Žilina a Prešov
+    for i,(rok,a_,b_) in enumerate(ZAPO):
+        x=130+i*555
+        for j,(v,c) in enumerate(((a_,'#8fdcff'),(b_,'#ff9a8a'))):
+            y=Z0-v*820/90963;krieda(lambda d:(panelak(d,x+j*235,205,y,.45),d.text((x+j*235+102,y-52),f'{v/1000:.1f}'.replace('.',','),font=F(104),fill=255,anchor='mm')),c)
+        krieda(lambda d:d.text((x+220,Z0+88),rok,font=F(120),fill=250,anchor='mm'),'#e9f0ea')
+    krieda(lambda d:d.text((760,170),'Žilina',font=F(210),fill=255,anchor='mm'),'#8fdcff');krieda(lambda d:d.text((1640,170),'Prešov',font=F(210),fill=255,anchor='mm'),'#ff9a8a')
+def kluc(d,x,y,k=1,w=14):d.ellipse((x-120*k,y-120*k,x+120*k,y+120*k),outline=250,width=w);d.ellipse((x-45*k,y-45*k,x+45*k,y+45*k),outline=235,width=w-3);ciara(d,(x+120*k,y),(x+560*k,y),w+3);[ciara(d,(x+q*k,y),(x+q*k,y+h*k),w) for q,h in((440,110),(500,80),(555,120))]
+def domcek(d,x,y,a,w=9):
+    for p,q_ in(((x,y),(x,y-a*.6)),((x,y-a*.6),(x+a/2,y-a)),((x+a/2,y-a),(x+a,y-a*.6)),((x+a,y-a*.6),(x+a,y)),((x+a,y),(x,y))):ciara(d,p,q_,w)
+    d.rectangle((x+a*.4,y-a*.34,x+a*.6,y),outline=225,width=max(4,w-3))
+if V=='naj1':
+    krieda(lambda d:(domcek(d,170,Z0,560,14),domcek(d,1690,Z0,560,14)),'#8fdcff');krieda(lambda d:kluc(d,960,1090,.95),'#e9f0ea');krieda(lambda d:(d.text((1200,250),'Koľko ľudí býva',font=F(290),fill=255,anchor='mm'),d.text((1200,520),'v nájme?',font=F(290),fill=255,anchor='mm')),'#ffd84a')
+if V=='naj2': # zo sto ľudí šiesti v nájme (Eurostat 2025)
+    krieda(lambda d:[domcek(d,130+(i%20)*108,640+(i//20)*150,82,6) for i in range(6,100)],'#e9f0ea');krieda(lambda d:[domcek(d,130+(i%20)*108,640+(i//20)*150,82,11) for i in range(6)],'#ffd84a')
+    krieda(lambda d:d.text((1200,290),'Asi 6 ľudí zo 100',font=F(330),fill=255,anchor='mm'),'#ffd84a')
 for i,(rok,v,c) in enumerate(D if V=='odp' else []):
     x=170+i*545;w=430;y=Z0-v*q
     def dom(d):

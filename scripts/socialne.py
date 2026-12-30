@@ -259,6 +259,19 @@ def pribeh_na_instagram(u: dict, p: dict, obrazky: list[str]) -> list[str]:
     return [volaj("POST", f"{u['ig']}/media_publish", u["token"], creation_id=c)["id"] for c in casti]
 
 
+def titulka_na_facebook(u: dict, p: dict, video_id: str, obal: Path) -> None:
+    """Vlastný titulný obrázok. Video je už vonku, preto je neúspech len varovanie a ostane záber z videa."""
+    try:
+        r = requests.post(f"{API}/{video_id}/thumbnails", headers={"Authorization": f"Bearer {u['token']}"}, data={"is_preferred": "true"}, files={"source": ("obal.jpg", obal.read_bytes(), "image/jpeg")}, timeout=90)
+        telo = r.json()
+        if r.ok and telo.get("success"):
+            print(f"{p['id']}: fb titulný obrázok nastavený")
+        else:
+            print(f"::warning::{p['id']}: fb titulný obrázok: {telo.get('error', {}).get('message', r.status_code)}")
+    except (requests.RequestException, ValueError, AttributeError, OSError) as e:
+        print(f"::warning::{p['id']}: fb titulný obrázok: {type(e).__name__}")
+
+
 def reel_na_facebook(u: dict, p: dict, video: Path) -> str:
     text_facebook(u, p)
     if (na_vysku := video.with_name("video-fb.mp4")).exists():  # Facebook berie len 9 : 16, Instagram aj 4 : 5
@@ -269,6 +282,8 @@ def reel_na_facebook(u: dict, p: dict, video: Path) -> str:
     for _ in range(40):  # Meta prijme video hneď, ale spracuje ho až potom
         stav = volaj("GET", v["video_id"], u["token"], fields="status").get("status", {})
         if stav.get("publishing_phase", {}).get("status") == "complete":
+            if p.get("titulka"):
+                titulka_na_facebook(u, p, str(v["video_id"]), video.with_name("obal.jpg"))
             return str(v["video_id"])
         if "error" in (stav.get("video_status"), *(stav.get(f, {}).get("status") for f in ("uploading_phase", "processing_phase", "publishing_phase"))):
             raise Chyba("Facebook nespracoval video")
@@ -279,8 +294,10 @@ def reel_na_facebook(u: dict, p: dict, video: Path) -> str:
 def reel_na_instagram(u: dict, p: dict, video: Path) -> str:
     pozvani = {"collaborators": json.dumps(p["spoluautori"])} if p.get("spoluautori") else {}
     for pokus in range(1, POKUSY_VIDEA + 1):  # Meta občas nahratie odmietne; bez media_publish nič nevyjde, nový pokus je bezpečný
+        # Vlastný titulný obrázok len na prvý pokus: keby ho Meta nevzala, video vyjde so záberom.
+        obal = {"cover_url": u["titulka"]} if pokus == 1 and p.get("titulka") and u.get("titulka") else {"thumb_offset": str(p["nahlad_ms"])}
         try:
-            k = volaj("POST", f"{u['ig']}/media", u["token"], media_type="REELS", upload_type="resumable", caption=text_instagram(u, p), share_to_feed="true", thumb_offset=str(p["nahlad_ms"]), **pozvani)
+            k = volaj("POST", f"{u['ig']}/media", u["token"], media_type="REELS", upload_type="resumable", caption=text_instagram(u, p), share_to_feed="true", **obal, **pozvani)
             nahraj(k["uri"], u["token"], video)
             pockaj(u, k["id"], 40)
             break
@@ -561,14 +578,15 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
     if w.seria:
         p["vyslo"] = dnes.isoformat()  # uloží sa spolu so stavom ešte pred zverejnením
     u["odkaz_volny"] = odkazov_v_mesiaci(w.id, dnes) < MAX_ODKAZOV
+    # Presný commit: obrázky sú presne tie, ktoré boli schválené.
+    cesta = (w.priecinok / p["id"]).relative_to(KOREN).as_posix()
+    zaklad = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{git('rev-parse', 'HEAD')}/{cesta}"
     if w.reel:
+        u["titulka"] = f"{zaklad}/obal.jpg"
         chyby = zverejni(u, p, w.priecinok / p["id"] / "video.mp4", lambda q, popis: uloz(w, q, popis), SIETE_REELS)
         for c in chyby:
             print(f"::error::{w.nazov}, videá: {c}")
         return not chyby and not porusene
-    # Presný commit: obrázky sú presne tie, ktoré boli schválené.
-    cesta = (w.priecinok / p["id"]).relative_to(KOREN).as_posix()
-    zaklad = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{git('rev-parse', 'HEAD')}/{cesta}"
     pocet = p["obrazkov"] if w.pribeh else len(p["popisy"])
     chyby = zverejni(u, p, [f"{zaklad}/{i + 1}.jpg" for i in range(pocet)], lambda q, popis: uloz(w, q, popis), SIETE_PRIBEHY if w.pribeh else SIETE)
     for c in chyby:

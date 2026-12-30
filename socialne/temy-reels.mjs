@@ -5,6 +5,10 @@ const cis = (v, d = 0) => v.toLocaleString('sk-SK', { minimumFractionDigits: d, 
 // Popis posunutý od bodu, s vodiacou čiarou (pole body v šablóne scena)
 const popisBodu = ([x, y], [dx, dy], farba) => [x + dx, y + dy, farba, [x, y]];
 
+// Farebná legenda namiesto vety a veľké číslo s popisom pod ním (pole body)
+const farby = (z) => z.map(([t, f]) => `<span style="position:static;color:${f};margin-right:30px">● ${t}</span>`).join('');
+const velke = (v, t) => `<b style="font:700 68px/1 JB;letter-spacing:-.06em">${v}</b>${t && `<br>${t}`}`;
+
 export const REELS = {
   'mesto/obce-od-1993': (D) => {
     const n = D.roky.length - 1, x = D.historia.filter((o) => o.r[0] && o.r[n]), hore = x.filter((o) => o.r[n] > o.r[0]).length, dole = x.filter((o) => o.r[n] < o.r[0]).length;
@@ -813,4 +817,879 @@ export const REELS = {
       tagy: '#slovensko #mestovcislach #kviz #hasici #obec',
     };
   },
+  // Doplatky na 16. až 31. januára 2027 (scény januar-6-doplatky.py)
+  'doplatky/laktoza-v-liekoch': (D) => ({
+    kontrola: D.letakov === 1571 && Math.round((9 * D.laktoza) / D.letakov) === 3,
+    obraz: { typ: 'kviz3d', scena: ['j6-lak-0', 'j6-lak'], posun: -180, nadpis: 'Ako často je v lieku mliečny cukor?', velkostNadpisu: 84, moznosti: ['V jednom zo sto', 'V každom desiatom', 'V každom treťom'], spravna: 2, vysvetlenie: `Laktózu spomína ${D.laktoza} z ${cis(D.letakov)} letákov na našom webe.`, zdroj: 'Zdroj: príbalové letáky, ŠÚKL' },
+    text: `V koľkých liekoch je laktóza, teda mliečny cukor?\n\nUpozorňuje na ňu približne každý tretí leták, ktorý máme na webe: ${D.laktoza} z ${cis(D.letakov)}. V tabletke nelieči, je to pomocná látka.\n\nVäčšine ľudí neprekáža. Ak ti však lekár povedal, že niektoré cukry neznášaš, povedz mu to skôr, než liek začneš užívať. Či je laktóza v tvojom lieku, nájdeš v druhej a šiestej časti letáka.\n\nVedel si o tom?\n\nZdroj: príbalové letáky liekov, ŠÚKL, vlastný výpočet`,
+    tagy: '#slovensko #doplatkyliekov #lieky #kviz #laktoza',
+  }),
+  'doplatky/detsky-psychiater': (D) => {
+    const O = D.odbory.psychiater;
+    return {
+      kontrola: O.pocet === 60 && O.miest === 35,
+      obraz: { typ: 'scena', scena: ['j6-psy-0', 'j6-psy'], nadpis: 'Koľko ambulancií má detský psychiater?', velkostNadpisu: 82, vy: 1385, veta: `Má ich ${O.pocet}. Každý balónik je jedna.`, zaver: 'Odporúčanie od pediatra netreba.', zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `Detského psychiatra má na Slovensku ${O.pocet} ambulancií v ${O.miest} mestách a obciach.\n\nPodľa krajov:\n${O.kraje.map(([n, p]) => `• ${n}: ${p}`).join('\n')}\n\nOdporúčanie od pediatra k nemu zo zákona netreba. Keď je dieťaťu ťažko a potrebuje sa porozprávať hneď, Linka detskej istoty 116 111 je bezplatná a funguje nepretržite.\n\nPošli to rodičom, ktorým sa to môže hodiť.\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, zákon č. 576/2004 Z. z., § 8, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #deti #psychiater',
+    };
+  },
+  'doplatky/kto-lieci-klby': (D) => ({
+    kontrola: D.odbory.reuma.pocet === 145,
+    obraz: { typ: 'kviz3d', scena: ['j6-kby-0', 'j6-kby'], posun: -160, nadpis: 'Ktorý lekár lieči zápal\u00a0kĺbov?', velkostNadpisu: 88, moznosti: ['Hematológ', 'Reumatológ', 'Nefrológ'], spravna: 1, vysvetlenie: `Na Slovensku má ${D.odbory.reuma.pocet} ambulancií.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+    text: `Ktorý lekár lieči zápalové choroby kĺbov?\n\nReumatológ. Na Slovensku má ${D.odbory.reuma.pocet} ambulancií, najviac v Bratislavskom (${D.odbory.reuma.kraje[0][1]}) a Košickom kraji (${D.odbory.reuma.kraje[1][1]}). Hematológ sa venuje krvi a nefrológ obličkám.\n\nPri bolesti kĺbov začni u svojho všeobecného lekára, ten rozhodne, čo ďalej. S úrazom choď na chirurgiu alebo úrazovú ambulanciu.\n\nAmbulancie v okolí nájdeš u nás na webe.\n\nTipol si správne?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+    tagy: '#slovensko #doplatkyliekov #zdravie #kviz #klby',
+  }),
+  'doplatky/na-co-je-najviac-baleni': (D) => ({
+    kontrola: D.zoznam.spolu === 4532 && D.zoznam.srdce > 860 && D.zoznam.srdce > D.zoznam.nervy,
+    obraz: { typ: 'kviz3d', scena: ['j6-srd-0', 'j6-srd'], posun: -200, nadpis: 'Na čo je v zozname liekov najviac balení?', velkostNadpisu: 80, moznosti: ['Na infekcie', 'Na dýchanie', 'Na srdce a cievy'], spravna: 2, vysvetlenie: `Je ich vyše 860 zo ${cis(D.zoznam.spolu)} balení.`, zdroj: `Zdroj: MZ SR, zoznam od ${D.zoznam.den}` },
+    text: `Na čo je v zozname liekov, ktoré prepláca poisťovňa, najviac balení?\n\nNa srdce a cievy. Je ich vyše 860 zo ${cis(D.zoznam.spolu)}. Tesne za nimi sú lieky na nervovú sústavu. Na dýchanie ich je asi 230 a na infekcie asi 260.\n\nRátame každú veľkosť balenia zvlášť.\n\nTipol si správne?\n\nZdroj: MZ SR, zoznam kategorizovaných liekov platný od ${D.zoznam.den}, vlastný výpočet`,
+    tagy: '#slovensko #doplatkyliekov #lieky #kviz #srdce',
+  }),
+  'doplatky/pobocky-poistovni': (D) => {
+    const P = D.pobocky;
+    return {
+      kontrola: P.pocet === 189 && P.miest === 77 && P.firmy.join() === '75,73,41',
+      obraz: { typ: 'scena', scena: ['j6-pob-0', 'j6-pob'], nadpis: 'Kde nájdeš pobočku zdravotnej poisťovne?', velkostNadpisu: 80, vy: 1385, veta: `V ${P.miest} mestách a obciach, tam svieti domček.`, zaver: `Pobočiek je spolu ${P.pocet}.`, zdroj: 'Zdroj: weby zdravotných poisťovní, 12/2026' },
+      text: `Zdravotné poisťovne majú na Slovensku ${P.pocet} pobočiek a kontaktných miest v ${P.miest} mestách a obciach:\n\n• VšZP: ${P.firmy[0]}\n• Dôvera: ${P.firmy[1]}\n• Union: ${P.firmy[2]}\n\nVeľa vecí vybavíš aj cez internet alebo telefón. Pred cestou si over otváracie hodiny, v menších mestách nebýva otvorené každý deň.\n\nBol si tento rok na pobočke osobne?\n\nZdroj: zoznamy pobočiek na weboch VšZP, Dôvery a Unionu, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #poistovna #mapa',
+    };
+  },
+  'doplatky/kto-lieci-stitnu-zlazu': (D) => ({
+    kontrola: D.odbory.endo.pocet === 207,
+    obraz: { typ: 'kviz3d', scena: ['j6-sti-0', 'j6-sti'], posun: -160, nadpis: 'Ktorý lekár sa stará o štítnu žľazu?', velkostNadpisu: 84, moznosti: ['Endokrinológ', 'Urológ', 'Alergológ'], spravna: 0, vysvetlenie: `Má u nás ${D.odbory.endo.pocet} ambulancií v ${D.odbory.endo.miest} mestách a obciach.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+    text: `Ktorý lekár sa stará o štítnu žľazu?\n\nEndokrinológ. Venuje sa žľazám, ktoré tvoria hormóny, a štítna je jedna z nich. Leží vpredu na krku a tvarom pripomína motýľa.\n\nNa Slovensku je ${D.odbory.endo.pocet} endokrinologických ambulancií v ${D.odbory.endo.miest} mestách a obciach. Pošle ťa k nemu všeobecný lekár.\n\nTipol si správne?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+    tagy: '#slovensko #doplatkyliekov #zdravie #kviz #stitnazlaza',
+  }),
+  'doplatky/odkial-su-firmy': (D) => ({
+    kontrola: D.zoznam.krajin === 25,
+    obraz: { typ: 'scena', scena: ['j6-kra-0', 'j6-kra'], nadpis: 'Odkiaľ sú firmy, ktoré k nám dodávajú lieky?', velkostNadpisu: 80, vy: 1385, veta: `Z ${D.zoznam.krajin} krajín a všetky sú v Európe.`, zaver: 'Najviac balení majú firmy z Nemecka a Česka.', zdroj: 'Zdroj: MZ SR, zoznam liekov 12/2026' },
+    text: `Každý liek v zozname má firmu, ktorá zaň zodpovedá. Volá sa držiteľ registrácie.\n\nTieto firmy sídlia v ${D.zoznam.krajin} krajinách a všetky sú v Európe. Najviac balení majú firmy z Nemecka, Česka a Slovinska.\n\nNeznamená to, že sa liek vyrobil v tej istej krajine. Miesto výroby býva uvedené na konci príbalového letáka.\n\nPozri sa doma na krabičku. Z ktorej krajiny je firma tvojho lieku?\n\nZdroj: MZ SR, zoznam kategorizovaných liekov, december 2026, vlastný výpočet`,
+    tagy: '#slovensko #doplatkyliekov #lieky #europa #mapa',
+  }),
+  'doplatky/kozni-lekari': (D) => {
+    const O = D.odbory.koza, b = body('j6-koz');
+    return {
+      kontrola: O.pocet === 472 && O.kraje[0][1] === 154,
+      obraz: { typ: 'scena', scena: ['j6-koz-0', 'j6-koz'], nadpis: 'Kde je najviac kožných ambulancií?', velkostNadpisu: 84, body: O.kraje.map(([n, p], i) => [`<b>${p}</b>`, b[n][0] + (n === 'Prešovský' ? 70 : 0), b[n][1] - (n === 'Prešovský' ? 45 : -10), i ? '#fff' : '#ffc04d']), vy: 1385, veta: 'Čím vyšší kraj, tým viac ambulancií.', zaver: 'Odporúčanie ku kožnému lekárovi netreba.', zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `Na Slovensku je ${O.pocet} kožných ambulancií. Takmer tretina je v Bratislavskom kraji:\n\n${O.kraje.map(([n, p]) => `• ${n}: ${p}`).join('\n')}\n\nKu kožnému lekárovi sa objednáš aj bez odporúčania od všeobecného lekára.\n\nAmbulancie v okolí nájdeš u nás na webe.\n\nAko dlho čakáš na termín ty?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, zákon č. 576/2004 Z. z., § 8, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #kozny #ambulancia',
+    };
+  },
+  'doplatky/kto-plati-pn': () => ({
+    obraz: { typ: 'scena', scena: ['j6-pn-0', 'j6-pn'], posun: 30, nadpis: 'Kto ti platí prvých štrnásť dní PN?', velkostNadpisu: 86, vy: 1385, veta: 'Tvoj zamestnávateľ, sú to oranžové dni.', zaver: 'Od pätnásteho dňa platí Sociálna poisťovňa.', zdroj: 'Zdroj: zákony č. 462/2003 a 461/2003' },
+    text: 'Zamestnanec ochorie a lekár mu vystaví PN. Kto mu platí?\n\n• 1. až 3. deň: zamestnávateľ, 25 % denného vymeriavacieho základu,\n• 4. až 14. deň: zamestnávateľ, 55 %,\n• od 15. dňa: Sociálna poisťovňa, nemocenské 55 %.\n\nVymeriavací základ sa ráta z hrubej mzdy. V kolektívnej zmluve môže byť dohodnutá aj vyššia náhrada.\n\nŽivnostník, ktorý platí nemocenské poistenie, dostáva peniaze od Sociálnej poisťovne od prvého dňa.\n\nVedel si, kedy sa to mení?\n\nZdroj: zákon č. 462/2003 Z. z., § 7 a 8, zákon č. 461/2003 Z. z., § 34',
+    tagy: '#slovensko #doplatkyliekov #zdravie #pn',
+  }),
+  'doplatky/kto-lieci-bolest': (D) => ({
+    kontrola: D.odbory.bolest.pocet === 86 && D.odbory.bolest.miest === 50,
+    obraz: { typ: 'kviz3d', scena: ['j6-bol-0', 'j6-bol'], posun: -165, nadpis: 'Ku komu sa chodí s dlhodobou bolesťou?', velkostNadpisu: 82, moznosti: ['Alergológ', 'Andrológ', 'Algeziológ'], spravna: 2, vysvetlenie: `Ambulancií má ${D.odbory.bolest.pocet} v ${D.odbory.bolest.miest} mestách a obciach.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+    text: `Bolesť trvá celé mesiace a bežná liečba nestačí. Kto sa jej venuje?\n\nAlgeziológ, lekár pre liečbu bolesti. Na Slovensku má ${D.odbory.bolest.pocet} ambulancií v ${D.odbory.bolest.miest} mestách a obciach.\n\nPodobné slová znamenajú niečo iné: alergológ rieši alergie a andrológ zdravie mužov.\n\nO tom, či je algeziológ vhodný pre teba, sa poraď so svojím lekárom. Náhla silná bolesť na ambulanciu bolesti nepočká, vtedy volaj 155.\n\nPoznal si toto slovo?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+    tagy: '#slovensko #doplatkyliekov #zdravie #kviz #bolest',
+  }),
+  'doplatky/magneticka-rezonancia': (D) => {
+    const O = D.odbory.rezonancia;
+    return {
+      kontrola: O.pocet === 53 && O.miest === 24 && O.mesta[0][0] === 'Bratislava' && O.mesta[0][1] === 16 && O.mesta[1][1] === 7,
+      obraz: { typ: 'scena', scena: ['j6-mri-0', 'j6-mri'], nadpis: 'Kam sa chodí na magnetickú rezonanciu?', velkostNadpisu: 84, vy: 1385, veta: `Do ${O.miest} miest. Väčší prístroj, viac pracovísk.`, zaver: `Pracovísk je spolu ${O.pocet}, najviac v Bratislave.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `Magnetickú rezonanciu robia na Slovensku v ${O.miest} mestách. Pracovísk je spolu ${O.pocet}, najviac ich je tu:\n\n${O.mesta.slice(0, 4).map(([n, p]) => `• ${n}: ${p}`).join('\n')}\n\nNa vyšetrenie ťa pošle lekár. Ak máš v tele kardiostimulátor, kovový implantát alebo si tehotná, povedz to už pri objednávaní.\n\nBol si už na rezonancii?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #rezonancia #vysetrenie',
+    };
+  },
+  'doplatky/rastlina-v-nazve-lekarne': (D) => {
+    const B = D.byliny;
+    return {
+      kontrola: B.arnika === 20 && B.lipa === 18 && B.kamilka === 14,
+      obraz: { typ: 'kviz3d', scena: ['j6-ras-0', 'j6-ras'], posun: -150, nadpis: 'Ktorú rastlinu majú lekárne v názve najčastejšie?', velkostNadpisu: 78, moznosti: ['Arnika', 'Harmanček', 'Lipa'], spravna: 0, vysvetlenie: `Arniku nesie ${B.arnika} lekární, lipu ${B.lipa} a harmanček ${B.kamilka}.`, zdroj: `Zdroj: e-VÚC, ${D.lekarneDen}` },
+      text: `Lekárne sa rady volajú po liečivých rastlinách. Ktorá z týchto troch vedie?\n\n1. arnika: ${B.arnika}\n2. lipa: ${B.lipa}\n3. harmanček a kamilka: ${B.kamilka}\n\nRátali sme názvy ${cis(B.lekarni)} lekární a ich pobočiek, aj po latinsky a v rôznych tvaroch.\n\nAko sa volá lekáreň u vás?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.lekarneDen}, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #lekaren #kviz #bylinky',
+    };
+  },
+  'doplatky/kto-pomoze-s-recou': (D) => ({
+    kontrola: D.odbory.logoped.pocet === 192 && D.odbory.logoped.miest === 80,
+    obraz: { typ: 'scena', scena: ['j6-log-0', 'j6-log'], posun: 22, nadpis: 'Dieťa zle vyslovuje. Kto\u00a0mu\u00a0pomôže?', velkostNadpisu: 86, vy: 1385, veta: 'Klinický logopéd. Opýtaj sa pediatra.', zaver: `Ambulancií má ${D.odbory.logoped.pocet} v ${D.odbory.logoped.miest} mestách a obciach.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+    text: `Dieťa zle vyslovuje alebo mu nie je rozumieť. Kto mu pomôže?\n\nKlinický logopéd. Na Slovensku má ${D.odbory.logoped.pocet} ambulancií v ${D.odbory.logoped.miest} mestách a obciach, najviac v Bratislavskom kraji (${D.odbory.logoped.kraje[0][1]}). Pomáha aj dospelým, napríklad po mozgovej príhode.\n\nLogopédi pracujú aj v školách a v poradniach. Opýtaj sa v škôlke alebo pediatra.\n\nKtoré písmeno robilo problém tebe?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+    tagy: '#slovensko #doplatkyliekov #zdravie #logoped',
+  }),
+  'doplatky/lieky-od-odbornika': (D) => {
+    const Z = D.zoznam;
+    return {
+      kontrola: Z.odbornik > 2880 && Z.odbornik < 2900 && Z.odbornik / Z.spolu < 2 / 3 && Z.odbornik / Z.spolu > 0.62,
+      obraz: { typ: 'scena', scena: ['j6-odb-0', 'j6-odb'], nadpis: 'Prečo ti niektoré lieky predpíše len odborník?', velkostNadpisu: 80, vy: 1385, veta: 'Zoznam určuje, kto ich smie predpísať.', zaver: `Platí to pre vyše 2 880 zo ${cis(Z.spolu)} balení.`, zdroj: `Zdroj: MZ SR, zoznam od ${Z.den}` },
+      text: `Pri liekoch, ktoré prepláca poisťovňa, často rozhoduje aj to, ktorý lekár ich predpíše. Volá sa to preskripčné obmedzenie.\n\nMajú ho takmer dve tretiny balení v zozname, vyše 2 880 zo ${cis(Z.spolu)}.\n\nČo to znamená pre teba?\n• liek predpíše lekár s určenou odbornosťou,\n• všeobecný lekár ho často môže predpísať na odporúčanie odborníka.\n\nKto môže predpísať tvoj liek, nájdeš na jeho stránke u nás na webe.\n\nStalo sa ti, že ťa pre recept poslali k špecialistovi?\n\nZdroj: MZ SR, zoznam kategorizovaných liekov platný od ${Z.den}, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #lieky #recept #lekar',
+    };
+  },
+  'doplatky/oznamit-zmenu-poistovne': () => ({
+    obraz: { typ: 'scena', scena: ['j6-zmp-0', 'j6-zmp'], posun: 30, nadpis: 'Zmenil si poisťovňu. Dokedy to povieš v práci?', velkostNadpisu: 80, vy: 1385, veta: 'Do ôsmich dní od zmeny.', zaver: 'Povedz to každému svojmu zamestnávateľovi.', zdroj: 'Zdroj: zákon č. 580/2004 Z. z., § 23' },
+    text: 'Máš od januára novú zdravotnú poisťovňu? Nezabudni to povedať v práci.\n\nZamestnanec to musí oznámiť zamestnávateľovi do ôsmich dní od zmeny. Ak má zamestnávateľov viac, tak každému z nich. Zamestnávateľ potom posiela odvody správnej poisťovni.\n\nAk si na to zabudol, ozvi sa mzdovej učtárni čo najskôr.\n\nMenil si poisťovňu aj ty?\n\nZdroj: zákon č. 580/2004 Z. z. o zdravotnom poistení, § 23 ods. 6',
+    tagy: '#slovensko #doplatkyliekov #zdravie #poistovna',
+  }),
+  'doplatky/sestra-pride-domov': (D) => {
+    const O = D.odbory.ados;
+    return {
+      kontrola: O.pocet === 289 && O.miest === 149,
+      obraz: { typ: 'scena', scena: ['j6-ado-0', 'j6-ado'], nadpis: 'Môže zdravotná sestra prísť až domov?', velkostNadpisu: 84, vy: 1385, veta: 'Áno. Návštevu navrhne tvoj lekár.', zaver: `Agentúry pôsobia v ${O.miest} mestách a obciach.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `Blízky sa vrátil z nemocnice a potrebuje preväzy alebo injekcie? Sestra môže prísť za ním domov.\n\nZabezpečujú to agentúry domácej ošetrovateľskej starostlivosti, skrátene ADOS. Na Slovensku majú ${O.pocet} pracovísk v ${O.miest} mestách a obciach:\n\n${O.kraje.map(([n, p]) => `• ${n}: ${p}`).join('\n')}\n\nAko na to? Opýtaj sa všeobecného lekára, ten starostlivosť navrhne. Čo presne hradí poisťovňa, ti povie agentúra vopred.\n\nPošli to niekomu, kto sa doma o niekoho stará.\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #ados #starostlivost',
+    };
+  },
+  'doplatky/alergia-na-pel': (D) => ({
+    kontrola: D.odbory.alergia.pocet === 251 && D.odbory.alergia.miest === 78,
+    obraz: { typ: 'scena', scena: ['j6-pel-0', 'j6-pel'], posun: 10, nadpis: 'Kto zistí, z\u00a0ktorého peľu kýchaš?', velkostNadpisu: 86, vy: 1385, veta: 'Alergológ. Objednaj sa ešte pred jarou.', zaver: `Ambulancií má ${D.odbory.alergia.pocet} v ${D.odbory.alergia.miest} mestách a obciach.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+    text: `Kýchaš každú jar a nevieš, z čoho?\n\nZistí to alergológ, celým názvom lekár klinickej imunológie a alergológie. Na Slovensku má ${D.odbory.alergia.pocet} ambulancií v ${D.odbory.alergia.miest} mestách a obciach.\n\nLieska a jelša vedia kvitnúť už koncom zimy, preto sa oplatí objednať sa ešte pred sezónou.\n\nAmbulancie v okolí nájdeš u nás na webe.\n\nNa čo si alergický ty?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+    tagy: '#slovensko #doplatkyliekov #zdravie #alergia',
+  }),
+  'doplatky/co-je-kontraindikacia': () => ({
+    obraz: { typ: 'scena', scena: ['j6-kon-0', 'j6-kon'], nadpis: 'Čo znamená slovo kontraindikácia?', velkostNadpisu: 84, vy: 1385, veta: 'Dôvod, pre ktorý liek užívať nesmieš.', zaver: 'V letáku ju hľadaj v druhej časti.', zdroj: 'Zdroj: ŠÚKL, členenie príbalového letáka' },
+    text: 'Kontraindikácia je situácia, v ktorej sa liek nesmie použiť. Môže to byť alergia na niektorú zložku, choroba, tehotenstvo alebo iný liek, ktorý už užívaš.\n\nKde ju nájdeš? V druhej časti príbalového letáka, pod nadpisom „Neužívajte“.\n\nKeď sa v tom zozname spoznáš, liek neber a zavolaj lekárovi alebo lekárnikovi. Liek, ktorý už užívaš, však bez porady s lekárom sám nevysaď.\n\nKtoré slovo z letáka ti máme vysvetliť nabudúce?\n\nZdroj: ŠÚKL, členenie príbalového letáka',
+    tagy: '#slovensko #doplatkyliekov #lieky #letak #lekarnik',
+  }),
+  'doplatky/ocni-lekari': (D) => {
+    const O = D.odbory.oci;
+    return {
+      kontrola: O.pocet === 587 && O.kraje.map((x) => x[1]).join() === '146,81,70,69,65,58,51,47',
+      obraz: { typ: 'scena', scena: ['j6-oci-0', 'j6-oci'], posun: 5, nadpis: 'Koľko očných ambulancií je v tvojom kraji?', velkostNadpisu: 82, vy: 1385, veta: 'Najviac Bratislavský, najmenej Trenčiansky.', zaver: `Na celom Slovensku ich je ${O.pocet}.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `Dovidíš až do posledného riadku? Na tabuli sú počty očných ambulancií v krajoch:\n\n${O.kraje.map(([n, p]) => `• ${n}: ${p}`).join('\n')}\n\nSpolu ich je ${O.pocet}. Keď potrebuješ len predpis na okuliare, odporúčanie od všeobecného lekára netreba.\n\nKedy si bol naposledy na kontrole zraku?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, zákon č. 576/2004 Z. z., § 8, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #oci #ambulancia',
+    };
+  },
+  'doplatky/kto-hlasi-ucinky': () => ({
+    obraz: { typ: 'scena', scena: ['j6-nez-0', 'j6-nez'], posun: 5, nadpis: 'Kto hlási nežiaduce účinky liekov?', velkostNadpisu: 84, vy: 1385, veta: 'Zelených 266 poslali pacienti a rodičia.', zaver: 'Zo 784 hlásení za rok 2025 je\u00a0to\u00a0tretina.', zdroj: 'Zdroj: ŠÚKL, výročná správa 2025' },
+    text: 'V roku 2025 dostal Štátny ústav pre kontrolu liečiv 784 hlásení podozrení na nežiaduce účinky liekov. Z toho 266, teda každé tretie, poslali pacienti a rodičia.\n\nHlásiť môže každý, aj keď si príčinou nie je istý. Formulár je na webe ústavu a údaje o ňom nájdeš v štvrtej časti príbalového letáka.\n\nKeď je ti po lieku zle, najprv volaj lekárovi, v ohrození života 155.\n\nVedel si, že účinky môžeš nahlásiť aj ty?\n\nZdroj: ŠÚKL, výročná správa za rok 2025',
+    tagy: '#slovensko #doplatkyliekov #lieky #sukl #pacient',
+  }),
+  'doplatky/kolko-je-tabliet': (D) => ({
+    kontrola: D.zoznam.tablety > 2550 && D.zoznam.tablety < 2600 && D.zoznam.tablety > D.zoznam.spolu / 2,
+    obraz: { typ: 'kviz3d', scena: ['j6-tab-0', 'j6-tab'], posun: -220, nadpis: 'Akú časť zoznamu liekov tvoria tablety?', velkostNadpisu: 82, moznosti: ['Asi štvrtinu', 'Asi tretinu', 'Viac ako polovicu'], spravna: 2, vysvetlenie: `Je to vyše 2 550 zo ${cis(D.zoznam.spolu)} balení.`, zdroj: `Zdroj: MZ SR, zoznam od ${D.zoznam.den}` },
+    text: `Sirupy, masti, kvapky, kapsuly, injekcie, tablety. Akú časť zoznamu liekov, ktoré prepláca poisťovňa, tvoria tablety?\n\nViac ako polovicu, vyše 2 550 zo ${cis(D.zoznam.spolu)} balení.\n\nNie každá tableta sa môže rozpoliť. Ryha ešte nemusí znamenať, že sa dá deliť, píše sa to v príbalovom letáku.\n\nČo sa ti užíva lepšie, tableta alebo sirup?\n\nZdroj: MZ SR, zoznam kategorizovaných liekov platný od ${D.zoznam.den}, vlastný výpočet`,
+    tagy: '#slovensko #doplatkyliekov #lieky #kviz #tablety',
+  }),
+  'doplatky/lekar-pre-seniorov': (D) => {
+    const O = D.odbory.geriater;
+    return {
+      kontrola: O.pocet === 100 && O.miest === 61 && O.kraje[0].join() === 'Banskobystrický,19',
+      obraz: { typ: 'scena', scena: ['j6-ger-0', 'j6-ger'], nadpis: 'Vieš, že seniori majú vlastného špecialistu?', velkostNadpisu: 82, vy: 1385, veta: 'Geriatra. Jedna postavička, jedna ambulancia.', zaver: `Ambulancií je na Slovensku presne ${O.pocet}.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `Deti majú pediatra a seniori geriatra. Venuje sa ľuďom vo vyššom veku, ktorí mávajú naraz viac chorôb aj viac liekov.\n\nNa Slovensku je ${O.pocet} geriatrických ambulancií v ${O.miest} mestách a obciach:\n\n${O.kraje.map(([n, p]) => `• ${n}: ${p}`).join('\n')}\n\nČi by pomohol tvojim rodičom alebo starým rodičom, to preber s ich všeobecným lekárom.\n\nPoznal si toto slovo?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #seniori #geriater',
+    };
+  },
+  'doplatky/operacia-a-domov': () => ({
+    obraz: { typ: 'scena', scena: ['j6-jed-0', 'j6-jed'], nadpis: 'Operácia ráno a večer už doma. Dá sa to?', velkostNadpisu: 84, vy: 1385, veta: 'Áno. Volá sa to jednodňová starostlivosť.', zaver: 'V zariadení si najviac dvadsaťštyri hodín.', zdroj: 'Zdroj: zákon č. 576/2004 Z. z., § 8' },
+    text: 'Nie každá operácia znamená noc v nemocnici. Pri jednodňovej starostlivosti ideš domov do 24 hodín.\n\nRobia sa tak niektoré výkony v chirurgii, ortopédii, gynekológii alebo na očiach. Či je to vhodné pre teba, rozhodne lekár.\n\nNa čo myslieť vopred:\n• nechaj si presne povedať, čo pred výkonom smieš jesť a piť,\n• dohodni si niekoho, kto ťa odvezie domov,\n• pýtaj si číslo, na ktoré môžeš zavolať, keby niečo nebolo v poriadku.\n\nBol si už na takom zákroku?\n\nZdroj: zákon č. 576/2004 Z. z., § 8, zákon č. 578/2004 Z. z., § 7',
+    tagy: '#slovensko #doplatkyliekov #zdravie #operacia #nemocnica',
+  }),
+  'doplatky/kto-dava-strojcek': (D) => ({
+    kontrola: D.odbory.strojcek.pocet === 261 && D.odbory.strojcek.miest === 84,
+    obraz: { typ: 'kviz3d', scena: ['j6-str-0', 'j6-str'], posun: -175, nadpis: 'Kto ti nasadí strojček na\u00a0zuby?', velkostNadpisu: 88, moznosti: ['Dentálna hygienička', 'Ortopéd', 'Čeľustný ortopéd'], spravna: 2, vysvetlenie: `Ambulancií má ${D.odbory.strojcek.pocet} v ${D.odbory.strojcek.miest} mestách a obciach.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+    text: `Kto ti nasadí strojček na zuby?\n\nČeľustný ortopéd, teda zubný lekár, ktorý sa venuje postaveniu zubov a čeľustí. Na Slovensku má ${D.odbory.strojcek.pocet} ambulancií v ${D.odbory.strojcek.miest} mestách a obciach, najviac v Bratislavskom kraji (${D.odbory.strojcek.kraje[0][1]}).\n\nObyčajný ortopéd rieši kosti a kĺby.\n\nNa cenu a na to, čo z nej uhradí poisťovňa, sa pýtaj ešte pred začiatkom liečby.\n\nNosil si strojček aj ty?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+    tagy: '#slovensko #doplatkyliekov #zdravie #kviz #zuby',
+  }),
+  'doplatky/prevoz-sanitkou': () => ({
+    obraz: { typ: 'scena', scena: ['j6-pre-0', 'j6-pre'], nadpis: 'Koľko zaplatíš za prevoz k lekárovi sanitkou?', velkostNadpisu: 80, vy: 1385, veta: 'Desať centov za kilometer.', zaver: 'Niektorí pacienti neplatia nič.', zdroj: 'Zdroj: zákon č. 577/2004 Z. z., § 3' },
+    text: 'Keď ti lekár napíše prevoz dopravnou zdravotnou službou, doplácaš 0,10 € za každý kilometer. Cesta dlhá 30 kilometrov teda stojí 3 €.\n\nOslobodení sú napríklad:\n• pacienti v dialyzačnom a transplantačnom programe,\n• pacienti pri onkologickej a kardiochirurgickej liečbe,\n• ľudia s ťažkým zdravotným postihnutím odkázaní na individuálnu prepravu,\n• klienti zariadení sociálnych služieb,\n• pacienti, ktorých prevážajú z nemocnice do nemocnice.\n\nZáchranka na čísle 155 je niečo iné, tá ide pri ohrození života.\n\nPošli to niekomu, kto k lekárovi cestuje ďaleko.\n\nZdroj: zákon č. 577/2004 Z. z., § 3 ods. 19',
+    tagy: '#slovensko #doplatkyliekov #zdravie #sanitka #pacient',
+  }),
+  // Mesto v číslach, 17. až 31. 1. 2027, scény januar-6.py
+  'mesto/hranica-alebo-krajske': (D) => ({
+    kontrola: D.obci === 2887,
+    obraz: { typ: 'scena', scena: ['j6-hran-0', 'j6-hran'], posun: 90, nadpis: 'Máš bližšie do cudziny, či do krajského mesta?', velkostNadpisu: 78, cislo: 1869, velkost: 150, vy: 1385, veta: farby([['bližšie k hranici', '#ff9a4d'], ['ku krajskému mestu', '#7f9dff']]), zaver: 'Hranicu má bližšie takmer 65\u00a0% obcí.', zdroj: 'Zdroj: hranice © OpenStreetMap, výpočet' },
+    text: 'Máš to bližšie do cudziny, alebo do krajského mesta?\n\nZ 2 887 obcí má hranicu bližšie až 1 869, teda takmer 65 %. Na mape sú oranžové. Modré majú bližšie krajské mesto.\n\nNajďalej od hranice je Krahule pri Kremnici, asi 72 km.\n\nNapíš svoju obec a tipni si, na ktorej strane je.\n\nZdroj: hranice a poloha obcí © OpenStreetMap, vzdušná vzdialenosť od stredu obce, vlastný výpočet',
+    tagy: '#slovensko #mestovcislach #mapa #hranica #obec',
+  }),
+  'mesto/najmensie-mesto': (D) => {
+    const o = (n) => D.obce.find((x) => x.n === n).obyv;
+    return {
+      kontrola: o('Dudince') === 1377 && o('Modrý Kameň') === 1634 && o('Spišská Stará Ves') === 2131,
+      obraz: { typ: 'kviz3d', scena: ['j6-dudi-0', 'j6-dudi'], posun: -125, nadpis: 'Ktoré slovenské mesto je najmenšie?', velkostNadpisu: 84, moznosti: ['Modrý Kameň', 'Spišská Stará Ves', 'Dudince'], spravna: 2, vysvetlenie: 'Dudince majú 1\u00a0377\u00a0obyvateľov, Modrý Kameň 1\u00a0634.', zdroj: 'Zdroj: ŠÚ SR, 31. 12. 2025' },
+      text: `Ktoré slovenské mesto je najmenšie?\n\nDudince. Kúpeľné mestečko na juhu má ${cis(o('Dudince'))} obyvateľov. Nasleduje Modrý Kameň (${cis(o('Modrý Kameň'))}) a Spišská Stará Ves (${cis(o('Spišská Stará Ves'))}).\n\nMestom sa obec nestane sama od seba, musí ju zaň vyhlásiť parlament.\n\nVyšiel ti tip?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025`,
+      tagy: '#slovensko #mestovcislach #kviz #dudince #mesto',
+    };
+  },
+  'mesto/kde-sa-zosuva-svah': () => {
+    const b = body('j6-zosu');
+    return {
+      obraz: { typ: 'scena', scena: ['j6-zosu-0', 'j6-zosu'], posun: 90, nadpis: 'Kde sa na Slovensku zosúva svah?', velkostNadpisu: 84, body: [['Nová Bystrica<br><b>230</b>', ...popisBodu(b['Nová Bystrica'], [150, -110], '#ffd84d')], ['Oščadnica<br><b>123</b>', ...popisBodu(b['Oščadnica'], [-190, -60], '#ffffff')], ['Zázrivá<br><b>141</b>', ...popisBodu(b['Zázrivá'], [290, -60], '#ffffff')], ['Handlová<br><b>175</b>', ...popisBodu(b['Handlová'], [-200, 250], '#ffffff')], ['Stakčín<br><b>139</b>', ...popisBodu(b['Stakčín'], [-75, -130], '#ffffff')]], vy: 1385, veta: 'Čím červenšie, tým viac zosuvov.', zaver: 'Geológovia ich evidujú 16\u00a0142 v\u00a01\u00a0449\u00a0obciach.', zdroj: 'Zdroj: ŠGÚDŠ, Atlas máp stability svahov' },
+      text: 'Kde sa na Slovensku zosúva svah?\n\nGeológovia evidujú 16 142 zosuvov v 1 449 obciach. Najviac ich majú:\n• Nová Bystrica 230\n• Handlová 175\n• Zázrivá 141\n• Stakčín 139\n• Oščadnica 123\n\nVäčšina zosuvov je dnes pokojná. Pred stavbou domu sa však oplatí pozrieť, či niektorý nie je pod pozemkom.\n\nMáte zosuv vo svojej obci?\n\nZdroj: Štátny geologický ústav Dionýza Štúra, Atlas máp stability svahov, vlastný výpočet podľa hraníc obcí',
+      tagy: '#slovensko #mestovcislach #mapa #priroda #kysuce',
+    };
+  },
+  'mesto/zilinsky-kraj': (D) => {
+    const b = body('j6-zilk');
+    return {
+      kontrola: D.obce.filter((o) => o.kraj === 'Žilinský kraj').length === 315 && D.obce.filter((o) => o.kraj === 'Žilinský kraj').reduce((a, o) => a + o.obyv, 0) === 684190 && D.mestaKraje.find((k) => k.n === 'Žilinský kraj').p === 19,
+      obraz: { typ: 'scena', scena: ['j6-zilk-0', 'j6-zilk'], posun: 60, nadpis: 'Žilinský kraj v\u00a0troch\u00a0číslach', velkostNadpisu: 88, body: [[velke('684 190', 'obyvateľov'), b.u[0], b.u[1] - 75, '#ffd84d'], [velke('315', 'obcí, z toho 19 miest'), b.l[0] + 20, b.l[1] + 60, '#7dffb4'], [velke('−6 244', 'ľudí za 10 rokov'), b.r[0], b.r[1] + 60, '#ff8a9a']], vy: 1395, veta: '', zaver: 'Býva tu každý ôsmy človek na Slovensku.', zdroj: 'Zdroj: ŠÚ SR, 31. 12. 2025' },
+      text: 'Žilinský kraj za 15 sekúnd:\n\n• 684 190 obyvateľov, teda asi každý ôsmy človek na Slovensku\n• 315 obcí, z toho 19 miest\n• za desať rokov o 6 244 ľudí menej\n\nČasť rozdielu spravilo sčítanie v roku 2021, ktoré počty obyvateľov spresnilo.\n\nČo ešte by mal o Žilinskom kraji každý vedieť?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025 a 31. 12. 2015',
+      tagy: '#slovensko #mestovcislach #zilina #zilinskykraj #obec',
+    };
+  },
+  'mesto/obce-s-vodou': (D) => {
+    const b = body('j6-voda'), O = [['Hamuliakovo', '39,5'], ['Kalinkovo', '36,3'], ['Šamorín', '33,6'], ['Zalužice', '27,1']];
+    return {
+      kontrola: O.every(([n]) => D.obce.some((o) => o.n === n && o.obyv > 1000)),
+      obraz: { typ: 'scena', scena: ['j6-voda-0', 'j6-voda'], posun: -30, nadpis: 'Kde voda zaberá aj tretinu obce?', velkostNadpisu: 84, body: O.map(([n, v], i) => [`${n} <b style="font-size:40px">${v} %</b>`, b['d' + i][0], b['d' + i][1] - (i < 2 ? 4 : -22), i ? '#ffffff' : '#ffd84d']), vy: 1378, veta: 'Sto štvorčekov je celá obec, modré sú voda.', zaver: 'Najviac vody má Hamuliakovo pri Dunaji.', zdroj: `Zdroj: ŠÚ SR, ${D.rokUzemia}` },
+      text: 'Predstav si obec, kde voda zaberá viac než tretinu územia.\n\nMedzi obcami nad 1 000 obyvateľov majú najviac vody:\n• Hamuliakovo 39,5 %\n• Kalinkovo 36,3 %\n• Šamorín 33,6 %\n• Zalužice 27,1 %\n\nPrvé tri ležia pri Dunaji a vodnom diele Gabčíkovo, Zalužice pri Zemplínskej šírave.\n\nKde máš k vode najbližšie ty?\n\nZdroj: Štatistický úrad SR, druhy pozemkov, 2025',
+      tagy: '#slovensko #mestovcislach #voda #dunaj #zemplinskasirava',
+    };
+  },
+  'mesto/uhadni-mince': (D) => {
+    const n = D.obce.find((x) => x.n === 'Kremnica').obyv;
+    return {
+      kontrola: n === 4586,
+      obraz: { typ: 'kviz3d', scena: ['j6-krem-0', 'j6-krem'], posun: -135, nadpis: 'Uhádni mesto: mincovňu tu majú od roku\u00a01328', velkostNadpisu: 78, moznosti: ['Banská Štiavnica', 'Kremnica', 'Nová Baňa'], spravna: 1, vysvetlenie: 'Je to Kremnica. Má 4\u00a0586\u00a0obyvateľov a les na 68\u00a0% územia.', zdroj: 'Zdroj: Mincovňa Kremnica; ŠÚ SR, 31. 12. 2025' },
+      text: `Uhádni mesto: mincovňu tu majú od roku 1328.\n\nKremnica. Mince sa tu razia aj dnes. Mesto má ${cis(n)} obyvateľov a lesy pokrývajú 68 % jeho územia.\n\nVyšiel ti tip na prvý pokus?\n\nZdroj: Mincovňa Kremnica; Štatistický úrad SR, 2025`,
+      tagy: '#slovensko #mestovcislach #kviz #kremnica #mince',
+    };
+  },
+  'mesto/kolko-ludi-sa-pristahovalo': (D) => {
+    const b = body('j6-migr'), V = [3950, 3724, 3953, 3646, 4359, 2334, 998, 1393, 2412, 1455];
+    return {
+      kontrola: D.rokyPohyb.join() === '2016,2017,2018,2019,2020,2021,2022,2023,2024,2025',
+      obraz: { typ: 'scena', scena: ['j6-migr-0', 'j6-migr'], posun: 40, nadpis: 'O koľko ľudí viac sa k nám prisťahovalo, než odišlo?', velkostNadpisu: 74, body: D.rokyPohyb.flatMap((r, i) => [[`<b style="font-size:25px;letter-spacing:-.07em;word-spacing:-.3em">${cis(V[i])}</b>`, b['h' + r][0], b['h' + r][1] - 14, i === 4 ? '#ffd84d' : '#ffffff'], [`<span style="position:static;font-size:23px">${r}</span>`, b['r' + r][0], b['r' + r][1] + 50, '#b9c6dd']]), vy: 1385, veta: 'Jeden kufor je 100\u00a0ľudí.', zaver: 'Za desať rokov spolu o 28\u00a0224\u00a0ľudí viac.', zdroj: 'Zdroj: ŠÚ SR, zmena trvalého pobytu' },
+      text: 'O koľko ľudí viac sa k nám prisťahovalo, než sa odsťahovalo?\n\nNajviac v roku 2020, o 4 359. V roku 2025 to bolo 1 455. Za desať rokov spolu 28 224 ľudí.\n\nRáta sa len trvalý pobyt. Kto odišiel do zahraničia a pobyt si nezrušil, v číslach chýba.\n\nPrekvapilo ťa to?\n\nZdroj: Štatistický úrad SR, zahraničné sťahovanie 2016 až 2025',
+      tagy: '#slovensko #mestovcislach #stahovanie #obyvatelia #statistika',
+    };
+  },
+  'mesto/drevene-kostoly-unesco': () => {
+    const b = body('j6-kost'), P = { Tvrdošín: [-50, -145], Leštiny: [-215, -30], Hronsek: [-120, 150], Kežmarok: [0, -165], Hervartov: [-165, 160], Ladomirová: [-55, 260], Bodružal: [-25, -135], 'Ruská Bystrá': [-85, 125] };
+    return {
+      obraz: { typ: 'scena', scena: ['j6-kost-0', 'j6-kost'], posun: 80, nadpis: 'Kde stojí osem drevených kostolov z UNESCO?', velkostNadpisu: 80, body: Object.entries(P).map(([n, d]) => [n, ...popisBodu(b[d[1] > 0 ? n + '_d' : n], d, '#ffd84d')]), vy: 1385, veta: 'Postavili ich od 16. do 18. storočia.', zaver: 'V zozname UNESCO sú od roku\u00a02008.', zdroj: 'Zdroj: UNESCO, Svetové dedičstvo' },
+      text: 'Osem drevených kostolov zo Slovenska je v zozname svetového dedičstva UNESCO. Pribudli v roku 2008.\n\n• rímskokatolícke: Hervartov, Tvrdošín\n• evanjelické: Kežmarok, Leštiny, Hronsek\n• gréckokatolícke: Bodružal, Ladomirová, Ruská Bystrá\n\nPostavili ich od 16. do 18. storočia.\n\nKtorý z nich poznáš?\n\nZdroj: UNESCO, Drevené chrámy v slovenskej časti Karpatského oblúka',
+      tagy: '#slovensko #mestovcislach #unesco #drevenekostoly #pamiatky',
+    };
+  },
+  'mesto/jediny-kandidat': () => {
+    const b = body('j6-kand');
+    return {
+      obraz: { typ: 'scena', scena: ['j6-kand-0', 'j6-kand'], posun: 40, nadpis: 'V 1\u00a0007\u00a0obciach bol na starostu jediný kandidát', velkostNadpisu: 80, body: [[velke('49,6 %', 'obcí do 500 ľudí'), b.l[0] - 5, b.l[1] + 25, '#ffd84d'], [velke('5,1 %', 'obcí nad 5 000 ľudí'), b.r[0], b.r[1] + 25, '#7dffb4']], vy: 1395, veta: '', zaver: 'Je to viac než tretina všetkých obcí.', zdroj: 'Zdroj: ŠÚ SR, komunálne voľby 2026' },
+      text: 'V 1 007 obciach a mestách mal vo voľbách 24. októbra 2026 post starostu či primátora jediného kandidáta. Je to viac než tretina.\n\nZáleží na veľkosti:\n• do 500 obyvateľov: takmer každá druhá obec (49,6 %)\n• nad 5 000 obyvateľov: 7 zo 137 (5,1 %)\n\nKoľko kandidátov bolo u vás?\n\nZdroj: Štatistický úrad SR, výsledky volieb do orgánov samosprávy obcí 2026, 2 881 obcí',
+      tagy: '#slovensko #mestovcislach #volby #starosta #obec',
+    };
+  },
+  'mesto/susedia-vysokych-tatier': () => ({
+    obraz: { typ: 'kviz3d', scena: ['j6-sus-0', 'j6-sus'], posun: -190, nadpis: 'S koľkými obcami susedia Vysoké Tatry?', velkostNadpisu: 82, moznosti: ['S deviatimi', 'S osemnástimi', 'S dvadsiatimi siedmimi'], spravna: 2, vysvetlenie: 'Je ich 27. Košice majú susedov 26, Bratislava 10.', zdroj: 'Zdroj: hranice obcí © OpenStreetMap' },
+    text: 'S koľkými obcami susedí mesto Vysoké Tatry?\n\nS dvadsiatimi siedmimi, viac než hociktoré iné na Slovensku. Košice majú susedov 26 a Bratislava 10. Rátame len slovenské obce.\n\nMesto je totiž natiahnuté popod celé pohorie a má 360 km².\n\nKoľko susedov má tvoja obec?\n\nZdroj: hranice obcí © OpenStreetMap, vlastný výpočet; rozloha ŠÚ SR',
+    tagy: '#slovensko #mestovcislach #kviz #vysoketatry #tatry',
+  }),
+  'mesto/presovsky-kraj': (D) => {
+    const b = body('j6-pres'), K = D.obce.filter((o) => o.kraj === 'Prešovský kraj');
+    return {
+      kontrola: K.length === 664 && K.reduce((a, o) => a + o.obyv, 0) === 810075,
+      obraz: { typ: 'scena', scena: ['j6-pres-0', 'j6-pres'], posun: 38, nadpis: 'Prešovský kraj v\u00a0troch\u00a0číslach', velkostNadpisu: 88, body: [[velke('810 075', 'obyvateľov'), b.u[0], b.u[1] - 65, '#ffd84d'], [velke('664', 'obcí'), b.l[0], b.l[1] - 5, '#7dffb4'], [velke('146 555', 'detí do 15 rokov'), b.deti[0], b.deti[1] + 60, '#8fd0ff']], vy: 1395, veta: '', zaver: 'Všetko tri je najviac zo všetkých krajov.', zdroj: 'Zdroj: ŠÚ SR, 31. 12. 2025' },
+      text: 'Prešovský kraj za 15 sekúnd:\n\n• 810 075 obyvateľov\n• 664 obcí\n• 146 555 detí do 15 rokov, teda 18,1 % ľudí\n\nVo všetkých troch číslach je prvý medzi krajmi.\n\nČo ešte by mal o Prešovskom kraji každý vedieť?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025',
+      tagy: '#slovensko #mestovcislach #presov #presovskykraj #deti',
+    };
+  },
+  'mesto/vyrobene-u-nas': () => {
+    const b = body('j6-vyro'), O = ['Modranská<br>majolika', 'Piešťanské<br>bahno', 'Zázrivský<br>korbáčik', 'Trstenská<br>keramika', 'Detvianska<br>výšivka', 'Kyjatické<br>hračky', 'Bardejovský<br>med', 'Tkanina<br>z Kostolian'];
+    return {
+      obraz: { typ: 'scena', scena: ['j6-vyro-0', 'j6-vyro'], posun: 70, nadpis: 'Ktoré výrobky majú chránené meno?', velkostNadpisu: 84, body: O.map((t, i) => [t, Math.min(915, Math.max(150, b['d' + i][0])), b['d' + i][1] + (i < 4 ? -320 : 25), ['#ffd84d', '#ffffff', '#7dffb4', '#ffffff'][i % 4]]), vy: 1395, veta: '', zaver: 'Chráni ich slovenský alebo európsky register.', zdroj: 'Zdroj: ÚPV SR; register EÚ eAmbrosia' },
+      text: 'Tieto výrobky majú v mene miesto, odkiaľ pochádzajú, a to meno je chránené:\n\n• Modranská majolika\n• Piešťanské bahno\n• Zázrivský korbáčik\n• Trstenská keramika\n• Detvianska výšivka\n• Kyjatické hračky\n• Bardejovský med\n• Tkanina z Kostolian nad Hornádom\n\nNie je to celý zoznam. Ktorý výrobok by sme mali doplniť od vás?\n\nZdroj: Úrad priemyselného vlastníctva SR; register zemepisných označení EÚ',
+      tagy: '#slovensko #mestovcislach #remesla #tradicie #vyrobeneNaSlovensku',
+    };
+  },
+  'mesto/starosta-o-jeden-hlas': () => {
+    const b = body('j6-hlas');
+    return {
+      obraz: { typ: 'scena', scena: ['j6-hlas-0', 'j6-hlas'], posun: 40, nadpis: 'Keď na starostovi rozhodne jediný hlas', velkostNadpisu: 82, body: [[velke('145', 'hlasov'), b.a[0], b.a[1] + 55, '#ffd84d'], [velke('144', 'hlasov'), b.b[0], b.b[1] + 55, '#8fd0ff']], vy: 1395, veta: '', zaver: 'Jeden hlas rozhodol v\u00a018\u00a0obciach.', zdroj: 'Zdroj: ŠÚ SR, komunálne voľby 2026; na obrázku Šumiac' },
+      text: 'Má tvoj hlas váhu? Vo voľbách 24. októbra 2026 rozhodol o starostovi jediný hlas v 18 obciach.\n\nNapríklad:\n• Šumiac 145 : 144\n• Veľké Kapušany 1 315 : 1 314\n• Jalová 19 : 18\n\nV ďalších šiestich obciach skončili prví dvaja úplne rovnako.\n\nPoznáš podobný príbeh aj zo svojho okolia?\n\nZdroj: Štatistický úrad SR, výsledky volieb do orgánov samosprávy obcí 2026, vlastný výpočet',
+      tagy: '#slovensko #mestovcislach #volby #starosta #hlasovanie',
+    };
+  },
+  'mesto/radon-pod-nohami': () => {
+    const b = body('j6-rado');
+    return {
+      obraz: { typ: 'scena', scena: ['j6-rado-0', 'j6-rado'], posun: 80, nadpis: 'Kde je pod nohami najviac radónu?', velkostNadpisu: 84, body: [['Marianka', ...popisBodu(b.Marianka, [150, -150], '#ff9aa6')], ['Dobšiná', ...popisBodu(b['Dobšiná'], [-60, 240], '#ff9aa6')], ['Spišská Nová Ves', ...popisBodu(b['Spišská Nová Ves'], [-40, -190], '#ff9aa6')], ['Viničky', ...popisBodu(b['Viničky'], [-40, 190], '#ff9aa6')]], vy: 1385, veta: farby([['vysoké', '#ff7a86'], ['stredné', '#ffb04d'], ['nízke riziko', '#5fd0b0']]), zaver: 'Vysoké riziko prevažuje v\u00a04\u00a0obciach.', zdroj: 'Zdroj: ŠGÚDŠ, mapa radónového rizika' },
+      text: 'Radón je plyn z hornín, ktorý nevidno ani necítiť. Do domu sa dostáva z podložia.\n\nPodľa geologickej mapy prevažuje:\n• vysoké riziko v 4 obciach: Marianka, Dobšiná, Spišská Nová Ves a Viničky\n• stredné v 1 808 obciach\n• nízke v 1 073 obciach\n\nMapa ukazuje podložie, nie konkrétny dom. Ten povie až meranie.\n\nMáte doma radón zmeraný?\n\nZdroj: Štátny geologický ústav Dionýza Štúra, mapa radónového rizika, prevládajúca kategória na území obce',
+      tagy: '#slovensko #mestovcislach #mapa #radon #byvanie',
+    };
+  },
+  'mesto/uhadni-pralesy': (D) => {
+    const n = D.obce.find((x) => x.n === 'Snina').obyv;
+    return {
+      kontrola: n === 17612,
+      obraz: { typ: 'kviz3d', scena: ['j6-snin-0', 'j6-snin'], posun: -200, nadpis: 'Uhádni mesto: najbližšie k pralesom Polonín', velkostNadpisu: 78, moznosti: ['Medzilaborce', 'Snina', 'Stropkov'], spravna: 1, vysvetlenie: 'Je to Snina. Má 17\u00a0612\u00a0ľudí a les na 61\u00a0% územia.', zdroj: 'Zdroj: ŠÚ SR, 2025' },
+      text: `Uhádni mesto: má najbližšie k pralesom Polonín.\n\nSnina. Bukové pralesy v Národnom parku Poloniny patria do svetového dedičstva UNESCO. Samotné mesto má ${cis(n)} obyvateľov a lesy pokrývajú 61 % jeho územia.\n\nPoznáš Poloniny?\n\nZdroj: Štatistický úrad SR, 2025; UNESCO`,
+      tagy: '#slovensko #mestovcislach #kviz #snina #poloniny',
+    };
+  },
+  'mesto/most-na-jednom-pylone': () => {
+    const b = body('j6-most');
+    return {
+      obraz: { typ: 'scena', scena: ['j6-most-0', 'j6-most'], posun: 40, nadpis: 'Most, ktorý drží na jedinom pylóne', velkostNadpisu: 84, body: [['pylón<br><b style="font-size:44px">84,6 m</b>', ...popisBodu(b.pylon, [210, -60], '#ffd84d')], ['dĺžka<br><b style="font-size:44px">430,8 m</b>', b.dlzka[0], b.dlzka[1] - 60, '#ffffff'], ['v Dunaji <b style="font-size:44px">0</b> pilierov', b.dunaj[0], b.dunaj[1] + 60, '#8fd0ff']], vy: 1395, veta: '', zaver: 'Otvorili ho 26. augusta 1972, váži 7\u00a0537\u00a0ton.', zdroj: 'Zdroj: TASR' },
+      text: 'Most SNP v Bratislave drží na jedinom pylóne a v Dunaji nemá ani jeden pilier.\n\n• otvorený 26. augusta 1972\n• dĺžka 430,8 metra\n• hmotnosť ocele 7 537 ton\n• pylón vysoký 84,6 metra\n\nV jednej nohe pylónu je výťah, v druhej schodisko so 430 schodmi.\n\nVyhliadka hore, alebo pohľad z nábrežia?\n\nZdroj: TASR',
+      tagy: '#slovensko #mestovcislach #bratislava #mostsnp #dunaj',
+    };
+  },
+  'mesto/trnavsky-kraj': (D) => {
+    const b = body('j6-trna'), K = D.obce.filter((o) => o.kraj === 'Trnavský kraj');
+    return {
+      kontrola: K.length === 251 && K.reduce((a, o) => a + o.obyv, 0) === 565462,
+      obraz: { typ: 'scena', scena: ['j6-trna-0', 'j6-trna'], posun: 60, nadpis: 'Trnavský kraj v\u00a0troch\u00a0číslach', velkostNadpisu: 88, body: [[velke('565 462', 'obyvateľov'), b.u[0], b.u[1] - 65, '#ffd84d'], [velke('251', 'obcí'), b.l[0] - 60, b.l[1] + 60, '#8fd0ff'], [velke('+5 765', 'ľudí za 10 rokov'), b.r[0] + 20, b.r[1] + 60, '#7dffb4']], vy: 1395, veta: '', zaver: 'Okrem neho za 10 rokov narástol len Bratislavský.', zdroj: 'Zdroj: ŠÚ SR, 31. 12. 2025' },
+      text: 'Trnavský kraj za 15 sekúnd:\n\n• 565 462 obyvateľov\n• 251 obcí\n• za desať rokov o 5 765 ľudí viac\n\nOkrem neho za ten čas narástol už len Bratislavský kraj. Časť zmien spravilo sčítanie v roku 2021, ktoré počty spresnilo.\n\nČo ešte by mal o Trnavskom kraji každý vedieť?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025 a 31. 12. 2015',
+      tagy: '#slovensko #mestovcislach #trnava #trnavskykraj #obec',
+    };
+  },
+  'mesto/najsevernejsia-obec': (D) => {
+    const s = D.obce.filter((o) => o.p).sort((a, b) => b.p[0] - a.p[0]);
+    return {
+      kontrola: s[0].n === 'Oravská Polhora' && s.at(-1).n === 'Patince',
+      obraz: { typ: 'kviz3d', scena: ['j6-sev-0', 'j6-sev'], posun: -160, nadpis: 'Ktorá obec je na Slovensku najsevernejšie?', velkostNadpisu: 80, moznosti: ['Skalité', 'Oravská Polhora', 'Ždiar'], spravna: 1, vysvetlenie: 'Na opačnom konci, najjužnejšie, sú Patince.', zdroj: 'Zdroj: poloha obcí © OpenStreetMap' },
+      text: 'Ktorá obec je na Slovensku najsevernejšie?\n\nOravská Polhora pod Babou horou. Najjužnejšie sú Patince pri Dunaji, najzápadnejšie Záhorská Ves a najvýchodnejšie Nová Sedlica.\n\nKtorú z týchto štyroch poznáš?\n\nZdroj: poloha obcí © OpenStreetMap',
+      tagy: '#slovensko #mestovcislach #kviz #orava #oravskapolhora',
+    };
+  },
+  'mesto/skoly-do-20-ziakov': (D) => {
+    const b = body('j6-skol');
+    return {
+      kontrola: D.skoly.obci === 1385,
+      obraz: { typ: 'scena', scena: ['j6-skol-0', 'j6-skol'], posun: 95, nadpis: 'Celá škola sa zmestí do jednej triedy', velkostNadpisu: 82, body: [[velke('102 obcí', ''), b.trieda[0], b.trieda[1] - 75, '#ffd84d']], vy: 1385, veta: 'má v základnej škole najviac 20\u00a0žiakov.', zaver: 'Vyšná Sitnica má v škole len päť žiakov.', zdroj: 'Zdroj: MŠVVaM SR, mapa škôl, 6. 11. 2026' },
+      text: 'Celá škola sa zmestí do jednej triedy. V 102 obciach má základná škola najviac 20 žiakov.\n\nNajmenej ich má Vyšná Sitnica (5) a Oľšov (6). Základnú školu má spolu 1 385 obcí.\n\nKoľko vás bolo v triede?\n\nZdroj: Ministerstvo školstva SR, Digitálna mapa škôl, 6. 11. 2026, súčet za obec',
+      tagy: '#slovensko #mestovcislach #skola #ziaci #obec',
+    };
+  },
+  'mesto/uhadni-bazilika': (D) => {
+    const n = D.obce.find((x) => x.n === 'Štúrovo').obyv;
+    return {
+      kontrola: n === 9221,
+      obraz: { typ: 'kviz3d', scena: ['j6-stur-0', 'j6-stur'], posun: -105, nadpis: 'Uhádni mesto: z nábrežia vidno baziliku', velkostNadpisu: 80, moznosti: ['Komárno', 'Štúrovo', 'Šamorín'], spravna: 1, vysvetlenie: 'Je to Štúrovo. Na druhom brehu Dunaja leží Ostrihom.', zdroj: 'Zdroj: ŠÚ SR, 31. 12. 2025' },
+      text: `Uhádni mesto: z nábrežia vidno baziliku v susednom štáte.\n\nŠtúrovo. Na druhom brehu Dunaja leží maďarský Ostrihom, spája ich Most Márie Valérie. Štúrovo má ${cis(n)} obyvateľov a voda zaberá 16 % jeho územia.\n\nKtorý breh máš radšej?\n\nZdroj: Štatistický úrad SR, 2025`,
+      tagy: '#slovensko #mestovcislach #kviz #sturovo #dunaj',
+    };
+  },
+  'mesto/chranene-stromy': () => ({
+    obraz: { typ: 'kviz3d', scena: ['j6-stro-0', 'j6-stro'], posun: -190, nadpis: 'Ktorá obec má najviac chránených stromov?', velkostNadpisu: 80, moznosti: ['Banská Bystrica', 'Komárno', 'Ľubochňa'], spravna: 2, vysvetlenie: 'Má ich 111, Banská Bystrica 83 a Komárno 67.', zdroj: 'Zdroj: ŠOP SR, 6. 11. 2026' },
+    text: 'Ktorá obec má najviac chránených stromov?\n\nĽubochňa v okrese Ružomberok, je ich tam 111. Predbehla aj krajské mestá:\n• Ľubochňa 111\n• Banská Bystrica 83\n• Komárno 67\n• Revúca 40\n• Košice 37\n\nPoznáš chránený strom vo svojom okolí?\n\nZdroj: Štátna ochrana prírody SR, chránené stromy, 6. 11. 2026',
+    tagy: '#slovensko #mestovcislach #kviz #stromy #priroda',
+  }),
+  'mesto/kolko-sme-zastavali': () => ({
+    obraz: { typ: 'scena', scena: ['j6-zast-0', 'j6-zast'], posun: 40, nadpis: 'Koľko Slovenska zastaviame za jeden deň?', velkostNadpisu: 82, vy: 1370, veta: 'Priemerne plochu troch futbalových ihrísk.', zaver: 'Za desať rokov pribudlo 7\u00a0772\u00a0hektárov.', zdroj: 'Zdroj: ŠÚ SR, 2015 až 2025' },
+    text: 'Koľko Slovenska zastaviame za jeden deň?\n\nPriemerne 2,1 hektára, teda asi tri futbalové ihriská. Za desať rokov pribudlo 7 772 hektárov zastavaných plôch a nádvorí.\n\nNajviac pribudlo:\n• Bratislava 411 ha\n• Nitra 171 ha\n• Prešov 131 ha\n• Senec 124 ha\n\nKde je tá zmena najviac vidieť u vás?\n\nZdroj: Štatistický úrad SR, druhy pozemkov 2015 až 2025, vlastný výpočet. Do zastavaných plôch patria aj dvory a cesty.',
+    tagy: '#slovensko #mestovcislach #vystavba #priroda #obec',
+  }),
+  'mesto/kam-tecie-poprad': () => ({
+    obraz: { typ: 'kviz3d', scena: ['j6-popr-0', 'j6-popr'], posun: -110, nadpis: 'Do ktorého mora tečie rieka Poprad?', velkostNadpisu: 84, moznosti: ['Do Čierneho', 'Do Baltského', 'Do Severného'], spravna: 1, vysvetlenie: 'Cez Dunajec a Vislu. Ostatné veľké rieky tečú do Čierneho.', zdroj: 'Zdroj: MŽP SR; rieky © OpenStreetMap' },
+    text: 'Do ktorého mora tečie rieka Poprad?\n\nDo Baltského. Poprad sa v Poľsku vlieva do Dunajca a ten do Visly. Aj časť dažďa z Tatier tak skončí pri Gdansku.\n\nVäčšina Slovenska, asi 96 % územia, patrí k Dunaju a k Čiernemu moru.\n\nVyšiel ti tip?\n\nZdroj: Ministerstvo životného prostredia SR, Plán manažmentu povodia Visly; rieky © OpenStreetMap',
+    tagy: '#slovensko #mestovcislach #kviz #poprad #rieka',
+  }),
+  // Koniec videí 17. až 31. 1. 2027
+  'mesto/najvacsia-zakladna-skola': (D) => ({
+    kontrola: D.obce.length === 2887,
+    obraz: { typ: 'kviz3d', scena: ['f1-stup-0', 'f1-stup'], posun: -120, nadpis: "Kde je najväčšia základná škola?", velkostNadpisu: 80, moznosti: ["V Košiciach", "V Stupave", "V Senci"], spravna: 1, vysvetlenie: "Chodí do nej 1 463 žiakov.", zdroj: "Zdroj: MŠVVaM SR, mapa škôl, 6. 11. 2026" },
+    text: "Kde je najväčšia základná škola na Slovensku?\n\nV Stupave. Má 1 463 žiakov, teda viac, než koľko ľudí žije v prostrednej slovenskej obci.\n\nPre porovnanie:\n• Bernolákovo 1 163\n• Myjava 1 118\n• Senec 1 022\n\nKoľko žiakov má vaša škola?\n\nZdroj: Ministerstvo školstva SR, Digitálna mapa škôl, 6. 11. 2026",
+    tagy: "#slovensko #mestovcislach #kviz #skola #stupava",
+  }),
+  'mesto/uhadni-kalvaria': (D) => ({
+    kontrola: D.obce.some((o) => o.n === 'Banská Štiavnica' && o.obyv === 9208),
+    obraz: { typ: 'kviz3d', scena: ['f1-bsti-0', 'f1-bsti'], posun: -115, nadpis: "Uhádni mesto: Kalvária a dva zámky", velkostNadpisu: 80, moznosti: ["Kremnica", "Levoča", "Banská Štiavnica"], spravna: 2, vysvetlenie: "Od roku 1993 je v zozname UNESCO.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+    text: "Uhádni mesto: nad domami stojí Kalvária a v meste sú dva zámky, Starý a Nový.\n\nBanská Štiavnica. Historické mesto s technickými pamiatkami v okolí je od roku 1993 v zozname svetového dedičstva UNESCO. Dnes má 9 208 obyvateľov.\n\nTipovali ste správne?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025; Pamiatkový úrad SR",
+    tagy: "#slovensko #mestovcislach #kviz #banskastiavnica #unesco",
+  }),
+  'mesto/kto-ma-viac-poslancov': (D) => ({
+    kontrola: D.obce.length === 2887,
+    obraz: { typ: 'kviz3d', scena: ['f1-posl-0', 'f1-posl'], posun: -150, nadpis: "Kde majú viac mestských poslancov?", velkostNadpisu: 80, moznosti: ["V Bratislave", "V Košiciach", "Rovnako"], spravna: 1, vysvetlenie: "Košice ich majú 51, Bratislava 45.", zdroj: "Zdroj: ŠÚ SR, voľby 2026" },
+    text: "Kde majú viac mestských poslancov, v Bratislave či v Košiciach?\n\nV Košiciach. Mestské zastupiteľstvo tam má 51 poslancov, v Bratislave 45, hoci má viac než dvakrát toľko obyvateľov.\n\nPočet poslancov určuje zastupiteľstvo pred voľbami, v rozpätí podľa zákona. Miestni poslanci mestských častí tu nie sú zarátaní.\n\nČakali ste to?\n\nZdroj: Štatistický úrad SR, voľby do orgánov samosprávy obcí 2026",
+    tagy: "#slovensko #mestovcislach #kviz #kosice #bratislava",
+  }),
+  'mesto/nitriansky-kraj': (D) => {
+    const b = body('f1-nitr');
+    return {
+      kontrola: D.obce.filter((o) => o.kraj === 'Nitriansky kraj').length === 354 && D.obce.filter((o) => o.kraj === 'Nitriansky kraj').reduce((a, o) => a + o.obyv, 0) === 661995,
+      obraz: { typ: 'scena', scena: ['f1-nitr-0', 'f1-nitr'], posun: 60, nadpis: "Nitriansky kraj v troch číslach", velkostNadpisu: 88, body: [[velke('661 995', 'obyvateľov'), b.u[0], b.u[1] - 65, '#ffd84d'], [velke('354', 'obcí, z toho 16 miest'), b.l[0] + 20, b.l[1] + 60, '#7dffb4'], [velke('−20 532', 'ľudí za 10 rokov'), b.r[0] - 10, b.r[1] + 60, '#ff8a9a']], vy: 1395, veta: "", zaver: "Mestom je tu len každá 22. obec.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+      text: "Nitriansky kraj za 15 sekúnd:\n\n• 661 995 obyvateľov\n• 354 obcí, z toho 16 miest\n• za desať rokov o 20 532 ľudí menej\n\nČasť rozdielu spravilo sčítanie v roku 2021, ktoré počty obyvateľov spresnilo.\n\nČo ešte by mal o Nitrianskom kraji každý vedieť?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025 a 31. 12. 2015",
+      tagy: "#slovensko #mestovcislach #nitra #nitrianskykraj #obec",
+    };
+  },
+  'mesto/kde-su-nabijacky': (D) => {
+    const b = body('f1-nabi');
+    return {
+      kontrola: D.obce.length === 2887,
+      obraz: { typ: 'scena', scena: ['f1-nabi-0', 'f1-nabi'], posun: 60, nadpis: "Kde nabijú elektromobil?", velkostNadpisu: 84, body: [[velke('185', 'Bratislava'), b.Bratislava[0] + 170, b.Bratislava[1] + 150, '#7dffb4'], [velke('94', 'Košice'), b['Košice'][0], b['Košice'][1] + 140, '#ffd84d'], [velke('32', 'Prešov'), b['Prešov'][0], b['Prešov'][1] - 190, '#ffffff'], [velke('28', 'Žilina'), b['Žilina'][0] - 10, b['Žilina'][1] - 190, '#ffffff'], [velke('25', 'Ružomberok'), b['Ružomberok'][0] + 20, b['Ružomberok'][1] + 170, '#8fd0ff']], vy: 1385, veta: "Stanice sú v 316 obciach.", zaver: "Aspoň jednu má asi každá deviata obec.", zdroj: "Zdroj: © OpenStreetMap, 29. 12. 2026" },
+      text: "Kde na Slovensku nabijete elektromobil?\n\nV mape OpenStreetMap je 1 171 nabíjacích staníc v 316 obciach. Najviac ich majú:\n• Bratislava 185\n• Košice 94\n• Prešov 32\n• Žilina 28\n• Ružomberok 25\n\nMapu dopĺňajú dobrovoľníci, niektorá stanica v nej preto môže chýbať.\n\nMáte nabíjačku aj vo vašej obci?\n\nZdroj: © OpenStreetMap, 29. 12. 2026, vlastný výpočet",
+      tagy: "#slovensko #mestovcislach #elektromobil #nabijacka #doprava",
+    };
+  },
+  'mesto/farby-v-nazvoch': (D) => ({
+    kontrola: D.obce.length === 2887,
+    obraz: { typ: 'kviz3d', scena: ['f1-farb-0', 'f1-farb'], posun: -195, nadpis: "Aká farba je v názvoch obcí najčastejšia?", velkostNadpisu: 78, moznosti: ["Zlatá", "Červená", "Čierna"], spravna: 2, vysvetlenie: "V 16 názvoch, zlatá len v piatich.", zdroj: "Zdroj: ŠÚ SR, zoznam obcí" },
+    text: "Aká farba je v názvoch slovenských obcí najčastejšia?\n\nČierna, ako samostatné slovo je v 16 názvoch. Napríklad Čierny Balog, Čierna Voda alebo Čierne Kľačany.\n\n• čierna 16\n• zlatá 5\n• červená 4\n• modrá 3\n• biela 2\n\nAkú farbu by mala v názve vaša obec?\n\nZdroj: Štatistický úrad SR, zoznam obcí, vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #obec #nazvy",
+  }),
+  'mesto/mesto-restauracii': (D) => ({
+    kontrola: D.obce.some((o) => o.n === 'Bojnice' && o.obyv === 5049),
+    obraz: { typ: 'kviz3d', scena: ['f1-rest-0', 'f1-rest'], posun: -120, nadpis: "Kde majú na počet ľudí najviac reštaurácií?", velkostNadpisu: 78, moznosti: ["Banská Štiavnica", "Bojnice", "Štúrovo"], spravna: 1, vysvetlenie: "Na 1 000 ľudí ich majú desať.", zdroj: "Zdroj: © OpenStreetMap, 29. 12. 2026; ŠÚ SR" },
+    text: "Ktoré mesto má na počet ľudí najviac reštaurácií a kaviarní?\n\nBojnice. Na 5 049 obyvateľov ich tam pripadá 51, teda desať na tisíc ľudí. Porovnali sme mestá nad 5 000 obyvateľov:\n• Bojnice 10,1\n• Banská Štiavnica 8,7\n• Štúrovo 6,8\n\nVšetky tri žijú aj z návštevníkov.\n\nKam chodíte na kávu vy?\n\nZdroj: © OpenStreetMap, 29. 12. 2026; Štatistický úrad SR, 31. 12. 2025, vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #bojnice #kaviaren",
+  }),
+  'mesto/kosicky-kraj': (D) => {
+    const b = body('f1-kosi');
+    return {
+      kontrola: D.obce.filter((o) => o.kraj === 'Košický kraj').length === 440 && D.obce.filter((o) => o.kraj === 'Košický kraj').reduce((a, o) => a + o.obyv, 0) === 777933,
+      obraz: { typ: 'scena', scena: ['f1-kosi-0', 'f1-kosi'], posun: 60, nadpis: "Košický kraj v štyroch číslach", velkostNadpisu: 86, body: [[velke('777 933', 'obyvateľov'), b.u[0], b.u[1] - 65, '#ffd84d'], [velke('440', 'obcí, 17 miest'), b.l[0] + 10, b.l[1] + 45, '#7dffb4'], [velke('7 517', 'narodených'), b.deti[0], b.deti[1] + 40, '#8fd0ff'], [velke('7 537', 'zomrelých'), b.r[0] + 10, b.r[1] + 45, '#e3e9f5']], vy: 1395, veta: "", zaver: "Pribudlo tu skoro toľko ľudí, koľko ubudlo.", zdroj: "Zdroj: ŠÚ SR, 2025" },
+      text: "Košický kraj za 15 sekúnd:\n\n• 777 933 obyvateľov\n• 440 obcí, z toho 17 miest\n• 7 517 narodených a 7 537 zomrelých v roku 2025\n\nRozdiel medzi narodenými a zomrelými bol len 20 ľudí, najmenej zo všetkých krajov.\n\nČo ešte by mal o Košickom kraji každý vedieť?\n\nZdroj: Štatistický úrad SR, 2025",
+      tagy: "#slovensko #mestovcislach #kosice #kosickykraj #obec",
+    };
+  },
+  'mesto/uhadni-pevnost': (D) => ({
+    kontrola: D.obce.some((o) => o.n === 'Komárno' && o.obyv === 31560),
+    obraz: { typ: 'kviz3d', scena: ['f1-koma-0', 'f1-koma'], posun: -120, nadpis: "Uhádni mesto: pevnosť na sútoku dvoch riek", velkostNadpisu: 78, moznosti: ["Komárno", "Trenčín", "Hlohovec"], spravna: 0, vysvetlenie: "Váh sa tu vlieva do Dunaja.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+    text: "Uhádni mesto: pevnosť stojí na sútoku dvoch riek.\n\nKomárno. Váh sa tu vlieva do Dunaja. Starú pevnosť začali stavať v polovici 16. storočia, neskôr k nej pribudla Nová. Mesto má 31 560 obyvateľov.\n\nVyšiel ti tip na prvý pokus?\n\nZdroj: portál Slovensko; Štatistický úrad SR, 31. 12. 2025",
+    tagy: "#slovensko #mestovcislach #kviz #komarno #dunaj",
+  }),
+  'mesto/najvacsie-domacnosti': (D) => {
+    const b = body('f1-rodi');
+    return {
+      kontrola: D.obce.length === 2887,
+      obraz: { typ: 'scena', scena: ['f1-rodi-0', 'f1-rodi'], posun: 120, nadpis: "Kde žije pod jednou strechou najviac ľudí?", velkostNadpisu: 80, body: [[velke('2,99', 'okres Námestovo'), b['Námestovo'][0], b['Námestovo'][1] - 155, '#ffd84d'], [velke('2,76', 'okres Sabinov'), b.Sabinov[0] + 20, b.Sabinov[1] + 170, '#ffb24d'], [velke('1,83', 'Bratislava'), b.Bratislava[0] + 210, b.Bratislava[1] + 130, '#8fd0ff']], vy: 1385, veta: "Toľko ľudí má priemerná domácnosť.", zaver: "Priemer Slovenska je 2,21.", zdroj: "Zdroj: ŠÚ SR, sčítanie 2021" },
+      text: "Kde žije v jednej domácnosti najviac ľudí?\n\nV okrese Námestovo, priemerne 2,99. V Bratislave je to 1,83 a priemer Slovenska je 2,21.\n\nNajväčšie domácnosti podľa okresov:\n• Námestovo 2,99\n• Sabinov 2,76\n• Kežmarok 2,75\n\nKoľko vás je doma?\n\nZdroj: Štatistický úrad SR, sčítanie obyvateľov, domov a bytov 2021, vlastný výpočet",
+      tagy: "#slovensko #mestovcislach #rodina #orava #domacnost",
+    };
+  },
+  'mesto/kde-hraju-divadlo': (D) => {
+    return {
+      kontrola: D.obce.length === 2887,
+      obraz: { typ: 'scena', scena: ['f1-diva-0', 'f1-diva'], posun: 45, nadpis: "Kde majú najviac divadelných scén?", velkostNadpisu: 84, body: [...[['51', 'Bratislava', 540, 1130, '#ffd84d'], ['12', 'Banská Bystrica', 235, 1290, '#8fd0ff'], ['10', 'Košice', 845, 1290, '#7dffb4']].map(([v, n, x, y, f]) => [velke(v, n), x, y, f])], vy: 1395, veta: "", zaver: "Spolu ich je 115 v 18 obciach.", zdroj: "Zdroj: ŠÚ SR, 2025" },
+      text: "Kde majú najviac divadelných scén?\n\n• Bratislava 51\n• Banská Bystrica 12\n• Košice 10\n• Nitra 9\n• Prešov 7\n\nSpolu ich je na Slovensku 115 a nájdete ich v 18 obciach. Jedno divadlo môže mať viac scén.\n\nNa akom predstavení ste sa najviac zasmiali?\n\nZdroj: Štatistický úrad SR, kultúra 2025",
+      tagy: "#slovensko #mestovcislach #divadlo #kultura #bratislava",
+    };
+  },
+  'mesto/uhadni-mlyn': (D) => ({
+    kontrola: D.obce.some((o) => o.n === 'Holíč' && o.obyv === 10735),
+    obraz: { typ: 'kviz3d', scena: ['f1-holi-0', 'f1-holi'], posun: -130, nadpis: "Uhádni mesto: veterný mlyn a zámok", velkostNadpisu: 80, moznosti: ["Skalica", "Holíč", "Galanta"], spravna: 1, vysvetlenie: "Mlyn je z konca 19. storočia.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+    text: "Uhádni mesto: má zámok aj veterný mlyn.\n\nHolíč. Mlyn holandského typu je jediný historický veterný mlyn, ktorý sa na Slovensku zachoval na pôvodnom mieste. Mesto má 10 735 obyvateľov.\n\nVyšiel ti tip na prvý pokus?\n\nZdroj: TASR; Štatistický úrad SR, 31. 12. 2025",
+    tagy: "#slovensko #mestovcislach #kviz #holic #zahorie",
+  }),
+  'mesto/obce-s-bankomatom': (D) => {
+    return {
+      kontrola: D.obce.length === 2887,
+      obraz: { typ: 'scena', scena: ['f1-bank-0', 'f1-bank'], posun: 90, nadpis: "V koľkých obciach si vyberiete peniaze z bankomatu?", velkostNadpisu: 74, body: [...[[velke('276', 'obcí z 2 887'), 250, 800, '#ffd84d']]], vy: 1385, veta: "Bankomat má asi každá desiata obec.", zaver: "Ako ďaleko to máte vy?", zdroj: "Zdroj: © OpenStreetMap, 29. 12. 2026" },
+      text: "V koľkých slovenských obciach si vyberiete peniaze z bankomatu?\n\nPodľa mapy OpenStreetMap v 276 z 2 887, teda asi v každej desiatej. Spolu je v nej 2 131 bankomatov.\n\nMapu dopĺňajú dobrovoľníci, niektorý bankomat v nej preto môže chýbať.\n\nAko ďaleko to máte k najbližšiemu?\n\nZdroj: © OpenStreetMap, 29. 12. 2026, vlastný výpočet",
+      tagy: "#slovensko #mestovcislach #bankomat #obec #sluzby",
+    };
+  },
+  'mesto/meno-starostu': (D) => ({
+    kontrola: D.obce.length === 2887,
+    obraz: { typ: 'kviz3d', scena: ['f1-star-0', 'f1-star'], posun: -185, nadpis: "Ako sa najčastejšie volá starosta?", velkostNadpisu: 82, moznosti: ["Ján", "Jozef", "Peter"], spravna: 2, vysvetlenie: "Petrov je 176, Jánov 144.", zdroj: "Zdroj: ŠÚ SR, voľby 2026" },
+    text: "Ako sa najčastejšie volá starosta alebo primátor?\n\nPeter. Vo voľbách v roku 2026 ich bolo zvolených 176.\n\n• Peter 176\n• Ján 144\n• Jozef 123\n• Martin 88\n• Michal 70\n\nAko sa volá ten váš?\n\nZdroj: Štatistický úrad SR, voľby do orgánov samosprávy obcí 2026, vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #starosta #mena",
+  }),
+  'mesto/kde-je-najviac-zivnostnikov': (D) => ({
+    kontrola: D.obce.length === 2887,
+    obraz: { typ: 'kviz3d', scena: ['f1-zivn-0', 'f1-zivn'], posun: -150, nadpis: "V ktorom okrese je na počet ľudí najviac živnostníkov?", velkostNadpisu: 72, moznosti: ["Bratislava", "Námestovo", "Stará Ľubovňa"], spravna: 1, vysvetlenie: "Na 1 000 ľudí ich je 137.", zdroj: "Zdroj: ŠÚ SR, 2025" },
+    text: "V ktorom okrese je na počet ľudí najviac živnostníkov?\n\nV okrese Námestovo, 137 na tisíc obyvateľov.\n\n• Námestovo 137\n• Tvrdošín 101\n• Stará Ľubovňa 101\n• Bratislava 87\n\nPoznáte šikovného remeselníka? Pokojne ho pochváľte v komentári.\n\nZdroj: Štatistický úrad SR, 2025, vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #zivnostnik #orava",
+  }),
+  'mesto/trenciansky-kraj': (D) => {
+    const b = body('f1-tren');
+    return {
+      kontrola: D.obce.filter((o) => o.kraj === 'Trenčiansky kraj').length === 276 && D.obce.filter((o) => o.kraj === 'Trenčiansky kraj').reduce((a, o) => a + o.obyv, 0) === 562536 && D.obce.some((o) => o.n === 'Piešťany' && o.obyv === 26086),
+      obraz: { typ: 'scena', scena: ['f1-tren-0', 'f1-tren'], posun: 60, nadpis: "Trenčiansky kraj v troch číslach", velkostNadpisu: 84, body: [[velke('562 536', 'obyvateľov'), b.u[0], b.u[1] - 65, '#ffd84d'], [velke('276', 'obcí, z toho 18 miest'), b.l[0] + 20, b.l[1] + 60, '#7dffb4'], [velke('−27 399', 'ľudí za 10 rokov'), b.r[0] - 10, b.r[1] + 60, '#ff8a9a']], vy: 1395, veta: "", zaver: "Akoby zmizlo celé mesto veľké ako Piešťany.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+      text: "Trenčiansky kraj za 15 sekúnd:\n\n• 562 536 obyvateľov\n• 276 obcí, z toho 18 miest\n• za desať rokov o 27 399 ľudí menej, viac, než koľko ich žije v Piešťanoch (26 086)\n\nČasť rozdielu spravilo sčítanie v roku 2021, ktoré počty obyvateľov spresnilo.\n\nČo ešte by mal o Trenčianskom kraji každý vedieť?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025 a 31. 12. 2015",
+      tagy: "#slovensko #mestovcislach #trencin #trencianskykraj #obec",
+    };
+  },
+  'mesto/krajske-mesto-v-lese': (D) => ({
+    kontrola: D.obce.length === 2887,
+    obraz: { typ: 'kviz3d', scena: ['f1-lesk-0', 'f1-lesk'], posun: -130, nadpis: "Ktoré krajské mesto má najviac lesa?", velkostNadpisu: 80, moznosti: ["Banská Bystrica", "Trenčín", "Žilina"], spravna: 0, vysvetlenie: "Les pokrýva 45 % jej územia.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+    text: "Ktoré krajské mesto má najviac lesa?\n\nBanská Bystrica, lesy pokrývajú 44,8 % jej územia.\n\n• Banská Bystrica 44,8 %\n• Trenčín 38,1 %\n• Prešov 31,3 %\n• Košice 30,8 %\n\nNa opačnom konci je Trnava, lesné pozemky tam nie sú takmer žiadne.\n\nKam chodíte do lesa vy?\n\nZdroj: Štatistický úrad SR, druhy pozemkov, 31. 12. 2025",
+    tagy: "#slovensko #mestovcislach #kviz #les #banskabystrica",
+  }),
+  'mesto/jaskyne-vo-februari': (D) => {
+    return {
+      kontrola: D.obce.length === 2887,
+      obraz: { typ: 'scena', scena: ['f1-jask-0', 'f1-jask'], posun: 0, nadpis: "Do ktorých jaskýň sa dá ísť aj vo februári?", velkostNadpisu: 80, body: [...['Belianska', 'Bystrianska', 'Demänovská jaskyňa slobody', 'Brestovská', 'Domica'].map((n, i) => [`<span style='position:static;font-size:40px'>${n}</span>`, 540, 690 + i * 78, i % 2 ? '#8fe0ff' : '#ffd84d'])], vy: 1430, veta: "", zaver: "V pondelok majú zatvorené.", zdroj: "Zdroj: Správa slovenských jaskýň" },
+      text: "Do ktorých jaskýň sa dá ísť aj vo februári?\n\nSpráva slovenských jaskýň má v zozname otváracích hodín 13 sprístupnených jaskýň a vo februári je otvorených päť:\n• Belianska\n• Bystrianska\n• Demänovská jaskyňa slobody\n• Brestovská\n• Domica\n\nV pondelok majú zatvorené. Pred cestou si overte časy vstupov na stránke Správy slovenských jaskýň.\n\nV ktorej jaskyni sa vám páčilo najviac?\n\nZdroj: Správa slovenských jaskýň, otváracie hodiny",
+      tagy: "#slovensko #mestovcislach #jaskyna #vylet #priroda",
+    };
+  },
+  'mesto/uhadni-sturovo-mesto': (D) => ({
+    kontrola: D.obce.some((o) => o.n === 'Modra' && o.obyv === 9055),
+    obraz: { typ: 'kviz3d', scena: ['f1-modr-0', 'f1-modr'], posun: -130, nadpis: "Uhádni mesto: posledný domov Ľudovíta Štúra", velkostNadpisu: 80, moznosti: ["Modra", "Pezinok", "Svätý Jur"], spravna: 0, vysvetlenie: "Je tu aj pochovaný.", zdroj: "Zdroj: SNM; ŠÚ SR, 31. 12. 2025" },
+    text: "Uhádni mesto: prežil v ňom posledné roky života Ľudovít Štúr.\n\nModra. Štúr tu zomrel v januári 1856 a je tu aj pochovaný. Mesto má 9 055 obyvateľov.\n\nVyšiel ti tip na prvý pokus?\n\nZdroj: Slovenské národné múzeum; Štatistický úrad SR, 31. 12. 2025",
+    tagy: "#slovensko #mestovcislach #kviz #modra #stur",
+  }),
+  'mesto/okresy-s-jednym-mestom': (D) => ({
+    kontrola: D.obce.length === 2887,
+    obraz: { typ: 'kviz3d', scena: ['f1-okre-0', 'f1-okre'], posun: -50, nadpis: "Koľko okresov má len jediné mesto?", velkostNadpisu: 84, moznosti: ["8", "28", "48"], spravna: 1, vysvetlenie: "Je ich 28, viac než tretina.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+    text: "Koľko slovenských okresov má len jediné mesto?\n\n28 zo 72, ak Bratislavu aj Košice rátame ako jeden okres. Patria k nim napríklad Námestovo, Ružomberok, Bardejov či Snina.\n\nKoľko miest je vo vašom okrese?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025, vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #okres #mesto",
+  }),
+  'mesto/muzi-a-zeny': (D) => {
+    const b = body('f1-muzi');
+    return {
+      kontrola: D.obce.length === 2887,
+      obraz: { typ: 'scena', scena: ['f1-muzi-0', 'f1-muzi'], posun: 60, nadpis: "Koľko mužov pripadá na sto žien?", velkostNadpisu: 84, body: [[velke('100', 'žien'), b.zh[0], b.zh[1] - 70, '#ff8fb5'], [velke('96', 'mužov'), b.mh[0], b.mh[1] - 70, '#6fc3ff']], vy: 1395, veta: "Do 54 rokov je však mužov viac.", zaver: "Po 85. roku ich je na sto žien už len 41.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+      text: "Koľko mužov pripadá na Slovensku na sto žien?\n\n96. Pomer sa však s vekom mení:\n• do 54 rokov je viac mužov\n• vo veku 85 a viac rokov pripadá na sto žien len 41 mužov\n\nJe vás doma viac mužov alebo žien?\n\nZdroj: Štatistický úrad SR, vekové skupiny obyvateľov, 31. 12. 2025, vlastný výpočet",
+      tagy: "#slovensko #mestovcislach #muziazeny #obyvatelia #demografia",
+    };
+  },
+  'mesto/banskobystricky-kraj': (D) => {
+    const b = body('f1-bans');
+    return {
+      kontrola: D.obce.filter((o) => o.kraj === 'Banskobystrický kraj').length === 515 && D.obce.filter((o) => o.kraj === 'Banskobystrický kraj').reduce((a, o) => a + o.obyv, 0) === 608308 && D.mestaKraje[0].n === 'Banskobystrický kraj' && D.mestaKraje[0].p === 24,
+      obraz: { typ: 'scena', scena: ['f1-bans-0', 'f1-bans'], posun: 60, nadpis: "Banskobystrický kraj v troch číslach", velkostNadpisu: 76, body: [[velke('608 308', 'obyvateľov'), b.u[0], b.u[1] - 65, '#ffd84d'], [velke('515', 'obcí, z toho 24 miest'), b.l[0] + 20, b.l[1] + 60, '#7dffb4'], [velke('−45 374', 'ľudí za 10 rokov'), b.r[0] - 10, b.r[1] + 60, '#ff8a9a']], vy: 1395, veta: "", zaver: "Miest má najviac zo všetkých krajov.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+      text: "Banskobystrický kraj za 15 sekúnd:\n\n• 608 308 obyvateľov\n• 515 obcí, z toho 24 miest, najviac zo všetkých krajov\n• za desať rokov o 45 374 ľudí menej\n\nČasť rozdielu spravilo sčítanie v roku 2021, ktoré počty obyvateľov spresnilo.\n\nČo ešte by mal o Banskobystrickom kraji každý vedieť?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025 a 31. 12. 2015",
+      tagy: "#slovensko #mestovcislach #banskabystrica #banskobystrickykraj #obec",
+    };
+  },
+  // Koniec videí 1. až 14. 2. 2027
+
+  'fakticka/plna-sala': () => ({
+    obraz: { typ: 'scena', scena: ['f2-sal-0', 'f2-sal'], posun: 95, body: [['49 zo 4 757 hlasovaní', 540, 740, '#fff']], nadpis: "Koľkokrát bolo v sále všetkých 150 poslancov?", velkostNadpisu: 78, vy: 1385, veta: "Len pri 49 hlasovaniach od októbra 2023.", zaver: "Podarilo sa to len v piatich dňoch.", zdroj: "Zdroj: nrsr.sk, stav k 15. 12. 2026" },
+    text: "Všetkých 150 poslancov bolo prítomných len pri 49 zo 4 757 hlasovaní od októbra 2023.\n\nPodarilo sa to v piatich dňoch. Najviac takých hlasovaní, 23, bolo 1. decembra 2026.\n\nČakali by ste viac alebo menej?\n\nZdroj: hlasovania Národnej rady na nrsr.sk, stav k 15. 12. 2026, prezentácie sa nepočítajú",
+    tagy: "#slovensko #parlament #narodnarada #hlasovanie #cisla",
+  }),
+  'fakticka/styri-symboly': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f2-sym-0', 'f2-sym'], posun: -190, nadpis: "Koľko štátnych symbolov má Slovensko?", velkostNadpisu: 84, moznosti: ["Dva", "Tri", "Štyri"], spravna: 2, vysvetlenie: "Znak, vlajka, pečať a hymna.", zdroj: "Zdroj: Ústava SR, čl. 8" },
+    text: "Koľko štátnych symbolov má Slovenská republika?\n\nŠtyri: štátny znak, štátnu vlajku, štátnu pečať a štátnu hymnu. Vymenúva ich ústava v článku 8.\n\nNa ktorý by ste zabudli?\n\nZdroj: Ústava SR, čl. 8",
+    tagy: "#slovensko #parlament #kviz #ustava #symboly",
+  }),
+  'fakticka/volebne-hodiny': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f2-hod-0', 'f2-hod'], posun: -205, nadpis: "Do koľkej sú otvorené volebné miestnosti?", velkostNadpisu: 84, moznosti: ["Do 20.00", "Do 22.00", "Do polnoci"], spravna: 1, vysvetlenie: "Volí sa v sobotu od 7.00 do 22.00.", zdroj: "Zdroj: zákon č. 180/2014 Z. z., § 20" },
+    text: "Dokedy sa dá prísť voliť?\n\nVolí sa v jeden deň, v sobotu od 7.00 do 22.00. Ak si to vyžadujú miestne podmienky, starosta môže začiatok posunúť na skoršiu hodinu, najviac o dve hodiny.\n\nChodíte voliť ráno alebo večer?\n\nZdroj: zákon č. 180/2014 Z. z., § 20 ods. 3",
+    tagy: "#slovensko #parlament #kviz #volby #hlasovanie",
+  }),
+  'fakticka/rokovanie-po-polnoci': () => ({
+    obraz: { typ: 'scena', scena: ['f2-noc-0', 'f2-noc'], posun: 45, body: [['7 nocí', 540, 1010, '#fff']], nadpis: "V koľkých nociach poslanci rečnili po polnoci?", velkostNadpisu: 76, vy: 1385, veta: "V 7 nociach od októbra 2023.", zaver: "Zaznamenali to prepisy rozpravy.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, december 2026" },
+    text: "Od októbra 2023 pokračovala rozprava v parlamente po polnoci v siedmich nociach.\n\nSpočítali sme to z časov jednotlivých vystúpení v prepisoch Národnej rady.\n\nDokážete o polnoci ešte sústredene počúvať?\n\nZdroj: prepisy rozpravy na nrsr.sk, december 2026",
+    tagy: "#slovensko #parlament #narodnarada #rozprava #noc",
+  }),
+  'fakticka/spravodajca': () => ({
+    obraz: { typ: 'scena', scena: ['f2-spr-0', 'f2-spr'], posun: 60, nadpis: "Kto hovorí hneď po autorovi zákona?", velkostNadpisu: 86, vy: 1385, veta: "Spravodajca. Určí ho gestorský výbor.", zaver: "Povie, ako návrh vidí výbor.", zdroj: "Zdroj: zákon č. 350/1996 Z. z., § 26 a 46" },
+    text: "Keď sa v parlamente začne prerokúvať zákon, ako prvý hovorí jeho navrhovateľ. A po ňom?\n\nSpravodajca. Je to poslanec, ktorého určí gestorský výbor, teda výbor, ktorý má návrh na starosti. Musí byť v sále počas celej rozpravy.\n\nPočuli ste už o tejto úlohe?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 26, 27 a 46",
+    tagy: "#slovensko #parlament #narodnarada #zakony #vybor",
+  }),
+  'fakticka/asistenti-poslanca': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f2-asi-0', 'f2-asi'], posun: -215, nadpis: "Koľko asistentov môže mať poslanec?", velkostNadpisu: 86, moznosti: ["Jedného", "Najviac troch", "Najviac piatich"], spravna: 1, vysvetlenie: "Asistent pracuje len pre jedného poslanca.", zdroj: "Zdroj: zákon č. 120/1993 Z. z., § 4a" },
+    text: "Koľko asistentov môže mať poslanec Národnej rady?\n\nNajviac troch. Asistent musí byť bezúhonný, mať aspoň úplné stredné vzdelanie a môže pracovať len pre jedného poslanca. Zmluvu s ním uzatvára Kancelária Národnej rady.\n\nTipli ste si správne?\n\nZdroj: zákon č. 120/1993 Z. z. o platových pomeroch, § 4a ods. 2",
+    tagy: "#slovensko #parlament #kviz #narodnarada #poslanci",
+  }),
+  'fakticka/potlesk-v-sale': () => ({
+    obraz: { typ: 'scena', scena: ['f2-pot-0', 'f2-pot'], posun: 100, body: [['5 108-krát', 540, 1040, '#fff']], nadpis: "Koľkokrát zapísali v prepisoch potlesk?", velkostNadpisu: 84, vy: 1385, veta: "Viac ako 5-tisíckrát od októbra 2023.", zaver: "Aj dlhotrvajúci či búrlivý.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, december 2026" },
+    text: "V prepisoch z Národnej rady je potlesk zapísaný 5 108-krát. Počítali sme od októbra 2023 do decembra 2026.\n\nZapisovatelia pritom rozlišujú aj dlhotrvajúci či búrlivý potlesk.\n\nKedy ste naposledy tlieskali vy?\n\nZdroj: prepisy rozpravy na nrsr.sk, vlastný výpočet, december 2026",
+    tagy: "#slovensko #parlament #narodnarada #rozprava #cisla",
+  }),
+  'fakticka/volebna-kaucia': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f2-kau-0', 'f2-kau'], posun: -190, nadpis: "Od koľkých percent hlasov sa strane vráti kaucia?", velkostNadpisu: 78, moznosti: ["Od 2 %", "Od 3 %", "Od 5 %"], spravna: 0, vysvetlenie: "Menej ako 2 %? Peniaze ostanú štátu.", zdroj: "Zdroj: zákon č. 180/2014 Z. z., § 50" },
+    text: "Strana, ktorá chce kandidovať do parlamentu, musí zložiť kauciu. Je to 25-násobok priemernej mesačnej mzdy.\n\nPeniaze sa jej vrátia, ak získa aspoň 2 % hlasov. Inak ostanú v štátnom rozpočte.\n\nTipli ste si správne?\n\nZdroj: zákon č. 180/2014 Z. z., § 50, v znení od 1. 1. 2027",
+    tagy: "#slovensko #parlament #kviz #volby #kaucia",
+  }),
+  'fakticka/volby-v-piatok': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f2-pia-0', 'f2-pia'], posun: -190, nadpis: "Kde sa vo voľbách do parlamentu volí už v piatok?", velkostNadpisu: 78, moznosti: ["V nemocniciach", "V malých obciach", "Na úradoch v Amerike"], spravna: 2, vysvetlenie: "Na slovenských zastupiteľských úradoch.", zdroj: "Zdroj: zákon č. 180/2014 Z. z., § 20 ods. 4" },
+    text: "Voľby do parlamentu sú v sobotu. Na jednom mieste sa však začína už v piatok.\n\nSú to slovenské zastupiteľské úrady v štátoch Ameriky. Volí sa tam v piatok od 15.00 do 22.00 a v sobotu od 6.00 do 14.00 miestneho času. V ostatných štátoch sa na úradoch volí v sobotu od 6.00 do 21.00.\n\nVolili ste už v zahraničí?\n\nZdroj: zákon č. 180/2014 Z. z., § 20 ods. 4, v znení od 1. 1. 2027",
+    tagy: "#slovensko #parlament #kviz #volby #zahranicie",
+  }),
+  'fakticka/hymna-slohy': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f2-hym-0', 'f2-hym'], posun: -230, nadpis: "Koľko slôh piesne tvorí našu hymnu?", velkostNadpisu: 86, moznosti: ["Jedna", "Prvé dve", "Všetky"], spravna: 1, vysvetlenie: "Prvé dve slohy piesne Nad Tatrou sa blýska.", zdroj: "Zdroj: zákon č. 63/1993 Z. z., § 13" },
+    text: "Štátnou hymnou nie je celá pieseň Nad Tatrou sa blýska, len jej prvé dve slohy.\n\nHrá sa alebo spieva napríklad pri štátnych sviatkoch, pamätných dňoch a výročiach.\n\nViete ich obe naspamäť?\n\nZdroj: zákon č. 63/1993 Z. z. o štátnych symboloch, § 13",
+    tagy: "#slovensko #parlament #kviz #hymna #symboly",
+  }),
+  'fakticka/gestorsky-vybor': () => ({
+    obraz: { typ: 'scena', scena: ['f2-ges-0', 'f2-ges'], posun: 25, nadpis: "Čo je gestorský výbor?", velkostNadpisu: 96, vy: 1385, veta: "Výbor, ktorý má návrh zákona na starosti.", zaver: "Navrhne ho predseda Národnej rady.", zdroj: "Zdroj: zákon č. 350/1996 Z. z., § 71 a 79" },
+    text: "Každý návrh zákona môžu prerokovať viaceré výbory. Jeden z nich je však hlavný a volá sa gestorský.\n\nNavrhne ho predseda Národnej rady, keď návrh prideľuje výborom. Gestorský výbor rokuje o návrhu ako posledný a pripraví spoločnú správu pre plénum.\n\nPočuli ste už toto slovo?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 71 a 79",
+    tagy: "#slovensko #parlament #narodnarada #vybor #zakony",
+  }),
+  'fakticka/desat-minut': () => ({
+    obraz: { typ: 'scena', scena: ['f2-min-0', 'f2-min'], posun: 60, nadpis: "Koľko času má autor zákona na úvodnú reč?", velkostNadpisu: 82, vy: 1385, veta: "Najviac 10 minút. Rovnako aj spravodajca.", zaver: "Potom predsedajúci otvorí rozpravu.", zdroj: "Zdroj: zákon č. 350/1996 Z. z., § 26" },
+    text: "Navrhovateľ zákona má na úvodné vystúpenie najviac desať minút. Rovnako dlho môže hovoriť aj spravodajca výboru, ktorý vystúpi po ňom.\n\nAž potom predsedajúci otvorí rozpravu.\n\nStačilo by vám desať minút na vysvetlenie nového zákona?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 26 ods. 1",
+    tagy: "#slovensko #parlament #narodnarada #rozprava #zakony",
+  }),
+  'fakticka/kandidatka-150': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f2-kan-0', 'f2-kan'], posun: -185, nadpis: "Koľko ľudí môže strana dať na kandidátku?", velkostNadpisu: 82, moznosti: ["Najviac 100", "Najviac 150", "Bez obmedzenia"], spravna: 1, vysvetlenie: "Toľko, koľko je kresiel v parlamente.", zdroj: "Zdroj: zákon č. 180/2014 Z. z., § 50 ods. 5" },
+    text: "Koľko kandidátov môže mať strana vo voľbách do parlamentu?\n\nNajviac 150, teda toľko, koľko je poslaneckých kresiel. Platí to aj pre koalíciu viacerých strán.\n\nČítate kandidátku až do konca?\n\nZdroj: zákon č. 180/2014 Z. z., § 50 ods. 5",
+    tagy: "#slovensko #parlament #kviz #volby #kandidati",
+  }),
+  'fakticka/pokuta-za-hlas': () => ({
+    obraz: { typ: 'scena', scena: ['f2-pok-0', 'f2-pok'], posun: 50, nadpis: "Čo hrozí poslancovi, ktorý hlasuje za iného?", velkostNadpisu: 80, vy: 1385, veta: "Pokarhanie a pokuta 1 000 eur.", zaver: "Navrhne ju mandátový a imunitný výbor.", zdroj: "Zdroj: zákon č. 350/1996 Z. z., § 139 ods. 2" },
+    text: "Poslanec môže hlasovať len sám za seba.\n\nAk mandátový a imunitný výbor zistí, že hlasoval za iného poslanca, odporučí Národnej rade, aby mu udelila pokarhanie a pokutu 1 000 eur.\n\nJe to podľa vás primerané?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 139 ods. 2",
+    tagy: "#slovensko #parlament #narodnarada #hlasovanie #pravidla",
+  }),
+  'fakticka/otazniky': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f2-ota-0', 'f2-ota'], posun: -190, nadpis: "Koľko otáznikov je v prepisoch z parlamentu?", velkostNadpisu: 82, moznosti: ["Asi 5-tisíc", "Asi 54-tisíc", "Asi 540-tisíc"], spravna: 1, vysvetlenie: "Presne 54 311 od októbra 2023.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, december 2026" },
+    text: "V prepisoch vystúpení z Národnej rady je 54 311 otáznikov. Počítali sme od októbra 2023 do decembra 2026.\n\nKoľko z tých otázok malo podľa vás odpoveď?\n\nZdroj: prepisy rozpravy na nrsr.sk, vlastný výpočet, december 2026",
+    tagy: "#slovensko #parlament #kviz #narodnarada #rozprava",
+  }),
+  'fakticka/dovodova-sprava': () => ({
+    obraz: { typ: 'scena', scena: ['f2-dov-0', 'f2-dov'], posun: 60, nadpis: "Čo musí byť pri každom návrhu zákona?", velkostNadpisu: 84, vy: 1385, veta: "Dôvodová správa. Vysvetľuje, prečo ho treba.", zaver: "Má všeobecnú a osobitnú časť.", zdroj: "Zdroj: zákony č. 350/1996 a 400/2015 Z. z." },
+    text: "Ku každému návrhu zákona patrí dôvodová správa.\n\nVšeobecná časť opisuje súčasný stav a vysvetľuje, prečo je zmena potrebná. Osobitná časť zdôvodňuje jednotlivé ustanovenia.\n\nPrečítali ste si už niekedy nejakú?\n\nZdroj: zákon č. 350/1996 Z. z., § 68, a zákon č. 400/2015 Z. z., § 7",
+    tagy: "#slovensko #parlament #narodnarada #zakony #legislativa",
+  }),
+  'fakticka/koniec-kampane': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f2-kon-0', 'f2-kon'], posun: -235, nadpis: "Kedy sa pred voľbami končí kampaň?", velkostNadpisu: 88, moznosti: ["24 hodín vopred", "48 hodín vopred", "Týždeň vopred"], spravna: 1, vysvetlenie: "48 hodín predo dňom volieb.", zdroj: "Zdroj: zákon č. 181/2014 Z. z., § 2" },
+    text: "Kedy sa končí volebná kampaň?\n\n48 hodín predo dňom konania volieb. Začína sa dňom, keď v Zbierke zákonov vyjde rozhodnutie o vyhlásení volieb.\n\nTipli ste si správne?\n\nZdroj: zákon č. 181/2014 Z. z. o volebnej kampani, § 2 ods. 2",
+    tagy: "#slovensko #parlament #kviz #volby #kampan",
+  }),
+  'fakticka/vlada-styri-mesiace': () => ({
+    obraz: { typ: 'scena', scena: ['f2-vla-0', 'f2-vla'], posun: 30, nadpis: "Čo prebrala vláda za štyri mesiace?", velkostNadpisu: 86, cislo: 382, velkost: 150, vy: 1385, veta: "bodov na 20 schôdzach. Stĺpec je schôdza.", zaver: "Najviac, 54, ich bolo 26. augusta 2026.", zdroj: "Zdroj: rokovania.gov.sk, 19. 8. až 16. 12. 2026" },
+    text: "Od 19. augusta do 16. decembra 2026 mala vláda 20 schôdzí a na nich 382 bodov.\n\nNajviac bodov, 54, bolo na programe 26. augusta. Naopak, na jednej schôdzi sa rozhodovalo len o jedinom.\n\nPozeráte si program vlády?\n\nZdroj: programy rokovaní vlády, Úrad vlády SR, 19. 8. až 16. 12. 2026",
+    tagy: "#slovensko #parlament #vlada #rozhodnutia #cisla",
+  }),
+  'fakticka/statna-komisia': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f2-sta-0', 'f2-sta'], posun: -295, nadpis: "Koľko členov má štátna volebná komisia?", velkostNadpisu: 84, moznosti: ["10", "14", "20"], spravna: 1, vysvetlenie: "Desať delegujú strany, štyroch štátne inštitúcie.", zdroj: "Zdroj: zákon č. 180/2014 Z. z., § 13" },
+    text: "Štátna komisia pre voľby má 14 členov.\n\nDesať delegujú politické strany zastúpené v parlamente. Po jednom vyberú predseda Ústavného súdu, predseda Najvyššieho správneho súdu, generálny prokurátor a predseda Najvyššieho kontrolného úradu.\n\nSpočítali ste ich vo videu?\n\nZdroj: zákon č. 180/2014 Z. z., § 13",
+    tagy: "#slovensko #parlament #kviz #volby #komisia",
+  }),
+  'fakticka/krstne-mena': () => {
+    const b = body('f2-men');
+    return {
+      obraz: { typ: 'scena', scena: ['f2-men-0', 'f2-men'], posun: -5, nadpis: 'Ktoré krstné meno je medzi poslancami najčastejšie?', velkostNadpisu: 76, body: [["Peter", 11], ["Michal", 10], ["Ján", 10], ["Jozef", 8], ["Igor", 7], ["Richard", 7]].map(([n, p], i) => [`${n} ${p}`, 172, b['r' + i][1], '#fff']), vy: 1400, veta: 'Zo 190 poslancov od októbra 2023.', zaver: 'Peter. Medzi 190 poslancami ich je 11.', zdroj: 'Zdroj: nrsr.sk, december 2026' },
+      text: 'Od októbra 2023 bolo poslancom Národnej rady 190 ľudí vrátane náhradníkov. Najčastejšie krstné meno je Peter.\n\n• Peter: 11\n• Michal a Ján: po 10\n• Jozef: 8\n• Igor a Richard: po 7\n\nJe medzi nimi aj vaše meno?\n\nZdroj: zoznam poslancov na nrsr.sk, december 2026',
+      tagy: '#slovensko #parlament #narodnarada #mena #poslanci',
+    };
+  },
+  'fakticka/nova-strana': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f2-pod-0', 'f2-pod'], posun: -235, nadpis: "Koľko podpisov treba na novú politickú stranu?", velkostNadpisu: 80, moznosti: ["1 000", "10 000", "100 000"], spravna: 1, vysvetlenie: "Podpísať môže každý občan od 15 rokov.", zdroj: "Zdroj: zákon č. 85/2005 Z. z., § 6" },
+    text: "Kto chce založiť politickú stranu, potrebuje podpisy najmenej 10 000 občanov.\n\nPodpísať sa môže každý, kto dovŕšil 15 rokov. K podpisu treba uviesť meno, adresu trvalého pobytu a číslo občianskeho preukazu.\n\nTipli ste si správne?\n\nZdroj: zákon č. 85/2005 Z. z. o politických stranách, § 6 ods. 4",
+    tagy: "#slovensko #parlament #kviz #politika #obcan",
+  }),
+  'fakticka/casomer': () => ({
+    obraz: { typ: 'scena', scena: ['f2-cas-0', 'f2-cas'], posun: 60, body: [['2 892-krát', 540, 905, '#fff']], nadpis: "Koľkokrát rečníka zastavil časomer?", velkostNadpisu: 78, vy: 1385, veta: "Takmer 2 900-krát od októbra 2023.", zaver: "Po vypršaní času ho preruší.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, december 2026" },
+    text: "Keď poslancovi v parlamente vyprší čas, časomer ho preruší.\n\nV prepisoch od októbra 2023 do decembra 2026 je to zapísané 2 892-krát.\n\nZmestíte sa do času, keď niečo vysvetľujete?\n\nZdroj: prepisy rozpravy na nrsr.sk, vlastný výpočet, december 2026",
+    tagy: "#slovensko #parlament #narodnarada #rozprava #cisla",
+  }),
+  'fakticka/trojvrsie': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f2-tro-0', 'f2-tro'], posun: -225, nadpis: "Akej farby je trojvršie v štátnom znaku?", velkostNadpisu: 84, moznosti: ["Zelené", "Modré", "Biele"], spravna: 1, vysvetlenie: "Dvojkríž na ňom je strieborný.", zdroj: "Zdroj: Ústava SR, čl. 9" },
+    text: "Akú farbu má trojvršie v slovenskom štátnom znaku?\n\nModrú. Na strednom, vyvýšenom vŕšku stojí dvojitý strieborný kríž a štít je červený.\n\nTipli ste si správne bez pozerania?\n\nZdroj: Ústava SR, čl. 9",
+    tagy: "#slovensko #parlament #kviz #znak #symboly",
+  }),
+  'fakticka/vyhlasenie-volieb': () => ({
+    obraz: { typ: 'scena', scena: ['f2-dni-0', 'f2-dni'], posun: 10, body: [['110 dní', 740, 640, '#fff']], nadpis: "Koľko dní vopred sa vyhlasujú voľby?", velkostNadpisu: 88, vy: 1385, veta: "Najneskôr 110. Každý kameň je jeden deň.", zaver: "Vyhlási ich predseda Národnej rady.", zdroj: "Zdroj: zákon č. 180/2014 Z. z., § 56" },
+    text: "Voľby do parlamentu vyhlasuje predseda Národnej rady, a to najneskôr 110 dní predo dňom ich konania.\n\nCesta vo videu má presne 110 kameňov, jeden za každý deň.\n\nTipli by ste si viac alebo menej?\n\nZdroj: zákon č. 180/2014 Z. z., § 56 ods. 1",
+    tagy: "#slovensko #parlament #volby #narodnarada #kalendar",
+  }),
+  // 1. až 14. 2. 2027, scény f3.py
+  'fakticka/smiech-v-sale': () => ({
+    obraz: { typ: "scena", scena: ["f3-smi-0", "f3-smi"], posun: 40, body: [["rečník", 355, 600, "#fff"], ["sála", 813, 840, "#fff"]], nadpis: "Kto sa v parlamente smeje častejšie?", velkostNadpisu: 84, vy: 1385, veta: "Rečník. Prepisy to zachytili 1 413-krát.", zaver: "Smiech v sále zapísali 430-krát.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, k 15. 12. 2026" },
+    text: "Kto sa v parlamente smeje častejšie, rečník alebo sála?\n\nZapisovatelia v prepisoch značia aj smiech. Od októbra 2023 je v nich 1 413-krát poznámka, že rečník niečo povedal so smiechom. Smiech v sále zapísali 430-krát.\n\nČo naposledy rozosmialo vás?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet",
+    tagy: "#slovensko #parlament #narodnarada #rozprava #smiech",
+  }),
+  'fakticka/kolko-ministerstiev': () => ({
+    obraz: { typ: "kviz3d", scena: ["f3-min-0", "f3-min"], posun: -185, nadpis: "Koľko ministerstiev má Slovensko?", velkostNadpisu: 86, moznosti: ["13", "15", "17"], spravna: 1, vysvetlenie: "Na čele každého je člen vlády.", zdroj: "Zdroj: zákon č. 575/2001 Z. z., § 3" },
+    text: "Koľko ministerstiev má Slovensko?\n\nPätnásť. Vymenúva ich zákon o organizácii činnosti vlády a na čele každého je člen vlády.\n\nKoľko z nich by ste vymenovali spamäti?\n\nZdroj: zákon č. 575/2001 Z. z., § 3",
+    tagy: "#slovensko #parlament #kviz #vlada #ministerstvo",
+  }),
+  'fakticka/overovatel': () => ({
+    obraz: { typ: "scena", scena: ["f3-ove-0", "f3-ove"], posun: 50, nadpis: "Kto dáva pozor na správnosť hlasovania?", velkostNadpisu: 82, vy: 1385, veta: "Overovatelia Národnej rady.", zaver: "Podpisujú aj uznesenia parlamentu.", zdroj: "Zdroj: zákon č. 350/1996 Z. z., § 62" },
+    text: "Kto v parlamente dohliada na to, či hlasovanie prebehlo správne?\n\nOverovatelia Národnej rady. Zodpovedajú aj za správnosť zápisníc zo schôdzí a podpisujú uznesenia. Keď je o výsledku pochybnosť, môžu hlasy spočítať.\n\nPočuli ste už o tejto úlohe?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 62",
+    tagy: "#slovensko #parlament #narodnarada #hlasovanie #vedeliste",
+  }),
+  'fakticka/posledny-clanok-ustavy': () => ({
+    obraz: { typ: "kviz3d", scena: ["f3-cla-0", "f3-cla"], posun: -160, nadpis: "Aké číslo má posledný článok ústavy?", velkostNadpisu: 84, moznosti: ["112", "134", "156"], spravna: 2, vysvetlenie: "Hovorí, odkedy ústava platí.", zdroj: "Zdroj: Ústava SR, čl. 156" },
+    text: "Aké číslo má posledný článok slovenskej ústavy?\n\nJe to 156. Hovorí o tom, kedy ústava nadobudla účinnosť. Pribudli k nej aj články s písmenom, napríklad 7a, a tie toto číslo nezvýšili.\n\nČítali ste niekedy celú ústavu?\n\nZdroj: Ústava Slovenskej republiky č. 460/1992 Zb., čl. 156",
+    tagy: "#slovensko #parlament #kviz #ustava #vedeliste",
+  }),
+  'fakticka/zviera-v-parlamente': () => ({
+    obraz: { typ: "scena", scena: ["f3-zvi-0", "f3-zvi"], posun: 60, body: [["medveď 1 151", 171, 540, "#ffd27a"], ["pes 326", 363, 926, "#fff"], ["vlk 205", 540, 955, "#fff"], ["kôň 187", 717, 933, "#fff"], ["krava 176", 891, 993, "#fff"]], nadpis: "Ktoré zviera zaznelo v parlamente najčastejšie?", velkostNadpisu: 78, vy: 1385, veta: "Medveď. Viac ako tisíckrát.", zaver: "Vlk je až tretí.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, k 15. 12. 2026" },
+    text: "Ktoré zviera spomínajú rečníci v parlamente najčastejšie?\n\nMedveďa. Od októbra 2023 zaznel 1 151-krát.\n\n• medveď: 1 151\n• pes: 326\n• vlk: 205\n• kôň: 187\n• krava: 176\n\nSlová rátame vo všetkých tvaroch. Tipli by ste si medveďa?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet",
+    tagy: "#slovensko #parlament #narodnarada #medved #cisla",
+  }),
+  'fakticka/statny-smutok': () => ({
+    obraz: { typ: "kviz3d", scena: ["f3-smu-0", "f3-smu"], posun: -235, nadpis: "Kto vyhlasuje štátny smútok?", velkostNadpisu: 90, moznosti: ["Prezident", "Vláda", "Parlament"], spravna: 1, vysvetlenie: "Vlajky vtedy spúšťajú do pol žrde.", zdroj: "Zdroj: zákon č. 63/1993 Z. z., § 8 a 9a" },
+    text: "Kto vyhlasuje štátny smútok?\n\nVláda. Vyhlási ho pri úmrtí prezidenta, predsedu Národnej rady alebo predsedu vlády. Môže tak urobiť aj po tragédii, ktorá otriasla celou spoločnosťou.\n\nŠtátna vlajka sa vtedy spúšťa do pol žrde.\n\nTipli ste si správne?\n\nZdroj: zákon č. 63/1993 Z. z. o štátnych symboloch, § 8 a 9a",
+    tagy: "#slovensko #parlament #kviz #vlada #vlajka",
+  }),
+  'fakticka/statny-tajomnik': () => ({
+    obraz: { typ: "scena", scena: ["f3-sta-0", "f3-sta"], posun: 50, nadpis: "Kto zastupuje ministra?", velkostNadpisu: 96, vy: 1385, veta: "Štátny tajomník. Vymenúva ho vláda.", zaver: "Na vláde má len poradný hlas.", zdroj: "Zdroj: zákon č. 575/2001 Z. z., § 4" },
+    text: "Kto zastupuje ministra, keď nemôže prísť?\n\nŠtátny tajomník. Vymenúva a odvoláva ho vláda na návrh ministra. Keď zastupuje ministra na rokovaní vlády, má len poradný hlas.\n\nVedeli ste, čo táto funkcia znamená?\n\nZdroj: zákon č. 575/2001 Z. z. o organizácii činnosti vlády, § 4",
+    tagy: "#slovensko #parlament #vlada #minister #vedeliste",
+  }),
+  'fakticka/mesto-v-parlamente': () => ({
+    obraz: { typ: "scena", scena: ["f3-mes-0", "f3-mes"], posun: 60, body: [["Bratislava 1 848", 240, 765, "#ffd27a"], ["Košice 984", 891, 828, "#fff"], ["Prešov 429", 742, 874, "#fff"], ["B. Bystrica 267", 540, 1014, "#fff"], ["Nitra 162", 343, 1106, "#fff"], ["Žilina 161", 442, 872, "#fff"]], nadpis: "Ktoré mesto zaznelo v parlamente najčastejšie?", velkostNadpisu: 78, vy: 1385, veta: "Bratislava. Druhé sú Košice, tretí je Prešov.", zaver: "Takmer dvakrát častejšie než Košice.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, k 15. 12. 2026" },
+    text: "Ktoré mesto spomínajú v parlamente najčastejšie?\n\n• Bratislava: 1 848\n• Košice: 984\n• Prešov: 429\n• Banská Bystrica: 267\n• Nitra: 162\n• Žilina: 161\n\nRátame názov mesta vo všetkých tvaroch od októbra 2023.\n\nNájdete vo výbere svoje mesto?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet",
+    tagy: "#slovensko #parlament #narodnarada #mesta #cisla",
+  }),
+  'fakticka/kolko-komor': () => ({
+    obraz: { typ: "kviz3d", scena: ["f3-kom-0", "f3-kom"], posun: -205, nadpis: "Koľko komôr má náš parlament?", velkostNadpisu: 88, moznosti: ["Jednu", "Dve", "Tri"], spravna: 0, vysvetlenie: "Senát na Slovensku nemáme.", zdroj: "Zdroj: Ústava SR, čl. 72 a 73" },
+    text: "Koľko komôr má slovenský parlament?\n\nJednu. Národná rada má 150 poslancov a je jediným ústavodarným a zákonodarným orgánom. V niektorých krajinách, napríklad v Česku či Poľsku, je popri nej aj senát.\n\nTipli ste si správne?\n\nZdroj: Ústava Slovenskej republiky, čl. 72 a 73",
+    tagy: "#slovensko #parlament #kviz #narodnarada #ustava",
+  }),
+  'fakticka/generalny-prokurator': () => ({
+    obraz: { typ: "kviz3d", scena: ["f3-pro-0", "f3-pro"], posun: -240, nadpis: "Kto vymenúva generálneho prokurátora?", velkostNadpisu: 80, moznosti: ["Vláda", "Prezident", "Minister spravodlivosti"], spravna: 1, vysvetlenie: "Navrhuje ho Národná rada.", zdroj: "Zdroj: Ústava SR, čl. 150" },
+    text: "Kto vymenúva generálneho prokurátora?\n\nPrezident, a to na návrh Národnej rady. Rovnako ho aj odvoláva.\n\nGenerálny prokurátor stojí na čele prokuratúry, ktorá chráni práva a zákonom chránené záujmy ľudí aj štátu.\n\nTipli ste si správne?\n\nZdroj: Ústava Slovenskej republiky, čl. 149 a 150",
+    tagy: "#slovensko #parlament #kviz #prezident #ustava",
+  }),
+  'fakticka/demisia': () => ({
+    obraz: { typ: "scena", scena: ["f3-dem-0", "f3-dem"], posun: 55, nadpis: "Čo sa stane, keď premiér podá demisiu?", velkostNadpisu: 82, vy: 1385, veta: "Končí celá vláda, nielen on.", zaver: "Pracuje ďalej, kým nepríde nová.", zdroj: "Zdroj: Ústava SR, čl. 115 až 117" },
+    text: "Demisia je odstúpenie z funkcie. Člen vlády ju podáva prezidentovi.\n\nKeď ju podá predseda vlády, podáva ju celá vláda. Prezident ju potom poverí, aby pracovala až do vymenovania novej.\n\nVláda podá demisiu aj vždy po ustanovujúcej schôdzi nového parlamentu.\n\nVedeli ste to?\n\nZdroj: Ústava Slovenskej republiky, čl. 115 až 117",
+    tagy: "#slovensko #parlament #vlada #demisia #ustava",
+  }),
+  'fakticka/najdlhsie-slovo': () => ({
+    obraz: { typ: "scena", scena: ["f3-slo-0", "f3-slo"], posun: 40, nadpis: "Aké najdlhšie slovo zaznelo v parlamente?", velkostNadpisu: 82, vy: 1385, veta: "Má 26 písmen.", zaver: "Skúste ho povedať nahlas.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, k 15. 12. 2026" },
+    text: "Najdlhšie slovo, ktoré sme našli v prepisoch z parlamentu od októbra 2023, má 26 písmen: najkonkurencieschopnejších.\n\nHľadali sme jedno slovo bez spojovníka.\n\nPoznáte ešte dlhšie slovenské slovo?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet",
+    tagy: "#slovensko #parlament #narodnarada #slovencina #slova",
+  }),
+  'fakticka/sidlo-ustavneho-sudu': () => ({
+    obraz: { typ: "kviz3d", scena: ["f3-usu-0", "f3-usu"], posun: -215, nadpis: "V ktorom meste sídli Ústavný súd?", velkostNadpisu: 86, moznosti: ["Bratislava", "Banská Bystrica", "Košice"], spravna: 2, vysvetlenie: "Sídlo mu určuje zákon.", zdroj: "Zdroj: zákon č. 314/2018 Z. z., § 2" },
+    text: "V ktorom meste sídli Ústavný súd Slovenskej republiky?\n\nV Košiciach. Sídlo má určené priamo v zákone. Súd rozhoduje napríklad o tom, či sú zákony v súlade s ústavou.\n\nTipli ste si správne?\n\nZdroj: zákon č. 314/2018 Z. z. o Ústavnom súde, § 2; Ústava SR, čl. 125",
+    tagy: "#slovensko #parlament #kviz #kosice #ustavnysud",
+  }),
+  'fakticka/parlamentna-tlac': () => ({
+    obraz: { typ: "scena", scena: ["f3-tla-0", "f3-tla"], posun: 45, nadpis: "Čo je parlamentná tlač?", velkostNadpisu: 96, vy: 1385, veta: "Číslo, pod ktorým návrh nájdete.", zaver: "Dostanú ho všetci poslanci.", zdroj: "Zdroj: zákon č. 350/1996 Z. z., § 26" },
+    text: "Pri návrhoch zákonov často vidíte slová „parlamentná tlač“ a číslo. Čo to znamená?\n\nKaždý návrh podaný do parlamentu označí Kancelária Národnej rady číslom a doručí ho všetkým poslancom. Podľa čísla sa dá návrh ľahko nájsť.\n\nVšimli ste si už toto označenie?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 26",
+    tagy: "#slovensko #parlament #narodnarada #zakony #vedeliste",
+  }),
+  'fakticka/volebne-prieskumy': () => ({
+    obraz: { typ: "kviz3d", scena: ["f3-pri-0", "f3-pri"], posun: -240, nadpis: "Odkedy sa pred voľbami nesmú zverejniť prieskumy?", velkostNadpisu: 76, moznosti: ["Týždeň predtým", "48 hodín predtým", "Len v deň volieb"], spravna: 1, vysvetlenie: "Zákaz trvá do konca hlasovania.", zdroj: "Zdroj: zákon č. 181/2014 Z. z., § 17" },
+    text: "Odkedy sa pred voľbami nesmú zverejňovať výsledky volebných prieskumov?\n\nZákaz platí 48 hodín predo dňom volieb a v deň volieb až do skončenia hlasovania. Týka sa aj volebných ankiet.\n\nSledujete prieskumy pred voľbami?\n\nZdroj: zákon č. 181/2014 Z. z. o volebnej kampani, § 17 ods. 3",
+    tagy: "#slovensko #parlament #kviz #volby #prieskum",
+  }),
+  'fakticka/sused-v-parlamente': () => ({
+    obraz: { typ: "scena", scena: ["f3-sse-0", "f3-sse"], posun: 60, body: [["2 028", 170, 1238, "#fff"], ["1 992", 355, 1238, "#fff"], ["1 000", 540, 1238, "#fff"], ["941", 725, 1238, "#fff"], ["670", 910, 1238, "#fff"]], nadpis: "Ktorý sused zaznel v parlamente najčastejšie?", velkostNadpisu: 80, vy: 1385, veta: "Ukrajina, tesne pred Českom.", zaver: "Najmenej často Rakúsko.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, k 15. 12. 2026" },
+    text: "Ktorého zo susedov spomínajú v parlamente najčastejšie?\n\n• Ukrajina: 2 028\n• Česko: 1 992\n• Poľsko: 1 000\n• Maďarsko: 941\n• Rakúsko: 670\n\nRátame názvy krajín vo všetkých tvaroch od októbra 2023.\n\nČakali by ste iné poradie?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet",
+    tagy: "#slovensko #parlament #narodnarada #susedia #cisla",
+  }),
+  'fakticka/farby-vlajky': () => ({
+    obraz: { typ: "kviz3d", scena: ["f3-vla-0", "f3-vla2"], posun: -180, nadpis: "V akom poradí idú farby na vlajke zhora?", velkostNadpisu: 82, moznosti: ["Červená, modrá, biela", "Modrá, biela, červená", "Biela, modrá, červená"], spravna: 2, vysvetlenie: "Pruhy sú rovnako široké.", zdroj: "Zdroj: zákon č. 63/1993 Z. z., § 7" },
+    text: "V akom poradí idú zhora farby na slovenskej vlajke?\n\nBiela, modrá, červená. Všetky tri pruhy sú rovnako široké a na prednej časti je štátny znak.\n\nVedeli by ste ju nakresliť spamäti?\n\nZdroj: zákon č. 63/1993 Z. z. o štátnych symboloch, § 7",
+    tagy: "#slovensko #parlament #kviz #vlajka #symboly",
+  }),
+  'fakticka/sprava-o-stave-republiky': () => ({
+    obraz: { typ: "scena", scena: ["f3-spr-0", "f3-spr"], posun: 72, nadpis: "Kto podáva správu o stave republiky?", velkostNadpisu: 84, vy: 1385, veta: "Prezident. A podáva ju parlamentu.", zaver: "Určuje to ústava.", zdroj: "Zdroj: Ústava SR, čl. 102" },
+    text: "Kto podáva správu o stave republiky?\n\nPrezident. Podľa ústavy podáva Národnej rade správy o stave Slovenskej republiky a o závažných politických otázkach.\n\nPočúvali ste ju už niekedy celú?\n\nZdroj: Ústava Slovenskej republiky, čl. 102 ods. 1 písm. p)",
+    tagy: "#slovensko #parlament #narodnarada #prezident #ustava",
+  }),
+  'fakticka/co-si-vziat-k-volbam': () => ({
+    obraz: { typ: "kviz3d", scena: ["f3-oby-0", "f3-oby"], posun: -200, nadpis: "Čo musíte ukázať vo volebnej miestnosti?", velkostNadpisu: 80, moznosti: ["Rodný list", "Občiansky preukaz", "Oznámenie z pošty"], spravna: 1, vysvetlenie: "Bez neho voliť nemôžete.", zdroj: "Zdroj: zákon č. 180/2014 Z. z., § 24" },
+    text: "Čo si treba vziať do volebnej miestnosti?\n\nObčiansky preukaz. Volič ním preukazuje svoju totožnosť. Potom dostane hlasovací lístok a obálku. Kto totožnosť nepreukáže do skončenia hlasovania, voliť nemôže.\n\nMáte svoj preukaz platný?\n\nZdroj: zákon č. 180/2014 Z. z. o podmienkach výkonu volebného práva, § 24 ods. 2",
+    tagy: "#slovensko #parlament #kviz #volby #obciansky",
+  }),
+  'fakticka/ratifikacia': () => ({
+    obraz: { typ: "scena", scena: ["f3-rat-0", "f3-rat"], posun: 45, nadpis: "Čo je ratifikácia?", velkostNadpisu: 100, vy: 1385, veta: "Potvrdenie medzinárodnej zmluvy.", zaver: "Dôležité zmluvy najprv schváli parlament.", zdroj: "Zdroj: Ústava SR, čl. 7, 86 a 102" },
+    text: "Čo je ratifikácia?\n\nZáverečné potvrdenie medzinárodnej zmluvy, ktorým sa ňou štát zaviaže. Ratifikuje ju prezident, ktorý to môže preniesť na vládu.\n\nPri dôležitých zmluvách, napríklad o ľudských právach alebo vojenských, musí najprv vysloviť súhlas Národná rada.\n\nPočuli ste už toto slovo v správach?\n\nZdroj: Ústava Slovenskej republiky, čl. 7 ods. 4, čl. 86 a 102",
+    tagy: "#slovensko #parlament #narodnarada #ustava #vedeliste",
+  }),
+  'fakticka/sudca-ustavneho-sudu': () => ({
+    obraz: { typ: "kviz3d", scena: ["f3-sud-0", "f3-sud"], posun: -240, nadpis: "Na koľko rokov je vo funkcii ústavný sudca?", velkostNadpisu: 80, moznosti: ["Na 5 rokov", "Na 12 rokov", "Doživotne"], spravna: 1, vysvetlenie: "Druhýkrát ho vymenovať nemožno.", zdroj: "Zdroj: Ústava SR, čl. 134" },
+    text: "Na koľko rokov je vo funkcii sudca Ústavného súdu?\n\nNa dvanásť. Vymenúva ho prezident na návrh Národnej rady a ten istý človek ním môže byť len raz. Súd má trinásť sudcov.\n\nTipli ste si správne?\n\nZdroj: Ústava Slovenskej republiky, čl. 134",
+    tagy: "#slovensko #parlament #kviz #ustava #ustavnysud",
+  }),
+  'fakticka/sviatky-v-praci': () => ({
+    obraz: { typ: "scena", scena: ["f3-svi-0", "f3-svi"], posun: 60, nadpis: "Koľko štátnych sviatkov je pracovných?", velkostNadpisu: 84, vy: 1385, veta: "Tri zo šiestich, od septembra do novembra.", zaver: "Napríklad 17. november.", zdroj: "Zdroj: zákon č. 241/1993 Z. z., § 1 a 2" },
+    text: "Štátny sviatok nemusí znamenať voľno.\n\nSlovensko má šesť štátnych sviatkov. Tri z nich sú dňami pracovného pokoja: 1. január, 5. júl a 29. august.\n\nPri zvyšných troch sa pracuje: 1. september, 28. október a 17. november.\n\nVedeli by ste povedať, čo si v tie dni pripomíname?\n\nZdroj: zákon č. 241/1993 Z. z. o štátnych sviatkoch, § 1 a 2, v znení od 29. 10. 2026",
+    tagy: "#slovensko #parlament #sviatky #volno #vedeliste",
+  }),
+  // Doplatky na 1. až 14. februára 2027 (scény februar-1-doplatky.py). Čísla zo zoznamu liekov po 1. 2. prepočítať.
+  ...Object.fromEntries([
+    ['kto-lieci-migrenu', 'mig', 'neuro', -180, 'Ku komu ísť s\u00a0častou migrénou?', 88, ['Urológ', 'Dermatológ', 'Neurológ'], 2, 553, 113, 'Hlava ťa bolí tak, že ti prekáža svetlo aj hluk, a vracia sa to. Ku komu ísť?', 'Neurológ. Venuje sa chorobám mozgu a nervov a patrí k nim aj migréna.', 'Začni u svojho všeobecného lekára, na vyšetrenie ťa pošle on. Zapisuj si, kedy ťa hlava bolí a čo tomu predchádzalo, lekárovi to pomôže.\n\nNajsilnejšia bolesť hlavy v živote, ochrnutie, porucha reči alebo vedomia je dôvod volať 155.', 'Trápi migréna aj teba?', '#migrena'],
+    ['kto-lieci-koleno', 'kol', 'ortoped', -195, 'Ktorý lekár sa stará o\u00a0boľavé koleno?', 86, ['Kardiológ', 'Ortopéd', 'Endokrinológ'], 1, 515, 115, 'Koleno bolí po behu, na schodoch aj v noci. Kto sa oň postará?', 'Ortopéd. Lieči kosti, kĺby, šľachy a väzy.', 'S dlhšou bolesťou začni u všeobecného lekára. Po čerstvom úraze, keď sa na nohu nevieš postaviť, choď na chirurgiu alebo úrazovú ambulanciu.', 'Čo dalo tvojmu kolenu najviac zabrať?', '#koleno'],
+    ['kto-lieci-ucho', 'ucho', 'orl', -165, 'Ku komu ísť, keď ťa dlho bolí ucho?', 86, ['ORL lekár', 'Očný lekár', 'Alergológ'], 0, 354, 100, 'Ucho bolí už niekoľko dní. Ku komu ísť?', 'ORL lekár. Skratka znamená otorinolaryngológia, teda ucho, nos a hrdlo.', 'Začni u svojho všeobecného lekára, dieťa vezmi k pediatrovi. Do ucha nič nestrkaj, ani vatovú tyčinku.\n\nNáhla strata sluchu alebo opuch za uchom nepočká, k lekárovi choď ešte v ten deň.', 'Vedel si, čo znamená skratka ORL?', '#orl'],
+    ['kto-lieci-pluca', 'plu', 'pneumo', -190, 'Ktorý lekár sa stará o\u00a0pľúca?', 88, ['Pneumológ', 'Hematológ', 'Nefrológ'], 0, 192, 75, 'Kašeľ trvá týždne alebo ti dochádza dych. Kto sa venuje pľúcam?', 'Pneumológ. Po starom sa mu hovorí aj pľúcny lekár.', 'Hematológ sa venuje krvi a nefrológ obličkám. S kašľom, ktorý trvá viac ako tri týždne, choď k všeobecnému lekárovi, ten rozhodne o ďalšom vyšetrení.\n\nKeď sa ti náhle zle dýcha alebo vykašliavaš krv, volaj 155.', 'Kedy si si naposledy nechal vypočuť pľúca?', '#pluca'],
+    ['kto-lieci-krcove-zily', 'zil', 'angio', -185, 'Ktorý lekár sa venuje kŕčovým žilám?', 84, ['Hepatológ', 'Reumatológ', 'Angiológ'], 2, 110, 44, 'Nohy sú večer ťažké a na lýtku sa vlnia žily. Ktorý lekár sa im venuje?', 'Angiológ, lekár pre cievy.', 'Keď treba zákrok, pokračuje cievny chirurg. Hepatológ sa venuje pečeni a reumatológ kĺbom.\n\nJedna noha zrazu opuchnutá, teplá a boľavá môže znamenať zrazeninu. S tým choď k lekárovi hneď.', 'Poznal si toto slovo?', '#cievy'],
+    ['co-je-fblr', 'reh', 'rehab', -205, 'Čomu sa venuje lekár so\u00a0skratkou FBLR?', 84, ['Röntgenu', 'Rehabilitácii', 'Krvi'], 1, 455, 140, 'Na dverách ambulancie visí skratka FBLR. Čo znamená?', 'Fyziatria, balneológia a liečebná rehabilitácia. Tento lekár navrhuje cvičenie, elektroliečbu aj kúpele.', 'Zájdeš k nemu napríklad po operácii, úraze alebo s bolesťou chrbta. Procedúry potom robí fyzioterapeut.', 'Bol si už na rehabilitácii?', '#rehabilitacia'],
+  ].map(([id, sc, odb, posun, nadpis, velkostNadpisu, moznosti, spravna, pocet, miest, uvod, odpoved, rada, otazka, tag]) => [`doplatky/${id}`, (D) => {
+    const O = D.odbory[odb];
+    return {
+      kontrola: O.pocet === pocet && O.miest === miest,
+      obraz: { typ: 'kviz3d', scena: [`f1-${sc}-0`, `f1-${sc}`], posun, nadpis, velkostNadpisu, moznosti, spravna, vysvetlenie: `Ambulancií má ${pocet} v ${miest} mestách a obciach.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `${uvod}\n\n${odpoved} Na Slovensku má ${pocet} ambulancií v ${miest} mestách a obciach, najviac v kraji ${O.kraje[0][0].replace(/ý$/, 'om')} (${O.kraje[0][1]}) a ${O.kraje[1][0].replace(/ý$/, 'om')} (${O.kraje[1][1]}).\n\n${rada}\n\n${otazka}\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`.replace(/v kraji (\S+) \((\d+)\) a (\S+) \((\d+)\)/, 'v $1 ($2) a $3 kraji ($4)'),
+      tagy: `#slovensko #doplatkyliekov #zdravie #kviz ${tag}`,
+    };
+  }])),
+  'doplatky/kde-sa-da-rodit': (D) => {
+    const P = D.februar.porodnice, m = [...new Set(P.map((x) => x.m))].sort((a, b) => a.localeCompare(b, 'sk'));
+    return {
+      kontrola: P.length === 42 && m.length === 40,
+      obraz: { typ: 'scena', scena: ['f1-por-0', 'f1-por'], nadpis: 'Kde všade sa na Slovensku dá rodiť?', velkostNadpisu: 84, vy: 1385, veta: `V ${P.length} nemocniciach. Kočík je jedna z nich.`, zaver: `Nájdeš ich v ${m.length} mestách.`, zdroj: 'Zdroj: MZ SR, programy nemocníc 2026' },
+      text: `Pôrodnícky program má na Slovensku ${P.length} nemocníc v ${m.length} mestách:\n\n${m.join(', ')}.\n\nPôrodnicu si môžeš vybrať, nemusí byť tá najbližšia. Pri rizikovom tehotenstve ti lekár odporučí väčšiu nemocnicu.\n\nV ktorej z nich si sa narodil ty?\n\nZdroj: Ministerstvo zdravotníctva SR, programy nemocníc, rok 2026, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #porodnica #mapa',
+    };
+  },
+  'doplatky/polovica-baleni-do-eura': (D) => ({
+    kontrola: D.februar.doEura > 0.5 && D.februar.doEura < 0.55,
+    obraz: { typ: 'kviz3d', scena: ['f1-dop-0', 'f1-dop'], posun: -185, nadpis: 'Koľko najviac doplatíš za polovicu balení v zozname?', velkostNadpisu: 76, moznosti: ['1 euro', '5 eur', '10 eur'], spravna: 0, vysvetlenie: 'Druhá polovica balení má doplatok vyšší.', zdroj: `Zdroj: MZ SR, zoznam od ${D.zoznam.den}` },
+    text: `Zoradili sme všetky balenia liekov, ktoré prepláca poisťovňa, od najnižšieho doplatku po najvyšší. Ako vyzerá prvá polovica?\n\nZa každé balenie v nej doplatíš najviac jedno euro. Pri mnohých je to rovných 0 €.\n\nAk je tvoj liek v tej drahšej polovici, spýtaj sa lekára alebo lekárnika na náhradu s rovnakou látkou.\n\nTipol si správne?\n\nZdroj: MZ SR, zoznam kategorizovaných liekov platný od ${D.zoznam.den}, vlastný výpočet`,
+    tagy: '#slovensko #doplatkyliekov #lieky #kviz #doplatok',
+  }),
+  'doplatky/kde-lieci-onkolog': (D) => {
+    const O = D.odbory.onko;
+    return {
+      kontrola: O.pocet === 188 && O.miest === 50,
+      obraz: { typ: 'scena', scena: ['f1-onk-0', 'f1-onk'], nadpis: 'Kde má ambulanciu onkológ?', velkostNadpisu: 90, vy: 1385, veta: `V ${O.miest} mestách a obciach. Tam je stužka.`, zaver: `Ambulancií je na Slovensku ${O.pocet}.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `Dnes je Svetový deň proti rakovine.\n\nKlinický onkológ má na Slovensku ${O.pocet} ambulancií v ${O.miest} mestách a obciach. Čím väčšia stužka, tým viac ich v meste je.\n\n${O.kraje.map(([n, p]) => `• ${n}: ${p}`).join('\n')}\n\nK onkológovi ťa pošle lekár. Cestu na onkologickú liečbu sanitkou ti môže navrhnúť, za ňu nedoplácaš.\n\nPošli to niekomu, kto práve potrebuje podporu.\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, zákon č. 577/2004 Z. z., § 3, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #denprotirakovine #onkologia',
+    };
+  },
+  'doplatky/velmi-caste-v-letaku': () => ({
+    obraz: { typ: 'scena', scena: ['f1-vel-0', 'f1-vel'], posun: 20, nadpis: 'Čo v letáku znamená „veľmi časté“?', velkostNadpisu: 86, vy: 1385, veta: 'Účinok má viac ako jeden z desiatich ľudí.', zaver: 'Zriedkavý má menej ako jeden z tisíc.', zdroj: 'Zdroj: príbalové letáky, ŠÚKL' },
+    text: 'Leták píše „veľmi časté nežiaduce účinky“. Koľko ľudí to je?\n\n• veľmi časté: viac ako 1 z 10\n• časté: najviac 1 z 10\n• menej časté: najviac 1 zo 100\n• zriedkavé: najviac 1 z 1 000\n• veľmi zriedkavé: najviac 1 z 10 000\n\nDvadsať postáv vo videu je príklad, tri z nich účinok majú. Aj pri častom účinku ho väčšina ľudí nemusí pocítiť.\n\nKeď ťa niečo v letáku vystraší, liek sám nevysaď a zavolaj lekárovi alebo lekárnikovi.\n\nČítaš leták celý?\n\nZdroj: príbalové letáky liekov, ŠÚKL',
+    tagy: '#slovensko #doplatkyliekov #lieky #letak #lekarnik',
+  }),
+  'doplatky/najdrahsie-balenie': (D) => ({
+    kontrola: D.februar.najdrahsie[0] > 300000 && D.februar.najdrahsie[0] < 320000 && D.februar.najdrahsie[1] === 0,
+    obraz: { typ: 'kviz3d', scena: ['f1-naj-0', 'f1-naj'], posun: -185, nadpis: 'Koľko stojí najdrahšie balenie v zozname liekov?', velkostNadpisu: 78, moznosti: ['Vyše 3-tisíc eur', 'Vyše 30-tisíc eur', 'Vyše 300-tisíc eur'], spravna: 2, vysvetlenie: 'Pacient naň nedopláca, hradí ho poisťovňa.', zdroj: `Zdroj: MZ SR, zoznam od ${D.zoznam.den}` },
+    text: `Koľko stojí najdrahšie balenie v zozname liekov, ktoré hradí poisťovňa?\n\nVyše 300-tisíc eur. Doplatok pacienta je 0 €, celú sumu platí poisťovňa z odvodov nás všetkých.\n\nTakéto lieky sú pre ľudí s vážnymi chorobami. Predpisujú ich len špecialisti a liečbu vopred schvaľuje poisťovňa.\n\nTipol si si toľko?\n\nZdroj: MZ SR, zoznam kategorizovaných liekov platný od ${D.zoznam.den}`,
+    tagy: '#slovensko #doplatkyliekov #lieky #kviz #poistovna',
+  }),
+  'doplatky/kolko-je-latok': (D) => ({
+    kontrola: D.februar.latok > 900 && D.februar.latok < 950,
+    obraz: { typ: 'scena', scena: ['f1-lat-0', 'f1-lat'], posun: 40, nadpis: 'Koľko rôznych látok je v liekoch zo zoznamu?', velkostNadpisu: 80, vy: 1385, veta: 'Vyše deväťsto. Guľôčka je jedna látka.', zaver: 'Rovnaká látka býva vo viacerých liekoch.', zdroj: `Zdroj: MZ SR, zoznam od ${D.zoznam.den}` },
+    text: `V zozname liekov, ktoré prepláca poisťovňa, je vyše 4 500 balení. Rôznych účinných látok a ich kombinácií je v nich však len niečo vyše 900.\n\nPrečo? Tú istú látku predáva viac výrobcov, v rôznej sile a veľkosti balenia. Názov na krabičke je iný, látka rovnaká.\n\nÚčinnú látku nájdeš na krabičke hneď pod názvom lieku. Oplatí sa ju poznať, aby si nebral to isté dvakrát.\n\nVieš, aká látka je v tvojom lieku?\n\nZdroj: MZ SR, zoznam kategorizovaných liekov platný od ${D.zoznam.den}, vlastný výpočet`,
+    tagy: '#slovensko #doplatkyliekov #lieky #ucinnalatka #lekaren',
+  }),
+  'doplatky/zubar-len-pre-deti': (D) => {
+    const O = D.odbory.detskyZubar, b = body('f1-zub');
+    return {
+      kontrola: O.pocet === 22 && O.miest === 10,
+      obraz: { typ: 'scena', scena: ['f1-zub-0', 'f1-zub'], nadpis: 'Kde má ambulanciu zubár len pre deti?', velkostNadpisu: 84, body: O.mesta.slice(0, 2).map(([n, p]) => [`<b>${p}</b>`, b[n][0] + (n === 'Bratislava' ? 58 : 0), b[n][1] - 62, '#ffd1f0']), vy: 1385, veta: `V ${O.miest} mestách a obciach, spolu ich je ${O.pocet}.`, zaver: 'Inde deti ošetrí aj bežný zubár.', zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `Detský zubár, celým názvom špecialista na detské zubné lekárstvo, má na Slovensku ${O.pocet} ambulancií:\n\n${O.mesta.map(([n, p]) => `• ${n}: ${p}`).join('\n')}\n\nAk ho nemáte nablízku, dieťa ošetrí aj bežný zubár. Prvú prehliadku netreba odkladať, najlepšie je prísť skôr, ako niečo zabolí.\n\nBojí sa tvoje dieťa zubára?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #deti #zubar',
+    };
+  },
+  'doplatky/co-je-interakcia': () => ({
+    obraz: { typ: 'scena', scena: ['f1-int-0', 'f1-int'], nadpis: 'Čo znamená slovo interakcia?', velkostNadpisu: 88, vy: 1385, veta: 'Jeden liek zmení účinok druhého.', zaver: 'Lekárovi povedz všetko, čo\u00a0užívaš.', zdroj: 'Zdroj: ŠÚKL, členenie príbalového letáka' },
+    text: 'Interakcia znamená, že sa dva lieky v tele ovplyvnia. Jeden môže účinok druhého zosilniť, zoslabiť alebo pridať nežiaduci účinok.\n\nNemusí ísť len o lieky na predpis. Patria sem aj voľnopredajné lieky, bylinky, výživové doplnky a niektoré jedlá.\n\nČo pomáha:\n• maj pri sebe zoznam všetkého, čo užívaš,\n• ukáž ho každému lekárovi aj lekárnikovi,\n• v letáku si prečítaj časť „Iné lieky a…“ v druhej kapitole.\n\nMáš taký zoznam v telefóne?\n\nZdroj: ŠÚKL, členenie príbalového letáka',
+    tagy: '#slovensko #doplatkyliekov #lieky #letak #lekarnik',
+  }),
+  'doplatky/co-znamena-rp': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f1-rp-0', 'f1-rp'], posun: -215, nadpis: 'Na recepte býva skratka Rp. Čo\u00a0znamená?', velkostNadpisu: 82, moznosti: ['Recept platí', 'Vezmi', 'Rýchla pomoc'], spravna: 1, vysvetlenie: 'Z latinského recipe. Je to odkaz pre lekárnika.', zdroj: 'Zdroj: latinské recipe, teda „vezmi“' },
+    text: 'Skratka Rp. sa na recepty píše celé stáročia. Čo znamená?\n\n„Vezmi.“ Pochádza z latinského slova recipe. Lekár ňou kedysi hovoril lekárnikovi, aby vzal vymenované prísady a liek z nich pripravil. Od toho istého slova máme aj recept.\n\nDnes chodí väčšina receptov elektronicky a papier k nim netreba.\n\nTipol si správne?\n\nZdroj: latinské recipe, rozkazovací spôsob slovesa recipere (vziať, prijať)',
+    tagy: '#slovensko #doplatkyliekov #lekaren #kviz #recept',
+  }),
+  'doplatky/kde-robia-ct': (D) => {
+    const O = D.odbory.ct, b = body('f1-ct');
+    return {
+      kontrola: O.pocet === 68 && O.miest === 33 && O.mesta[0][1] === 12 && O.mesta[1][1] === 8 && O.mesta[2][1] === 7,
+      obraz: { typ: 'scena', scena: ['f1-ct-0', 'f1-ct'], nadpis: 'Kam sa chodí na\u00a0CT vyšetrenie?', velkostNadpisu: 88, body: O.mesta.slice(0, 3).map(([n, p]) => [`<b>${p}</b>`, b[n][0] + (n === 'Bratislava' ? 58 : 0), b[n][1] - 34, '#ffd27a']), vy: 1385, veta: 'Každý prstenec je jedno pracovisko.', zaver: `Spolu ich je ${O.pocet} v ${O.miest} mestách.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `Na počítačovú tomografiu, teda CT, sa na Slovensku chodí do ${O.miest} miest. Pracovísk je spolu ${O.pocet}:\n\n${O.mesta.slice(0, 5).map(([n, p]) => `• ${n}: ${p}`).join('\n')}\n\nČo je iné ako pri magnetickej rezonancii? CT používa röntgenové žiarenie a trvá kratšie. Na vyšetrenie ťa pošle lekár.\n\nPovedz vopred, ak si tehotná, máš choré obličky alebo alergiu na kontrastnú látku.\n\nBol si už na CT?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #ct #vysetrenie',
+    };
+  },
+  'doplatky/lieky-bez-nahrady': (D) => ({
+    kontrola: D.februar.jediny / D.zoznam.spolu > 0.33 && D.februar.jediny / D.zoznam.spolu < 0.37,
+    obraz: { typ: 'scena', scena: ['f1-nah-0', 'f1-nah'], nadpis: 'Má každý liek v zozname lacnejšiu náhradu?', velkostNadpisu: 80, vy: 1385, veta: 'Nie. Asi tretina balení nemá dvojníka.', zaver: 'Ostatné sa oplatí porovnať.', zdroj: `Zdroj: MZ SR, zoznam od ${D.zoznam.den}` },
+    text: `„Nemáte niečo lacnejšie?“ Pri mnohých liekoch lekárnik náhradu ponúkne, no nie pri všetkých.\n\nAsi tretina balení, ktoré prepláca poisťovňa, je v zozname jediná svojho druhu. Niet pri nich iné balenie s rovnakou látkou, silou a veľkosťou.\n\nPri zvyšných dvoch tretinách je na výber a doplatky sa môžu líšiť.\n\nO výmene lieku sa vždy poraď s lekárom alebo lekárnikom.\n\nPýtaš sa v lekárni na náhradu?\n\nZdroj: MZ SR, zoznam kategorizovaných liekov platný od ${D.zoznam.den}, vlastný výpočet`,
+    tagy: '#slovensko #doplatkyliekov #lieky #nahrada #lekaren',
+  }),
+  'doplatky/co-je-biologicky-liek': () => ({
+    obraz: { typ: 'scena', scena: ['f1-bio-0', 'f1-bio'], posun: 20, nadpis: 'Čo je to biologický liek?', velkostNadpisu: 94, vy: 1385, veta: 'Jeho účinnú látku vytvorili živé bunky.', zaver: 'Nie je to liek z byliniek.', zdroj: 'Zdroj: EMA a Európska komisia' },
+    text: 'Slovo „biologický“ tu neznamená z prírody ani z byliniek.\n\nBiologický liek má účinnú látku, ktorú vytvorili živé bunky alebo organizmy. Často sú to veľké bielkoviny, oveľa zložitejšie než látka v bežnej tabletke. Pomáhajú napríklad pri niektorých zápalových a nádorových chorobách.\n\nKeď originálnemu lieku skončí ochrana, môže prísť podobný biologický liek. Aj ten musí dokázať rovnakú kvalitu, bezpečnosť a účinnosť.\n\nPočul si o nich už?\n\nZdroj: Európska agentúra pre lieky a Európska komisia, informácie pre pacientov o biologicky podobných liekoch',
+    tagy: '#slovensko #doplatkyliekov #lieky #biologickaliecba #ema',
+  }),
+  'doplatky/reprodukcna-medicina': (D) => {
+    const O = D.odbory.repro, b = body('f1-rep');
+    return {
+      kontrola: O.pocet === 27 && O.miest === 9,
+      obraz: { typ: 'scena', scena: ['f1-rep-0', 'f1-rep'], nadpis: 'Kam ísť, keď sa\u00a0nedarí počať dieťa?', velkostNadpisu: 84, body: O.mesta.slice(0, 1).map(([n, p]) => [`<b>${p}</b>`, b[n][0] + (n === 'Bratislava' ? 58 : 0), b[n][1] - 62, '#ffb0cf']), vy: 1385, veta: `Reprodukčnú medicínu nájdeš v ${O.miest} mestách.`, zaver: `Ambulancií je spolu ${O.pocet}.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `Keď sa bábätko nedarí, nie ste v tom sami. Ambulancie reprodukčnej medicíny sú na Slovensku v ${O.miest} mestách a je ich ${O.pocet}:\n\n${O.mesta.map(([n, p]) => `• ${n}: ${p}`).join('\n')}\n\nPrvý krok býva rozhovor s gynekológom, muž sa môže obrátiť na urológa. Vyšetrenie sa týka oboch.\n\nNa podmienky úhrady sa pýtaj svojej poisťovne ešte pred začiatkom liečby.\n\nPošli to niekomu, komu to môže pomôcť.\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #rodina #babatko',
+    };
+  },
+  'doplatky/darca-krvi-vaha': () => ({
+    obraz: { typ: 'kviz3d', scena: ['f1-krv-0', 'f1-krv'], posun: -175, nadpis: 'Koľko musíš vážiť, aby si mohol darovať krv?', velkostNadpisu: 80, moznosti: ['Aspoň 40 kg', 'Aspoň 50 kg', 'Aspoň 60 kg'], spravna: 1, vysvetlenie: 'Treba byť aj zdravý a mať aspoň 18\u00a0rokov.', zdroj: 'Zdroj: Slovenský Červený kríž' },
+    text: 'Koľko musíš vážiť, aby si mohol darovať krv?\n\nAspoň 50 kilogramov. Darcom môže byť zdravý človek od 18 do 60 rokov.\n\nPred odberom vyplníš dotazník a krv ti skontroluje lekár, ten aj rozhodne, či môžeš darovať. Zober si doklad totožnosti a kartičku poistenca, dosť pi a ľahko sa najedz.\n\nUž si niekedy daroval? Napíš, ako to bolo prvýkrát.\n\nZdroj: Slovenský Červený kríž, informácie pre prvodarcov',
+    tagy: '#slovensko #doplatkyliekov #darcovstvokrvi #kviz #pomoc',
+  }),
+  'doplatky/kde-je-kardiolog': (D) => {
+    const O = D.odbory.kardio;
+    return {
+      kontrola: O.pocet === 385 && O.miest === 98,
+      obraz: { typ: 'scena', scena: ['f1-kar-0', 'f1-kar'], nadpis: 'Kde sa ti lekár pozrie na\u00a0srdce?', velkostNadpisu: 88, vy: 1385, veta: `Kardiológa má ${O.miest} miest a obcí.`, zaver: `Ambulancií je na Slovensku ${O.pocet}.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `Na Valentína o srdci trochu inak. Kardiológ má na Slovensku ${O.pocet} ambulancií v ${O.miest} mestách a obciach:\n\n${O.kraje.map(([n, p]) => `• ${n}: ${p}`).join('\n')}\n\nPošle ťa k nemu tvoj všeobecný lekár. Ten ti vie aj zmerať tlak a skontrolovať cholesterol.\n\nTlak na hrudi, ktorý neprechádza, dýchavica alebo studený pot je dôvod volať 155.\n\nKomu dnes pošleš srdce z tejto mapy?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #srdce #valentin',
+    };
+  },
+  'doplatky/homeopaticky-liek': () => ({
+    obraz: { typ: 'scena', scena: ['f1-hom-0', 'f1-hom'], posun: 10, nadpis: 'Čo znamená nápis „homeopatický liek“?', velkostNadpisu: 82, vy: 1385, veta: 'Úrad pri ňom často neposudzuje účinnosť.', zaver: 'Vtedy to musí byť napísané na\u00a0obale.', zdroj: 'Zdroj: zákon č. 362/2011 Z. z., § 50 a § 53' },
+    text: 'Na krabičke je napísané „homeopatický liek“. Čo to znamená?\n\nTakýto liek môže získať zjednodušenú registráciu. Úrad pri nej kontroluje kvalitu a stupeň zriedenia, výrobca však nemusí dokazovať, že liek účinkuje. Na obale preto musí byť napísané „Homeopatický liek bez schválených terapeutických indikácií“.\n\nVo videu je nakreslené postupné riedenie látky.\n\nHomeopatickým liekom si nenahrádzaj liečbu, ktorú ti určil lekár. Poraď sa s ním alebo s lekárnikom.\n\nVšimol si si už tento nápis?\n\nZdroj: zákon č. 362/2011 Z. z., § 50 a § 53, stav k 30. 12. 2026',
+    tagy: '#slovensko #doplatkyliekov #lieky #homeopatia #lekaren',
+  }),
 };

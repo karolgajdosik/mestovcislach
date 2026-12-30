@@ -3,7 +3,7 @@
 // mesto, poradie miest podľa priemerného počtu bodov (functions/api/sutaz.ts – len počty hráčov a bodov za mesto).
 import Base from '../layouts/Base.astro';
 import '../styles/stranka.css';
-import PoslatZnamemu from '../components/PoslatZnamemu.astro';
+import KvizHra from '../components/KvizHra.astro';
 import { MESTA } from '../mesta';
 import { ukazovatele } from '../lib/ukazovatele';
 
@@ -12,56 +12,41 @@ const u = ukazovatele().filter((x) => Object.keys(x.hodnoty).length >= 6)
   .map(({ id, nazov, jednotka, des, hodnoty, rok, zdroj, otazka }) => ({ id, nazov, jednotka, des, hodnoty, rok, zdroj, otazka }));
 ---
 <Base title="Súťaž miest – týždenný kvíz – mestovcislach.sk" description="Každý týždeň 5 otázok o krajských mestách, rovnakých pre všetkých. Hrajte za svoje mesto a pomôžte mu na čelo tabuľky. Odpovede z otvorených dát.">
-  <section class="hero">
-    <p class="kicker">Hra</p>
-    <h1>Súťaž miest</h1>
-    <p class="lead">Päť otázok týždenne, rovnakých pre všetkých. Hrajte za svoje mesto – vyhráva mesto s najvyšším priemerom bodov.</p>
-  </section>
-
-  <div class="sz" id="sutaz" data-u={JSON.stringify(u)} data-mesta={JSON.stringify(mesta)}>
-    <section class="card sz-karta" aria-live="polite">
-      <div id="sz-start">
-        <p class="sz-stitok" id="sz-tyzden">Tento týždeň</p>
-        <h2>Za ktoré mesto hráte?</h2>
-        <div class="sz-mesta" role="group" aria-label="Vyberte mesto">
-          {Object.entries(mesta).map(([s, n]) => <button type="button" class="sz-mesto" data-s={s} translate="no">{n}</button>)}
+  <div id="sutaz" data-u={JSON.stringify(u)} data-mesta={JSON.stringify(mesta)}>
+    <KvizHra kluc="sutaz" nazov="Súťaž miest" titul="Súťaž miest" otazky={[]} bezNovej>
+      <Fragment slot="uvod">
+        <h1>Súťaž miest</h1>
+        <p id="sz-uvod">Päť otázok týždenne, rovnakých pre všetkých. Vyhráva mesto, ktorého hráči majú najvyšší priemer bodov. Za ktoré hráte?</p>
+        <div class="kz-temy" id="sz-mesta" role="group" aria-label="Vyberte mesto">
+          {Object.entries(mesta).map(([s, n]) => <button type="button" data-s={s} translate="no">{n}</button>)}
         </div>
-      </div>
-      <div id="sz-hra" hidden>
-        <p class="sz-stitok"><span id="sz-poc">Otázka 1 z 5</span> · hráte za <strong id="sz-za" translate="no"></strong></p>
-        <h2 id="sz-otazka"></h2>
-        <div class="sz-volby" id="sz-volby"></div>
-        <p class="sz-vysv" id="sz-vysv" hidden></p>
-        <button type="button" class="sz-dalej" id="sz-dalej" hidden>Ďalej</button>
-      </div>
-      <div id="sz-koniec" hidden>
-        <p class="sz-stitok">Výsledok týždňa</p>
-        <p class="sz-body"><b id="sz-body">0</b> z 5 bodov</p>
-        <p id="sz-koniec-text"></p>
-        <p><PoslatZnamemu text="Súťaž miest – zahrajte za svoje mesto" popis="Vyzvať známych" /></p>
-        <p class="pozn">Ďalšie otázky budú v pondelok. Medzitým si môžete zahrať <a href="/suboj">Súboj miest</a> alebo kvíz o svojom meste.</p>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>Poradie miest</h2>
-      <ol class="sz-poradie" id="sz-poradie"><li class="pozn">Načítavam…</li></ol>
-      <p class="pozn" id="sz-minuly"></p>
-      <p class="pozn">Rátame len počet hráčov a súčet bodov za mesto – nie kto hral. Výsledok sa ukladá aj vo vašom prehliadači, aby ste tento týždeň hrali len raz.</p>
-    </section>
+        <button type="button" class="kz-hlavne" id="sz-pokracovat" hidden>Pokračovať</button>
+      </Fragment>
+      <p slot="koniec" class="sz-koniec" id="sz-koniec-text"></p>
+      <section slot="pod">
+        <h2>Zahrajte si aj</h2>
+        <ul class="kz-ine"><li><a href="/suboj">Súboj miest</a></li><li><a href="/kviz/">Kvíz o Slovensku</a></li><li><a href="/hry/">Všetky hry</a></li></ul>
+      </section>
+    </KvizHra>
   </div>
-  <p class="pozn">Otázky vychádzajú z otvorených dát Štatistického úradu SR (STATdata, Sčítanie 2021, Urban Audit) a ÚPSVaR – pri každej je zdroj a rok.</p>
+
+  <section class="sz-tabulka">
+    <h2>Poradie miest tento týždeň</h2>
+    <ol class="sz-poradie" id="sz-poradie"><li class="pozn">Načítavam…</li></ol>
+    <p id="sz-minuly"></p>
+    <p class="pozn">Rátame len počet hráčov a súčet bodov za mesto, nie kto hral. Výsledok sa ukladá aj vo vašom prehliadači, aby ste tento týždeň hrali len raz.</p>
+  </section>
+  <p class="pozn">Otázky vychádzajú z otvorených dát Štatistického úradu SR (STATdata, Sčítanie 2021, Urban Audit) a ÚPSVaR, pri každej je zdroj a rok.</p>
 </Base>
 
 <script>
-  import { zapocitaj } from '../scripts/kviz-pocitadlo';
-  type U = { id: string; nazov: string; jednotka: string; des: number; hodnoty: Record<string, number>; rok: string; zdroj: string; otazka: string };
+  import { Hra } from '../scripts/kviz-hra';
+  import { doKvizu, type U } from '../scripts/suboj-otazka';
   const obal = document.getElementById('sutaz')!;
   const UK: U[] = JSON.parse(obal.dataset.u!);
   const MESTA: Record<string, string> = JSON.parse(obal.dataset.mesta!);
   const $ = (id: string) => document.getElementById(id)!;
   const hx = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
-  const f = (u: U, v: number) => `${v.toLocaleString('sk-SK', { minimumFractionDigits: u.des, maximumFractionDigits: u.des })}${u.jednotka}`;
 
   // ISO týždeň v čase Europe/Bratislava (rovnaký výpočet ako functions/api/sutaz.ts)
   function tyzden(n = 0): string {
@@ -97,48 +82,32 @@ const u = ukazovatele().filter((x) => Object.keys(x.hodnoty).length >= 6)
   const zapis = (s: Stav) => { try { localStorage.setItem(KLUC, JSON.stringify(s)); } catch { /* */ } };
   let stav: Stav | null = citaj();
 
-  $('sz-tyzden').textContent = `Týždeň ${T.split('-W')[1]}. · ${OTAZKY.length} otázok`;
+  const hra = new Hra(document.getElementById('kviz')!);
+  if (import.meta.env.DEV) (window as any).__hra = hra;
+  const kratky = (n: string) => Object.keys(MESTA).find((s) => MESTA[s] === n)!;
+
+  // výber mesta tlačidlom alebo priamo na mape
+  function vyber(s: string) { stav = { mesto: s, odpovede: [] }; zapis(stav); hraj(); }
+  function hraj() { hra.spusti(OTAZKY.map((q) => ({ ...doKvizu([q.u, ...q.mesta], MESTA), tema: `Hráte za mesto ${MESTA[stav!.mesto]}` })), stav!.odpovede.map((x, i) => x === OTAZKY[i]?.spravna), stav!.odpovede.map((x) => MESTA[x])); vysledok(); }
+  hra.haky = {
+    uvod: (m) => {
+      if (stav) return;
+      const b = [...m.obce.mesta].filter(([, [n]]) => Object.values(MESTA).includes(n)).map(([i, [n]]) => ({ n, i })), tu = (p: [number, number]) => b.find((x) => Math.hypot((m.poloha(x.i)[0] - p[0]) * 0.66, m.poloha(x.i)[1] - p[1]) < 0.17);
+      m.body(b); m.tuk = (p) => { const x = tu(p); if (x) vyber(kratky(x.n)); };
+      m.nad = (p) => { document.querySelector<HTMLElement>('.nm-popisy')!.style.cursor = p && hra.el.dataset.stav === 'uvod' && tu(p) ? 'pointer' : ''; };
+    },
+    odpoved: (_, n) => { stav!.odpovede.push(kratky(n)); zapis(stav!); },
+    koniec: () => { vysledok(); odosli(); },
+  };
   // predvolene mesto, ktoré si človek naposledy prezeral
-  try { const p = JSON.parse(localStorage.getItem('mesto-posledne') || 'null')?.slug; document.querySelector<HTMLElement>(`.sz-mesto[data-s="${p}"]`)?.classList.add('navrh'); } catch { /* */ }
-  document.querySelectorAll<HTMLButtonElement>('.sz-mesto').forEach((b) => b.addEventListener('click', () => { stav = { mesto: b.dataset.s!, odpovede: [] }; zapis(stav); hraj(); }));
+  try { const p = JSON.parse(localStorage.getItem('mesto-posledne') || 'null')?.slug; document.querySelector<HTMLElement>(`#sz-mesta [data-s="${p}"]`)?.classList.add('navrh'); } catch { /* */ }
+  document.querySelectorAll<HTMLButtonElement>('#sz-mesta button').forEach((b) => b.addEventListener('click', () => vyber(b.dataset.s!)));
+  $('sz-pokracovat').addEventListener('click', hraj);
 
-  function hraj() {
-    if (!stav) return;
-    if (stav.odpovede.length >= OTAZKY.length) return koniec();
-    $('sz-start').hidden = true; $('sz-hra').hidden = false; $('sz-koniec').hidden = true;
-    $('sz-za').textContent = MESTA[stav.mesto];
-    const i = stav.odpovede.length, q = OTAZKY[i];
-    $('sz-poc').textContent = `Otázka ${i + 1} z ${OTAZKY.length}`;
-    $('sz-otazka').textContent = q.u.otazka;
-    $('sz-volby').innerHTML = q.mesta.map((s) => `<button type="button" class="sz-volba" data-s="${s}"><span>${hx(MESTA[s])}</span></button>`).join('');
-    $('sz-vysv').hidden = true; $('sz-dalej').hidden = true;
-    document.querySelectorAll<HTMLButtonElement>('.sz-volba').forEach((b) => b.addEventListener('click', () => odpovedz(b.dataset.s!)));
-    ($('sz-volby').querySelector('button') as HTMLButtonElement)?.focus();
-  }
-  function odpovedz(s: string) {
-    const q = OTAZKY[stav!.odpovede.length];
-    if (stav!.odpovede.length === 0) zapocitaj('start');
-    stav!.odpovede.push(s); zapis(stav!);
-    document.querySelectorAll<HTMLButtonElement>('.sz-volba').forEach((b) => {
-      b.disabled = true;
-      b.classList.toggle('spravna', b.dataset.s === q.spravna);
-      b.classList.toggle('zla', b.dataset.s === s && s !== q.spravna);
-      b.insertAdjacentHTML('beforeend', `<b>${f(q.u, q.u.hodnoty[b.dataset.s!])}</b>`);
-    });
-    $('sz-vysv').hidden = false;
-    $('sz-vysv').innerHTML = `${s === q.spravna ? '<strong class="ok">Správne!</strong>' : `<strong class="zle">Tentoraz nie</strong> – najviac má ${hx(MESTA[q.spravna])}.`} <small>${hx(q.u.nazov)}, zdroj: ${hx(q.u.zdroj)}${q.u.rok ? `, ${q.u.rok}` : ''}.</small>`;
-    const btn = $('sz-dalej') as HTMLButtonElement;
-    btn.hidden = false; btn.textContent = stav!.odpovede.length >= OTAZKY.length ? 'Výsledok' : 'Ďalšia otázka'; btn.focus();
-  }
-  $('sz-dalej').addEventListener('click', hraj);
-
-  async function koniec() {
-    $('sz-start').hidden = true; $('sz-hra').hidden = true; $('sz-koniec').hidden = false;
-    const body = stav!.odpovede.filter((s, i) => s === OTAZKY[i]?.spravna).length;
-    $('sz-body').textContent = String(body);
-    $('sz-koniec-text').textContent = `Body ste pripísali mestu ${MESTA[stav!.mesto]}.`;
+  function vysledok() { $('sz-koniec-text').textContent = `Body ste pripísali mestu ${MESTA[stav!.mesto]}. Ďalšie otázky budú v pondelok.`; }
+  async function odosli() {
     if (!stav!.odoslane) {
-      zapocitaj('koniec');
+      const body = stav!.odpovede.filter((s, i) => s === OTAZKY[i]?.spravna).length;
       try {
         const r = await fetch('/api/sutaz', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tyzden: T, mesto: stav!.mesto, body }) });
         if (r.ok) { stav!.odoslane = true; zapis(stav!); poradie(await r.json()); return; }
@@ -162,36 +131,27 @@ const u = ukazovatele().filter((x) => Object.keys(x.hodnoty).length >= 6)
     $('sz-poradie').innerHTML = '<li class="pozn">Poradie sa teraz nepodarilo načítať.</li>';
   }
 
-  if (stav && stav.odpovede.length >= OTAZKY.length) koniec();
-  else { if (stav) hraj(); nacitajPoradie(); }
+  if (stav && stav.odpovede.length >= OTAZKY.length) { hraj(); odosli(); }
+  else {
+    if (stav) { $('sz-mesta').hidden = true; $('sz-pokracovat').hidden = false; $('sz-uvod').textContent = `Hráte za mesto ${MESTA[stav.mesto]}, zodpovedané máte ${stav.odpovede.length} z ${OTAZKY.length}.`; }
+    nacitajPoradie();
+  }
 </script>
 
 <style>
-  .sz { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; align-items: start; }
-  @media (max-width: 860px) { .sz { grid-template-columns: 1fr; } }
-  .sz-stitok { color: var(--muted); font-size: 0.85rem; margin: 0 0 6px; }
-  .sz-mesta { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 12px; }
-  .sz-mesto, .sz-volba { min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); font: inherit; font-weight: 700; cursor: pointer; text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .sz-mesto:hover, .sz-volba:not(:disabled):hover { border-color: var(--accent); }
-  .sz-mesto.navrh { border-color: var(--accent); }
-  .sz-volby { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
-  @media (max-width: 420px) { .sz-volby { grid-template-columns: 1fr; } }
-  .sz-volba:disabled { cursor: default; }
-  .sz-volba b { font-weight: 600; font-variant-numeric: tabular-nums; }
-  .sz-volba.spravna { border-color: #16a34a; background: color-mix(in srgb, #16a34a 12%, var(--bg)); }
-  .sz-volba.zla { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--bg)); }
-  .sz-vysv { margin: 12px 0 0; }
-  .sz-vysv small { color: var(--muted); display: block; margin-top: 4px; }
-  .sz-vysv .ok { color: #15803d; } .sz-vysv .zle { color: var(--accent); }
-  .sz-dalej { margin-top: 12px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--accent); color: var(--na-akcente, #fff); font: inherit; font-weight: 700; cursor: pointer; }
-  .sz-body { font-size: 1.2rem; margin: 0; } .sz-body b { font-size: 2.6rem; }
-  .sz-poradie { padding: 0; margin: 0; list-style: none; counter-reset: p; display: grid; gap: 8px; }
-  .sz-poradie li:not(.pozn) { counter-increment: p; display: grid; grid-template-columns: 1.6em minmax(90px, 1fr) 2fr auto; gap: 8px; align-items: center; font-size: 0.92rem; }
-  .sz-poradie li:not(.pozn)::before { content: counter(p) '.'; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .sz-poradie li.moje .n { font-weight: 800; color: var(--accent); }
-  .sz-poradie .pruh { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; }
-  .sz-poradie .pruh i { display: block; height: 100%; background: var(--accent); }
-  .sz-poradie .h { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
-  .sz-poradie small { color: var(--muted); font-weight: 400; }
-  .pozn { font-size: 0.85rem; color: var(--muted); }
+  .kz-temy .navrh { border-color: var(--svetlo); }
+  .sz-koniec { margin: 18px 0 0; color: #c9d6ec; }
+  .sz-tabulka { margin-top: 40px; max-width: 820px; }
+  .sz-tabulka h2 { margin: 0 0 16px; font-size: 1.5rem; letter-spacing: -0.02em; }
+  .sz-poradie { padding: 0; margin: 0; list-style: none; counter-reset: p; }
+  .sz-poradie :global(li:not(.pozn)) { counter-increment: p; display: grid; grid-template-columns: 1.6em minmax(130px, 1fr) 2.2fr auto; gap: 12px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); }
+  .sz-poradie :global(li:not(.pozn)::before) { content: counter(p) '.'; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .sz-poradie :global(.n) { font-weight: 600; }
+  .sz-poradie :global(li.moje .n) { font-weight: 800; }
+  .sz-poradie :global(.pruh) { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; }
+  .sz-poradie :global(.pruh i) { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, #ff9f2f, #ffbd3d); }
+  .sz-poradie :global(.h) { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .sz-poradie :global(small) { color: var(--muted); font-weight: 400; }
+  @media (max-width: 560px) { .sz-poradie :global(li:not(.pozn)) { grid-template-columns: 1.6em 1fr auto; } .sz-poradie :global(.pruh) { grid-column: 2 / -1; grid-row: 2; } }
+  .pozn { font-size: 0.86rem; color: var(--muted); }
 </style>

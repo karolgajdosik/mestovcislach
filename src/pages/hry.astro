@@ -1,88 +1,154 @@
 ---
-// Hry na jednom mieste (reorganizácia webu 12/2026): kvíz o meste a o obci, Súťaž miest, Súboj miest a Uhádni obec (3D kvíz
-// z Dátového štúdia). Samotné hry ostávajú na svojich adresách – táto stránka je jediný vstup z hlavičky a mobilnej lišty.
+// Hry na jednom mieste: nočná mapa so svetlami obcí, ktoré majú vlastný kvíz, a pod ňou Súťaž miest, Súboj miest a Uhádni obec.
+// Samotné hry ostávajú na svojich adresách, táto stránka je jediný vstup z hlavičky a mobilnej lišty.
 import Base from '../layouts/Base.astro';
 import '../styles/stranka.css';
+import '../styles/kviz.css';
 import { MESTA } from '../mesta';
-import { vacsieObce, obceSKvizom, urlObce } from '../lib/obce';
+import { vacsieObce, obceSKvizom, urlObce, zoznam, jeMesto } from '../lib/obce';
+import { kvizSlovensko, indexObce } from '../lib/kviz-slovensko';
+import { ukazovatele } from '../lib/ukazovatele';
 
 const mesta = MESTA.filter((m) => m.aktivne);
 const sKvizom = obceSKvizom();
-const obce = vacsieObce().filter((o) => sKvizom.has(urlObce(o))).map((o) => ({ n: o.nazov, u: urlObce(o), okres: o.okres }))
-  .sort((a, b) => a.n.localeCompare(b.n, 'sk'));
+const obce = vacsieObce().filter((o) => sKvizom.has(urlObce(o))).map((o) => ({ n: o.nazov, u: urlObce(o), okres: o.okres, i: indexObce(o.kod) }));
+const krajske = mesta.map((m) => ({ n: m.nazov, u: `/${m.slug}`, okres: m.nazov, i: indexObce(zoznam().find((x) => x.nazov === m.nazov && jeMesto(x.kod))?.kod ?? '') }));
+const vsetky = [...krajske, ...obce].sort((a, b) => a.n.localeCompare(b.n, 'sk'));
+const otazky = kvizSlovensko();
+const temy = [...new Set(otazky.map((o) => o.tema)), 'Na mape'];
+const u = ukazovatele().map(({ id, nazov, jednotka, des, hodnoty, rok, zdroj, otazka }) => ({ id, nazov, jednotka, des, hodnoty, rok, zdroj, otazka }));
+// veže k Uhádni obec: ilustrácia, nie údaje konkrétnej obce
+const VEZE = [[0, 0, 62], [1, 0, 118], [2, 0, 40], [3, 0, 84], [0, 1, 96], [1, 1, 36], [2, 1, 134], [3, 1, 52], [0, 2, 28], [1, 2, 74], [2, 2, 58], [3, 2, 46]].map(([a, b, v]) => {
+  const x = 168 + (a - b) * 38, y = 138 + (a + b) * 19, s = 17;
+  return { p: [[x - s, y], [x, y + s / 2], [x, y + s / 2 - v], [x - s, y - v]], l: [[x + s, y], [x, y + s / 2], [x, y + s / 2 - v], [x + s, y - v]], h: [[x - s, y - v], [x, y - s / 2 - v], [x + s, y - v], [x, y + s / 2 - v]], svieti: v > 100 };
+});
+const bb = (b: number[][]) => b.map((q) => q.join(',')).join(' ');
 ---
-<Base title="Hry – kvízy, súťaž a súboj miest – mestovcislach.sk" description="Kvízy o 8 krajských mestách a 129 obciach, týždenná Súťaž miest, denný Súboj miest a Uhádni obec podľa 3D modelu z Dátového štúdia.">
-  <section class="hero">
-    <p class="kicker">Hry</p>
-    <h1>Hrajte s číslami</h1>
-    <p class="lead">Všetky hry na jednom mieste. Otázky sú z tých istých otvorených dát ako zvyšok webu – pri každej odpovedi uvidíte, odkiaľ je číslo.</p>
+<Base title="Hry – kvízy, súťaž a súboj miest – mestovcislach.sk" description={`Kvíz o Slovensku s mapou, ktorá sa rozsvecuje, kvízy o ${vsetky.length} mestách a obciach, týždenná Súťaž miest, denný Súboj miest a Uhádni obec v 3D.`} og="/og/kviz-slovensko.jpg">
+  <section class="kz" id="hry" data-stav="uvod" data-obce={JSON.stringify(vsetky.map((o) => [o.i, o.n, o.u]))}>
+    <div class="kz-javisko">
+      <div class="kz-mapa" aria-hidden="true"></div>
+      <p class="kz-legenda"><span class="a">mestá a obce s vlastným kvízom, vyberte si aj na mape</span></p>
+      <div class="kz-panel"><div class="kz-uvod">
+        <h1>Rozsvieťte Slovensko</h1>
+        <p>Každá správna odpoveď rozsvieti ďalší kus mapy. Začnite celým Slovenskom alebo si nájdite svoje mesto.</p>
+        <a class="kz-hlavne" href="/kviz/">Kvíz o Slovensku</a>
+        <form class="hry-hladaj" id="hry-f"><label for="hry-q">Kvíz o vašej obci</label><div><input type="search" id="hry-q" list="hry-obce" placeholder="napr. Senec" autocomplete="off" /><button type="submit" class="kz-vedl">Hrať</button></div><p id="hry-hlas" role="status" hidden></p></form>
+        <datalist id="hry-obce">{vsetky.map((o) => <option value={o.n}>{`okres ${o.okres}`}</option>)}</datalist>
+      </div></div>
+    </div>
   </section>
 
-  <div class="hry-mriezka">
-    <section class="card hra hra-hlavna">
-      <p class="hra-typ">Každý týždeň</p>
-      <h2>Súťaž miest</h2>
-      <p>Päť otázok, rovnakých pre všetkých. Hrajte za svoje mesto – vyhráva mesto s najvyšším priemerom bodov.</p>
-      <a class="tlacidlo" href="/sutaz">Hrať Súťaž miest</a>
-    </section>
-    <section class="card hra">
-      <p class="hra-typ">Každý deň</p>
-      <h2>Súboj miest</h2>
-      <p>Ktoré z dvoch miest má viac? Jedna otázka denne a séria správnych odpovedí.</p>
-      <a class="tlacidlo" href="/suboj">Hrať Súboj miest</a>
-    </section>
-    <section class="card hra">
-      <p class="hra-typ">3D z Dátového štúdia</p>
-      <h2>Uhádni obec</h2>
-      <p>Obec ako 3D mesto z čísel bez mena. Podľa veží uhádnete, ktorá to je?</p>
-      <a class="tlacidlo" href="/hadaj-obec/">Hrať Uhádni obec</a>
-    </section>
-    <section class="card hra">
-      <p class="hra-typ">8 krajských miest</p>
-      <h2>Kvíz o meste</h2>
-      <p>Koľko viete o svojom meste? Desať otázok z údajov mesta.</p>
-      <ul class="hra-mesta">{mesta.map((m) => <li><a href={`/${m.slug}/kviz`} translate="no">{m.nazov}</a></li>)}</ul>
-    </section>
-    <section class="card hra hra-siroka">
-      <p class="hra-typ">{obce.length} obcí</p>
-      <h2>Kvíz o obci</h2>
-      <p>Väčšie obce a mestá majú vlastný kvíz. <span id="hry-moja" hidden></span></p>
-      <label class="hra-hladaj">Nájsť obec<input type="search" id="hry-q" list="hry-obce" placeholder="napr. Senec" autocomplete="off" /></label>
-      <datalist id="hry-obce">{obce.map((o) => <option value={o.n} data-u={o.u}>{`okres ${o.okres}`}</option>)}</datalist>
-      <details class="hra-zoznam"><summary>Všetky obce s kvízom</summary>
-        <ul>{obce.map((o) => <li><a href={`${o.u}/kviz`} translate="no">{o.n}</a></li>)}</ul>
-      </details>
-    </section>
-  </div>
-  <p class="zdroj">Výsledky hier sa ukladajú len vo vašom prehliadači. Počítame len anonymné súčty odohraných hier (bez cookies) – prehľad na stránke <a href="/stav-dat/">Stav dát</a>.</p>
+  <section class="hry-cast">
+    <h2>Vyberte si tému</h2>
+    <ul class="kz-ine">{temy.map((t) => <li><a href={`/kviz/?t=${encodeURIComponent(t)}`}>{t}</a></li>)}</ul>
+  </section>
+
+  <section class="hry-dvojica">
+    <div class="hry-hra">
+      <h2><a href="/suboj">Súboj miest</a></h2>
+      <p>Každý deň jedna otázka pre všetkých. Tipnite si a držte sériu.</p>
+      <p class="hry-otazka" id="hry-dnes">Ktoré z dvoch miest má viac?</p>
+      <div class="hry-tipy" id="hry-tipy" data-u={JSON.stringify(u)} data-mesta={JSON.stringify(Object.fromEntries(mesta.map((m) => [m.slug, m.nazov])))}><a href="/suboj">Tipnúť si</a></div>
+    </div>
+    <div class="hry-hra">
+      <h2><a href="/sutaz">Súťaž miest</a></h2>
+      <p>Päť otázok týždenne. Body pripíšete svojmu mestu a vyhráva najvyšší priemer.</p>
+      <ol class="hry-poradie" id="hry-poradie" hidden></ol>
+      <a class="hry-odkaz" href="/sutaz">Hrať za svoje mesto</a>
+    </div>
+  </section>
+
+  <section class="hry-hadaj">
+    <svg viewBox="0 0 340 262" aria-hidden="true">{VEZE.map((v) => <g class={v.svieti ? 'sv' : ''}><polygon class="v1" points={bb(v.p)} /><polygon class="v2" points={bb(v.l)} /><polygon class="v3" points={bb(v.h)} /></g>)}</svg>
+    <div>
+      <h2><a href="/hadaj-obec/">Uhádni obec</a></h2>
+      <p>Obec postavená z čísel ako 3D mesto, len bez mena. Každá veža je jeden údaj a čím je vyššia, tým viac obcí za sebou necháva. Ktorá obec to je?</p>
+      <a class="hry-odkaz" href="/hadaj-obec/">Hrať Uhádni obec</a>
+    </div>
+  </section>
+
+  <section class="hry-cast">
+    <h2>Všetky mestá a obce s kvízom</h2>
+    <details><summary>Ukázať {vsetky.length} kvízov podľa abecedy</summary>
+      <ul class="hry-zoznam">{vsetky.map((o) => <li><a href={`${o.u}/kviz`} translate="no">{o.n}</a></li>)}</ul>
+    </details>
+  </section>
+  <p class="zdroj">Otázky sú z tých istých otvorených dát ako zvyšok webu. Výsledky hier sa ukladajú len vo vašom prehliadači, počítame iba anonymné súčty odohraných hier bez cookies. Prehľad je na stránke <a href="/stav-dat/#kvizy">Stav dát</a>.</p>
 </Base>
 
 <script>
-  // výber obce v hľadaní → jej kvíz; „moja obec“ (☆ na stránke obce), ak má kvíz
-  const q = document.getElementById('hry-q') as HTMLInputElement;
-  const moznosti = [...document.querySelectorAll<HTMLOptionElement>('#hry-obce option')];
-  q.addEventListener('change', () => { const o = moznosti.find((x) => x.value.toLowerCase() === q.value.trim().toLowerCase()); if (o) location.href = `${o.dataset.u}/kviz`; });
-  try {
-    const m = JSON.parse(localStorage.getItem('moja-obec') || 'null') as { n?: string; u?: string } | null;
-    const o = m?.u ? moznosti.find((x) => x.dataset.u === m.u.replace(/\/$/, '')) : undefined;
-    if (o) { const s = document.getElementById('hry-moja')!; s.innerHTML = `Vaša obec: <a href="${o.dataset.u}/kviz">kvíz ${o.value.replace(/[<>&"]/g, '')}</a>.`; s.hidden = false; }
-  } catch { /* bez úložiska */ }
+  import { NocnaMapa } from '../scripts/kviz-mapa';
+  import { dvojice, otazkaDna, dnes, type U } from '../scripts/suboj-otazka';
+  const $ = (id: string) => document.getElementById(id)!, el = $('hry'), OBCE = JSON.parse(el.dataset.obce!) as [number, string, string][];
+  const hx = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  // mapa: svietia obce s kvízom; myš ukáže názov a klik otvorí kvíz, na dotyku ťuknutie obec najprv vyberie
+  const q = $('hry-q') as HTMLInputElement, box = el.querySelector<HTMLElement>('.kz-mapa')!;
+  const najdi = (t: string) => { const h = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(), k = h(t); return k ? OBCE.find((o) => h(o[1]) === k) ?? (k.length > 2 ? OBCE.find((o) => h(o[1]).startsWith(k)) : undefined) : undefined; };
+  let mapa: NocnaMapa | null = null;
+  const ukaz = (o?: [number, string, string]) => mapa?.body(o ? [{ n: o[1], i: o[0] }] : [], () => 'dobre');
+  NocnaMapa.vytvor(box).then((m) => {
+    mapa = m;
+    m.ram = () => { const a = box.getBoundingClientRect(), p = el.querySelector('.kz-panel')!.getBoundingClientRect(), x = p.top >= a.bottom - 2 ? 8 : p.right - a.left + 64; return { x, y: x === 8 ? 10 : 50, w: Math.max(220, a.width - x - (x === 8 ? 8 : 34)), h: a.height - (x === 8 ? 18 : 100) }; };
+    const s = new Set(OBCE.map((o) => o[0]));
+    m.nastav((i) => s.has(i)); m.zvyrazni([...s]); m.cele(0); el.dataset.mapa = '1';
+    const tu = (p: [number, number], r: number) => { let n: (typeof OBCE)[0] | undefined, d = r; for (const o of OBCE) { const [x, y] = m.poloha(o[0]), v = Math.hypot((x - p[0]) * 0.66, y - p[1]); if (v < d) { d = v; n = o; } } return n; };
+    const mys = matchMedia('(hover: hover)').matches; let akt: (typeof OBCE)[0] | undefined;
+    m.nad = (p) => { if (!mys) return; const o = p ? tu(p, 0.07) : undefined; if (o === akt) return; akt = o; ukaz(o); box.style.cursor = o ? 'pointer' : ''; };
+    m.tuk = (p) => { const o = tu(p, mys ? 0.07 : 0.16); if (!o) return; if (mys) location.href = `${o[2]}/kviz`; else { ukaz(o); q.value = o[1]; } };
+    if (q.value) ukaz(najdi(q.value));
+  }).catch(() => { el.dataset.mapa = '0'; });
+  q.addEventListener('input', () => { $('hry-hlas').hidden = true; ukaz(najdi(q.value)); });
+  $('hry-f').addEventListener('submit', (e) => { e.preventDefault(); const o = najdi(q.value); if (o) location.href = `${o[2]}/kviz`; else { $('hry-hlas').hidden = false; $('hry-hlas').textContent = q.value.trim() ? 'Táto obec zatiaľ vlastný kvíz nemá. Majú ho obce od 5 000 obyvateľov.' : 'Napíšte názov obce.'; } });
+  // obec uložená hviezdičkou na jej stránke
+  try { const m = JSON.parse(localStorage.getItem('moja-obec') || 'null') as { u?: string } | null, o = m?.u ? OBCE.find((x) => x[2] === m.u!.replace(/\/$/, '')) : undefined; if (o) q.value = o[1]; } catch { /* bez úložiska */ }
+
+  // Súboj miest: dnešná otázka
+  { const t = $('hry-tipy'), M = JSON.parse(t.dataset.mesta!), [x, a, b] = otazkaDna(dvojice(JSON.parse(t.dataset.u!) as U[]));
+    let uz = false; try { uz = !!JSON.parse(localStorage.getItem('suboj-stav') || '{}').dni?.[dnes()]; } catch { /* */ }
+    $('hry-dnes').textContent = x.otazka;
+    t.innerHTML = uz ? '<a href="/suboj">Dnes ste už tipovali, pozrite si výsledok</a>' : [a, b].map((s) => `<a href="/suboj?tip=${s}" translate="no">${hx(M[s])}</a>`).join('');
+    // Súťaž miest: poradie tento týždeň
+    fetch('/api/sutaz').then((r) => (r.ok ? r.json() : null)).then((d) => {
+      const p = Object.entries((d?.tabulka ?? {}) as Record<string, [number, number]>).filter(([s, [h]]) => h > 0 && M[s]).map(([s, [h, v]]) => ({ s, p: v / h })).sort((c, e) => e.p - c.p).slice(0, 3);
+      if (!p.length) return; const o = $('hry-poradie'); o.hidden = false;
+      o.innerHTML = p.map((c) => `<li><span translate="no">${hx(M[c.s])}</span><i style="--w:${20 * c.p}%"></i><b>${c.p.toLocaleString('sk-SK', { maximumFractionDigits: 1 })} b.</b></li>`).join('');
+    }).catch(() => { /* bez poradia */ }); }
 </script>
 
 <style>
-  .hry-mriezka { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 8px; }
-  .hry-mriezka .card { margin: 0 !important; display: flex; flex-direction: column; gap: 8px; }
-  .hra h2 { margin: 0 !important; }
-  .hra p { margin: 0; color: var(--muted); }
-  .hra .tlacidlo { margin-top: auto; align-self: flex-start; }
-  .hra-typ { font: 600 0.7rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--data) !important; }
-  .hra-hlavna { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
-  .hra-siroka { grid-column: 1 / -1; }
-  .hra-mesta { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .hra-mesta a, .hra-zoznam a { display: inline-block; padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.88rem; font-weight: 600; text-decoration: none; color: var(--text); }
-  .hra-mesta a:hover, .hra-zoznam a:hover { border-color: var(--data); }
-  .hra-hladaj { display: grid; gap: 4px; font-size: 0.85rem; color: var(--muted); max-width: 360px; }
-  .hra-hladaj input { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); font: inherit; font-size: 1rem; }
-  .hra-zoznam summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; }
-  .hra-zoznam ul { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .hry-hladaj { margin-top: 28px; max-width: 380px; }
+  .hry-hladaj label { display: block; margin-bottom: 8px; font-weight: 500; color: #c9d6ec; }
+  .hry-hladaj div { display: flex; gap: 8px; }
+  .hry-hladaj input { flex: 1; min-width: 0; min-height: 52px; padding: 0 16px; border: 1px solid #40557f; border-radius: 14px; background: #070b16cc; color: #fff; font: inherit; font-size: 1.04rem; }
+  .hry-hladaj input::placeholder { color: #8fa2c4; }
+  .hry-hladaj .kz-vedl { margin: 0; width: auto; }
+  .kz-uvod .hry-hladaj p { margin-top: 10px; font-size: 0.95rem; }
+  .hry-cast { margin-top: 40px; }
+  .hry-cast h2, .hry-hra h2, .hry-hadaj h2 { margin: 0 0 14px; font-size: 1.6rem; letter-spacing: -0.025em; line-height: 1.15; }
+  .hry-hra h2 a, .hry-hadaj h2 a { color: inherit; text-decoration: none; } .hry-hra h2 a:hover, .hry-hadaj h2 a:hover { text-decoration: underline; }
+  .hry-cast summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+  .hry-cast summary::before { content: '+'; width: 1.2em; font-size: 1.3em; line-height: 1; } .hry-cast details[open] summary::before { content: '−'; }
+  .hry-zoznam { list-style: none; margin: 10px 0 0; padding: 0; columns: 170px; column-gap: 24px; }
+  .hry-zoznam a { display: block; padding: 7px 0; color: var(--text); text-decoration: none; } .hry-zoznam a:hover { text-decoration: underline; }
+  .hry-dvojica { display: grid; gap: 40px; margin-top: 52px; }
+  .hry-hra { display: flex; flex-direction: column; align-items: flex-start; }
+  .hry-hra > p { margin: 0; color: var(--muted); }
+  .hry-hra .hry-otazka { margin: 20px 0 14px; font-size: 1.25rem; line-height: 1.3; font-weight: 600; color: var(--text); text-wrap: balance; }
+  .hry-tipy { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; width: 100%; }
+  .hry-tipy :global(a) { display: flex; align-items: center; justify-content: center; min-height: 72px; padding: 10px 14px; border-radius: 16px; border: 1px solid #2a3a5c; background: #0d1730; color: #fff; font-size: 1.15rem; font-weight: 700; text-align: center; text-decoration: none; }
+  .hry-tipy :global(a:hover) { border-color: #ffbd3d; background: #17233f; }
+  .hry-poradie { list-style: none; width: 100%; margin: 20px 0 0; padding: 0; }
+  .hry-poradie :global(li) { display: grid; grid-template-columns: minmax(130px, 1fr) 2fr auto; gap: 14px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+  .hry-poradie :global(span) { font-weight: 600; } .hry-poradie :global(b) { font-variant-numeric: tabular-nums; }
+  .hry-poradie :global(i) { height: 10px; border-radius: 5px; background: linear-gradient(90deg, #ffb020 var(--w), var(--line) var(--w)); }
+  .hry-odkaz { display: inline-flex; align-items: center; min-height: 52px; margin-top: 20px; padding: 0 24px; border-radius: 14px; background: #0d1730; border: 1px solid #2a3a5c; color: #fff; font-weight: 700; text-decoration: none; }
+  .hry-odkaz:hover { border-color: #ffbd3d; }
+  .hry-hadaj { display: grid; gap: 8px 48px; align-items: center; margin-top: 52px; }
+  .hry-hadaj p { margin: 0; max-width: 34em; color: var(--muted); }
+  .hry-hadaj svg { width: 100%; max-width: 420px; height: auto; overflow: visible; }
+  .v1 { fill: #1d2f57; } .v2 { fill: #14213f; } .v3 { fill: #6d8cc4; }
+  .sv .v1 { fill: #c77a12; } .sv .v2 { fill: #8f5408; } .sv .v3 { fill: #ffbd3d; }
+  @media (min-width: 861px) { .hry-dvojica { grid-template-columns: 1fr 1fr; gap: 64px; } .hry-hadaj { grid-template-columns: 420px 1fr; } }
 </style>

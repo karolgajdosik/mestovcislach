@@ -16,9 +16,9 @@ robot jedným kľúčom. Každý má tri obrázky (1080 × 1350) a text.
    Výroba 3D pozadí (`pip install bpy numpy pillow`, pre sanitku aj `scikit-image scipy`, bez grafickej karty asi minúta na obrázok): `cd socialne/grafika/sceny`, `node data.mjs`, `python3 teren.py`,
    `PCT=40 python3 mesto-prehliadky.py m29` (rýchly náhľad), potom bez `PCT` a `python3 vloz.py m29-1 m29-2 m29-3`. Pracovný priečinok je `$GRAFIKA` (inak `/tmp/grafika`).
    Zasnežená dedina, volebné schránky, sto obcí a mesto s kontajnermi: `PCT=40 python3 dedina.py volby|schranky|dedina|sto|pezinok`, potom bez `PCT`. V príbehu ide obrázok do poľa `obr`, posun scény nahor je `hore`.
-   Séria pre samosprávy: `starostovia.py uver|uver2|odpad|odpad2`. Scény na 1. až 3. januára: `januar-1.py`, na 4. až 10. januára `januar-2.py`, na 11. až 17. januára `januar-3.py` (Mesto a spoločné pomôcky), `januar-3-doplatky.py` a `januar-3-fakticka.py`, na 18. až 24. januára rovnako `januar-4*.py` a na 25. až 31. januára `januar-5*.py` (zoznam je na začiatku súboru), vysoké 1080 × 1920 slúžia videu aj príspevku. Zhasnutú verziu pre video (`<názov>-0`) pridá `python3 vloz.py --tma <názov>`.
-   Séria „Pýtate sa, čísla odpovedajú“ (soboty, otázka z diskusií vždy bez mena a skupiny): školská tabuľa `tabula.py ot|odp|vlaky1|vlaky2|pet1|pet2|chodci1|chodci2|vyzva`, snímka výzvy je spoločná (`VYZVA` v `temy.mjs`). Ukážky pre partnerov: `partneri.py vinice|kupele`.
-   Séria „Práve vyšlo“ (čísla v deň vydania Štatistickým úradom): prepísať `ubytovanie.json`, `hotel.py okna` a `hotel.py roky`, `vloz.py`, `vyrob.mjs hostia-v-hoteloch`, potom zapnúť a spustiť `socialne.yml` s režimom `prispevky`. Do prepísania ostáva `schvalene: false`, v repozitári sú čísla z minulého mesiaca.
+   Séria pre samosprávy: `starostovia.py uver|uver2|odpad|odpad2`. Scény na 1. až 3. januára: `januar-1.py`, na 4. až 10. januára `januar-2.py`, na 11. až 17. januára `januar-3.py` (Mesto a spoločné pomôcky), `januar-3-doplatky.py` a `januar-3-fakticka.py`, na 18. až 24. januára rovnako `januar-4*.py`, na 25. až 31. januára `januar-5*.py`, videá Doplatkov na 16. až 31. januára `januar-6-doplatky.py` a videá Mesta na 17. až 31. januára `januar-6.py`, príspevky a videá Doplatkov na 1. až 14. februára `februar-1-doplatky.py`, na 1. až 14. februára videá Mesta `februar-1.py` a príspevky `februar-2.py` (zoznam je na začiatku súboru), vysoké 1080 × 1920 slúžia videu aj príspevku. Videá Faktickej na 17. až 31. januára: `f2.py <názov>` (24 scén `f2-*`, náhľad s `PCT=35`). Príspevky a videá Faktickej na 1. až 14. februára: `f3.py <názov>` (51 scén `f3-*`; príspevky majú názov s číslom 1 alebo 2, pri `vloz.py` ich `--dole=60` posunie nižšie pod nadpis; `vla2` je vlajka po odpovedi kvízu). Zhasnutú verziu pre video (`<názov>-0`) pridá `python3 vloz.py --tma <názov>`, kvízy majú svetlejšiu (`--tma=0.6`), aby prvá sekunda nebola čierna.
+   Séria „Pýtate sa, čísla odpovedajú“ (soboty, otázka z diskusií vždy bez mena a skupiny): školská tabuľa `tabula.py ot|odp|vlaky1|vlaky2|pet1|pet2|chodci1|chodci2|zapo1|zapo2|naj1|naj2|vyzva`, snímka výzvy je spoločná (`VYZVA` v `temy.mjs`). Ukážky pre partnerov: `partneri.py vinice|kupele`.
+   Séria „Práve vyšlo“ (čísla v deň vydania Štatistickým úradom): prepísať `ubytovanie.json`, `hotel.py okna` a `hotel.py roky`, `vloz.py`, `vyrob.mjs hostia-v-hoteloch`, potom zapnúť a spustiť `socialne.yml` s režimom `prispevky`. Do prepísania ostáva `schvalene: false`, v repozitári sú čísla z minulého mesiaca. Rovnako hostia za celý rok 2026 (11. 2. 2027): doplniť `ubytovanie-rok.json`, `februar-2.py hos2`, `vloz.py f2-hos2`, `vyrob.mjs hostia-za-rok-2026`.
    Video s vlakmi: `pip install osmium`, `python3 vlak3d.py <slovakia.osm.pbf>`, `node vlak3d.mjs` (snímky do `$VLAK/fr`), v `temy-reels.mjs` typ `film`. Silvester v dedine a ohňostroj nad obcami: `SCENA=silvester3d node vlak3d.mjs`. Číslo musí byť správne v každej snímke.
 3. **Zverejnenie:** workflow `socialne.yml` o 9:23 (slovenský čas, rovnako deň aj hodina) spustí `scripts/socialne.py prispevky` (na každý web jeden príspevok a príbeh)
    a o 15:23 `reels` (na každý web jedno video). GitHub plánované behy spúšťa aj o hodiny neskôr, preto sa beh spustí s predstihom a na čas počká (`scripts/socialne_cas.py`). Ručne sa dá spustiť aj `zverejni` (všetko naraz) a `kontrola`, ktorá len overí kľúč a nič nezverejní.
@@ -39,9 +39,20 @@ Pozvánka na YouTube kanál (len Mesto, raz týždenne v nedeľu, len Instagram,
 `node socialne/youtube-pribeh.mjs <dátum> <stred> <vľavo> <vpravo>`. Vyberaj videá, ktoré už budú v ten deň na kanáli
 (`python scripts/youtube.py plan`), spoločné videá s partnermi nie. Do nedele s pozvánkou nedávaj iný príbeh.
 
+## Videozóna na webe (`/videozona/`)
+
+- **Krátke videá** z `reels/` a `youtube/` sa prehrávajú priamo na webe z menších kópií v `socialne/web/` (720 × 1280, do 5 MB). Po každej novej várke spusti
+  `python scripts/videa_na_web.py`, vyrobí len chýbajúce kópie a dĺžky (`dlzky.json`). Video bez kópie sa na webe neukáže. Do `public/` ich nedávaj.
+- Na webe sa video ukáže po vydaní na sieťach, alebo od dátumu v poli `web` v `reel.json` (len so súhlasom majiteľa). Kusy z `dohody.json` sa vo Videozóne samy neukážu.
+- **Filmy z dát** kreslí prehliadač: texty sú v `src/lib/filmy-zoznam.ts`, scény v `src/scripts/filmy.ts` (`PRIBEHY`), prehrávač v `src/scripts/kino.ts`.
+  Nový film: pridaj ho do oboch súborov, hlas vyrob `python3 socialne/hlas_filmy.py <id>` a náhľad `NODE_PATH=$(npm root -g) node scripts/nahlady_filmov.mjs` (pri spustenom `npx astro dev --port 4400`).
+- Cloudflare Pages dovolí 20 000 súborov, každé krátke video pridá dva (mp4 a obal), najviac 150 videí naraz.
+
 ## Videá (reels)
 
 Číslo musí byť správne v každom zábere, nikdy ho nedopočítavať od nuly: Facebook si náhľad vyberá sám a medzistav vyzerá ako hotové nesprávne číslo.
+
+Titulný obrázok kvízov v mriežke profilu (jasná scéna zblízka a krátky titulok, nesmie prezradiť odpoveď) robí `node socialne/vyrob-titulky.mjs [web/téma …]` zo zoznamu `titulky.json`; `reel.json` má potom `titulka: true` a robot ho pošle Instagramu, Facebooku aj YouTube namiesto záberu z videa. Každý nový kvíz tam pridaj.
 
 `reels/`, `reels-doplatky/`, `reels-fakticka/`: `video.mp4` (1080 × 1920), `obal.jpg` a `reel.json`. Výroba: `node socialne/vyrob-reels.mjs [web/téma …]` (`--nahlad` len päť snímok do dočasného priečinka, `--znova` aj schválené nezverejnené video s rovnakým textom)
 (potrebuje ffmpeg, `--nahlad` uloží len pár snímok do `/tmp`), texty a údaje sú v `temy-reels.mjs`, obraz v `reels.js`. Pre bežnú tému stačí vyplniť pole `obraz`
@@ -132,3 +143,5 @@ Vďaka tomu ich tlačidlo Synchronizovať v Riadiacom centre obnoví pri každom
 `socialne/sledovane.json` je zoznam cudzích verejných profilov, z ktorých čerpáme námety: `instagram` (mená účtov), `youtube` (ID kanálov) a `weby` (adresy RSS). `scripts/socialne_sledovane.py` ich raz za deň prečíta v rámci workflowu „Sociálne siete – čísla“, po zmene zoznamu pri najbližšom behu. Instagram ide cez Business Discovery s naším kľúčom, preto len firemné a tvorcovské účty; Facebook sa nečíta.
 
 Texty sú cudzie, preto idú na verejnú vetvu len zašifrované (`sledovane.cms`). Slúžia ako námet: text ani obrázok sa nepreberá a každé číslo sa overí v pôvodnom zdroji.
+
+Vzhľad tých istých profilov a našich troch účtov (mriežka, prvé sekundy videí, profilová fotka, popis) číta raz za týždeň workflow „Sociálne siete – vzhľad profilov“ (`scripts/socialne_vzhlad.py`). Ide cez rovnaké rozhranie a zašifrovaný na vetvu `siete-vzhlad`; obrázky slúžia len na porovnanie, nikdy sa nepreberajú.

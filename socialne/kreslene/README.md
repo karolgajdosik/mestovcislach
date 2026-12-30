@@ -7,6 +7,7 @@ Krátke zvislé videá (1080 × 1920, 30 fps, 18 až 30 s) s postavičkou a muž
 | `stavebnica.js` | postavy, veci, prostredie, texty v obraze, strih (`film`) |
 | `svet-mapa.js`, `mapa-europa.json` | 3D mapa strednej Európy, pamiatky, lietadielko, letové čiary (hranice Natural Earth, voľné dielo) |
 | `svet-doplatky.js`, `svet-fakticka.js`, `svet-mesto.js` | veci a postavičky jedného webu |
+| `svet-novyrok.js` | zimná noc, ohňostroj, sneh, konfety, girlandy, torta s číslicami ako sviečkami |
 | `svet-svetielka.js`, `mapa/`, `mapa-data.py` | nočná 3D mapa Slovenska, kde je každá obec svetielko, s lúčmi do Bratislavy a Budapešti (hranice štátov Natural Earth, terén AWS Terrain Tiles) |
 | `pozadia.mjs` | pozadia obrázkov príspevku z tej istej scény (`window.obrazky` v príbehu) |
 | `pribehy/<id>.json` | web, téma, vety, text príspevku a značky |
@@ -25,6 +26,8 @@ python3 vyrob.py <id> hlas               # nahovorí a overí prepisom
 python3 vyrob.py <id> snimky 1.5 6 12    # kontrolné snímky, vždy ich pozri
 python3 vyrob.py <id> video              # celé video, asi 5 minút
 ```
+
+Upútavku na video do príbehu vyrobí `node socialne/uputavka-pribeh.mjs` (použitie je v hlavičke súboru).
 
 Po schválení videa Doplatkov alebo Faktickej spusti aj `python3 na_web.py <id>`, ktorý ho pripraví na úvod webu (zoznam `videa.json` vo vedľajšom repozitári).
 

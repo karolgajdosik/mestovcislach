@@ -125,6 +125,7 @@ export async function GET() {
   polozky.push(['Stránky', 'Stav dát', 'kedy sa ktorý zdroj aktualizoval', '/stav-dat/', 'stav dát aktualizácia zdroje zber']);
   for (const r of REBRICKY) polozky.push(['Stránky', r.nadpis, 'rebríček obcí Slovenska', `/rebricky/${r.slug}/`, `rebríček ${r.hore} ${r.dole}`]);
   polozky.push(['Stránky', 'Porovnať dve obce alebo mestá', 'ľubovoľné dve obce, okresy či kraje vedľa seba v Dátovom štúdiu', '/datove-studio/', 'porovnaj porovnanie dve obce mestá dediny vs kde bývať 3d štúdio']);
+  polozky.push(['Stránky', 'Kvíz o Slovensku', 'otázky o mestách, obciach a ľuďoch, hľadanie miest na mape', '/kviz/', 'kvíz kviz slovensko test otázky hra mapa']);
   polozky.push(['Stránky', 'Hry – kvízy, súťaž a súboj miest', 'kvíz o meste a obci, súťaž miest, súboj miest, uhádni obec', '/hry/', 'hry hra kvíz kviz súťaž súboj uhádni']);
   polozky.push(['Stránky', 'O dátach', 'zdroje, stav dát, sťahovanie CSV, katalóg, odber e-mailom', '/o-datach/', 'o dátach zdroje stiahnuť csv katalóg odber open data']);
   polozky.push(['Stránky', 'Porovnanie krajských miest', 'obyvatelia, vek, vzdelanie, nezamestnanosť, voľby, byty, ceny', '/porovnanie', 'porovnanie mestá krajské rebríček']);

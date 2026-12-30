@@ -59,7 +59,7 @@ await Promise.all(chcem.map(async (kluc, poradie) => { await volno(); try {
     for (const [i, x] of [0.06, 0.25, 0.45, 0.65, 0.95].entries()) fs.writeFileSync(path.join(os.tmpdir(), `reel-${web}-${id}-${i}.jpg`), await snimka(info.dlzka * x));
     return p.close();
   }
-  fs.writeFileSync(path.join(dir, 'obal.jpg'), await snimka(info.nahlad));
+  if (!stary?.titulka) fs.writeFileSync(path.join(dir, 'obal.jpg'), await snimka(info.nahlad)); // vlastný robí vyrob-titulky.mjs
   const wav = path.join(os.tmpdir(), `${web}-${id}.wav`);
   fs.writeFileSync(wav, hudba(info.dlzka, [0, 3, -2][poradie % 3]));
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', String(FPS), '-i', '-', '-i', wav, '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', popis.obraz?.typ === 'film' ? '23' : '20',
@@ -69,7 +69,7 @@ await Promise.all(chcem.map(async (kluc, poradie) => { await volno(); try {
   const [kod] = await once(ff, 'close');
   fs.rmSync(wav);
   if (kod) throw new Error(`${kluc}: ffmpeg skončil s kódom ${kod}`);
-  fs.writeFileSync(subor, JSON.stringify({ id, datum: stary?.datum ?? null, schvalene: stary?.schvalene ?? false, nahlad_ms: Math.round(info.nahlad * 1000), text: popis.text, tagy: stary?.schvalene ? stary.tagy : popis.tagy, ...(stary?.tema && { tema: stary.tema }), ...(stary?.yt_nazov && { yt_nazov: stary.yt_nazov }), ...(stary?.fb_odkaz && { fb_odkaz: true }), fb: null, ig: null }, null, 2) + '\n');
+  fs.writeFileSync(subor, JSON.stringify({ id, datum: stary?.datum ?? null, schvalene: stary?.schvalene ?? false, nahlad_ms: Math.round(info.nahlad * 1000), text: popis.text, tagy: stary?.schvalene ? stary.tagy : popis.tagy, ...(stary?.tema && { tema: stary.tema }), ...(stary?.yt_nazov && { yt_nazov: stary.yt_nazov }), ...(stary?.fb_odkaz && { fb_odkaz: true }), ...(stary?.titulka && { titulka: true }), fb: null, ig: null }, null, 2) + '\n');
   await p.close();
   console.log(kluc, 'hotovo');
   } finally { dalsi(); }

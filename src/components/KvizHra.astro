@@ -1,0 +1,46 @@
+---
+// Javisko všetkých kvízov: nočná mapa Slovenska a na nej otázka. Obsah riadi src/scripts/kviz-hra.ts.
+// Sloty: „hlava“ (nad otázkou), „odp“ (za tlačidlom Ďalšia otázka), „uvod“ (pred hrou, tlačidlo s data-kz="start"), „koniec“ (pod výsledkom), „pod“ (vedľa prehľadu odpovedí).
+import '../styles/kviz.css';
+import type { Otazka } from '../lib/kviz-typy';
+interface Props { kluc: string; nazov: string; titul: string; otazky: Otazka[]; stred?: number; naMape?: boolean; kolo?: number; bezNovej?: boolean; id?: string }
+const { kluc, nazov, titul, otazky, stred, naMape, kolo = 10, bezNovej, id = 'kviz' } = Astro.props;
+---
+<section class="kz" id={id} data-stav="uvod" data-titul={titul} data-kviz={JSON.stringify({ kluc, nazov, otazky, stred, naMape, kolo })}>
+  <div class="kz-javisko">
+    <div class="kz-mapa" aria-label="Mapa Slovenska" role="application"></div>
+    <div class="kz-lista"><div class="kz-lampy" aria-hidden="true"></div><p class="kz-poradie"></p></div>
+    <p class="kz-legenda"></p>
+    <div class="kz-panel">
+      <div class="kz-uvod"><slot name="uvod" /></div>
+      <div class="kz-otazka">
+        <slot name="hlava" />
+        <p class="kz-tema"></p>
+        <h2 class="kz-q" tabindex="-1"></h2>
+        <div class="kz-moznosti"></div>
+        <div class="kz-odp" hidden>
+          <p class="kz-verdikt" role="status"></p>
+          <p class="kz-vysv"></p>
+          <figure class="kz-graf" hidden></figure>
+          <button type="button" class="kz-hlavne kz-dalej" data-kz="dalej">Ďalšia otázka</button>
+          <slot name="odp" />
+        </div>
+      </div>
+      <div class="kz-koniec">
+        <h2 class="kz-vys-q" tabindex="-1"></h2>
+        <p class="kz-vys-p"></p>
+        <div class="kz-akcie">
+          {!bezNovej && <button type="button" class="kz-hlavne" data-kz="znova">Hrať znova</button>}
+          <button type="button" class={bezNovej ? 'kz-hlavne' : 'kz-vedl'} data-kz="zdielat">Poslať výsledok</button>
+          <button type="button" class="kz-vedl" data-kz="obrazok">Stiahnuť obrázok</button>
+          {naMape && <button type="button" class="kz-vedl" data-kz="temy">Vybrať tému</button>}
+        </div>
+        <slot name="koniec" />
+      </div>
+    </div>
+  </div>
+  <div class="kz-pod" hidden>
+    <section><h2>Vaše odpovede</h2><ol class="kz-prehlad"></ol></section>
+    <slot name="pod" />
+  </div>
+</section>
