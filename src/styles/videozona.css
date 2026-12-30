@@ -86,10 +86,16 @@
 @media (min-width: 861px) {
   .vz-program ol { position: absolute; inset: 32px 0 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #34476f transparent; -webkit-mask: linear-gradient(#000 calc(100% - 36px), transparent); mask: linear-gradient(#000 calc(100% - 36px), transparent); padding-bottom: 30px; }
 }
+.vz-zast { grid-column: 1 / -1; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
+.vz-zast::-webkit-scrollbar { display: none; }
+.vz-zast button { flex: none; min-height: 40px; padding: 0 14px; border: 1px solid #34476f; border-radius: 20px; background: #0f1b36; color: var(--biela); font: inherit; font-size: .9rem; font-weight: 500; cursor: pointer; }
+.vz-zast button:hover { border-color: var(--svetlo); }
+.vz-ram[data-prelet] canvas { cursor: grab; touch-action: pan-y; } .vz-ram[data-prelet] canvas:active { cursor: grabbing; }
 .vz-info { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 28px; padding-top: 4px; }
 .vz-info > div:first-child { flex: 1 1 380px; }
 .vz-info h2 { font-size: 1.35rem; }
 .vz-info p { margin: 4px 0 0; color: #c9d6ec; }
+.vz-info .vz-mapa-z { font-size: .82rem; color: var(--tlm); } .vz-mapa-z a { color: inherit; }
 
 .vz-plocha:fullscreen, .vz-plocha.vz-cele { display: flex; flex-direction: column; justify-content: center; padding: 10px; background: #03050b; }
 .vz-plocha.vz-cele { position: fixed; inset: 0; z-index: 1400; }
@@ -197,7 +203,7 @@
   .vz-uvod { flex-wrap: wrap; } .vz-uvod h1 { flex: 1; font-size: 2rem; } .vz-uvod p { order: 3; flex: 1 0 100%; font-size: 1rem; }
   .vz-ram { aspect-ratio: 4 / 5; }
   .vz-zvuk[aria-pressed='false'] { width: 44px; padding: 0; justify-content: center; } .vz-zvuk span { display: none; }
-  .vz-info { order: 3; } .vz-program { order: 4; }
+  .vz-zast { order: 3; } .vz-info { order: 3; } .vz-program { order: 4; }
   .vz-info .vz-akcie { width: 100%; } .vz-info .vz-ve { flex: 1 1 auto; } .vz-len-sirka { display: none; }
   .vz-program ol { display: flex; gap: 12px; margin: 10px -16px 0; padding: 0 16px 6px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
   .vz-program li { flex: 0 0 190px; scroll-snap-align: center; } .vz-program button { flex-direction: column; align-items: stretch; gap: 8px; height: 100%; } .vz-program img { width: 100%; }

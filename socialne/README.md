@@ -48,6 +48,7 @@ Pozvánka na YouTube kanál (len Mesto, raz týždenne v nedeľu, len Instagram,
 - **Filmy z dát** kreslí prehliadač: texty sú v `src/lib/filmy-zoznam.ts`, scény v `src/scripts/filmy.ts` (`PRIBEHY`), prehrávač v `src/scripts/kino.ts`.
   Nový film: pridaj ho do oboch súborov, hlas vyrob `python3 socialne/hlas_filmy.py <id>` a náhľad `NODE_PATH=$(npm root -g) node scripts/nahlady_filmov.mjs` (pri spustenom `npx astro dev --port 4400`).
 - Cloudflare Pages dovolí 20 000 súborov, každé krátke video pridá dva (mp4 a obal), najviac 150 videí naraz.
+- **3D prelety** kreslí prehliadač z mapy (OpenFreeMap) a výšok (Terrain Tiles): `src/scripts/krajina.ts` postaví krajinu, `prelet-svet.ts` ju osvetlí a vykreslí, `prelet-film.ts` riadi kameru, zastávky a texty. Na obec nepribúda žiadny súbor. Údaje sú v `data-prelet` na stránke obce. Keď nové 3D nejde, otvorí sa pôvodný prelet nad mapou (`prelet.ts`).
 
 ## Videá (reels)
 

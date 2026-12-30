@@ -91,11 +91,13 @@ const LUPA = '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>';
         </ol>
       </div>
 
+      <div class="vz-zast" id="vz-zast" role="group" aria-label="Zastávky preletu" hidden></div>
       <div class="vz-info">
-        <div><h2 id="vz-nazov">{FILMY[0].nazov}</h2><p id="vz-popis">{FILMY[0].popis}</p></div>
+        <div><h2 id="vz-nazov">{FILMY[0].nazov}</h2><p id="vz-popis">{FILMY[0].popis}</p><p class="vz-mapa-z" id="vz-zdroj" hidden>Mapa: <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" rel="noopener">OpenMapTiles</a>, údaje © prispievatelia <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>. Terén: Terrain Tiles. Pamiatky a fotky: Wikidata, Wikipédia, Wikimedia Commons. Strechy, farby a stromy sú dokreslené.</p></div>
         <div class="vz-akcie">
           <a class="vz-ve" id="vz-cisla" hidden>Všetky čísla</a>
           <button type="button" class="vz-ve" data-k="prelet" hidden>3D prelet</button>
+          <button type="button" class="vz-ve" data-k="mapa" hidden>Mapa a letecká snímka</button>
           <button type="button" class="vz-ve" data-k="zdielaj">Zdieľať</button>
           <button type="button" class="vz-ve vz-len-sirka" data-k="nahraj" data-format="16x9">Stiahnuť na šírku</button>
           <button type="button" class="vz-ve" data-k="nahraj" data-format="9x16">Stiahnuť na výšku</button>
@@ -175,8 +177,8 @@ const LUPA = '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>';
 
     <section class="vz-prelety" id="prelety" aria-labelledby="vz-pr-h">
       <div class="vz-hlava">
-        <h2 id="vz-pr-h">3D prelety cez pamiatky</h2>
-        <p>Kamera preletí nad skutočným terénom a zastaví sa pri hradoch, kostoloch a kaštieľoch. Pamiatky na zastavenie má {sPamiatkami.toLocaleString('sk-SK')} obcí.</p>
+        <h2 id="vz-pr-h">3D prelety</h2>
+        <p>Farebné mesto postavené z mapy: skutočné ulice, domy a kopce, k tomu vlaky, balóny a cesta od rána do noci. Kamera sa zastaví pri hradoch, kostoloch a kaštieľoch. Prelet má každá obec, pamiatky na zastavenie {sPamiatkami.toLocaleString('sk-SK')} z nich.</p>
       </div>
       <div class="vz-cipy" role="group" aria-label="Kraj">
         <button type="button" data-krajp="" aria-pressed="true">Celé Slovensko</button>

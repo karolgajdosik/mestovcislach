@@ -4,9 +4,9 @@ import { Hudba } from './hudba';
 import { Platno } from './film-platno';
 import { nacitajObce, type Premietanie } from './filmy';
 
-export type Snimka = { nazov: string; subor: string; hlas?: string; nacitaj: (P: Platno) => Promise<Premietanie> };
+export type Snimka = { nazov: string; subor: string; hlas?: string; nacitaj: (P: Platno, postup?: (q: number) => void) => Promise<Premietanie> };
 export type Format = '16x9' | '9x16';
-type Udalosti = { stav: (hra: boolean) => void; cas: (t: number, trv: number) => void; koniec: () => void; zvuk: (zapnuty: boolean) => void };
+type Udalosti = { stav: (hra: boolean) => void; cas: (t: number, trv: number) => void; postup?: (q: number) => void; koniec: () => void; zvuk: (zapnuty: boolean) => void };
 const VELKOST: Record<Format, [number, number]> = { '16x9': [1600, 900], '9x16': [1080, 1920] };
 
 export class Kino {
@@ -20,6 +20,9 @@ export class Kino {
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.ticho(); else if (this.hra) this.ozvuc(); });
   }
   get trv() { return this.F?.trv ?? 0; }
+  get zastavky() { return this.F?.zastavky ?? []; }
+  /** Prelet sa dá počas hrania aj pauzy pootočiť ťahaním. */
+  otoc(dx: number, dy: number) { if (!this.F?.otoc) return false; this.F.otoc(dx, dy); if (!this.hra) this.kresli(); return true; }
 
   private velkost() {
     const r = this.ram.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1), naVysku = r.height > r.width, max = naVysku ? 1080 : 1600;
@@ -34,8 +37,8 @@ export class Kino {
     const obce = await nacitajObce(); if (moje !== this.poradie) return false;
     this.P ??= await Platno.vytvor(this.platno, obce.map((o) => [o.lo, o.la]));
     this.velkost();
-    const F = await f.nacitaj(this.P); if (moje !== this.poradie) return false;
-    this.F = F; this.film = f; this.t = t; this.kresli(); this.u.cas(t, F.trv);
+    const F = await f.nacitaj(this.P, (q) => { if (moje === this.poradie) this.u.postup?.(q); }); if (moje !== this.poradie) { F.zrus?.(); return false; }
+    this.F?.zrus?.(); this.P.kvalita = 1; this.F = F; this.film = f; this.t = t; this.kresli(); this.u.cas(t, F.trv);
     if (hraj) this.hraj();
     return true;
   }
@@ -86,16 +89,17 @@ export class Kino {
     const film = this.film; if (!film) return null; this.pauza();
     const c = document.createElement('canvas'); [c.width, c.height] = VELKOST[format];
     const ac = new AudioContext(), ciel = ac.createMediaStreamDestination(), hudba = new Hudba(ac), obce = await nacitajObce(), P = await Platno.vytvor(c, obce.map((o) => [o.lo, o.la]));
+    let F: Premietanie | null = null;
     try {
-      const F = await film.nacitaj(P), b = film.hlas ? await this.hlas(film.hlas, ac) : null; F.snimka(0); hudba.vystup.gain.value = b ? 0.3 : 0.75; hudba.vystup.connect(ciel);
+      F = await film.nacitaj(P); const b = film.hlas ? await this.hlas(film.hlas, ac) : null; F.snimka(0); hudba.vystup.gain.value = b ? 0.3 : 0.75; hudba.vystup.connect(ciel);
       const typ = ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find((x) => MediaRecorder.isTypeSupported(x)); if (!typ) throw new Error('format');
       const prud = c.captureStream(30); prud.addTrack(ciel.stream.getAudioTracks()[0]);
       const m = new MediaRecorder(prud, { mimeType: typ, videoBitsPerSecond: 9e6, audioBitsPerSecond: 128000 }), kusy: Blob[] = []; m.ondataavailable = (e) => { if (e.data.size) kusy.push(e.data); };
       const hotovo = new Promise<void>((ok, zle) => { m.onstop = () => ok(); m.onerror = () => zle(new Error('nahravanie')); });
       await ac.resume(); m.start(1000); hudba.hraj(0, F.trv, Math.ceil(F.trv / 4), 4); const zac = ac.currentTime + 0.05; if (b) { const s = ac.createBufferSource(); s.buffer = b; s.connect(ciel); s.start(zac); }
-      await new Promise<void>((ok) => { const krok = () => { const t = ac.currentTime - zac; if (t >= F.trv || zrusene()) { ok(); return; } F.snimka(Math.max(0, t)); priebeh(t / F.trv, c); requestAnimationFrame(krok); }; requestAnimationFrame(krok); });
+      await new Promise<void>((ok) => { const krok = () => { const t = ac.currentTime - zac; if (t >= F!.trv || zrusene()) { ok(); return; } F!.snimka(Math.max(0, t)); priebeh(t / F!.trv, c); requestAnimationFrame(krok); }; requestAnimationFrame(krok); });
       m.stop(); await hotovo; hudba.zastav(); if (zrusene()) return null;
       const mp4 = typ.startsWith('video/mp4'); return new File(kusy, `mestovcislach-${film.subor}${format === '9x16' ? '-na-vysku' : ''}.${mp4 ? 'mp4' : 'webm'}`, { type: mp4 ? 'video/mp4' : 'video/webm' });
-    } finally { P.zrus(); void ac.close(); }
+    } finally { F?.zrus?.(); P.zrus(); void ac.close(); }
   }
 }
