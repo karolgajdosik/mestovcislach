@@ -8,6 +8,7 @@ import { once } from 'node:events';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { REELS } from './temy-reels.mjs';
+import { odtlacokObrazu } from './prepocet.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const tu = import.meta.dirname, koren = path.dirname(tu), FPS = 30, nahlad = process.argv.includes('--nahlad'), znova = process.argv.includes('--znova'); // --znova prekreslí aj schválené nezverejnené video, ak sa jeho text nezmenil
@@ -70,7 +71,7 @@ await Promise.all(chcem.map(async (kluc, poradie) => { await volno(); try {
   fs.rmSync(wav);
   if (kod) throw new Error(`${kluc}: ffmpeg skončil s kódom ${kod}`);
   // Ostatné polia (čas druhého videa, YouTube, téma…) ostávajú tak, ako boli.
-  fs.writeFileSync(subor, JSON.stringify({ ...stary, id, datum: stary?.datum ?? null, schvalene: stary?.schvalene ?? false, nahlad_ms: Math.round(info.nahlad * 1000), text: popis.text, tagy: stary?.schvalene ? stary.tagy : popis.tagy, ...(stary?.tema && { tema: stary.tema }), ...(stary?.yt_nazov && { yt_nazov: stary.yt_nazov }), ...(stary?.fb_odkaz && { fb_odkaz: true }), ...(stary?.titulka && { titulka: true }), fb: null, ig: null }, null, 2) + '\n');
+  fs.writeFileSync(subor, JSON.stringify({ ...stary, id, datum: stary?.datum ?? null, schvalene: stary?.schvalene ?? false, nahlad_ms: Math.round(info.nahlad * 1000), text: popis.text, ...(popis.obraz && { obraz: odtlacokObrazu(popis.obraz) }), tagy: stary?.schvalene ? stary.tagy : popis.tagy, ...(stary?.tema && { tema: stary.tema }), ...(stary?.yt_nazov && { yt_nazov: stary.yt_nazov }), ...(stary?.fb_odkaz && { fb_odkaz: true }), ...(stary?.titulka && { titulka: true }), fb: null, ig: null }, null, 2) + '\n');
   await p.close();
   console.log(kluc, 'hotovo');
   } finally { dalsi(); }

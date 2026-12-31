@@ -24,6 +24,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+import cisla
 import dohody
 import kvalita
 import socialne_cas
@@ -32,6 +33,7 @@ import zvuk
 API = "https://graph.facebook.com/v27.0"
 KOREN = Path(__file__).resolve().parent.parent
 PREBIEHA = "prebieha"
+SIET = {"fb": "Facebooku", "ig": "Instagrame"}
 POKUSY_VIDEA = 3
 # Meta hlási vyčerpaný limit alebo dočasný blok (posledné tri sú podkódy: zablokovaný prístup, denný limit Instagramu, zablokovaná akcia).
 OBMEDZENIE = {4, 9, 17, 32, 341, 368, 613, 80001, 80002, 5258005, 2207042, 2207051}
@@ -384,8 +386,9 @@ def odkazy(u: dict, p: dict) -> None:
                 print(f"::warning::{p['id']}: stav pozvánky sa nedá zistiť: {e}")
 
 
-def zvuk_naozaj(u: dict, p: dict) -> None:
-    """Zmeria zvuk videa, ktoré Facebook a Instagram naozaj prehrávajú, a vypíše, či ho Meta nestlmila. Len číta."""
+def zvuk_naozaj(u: dict, p: dict) -> list[str]:
+    """Zmeria zvuk videa, ktoré Facebook a Instagram naozaj prehrávajú, a vráti, kde ho nepočuť (Meta ho mohla stlmiť). Len číta."""
+    zle = []
     for siet, pole in (("fb", "source,status"), ("ig", "media_url")):
         if not p[siet] or p[siet] == PREBIEHA:
             continue
@@ -399,10 +402,36 @@ def zvuk_naozaj(u: dict, p: dict) -> None:
                 f = Path(t) / f"{siet}.mp4"
                 f.write_bytes(requests.get(adresa, timeout=120).content)
                 h = zvuk.hlasitost(f)
+            if h is None or h < zvuk.MINIMUM:
+                zle.append(f"{p['id']}: na {SIET[siet]} vyšlo {'bez zvuku' if h is None else f'príliš ticho ({h:.0f} dB)'}")
             print(f"{p['id']}: {siet} zvuk: {'CHÝBA' if h is None else f'{h:.1f} dB nad 400 Hz'}{'' if h is not None and h >= zvuk.MINIMUM else ', na mobile nepočuť'}",
                   json.dumps(v["status"], ensure_ascii=False) if "status" in v else "")
         except (Chyba, requests.RequestException, RuntimeError) as e:
             print(f"::warning::{p['id']}: {siet} zvuk sa nedá zmerať: {e if isinstance(e, Chyba) else type(e).__name__}")
+    return zle
+
+
+def overenie(token: str, stranka: str, teraz: dt.datetime | None = None) -> list[str]:
+    """Po vydaní: čo za posledné dva dni malo vyjsť a nevyšlo, a kde pri videách nepočuť zvuk. Len číta."""
+    teraz = teraz or dt.datetime.now(ZoneInfo("Europe/Bratislava"))
+    zle = []
+    for w in WEBY + PRIBEHY + REELS:
+        u = None
+        for p in nacitaj(w):
+            if p["schvalene"] is not True or not p["datum"] or not 0 <= (teraz.date() - dt.date.fromisoformat(p["datum"])).days <= 1:
+                continue
+            malo = dt.datetime.combine(dt.date.fromisoformat(p["datum"]), dt.time.fromisoformat(p.get("cas") or ("15:23" if w.reel else "09:23")), teraz.tzinfo)
+            if not hotove(p):
+                if teraz - malo > dt.timedelta(hours=2):
+                    zle.append(f"{w.nazov}: {p['id']} malo vyjsť {malo:%-d. %-m. o %-H:%M} a nevyšlo na každej sieti")
+                continue
+            if w.reel or (w.pribeh and p.get("video") and teraz - malo < dt.timedelta(hours=23)):  # príbeh po dni zmizne
+                try:
+                    u = u or ucty(token, w, stranka if w.id == "mesto" else "")
+                    zle += [f"{w.nazov}: {c}" for c in zvuk_naozaj(u, p)]
+                except Chyba as e:
+                    print(f"::warning::{w.nazov}: {p['id']} sa nedá overiť: {e}")
+    return zle
 
 
 def nacitaj(w: Web) -> list[dict]:
@@ -613,6 +642,16 @@ def zverejni(u: dict, p: dict, obrazky: list[str] | Path, ulozit, siete: dict | 
     return chyby
 
 
+def zastup(w: Web, zadrzany: dict, dnes: dt.date) -> dict | None:
+    """Zadržané video ide do zásoby na opravu a jeho termín dostane iné schválené, aby web v ten deň nemlčal."""
+    if not (p := cisla.nahrada(w, nacitaj(w), dnes, w.vecer)):
+        print(f"{w.nazov}: náhrada zo zásoby nie je, termín ostane prázdny.")
+        return None
+    uloz(w, {**zadrzany, "datum": None, "zadrzane": dnes.isoformat()}, f"zadržané pre zlé číslo, ide {p['id']}")
+    print(f"{w.nazov}: namiesto {zadrzany['id']} ide {p['id']}.")
+    return p
+
+
 def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
     """Jeden web; vráti, či prebehol bez chyby."""
     if rezim == "kontrola":
@@ -659,7 +698,13 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
     kusy = [p for p in kusy if not any(c.startswith(f"{p['id']}: ") for c in zle)]
     for c in zle:
         print(f"::error::{w.nazov}, kvalita: {c}")
-    p = (vyber_seriu if w.seria else vyber_vecer if w.vecer else vyber)(kusy, dnes)
+    vyber_kus = vyber_seriu if w.seria else vyber_vecer if w.vecer else vyber
+    p = vyber_kus(kusy, dnes)
+    while p and not (p["fb"] or p["ig"]) and (dovody := cisla.zle([(w, p)])):  # čo už na jednej sieti vyšlo, dokončí sa
+        print(f"::error::{w.nazov}, čísla: {p['id']} zadržané, {dovody[p['id']]}")
+        porusene.append(p["id"])
+        kusy = [x for x in kusy if x["id"] != p["id"]]
+        p = zastup(w, p, dnes) if w.reel else vyber_kus(kusy, dnes)
     if not p:
         print(f"{w.nazov}{', Mesto dňa' if w.seria else ', príbehy' if w.pribeh else ', videá' if w.reel else ''}: dnes nie je čo zverejniť.")
         return not porusene
@@ -697,6 +742,13 @@ def main() -> int:
     if not token:
         print("::notice::META_TOKEN nie je nastavený, nič sa nerobí.")
         return 1 if rezim == "kontrola" else 0
+    if rezim == "overenie":
+        for c in (zle := overenie(token, stranka)):
+            print(f"- {c}")
+        if len(sys.argv) > 2:
+            with open(sys.argv[2], "a", encoding="utf-8") as f:
+                f.writelines(f"- **po vydaní** {c}\n" for c in zle)
+        return 1 if zle else 0
     ok = True
     obmedzenia.clear()
     for w in REZIMY[rezim]:
