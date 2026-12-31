@@ -175,11 +175,11 @@ if W in('zoz','zoz2'):
         s.box((0,1.15,3.6),(6.3,.08,4.0),s.mat('#0f1f26',rough=.5));[s.box((x,.6,3.6),(.08,1.0,4.0),po,.02) for x in(-3.12,3.12)]
         n=N['new'];j=0
         for i,z in enumerate((4.95,3.75,2.55)):
-            q=(n+i)//3;k=min(1,6.1/(q*.69)) # tri police rovnomerne, škatuľky sa zmenšia, aby sa zmestili
-            for a_ in range(q):s.copy(rnd.choice(a),((a_-(q-1)/2)*.69*k,.5,z+.06+.3*max(k,.8)),(0,0,rnd.uniform(-.08,.08)*k),(.64*k,.64*k,1.2*max(k,.8)))
+            q=[8,8,n-16][i]
+            for a_ in range(q):s.copy(rnd.choice(a),((a_-(q-1)/2)*.69,.5,z+.36),(0,0,rnd.uniform(-.08,.08)),(.64,.64,1.2))
         pl=s.mat('#c0492f',rough=.6);X,Y=0,-2.1
         for q,d in(((X,Y-.75,.45),(3.9,.08,.9)),((X,Y+.75,.45),(3.9,.08,.9)),((X-1.95,Y,.45),(.08,1.5,.9)),((X+1.95,Y,.45),(.08,1.5,.9)),((X,Y,.05),(3.9,1.5,.08))):s.box(q,d,pl,.02)
-        for i in range(N['gone']):s.copy(b[0],(X-1.55+(i%7)*.52+rnd.uniform(-.06,.06),Y+rnd.uniform(-.38,.38),.35+(i//7)*.24+rnd.uniform(0,.08)),(rnd.uniform(-.5,.5),rnd.uniform(-.5,.5),rnd.uniform(-1,1)),(.62,)*3)
+        for i in range(N['gone']):s.copy(b[0],(X-1.55+(i%6)*.62+rnd.uniform(-.06,.06),Y+rnd.uniform(-.38,.38),.35+(i//6)*.24+rnd.uniform(0,.08)),(rnd.uniform(-.5,.5),rnd.uniform(-.5,.5),rnd.uniform(-1,1)),(.62,)*3)
         s.an('new',(0,-.0,5.4));s.an('gone',(0,Y-.8,.45));s.cam((0,-15,6.2),(0,0,2.55),44,shift=(0,.0));s.render('j-zoz-2',.4)
 def lekaren(s):
     """Nočná lekáreň s okienkom a zvončekom"""
