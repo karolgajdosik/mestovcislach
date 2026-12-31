@@ -39,6 +39,19 @@ else{vec3 n=normalize(np);float sv=.74+.3*max(0.,dot(n,normalize(vec3(-.55,.1,.7
  else if(s.x>0.&&s.y>.6&&s.y<H-.6){vec2 g=vec2(s.x/2.9,(s.y-.5)/3.05),f=fract(g),w=fwidth(g);float b=1.-smoothstep(.3,.8,max(w.x,w.y));vec2 a=smoothstep(vec2(.3,.26)-w,vec2(.3,.26)+w,f)*(1.-smoothstep(vec2(.7,.78)-w,vec2(.7,.78)+w,f));vec2 q=smoothstep(vec2(.24,.21)-w,vec2(.24,.21)+w,f)*(1.-smoothstep(vec2(.76,.83)-w,vec2(.76,.83)+w,f));c=mix(c,vec3(.93,.92,.89)*sv,q.x*q.y*b*.6);float o=mix(.2,a.x*a.y,b);c=mix(c,vec3(.29,.30,.31)*(.8+.35*h(floor(g))),o*.72);}
  c*=1.-.25*smoothstep(H-.5,H-.35,s.y)*step(s.y,H+.01);}
 gl_FragColor=vec4(mix(c,hmla,(1.-exp(-pow(max(0.,vz-900.)/dial,1.4)))*.92),1.);}`;
+/** Za hranicou Slovenska je snímka prázdna (čisto biela alebo čierna). Prázdne miesto dostane rozmazanú farbu najbližšej krajiny. */
+function vypln(g: CanvasRenderingContext2D, R: number) {
+  const N = 64, k = R / N, m = document.createElement('canvas'); m.width = m.height = N; const q = m.getContext('2d', { willReadFrequently: true })!; q.imageSmoothingQuality = 'high'; q.drawImage(g.canvas, 0, 0, N, N);
+  const d = q.getImageData(0, 0, N, N), a = d.data, cisto = (r: number, z: number, b: number, w = 250, c = 5) => Math.min(r, z, b) >= w || Math.max(r, z, b) <= c, zle = new Uint8Array(N * N); let n = 0; for (let i = 0; i < N * N; i++) if (cisto(a[i * 4], a[i * 4 + 1], a[i * 4 + 2])) { zle[i] = 1; n++; }
+  if (n < 6) return;
+  // bunky na okraji prázdna majú zmiešanú farbu, preto sa tiež počítajú z okolia
+  const kraj = zle.slice(), sus = (i: number) => { const x = i % N, y = (i / N) | 0, v: number[] = []; for (let f = -1; f < 2; f++) for (let e = -1; e < 2; e++) if ((e || f) && x + e >= 0 && x + e < N && y + f >= 0 && y + f < N) v.push(i + f * N + e); return v; };
+  for (let i = 0; i < N * N; i++) if (zle[i]) for (const j of sus(i)) kraj[j] = 1;
+  let c = kraj.slice(), zost = c.reduce((x, y) => x + y, 0); if (zost >= N * N) { g.fillStyle = '#5b6749'; g.fillRect(0, 0, R, R); return; }
+  while (zost) { const c2 = c.slice(); for (let i = 0; i < N * N; i++) if (c[i]) { const v = sus(i).filter((j) => !c[j]); if (!v.length) continue; for (let t = 0; t < 3; t++) a[i * 4 + t] = v.reduce((x, j) => x + a[j * 4 + t], 0) / v.length; c2[i] = 0; zost--; } c = c2; }
+  q.putImageData(d, 0, 0); const h = document.createElement('canvas'); h.width = h.height = R; const w = h.getContext('2d', { willReadFrequently: true })!; w.imageSmoothingQuality = 'high'; w.filter = `blur(${k}px)`; w.drawImage(m, 0, 0, R, R);
+  const F = g.getImageData(0, 0, R, R), f = F.data, H = w.getImageData(0, 0, R, R).data; for (let y = 0; y < R; y++) for (let x = 0; x < R; x++) { if (!kraj[((y / k) | 0) * N + ((x / k) | 0)]) continue; const i = (y * R + x) * 4; if (cisto(f[i], f[i + 1], f[i + 2], 226, 16)) { f[i] = H[i]; f[i + 1] = H[i + 1]; f[i + 2] = H[i + 2]; } } g.putImageData(F, 0, 0);
+}
 export type Kvalita = { px: number; siet: number; dal: number; okruh: number };
 const OKRAJ = 0.125;
 export class Zivy {
@@ -62,7 +75,7 @@ export class Zivy {
   /** kus zeme: z = úroveň dlaždice, R = rozmer snímky, e = presah snímky v podiele dlaždice (strechy na hrane) */
   private async kus(z: number, x: number, y: number, R: number, siet: number, e: number, von: (a: number, b: number) => boolean, koruny = 0) {
     const s = 2 ** (16 - z), c = document.createElement('canvas'); c.width = c.height = R; const g = c.getContext('2d', { willReadFrequently: true })!, o = await this.foto(z, x, y, e, R); g.imageSmoothingQuality = 'high'; g.fillStyle = '#5b6749'; g.fillRect(0, 0, R, R);
-    if (o) { g.drawImage(o, 0, 0, R, R); o.close(); }
+    if (o) { g.drawImage(o, 0, 0, R, R); o.close(); vypln(g, R); }
     const tx = new T.CanvasTexture(c); tx.anisotropy = 8; tx.generateMipmaps = true; tx.minFilter = T.LinearMipmapLinearFilter;
     const w = this.m * s, x0 = (x * s - this.tx0) * this.m, z0 = (y * s - this.ty0) * this.m, P: number[] = [], V: number[] = [], St: number[] = [], I: number[] = [], M = siet + 1, uv = (t: number) => (t + e) / (1 + 2 * e);
     // koruny stromov: tmavozelené miesta snímky sa nadvihnú
