@@ -42,3 +42,49 @@ export const CISLA = {
   'doplatky/kto-plati-liek': (m, d) => { const v = Object.values(d.plati); return [`${zo100(v.filter((x) => x === 0).length, v.length)} zo 100 balení`]; },
   'doplatky/dve-krabicky': (m, d) => { const p = (100 * d.skupiny.filter((g) => Math.max(...g) - Math.min(...g) >= 1.995).length) / d.skupiny.length; return [`${p >= 45 && p < 50 ? 'Takmer v' : `NESEDÍ ${cis(p, 1)} % `} každej druhej skupine`, `najviac ${cis(d.plati['0267E'] ?? 0, 2)} €, za druhý ${cis(d.plati['8726B'] ?? 0, 2)} €`]; },
 };
+
+// Faktická, prepisy a hlasovania. Slová sa rátajú z vystúpení bez vstupov predsedajúceho, poznámky zapisovateľov zo všetkých prepisov (rovnako ako v data-fakticka.mjs a na webe).
+const zapamataj = (g) => { let v; return (...a) => (v ??= g(...a)); };
+const SLOVOM = ['nula', 'jeden', 'dvoch', 'troch', 'štyroch', 'piatich', 'šiestich', 'siedmich', 'ôsmich', 'deviatich', 'desiatich', 'jedenástich', 'dvanástich'];
+/** Očíslované súbory z faktickapoznamka/data; diery v číslovaní preskočí, poškodený súbor je chyba. */
+function rad(f, nazov, od, diera) {
+  const a = [];
+  for (let i = od, chyba = 0; chyba < diera; i++) { let x; try { x = f(`${nazov}/${i}.json`); } catch (e) { if (e.code !== 'ENOENT') throw e; chyba++; continue; } a.push(x); chyba = 0; }
+  if (!a.length) throw new Error(`Faktická: v ${nazov} nie sú údaje`);
+  return a;
+}
+const prepisy = zapamataj((f) => {
+  const reci = rad(f, 'speeches', 1, 30).flat(), VEDENIE = 'Vstup predsedajúceho', vedie = {}, slova = {}, poznamky = [];
+  for (const x of reci) if (x.kind === VEDENIE) vedie[x.speaker] = (vedie[x.speaker] ?? 0) + 1;
+  for (const x of reci) for (const [p] of (x.text ?? '').matchAll(/\([^()]*\)/g)) poznamky.push(p.toLowerCase());
+  const text = reci.filter((x) => !(x.kind === VEDENIE || (!x.kind && vedie[x.speaker] >= 100))).map((x) => x.text ?? '').join('\n');
+  for (const [w] of text.matchAll(/\p{L}+/gu)) slova[w] = (slova[w] ?? 0) + 1;
+  return { reci, slova, poznamok: (re, okrem) => poznamky.filter((p) => re.test(okrem ? p.replace(okrem, '') : p)).length,
+    tvary: (kmen, konce) => sucet(konce.split(' ').map((k) => slova[kmen + k.replace('-', '')] ?? 0)), dvojice: (re) => [...text.matchAll(re)].length };
+});
+const hlasovania = zapamataj((f) => rad(f, 'votes', 51426, 2000).filter((v) => !/^prezentácia(\s+č\.\s*\d+)?\.?$/i.test(v.title.trim())));
+const krajina = (p, k) => p.tvary(k, 'o a u om') + p.dvojice(new RegExp(`(?<!\\p{L})${k}(?:á|ej|ú|ou) republik`, 'gu'));
+const poradie = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([n, x]) => `${n}: ${cis(x)}`).join(' • ');
+
+Object.assign(CISLA, {
+  'fakticka/potlesk-v-sale': (m, d, f) => [`zapísaný ${cis(prepisy(f).poznamok(/potlesk/, /[^]*doznie[^]*/))}-krát`],
+  'fakticka/smiech-v-sale': (m, d, f) => { const p = prepisy(f); return [`${cis(p.poznamok(/so smiechom/))}-krát poznámka`, `v sále zapísali ${cis(p.poznamok(/smiech/, /so smiechom/g))}-krát`]; },
+  'fakticka/casomer': (m, d, f) => [`zapísané ${cis(prepisy(f).poznamok(/preruš.*časomerom/))}-krát`],
+  'fakticka/otazniky': (m, d, f) => [`${cis(sucet(prepisy(f).reci.map((x) => (x.text ?? '').split('?').length - 1)))} otáznikov`],
+  // „koňov“ je v prepisoch skoro vždy privlastňovacie (koňov otcov brat), preto sa neráta
+  'fakticka/zviera-v-parlamente': (m, d, f) => { const p = prepisy(f); return [`• ${poradie({ medveď: p.tvary('medve', 'ď ďa ďovi ďom de ďov ďoch ďmi ďou'), pes: p.tvary('p', 'es sa sovi som si sy sov soch sami'), kôň: p.tvary('k', 'ôň oňa oňovi oni oňom one oní oňoch oňmi'), vlk: p.tvary('vl', 'k ka kovi kom ci ky kov koch kmi'), krava: p.tvary('kr', 'ava avy ave avu avou áv avám avách avami') })}`]; },
+  'fakticka/mesto-v-parlamente': (m, d, f) => { const p = prepisy(f), t = (k) => p.tvary(k, 'a y e u ou'); return [`• ${poradie({ Bratislava: t('Bratislav'), Košice: p.tvary('Koš', 'ice íc iciam iciach icami'), Prešov: p.tvary('Prešov', '- a u e om'), 'Banská Bystrica': p.dvojice(/(?<!\p{L})Bansk(?:á|ej|ú|ou) Bystric(?:a|e|i|u|ou)(?!\p{L})/gu), Žilina: t('Žilin'), Nitra: t('Nitr') })}`]; },
+  'fakticka/sused-v-parlamente': (m, d, f) => { const p = prepisy(f); return [`• ${poradie({ Ukrajina: p.tvary('Ukrajin', 'a y e u ou'), Česko: krajina(p, 'Česk') + p.tvary('', 'Čechy Čiech Čechách Čechám Čechami'), Poľsko: krajina(p, 'Poľsk'), Maďarsko: krajina(p, 'Maďarsk'), Rakúsko: krajina(p, 'Rakúsk') })}`]; },
+  'fakticka/najdlhsie-slovo': (m, d, f) => { const s = Object.keys(prepisy(f).slova).filter((w) => !/tisíc|sto|desiat/i.test(w)).sort((a, b) => b.length - a.length); return [`má ${s[0].length} písmen: ${s[0]}.`]; },
+  'fakticka/rokovanie-po-polnoci': (m, d, f) => { const n = new Set(prepisy(f).reci.filter((x) => /T0[0-4]:/.test(x.start)).map((x) => x.start.slice(0, 10))).size; return [`v ${SLOVOM[n] ?? n} nociach`]; },
+  'fakticka/plna-sala': (m, d, f) => {
+    const h = hlasovania(f), p = h.filter((v) => Object.keys(v.votes).length === 150 && !v.counts['0']), dni = {};
+    for (const v of p) dni[v.datetime.slice(0, 10)] = (dni[v.datetime.slice(0, 10)] ?? 0) + 1;
+    const naj = Object.entries(dni).sort((a, b) => b[1] - a[1])[0];
+    return [`pri ${p.length} zo ${cis(h.length)} hlasovaní`, `v ${SLOVOM[Object.keys(dni).length] ?? Object.keys(dni).length} dňoch`, `hlasovaní, ${naj[1]}, bolo ${Number(naj[0].slice(8))}.`];
+  },
+  'fakticka/krstne-mena': (m, d, f) => {
+    const l = f('mps.json'), n = {}; for (const x of l) { const k = (x.first ?? x.name).split(' ')[0]; n[k] = (n[k] ?? 0) + 1; }
+    return [`${l.length} ľudí`, `Peter: ${n.Peter}`, `Michal a Ján: po ${n.Michal === n['Ján'] ? n.Michal : 'NESEDÍ'}`, `Jozef: ${n.Jozef}`, `Igor a Richard: po ${n.Igor === n.Richard ? n.Igor : 'NESEDÍ'}`];
+  },
+});
