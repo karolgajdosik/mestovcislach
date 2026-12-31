@@ -2,7 +2,7 @@
 import { Kino, type Format, type Snimka } from './kino';
 import { oziv } from './pozri-obec';
 import { FILMY } from '../lib/filmy-zoznam';
-import { mestoZ, zdrojeMesta } from './prelet-mesta';
+import { pustPrelet } from './prelet-video';
 
 type Riadok = [string, number, string, string, number]; // názov, typ (0 obec, 1 mesto, 2 mestská časť), adresa, okres alebo mesto, počet pamiatok
 const $ = <T extends Element = HTMLElement>(s: string, k: ParentNode = document): T => k.querySelector<T>(s)!;
@@ -17,7 +17,7 @@ const nacitajIndex = () => (index ??= fetch('/data/videozona.json').then((r): Pr
 const adresa = (p: Record<string, string>) => { const q = new URLSearchParams(p).toString(); history.replaceState(null, '', `/videozona/${q ? `?${q}` : ''}`); };
 
 // ---------- kino ----------
-type Polozka = Snimka & { kluc: string; popis: string; odkaz: Record<string, string>; cisla?: string; miesto?: Riadok; prelet?: { u: string; n: string } };
+type Polozka = Snimka & { kluc: string; popis: string; odkaz: Record<string, string>; cisla?: string; miesto?: Riadok };
 const ram = $('#vz-ram'), posuv = $<HTMLInputElement>('#vz-cas'), hodiny = $('#vz-hod'), koniec = $('.vz-koniec'), nacitava = $('.vz-nacitava'), nahr = $('.vz-nahr');
 const film = (id: string): Polozka => { const F = FILMY.find((f) => f.id === id) ?? FILMY[0]; return { kluc: F.id, nazov: F.nazov, popis: F.popis, subor: F.id, hlas: `/hlas/${F.id}.mp3`, odkaz: { film: F.id }, nacitaj: async (P) => (await import('./filmy')).pribeh(P, F) }; };
 let teraz: Polozka = film(FILMY[0].id), odpocet = 0, samych = 0, pripravene = false, dotyk = false;
@@ -26,7 +26,6 @@ const kino = new Kino($<HTMLCanvasElement>('#vz-platno'), ram, {
   stav(hra) { ram.dataset.stav = hra ? 'hra' : 'stoji'; $('#vz-lista').dataset.hra = hra ? '1' : ''; $('#vz-lista [data-k="hraj"]').setAttribute('aria-label', hra ? 'Pozastaviť' : 'Prehrať'); if (hra) skryKoniec(); },
   cas(t, trv) { if (document.activeElement !== posuv || !tahanie) posuv.value = String(Math.round((1000 * t) / trv)); posuv.style.setProperty('--q', `${(100 * t) / trv}%`); const h = `${cas(t)} / ${cas(trv)}`; if (hodiny.textContent !== h) { hodiny.textContent = h; posuv.setAttribute('aria-valuetext', h); } },
   zvuk(z) { const b = $('#vz-lista [data-k="zvuk"]'); b.setAttribute('aria-pressed', String(z)); b.setAttribute('aria-label', z ? 'Vypnúť zvuk' : 'Zapnúť zvuk'); },
-  postup(q) { if (teraz.prelet) nacitava.textContent = `Staviam ${teraz.prelet.n} z mapy, ${Math.round(q * 100)} %`; },
   koniec() { ponukniDalsi(); },
 });
 
@@ -37,26 +36,15 @@ async function pusti(p: Polozka, o: { hraj?: boolean; zvuk?: boolean; t?: number
   $('#vz-nazov').textContent = p.nazov; $('#vz-popis').textContent = p.popis; $('#vz-platno').setAttribute('aria-label', `Film: ${p.nazov}. ${p.popis}`);
   $$('.vz-program [data-film]').forEach((b) => { if (b.dataset.film === p.kluc) { b.setAttribute('aria-current', 'true'); const z = $('.vz-program ol'), li = b.parentElement!; if (z.scrollHeight > z.clientHeight + 4) z.scrollTo({ top: li.offsetTop - z.offsetTop - 60, behavior: 'smooth' }); else z.scrollTo({ left: li.offsetLeft - z.offsetLeft - 20, behavior: 'smooth' }); } else b.removeAttribute('aria-current'); });
   const cisla = $<HTMLAnchorElement>('#vz-cisla'); cisla.hidden = !p.cisla; if (p.cisla) cisla.href = p.cisla;
-  $('.vz-info [data-k="prelet"]').hidden = !p.miesto; $('.vz-info [data-k="mapa"]').hidden = $('#vz-zdroj').hidden = !p.prelet; ukazZastavky([]); ram.toggleAttribute('data-prelet', !!p.prelet);
+  $('.vz-info [data-k="prelet"]').hidden = !p.miesto;
   if (url) { adresa(p.odkaz); document.title = `${p.nazov} – Videozóna – mestovcislach.sk`; }
-  const cakaj = window.setTimeout(() => { nacitava.hidden = false; nacitava.textContent = p.prelet ? `Staviam ${p.prelet.n} z mapy` : 'Pripravujem film…'; }, 250);
-  try { if (await kino.pusti(p, hraj, t)) { pripravene = true; ukazZastavky(kino.zastavky); $('#vz-ai').hidden = !kino.maRec; if (!hraj) ram.dataset.stav = 'stoji'; } } catch (e) { console.warn(e); if (teraz === p) { if (p.prelet) { clearTimeout(cakaj); nacitava.hidden = true; void ukazMiesto(p.prelet.u, p.prelet.n, true); return; } nacitava.textContent = 'Film sa nepodarilo načítať. Skúste to znova.'; nacitava.hidden = false; clearTimeout(cakaj); return; } }
+  const cakaj = window.setTimeout(() => { nacitava.hidden = false; nacitava.textContent = 'Pripravujem film…'; }, 250);
+  try { if (await kino.pusti(p, hraj, t)) { pripravene = true; if (!hraj) ram.dataset.stav = 'stoji'; } } catch (e) { console.warn(e); if (teraz === p) { nacitava.textContent = 'Film sa nepodarilo načítať. Skúste to znova.'; nacitava.hidden = false; clearTimeout(cakaj); return; } }
   clearTimeout(cakaj); if (teraz === p) nacitava.hidden = true;
 }
 const naKino = () => { const r = ram.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight + 40) $('#kino').scrollIntoView({ behavior: pokoj ? 'auto' : 'smooth', block: 'start' }); };
 
-// ---------- 3D prelet (mesto postavené z mapy, prelet-film.ts) ----------
-function ukazZastavky(z: { t: number; n: string }[]) { const b = $('#vz-zast'); b.hidden = z.length < 2; b.innerHTML = z.map((x) => `<button type="button" data-t="${x.t.toFixed(1)}" translate="no">${hx(x.n)}</button>`).join(''); }
-const slabsi = matchMedia('(pointer: coarse)').matches || (navigator.hardwareConcurrency || 8) <= 4 || ((navigator as any).deviceMemory ?? 8) <= 4;
-const udaje = new Map<string, Promise<any>>();
-const udajePreletu = (u: string) => { let p = udaje.get(u); if (!p) { p = fetch(u).then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status))))).then((t) => { const el = new DOMParser().parseFromString(t, 'text/html').querySelector<HTMLElement>('[data-prelet]'); if (!el) throw new Error('prelet'); return JSON.parse(el.dataset.prelet!); }); p.catch(() => udaje.delete(u)); udaje.set(u, p); } return p; };
-const preletFilm = (u: string, n: string): Polozka => ({ kluc: `prelet:${u}`, nazov: `${n}, 3D prelet`, popis: 'Letecké snímky mesta a 3D modely pamiatok s komentárom. Ťahaním po obraze sa pootočíte.', subor: `prelet-${subor(n)}`, odkaz: { m: u, prelet: '1' }, cisla: u, prelet: { u, n },
-  nacitaj: async (P, postup) => { const m = mestoZ(u)!, [F, d, hlas, z, s] = await Promise.all([import('./prelet-film'), udajePreletu(u), import('./prelet-film').then((x) => x.nacitajHlas(u)), import('./prelet-film').then((x) => x.verejneZdroje()), zdrojeMesta(m, slabsi, (q) => postup(q * 0.4))]); return F.filmPreletu(P, { ...d, url: u, hlas }, { ...z, ...s }, slabsi ? 'nizka' : 'plna', (q) => postup(0.4 + q * 0.6)); } });
-function prelet(u: string, n: string, o: { hraj?: boolean; zvuk?: boolean } = { zvuk: true }) { if (!/^\/[a-z0-9/-]*$/i.test(u)) return Promise.resolve(); samych = 0; if (!mestoZ(u)) return ukazMiesto(u, n, true); naKino(); return pusti(preletFilm(u, n), o); }
-
-function dalsi() {
-  if (teraz.prelet) { const k = $$<HTMLAnchorElement>('#vz-tipy a[data-prelet]'), a = k[(k.findIndex((x) => x.dataset.prelet === teraz.prelet!.u) + 1) % k.length]; if (a && mestoZ(a.dataset.prelet!)) return preletFilm(a.dataset.prelet!, a.dataset.n!); }
-  const i = FILMY.findIndex((f) => f.id === teraz.kluc); return film(FILMY[(i + 1) % FILMY.length].id); }
+function dalsi() { const i = FILMY.findIndex((f) => f.id === teraz.kluc); return film(FILMY[(i + 1) % FILMY.length].id); }
 function skryKoniec() { clearInterval(odpocet); koniec.hidden = true; }
 function ponukniDalsi() {
   const d = dalsi(), text = $('p', koniec); let s = 6; koniec.hidden = false;
@@ -78,7 +66,7 @@ async function zdielaj(b: HTMLElement, text: string, url: string) {
 }
 $('#kino').addEventListener('click', (e) => {
   const b = (e.target as HTMLElement).closest<HTMLElement>('[data-k], [data-film]');
-  if (!b) { if ((e.target as HTMLElement).id === 'vz-platno' && !tahane) hrajPauza(); return; }
+  if (!b) { if ((e.target as HTMLElement).id === 'vz-platno') hrajPauza(); return; }
   if (b.dataset.film) { samych = 0; dotyk = true; void pusti(film(b.dataset.film), { zvuk: true }); if (innerWidth <= 860) naKino(); return; }
   const k = b.dataset.k;
   if (k === 'hraj') hrajPauza();
@@ -89,17 +77,9 @@ $('#kino').addEventListener('click', (e) => {
   else if (k === 'stop') skryKoniec();
   else if (k === 'zdielaj') void zdielaj(b, teraz.nazov, `${location.origin}/videozona/?${new URLSearchParams(teraz.odkaz)}`);
   else if (k === 'prelet' && teraz.miesto) void prelet(teraz.miesto[2], teraz.miesto[0]);
-  else if (k === 'mapa' && teraz.prelet) void ukazMiesto(teraz.prelet.u, teraz.prelet.n, !/\/mestske-casti\//.test(teraz.prelet.u));
   else if (k === 'nahraj') void nahraj(b.dataset.format as Format);
   else if (k === 'zrus' || k === 'hotovo') zrusNahravanie();
 });
-$('#vz-zast').addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-t]'); if (!b || !pripravene) return; samych = 0; skryKoniec(); kino.skoc(Number(b.dataset.t)); });
-// ťahaním po obraze sa prelet pootočí, krátke ťuknutie ďalej hrá a zastavuje
-let tahane = false;
-{ const c = $('#vz-platno'); let x = 0, y = 0, dole = false;
-  c.addEventListener('pointerdown', (e) => { dole = !!teraz.prelet && pripravene; tahane = false; x = e.clientX; y = e.clientY; });
-  c.addEventListener('pointermove', (e) => { if (!dole) return; if (!tahane && Math.abs(e.clientX - x) < 7) return; if (!tahane) { tahane = true; c.setPointerCapture(e.pointerId); } kino.otoc(e.clientX - x, e.pointerType === 'mouse' ? e.clientY - y : 0); x = e.clientX; y = e.clientY; });
-  for (const u of ['pointerup', 'pointercancel']) c.addEventListener(u, () => { dole = false; }); }
 ram.addEventListener('keydown', (e) => {
   if ((e.target as HTMLElement) !== ram) return;
   if (e.key === ' ' || e.key === 'k') hrajPauza(); else if (e.key === 'ArrowRight') kino.skoc(kino.t + 4); else if (e.key === 'ArrowLeft') kino.skoc(kino.t - 4); else if (e.key === 'm') kino.nastavZvuk(!kino.zvuk); else if (e.key === 'f') celaObrazovka(); else return;
@@ -136,7 +116,7 @@ async function filmMiesta(r: Riadok): Promise<Polozka> {
 }
 async function miesto(u: string, zvuk = true) {
   const r = (await nacitajIndex()).find((x) => cesta(x[2]) === cesta(u)); if (!r) return;
-  samych = 0; if (r[1] === 2) { await prelet(r[2], r[0], { zvuk }); return; } // mestské časti majú prelet, staršie video je pod tlačidlom mapy
+  samych = 0; if (r[1] === 2) { await ukazMiesto(r[2], r[0], false); return; } // mestské časti majú staršie video a prelet
   naKino(); await pusti(await filmMiesta(r), { zvuk }); pripravMiesto(r);
 }
 const uzemie = (typ: 'kraj' | 'okres', n: string): Polozka => ({ kluc: `${typ}:${n}`, nazov: typ === 'kraj' ? `${n} v číslach` : `Okres ${n} v číslach`, popis: typ === 'kraj' ? 'Najväčšie obce, najrýchlejší rast a krajina celého kraja.' : 'Najväčšie obce, najrýchlejší rast a krajina celého okresu.', subor: subor(n), odkaz: { [typ]: n }, nacitaj: async (P) => (await import('./filmy')).filmUzemia(P, typ, n) });
@@ -214,6 +194,7 @@ async function ukazMiesto(u: string, n: string, lenPrelet: boolean) {
     const mc = /\/mestske-casti\//.test(u); if (mc) $('#vz-dm').hidden = true; else dmMiesto(u, n);
   } catch { if (moje === poradie) { stavM.hidden = false; stavM.textContent = `${n} sa nepodarilo načítať. Skúste to znova.`; } }
 }
+const prelet = async (u: string, n: string) => { const f = filmPreletu(u); if (f) otvorPrelet(f); else await ukazMiesto(u, n, true); };
 function dmMiesto(u: string, n: string) { if (dmU === u) return; dmU = u; dmN = n; dmOv?.zrus(); dmOv = null; $('#vz-dm-model').innerHTML = ''; $('#vz-dm').hidden = false; }
 async function dmSpusti(nahrat: boolean) {
   if (dmBezi) return; dmBezi = true; kino.pauza(); const st = $('#vz-dm-stav');
@@ -240,6 +221,23 @@ function filter(tl: HTMLElement[], polozky: HTMLElement[], kluc: 'tema' | 'krajp
 filter($$('[data-tema][aria-pressed]'), $$('#vz-reg > li'), 'tema', (li) => li.dataset.tema!, 12, document.getElementById('vz-viac'));
 filter($$('[data-krajp]'), $$('#vz-tipy > li'), 'krajp', (li) => li.dataset.kraj!, 12);
 $('#vz-tipy').addEventListener('click', (e) => { const a = (e.target as HTMLElement).closest<HTMLElement>('a[data-prelet]'); if (!a || (e as MouseEvent).metaKey || (e as MouseEvent).ctrlKey || (e as MouseEvent).shiftKey) return; e.preventDefault(); void prelet(a.dataset.prelet!, a.dataset.n!); });
+
+// ---------- filmové prelety krajských miest ----------
+const oknoP = $<HTMLDialogElement>('#vz-prelet-okno'), videoP = $<HTMLVideoElement>('video', oknoP), filmyP = $$<HTMLAnchorElement>('#vz-fm a'); let kartaP: HTMLAnchorElement | null = null, zastavP = () => {};
+const filmPreletu = (u: string) => filmyP.find((a) => `/${a.dataset.slug}/` === cesta(u));
+function otvorPrelet(a: HTMLAnchorElement) {
+  zastavP(); kartaP = a; kino.pauza(); skryKoniec(); const n = $('b', a).textContent!, z: [string, number][] = JSON.parse(a.dataset.zastavky!);
+  $('#vz-p-n').textContent = `${n} z výšky`; $('#vz-p-z').innerHTML = z.map(([x, t]) => `<button type="button" data-t="${t}" translate="no">${hx(x)}</button>`).join('');
+  const st = $<HTMLAnchorElement>('[data-p="stiahni"]', oknoP); st.href = a.href; st.download = `mestovcislach-${a.dataset.slug}-z-vysky.mp4`; $<HTMLAnchorElement>('[data-p="mesto"]', oknoP).href = `/${a.dataset.slug}/`;
+  videoP.poster = $<HTMLImageElement>('img', a).src; if (!oknoP.open) oknoP.showModal();
+  adresa({ prelet: a.dataset.slug! }); document.title = `${n} z výšky – Videozóna – mestovcislach.sk`;
+  zastavP = pustPrelet(videoP, a.dataset.hls!, a.href, innerWidth > 860 && !setri);
+}
+const dalsiPrelet = () => otvorPrelet(filmyP[(filmyP.indexOf(kartaP!) + 1) % filmyP.length]);
+$('#vz-fm').addEventListener('click', (e) => { const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a'), m = e as MouseEvent; if (!a || m.metaKey || m.ctrlKey || m.shiftKey) return; e.preventDefault(); otvorPrelet(a); });
+oknoP.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-p], [data-t]'); if (e.target === oknoP || b?.dataset.p === 'zavri') oknoP.close(); else if (b?.dataset.t) { videoP.currentTime = Number(b.dataset.t) + 0.6; void videoP.play().catch(() => {}); } else if (b?.dataset.p === 'dalej') dalsiPrelet(); else if (b?.dataset.p === 'zdielaj') void zdielaj(b, $('#vz-p-n').textContent!, `${location.origin}/videozona/?prelet=${kartaP!.dataset.slug}`); });
+oknoP.addEventListener('close', () => { zastavP(); zastavP = () => {}; adresa({}); kartaP?.focus({ preventScroll: true }); });
+videoP.addEventListener('timeupdate', () => { const b = $$('#vz-p-z button'), i = b.findLastIndex((x) => Number(x.dataset.t) <= videoP.currentTime); b.forEach((x, j) => x.setAttribute('aria-pressed', String(j === i))); });
 
 // ---------- krátke videá ----------
 const okno = $<HTMLDialogElement>('#vz-okno'), video = $<HTMLVideoElement>('video', okno), karty = () => $$<HTMLAnchorElement>('#vz-reg > li a').filter((a) => !filtrovane(a)); let karta: HTMLAnchorElement | null = null;
@@ -271,13 +269,14 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !pokoj && !setri
 // ---------- odkazy a prvé spustenie ----------
 const q = new URLSearchParams(location.search), sam = !pokoj && !setri;
 void (async () => {
-  const m = q.get('m'), v = q.get('v'), s = q.get('suboj')?.split(',');
+  const m = q.get('m'), v = q.get('v'), s = q.get('suboj')?.split(','), fp = !m && q.get('prelet') ? filmPreletu(q.get('prelet')!) : null;
+  if (fp) { otvorPrelet(fp); return; }
   if (v) { const a = $$<HTMLAnchorElement>('#vz-reg a').find((x) => x.dataset.video === v); if (a) { otvor(a); return; } }
-  if (m && q.get('prelet')) { const r = (await nacitajIndex()).find((x) => cesta(x[2]) === cesta(m)); const n = r?.[0] ?? (await udajePreletu(m).catch(() => null))?.nazov; if (n) { await prelet(r?.[2] ?? m, n, { hraj: sam }); return; } }
+  if (m && q.get('prelet')) { const r = (await nacitajIndex()).find((x) => cesta(x[2]) === cesta(m)); if (r) { await prelet(r[2], r[0]); return; } }
   if (m) { await miesto(m, false); return; }
   if (s?.length === 2) { await suboj(s[0], s[1], false); return; }
   for (const t of ['kraj', 'okres'] as const) if (q.get(t)) { await pusti(uzemie(t, q.get(t)!), { hraj: sam }); return; }
   if (q.get('film')) { await pusti(film(q.get('film')!), { hraj: sam }); return; }
   // bez odkazu: na počítači sa prvý film rozbehne potichu sám, na mobile čaká na ťuknutie
-  if (sam && matchMedia('(min-width: 861px)').matches) { const start = () => setTimeout(() => { if (!dotyk && !pripravene && !okno.open && teraz.kluc === FILMY[0].id && ram.getBoundingClientRect().bottom > 0) void pusti(teraz, { url: false }); }, 500); if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true }); }
+  if (sam && matchMedia('(min-width: 861px)').matches) { const start = () => setTimeout(() => { if (!dotyk && !pripravene && !okno.open && !oknoP.open && teraz.kluc === FILMY[0].id && ram.getBoundingClientRect().bottom > 0) void pusti(teraz, { url: false }); }, 500); if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true }); }
 })();

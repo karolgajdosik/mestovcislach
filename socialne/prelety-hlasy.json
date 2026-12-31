@@ -43,12 +43,25 @@
         ]
       ],
       "Trenčiansky hrad": [
-        ["Trenčiansky hrad stojí na skale priamo nad mestom."],
-        ["Najmladší z jeho palácov je Zápoľského palác."],
-        ["Najvyššia je Matúšova veža. Matúšovi Čákovi patrilo takmer päťdesiat hradov.", "Najvyššia je Matúšova veža. Matúšovi Čákovi patrilo takmer 50 hradov."],
-        ["Barborin palác dal postaviť kráľ Žigmund Luxemburský pre svoju manželku Barboru."],
-        ["Ľudovítov palác dal postaviť kráľ Ľudovít z Anjou."],
-        ["Povesť hovorí, že studňu tu tri roky kopal Omar z lásky k Fatime."]
+        [
+          "Trenčiansky hrad stojí na skale priamo nad mestom."
+        ],
+        [
+          "Najmladší z jeho palácov je Zápoľského palác."
+        ],
+        [
+          "Najvyššia je Matúšova veža. Matúšovi Čákovi patrilo takmer päťdesiat hradov.",
+          "Najvyššia je Matúšova veža. Matúšovi Čákovi patrilo takmer 50 hradov."
+        ],
+        [
+          "Barborin palác dal postaviť kráľ Žigmund Luxemburský pre svoju manželku Barboru."
+        ],
+        [
+          "Ľudovítov palác dal postaviť kráľ Ľudovít z Anjou."
+        ],
+        [
+          "Povesť hovorí, že studňu tu tri roky kopal Omar z lásky k Fatime."
+        ]
       ],
       "Rímsky nápis v Trenčíne": [
         [
@@ -72,7 +85,7 @@
       ],
       "koniec": [
         [
-          "Dobrú noc, Trenčín. Viac o meste nájdete na stránke mesto v číslach."
+          "Trenčín z výšky aj v číslach. Viac o meste nájdete na stránke mesto v číslach."
         ]
       ]
     }
@@ -149,7 +162,7 @@
       ],
       "koniec": [
         [
-          "Dobrú noc, Bratislava. Viac o meste nájdete na stránke mesto v číslach."
+          "Bratislava z výšky aj v číslach. Viac o meste nájdete na stránke mesto v číslach."
         ]
       ]
     }
@@ -286,7 +299,7 @@
       ],
       "koniec": [
         [
-          "Dobrú noc, Nitra. Viac o meste nájdete na stránke mesto v číslach."
+          "Nitra z výšky aj v číslach. Viac o meste nájdete na stránke mesto v číslach."
         ]
       ]
     }
@@ -429,7 +442,7 @@
       ],
       "koniec": [
         [
-          "Dobrú noc, Trnava. Viac o meste nájdete na stránke mesto v číslach."
+          "Trnava z výšky aj v číslach. Viac o meste nájdete na stránke mesto v číslach."
         ]
       ]
     }
@@ -497,7 +510,7 @@
       ],
       "koniec": [
         [
-          "Dobrú noc, Žilina. Viac o meste nájdete na stránke mesto v číslach."
+          "Žilina z výšky aj v číslach. Viac o meste nájdete na stránke mesto v číslach."
         ]
       ]
     }
@@ -506,7 +519,9 @@
     "zdroje": [
       "https://www.visitbanskabystrica.sk/leisure_poi/sakralny-okruh/",
       "https://slovakia.travel/banska-bystrica-mestska-pamiatkova-rezervacia",
-      "https://www.noviny.sk/slovensko/1260180-kastiel-radvanskych-v-banskej-bystrici-ozije-na-komplexnu-obnovu-ziskal-16-milionov-eur"
+      "https://www.noviny.sk/slovensko/1260180-kastiel-radvanskych-v-banskej-bystrici-ozije-na-komplexnu-obnovu-ziskal-16-milionov-eur",
+      "https://www.permonrevue.sk/kamenna-vila/",
+      "https://medievalheritage.eu/en/main-page/heritage/slovakia/jakub-st-james-church/"
     ],
     "vety": {
       "uvod": [
@@ -538,6 +553,25 @@
           "V hradnom kostole je oltár svätej Barbory od Majstra Pavla z Levoče."
         ]
       ],
+      "Kamenná vila": [
+        [
+          "Kamennú vilu postavil v roku tisícdeväťstodvadsať staviteľ Alois Pajerberger.",
+          "Kamennú vilu postavil v roku 1920 staviteľ Alois Peierberger."
+        ],
+        [
+          "Obložil ju pieskovcom z vlastného lomu v Králikoch."
+        ]
+      ],
+      "Kostol svätého Jakuba": [
+        [
+          "Kostol svätého Jakuba vznikol okolo dvadsiatych rokov štrnásteho storočia.",
+          "Kostol svätého Jakuba vznikol okolo 20. rokov 14. storočia."
+        ],
+        [
+          "Vo veži má zvon z roku tisícštyristoosemdesiatšesť, jeden z najstarších na Slovensku.",
+          "Vo veži má zvon z roku 1486, jeden z najstarších na Slovensku."
+        ]
+      ],
       "Kaštieľ Radvanských": [
         [
           "Kaštieľ Radvanských čaká veľká obnova za šestnásť miliónov eur.",
@@ -552,7 +586,7 @@
       ],
       "koniec": [
         [
-          "Dobrú noc, Banská Bystrica. Viac o meste nájdete na stránke mesto v číslach."
+          "Banská Bystrica z výšky aj v číslach. Viac o meste nájdete na stránke mesto v číslach."
         ]
       ]
     }

@@ -3,6 +3,7 @@
 // Údaje pripraví stránka (obec, mestská časť, mesto) – komponent nič nesťahuje pri načítaní stránky okrem fotky do videa.
 import type { VideoData } from '../scripts/video-obce';
 import { KANAL, videaMiesta } from '../lib/videa';
+import { preletMesta } from '../lib/prelety';
 import '../styles/obce.css';
 
 interface Props {
@@ -15,11 +16,13 @@ interface Props {
   prelet?: { stred: [number, number]; bbox?: [number, number, number, number] | null; km2?: number | null; titulky: [string, string][]; pamiatky?: { n: string; p: [number, number]; t: string; q: string; f?: { u: string; a: string; l: string; s: string }; w?: string }[] } | null;
 }
 const { nazov, nad, video, prelet, prazdny = false } = Astro.props;
+const vyska = prazdny ? undefined : preletMesta(Astro.url.pathname);
 const yt = prazdny ? [] : videaMiesta(Astro.url.pathname);
 ---
 <section class="card pv" id="video" aria-labelledby="pv-h" hidden={prazdny}>
   <h2 id="pv-h">{prazdny ? nazov : `Video a prelet ${nad}`}</h2>
   {!prazdny && <p class="pv-vz">{/časť/.test(nad) ? <a href="/videozona/">Filmy z dát a krátke videá vo Videozóne →</a> : <a href={`/videozona/?m=${encodeURIComponent(Astro.url.pathname.replace(/\/?$/, '/'))}`}>Pozrite si aj nový film vo Videozóne →</a>}</p>}
+  {vyska && <a class="pv-vyska" href={`/videozona/?prelet=${vyska.slug}`}><img src={vyska.obal} alt="" loading="lazy" decoding="async" width="960" height="396" /><span><b>{vyska.nazov} z výšky</b><small>Nový prelet nad pamiatkami s hlasom, {Math.floor(vyska.trv / 60)}:{String(vyska.trv % 60).padStart(2, '0')}</small></span></a>}
   <div class="pv-mriezka">
     {video && <div class="pv-video" data-video={JSON.stringify(video)}>
       <div class="pv-platno"><canvas width="1280" height="720" aria-label={`Video ${nazov} v číslach`} role="img"></canvas>
@@ -36,9 +39,8 @@ const yt = prazdny ? [] : videaMiesta(Astro.url.pathname);
     {prelet && (
       <div class="pr" data-prelet={JSON.stringify({ nazov, ...prelet })}>
         <div class="pr-uvod">
-          {!prazdny && <img src="/videozona/prelet.jpg" alt="" width="960" height="540" loading="lazy" decoding="async" />}
-          <p><b>3D prelet {nad}</b>: farebný model zo skutočných ulíc, domov a kopcov, od rána do noci, so zastávkami pri pamiatkach. Na obrázku je ukážka z Bratislavy.</p>
-          <p class="pr-volby">{!prazdny && <a class="ob-akcia" href={`/videozona/?m=${encodeURIComponent(Astro.url.pathname.replace(/\/?$/, '/'))}&prelet=1`}>▶ Spustiť prelet</a>} <button type="button" class="ob-akcia pr-start">Mapa a letecká snímka</button></p>
+          <p><b>3D prelet {nad}</b> – kamera obletí územie s reliéfom terénu a zastaví sa pri významných pamiatkach a miestach – s titulkami a hovoreným slovom (slovenský hlas prehliadača). Mapou môžete kedykoľvek pohnúť sami.</p>
+          <button type="button" class="ob-akcia pr-start">▶ Spustiť prelet</button>
         </div>
         <div class="pr-okno" hidden>
           <div class="pr-bok"><ol class="pr-kapitoly" aria-label="Zastávky preletu" hidden></ol></div>
@@ -85,6 +87,12 @@ const yt = prazdny ? [] : videaMiesta(Astro.url.pathname);
   .pv-vz { margin: -4px 0 12px; font-size: 0.88rem; font-weight: 600; }
   .pv-vz a { color: var(--accent); text-decoration: none; }
   .pv-vz a:hover { text-decoration: underline; }
+  .pv-vyska { position: relative; display: block; overflow: hidden; margin: 0 0 18px; border-radius: 16px; color: #fff; text-decoration: none; background: #0b1531; }
+  .pv-vyska img { display: block; width: 100%; height: auto; aspect-ratio: 960 / 396; max-height: 420px; object-fit: cover; }
+  .pv-vyska span { position: absolute; inset: auto 0 0; padding: 64px 20px 16px; background: linear-gradient(transparent, #050914e6); }
+  .pv-vyska b { display: block; font-size: 1.4rem; letter-spacing: -0.02em; }
+  .pv-vyska small { font-size: 0.95rem; color: #d3deef; }
+  .pv-vyska:hover, .pv-vyska:focus-visible { box-shadow: 0 0 0 3px #ffbd3d; }
   .pv-mriezka { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
   /* položky mriežky nesmú rásť podľa obsahu (dlhý pás zastávok by roztiahol mapu na tisíce px) */
   .pv-mriezka > * { min-width: 0; }
@@ -101,12 +109,8 @@ const yt = prazdny ? [] : videaMiesta(Astro.url.pathname);
   .pv-ovl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
   .pv-format { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 600; }
   .pv-format select { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); }
-  .pr-uvod { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; justify-content: flex-end; aspect-ratio: 16 / 9; min-height: min(100%, 300px); padding: 18px; border-radius: 14px; background: #0b1530; color: #fff; }
-  .pr-uvod img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-  .pr-uvod::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #08112a00 25%, #08112ad9 70%, #08112af2); }
-  .pr-volby .ob-akcia { background: #0f1b36; border-color: #4a6194; color: #fff; } .pr-volby a.ob-akcia { background: #ffbd3d; border-color: #ffbd3d; color: #1b1200; font-weight: 700; text-decoration: none; }
+  .pr-uvod { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; height: 100%; justify-content: center; padding: 18px; border: 1px dashed var(--line); border-radius: 14px; background: var(--bg); }
   .pr-uvod p { margin: 0; }
-  .pr-volby { display: flex; flex-wrap: wrap; gap: 8px; }
   .pr-uvod[hidden] { display: none; }
   /* otvorený prelet na celú šírku sekcie */
   .pr.pr-otvoreny { grid-column: 1 / -1; }

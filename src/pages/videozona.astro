@@ -9,6 +9,7 @@ import { MESTA } from '../mesta';
 import { FILMY } from '../lib/filmy-zoznam';
 import { KANAL, KRATKE, PREMIERY } from '../lib/videa';
 import { SIETE } from '../lib/siete';
+import { PRELETY } from '../lib/prelety';
 import '../styles/stranka.css';
 import '../styles/studio3d.css';
 import '../styles/videozona.css';
@@ -41,7 +42,7 @@ const pocetText = (n: number, a: string, b: string, c: string) => `${n} ${n === 
 const den = (d: string) => { const [r, m, x] = d.split('-').map(Number); return `${x}. ${m}. ${r}`; };
 const web = Astro.site?.href.replace(/\/$/, '') ?? 'https://mestovcislach.sk';
 const popis = `${FILMY.length} filmov z dát o Slovensku, film o každej z ${spolu.toLocaleString('sk-SK')} obcí, súboj dvoch miest, krátke videá a 3D prelety nad obcami s pamiatkami.`;
-const jsonld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Krátke videá Mesta v číslach', itemListElement: KRATKE.map((v, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'VideoObject', name: v.nazov, description: v.popis.replace(/\n/g, ' '), thumbnailUrl: `${web}${v.obal}`, contentUrl: `${web}${v.mp4}`, uploadDate: `${v.datum}T09:00:00+01:00`, ...(v.trv ? { duration: `PT${v.trv}S` } : {}), inLanguage: 'sk' } })) };
+const jsonld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Krátke videá Mesta v číslach', itemListElement: [...PRELETY.map((p, i) => ({ '@type': 'ListItem', position: KRATKE.length + i + 1, item: { '@type': 'VideoObject', name: `${p.nazov} z výšky, 3D prelet`, description: `Prelet cez pamiatky: ${p.zastavky.map((z) => z[0]).join(', ')}.`, thumbnailUrl: `${web}${p.obal}`, contentUrl: `${web}${p.mp4}`, uploadDate: '2026-12-31T09:00:00+01:00', duration: `PT${p.trv}S`, inLanguage: 'sk' } })), ...KRATKE.map((v, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'VideoObject', name: v.nazov, description: v.popis.replace(/\n/g, ' '), thumbnailUrl: `${web}${v.obal}`, contentUrl: `${web}${v.mp4}`, uploadDate: `${v.datum}T09:00:00+01:00`, ...(v.trv ? { duration: `PT${v.trv}S` } : {}), inLanguage: 'sk' } }))] };
 const PARY: [string, string, string, string][] = [['Bratislava', '/bratislava/', 'Košice', '/kosice/'], ['Nitra', '/nitra/', 'Žilina', '/zilina/'], ['Trnava', '/trnava/', 'Trenčín', '/trencin/'], ['Prešov', '/presov/', 'Banská Bystrica', '/banska-bystrica/']];
 const LUPA = '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>';
 ---
@@ -91,18 +92,34 @@ const LUPA = '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>';
         </ol>
       </div>
 
-      <div class="vz-zast" id="vz-zast" role="group" aria-label="Zastávky preletu" hidden></div>
       <div class="vz-info">
-        <div><h2 id="vz-nazov">{FILMY[0].nazov}</h2><p id="vz-popis">{FILMY[0].popis}</p><p class="vz-mapa-z" id="vz-zdroj" hidden>Mapa: <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" rel="noopener">OpenMapTiles</a>, údaje © prispievatelia <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>. Terén: Terrain Tiles. Pamiatky a fotky: Wikidata, Wikipédia, Wikimedia Commons. Strechy, farby a stromy sú dokreslené.<span id="vz-ai" hidden> Hlas: umelá inteligencia.</span></p></div>
+        <div><h2 id="vz-nazov">{FILMY[0].nazov}</h2><p id="vz-popis">{FILMY[0].popis}</p></div>
         <div class="vz-akcie">
           <a class="vz-ve" id="vz-cisla" hidden>Všetky čísla</a>
           <button type="button" class="vz-ve" data-k="prelet" hidden>3D prelet</button>
-          <button type="button" class="vz-ve" data-k="mapa" hidden>Mapa a letecká snímka</button>
           <button type="button" class="vz-ve" data-k="zdielaj">Zdieľať</button>
           <button type="button" class="vz-ve vz-len-sirka" data-k="nahraj" data-format="16x9">Stiahnuť na šírku</button>
           <button type="button" class="vz-ve" data-k="nahraj" data-format="9x16">Stiahnuť na výšku</button>
         </div>
       </div>
+    </section>
+
+    <section class="vz-filmy" id="z-vysky" aria-labelledby="vz-f-h">
+      <div class="vz-hlava">
+        <h2 id="vz-f-h">Mestá z výšky</h2>
+        <p>Prelety postavené zo skutočných laserových výšok a leteckých snímok. Pri každej pamiatke sa kamera zastaví, obletí ju a hlas povie jej príbeh.</p>
+      </div>
+      <ul class="vz-fm" id="vz-fm">
+        {PRELETY.map((p) => (
+          <li>
+            <a href={p.mp4} data-slug={p.slug} data-hls={p.hls} data-zastavky={JSON.stringify(p.zastavky)}>
+              <span class="vz-fo"><img src={p.obal} alt="" loading="lazy" decoding="async" width="960" height="396" /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg><time datetime={`PT${p.trv}S`}>{cas(p.trv)}</time></span>
+              <b translate="no">{p.nazov}</b><small translate="no">{p.zastavky.slice(0, 3).map((z) => z[0]).join(', ')}</small>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="zdroj">Výšky: ÚGKK SR. Letecké snímky: GKÚ Bratislava, NLC. Obe CC BY 4.0. Budovy: © OpenStreetMap. Steny a okná domov sú dokreslené. Hlas: umelá inteligencia.</p>
     </section>
 
     <section class="vz-vyrob" id="vyrob" aria-labelledby="vz-vyrob-h">
@@ -177,8 +194,8 @@ const LUPA = '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>';
 
     <section class="vz-prelety" id="prelety" aria-labelledby="vz-pr-h">
       <div class="vz-hlava">
-        <h2 id="vz-pr-h">3D prelety</h2>
-        <p>Farebné mesto postavené z mapy: skutočné ulice, domy a kopce, k tomu vlaky, balóny a cesta od rána do noci. Kamera sa zastaví pri hradoch, kostoloch a kaštieľoch. Prelet má každá obec, pamiatky na zastavenie {sPamiatkami.toLocaleString('sk-SK')} z nich.</p>
+        <h2 id="vz-pr-h">3D prelety cez pamiatky</h2>
+        <p>Kamera preletí nad skutočným terénom a zastaví sa pri hradoch, kostoloch a kaštieľoch. Pamiatky na zastavenie má {sPamiatkami.toLocaleString('sk-SK')} obcí.</p>
       </div>
       <div class="vz-cipy" role="group" aria-label="Kraj">
         <button type="button" data-krajp="" aria-pressed="true">Celé Slovensko</button>
@@ -213,6 +230,15 @@ const LUPA = '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>';
       <p class="vz-o-zdroj"></p>
       <div class="vz-akcie"><button type="button" class="vz-ve" data-o="zdielaj">Zdieľať</button><a class="vz-ve" data-o="stiahni" download>Stiahnuť</a><a class="vz-ve" data-o="yt" rel="noopener" target="_blank">Na YouTube</a></div>
       <div class="vz-o-nav"><button type="button" class="vz-ve" data-o="spat">Predošlé</button><button type="button" class="vz-hl" data-o="dalej">Ďalšie video</button></div>
+    </div>
+  </dialog>
+  <dialog class="vz-okno vz-kino-okno" id="vz-prelet-okno" aria-labelledby="vz-p-n">
+    <div class="vz-o-video"><video playsinline controls preload="metadata"></video></div>
+    <div class="vz-o-text">
+      <button type="button" class="vz-o-x" data-p="zavri" aria-label="Zavrieť"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <h2 id="vz-p-n" translate="no"></h2>
+      <div class="vz-cipy" id="vz-p-z" role="group" aria-label="Zastávky preletu"></div>
+      <div class="vz-akcie"><button type="button" class="vz-ve" data-p="zdielaj">Zdieľať</button><a class="vz-ve" data-p="stiahni" download>Stiahnuť</a><a class="vz-ve" data-p="mesto">Všetky čísla mesta</a><button type="button" class="vz-hl" data-p="dalej">Ďalšie mesto</button></div>
     </div>
   </dialog>
 </Base>

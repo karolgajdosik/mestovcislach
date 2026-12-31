@@ -47,9 +47,9 @@ Pozvánka na YouTube kanál (len Mesto, raz týždenne v nedeľu, len Instagram,
 - Na webe sa video ukáže po vydaní na sieťach, alebo od dátumu v poli `web` v `reel.json` (len so súhlasom majiteľa). Kusy z `dohody.json` sa vo Videozóne samy neukážu.
 - **Filmy z dát** kreslí prehliadač: texty sú v `src/lib/filmy-zoznam.ts`, scény v `src/scripts/filmy.ts` (`PRIBEHY`), prehrávač v `src/scripts/kino.ts`.
   Nový film: pridaj ho do oboch súborov, hlas vyrob `python3 socialne/hlas_filmy.py <id>` a náhľad `NODE_PATH=$(npm root -g) node scripts/nahlady_filmov.mjs` (pri spustenom `npx astro dev --port 4400`).
+- **Mestá z výšky** (`prelety/`): hotové filmy, na mesto jeden priečinok s veľkým filmom po častiach (`film.m3u8`, `*.m4s`, 1600 × 900), menším `mobil.mp4` a obalom. Zoznam, dĺžky a zastávky sú vo `filmy.json`, na web ich dáva `src/lib/prelety.ts` a prehráva `src/scripts/prelet-video.ts`. Každý súbor musí mať menej ako 25 MiB, mesto má spolu asi 80 MB.
+  Vety a zdroje sú v `prelety-hlasy.json`. Obraz vzniká mimo repozitára z výšok ÚGKK SR (0,5 m) a leteckých snímok GKÚ/NLC, obe CC BY 4.0. Košice a Prešov čakajú na jemné výšky.
 - Cloudflare Pages dovolí 20 000 súborov, každé krátke video pridá dva (mp4 a obal), najviac 150 videí naraz.
-- **3D prelety** kreslí prehliadač z mapy (OpenFreeMap) a výšok (Terrain Tiles): `src/scripts/krajina.ts` postaví krajinu, `prelet-svet.ts` ju osvetlí a vykreslí, `prelet-film.ts` riadi kameru, zastávky a texty. Na obec nepribúda žiadny súbor. Údaje sú v `data-prelet` na stránke obce. Keď nové 3D nejde, otvorí sa pôvodný prelet nad mapou (`prelet.ts`).
-- **Hlas k preletu:** vety a zdroje pridaj do `prelety-hlasy.json`, potom `python3 socialne/hlas_prelety.py`. Vznikne jeden zvukový súbor na obec a časy, podľa ktorých kamera počká. Obce bez hlasu majú texty a hudbu.
 
 ## Videá (reels)
 
