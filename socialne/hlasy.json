@@ -1104,11 +1104,6 @@
     [0.3, "Kto uschováva štátnu pečať?", "Kto uschováva štátnu pečať?"],
     [6.7, "Prezident. V strede pečate je štátny znak.", "Prezident. V strede pečate je štátny znak."]
   ],
-  "reels-fakticka/hokej-alebo-futbal": [
-    [0.3, "Hokej, alebo futbal? Čo zaznelo v parlamente viac?", "Hokej, alebo futbal? Čo zaznelo v parlamente viac?"],
-    [4.3, "Futbal. Zaznel dvestoštyridsaťkrát.", "Futbal. Zaznel 240-krát."],
-    [8.6, "Hokej osemdesiatdeväťkrát.", "Hokej 89-krát."]
-  ],
   "reels-fakticka/dvadsat-sekund": [
     [0.3, "Koľko sekúnd má poslanec na hlasovanie?", "Koľko sekúnd má poslanec na hlasovanie?"],
     [6.7, "Dvadsať. Za ten čas musí stlačiť tlačidlo.", "20. Za ten čas musí stlačiť tlačidlo."]
@@ -1168,11 +1163,6 @@
     [0.3, "Koľko europoslancov má Slovensko?", "Koľko europoslancov má Slovensko?"],
     [6.7, "Pätnásť. Volíme ich na päť rokov.", "15. Volíme ich na 5 rokov."]
   ],
-  "reels-fakticka/ucast-vo-volbach": [
-    [0.3, "Kedy bola účasť v parlamentných voľbách najvyššia?", "Kedy bola účasť v parlamentných voľbách najvyššia?"],
-    [4.2, "V roku tisícdeväťstodeväťdesiatosem. Prišlo osemdesiatštyri percent voličov.", "V roku 1998. Prišlo 84 percent voličov."],
-    [9.0, "Najmenej v roku dvetisícšesť, necelých päťdesiatpäť.", "Najmenej v roku 2006, necelých 55."]
-  ],
   "reels-fakticka/bod-programu": [
     [0.3, "Ako sa dostane nový bod na program schôdze?", "Ako sa dostane nový bod na program schôdze?"],
     [4, "Poslanec ho navrhne. Má na to minútu.", "Poslanec ho navrhne. Má na to minútu."],
@@ -1198,5 +1188,15 @@
     [0.3, "Kto sa stará, aby parlament fungoval?", "Kto sa stará, aby parlament fungoval?"],
     [4, "Kancelária Národnej rady.", "Kancelária Národnej rady."],
     [8.5, "Vedie aj archív záznamov zo schôdzí.", "Vedie aj archív záznamov zo schôdzí."]
+  ],
+  "reels-fakticka/hokej-alebo-futbal": [
+    [0.3, "Zaznel v parlamente viac hokej, alebo futbal?", "Zaznel v parlamente viac hokej, alebo futbal?"],
+    [4.3, "Futbal. Zaznel dvestoštyridsaťkrát.", "Futbal. Zaznel 240-krát."],
+    [8.6, "Hokej osemdesiatdeväťkrát.", "Hokej 89-krát."]
+  ],
+  "reels-fakticka/ucast-vo-volbach": [
+    [0.3, "Kedy bola účasť v parlamentných voľbách najvyššia?", "Kedy bola účasť v parlamentných voľbách najvyššia?"],
+    [4.2, "V roku tisícdeväťstodeväťdesiatosem. Prišlo osemdesiatštyri percent voličov.", "V roku 1998. Prišlo 84 percent voličov."],
+    [9.0, "Najmenej v roku dvetisícšesť, necelých päťdesiatpäť percent.", "Najmenej v roku 2006, necelých 55 percent."]
   ]
 }

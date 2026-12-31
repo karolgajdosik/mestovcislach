@@ -915,11 +915,11 @@ export const TEMY = {
     };
   },
   'zoznam-volicov': () => {
-    const b = body('f4-zoz2'), z = 'Zdroj: zákon č. 180/2014 Z. z., § 9 a 10';
+    const b = body('f4-zoz2'), z = 'Zdroj: zákon č. 180/2014 Z. z.,<br>§ 9 a 10';
     return {
       snimky: [
         { typ: 'g', obr: obr('f4-zoz1'), nadpis: 'Ste v zozname<br>voličov?', velkost: 100, html: veta('Môžete si to overiť aj mimo volieb, na obecnom úrade.', 1085), zdroj: z },
-        { typ: 'g', obr: obr('f4-zoz2'), nadpis: 'Našli ste chybu?<br>Obec ju musí riešiť', velkost: 80, p: [[STRED('<b>odpoveď obce</b>'), b.d[0], 1022, 38, '#7fe9cf']], html: veta('Žiadosti vyhovie, alebo do troch dní napíše, prečo nemôže.', 1112), zdroj: z },
+        { typ: 'g', obr: obr('f4-zoz2'), nadpis: 'Našli ste chybu?<br>Obec ju musí riešiť', velkost: 80, p: [[STRED('<b>odpoveď obce</b>'), b.d[0], 1002, 38, '#7fe9cf']], html: veta('Žiadosti vyhovie, alebo do troch dní napíše, prečo nemôže.', 1085), zdroj: z },
       ],
       kontrola: true,
       text: `Zoznam voličov vedie obec, v ktorej máte trvalý pobyt. V Bratislave a Košiciach mestská časť.\n\nV úradných hodinách si môžete overiť, či v ňom ste a či sú vaše údaje správne. Keď nájdete chybu, požiadajte o opravu. Obec vám vyhovie, alebo do troch dní písomne oznámi, prečo nemôže.\n\nOplatí sa to najmä po sťahovaní alebo po zmene priezviska.\n\nOverovali ste si to už niekedy?\n\nZdroj: zákon č. 180/2014 Z. z. o podmienkach výkonu volebného práva, § 9 a 10`,
