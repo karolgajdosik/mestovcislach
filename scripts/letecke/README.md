@@ -1,0 +1,10 @@
+# Vlastné kópie leteckých snímok pre živé prelety
+
+Služba ZBGIS posiela snímky len na slovenské pripojenia. Pre návštevníkov zo zahraničia (a pri výpadku služby) sa preto používajú kópie z otvorených súborov GKÚ Bratislava a NLC (CC BY 4.0).
+
+1. `python scripts/letecke/plan.py plan.json` vyberie dlaždice a hárky (treba `pyproj`).
+2. `letecke.py kus <i> <n> <výstup>` spracuje časť hárkov, `letecke.py zloz` spojí okraje, `dal.py` doplní vzdialené okolie (Sentinel-2 cloudless, EOX) a `kontrola.py` overí úplnosť.
+3. Výsledok sa nahrá do projektu Cloudflare Pages `mesto-snimky`. Beží to v repozitári faktickapoznamka (tam je kľúč), vzor je vo `workflow-vzor.yml`. Nahratie nahrádza celý obsah, preto treba nahrať vždy všetko. Limit je 20 000 súborov na projekt.
+4. Kódy obcí s kópiami patria do `data/prelety-kopie.json`.
+
+Na server úradu najviac 8 spojení naraz. Vodoznaky na snímkach neodstraňovať, sú to údaje o autorovi.

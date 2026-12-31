@@ -1,8 +1,9 @@
-// Anonymné počítadlo kvízov (functions/api/kviz.ts): „start“ pri prvej odpovedi, „koniec“ pri výsledku.
+// Anonymné počítadlo kvízov (functions/api/kviz.ts): „start“ pri prvej odpovedi, „koniec“ pri výsledku,
+// „facebook“, „instagram“ a „zdielanie“ (správa, kópia, stiahnutie) keď hráč výsledok zdieľa, „vyzva“ keď začne hrať človek, ktorý prišiel cez poslaný výsledok.
 // Posiela len adresu kvízu a typ udalosti – nič o hráčovi ani jeho odpovediach.
 const odoslane = new Set<string>();
 
-export function zapocitaj(udalost: 'start' | 'koniec', opakovanie = 0) {
+export function zapocitaj(udalost: 'start' | 'koniec' | 'zdielanie' | 'vyzva' | 'facebook' | 'instagram', opakovanie = 0) {
   const kluc = `${udalost}:${opakovanie}`;
   if (odoslane.has(kluc)) return;
   odoslane.add(kluc);
