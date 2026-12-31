@@ -1,0 +1,178 @@
+{
+ "trencin": {
+  "nazov": "Trenčín",
+  "trv": 131,
+  "zastavky": [
+   [
+    "Evanjelický kostol",
+    19.4
+   ],
+   [
+    "Kaplnka svätej Anny",
+    32.7
+   ],
+   [
+    "Synagóga v Trenčíne",
+    41.7
+   ],
+   [
+    "Trenčiansky hrad",
+    58.3
+   ],
+   [
+    "Laugaricio, rímsky nápis na skale",
+    92.2
+   ],
+   [
+    "Farský kostol Narodenia Panny Márie",
+    108.2
+   ]
+  ]
+ },
+ "trnava": {
+  "nazov": "Trnava",
+  "trv": 108,
+  "zastavky": [
+   [
+    "Katedrála svätého Jána Krstiteľa",
+    24.0
+   ],
+   [
+    "Bazilika svätého Mikuláša",
+    39.5
+   ],
+   [
+    "Kostol svätej Anny",
+    53.7
+   ],
+   [
+    "Divadlo Jána Palárika",
+    64.3
+   ],
+   [
+    "Kostol svätého Jakuba",
+    78.4
+   ],
+   [
+    "Kostol svätej Heleny",
+    90.7
+   ]
+  ]
+ },
+ "bratislava": {
+  "nazov": "Bratislava",
+  "trv": 112,
+  "zastavky": [
+   [
+    "Most SNP",
+    20.2
+   ],
+   [
+    "Bratislavský hrad",
+    35.7
+   ],
+   [
+    "Katedrála svätého Martina",
+    54.4
+   ],
+   [
+    "Universitas Istropolitana",
+    72.0
+   ],
+   [
+    "Kostol svätej Alžbety",
+    80.3
+   ],
+   [
+    "Grasalkovičov palác",
+    88.3
+   ]
+  ]
+ },
+ "nitra": {
+  "nazov": "Nitra",
+  "trv": 86,
+  "zastavky": [
+   [
+    "Bazilika svätého Emeráma",
+    20.3
+   ],
+   [
+    "Synagóga v Nitre",
+    33.0
+   ],
+   [
+    "Kostol svätého Ladislava",
+    44.9
+   ],
+   [
+    "Kostol svätého Štefana Kráľa",
+    60.9
+   ],
+   [
+    "Kalvária",
+    70.7
+   ]
+  ]
+ },
+ "banska-bystrica": {
+  "nazov": "Banská Bystrica",
+  "trv": 105,
+  "zastavky": [
+   [
+    "Mestský hrad v Banskej Bystrici",
+    21.0
+   ],
+   [
+    "Katedrála svätého Františka Xaverského",
+    37.9
+   ],
+   [
+    "Kostol svätej Alžbety",
+    52.1
+   ],
+   [
+    "Kamenná vila",
+    61.5
+   ],
+   [
+    "Kostol svätého Jakuba",
+    73.6
+   ],
+   [
+    "Kaštieľ Radvanských",
+    88.6
+   ]
+  ]
+ },
+ "zilina": {
+  "nazov": "Žilina",
+  "trv": 103,
+  "zastavky": [
+   [
+    "Katedrála Najsvätejšej Trojice",
+    21.2
+   ],
+   [
+    "Kostol Obrátenia svätého Pavla",
+    33.9
+   ],
+   [
+    "Neologická synagóga v Žiline",
+    45.3
+   ],
+   [
+    "Kostol svätej Barbory",
+    58.7
+   ],
+   [
+    "Kostol svätého Štefana Kráľa",
+    67.6
+   ],
+   [
+    "Budatínsky zámok",
+    79.3
+   ]
+  ]
+ }
+}
