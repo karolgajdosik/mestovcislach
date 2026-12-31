@@ -1481,8 +1481,8 @@ export const REELS = {
     tagy: "#slovensko #parlament #kviz #ustava #vedeliste",
   }),
   'fakticka/zviera-v-parlamente': () => ({
-    obraz: { typ: "scena", scena: ["f3-zvi-0", "f3-zvi"], posun: 60, body: [["medveď 1 157", 171, 540, "#ffd27a"], ["pes 348", 363, 919, "#fff"], ["kôň 263", 540, 906, "#fff"], ["vlk 207", 716, 954, "#fff"], ["krava 176", 891, 994, "#fff"]], nadpis: "Ktoré zviera zaznelo v parlamente najčastejšie?", velkostNadpisu: 78, vy: 1385, veta: "Medveď. Viac ako tisíckrát.", zaver: "Vlk je až štvrtý.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, k 15. 12. 2026" },
-    text: "Ktoré zviera spomínajú rečníci v parlamente najčastejšie?\n\nMedveďa. Od októbra 2023 zaznel 1 157-krát.\n\n• medveď: 1 157\n• pes: 348\n• kôň: 263\n• vlk: 207\n• krava: 176\n\nSlová rátame vo všetkých tvaroch. Tipli by ste si medveďa?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet",
+    obraz: { typ: "scena", scena: ["f3-zvi-0", "f3-zvi"], posun: 60, body: [["medveď 1 179", 171, 540, "#ffd27a"], ["pes 344", 363, 923, "#fff"], ["kôň 265", 540, 907, "#fff"], ["vlk 212", 716, 954, "#fff"], ["krava 178", 891, 994, "#fff"]], nadpis: "Ktoré zviera zaznelo v parlamente najčastejšie?", velkostNadpisu: 78, vy: 1385, veta: "Medveď. Viac ako tisíckrát.", zaver: "Vlk je až štvrtý.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, k 15. 12. 2026" },
+    text: "Ktoré zviera spomínajú rečníci v parlamente najčastejšie?\n\nMedveďa. Od októbra 2023 zaznel 1 179-krát.\n\n• medveď: 1 179\n• pes: 344\n• kôň: 265\n• vlk: 212\n• krava: 178\n\nSlová rátame vo všetkých pádoch. Zdrobneniny, priezviská a názvy nerátame. Tipli by ste si medveďa?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet",
     tagy: "#slovensko #parlament #narodnarada #medved #cisla",
   }),
   'fakticka/statny-smutok': () => ({

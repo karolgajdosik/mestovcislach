@@ -58,12 +58,17 @@ const prepisy = zapamataj((f) => {
   for (const x of reci) if (x.kind === VEDENIE) vedie[x.speaker] = (vedie[x.speaker] ?? 0) + 1;
   for (const x of reci) for (const [p] of (x.text ?? '').matchAll(/\([^()]*\)/g)) poznamky.push(p.toLowerCase());
   const text = reci.filter((x) => !(x.kind === VEDENIE || (!x.kind && vedie[x.speaker] >= 100))).map((x) => x.text ?? '').join('\n');
-  for (const [w] of text.matchAll(/\p{L}+/gu)) slova[w] = (slova[w] ?? 0) + 1;
-  return { reci, slova, poznamok: (re, okrem) => poznamky.filter((p) => re.test(okrem ? p.replace(okrem, '') : p)).length,
+  const zaciatky = {}; // slovo s veľkým písmenom na začiatku vety, teda nie priezvisko, obec ani názov združenia
+  for (const m of text.matchAll(/\p{L}+/gu)) {
+    const w = m[0], i = m.index; slova[w] = (slova[w] ?? 0) + 1;
+    if (/^\p{Lu}/u.test(w) && text[i + w.length] !== '-' && /(^|[.!?…:]["“”)]?\s+["„“]?|\n)$/.test(text.slice(Math.max(0, i - 4), i))) zaciatky[w] = (zaciatky[w] ?? 0) + 1;
+  }
+  return { reci, slova, zaciatky, poznamok: (re, okrem) => poznamky.filter((p) => re.test(okrem ? p.replace(okrem, '') : p)).length,
     tvary: (kmen, konce) => sucet(konce.split(' ').map((k) => slova[kmen + k.replace('-', '')] ?? 0)), dvojice: (re) => [...text.matchAll(re)].length };
 });
 const hlasovania = zapamataj((f) => rad(f, 'votes', 51426, 2000).filter((v) => !/^prezentácia(\s+č\.\s*\d+)?\.?$/i.test(v.title.trim())));
 const krajina = (p, k) => p.tvary(k, 'o a u om') + p.dvojice(new RegExp(`(?<!\\p{L})${k}(?:á|ej|ú|ou) republik`, 'gu'));
+const zviera = (p, kmen, konce, nie) => p.tvary(kmen, konce) + sucet(konce.split(' ').map((k) => p.zaciatky[kmen[0].toUpperCase() + kmen.slice(1) + k] ?? 0)) - p.dvojice(nie);
 const poradie = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([n, x]) => `${n}: ${cis(x)}`).join(' • ');
 
 Object.assign(CISLA, {
@@ -71,8 +76,13 @@ Object.assign(CISLA, {
   'fakticka/smiech-v-sale': (m, d, f) => { const p = prepisy(f); return [`${cis(p.poznamok(/so smiechom/))}-krát poznámka`, `v sále zapísali ${cis(p.poznamok(/smiech/, /so smiechom/g))}-krát`]; },
   'fakticka/casomer': (m, d, f) => [`zapísané ${cis(prepisy(f).poznamok(/preruš.*časomerom/))}-krát`],
   'fakticka/otazniky': (m, d, f) => [`${cis(sucet(prepisy(f).reci.map((x) => (x.text ?? '').split('?').length - 1)))} otáznikov`],
-  // „koňov“ je v prepisoch skoro vždy privlastňovacie (koňov otcov brat), preto sa neráta
-  'fakticka/zviera-v-parlamente': (m, d, f) => { const p = prepisy(f); return [`• ${poradie({ medveď: p.tvary('medve', 'ď ďa ďovi ďom de ďov ďoch ďmi ďou'), pes: p.tvary('p', 'es sa sovi som si sy sov soch sami'), kôň: p.tvary('k', 'ôň oňa oňovi oni oňom one oní oňoch oňmi'), vlk: p.tvary('vl', 'k ka kovi kom ci ky kov koch kmi'), krava: p.tvary('kr', 'ava avy ave avu avou áv avám avách avami') })}`]; },
+  // Všetky pády, aj na začiatku vety. Nerátajú sa priezviská, obec Medveďov, združenie Vlk, gang Noční vlci, prezývky, výkon motora ani privlastňovacie „koňov“ a zajaknutia.
+  'fakticka/zviera-v-parlamente': (m, d, f) => { const p = prepisy(f); return [`• ${poradie({
+    medveď: zviera(p, 'medve', 'ď ďa ďovi ďom de di ďov ďoch ďmi ďou', /medveďou službou/g),
+    pes: zviera(p, 'p', 'es sa sovi som si sy sov soch sami', /Červený pes|mačko[- ]pes|psov povinnosť/g),
+    kôň: zviera(p, 'k', 'ôň oňa oňovi oni oňom one oní oňov oňoch oňmi', /otcov koňov|koňov otcov|\d koní| kon[ie]\.\.\. /g),
+    vlk: zviera(p, 'vl', 'k ka kovi kom ci ky kov koch kmi', /Nočn\p{L}+ vl[kc]/gu),
+    krava: zviera(p, 'kr', 'ava avy ave avu avou áv avám avách avami', /$^/g) })}`]; },
   'fakticka/mesto-v-parlamente': (m, d, f) => { const p = prepisy(f), t = (k) => p.tvary(k, 'a y e u ou'); return [`• ${poradie({ Bratislava: t('Bratislav'), Košice: p.tvary('Koš', 'ice íc iciam iciach icami'), Prešov: p.tvary('Prešov', '- a u e om'), 'Banská Bystrica': p.dvojice(/(?<!\p{L})Bansk(?:á|ej|ú|ou) Bystric(?:a|e|i|u|ou)(?!\p{L})/gu), Žilina: t('Žilin'), Nitra: t('Nitr') })}`]; },
   'fakticka/sused-v-parlamente': (m, d, f) => { const p = prepisy(f); return [`• ${poradie({ Ukrajina: p.tvary('Ukrajin', 'a y e u ou'), Česko: krajina(p, 'Česk') + p.tvary('', 'Čechy Čiech Čechách Čechám Čechami'), Poľsko: krajina(p, 'Poľsk'), Maďarsko: krajina(p, 'Maďarsk'), Rakúsko: krajina(p, 'Rakúsk') })}`]; },
   'fakticka/najdlhsie-slovo': (m, d, f) => { const s = Object.keys(prepisy(f).slova).filter((w) => !/tisíc|sto|desiat/i.test(w)).sort((a, b) => b.length - a.length); return [`má ${s[0].length} písmen: ${s[0]}.`]; },
