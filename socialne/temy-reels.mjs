@@ -1481,8 +1481,8 @@ export const REELS = {
     tagy: "#slovensko #parlament #kviz #ustava #vedeliste",
   }),
   'fakticka/zviera-v-parlamente': () => ({
-    obraz: { typ: "scena", scena: ["f3-zvi-0", "f3-zvi"], posun: 60, body: [["medveď 1 157", 171, 540, "#ffd27a"], ["pes 339", 363, 926, "#fff"], ["vlk 207", 540, 955, "#fff"], ["kôň 193", 717, 933, "#fff"], ["krava 176", 891, 993, "#fff"]], nadpis: "Ktoré zviera zaznelo v parlamente najčastejšie?", velkostNadpisu: 78, vy: 1385, veta: "Medveď. Viac ako tisíckrát.", zaver: "Vlk je až tretí.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, k 15. 12. 2026" },
-    text: "Ktoré zviera spomínajú rečníci v parlamente najčastejšie?\n\nMedveďa. Od októbra 2023 zaznel 1 157-krát.\n\n• medveď: 1 157\n• pes: 339\n• vlk: 207\n• kôň: 193\n• krava: 176\n\nSlová rátame vo všetkých tvaroch. Tipli by ste si medveďa?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet",
+    obraz: { typ: "scena", scena: ["f3-zvi-0", "f3-zvi"], posun: 60, body: [["medveď 1 157", 171, 540, "#ffd27a"], ["pes 348", 363, 919, "#fff"], ["kôň 263", 540, 906, "#fff"], ["vlk 207", 716, 954, "#fff"], ["krava 176", 891, 994, "#fff"]], nadpis: "Ktoré zviera zaznelo v parlamente najčastejšie?", velkostNadpisu: 78, vy: 1385, veta: "Medveď. Viac ako tisíckrát.", zaver: "Vlk je až štvrtý.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, k 15. 12. 2026" },
+    text: "Ktoré zviera spomínajú rečníci v parlamente najčastejšie?\n\nMedveďa. Od októbra 2023 zaznel 1 157-krát.\n\n• medveď: 1 157\n• pes: 348\n• kôň: 263\n• vlk: 207\n• krava: 176\n\nSlová rátame vo všetkých tvaroch. Tipli by ste si medveďa?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet",
     tagy: "#slovensko #parlament #narodnarada #medved #cisla",
   }),
   'fakticka/statny-smutok': () => ({
@@ -1517,7 +1517,7 @@ export const REELS = {
   }),
   'fakticka/najdlhsie-slovo': () => ({
     obraz: { typ: "scena", scena: ["f3-slo-0", "f3-slo"], posun: 40, nadpis: "Aké najdlhšie slovo zaznelo v parlamente?", velkostNadpisu: 82, vy: 1385, veta: "Má 26 písmen.", zaver: "Skúste ho povedať nahlas.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, k 15. 12. 2026" },
-    text: "Najdlhšie slovo, ktoré sme našli v prepisoch z parlamentu od októbra 2023, má 26 písmen: najkonkurencieschopnejších.\n\nHľadali sme jedno slovo bez spojovníka.\n\nPoznáte ešte dlhšie slovenské slovo?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet",
+    text: "Najdlhšie slovo, ktoré sme našli v prepisoch z parlamentu od októbra 2023, má 26 písmen: najkonkurencieschopnejších.\n\nHľadali sme jedno slovo bez spojovníka, číslovky vypísané slovom nerátame.\n\nPoznáte ešte dlhšie slovenské slovo?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet",
     tagy: "#slovensko #parlament #narodnarada #slovencina #slova",
   }),
   'fakticka/sidlo-ustavneho-sudu': () => ({
@@ -1536,8 +1536,8 @@ export const REELS = {
     tagy: "#slovensko #parlament #kviz #volby #prieskum",
   }),
   'fakticka/sused-v-parlamente': () => ({
-    obraz: { typ: "scena", scena: ["f3-sse-0", "f3-sse"], posun: 60, body: [["2 037", 170, 1238, "#fff"], ["2 007", 355, 1238, "#fff"], ["1 006", 540, 1238, "#fff"], ["954", 725, 1238, "#fff"], ["675", 910, 1238, "#fff"]], nadpis: "Ktorý sused zaznel v parlamente najčastejšie?", velkostNadpisu: 80, vy: 1385, veta: "Ukrajina, tesne pred Českom.", zaver: "Najmenej často Rakúsko.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, k 15. 12. 2026" },
-    text: "Ktorého zo susedov spomínajú v parlamente najčastejšie?\n\n• Ukrajina: 2 037\n• Česko: 2 007\n• Poľsko: 1 006\n• Maďarsko: 954\n• Rakúsko: 675\n\nRátame názvy krajín vo všetkých tvaroch od októbra 2023.\n\nČakali by ste iné poradie?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet",
+    obraz: { typ: "scena", scena: ["f3-sse-0", "f3-sse"], posun: 60, body: [["2 037", 170, 1238, "#fff"], ["2 007", 355, 1238, "#fff"], ["1 006", 540, 1238, "#fff"], ["970", 725, 1238, "#fff"], ["684", 910, 1238, "#fff"]], nadpis: "Ktorý sused zaznel v parlamente najčastejšie?", velkostNadpisu: 80, vy: 1385, veta: "Ukrajina, tesne pred Českom.", zaver: "Najmenej často Rakúsko.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, k 15. 12. 2026" },
+    text: "Ktorého zo susedov spomínajú v parlamente najčastejšie?\n\n• Ukrajina: 2 037\n• Česko: 2 007\n• Poľsko: 1 006\n• Maďarsko: 970\n• Rakúsko: 684\n\nRátame názvy krajín vo všetkých tvaroch od októbra 2023.\n\nČakali by ste iné poradie?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet",
     tagy: "#slovensko #parlament #narodnarada #susedia #cisla",
   }),
   'fakticka/farby-vlajky': () => ({
