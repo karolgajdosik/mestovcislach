@@ -1695,4 +1695,115 @@ export const REELS = {
     text: 'Na krabičke je napísané „homeopatický liek“. Čo to znamená?\n\nTakýto liek môže získať zjednodušenú registráciu. Úrad pri nej kontroluje kvalitu a stupeň zriedenia, výrobca však nemusí dokazovať, že liek účinkuje. Na obale preto musí byť napísané „Homeopatický liek bez schválených terapeutických indikácií“.\n\nVo videu je nakreslené postupné riedenie látky.\n\nHomeopatickým liekom si nenahrádzaj liečbu, ktorú ti určil lekár. Poraď sa s ním alebo s lekárnikom.\n\nVšimol si si už tento nápis?\n\nZdroj: zákon č. 362/2011 Z. z., § 50 a § 53, stav k 30. 12. 2026',
     tagy: '#slovensko #doplatkyliekov #lieky #homeopatia #lekaren',
   }),
+  // 15. až 28. 2. 2027, scény f4.py
+  'fakticka/statna-pecat': () => ({
+    obraz: { typ: "kviz3d", scena: ["f4-pec-0", "f4-pec"], posun: -190, nadpis: "Kto uschováva štátnu pečať?", velkostNadpisu: 90, moznosti: ["Prezident", "Predseda vlády", "Národná rada"], spravna: 0, vysvetlenie: "V strede pečate je štátny znak.", zdroj: "Zdroj: zákon č. 63/1993 Z. z., § 12" },
+    text: "Kto uschováva štátnu pečať?\n\nPrezident. Zákon hovorí, že u neho je uložené pečatidlo, teda nástroj, ktorým sa pečať odtlačí.\n\nPečať je okrúhla a má priemer 45 milimetrov. V strede je štátny znak, okolo neho nápis Slovenská republika a dole lipový lístok. Dáva sa napríklad na originál ústavy a na medzinárodné zmluvy.\n\nTipli ste si správne?\n\nZdroj: zákon č. 63/1993 Z. z. o štátnych symboloch, § 12",
+    tagy: "#slovensko #parlament #kviz #prezident #vedeliste",
+  }),
+  'fakticka/hokej-alebo-futbal': () => ({
+    obraz: { typ: "scena", scena: ["f4-hok-0", "f4-hok"], posun: 50, body: [["89<br><span style=\"position:static;font-size:30px;font-weight:600\">hokej</span>", 348, 1139, "#fff"], ["240<br><span style=\"position:static;font-size:30px;font-weight:600\">futbal</span>", 734, 1014, "#0e1730"]], nadpis: "Hokej, alebo futbal? Čo zaznelo v parlamente viac?", velkostNadpisu: 76, vy: 1385, veta: "Futbal. Zaznel 240-krát.", zaver: "Hokej 89-krát.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, k 15. 12. 2026" },
+    text: "Hokej, alebo futbal? O čom sa v parlamente hovorí viac?\n\nFutbal vyhráva jasne. Od októbra 2023 zaznelo slovo futbal 240-krát, slovo hokej 89-krát.\n\nRátame ich vo všetkých pádoch. Slová ako futbalista či hokejový nerátame.\n\nČo by ste čakali vy?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet",
+    tagy: "#slovensko #parlament #hokej #futbal #cisla",
+  }),
+  'fakticka/dvadsat-sekund': () => ({
+    obraz: { typ: "kviz3d", scena: ["f4-dva-0", "f4-dva"], posun: -160, nadpis: "Koľko sekúnd má poslanec na hlasovanie?", velkostNadpisu: 84, moznosti: ["10 sekúnd", "20 sekúnd", "60 sekúnd"], spravna: 1, vysvetlenie: "Za ten čas musí stlačiť tlačidlo.", zdroj: "Zdroj: zákon č. 350/1996 Z. z., § 39" },
+    text: "Koľko sekúnd má poslanec na to, aby hlasoval?\n\nDvadsať. Toľko podľa zákona trvá interval, keď sa hlasuje cez hlasovacie zariadenie. Národná rada sa môže dohodnúť aj na inom čase.\n\nPotom predsedajúci oznámi, koľkí boli za, proti, koľkí sa zdržali a koľkí nehlasovali.\n\nStihli by ste to?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 39",
+    tagy: "#slovensko #parlament #kviz #hlasovanie #narodnarada",
+  }),
+  'fakticka/predbezna-informacia': () => ({
+    obraz: { typ: "scena", scena: ["f4-pre-0", "f4-pre"], posun: 50, nadpis: "Dá sa zistiť, aký zákon sa ešte len chystá?", velkostNadpisu: 82, vy: 1385, veta: "Áno. Volá sa to predbežná informácia.", zaver: "Je v nej cieľ zákona aj termín.", zdroj: "Zdroj: zákon č. 400/2015 Z. z., § 9" },
+    text: "Dá sa zistiť, aký zákon sa ešte len chystá?\n\nÁno. Ministerstvo zverejní na portáli Slov-Lex predbežnú informáciu ešte predtým, než zákon napíše. Uvedie v nej, čo chce dosiahnuť, aký je dnešný stav a kedy budú môcť ľudia návrh pripomienkovať.\n\nJe to prvá chvíľa, keď sa verejnosť o budúcom zákone dozvie.\n\nVedeli ste o tejto možnosti?\n\nZdroj: zákon č. 400/2015 Z. z. o tvorbe právnych predpisov, § 9",
+    tagy: "#slovensko #parlament #zakony #slovlex #vedeliste",
+  }),
+  'fakticka/vybor-s-navrhmi': () => ({
+    obraz: { typ: "scena", scena: ["f4-vyb-0", "f4-vyb"], posun: 90, body: [["159<br><span style=\"position:static;font-size:24px;font-weight:600\">financie</span>", 181, 612, "#ffd27a"], ["136<br><span style=\"position:static;font-size:24px;font-weight:600\">sociálne veci</span>", 362, 672, "#fff"], ["127<br><span style=\"position:static;font-size:24px;font-weight:600\">ústavnoprávny</span>", 540, 692, "#fff"], ["80<br><span style=\"position:static;font-size:24px;font-weight:600\">hospodárstvo</span>", 716, 809, "#fff"], ["72<br><span style=\"position:static;font-size:24px;font-weight:600\">samospráva</span>", 890, 828, "#fff"]], nadpis: "Ktorý výbor má na starosti najviac návrhov zákonov?", velkostNadpisu: 76, vy: 1385, veta: "Výbor pre financie a rozpočet. Má ich 159.", zaver: "Druhý je výbor pre sociálne veci.", zdroj: "Zdroj: nrsr.sk, k 15. 12. 2026" },
+    text: "Každý návrh zákona dostane jeden hlavný výbor, volá sa gestorský. Ktorý ich má najviac?\n\n• financie a rozpočet: 159\n• sociálne veci: 136\n• ústavnoprávny výbor: 127\n• hospodárske záležitosti: 80\n• verejná správa: 72\n\nPozreli sme sa na návrhy od októbra 2023, pri ktorých je gestorský výbor na stránke Národnej rady uvedený.\n\nKtorú oblasť by ste tipovali vy?\n\nZdroj: nrsr.sk, údaje k 15. 12. 2026, vlastný výpočet",
+    tagy: "#slovensko #parlament #zakony #vybory #cisla",
+  }),
+  'fakticka/volit-vo-vazeni': () => ({
+    obraz: { typ: "kviz3d", scena: ["f4-vaz-0", "f4-vaz"], posun: -190, nadpis: "Môže voliť človek vo väzení?", velkostNadpisu: 90, moznosti: ["Áno", "Nie", "Len vo väzbe"], spravna: 0, vysvetlenie: "Komisia príde s prenosnou schránkou.", zdroj: "Zdroj: zákon č. 180/2014 Z. z., § 3, 4 a 24" },
+    text: "Môže voliť človek, ktorý je vo väzení?\n\nÁno. Zákon už výkon trestu medzi prekážky volebného práva neráta, jedinou je obmedzenie slobody pre ochranu verejného zdravia.\n\nÚstav dohodne s okrskovou komisiou čas, keď príde s prenosnou schránkou. Totožnosť sa overí preukazom odsúdeného alebo obvineného.\n\nTipli ste si správne?\n\nZdroj: zákon č. 180/2014 Z. z. o podmienkach výkonu volebného práva, § 3, § 4 a § 24",
+    tagy: "#slovensko #parlament #kviz #volby #vedeliste",
+  }),
+  'fakticka/poslanecke-gremium': () => ({
+    obraz: { typ: "scena", scena: ["f4-gre-0", "f4-gre"], posun: 55, nadpis: "Kde sa radia zástupcovia poslaneckých klubov?", velkostNadpisu: 80, vy: 1385, veta: "V poslaneckom grémiu.", zaver: "Jeho stanoviská sú len odporúčania.", zdroj: "Zdroj: zákon č. 350/1996 Z. z., § 66" },
+    text: "Kde sa medzi schôdzami dohadujú zástupcovia poslaneckých klubov?\n\nV poslaneckom grémiu. Zvoláva ho predseda Národnej rady a preberajú sa na ňom politické a procedurálne otázky, napríklad priebeh schôdze.\n\nPočet miest závisí od veľkosti klubu, na každých pätnásť poslancov pripadá približne jeden člen. Stanoviská grémia sú len odporúčania.\n\nPočuli ste už o ňom?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 66",
+    tagy: "#slovensko #parlament #narodnarada #poslanci #vedeliste",
+  }),
+  'fakticka/nariadenie-vlady': () => ({
+    obraz: { typ: "kviz3d", scena: ["f4-nrv-0", "f4-nrv"], posun: -200, nadpis: "Kto podpisuje nariadenie vlády?", velkostNadpisu: 90, moznosti: ["Prezident", "Predseda vlády", "Minister"], spravna: 1, vysvetlenie: "Vláda ním spresňuje zákon.", zdroj: "Zdroj: Ústava SR, čl. 120" },
+    text: "Kto podpisuje nariadenie vlády?\n\nPredseda vlády. Prezident ho na rozdiel od zákona nepodpisuje.\n\nNariadením môže vláda vykonať zákon, teda upresniť podrobnosti, a to len v jeho medziach.\n\nTipli ste si správne?\n\nZdroj: Ústava Slovenskej republiky, čl. 120",
+    tagy: "#slovensko #parlament #kviz #vlada #ustava",
+  }),
+  'fakticka/zakony-za-tri-roky': () => ({
+    obraz: { typ: "scena", scena: ["f4-zbi-0", "f4-zbi"], posun: 70, body: [["134<br><span style=\"position:static;font-size:30px;font-weight:600\">2024</span>", 251, 566, "#ffd27a"], ["108<br><span style=\"position:static;font-size:30px;font-weight:600\">2025</span>", 540, 657, "#fff"], ["111<br><span style=\"position:static;font-size:30px;font-weight:600\">2026</span>", 826, 646, "#fff"]], nadpis: "V ktorom roku pribudlo najviac zákonov?", velkostNadpisu: 84, vy: 1385, veta: "V roku 2024. Vyšlo ich 134.", zaver: "Vlani 111, predvlani 108.", zdroj: "Zdroj: Slov-Lex, Zbierka zákonov, 2024 – 2026" },
+    text: "Koľko zákonov vyjde v Zbierke zákonov za jeden rok?\n\n• 2024: 134\n• 2025: 108\n• 2026: 111\n\nRátame nové zákony, novely aj ústavné zákony, ktoré vyhlásili v danom roku. Jeden list v kope je jeden zákon.\n\nPripadá vám to veľa, alebo málo?\n\nZdroj: Slov-Lex, Zbierka zákonov Slovenskej republiky, vlastný výpočet",
+    tagy: "#slovensko #parlament #zakony #slovlex #cisla",
+  }),
+  'fakticka/mesto-v-ustave': () => ({
+    obraz: { typ: "kviz3d", scena: ["f4-mst-0", "f4-mst"], posun: -200, nadpis: "Ktoré mesto spomína ústava?", velkostNadpisu: 90, moznosti: ["Bratislavu", "Košice", "Obe mestá"], spravna: 0, vysvetlenie: "Je v nej ako hlavné mesto.", zdroj: "Zdroj: Ústava SR, čl. 10" },
+    text: "Ktoré slovenské mesto spomína naša ústava?\n\nIba Bratislavu. V desiatom článku je napísané, že je hlavným mestom Slovenskej republiky.\n\nKošice v texte ústavy nenájdete, hoci v nich sídli Ústavný súd. Jeho sídlo určuje zákon.\n\nTipli ste si správne?\n\nZdroj: Ústava Slovenskej republiky, čl. 10",
+    tagy: "#slovensko #parlament #kviz #ustava #bratislava",
+  }),
+  'fakticka/preambula-ustavy': () => ({
+    obraz: { typ: "scena", scena: ["f4-prm-0", "f4-prm"], posun: 50, nadpis: "Akými slovami sa začína naša ústava?", velkostNadpisu: 84, vy: 1385, veta: "„My, národ slovenský“.", zaver: "Ďalej hovorí aj o menšinách a občanoch.", zdroj: "Zdroj: Ústava SR, preambula" },
+    text: "Akými slovami sa začína slovenská ústava?\n\n„My, národ slovenský“. Je to úvod, ktorému sa hovorí preambula.\n\nPripomína dedičstvo predkov, hlási sa k demokratickej forme vlády a spomína aj príslušníkov národnostných menšín a etnických skupín. Končí sa slovami, že ústavu schvaľujú občania prostredníctvom svojich zástupcov.\n\nPamätáte si ju zo školy?\n\nZdroj: Ústava Slovenskej republiky č. 460/1992 Zb., preambula",
+    tagy: "#slovensko #parlament #ustava #slovenskarepublika #vedeliste",
+  }),
+  'fakticka/clen-okrskovej-komisie': () => ({
+    obraz: { typ: "kviz3d", scena: ["f4-kos-0", "f4-kos"], posun: -215, nadpis: "Od koľkých rokov môžete sedieť vo volebnej komisii?", velkostNadpisu: 78, moznosti: ["Od 18 rokov", "Od 21 rokov", "Od 25 rokov"], spravna: 0, vysvetlenie: "Rovnako ako pri práve voliť.", zdroj: "Zdroj: zákon č. 180/2014 Z. z., § 18 a 49" },
+    text: "Od koľkých rokov môžete byť členom okrskovej volebnej komisie?\n\nOd osemnástich. Treba mať aj trvalý pobyt na Slovensku a spôsobilosť na právne úkony.\n\nČlenov navrhujú strany, ktoré kandidujú. Keď je ich málo, ostatných vymenuje starosta.\n\nSedeli ste už niekedy v komisii?\n\nZdroj: zákon č. 180/2014 Z. z. o podmienkach výkonu volebného práva, § 18 a 49",
+    tagy: "#slovensko #parlament #kviz #volby #vedeliste",
+  }),
+  'fakticka/kto-ma-slovo': () => ({
+    obraz: { typ: "scena", scena: ["f4-prd-0", "f4-prd"], posun: 50, nadpis: "Kto má v parlamente slovo najčastejšie?", velkostNadpisu: 84, vy: 1385, veta: "Ten, kto schôdzu vedie.", zaver: "Slovo mal približne 26-tisíckrát.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, k 15. 12. 2026" },
+    text: "Kto má v Národnej rade slovo najčastejšie? Žiadny z rečníkov v rozprave.\n\nJe to predsedajúci, teda ten, kto práve vedie schôdzu. Od októbra 2023 mal slovo približne 26-tisíckrát, často len na jednu vetu. Otvára body, udeľuje slovo, vyhlasuje hlasovania a oznamuje výsledky.\n\nPri vedení schôdze sa strieda predseda Národnej rady s podpredsedami. Vystúpenia rátame spolu, bez ohľadu na to, kto schôdzu viedol.\n\nČakali by ste to?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet",
+    tagy: "#slovensko #parlament #narodnarada #rozprava #cisla",
+  }),
+  'fakticka/co-je-uznesenie': () => ({
+    obraz: { typ: "scena", scena: ["f4-uzn-0", "f4-uzn"], posun: 50, nadpis: "Aký je rozdiel medzi zákonom a uznesením?", velkostNadpisu: 82, vy: 1385, veta: "Zákonom sa musia riadiť všetci.", zaver: "Uznesenie je rozhodnutie parlamentu.", zdroj: "Zdroj: zákon č. 350/1996 Z. z., § 40, Ústava SR, čl. 84" },
+    text: "Parlament neschvaľuje len zákony. Často prijíma aj uznesenia. Aký je v tom rozdiel?\n\nZákon platí pre každého a vyjde v Zbierke zákonov. Uznesenie je rozhodnutie Národnej rady o konkrétnej veci, napríklad o skrátení volebného obdobia alebo o tom, že niečo žiada od vlády.\n\nPodpisuje ho predseda Národnej rady a dvaja overovatelia.\n\nVedeli ste, v čom sa líšia?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 40, Ústava SR, čl. 84",
+    tagy: "#slovensko #parlament #narodnarada #zakony #vedeliste",
+  }),
+  'fakticka/kolko-europoslancov': () => ({
+    obraz: { typ: "kviz3d", scena: ["f4-eur-0", "f4-eur"], posun: -190, nadpis: "Koľko europoslancov má Slovensko?", velkostNadpisu: 88, moznosti: ["10", "15", "20"], spravna: 1, vysvetlenie: "Volíme ich na päť rokov.", zdroj: "Zdroj: Európsky parlament, volebné obdobie 2024 – 2029" },
+    text: "Koľko poslancov má Slovensko v Európskom parlamente?\n\nPätnásť. Volíme ich na päť rokov, naposledy v júni 2024.\n\nPočet závisí od veľkosti krajiny. Malé štáty majú najmenej 6 poslancov, najväčšie najviac 96.\n\nTipli ste si správne?\n\nZdroj: Európsky parlament, volebné obdobie 2024 – 2029, Zmluva o Európskej únii, čl. 14",
+    tagy: "#slovensko #parlament #kviz #europskyparlament #eu",
+  }),
+  'fakticka/ucast-vo-volbach': () => ({
+    obraz: { typ: "scena", scena: ["f4-uca-0", "f4-uca"], posun: 70, body: [["75,7<br><span style=\"position:static;font-size:22px;font-weight:600\">1994</span>", 171, 743, "#fff"], ["84,2<br><span style=\"position:static;font-size:22px;font-weight:600\">1998</span>", 262, 699, "#ffd27a"], ["70,1<br><span style=\"position:static;font-size:22px;font-weight:600\">2002</span>", 356, 771, "#fff"], ["54,7<br><span style=\"position:static;font-size:22px;font-weight:600\">2006</span>", 449, 848, "#ff9d90"], ["58,8<br><span style=\"position:static;font-size:22px;font-weight:600\">2010</span>", 540, 827, "#fff"], ["59,1<br><span style=\"position:static;font-size:22px;font-weight:600\">2012</span>", 631, 826, "#fff"], ["59,8<br><span style=\"position:static;font-size:22px;font-weight:600\">2016</span>", 723, 822, "#fff"], ["65,8<br><span style=\"position:static;font-size:22px;font-weight:600\">2020</span>", 815, 792, "#fff"], ["68,5<br><span style=\"position:static;font-size:22px;font-weight:600\">2023</span>", 907, 779, "#7fe9cf"]], nadpis: "Kedy bola účasť v parlamentných voľbách najvyššia?", velkostNadpisu: 76, vy: 1385, veta: "V roku 1998. Prišlo 84 percent voličov.", zaver: "Najmenej v roku 2006, necelých 55.", zdroj: "Zdroj: Štatistický úrad SR, 1994 – 2023" },
+    text: "Kedy prišlo k parlamentným voľbám najviac voličov?\n\n• 1994: 75,65 %\n• 1998: 84,24 %\n• 2002: 70,06 %\n• 2006: 54,67 %\n• 2010: 58,83 %\n• 2012: 59,11 %\n• 2016: 59,82 %\n• 2020: 65,80 %\n• 2023: 68,51 %\n\nOd roku 2006 účasť pri každých voľbách rástla.\n\nPamätáte si svoje prvé voľby?\n\nZdroj: Štatistický úrad SR, výsledky volieb do Národnej rady",
+    tagy: "#slovensko #parlament #volby #ucast #cisla",
+  }),
+  'fakticka/bod-programu': () => ({
+    obraz: { typ: "scena", scena: ["f4-bod-0", "f4-bod"], posun: 50, nadpis: "Ako sa dostane nový bod na program schôdze?", velkostNadpisu: 82, vy: 1385, veta: "Poslanec ho navrhne. Má na to minútu.", zaver: "Rozhodne o tom hlasovanie.", zdroj: "Zdroj: zákon č. 350/1996 Z. z., § 24" },
+    text: "Kto rozhoduje, o čom bude parlament rokovať?\n\nProgram navrhne predseda Národnej rady. Každý poslanec ho môže navrhnúť doplniť alebo zmeniť, návrh musí odovzdať písomne pred začiatkom schôdze a na jeho predstavenie má jednu minútu. O programe sa potom hlasuje.\n\nPočas schôdze môže nový bod navrhnúť už len predseda Národnej rady alebo aspoň tri poslanecké kluby spolu.\n\nČo by ste na program dali vy?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 24",
+    tagy: "#slovensko #parlament #narodnarada #poslanci #vedeliste",
+  }),
+  'fakticka/ospravedlnenie-poslanca': () => ({
+    obraz: { typ: "kviz3d", scena: ["f4-osp-0", "f4-osp"], posun: -190, nadpis: "Koľko najviac smie trvať ospravedlnenie poslanca?", velkostNadpisu: 78, moznosti: ["2 minúty", "5 minút", "10 minút"], spravna: 0, vysvetlenie: "Inak mu môže hroziť pokuta.", zdroj: "Zdroj: zákon č. 350/1996 Z. z., § 139" },
+    text: "Keď poslanec vo svojom vystúpení urazí kolegu, výbor mu môže odporučiť, aby sa na najbližšej schôdzi ospravedlnil. Koľko má na to času?\n\nNajviac dve minúty. Keď to neurobí, môže mu Národná rada uložiť pokutu 1 000 eur.\n\nStačili by vám na ospravedlnenie dve minúty?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 139 ods. 1",
+    tagy: "#slovensko #parlament #kviz #poslanci #narodnarada",
+  }),
+  'fakticka/rovnost-hlasov': () => ({
+    obraz: { typ: "kviz3d", scena: ["f4-rov-0", "f4-rov"], posun: -190, nadpis: "Štátna komisia pre voľby hlasuje nerozhodne. Čo potom?", velkostNadpisu: 74, moznosti: ["Rozhodne predseda", "Žrebuje sa", "Hlasuje sa znova"], spravna: 0, vysvetlenie: "Jeho hlas je vtedy rozhodujúci.", zdroj: "Zdroj: zákon č. 180/2014 Z. z., § 15" },
+    text: "Čo sa stane, keď je pri hlasovaní Štátnej komisie pre voľby rovnaký počet hlasov na oboch stranách?\n\nRozhodne hlas predsedu komisie. V ostatných volebných komisiách to tak nie je, tam sa pri rovnosti hlasov návrh považuje za odmietnutý.\n\nTipli ste si správne?\n\nZdroj: zákon č. 180/2014 Z. z. o podmienkach výkonu volebného práva, § 15 a 18",
+    tagy: "#slovensko #parlament #kviz #volby #vedeliste",
+  }),
+  'fakticka/kolko-je-volicov': () => ({
+    obraz: { typ: "kviz3d", scena: ["f4-vol-0", "f4-vol"], posun: -120, nadpis: "Koľko ľudí mohlo voliť v parlamentných voľbách 2023?", velkostNadpisu: 76, moznosti: ["3,4 milióna", "4,4 milióna", "5,4 milióna"], spravna: 1, vysvetlenie: "Hlasovať prišli viac ako tri milióny.", zdroj: "Zdroj: Štatistický úrad SR, OBSE, voľby 2023" },
+    text: "Koľko voličov bolo zapísaných v zoznamoch pri parlamentných voľbách v roku 2023?\n\nPribližne 4,4 milióna, presne 4 388 872. Prišlo ich 68,51 percenta, teda viac ako tri milióny.\n\nTipli ste si správne?\n\nZdroj: Štatistický úrad SR a správa pozorovateľov OBSE o voľbách do Národnej rady 30. 9. 2023",
+    tagy: "#slovensko #parlament #kviz #volby #cisla",
+  }),
+  'fakticka/kto-vymenuva-rektorov': () => ({
+    obraz: { typ: "kviz3d", scena: ["f4-rkt-0", "f4-rkt"], posun: -200, nadpis: "Kto vymenúva rektorov vysokých škôl?", velkostNadpisu: 86, moznosti: ["Prezident", "Minister školstva", "Predseda vlády"], spravna: 0, vysvetlenie: "Hovorí to priamo ústava.", zdroj: "Zdroj: Ústava SR, čl. 102" },
+    text: "Kto vymenúva rektorov vysokých škôl?\n\nPrezident. Ústava mu dáva právo rektorov vymenúvať aj odvolávať a vymenúva aj vysokoškolských profesorov.\n\nTipli ste si správne?\n\nZdroj: Ústava Slovenskej republiky, čl. 102",
+    tagy: "#slovensko #parlament #kviz #prezident #univerzita",
+  }),
+  'fakticka/kancelaria-narodnej-rady': () => ({
+    obraz: { typ: "scena", scena: ["f4-kan-0", "f4-kan"], posun: 60, nadpis: "Kto sa stará, aby parlament fungoval?", velkostNadpisu: 86, vy: 1385, veta: "Kancelária Národnej rady.", zaver: "Vedie aj archív záznamov zo schôdzí.", zdroj: "Zdroj: zákon č. 350/1996 Z. z., § 143" },
+    text: "Kto sa stará o to, aby schôdza parlamentu mohla prebehnúť?\n\nKancelária Národnej rady. Zabezpečuje odborné, organizačné a technické úlohy pre celú Národnú radu aj jej výbory, vedie parlamentnú dokumentáciu a tlačovú službu.\n\nNa webe má aj verejný archív, v ktorom si môžete pozrieť záznamy zo schôdzí.\n\nPozerali ste už niekedy schôdzu zo záznamu?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 143",
+    tagy: "#slovensko #parlament #narodnarada #kancelaria #vedeliste",
+  }),
 };

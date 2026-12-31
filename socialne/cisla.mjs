@@ -98,3 +98,23 @@ Object.assign(CISLA, {
     return [`${l.length} ľudí`, `Peter: ${n.Peter}`, `Michal a Ján: po ${n.Michal === n['Ján'] ? n.Michal : 'NESEDÍ'}`, `Jozef: ${n.Jozef}`, `Igor a Richard: po ${n.Igor === n.Richard ? n.Igor : 'NESEDÍ'}`];
   },
 });
+
+// Faktická, 15. až 28. 2. 2027.
+const zakonyRoka = (f, rok) => { const z = f('zbierka.json').zakony; return (Array.isArray(z) ? z : Object.values(z)).filter((x) => x.vyhlaseny?.startsWith(rok)).length; };
+/** Koľko návrhov má na starosti každý gestorský výbor (len návrhy, pri ktorých ho nrsr.sk uvádza). */
+const gestori = zapamataj((f) => { const n = {}; for (const l of rad(f, 'extra/law', 1, 400)) if (l.gestor) n[l.gestor.replace(/ ?NR SR( pre)? ?/, ' ').trim()] = (n[l.gestor.replace(/ ?NR SR( pre)? ?/, ' ').trim()] ?? 0) + 1; return n; });
+Object.assign(CISLA, {
+  // Podstatné mená futbal a hokej vo všetkých pádoch, aj na začiatku vety. Futbalista, futbalový či hokejový sa nerátajú.
+  'fakticka/hokej-alebo-futbal': (m, d, f) => { const p = prepisy(f), n = (a, k) => sucet(k.split(' ').map((x) => (p.slova[a + x.replace('-', '')] ?? 0) + (p.zaciatky[a[0].toUpperCase() + a.slice(1) + x.replace('-', '')] ?? 0))); return [`futbal ${n('futbal', '- u e om y')}-krát`, `hokej ${n('hokej', '- a i u om e')}-krát`]; },
+  'fakticka/vybor-s-navrhmi': (m, d, f) => { const g = Object.entries(gestori(f)).sort((a, b) => b[1] - a[1]).slice(0, 5), N = { 'Výbor financie a rozpočet': 'financie a rozpočet', 'Výbor sociálne veci': 'sociálne veci', 'Ústavnoprávny výbor': 'ústavnoprávny výbor', 'Výbor hospodárske záležitosti': 'hospodárske záležitosti', 'Výbor verejnú správu a regionálny rozvoj': 'verejná správa' }; return g.map(([k, n]) => `• ${N[k] ?? k}: ${n}`); },
+  'fakticka/zakony-za-tri-roky': (m, d, f) => ['2024', '2025', '2026'].map((r) => `• ${r}: ${zakonyRoka(f, r)}`),
+  'fakticka/kto-ma-slovo': (m, d, f) => {
+    const r = prepisy(f).reci, V = 'Vstup predsedajúceho', vedie = {}, ini = {}; for (const x of r) if (x.kind === V) vedie[x.speaker] = (vedie[x.speaker] ?? 0) + 1;
+    const n = r.filter((x) => x.kind === V || (!x.kind && vedie[x.speaker] >= 100)).length; for (const x of r) if (x.kind && x.kind !== V) ini[x.speaker] = (ini[x.speaker] ?? 0) + 1;
+    return [`približne ${Math.round(n / 1000)}-tisíckrát`, Math.max(...Object.values(ini)) < n ? 'Žiadny z rečníkov v rozprave.' : 'NESEDÍ, niektorý rečník hovoril častejšie'];
+  },
+  'fakticka/zeny-v-parlamente': (m, d, f) => {
+    const p = hlasovania(f).filter((v) => v.datetime < '2026-12-16').sort((a, b) => a.datetime.localeCompare(b.datetime)).at(-1), l = f('mps.json').filter((x) => x.id in p.votes), z = l.filter((x) => /á( |$)/.test(x.name) || /a$/.test(x.name.split(' ')[0])).length;
+    return [`${z} zo ${l.length} poslancov`, `To je ${zo100(z, l.length)} percent`, `Mužov bolo ${l.length - z}.`];
+  },
+});
