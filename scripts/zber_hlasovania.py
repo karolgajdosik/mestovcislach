@@ -14,6 +14,7 @@ Výstupy:
 
 from __future__ import annotations
 
+import json
 import re
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
@@ -190,6 +191,11 @@ def main() -> int:
     for z in web_zasadnutia:
         if z["datum"] not in znamych:
             zasadnutia.append({"cislo": None, "datum": z["datum"], "zapisnica": z["url"], "uznesenia": z["url"], "vysledky": z["url"]})
+            znamych.add(z["datum"])
+    # keď zdroj zasadnutia nevráti (výpadok, 403), ostanú tie z minulého zberu
+    subor = DATA / "hlasovania-msz.json"
+    if subor.exists():
+        zasadnutia += [z for z in json.loads(subor.read_text(encoding="utf-8")).get("zasadnutia", []) if z["datum"] not in znamych]
     teraz = datetime.now(timezone.utc).isoformat(timespec="seconds")
     zapis_ak_zmena(VEREJNE / "hlasovania-msz.json", {**verejne, "aktualizovane": teraz}, kompaktne=True)
     # hlasovania aj za ostatné obdobia (načítajú sa po výbere obdobia)

@@ -30,3 +30,5 @@ assert den(date(2027, 2, 1), []) == date(2027, 2, 3), "bežne najbližšia stred
 assert den(date(2026, 12, 1), []) == date(2026, 12, 16), "pred platnosťou cestovného poriadku sa počká"
 assert den(date(2027, 12, 5), []) == date(2027, 12, 8), "na konci platnosti stačí jediná streda"
 print("Vlaky – výber bežného dňa: OK")
+
+import test_mhd_presov  # noqa: E402,F401  rovnaké pravidlo pre MHD Prešov, beží v tej istej kontrole PR

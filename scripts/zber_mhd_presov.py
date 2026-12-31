@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import csv
 import io
+import json
 import zipfile
 from collections import defaultdict
 from datetime import date, datetime, timezone
@@ -24,6 +25,17 @@ TYP = {"0": "električka", "3": "autobus", "11": "trolejbus", "800": "trolejbus"
 
 def tabulka(zf: zipfile.ZipFile, nazov: str) -> list[dict]:
     return list(csv.DictReader(io.StringIO(zf.read(nazov).decode("utf-8-sig")))) if nazov in zf.namelist() else []
+
+
+def bezny_den(spoje_v_den: dict[str, int], dnes: str, prazdniny: list[dict]) -> str:
+    """Pracovný deň s najviac spojmi z najbližších desiatich mimo školských prázdnin (cez Vianoce nejdú školské linky)."""
+    pracovne = sorted(d for d, n in spoje_v_den.items() if n and datetime.strptime(d, "%Y%m%d").weekday() < 5)
+    if not pracovne:
+        raise RuntimeError("GTFS Prešov: žiadny pracovný deň so spojmi")
+    volno = [(o["od"].replace("-", ""), o["do"].replace("-", "")) for o in prazdniny]
+    skolske = [d for d in pracovne if not any(a <= d <= b for a, b in volno)]
+    kandidati = [d for d in skolske if d >= dnes][:10] or [d for d in pracovne if d >= dnes][:10] or pracovne[-10:]
+    return max(kandidati, key=lambda d: spoje_v_den[d])
 
 
 def main() -> int:
@@ -50,13 +62,8 @@ def main() -> int:
     for v in vynimky:
         (dni[v["date"]].add if v["exception_type"] == "1" else dni[v["date"]].discard)(v["service_id"])
     spoje_v_den = {d: sum(1 for t in trips_all if t["service_id"] in sl) for d, sl in dni.items()}
-    pracovne = [d for d in spoje_v_den if datetime.strptime(d, "%Y%m%d").weekday() < 5 and spoje_v_den[d]]
-    if not pracovne:
-        raise RuntimeError("GTFS Prešov: žiadny pracovný deň so spojmi")
-    dnes = date.today().strftime("%Y%m%d")
-    buduce = [d for d in pracovne if d >= dnes]
-    kandidati = buduce[:10] if buduce else sorted(pracovne)[-10:]
-    den = max(sorted(kandidati), key=lambda d: spoje_v_den[d])
+    prazdniny = [o for r_ in json.loads((DATA / "prazdniny.json").read_text(encoding="utf-8"))["roky"] for o in r_["obdobia"]]
+    den = bezny_den(spoje_v_den, date.today().strftime("%Y%m%d"), prazdniny)
     akt = dni[den]
 
     routes = {x["route_id"]: x for x in tabulka(zf, "routes.txt")}
