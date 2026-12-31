@@ -17,8 +17,10 @@ import numpy as np
 
 K = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(K / "socialne"))
+sys.path.insert(0, str(K / "scripts"))
 import hlas  # noqa: E402
 import sherpa_onnx as so  # noqa: E402
+from prelety_hlas_kody import MESTSKE_CASTI  # noqa: E402
 
 SR, POKUSOV = 44100, 4
 ZVUK, CASY = K / "public/hlas/obce", K / "data/prelety-hlas"
@@ -87,7 +89,7 @@ def obec(A, B, o: dict, pam: list) -> float | None:
 
 if __name__ == "__main__":
     P = json.loads((K / "data/prelety-obce.json").read_text(encoding="utf-8"))["obce"]
-    Z = sorted((o for o in json.loads((K / "data/obce/zoznam.json").read_text(encoding="utf-8"))["obce"] if o["kod"] in P), key=lambda o: -o["obyvatelia"])
+    Z = sorted((o for o in json.loads((K / "data/obce/zoznam.json").read_text(encoding="utf-8"))["obce"] + MESTSKE_CASTI if o["kod"] in P), key=lambda o: -o["obyvatelia"])
     mesta = set(json.loads((K / "data/obce/mesta-statut.json").read_text(encoding="utf-8"))["kody"])
     for o in Z:
         o["mesto"] = o["kod"] in mesta

@@ -1,4 +1,5 @@
 // Údaje pre komponent PozriObec (video „… v číslach“ a 3D prelet) z obecných dát – pre stránky krajských miest a mestských častí.
+import { preletObce } from './prelety-obce';
 import type { Snimka, VideoData } from '../scripts/video-obce';
 import { ukazovatele } from './ukazovatele-obci';
 import { klimaInfo, obrazkyInfo, wikiInfo, pamiatkyInfo, pamiatkyPreletu, kodyCasti, type PamiatkaPreletu } from './obce';
@@ -36,6 +37,8 @@ export function videoObce(kod: string, url: string, kicker = 'v číslach'): { v
   const km2 = h.hus && h.obyv ? h.obyv / h.hus : null;
   return {
     video: { nazov: o.nazov, slug: o.slug, foto: obr?.foto?.u ?? null, snimky: sn },
+    foto: obr?.foto ?? pamiatkyMesta(kod, url).find((x) => x.f?.u)?.f ?? null,
+    zivy: preletObce({ kod, nazov: o.nazov, pod: kod === '599981' ? 'metropola východného Slovenska' : `okres ${o.okres}, ${u.kraj}`, url: `${url.replace(/\/$/, '')}/`, poloha: o.poloha as [number, number] }),
     prelet: o.poloha ? { stred: o.poloha as [number, number], bbox: null, km2, titulky, pamiatky: pamiatkyMesta(kod, url) } : null,
   };
 }
