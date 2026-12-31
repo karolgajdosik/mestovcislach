@@ -235,7 +235,7 @@ const vid = kodMesta ? videoObce(kodMesta, `/${m.slug}`, 'mesto v číslach') : 
   </section>
   <ZimaVMeste m={m} />
   <Kalendar kraj={m.kraj} />
-  {vid && <PozriObec nazov={m.nazov} nad="nad mestom" video={vid.video} prelet={vid.prelet} />}
+  {vid && <PozriObec nazov={m.nazov} nad="nad mestom" video={vid.video} prelet={vid.prelet} zivy={vid.zivy} foto={vid.foto} />}
   </div>
   <div data-panel="vsetko">
   <RozcestnikMesta />

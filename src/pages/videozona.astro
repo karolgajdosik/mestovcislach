@@ -9,7 +9,8 @@ import { MESTA } from '../mesta';
 import { FILMY } from '../lib/filmy-zoznam';
 import { KANAL, KRATKE, PREMIERY } from '../lib/videa';
 import { SIETE } from '../lib/siete';
-import { PRELETY, STARE_PRELETY } from '../lib/prelety';
+import { PRELETY, preletMesta } from '../lib/prelety';
+import { preletObce } from '../lib/prelety-obce';
 import '../styles/stranka.css';
 import '../styles/studio3d.css';
 import '../styles/videozona.css';
@@ -25,9 +26,10 @@ for (const kr of kraje()) for (const ok of kr.okresy) {
   for (const o of ok.obce) {
     spolu++;
     const u = odkaz(o).replace(/\/$/, ''), m = mestaUrl.get(u), p = m ? pamiatkyMesta(o.kod, u) : pamiatkyPreletu(o.kod), sFotkou = p.filter((x) => x.f?.u), fo = obrazkyInfo()?.obce?.[o.kod]?.foto, f = sFotkou[0]?.f ?? (fo && { u: fo.u, a: fo.a, l: fo.l });
-    if (p.length) sPamiatkami++;
-    if (p.length < 3 || !f) continue;
-    kandidati.push({ n: m ? m.nazov : o.nazov, u: `${u}/`, k: m ? m.kraj : `okres ${ok.nazov}`, pocet: p.length, foto: f.u, autor: [f.a, f.l].filter(Boolean).join(', '), pam: (sFotkou.length ? sFotkou : p).slice(0, 3).map((x) => x.n.replace(/\s*\([^()]*\)$/, '')), kraj: kr.nazov, obyv: o.obyvatelia ?? 0, mesto: !!m });
+    const z = preletMesta(`${u}/`) ? [] : preletObce({ kod: o.kod, nazov: o.nazov, pod: '', url: u, poloha: o.poloha as [number, number] })?.z ?? [];
+    if (z.length) sPamiatkami++;
+    if (z.length < 2 || !f) continue;
+    kandidati.push({ n: m ? m.nazov : o.nazov, u: `${u}/`, k: m ? m.kraj : `okres ${ok.nazov}`, pocet: z.length, foto: f.u, autor: [f.a, f.l].filter(Boolean).join(', '), pam: z.map((x) => x.n), kraj: kr.nazov, obyv: o.obyvatelia ?? 0, mesto: !!m });
   }
 }
 kandidati.sort((a, b) => Number(b.mesto) - Number(a.mesto) || b.pocet - a.pocet || b.obyv - a.obyv);
@@ -192,10 +194,11 @@ const LUPA = '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>';
       )}
     </section>
 
-    {STARE_PRELETY && <section class="vz-prelety" id="prelety" aria-labelledby="vz-pr-h">
+    <section class="vz-prelety" id="prelety" aria-labelledby="vz-pr-h">
       <div class="vz-hlava">
-        <h2 id="vz-pr-h">3D prelety cez pamiatky</h2>
-        <p>Kamera preletí nad skutočným terénom a zastaví sa pri hradoch, kostoloch a kaštieľoch. Pamiatky na zastavenie má {sPamiatkami.toLocaleString('sk-SK')} obcí.</p>
+        <h2 id="vz-pr-h">Vaša obec z výšky</h2>
+        <p>Rovnaký prelet nad skutočnou leteckou snímkou skladá prehliadač pre každú obec. V {sPamiatkami.toLocaleString('sk-SK')} obciach hlas predstaví aj pamiatky.</p>
+        <div class="vz-pole vz-pole-prelet"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={LUPA} /><input id="vz-qp" type="search" role="combobox" aria-expanded="false" aria-controls="vz-qp-n" aria-autocomplete="list" autocomplete="off" placeholder="Napíšte názov obce" aria-label="Obec, nad ktorou chcete preletieť" /><ul id="vz-qp-n" role="listbox" aria-label="Nájdené obce" hidden></ul></div>
       </div>
       <div class="vz-cipy" role="group" aria-label="Kraj">
         <button type="button" data-krajp="" aria-pressed="true">Celé Slovensko</button>
@@ -211,8 +214,8 @@ const LUPA = '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>';
           </li>
         ))}
       </ul>
-      <p class="zdroj">Pamiatky a fotky: Wikidata, Wikipédia, Wikimedia Commons.</p>
-    </section>}
+      <p class="zdroj">Pamiatky: Register nehnuteľných národných kultúrnych pamiatok, Ministerstvo kultúry SR (stav 19. 12. 2019). Letecké snímky: GKÚ Bratislava, NLC, CC BY 4.0. Budovy: © OpenStreetMap. Terén: Terrain Tiles. Fotky: Wikimedia Commons. Steny a výšky domov sú dokreslené. Hlas: umelá inteligencia.</p>
+    </section>
 
     <section class="vz-siete" aria-labelledby="vz-s-h">
       <h2 id="vz-s-h">Nové video každý deň</h2>

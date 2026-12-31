@@ -18,6 +18,7 @@ import PozriObec from '../../../../components/PozriObec.astro';
 import type { Snimka } from '../../../../scripts/video-obce';
 import { POLIA, ukazovatele, medianSR } from '../../../../lib/ukazovatele-obci';
 import { pamiatkyPreletu } from '../../../../lib/obce';
+import { preletObce } from '../../../../lib/prelety-obce';
 import { odclenenaOd, odclenenieObce, ODCLENENE_ZDROJ } from '../../../../lib/odclenene';
 import { pamiatkyVidea } from '../../../../lib/video-data';
 import { umiestnenia } from '../../../../lib/rebricky';
@@ -448,7 +449,7 @@ const temySc = [
 
   {blok('prakticky') && <div class="ob-blok" id="prakticky"><h2>Prakticky</h2><p>Počasie, meniny, voľby, školy, služby a odpad.</p></div>}
 
-  <PozriObec nazov={o.nazov} nad={mesto ? 'nad mestom' : 'nad obcou'} video={videoData} prelet={preletData} />
+  <PozriObec nazov={o.nazov} nad={mesto ? 'nad mestom' : 'nad obcou'} video={videoData} prelet={preletData} foto={obr?.foto ?? pamiatkyPreletu(o.kod).find((x) => x.f?.u)?.f} zivy={preletObce({ kod: o.kod, nazov: o.nazov, pod: `okres ${o.okres}, ${o.kraj}`, url: `/${o.kraj_slug}/${o.okres_slug}/${o.slug}/`, poloha: o.poloha as [number, number] })} />
 
   {o.poloha && (
     <section class="card" id="pocasie" data-poloha={JSON.stringify(o.poloha)}>

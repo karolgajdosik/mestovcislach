@@ -1,9 +1,10 @@
 ---
-// „Video a prelet“: krátke video „… v číslach“ (canvas, dá sa stiahnuť ako MP4/WebM) a 3D prelet nad územím (MapLibre, po kliknutí).
+// „Video a prelet“: prelet (krajské mestá majú film, ostatné obce živé 3D v okne) a krátke video „… v číslach“ (canvas, dá sa stiahnuť ako MP4/WebM).
 // Údaje pripraví stránka (obec, mestská časť, mesto) – komponent nič nesťahuje pri načítaní stránky okrem fotky do videa.
 import type { VideoData } from '../scripts/video-obce';
 import { KANAL, videaMiesta } from '../lib/videa';
 import { preletMesta, STARE_PRELETY } from '../lib/prelety';
+import { os, type DataPreletu } from '../scripts/prelet-zivy/os';
 import '../styles/obce.css';
 
 interface Props {
@@ -13,17 +14,23 @@ interface Props {
   video?: VideoData;
   /** Videozóna: prázdna sekcia, obsah sa vloží až po výbere obce (rovnaké štýly) */
   prazdny?: boolean;
+  /** živý prelet obce (src/lib/prelety-obce.ts) a fotka na jeho obálku */
+  zivy?: DataPreletu | null;
+  foto?: { u: string; a?: string; l?: string } | null;
   prelet?: { stred: [number, number]; bbox?: [number, number, number, number] | null; km2?: number | null; titulky: [string, string][]; pamiatky?: { n: string; p: [number, number]; t: string; q: string; f?: { u: string; a: string; l: string; s: string }; w?: string }[] } | null;
 }
 const { nazov, nad, video, prazdny = false } = Astro.props;
 const prelet = STARE_PRELETY ? Astro.props.prelet : null;
-const vyska = prazdny ? undefined : preletMesta(Astro.url.pathname);
+const vyska = prazdny ? undefined : preletMesta(/^\/bratislava\/mestske-casti\/stare-mesto/.test(Astro.url.pathname) ? '/bratislava/' : Astro.url.pathname);
+const zivy = prazdny || vyska ? null : Astro.props.zivy, foto = Astro.props.foto, dlzka = zivy ? Math.round(os(zivy).T) : 0;
+const sHlasom = zivy?.k ? `Prelet nad pamiatkami s hlasom, ` : zivy?.z.length ? 'Prelet nad pamiatkami, ' : 'Krátky prelet, ';
 const yt = prazdny ? [] : videaMiesta(Astro.url.pathname);
 ---
 <section class="card pv" id="video" aria-labelledby="pv-h" hidden={prazdny}>
-  <h2 id="pv-h">{prazdny ? nazov : vyska || prelet ? `Video a prelet ${nad}` : `Video ${/časť/.test(nad) ? 'o mestskej časti' : /mest/.test(nad) ? 'o meste' : 'o obci'}`}</h2>
+  <h2 id="pv-h">{prazdny ? nazov : vyska || zivy || prelet ? `Video a prelet ${nad}` : `Video ${/časť/.test(nad) ? 'o mestskej časti' : /mest/.test(nad) ? 'o meste' : 'o obci'}`}</h2>
   {!prazdny && <p class="pv-vz">{/časť/.test(nad) ? <a href="/videozona/">Filmy z dát a krátke videá vo Videozóne →</a> : <a href={`/videozona/?m=${encodeURIComponent(Astro.url.pathname.replace(/\/?$/, '/'))}`}>Pozrite si aj nový film vo Videozóne →</a>}</p>}
   {vyska && <a class="pv-vyska" href={`/videozona/?prelet=${vyska.slug}`}><img src={vyska.obal} alt="" loading="lazy" decoding="async" width="960" height="396" /><span><b>{vyska.nazov} z výšky</b><small>Prelet nad pamiatkami s hlasom, {Math.floor(vyska.trv / 60)}:{String(vyska.trv % 60).padStart(2, '0')}</small></span></a>}
+  {zivy && <button type="button" class:list={['pv-vyska', 'pv-zivy', !foto && 'pv-bez']} data-zivy={JSON.stringify(zivy)}>{foto && <img src={foto.u} alt="" loading="lazy" decoding="async" width="960" height="396" referrerpolicy="no-referrer" />}<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg></i><span><b>{zivy.n} z výšky</b><small>{sHlasom}{Math.floor(dlzka / 60)}:{String(dlzka % 60).padStart(2, '0')}</small></span>{foto?.a && <em>Foto: {foto.a}{foto.l && `, ${foto.l}`}</em>}</button>}
   <div class="pv-mriezka">
     {video && <div class="pv-video" data-video={JSON.stringify(video)}>
       <div class="pv-platno"><canvas width="1280" height="720" aria-label={`Video ${nazov} v číslach`} role="img"></canvas>
@@ -75,6 +82,9 @@ const yt = prazdny ? [] : videaMiesta(Astro.url.pathname);
 <script>
   import { oziv } from '../scripts/pozri-obec';
   oziv(document);
+  // živý prelet sa načíta až po kliknutí; adresa s ?prelet=1 ho otvorí hneď
+  const pas = document.querySelector<HTMLElement>('.pv-zivy');
+  if (pas) { const pusti = () => void import('../scripts/prelet-zivy/okno').then((m) => m.otvorZivy(JSON.parse(pas.dataset.zivy!))); pas.addEventListener('click', pusti); if (new URLSearchParams(location.search).get('prelet')) pusti(); }
 </script>
 
 <style>
@@ -94,6 +104,12 @@ const yt = prazdny ? [] : videaMiesta(Astro.url.pathname);
   .pv-vyska b { display: block; font-size: 1.4rem; letter-spacing: -0.02em; }
   .pv-vyska small { font-size: 0.95rem; color: #d3deef; }
   .pv-vyska:hover, .pv-vyska:focus-visible { box-shadow: 0 0 0 3px #ffbd3d; }
+  .pv-zivy { width: 100%; padding: 0; border: 0; font: inherit; text-align: left; cursor: pointer; }
+  .pv-zivy.pv-bez { min-height: 210px; background: linear-gradient(160deg, #1d4f7c, #0b1531 70%); }
+  .pv-zivy i { position: absolute; right: 20px; bottom: 18px; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #ffcf5a; color: #101626; } .pv-zivy i svg { width: 30px; height: 30px; fill: currentColor; }
+  .pv-zivy span { padding-right: 96px; }
+  .pv-zivy em { position: absolute; top: 10px; right: 14px; max-width: 60%; font-size: 0.72rem; font-style: normal; text-shadow: 0 1px 4px #000; }
+  @media (max-width: 600px) { .pv-zivy img { aspect-ratio: 16 / 10; } }
   .pv-mriezka { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
   /* položky mriežky nesmú rásť podľa obsahu (dlhý pás zastávok by roztiahol mapu na tisíce px) */
   .pv-mriezka > * { min-width: 0; }
