@@ -424,6 +424,11 @@ def odkazy(u: dict, p: dict) -> None:
                 print(f"::warning::{p['id']}: stav fb pozvánky sa nedá zistiť: {e}")
     if p["ig"] and p["ig"] != PREBIEHA:
         print(f"{p['id']}: ig {volaj('GET', p['ig'], u['token'], fields='permalink').get('permalink')}")
+        if ai_oznacenie(p):
+            try:
+                print(f"{p['id']}: ig označenie AI", "áno" if volaj("GET", p["ig"], u["token"], fields="is_ai_generated").get("is_ai_generated") else "CHÝBA")
+            except Chyba as e:
+                print(f"::warning::{p['id']}: označenie AI sa nedá zistiť: {e}")
         if p.get("spoluautori"):
             try:
                 pozvani = volaj("GET", f"{p['ig']}/collaborators", u["token"], fields="username,invite_status").get("data", [])
