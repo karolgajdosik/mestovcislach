@@ -89,7 +89,7 @@ function kamera(Z: Svet, d: DataPreletu, O: ReturnType<typeof os>, E: Prvky) {
     Z.snimka(k, L); const al = (od: number, po: number) => Math.min(1, Math.max(0, Math.min((t - od) / 0.45, (po - t) / 0.45)));
     E.uvod.style.opacity = String(al(0.4, O.U - (Q.length ? O.PR - 0.6 : 0))); const n = O.z.findIndex((z) => t > z.a - 1 && t < z.b + 0.6); E.popis.style.opacity = String(n < 0 ? 0 : al(O.z[n].a - 0.8, O.z[n].b + 0.4));
     if (n !== ktora) { ktora = n; if (n >= 0) { E.popis.querySelector('b')!.textContent = d.z[n].n; E.popis.querySelector('span')!.textContent = d.z[n].t; } E.cipy.forEach((c, m) => c.setAttribute('aria-pressed', String(m === n))); }
-    E.piny.forEach((e, m) => { const o = Q[m], [x, y, z] = Z.bod(o.vx, o.top, o.vz), A = O.z[m].a, pr = Math.max(al(4.2, O.U - 1.4), al(O.zaver + 1, O.T + 9)), v = Math.max(pr, al(A - 0.6, A + 3.2)); e.style.opacity = z < 1 && x > 0.04 && x < 0.96 && y > 0.1 && y < 0.86 ? String(v) : '0'; e.classList.toggle('m', pr > 0); e.style.transform = `translate(${x * W}px,${y * H}px)`; });
+    E.piny.forEach((e, m) => { const o = Q[m], [x, y, z] = Z.bod(o.vx, o.top, o.vz), A = O.z[m].a, pr = Math.max(al(4.2, O.U - 1.4), al(O.zaver + 1, O.T + 9)), v = Math.max(pr, al(A - 0.6, A + 3.2)); e.style.opacity = z < 1 && x * W > 84 && x * W < W - 84 && y * H > 92 && y < 0.86 ? String(v) : '0'; e.classList.toggle('m', pr > 0); e.style.transform = `translate(${x * W}px,${y * H}px)`; });
     E.tma.style.opacity = String(1 - Math.min(1, Math.max(0, t / 0.6), Math.max(0, (O.T - t) / 0.9 + 0.35))); E.posuv.value = String(t); E.cas.textContent = `${cas(t)} / ${cas(O.T)}`;
   };
 }
