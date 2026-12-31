@@ -1,0 +1,3 @@
+# Správne poklesy pre strazca_poklesu.py: „cesta kľúč“ na riadok, v oboch platí *.
+# kalendár odchodov sa skracuje s blížiacim sa koncom cestovného poriadku
+data/odchody/*.json /kalendar

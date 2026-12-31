@@ -105,6 +105,12 @@ def main() -> int:
          params={"latitude": 48.1486, "longitude": 17.1077, "current": "temperature_2m"})
     # zbery dát (dni podľa frekvencie workflowu + rezerva); OpenStreetMap (cyklo.yml) nesledujeme – Overpass býva preťažený
     zbery({"zber-dat.yml": 3, "crz.yml": 3, "slovensko.yml": 10, "katalog.yml": 10, "mesta-temy.yml": 10, "volby.yml": 3, "vystavba.yml": 3, "hospodarenie-obce.yml": 3, "obce-temy.yml": 10, "obstaravanie.yml": 10, "eurofondy.yml": 40})
+    # nálezy strážcov údajov (strazca_poklesu.py, druhy_zdroj.py), najviac 8 dní staré
+    for f in sorted((Path(__file__).resolve().parent.parent / "data" / "strazca").glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        if datetime.now(timezone.utc) - datetime.fromisoformat(d["kedy"]) < timedelta(days=8):
+            for n in d["nalezy"]:
+                problemy.append(f"**Údaje {n['subor']}** – {n['co']}, {'ostáva predošlá verzia' if n['vratene'] else 'uložené, treba preveriť'} ({f.stem})")
     # školské prázdniny (data/prazdniny.json) treba každý rok doplniť z harmonogramu MŠVVaM SR
     try:
         pr = json.loads((Path(__file__).resolve().parent.parent / "data" / "prazdniny.json").read_text(encoding="utf-8"))

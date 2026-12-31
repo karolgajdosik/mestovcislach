@@ -18,6 +18,7 @@ on:
       - "scripts/zber_obce_vrstvy.py"
       - "scripts/zber_okresy_statdata.py"
       - "scripts/zber_obce_wiki_osm.py"
+      - "scripts/pamiatky_register.py"
       - "scripts/zber_obce_ovzdusie.py"
       - ".github/workflows/obce-temy.yml"
       - "scripts/osm_lokalne.py"
@@ -122,6 +123,8 @@ jobs:
         run: |
           git config user.name "mestovcislach-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/druhy_zdroj.py || true  # dôležité čísla proti inému zdroju
+          python3 scripts/strazca_poklesu.py obce-temy || true  # pri nápadnom poklese ostane predošlá verzia
           git add data/
           if git diff --cached --quiet; then
             echo "Žiadne nové dáta."

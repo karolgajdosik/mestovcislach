@@ -608,7 +608,7 @@ const temySc = [
       <h2>Pamiatky</h2>
       <p><b>{fmt(pam.n)}</b> {pam.n === 1 ? 'pamiatkový objekt' : pam.n < 5 ? 'pamiatkové objekty' : 'pamiatkových objektov'} zapísaných v Ústrednom zozname pamiatkového fondu{pam.unesco ? <>; obec je súčasťou <b>svetového dedičstva UNESCO</b></> : ''}.</p>
       {pam.top.length > 0 && <p class="pozn">Najznámejšie: {pam.top.join(', ')}.</p>}
-      <details class="zdroj"><summary>Zdroj a poznámky</summary><p>Zdroj: <a href="https://www.wikidata.org" rel="noopener">Wikidata</a> (údaje prevzaté z registra Pamiatkového úradu SR). Jedna národná kultúrna pamiatka môže mať viac objektov (napr. kostol, ohradný múr, socha); „najznámejšie“ podľa počtu jazykových verzií Wikipédie. Údaje dopĺňajú dobrovoľníci a nemusia byť úplné.</p></details>
+      <details class="zdroj"><summary>Zdroj a poznámky</summary><p>Zdroj počtu: Ministerstvo kultúry SR, <a href="https://data.slovensko.sk/datasety" rel="noopener">Register nehnuteľných národných kultúrnych pamiatok</a>, stav k 19. 12. 2019. Názvy: <a href="https://www.wikidata.org" rel="noopener">Wikidata</a>. Jedna národná kultúrna pamiatka môže mať viac objektov (napr. kostol, ohradný múr, socha); „najznámejšie“ podľa počtu jazykových verzií Wikipédie.</p></details>
     </section>
   )}
 
