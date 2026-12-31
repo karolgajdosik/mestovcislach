@@ -8,6 +8,7 @@ from dataclasses import replace
 from pathlib import Path
 from unittest import mock
 
+from test_den_vopred import DenVopred  # noqa: F401  (spustí sa spolu s týmito testami)
 import socialne as s
 
 DNES = dt.date(2027, 1, 11)
