@@ -265,6 +265,7 @@ for _k, _v in O.items():  # „Hrad je národná kultúrna pamiatka“ bez mena 
 # Staré Mesto v Bratislave ukazuje film o Bratislave
 for _k in ("508438", "582000", "500011", "505820", "506745", "517402", "528595"):
     O.pop(_k, None)
+O = {k: v for k, v in O.items() if v}
 if __name__ == "__main__":
     A = [a for v in O.values() for a in v]
     if len(A) < 2200:
