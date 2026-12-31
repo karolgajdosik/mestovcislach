@@ -21,7 +21,7 @@ const kolo = Math.min(10, otazky.length); // otázok v jednej hre
   <KvizHra kluc={m.slug} nazov={m.nazov} titul={`Kvíz: ${m.nazov}`} otazky={otazky} stred={navyse.stred} kolo={kolo}>
     <Fragment slot="uvod">
       <h1>Poznáte svoje mesto? <span translate="no">{m.nazov}</span></h1>
-      <p>{kolo} náhodných otázok z {otazky.length}, takže každá hra je iná. Každá správna odpoveď rozsvieti na mape ďalšie obce v okolí, až kým nesvieti celé Slovensko.</p>
+      <p>{kolo} náhodných otázok z {otazky.length}, takže každá hra je iná. Každá správna odpoveď rozsvieti na mape ďalšie obce v okolí. Na konci uvidíte, či svieti celé Slovensko.</p>
       <button type="button" class="kz-hlavne" data-kz="start">Začať kvíz</button>
       <p class="kz-rekord" hidden></p>
     </Fragment>
