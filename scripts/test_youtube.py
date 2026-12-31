@@ -136,6 +136,9 @@ class Naraz(unittest.TestCase):
     def test_len_co_je_na_webe_a_jedno_nasadenie(self):
         self.assertEqual(self.spusti(self.kusy()), ["z2", "z1", "vydane", "Sociálne siete: 3 videí na YouTube, nasadenie webu"])
 
+    def test_video_z_pozvanky_ide_pred_zasobou(self):
+        self.assertEqual(self.spusti([*self.kusy(), p("pozvanka", yt_prednost=True)])[:2], ["pozvanka", "z2"])
+
     def test_strop_kanala_zastavi_a_ulozi_hotove(self):
         self.assertEqual(self.spusti(self.kusy(), "vydane"), ["z2", "z1", "Sociálne siete: 2 videí na YouTube, nasadenie webu"])
 
