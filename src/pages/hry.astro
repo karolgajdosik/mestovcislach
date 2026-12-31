@@ -7,6 +7,7 @@ import '../styles/kviz.css';
 import { MESTA } from '../mesta';
 import { vacsieObce, obceSKvizom, urlObce, zoznam, jeMesto } from '../lib/obce';
 import { kvizSlovensko, indexObce } from '../lib/kviz-slovensko';
+import { mesacne } from '../lib/kviz-mesiac';
 import { ukazovatele } from '../lib/ukazovatele';
 
 const mesta = MESTA.filter((m) => m.aktivne);
@@ -14,8 +15,8 @@ const sKvizom = obceSKvizom();
 const obce = vacsieObce().filter((o) => sKvizom.has(urlObce(o))).map((o) => ({ n: o.nazov, u: urlObce(o), okres: o.okres, i: indexObce(o.kod) }));
 const krajske = mesta.map((m) => ({ n: m.nazov, u: `/${m.slug}`, okres: m.nazov, i: indexObce(zoznam().find((x) => x.nazov === m.nazov && jeMesto(x.kod))?.kod ?? '') }));
 const vsetky = [...krajske, ...obce].sort((a, b) => a.n.localeCompare(b.n, 'sk'));
-const otazky = kvizSlovensko();
-const temy = [...new Set(otazky.map((o) => o.tema)), 'Na mape'];
+const mes = mesacne('slovensko', kvizSlovensko()), tema = new Map(mes.otazky.map((o) => [o.id, o.tema]));
+const temy = [...new Set(mes.otazky.map((o) => o.tema)), 'Na mape'].filter((t) => t === 'Na mape' || Object.values(mes.mesiace).every((ids) => ids.filter((id) => tema.get(id) === t).length >= 4));
 const u = ukazovatele().map(({ id, nazov, jednotka, des, hodnoty, rok, zdroj, otazka }) => ({ id, nazov, jednotka, des, hodnoty, rok, zdroj, otazka }));
 // veže k Uhádni obec: ilustrácia, nie údaje konkrétnej obce
 const VEZE = [[0, 0, 62], [1, 0, 118], [2, 0, 40], [3, 0, 84], [0, 1, 96], [1, 1, 36], [2, 1, 134], [3, 1, 52], [0, 2, 28], [1, 2, 74], [2, 2, 58], [3, 2, 46]].map(([a, b, v]) => {

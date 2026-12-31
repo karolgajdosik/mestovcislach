@@ -62,7 +62,7 @@ export class NocnaMapa {
   private naklon = 0.98; // uhol pohľadu zhora (radiány)
   private m = new Float32Array(16);
   private vyska: (lo: number, la: number) => number;
-  private stav: Float32Array; private druh: Float32Array; private cakaju: [number, number][] = []; private tlm = 0; private tlmC = 0;
+  private stav: Float32Array; private druh: Float32Array; private cakaju: [number, number][] = []; private hasne = false; private tlm = 0; private tlmC = 0;
   private ziara: HTMLCanvasElement; private zg: CanvasRenderingContext2D; private zmena = true; private svetlo: HTMLCanvasElement;
   private stlpy: Stlp[] = []; private rastOd = 0;
   private spoj: { a: [number, number]; b: [number, number] | null; t: number } | null = null;
@@ -163,18 +163,30 @@ export class NocnaMapa {
   cele(ms = 1300) { this.zaber([[16.83, 48.6], [17.0, 47.95], [18.3, 47.74], [22.57, 49.09], [19.45, 49.61], [21.4, 49.44], [22.15, 48.4]], ms, 1); }
 
   // ---------- obsah ----------
-  /** Rozsvieti ďalších `kolko` tmavých obcí najbližších k miestu; vráti, koľko ich pribudlo. */
-  rozsviet(kolko: number, od: [number, number]) {
-    const o = this.o, k = Math.cos((od[1] * Math.PI) / 180), r: [number, number][] = [];
-    for (let i = 0; i < o.n; i++) if (!this.svieti[i] && o.lo[i]) r.push([i, ((o.lo[i] - od[0]) * k) ** 2 + (o.la[i] - od[1]) ** 2]);
+  /** Rozsvieti ďalších `kolko` tmavých obcí najbližších k miestu (bez miesta rovnomerne po celej mape); vráti, koľko ich pribudlo.
+      `ukaz` = false ich len započíta, na mape sa ukážu až cez rozsvietVsetky(). */
+  rozsviet(kolko: number, od: [number, number] | null, ukaz = true) {
+    const o = this.o, k = od ? Math.cos((od[1] * Math.PI) / 180) : 0, r: [number, number][] = [];
+    for (let i = 0; i < o.n; i++) if (!this.svieti[i] && o.lo[i]) r.push([i, od ? ((o.lo[i] - od[0]) * k) ** 2 + (o.la[i] - od[1]) ** 2 : Math.random()]);
     r.sort((a, b) => a[1] - b[1]);
     const v = r.slice(0, kolko), t = performance.now();
-    v.forEach(([i], q) => { this.svieti[i] = 1; this.cakaju.push([i, this.pokoj ? 0 : t + 150 + (1100 * q) / v.length]); });
+    if (this.hasne) this.zhasniHned();
+    v.forEach(([i], q) => { this.svieti[i] = 1; if (ukaz) this.cakaju.push([i, this.pokoj ? 0 : t + 150 + (1100 * q) / v.length]); });
     this.spust(); return v.length;
+  }
+  /** počas otázky je mapa tmavá, aby svetlá z predošlých odpovedí nevyzerali ako nápoveda; získané obce ostávajú započítané */
+  zhasni() { this.cakaju = []; if (this.pokoj) this.zhasniHned(); else this.hasne = true; this.spust(); }
+  private zhasniHned() { this.hasne = false; this.stav.fill(0); this.zg.globalCompositeOperation = 'source-over'; this.zg.fillStyle = '#000'; this.zg.fillRect(0, 0, TW, TH); this.zg.globalCompositeOperation = 'lighter'; this.zmena = true; }
+  /** ukáže všetky doteraz získané obce */
+  rozsvietVsetky(ms = 1100) {
+    if (this.hasne) this.zhasniHned();
+    const t = performance.now(), uz = new Set(this.cakaju.map(([i]) => i));
+    for (let i = 0; i < this.o.n; i++) if (this.svieti[i] && !this.stav[i] && !uz.has(i)) this.cakaju.push([i, this.pokoj || !ms ? 0 : t + Math.random() * ms]);
+    this.spust();
   }
   /** všetko zhasne (nová hra) alebo sa rozsvieti naraz (rozcestník) */
   nastav(svieti: (i: number) => boolean) {
-    this.cakaju = []; this.zg.globalCompositeOperation = 'source-over'; this.zg.fillStyle = '#000'; this.zg.fillRect(0, 0, TW, TH); this.zg.globalCompositeOperation = 'lighter';
+    this.cakaju = []; this.zhasniHned();
     for (let i = 0; i < this.o.n; i++) { this.svieti[i] = svieti(i) ? 1 : 0; this.stav[i] = this.svieti[i]; if (this.svieti[i]) this.ziar(i); }
     this.zmena = true; this.spust();
   }
@@ -195,6 +207,11 @@ export class NocnaMapa {
   private krok(t: number) {
     let dalej = false;
     if (this.trv) { const q = Math.min(1, (t - this.t0) / this.trv), e = q < 0.5 ? 4 * q ** 3 : 1 - (-2 * q + 2) ** 3 / 2; for (const k of ['x', 'z', 'd', 'sx', 'sy'] as const) this.kam[k] = this.od[k] + (this.ciel[k] - this.od[k]) * Math.max(0, e); if (q < 1) dalej = true; else this.trv = 0; }
+    if (this.hasne) {
+      let max = 0; for (let i = 0; i < this.stav.length; i++) { this.stav[i] *= 0.8; if (this.stav[i] > max) max = this.stav[i]; }
+      if (max < 0.03) this.zhasniHned(); else { this.zg.globalCompositeOperation = 'source-over'; this.zg.fillStyle = 'rgba(0,0,0,.2)'; this.zg.fillRect(0, 0, TW, TH); this.zg.globalCompositeOperation = 'lighter'; this.zmena = true; }
+      dalej = true;
+    }
     if (this.cakaju.length) { this.cakaju = this.cakaju.filter(([i, kedy]) => { if (t < kedy) return true; if (!this.stav[i]) this.ziar(i); this.stav[i] = Math.min(1, this.stav[i] + 0.12); this.zmena = true; return this.stav[i] < 1; }); dalej = true; }
     if (Math.abs(this.tlm - this.tlmC) > 0.01) { this.tlm += (this.tlmC - this.tlm) * (this.pokoj ? 1 : 0.14); dalej = true; } else this.tlm = this.tlmC;
     for (const s of this.stlpy) { const q = Math.min(1, Math.max(0, (t - this.rastOd) / 800)); s.rast = 1 - (1 - q) ** 3; if (q < 1) dalej = true; }
@@ -266,13 +283,22 @@ export class NocnaMapa {
       g.globalAlpha = 1;
     }
   }
-  /** Snímka celej mapy v dnešnom stave (obrázok na zdieľanie). */
-  snimka(w: number, h: number): HTMLCanvasElement {
-    const z = { w: this.w, h: this.h, dpr: this.dpr, kam: { ...this.kam }, ciel: { ...this.ciel }, trv: this.trv, ram: this.ram, st: this.stlpy, sp: this.spoj, tl: this.tlm, zb: this.zaberBody, zm: this.zaberMin, pokoj: this.pokoj };
+  /** svetelný stĺp nad obcou, aby ju bolo na snímke hneď vidno */
+  private majak(g: CanvasRenderingContext2D, i: number) {
+    const x0 = X(this.o.lo[i]), z0 = Z(this.o.la[i]), [x, y] = this.px(x0, this.vyska(this.o.lo[i], this.o.la[i]), z0), v = 150;
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for (const [s, a] of [[22, 0.16], [10, 0.4], [4, 1]]) { const l = g.createLinearGradient(0, y - v, 0, y); l.addColorStop(0, 'rgba(255,220,150,0)'); l.addColorStop(1, `rgba(255,214,130,${a})`); g.fillStyle = l; g.fillRect(x - s / 2, y - v, s, v); }
+    g.globalCompositeOperation = 'source-over'; g.strokeStyle = '#ffffff'; g.lineWidth = 4; g.beginPath(); g.ellipse(x, y, 17, 12, 0, 0, 7); g.stroke(); g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(x, y, 6, 4.5, 0, 0, 7); g.fill(); g.restore();
+  }
+  /** Snímka celej mapy v dnešnom stave (obrázok na zdieľanie); `miesto` = obec, nad ktorou má byť svetelný stĺp. */
+  snimka(w: number, h: number, miesto = -1): HTMLCanvasElement {
+    for (const [i] of this.cakaju) { if (!this.stav[i]) this.ziar(i); this.stav[i] = 1; } this.cakaju = []; this.zmena = true;
+    const z = { nak: this.naklon,  w: this.w, h: this.h, dpr: this.dpr, kam: { ...this.kam }, ciel: { ...this.ciel }, trv: this.trv, ram: this.ram, st: this.stlpy, sp: this.spoj, tl: this.tlm, zb: this.zaberBody, zm: this.zaberMin, pokoj: this.pokoj };
     const vel = (a: number, b: number) => { for (const c of [this.gc, this.c]) { c.width = a; c.height = b; } };
-    this.w = w; this.h = h; this.dpr = 1; this.ram = () => ({ x: 30, y: 20, w: w - 60, h: h - 60 }); this.stlpy = []; this.spoj = null; this.tlm = 0; this.pokoj = true; vel(w, h); this.cele(0); this.prekresli();
+    this.w = w; this.h = h; this.dpr = 1; this.ram = () => ({ x: 30, y: 20, w: w - 60, h: h - 60 }); this.stlpy = []; this.spoj = null; this.tlm = 0; this.pokoj = true; vel(w, h); if (this.gl) this.naklon = 0.86; this.cele(0); this.prekresli();
     const out = Object.assign(document.createElement('canvas'), { width: w, height: h }), x = out.getContext('2d')!; if (this.gl) x.drawImage(this.gc, 0, 0); x.drawImage(this.c, 0, 0);
-    Object.assign(this, { w: z.w, h: z.h, dpr: z.dpr, kam: z.kam, ciel: z.ciel, trv: z.trv, ram: z.ram, stlpy: z.st, spoj: z.sp, tlm: z.tl, zaberBody: z.zb, zaberMin: z.zm, pokoj: z.pokoj }); vel(Math.round(z.w * z.dpr), Math.round(z.h * z.dpr)); this.prekresli();
+    if (miesto >= 0) this.majak(x, miesto);
+    Object.assign(this, { naklon: z.nak, w: z.w, h: z.h, dpr: z.dpr, kam: z.kam, ciel: z.ciel, trv: z.trv, ram: z.ram, stlpy: z.st, spoj: z.sp, tlm: z.tl, zaberBody: z.zb, zaberMin: z.zm, pokoj: z.pokoj }); vel(Math.round(z.w * z.dpr), Math.round(z.h * z.dpr)); this.prekresli();
     return out;
   }
 }

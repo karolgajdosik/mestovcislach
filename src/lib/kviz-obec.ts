@@ -4,6 +4,7 @@ import { citaj } from './adresa';
 import { obceKraja, kvizObce, urlObce, km, zoznam, jeMesto, type Obec } from './obce';
 import { indexObce } from './kviz-slovensko';
 import { skrat } from './zastupitelstvo';
+import { ukazovateleObci, type Ukazovatel } from './kviz-ukazovatele';
 import type { Otazka, Bod } from './kviz-typy';
 
 const subory = new Map<string, any>();
@@ -65,20 +66,68 @@ export function otazkyZDat(o: Obec): Otazka[] {
   return ot;
 }
 
+/** celé číslo z textu, na výber možností, ktorý sa pri ďalšom zostavení nezmení */
+export const hash = (t: string) => { let h = 2166136261; for (const c of t) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } h ^= h >>> 15; h = Math.imul(h, 2246822507); return (h ^ (h >>> 13)) >>> 0; };
+const obyvatelia = new Map<string, number>();
+const ludi = (kod: string) => { if (!obyvatelia.size) for (const z of zoznam()) obyvatelia.set(z.kod, z.obyvatelia ?? 0); return obyvatelia.get(kod) ?? 0; };
+type Miesto = { kod: string; nazov: string };
+/** hodnota na porovnanie obcí: pri počtoch na 1 000 obyvateľov */
+const naPorovnanie = (u: Ukazovatel, kod: string) => { const v = u.hodnota(kod); if (v == null || !isFinite(v)) return null; return u.naObyv ? (ludi(kod) ? (1000 * v) / ludi(kod) : null) : v; };
+/** Otázka „Ktorá z týchto obcí …?“ z prvej štvorice, v ktorej prvá obec jasne vedie; inak nič. */
+export function porovnanie(u: Ukazovatel, id: string, uvod: string, stvorice: Miesto[][]): Otazka | null {
+  if (!u.naj) return null;
+  const f = (v: number) => (u.naObyv ? (v ? des(v, v < 10 ? 1 : 0) : '0') : (u.presne ?? u.f)(v));
+  for (const st of stvorice) {
+    const r = st.map((m) => ({ m, v: naPorovnanie(u, m.kod) })).filter((x): x is { m: Miesto; v: number } => x.v != null).sort((a, b) => b.v - a.v);
+    if (r.length < 4 || r[0].v <= 0 || r[0].v < r[1].v * 1.08 || (u.id !== 'rast' && (u.hodnota(r[0].m.kod) ?? 0) < Math.min(u.min, 3)) || f(r[0].v) === f(r[1].v)) continue;
+    return { id, tema: u.tema, q: `${uvod} ${u.naj}?`, moznosti: r.map((x) => x.m.nazov), spravna: 0, zdroj: u.zdroj,
+      vysvetlenie: `${u.popis}${u.naObyv ? ' (na 1 000 obyvateľov)' : ''}: ${r.map((x) => `${x.m.nazov} ${f(x.v)}`).join('; ')}.`,
+      body: r.map((x): Bod => ({ n: x.m.nazov, i: indexObce(x.m.kod), v: Math.max(0, x.v) / r[0].v, t: u.naObyv ? `${f(x.v)} na 1 000` : f(x.v) })) };
+  }
+  return null;
+}
+/** rôzne štvorice z ponuky; `vzdy` je v každej z nich */
+export function stvorice(ponuka: Miesto[], vzdy: Miesto | null, kluc: string, kolko = 12): Miesto[][] {
+  return Array.from({ length: kolko }, (_, i) => { const z = ponuka.slice().sort((a, b) => hash(`${kluc}|${i}|${a.kod}`) - hash(`${kluc}|${i}|${b.kod}`)); return vzdy ? [vzdy, ...z.slice(0, 3)] : z.slice(0, 4); });
+}
+/** ukazovatele, na ktoré sa kvízy krajských miest pýtajú už v src/lib/kviz.ts */
+const V_KRAJSKOM = new Set(['v-1993', 'bez-vyznania', 'katolici', 'ziaci', 'naklady', 'dane', 'ucast-nrsr2023', 'odpad', 'vs', 'rast', 'nezamestnanost', 'cyklotrasy', 'm2']);
+const KRAJSKE = ['Bratislava', 'Trnava', 'Trenčín', 'Nitra', 'Žilina', 'Banská Bystrica', 'Prešov', 'Košice'];
+/** peniaze miest sa medzi krajskými neporovnávajú: Bratislava a Košice majú časť rozpočtu v mestských častiach */
+const PENIAZE = new Set(['dane', 'naklady', 'majetok', 'investicie', 'eurofondy']);
+/** Otázky o obci zo spoločných ukazovateľov a porovnania s najväčšími obcami okresu (krajské mesto s ostatnými krajskými). */
+export function otazkyViac(o: Obec, krajske = false): Otazka[] {
+  const ot: Otazka[] = [], sady = [[0.4, 0.65, 1.5], [0.6, 1.45, 1.95], [1.45, 2, 2.7], [0.35, 0.68, 1.5]];
+  const susedia: Miesto[] = krajske ? zoznam().filter((x) => jeMesto(x.kod) && KRAJSKE.includes(x.nazov) && x.kod !== o.kod)
+    : obceKraja(o.kraj_slug).filter((x) => x.okres_slug === o.okres_slug && x.kod !== o.kod).sort((a, b) => ludi(b.kod) - ludi(a.kod)).slice(0, 8);
+  for (const u of ukazovateleObci()) {
+    if (krajske && V_KRAJSKOM.has(u.id)) continue;
+    const v = u.hodnota(o.kod), mc = PENIAZE.has(u.id) && ['Bratislava', 'Košice'].includes(o.nazov);
+    if (u.q && !mc && v != null && isFinite(v) && v >= u.min) {
+      const k = hash(`${o.kod}|${u.id}`), max = u.max ?? Infinity, m: string[] = [u.f(v)];
+      for (const n of [...sady[k % 4], 0.5, 1.7, 0.25, 2.3, 0.8]) { const x = v * n, t = u.f(x); if (m.length < 4 && x <= max && !/^(asi )?0(\D|$)/.test(t) && !m.includes(t)) m.push(t); }
+      if (m.length === 4) ot.push({ id: `v-${u.id}`, tema: u.tema, q: u.q, moznosti: m, spravna: 0, vysvetlenie: `${u.popis}: ${(u.presne ?? u.f)(v)}.`, zdroj: u.zdroj });
+    }
+    const p = krajske && PENIAZE.has(u.id) ? null : porovnanie(u, `p-${u.id}`, krajske ? 'Ktoré z týchto miest' : 'Ktorá z týchto obcí', stvorice(susedia, { kod: o.kod, nazov: o.nazov }, `${o.kod}|${u.id}`));
+    if (p) ot.push(p);
+  }
+  return ot;
+}
+
 /** Celý zásobník kvízu obce: pôvodné otázky (kvizObce) a otázky z ďalších dát. */
 export function kvizObceVsetko(o: Obec): Otazka[] {
   const okres = obceKraja(o.kraj_slug).filter((x) => x.okres_slug === o.okres_slug);
-  const zakl = kvizObce(o).map((x, i): Otazka => {
+  const zakl = kvizObce(o).map((x): Otazka => {
     const okolie = /v okrese|leží najbližšie/.test(x.q), b = okolie ? x.moznosti.map((n) => okres.find((y) => y.nazov === n)).filter(Boolean) as Obec[] : [];
-    return { id: `o-${i}-${x.q.slice(0, 12)}`, tema: okolie ? 'Okolie' : /voľb|zastupiteľ/.test(x.q) ? 'Samospráva' : 'Obyvatelia', q: x.q, moznosti: x.moznosti, spravna: x.spravna, vysvetlenie: x.vysv, zdroj: okolie && /najbližšie/.test(x.q) ? `poloha obcí ${OSM}` : SU,
+    return { id: `o-${hash(x.q).toString(36)}`, tema: okolie ? 'Okolie' : /voľb|zastupiteľ/.test(x.q) ? 'Samospráva' : 'Obyvatelia', q: x.q, moznosti: x.moznosti, spravna: x.spravna, vysvetlenie: x.vysv, zdroj: okolie && /najbližšie/.test(x.q) ? `poloha obcí ${OSM}` : SU,
       ...(b.length === x.moznosti.length ? { body: b.map((y) => ({ n: y.nazov, i: indexObce(y.kod) })) } : {}) };
   });
-  return [...zakl, ...otazkyZDat(o)];
+  return [...zakl, ...otazkyZDat(o), ...otazkyViac(o)];
 }
 /** Doplnkové otázky pre krajské mesto podľa názvu (bez tých, ktoré už má src/lib/kviz.ts). */
 export function kvizMestaNavyse(nazov: string): { otazky: Otazka[]; stred: number } {
   const z = zoznam().find((x) => x.nazov === nazov && jeMesto(x.kod));
   const o = z && obceKraja(z.url.split('/')[1]).find((x) => x.kod === z.kod);
-  return { stred: z ? indexObce(z.kod) : -1, otazky: o ? otazkyZDat(o).filter((x) => !['d-praca', 'd-nr2023', 'd-cyklo', 'd-skolky', 'd-zmes'].includes(x.id)) : [] };
+  return { stred: z ? indexObce(z.kod) : -1, otazky: o ? [...otazkyZDat(o).filter((x) => !['d-praca', 'd-nr2023', 'd-cyklo', 'd-skolky', 'd-zmes'].includes(x.id)), ...otazkyViac(o, true)] : [] };
 }
 export { urlObce };
