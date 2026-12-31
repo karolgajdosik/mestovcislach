@@ -9,5 +9,13 @@
   "tema": "Školy",
   "titulka": true,
   "fb": null,
-  "ig": null
+  "ig": null,
+  "anketa": {
+    "otazka": "Je škôlka aj u vás?",
+    "moznosti": [
+      "Áno",
+      "Nie, dochádzame",
+      "Neviem"
+    ]
+  }
 }

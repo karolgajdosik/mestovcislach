@@ -47,15 +47,15 @@ if W=='pam1': # Osturňa: drevenice pod Tatrami, viac pamiatok než ľudí
     for x,y,c_,r in((-.35,-3.6,'#c8102e',.2),(.35,-3.4,'#1f7ae0',-.3),(.1,-.2,'#ffb52e',2.8)):osoba(s,(x,y,f(x,y)+.12),c_,1.05,r,False)
     les(s,f,lambda x,y:abs(x)>6 and y>-3 or 11.5<y<14 and abs(x)>2,330,-15,15,-3,14,(1,1.9),0,ZELE);hviezdy(s,120,18,20,9,17);s.cam((0,-14.2,6.4),(0,.6,1.9),44,shift=(0,.0));s.render('j4-pam-1',.45)
 if W=='pam2': # jeden domček = dvadsať pamiatkových objektov
-    s=S('mesto',**NOC);D=DM()['pamiatky']['top'][:5];vecer(s,10,.75);s.area((0,-10,10),(0,0,0),5,860,(1,.92,.8),True);s.floor(-.06,(.006,.011,.026),.45)
+    s=S('mesto',**NOC);D=DM()['pamiatky']['top'][:6];vecer(s,10,.75);s.area((0,-10,10),(0,0,0),5,860,(1,.92,.8),True);s.floor(-.06,(.006,.011,.026),.45)
     C=(('#f4e6cb','#a8432f'),('#e8b27a','#7a3327'),('#cfe0c2','#8e3b2a'),('#f0c9c0','#7a3327'),('#c9d8ea','#8e3b2a'),('#ffe08a','#a8432f'));P=[dom(s,a,b,False,3.2,.72,.8,.95) for a,b in C];Q=[chalupa(s),chalupa(s,'#3b2a20')];schovaj(*P,*Q)
-    B=[(0,1.55,8.6,3.3,13),(-3.3,-2.0,2.0,2.6,4),(-1.1,-2.0,2.0,2.6,4),(1.1,-2.0,2.0,2.6,4),(3.3,-2.0,2.0,2.6,4)]
+    B=[(-1.75,1.75,5.3,4.1,10),(2.75,1.75,3.3,4.1,6),(-3.3,-2.0,2.0,2.6,4),(-1.1,-2.0,2.0,2.6,4),(1.1,-2.0,2.0,2.6,4),(3.3,-2.0,2.0,2.6,4)]
     for i,(o,(X,Y,a,b,q)) in enumerate(zip(D,B)):
-        n=round(o['v']/20);print(o['n'],o['v'],n);zem(s,X,Y,a,b,'#7a7f8c' if i<4 else '#2f6b45');dx=(a-.5)/q
+        n=round(o['v']/20);print(o['n'],o['v'],n);zem(s,X,Y,a,b,'#7a7f8c' if i<5 else '#2f6b45');dx=(a-.5)/q
         for j in range(n):
-            c,r=j%q,j//q;s.copy((Q if i==4 else P)[(j*5+r)%(2 if i==4 else 6)],(X+(c-(q-1)/2)*dx,Y+b/2-.42-r*(.46 if i else .52),.2),None,((.46 if i else .62),)*3)
-        s.an(f'd{i}',(X,Y-b/2,.1))
-    z=s.mat('#d9d2c2',rough=.8);kr=s.mat('#8e3b2a',rough=.7);X,Y=0,3.55;s.cyl((X,Y+.1,.55),1.9,1.1,s.mat('#3a7d44',rough=.9),0,n=40,r2=1.0);s.box((X,Y,1.55),(1.35,.8,.95),z,.01);[(s.box((X+a_,Y+c_,1.7),(.28,.28,1.3),z),s.cyl((X+a_,Y+c_,2.55),.24,.42,kr,n=4,r2=.01)) for a_ in(-.68,.68) for c_ in(-.35,.35)];[s.box((X+a_,Y-.41,1.65),(.1,.02,.24),s.mat('#ffca70',e=2.4)) for a_ in(-.3,0,.3)]
+            c,r=j%q,j//q;s.copy((Q if i==5 else P)[(j*5+r)%(2 if i==5 else 6)],(X+(c-(q-1)/2)*dx,Y+b/2-.42-r*.46,.2),None,(.46,)*3)
+        s.an(f'd{i}',(X,Y-b/2,.1));s.an(f'h{i}',(X,Y+b/2,.5))
+    z=s.mat('#d9d2c2',rough=.8);kr=s.mat('#8e3b2a',rough=.7);X,Y=-1.75,4.35;s.cyl((X,Y+.1,.55),1.9,1.1,s.mat('#3a7d44',rough=.9),0,n=40,r2=1.0);s.box((X,Y,1.55),(1.35,.8,.95),z,.01);[(s.box((X+a_,Y+c_,1.7),(.28,.28,1.3),z),s.cyl((X+a_,Y+c_,2.55),.24,.42,kr,n=4,r2=.01)) for a_ in(-.68,.68) for c_ in(-.35,.35)];[s.box((X+a_,Y-.41,1.65),(.1,.02,.24),s.mat('#ffca70',e=2.4)) for a_ in(-.3,0,.3)]
     s.point((0,2.0,2.0),26,(1,.7,.35),.3);hviezdy(s,110,14,16,6,14);s.cam((0,-14.2,11.6),(0,-.05,.35),49,shift=(0,.0));s.render('j4-pam-2',.45)
 if W=='nov1': # zasnežená dedina, na stĺpe prázdne bocianie hniezdo
     s=S('mesto',**NOC);f=lambda x,y:max(0,y-5)**1.3*.22+.05*math.sin(x)*math.cos(y);krajina(s,f,-16,16,-10,20,'#b5cbe8');vecer(s,10,.55);s.area((-5,-10,8),(0,0,2),4,520,(1,.86,.66),True)

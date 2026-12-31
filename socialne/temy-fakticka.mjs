@@ -166,7 +166,7 @@ export const TEMY = {
         { typ: 'g', obr: obr('j-skr-1'), nadpis: 'Čo je skrátené<br>legislatívne konanie?', html: veta('Zákon prejde parlamentom rýchlejšie, bez bežných lehôt. Navrhuje ho vláda a hlasuje o ňom Národná rada.', 1060), p: [['Bežná cesta', ...POSUN.bezna, 38, '#7ba4ff', 1], ['Skrátená cesta', ...POSUN.skratena, 38, '#ffc04d', 1]], zdroj: 'Zdroj: zákon č. 350/1996, § 89' },
         { typ: 'g', obr: obr('j-skr-2'), hore: H, nadpis: `Parlament ho schválil<br>${n}-krát ${OBD}`, velkost: 68, p: S.flatMap(([r, p], i) => [[`<b>${p}</b>`, b[`h${i}`][0], b[`h${i}`][1] - H - 38, 50, ['#7fe0ff', '#ffc04d', '#b9a2ff', '#ff9fca'][i]], [r, b[`d${i}`][0], b[`d${i}`][1] - H + 62, 38]]), html: veta('Zákon ho dovoľuje pri mimoriadnych okolnostiach, napríklad keď štátu hrozia značné hospodárske škody.', 1085), zdroj: z },
       ],
-      kontrola: S.length === 4 && n === 69, // toľko spisov je v scéne
+      kontrola: S.length === 4 && n === 70, // toľko spisov je v scéne
       text: `Čo je skrátené legislatívne konanie?\n\nJe to rýchlejšia cesta, pri ktorej pre návrh zákona neplatia bežné lehoty. Navrhuje ho vláda a rozhoduje o ňom hlasovaním Národná rada.\n\nZákon ho pripúšťa pri mimoriadnych okolnostiach: keď môžu byť ohrozené základné ľudské práva a slobody alebo bezpečnosť, alebo keď štátu hrozia značné hospodárske škody.\n\n${OBD[0].toUpperCase() + OBD.slice(1)} ho Národná rada schválila ${n}-krát: ${S.map(([r, p]) => `${r}: ${p}`).join(', ')}.\n\nZdroj: zákon č. 350/1996 Z. z., § 89, nrsr.sk k ${D.stav}`,
       tagy: `${TAGY} #zakony #vzdelavanie`,
       popisy: ['Dve dráhy: na bežnej čakajú návrhy na lehoty, skrátená je rýchlejšia.', `Skrátené konanie schválené po rokoch: ${S.map(([r, p]) => `${r}: ${p}`).join(', ')}.`],
@@ -296,10 +296,10 @@ export const TEMY = {
         { typ: 'g', obr: obr('j3-vra-1'), hore: h, nadpis: 'Čo sa stane, keď<br>prezident zákon vráti?', velkost: 72, html: `<div class="tmd" style="height:430px"></div>${veta('Poslanci hlasujú znova. Na schválenie potrebujú aspoň 76 hlasov.', 1090)}`, zdroj: 'Zdroj: Ústava SR, čl. 84, 87 a 102' },
         { typ: 'g', obr: obr('j3-vra-2'), nadpis: `${z1} z ${n} zákonov<br>poslanci schválili znova`, velkost: 72, ...popisy([['neprešiel <b>1</b>', b.zly, -40, 95, 36, '#ffa99c']]), zdroj: z },
       ],
-      kontrola: n === 13 && z1 === 12,
+      kontrola: n === 14 && z1 === 13,
       text: `Čo sa stane, keď prezident zákon nepodpíše a vráti ho parlamentu?\n\nMá na to 15 dní. Poslanci potom o zákone hlasujú znova a na schválenie potrebujú aspoň 76 hlasov, nestačí väčšina prítomných. Ak prejde, musí sa vyhlásiť aj bez podpisu prezidenta.\n\n${OBD[0].toUpperCase() + OBD.slice(1)} poslanci opätovne hlasovali o ${n} vrátených zákonoch. Schválili ich ${z1}, jeden neprešiel.\n\nČakali ste taký pomer?\n\nZdroj: Ústava SR, čl. 84, 87 a 102, nrsr.sk k ${D.stav}, vlastný výpočet`,
       tagy: `${TAGY} #prezident #zakony`,
-      popisy: ['Zákon letí z prezidentského paláca späť do parlamentu.', `Trinásť zákonov na policiach, ${z1} schválených znova a jeden neschválený.`],
+      popisy: ['Zákon letí z prezidentského paláca späť do parlamentu.', `Štrnásť zákonov na policiach, ${z1} schválených znova a jeden neschválený.`],
     };
   },
   // Ústava SR čl. 89, 90 a 92, zákon č. 350/1996 Z. z., § 39 ods. 8
@@ -317,7 +317,7 @@ export const TEMY = {
     };
   },
   'najrusnejsi-den': (D) => {
-    const R = D.rekord, n = R.dni[0][1], a = body('j3-rus-1'), b = body('j3-rus-2'), h = 420, z = `Zdroj: nrsr.sk k ${D.stav}`, M = { '01': 'január', '02': 'február', '04': 'apríl', '06': 'jún', '09': 'september', 10: 'október' }, m = ([d]) => `${M[d.slice(5)]} ${d.slice(0, 4)}`;
+    const R = D.rekord, n = R.dni[0][1], a = body('j3-rus-1'), b = body('j3-rus-2'), h = 420, z = `Zdroj: nrsr.sk k ${D.stav}`, M = { '01': 'január', '02': 'február', '04': 'apríl', '06': 'jún', '09': 'september', 10: 'október', 12: 'december' }, m = ([d]) => `${M[d.slice(5)]} ${d.slice(0, 4)}`;
     return {
       snimky: [
         { typ: 'g', obr: obr('j3-rus-1'), hore: h, nadpis: 'Deň, keď poslanci<br>hlasovali 409-krát', velkost: 80, p: [['8. 2. 2024', a.rekord_d, n, '#ffc04d'], ['bežný deň', a.bezny_d, R.median, '#8fb4ff']].map(([t, q, v, f]) => [STRED(`${t}<br><b style="font-size:64px">${v}</b>`), q[0], q[1] - h + 62, 40, f]), html: veta('Jeden list je jedno hlasovanie.', 1150), zdroj: z },
@@ -406,7 +406,7 @@ export const TEMY = {
         { typ: 'g', obr: obr('j4-fpo-1'), hore: 205, nadpis: 'Čo je faktická<br>poznámka?', velkost: 92, html: `<div class="tmd" style="height:430px"></div>${veta('Krátka reakcia poslanca na to, čo práve povedal predošlý rečník.', 1090)}`, zdroj: z },
         { typ: 'g', obr: obr('j4-fpo-2'), nadpis: 'Podobajú sa,<br>no nie sú to isté', velkost: 84, p: [['faktická<br>poznámka', 'd2', '#8fb4ff'], ['procedurálny<br>návrh', 'd1', '#ffc04d']].map(([t, k, f]) => [STRED(`<b>${t}</b>`), b[k][0], b[k][1] + 48, 44, f]), html: veta('Prvá reaguje na rečníka, druhý sa týka len postupu schôdze.', 1130), zdroj: z },
       ],
-      kontrola: Math.round(F.priemer) === 69 && F.spolu === 19283,
+      kontrola: Math.round(F.priemer) === 69 && F.spolu === 19562,
       text: `Náš web má meno podľa nej. Čo je to vlastne faktická poznámka?\n\nFaktická poznámka:\n• poslanec ňou reaguje na posledného rečníka,\n• trvá najviac dve minúty,\n• nedá sa ňou reagovať na inú faktickú poznámku,\n• nemôže obsahovať návrh na zmenu zákona.\n\nProcedurálny návrh:\n• týka sa len postupu schôdze, nie obsahu zákona,\n• trvá najviac jednu minútu.\n\nOd októbra 2023 zaznelo v sále ${cis(F.spolu)} faktických poznámok, v priemere ${cis(Math.round(F.priemer))} za deň, keď sa vôbec použili.\n\nPočuli ste už niektorú naživo?\n\nZdroj: zákon č. 350/1996 Z. z., § 33 a 34, nrsr.sk k ${D.stav}, vlastný výpočet`,
       tagy: `${TAGY} #faktickapoznamka #vzdelavanie`,
       popisy: ['Rečník za pultom a nad ním množstvo bublín s poznámkami.', 'Dva rečnícke pulty s hodinami: faktická poznámka dve minúty, procedurálny návrh jedna minúta.'],
@@ -416,13 +416,13 @@ export const TEMY = {
     const S = D.najdlhsie.slice(0, 4), b = body('j4-sch-2'), z = `Zdroj: nrsr.sk k ${D.stav}`, d = (x) => x.split('-').reverse().map(Number).join('. '), r = (o) => o.od.slice(0, 4) === o.do.slice(0, 4) ? o.od.slice(0, 4) : `${o.od.slice(0, 4)}/${o.do.slice(2, 4)}`;
     return {
       snimky: [
-        { typ: 'g', obr: obr('j4-sch-1'), nadpis: 'Najdlhšia schôdza<br>mala 32 dní', velkost: 88, html: `<div class="tmd" style="height:400px"></div>${veta('Rokovalo sa od 15. septembra do 24.\u00a0novembra 2026, s prestávkami.', 1100)}`, zdroj: z },
+        { typ: 'g', obr: obr('j4-sch-1'), nadpis: 'Najdlhšia schôdza<br>mala 37 dní', velkost: 88, html: `<div class="tmd" style="height:400px"></div>${veta('Rokovalo sa od 15. septembra do 15.\u00a0decembra 2026, s prestávkami.', 1100)}`, zdroj: z },
         { typ: 'g', obr: obr('j4-sch-2'), nadpis: 'Štyri najdlhšie', velkost: 92, p: S.map((o, i) => [STRED(`<b style="font-size:64px">${o.dni}</b><br>${o.c}. schôdza<br>${r(o)}`), b[`d${i}`][0], b[`d${i}`][1] + 92, 32, ['#ffc04d', '#8fb4ff', '#7dffc0', '#c3b0ff'][i]]), html: veta('Jedna kocka je jeden rokovací deň.', 1150), zdroj: z },
       ],
-      kontrola: S[0].dni === 32 && S[0].od === '2026-09-15' && S[0].do === '2026-11-24' && S[3].dni > D.najdlhsie[4].dni,
-      text: `Ako dlho môže trvať jedna schôdza parlamentu?\n\nAj dva mesiace. Najdlhšia od októbra 2023 bola ${S[0].c}. schôdza. Rokovalo sa na nej ${S[0].dni} dní, prvý raz ${d(S[0].od)} a naposledy ${d(S[0].do)}\n\nDni, keď sa rokovalo:\n${S.map((o) => `• ${o.c}. schôdza (${d(o.od)} až ${d(o.do)}): ${o.dni}`).join('\n')}\n\nRátame dni, v ktorých v sále na danej schôdzi niekto vystúpil.\n\nTipovali by ste toľko?\n\nZdroj: nrsr.sk, október 2023 až ${D.stav}, vlastný výpočet`,
+      kontrola: S[0].dni === 37 && S[0].od === '2026-09-15' && S[0].do === '2026-12-15' && S[3].dni > D.najdlhsie[4].dni,
+      text: `Ako dlho môže trvať jedna schôdza parlamentu?\n\nAj tri mesiace. Najdlhšia od októbra 2023 bola ${S[0].c}. schôdza. Rokovalo sa na nej ${S[0].dni} dní, prvý raz ${d(S[0].od)} a naposledy ${d(S[0].do)}\n\nDni, keď sa rokovalo:\n${S.map((o) => `• ${o.c}. schôdza (${d(o.od)} až ${d(o.do)}): ${o.dni}`).join('\n')}\n\nRátame dni, v ktorých v sále na danej schôdzi niekto vystúpil.\n\nTipovali by ste toľko?\n\nZdroj: nrsr.sk, október 2023 až ${D.stav}, vlastný výpočet`,
       tagy: `${TAGY} #schodza`,
-      popisy: ['Kľukatá cesta z 32 kalendárnych listov vedie k budove parlamentu.', `Najdlhšie schôdze podľa počtu rokovacích dní: ${S.map((o) => `${o.c}. schôdza ${o.dni}`).join(', ')}.`],
+      popisy: ['Kľukatá cesta z 37 kalendárnych listov vedie k budove parlamentu.', `Najdlhšie schôdze podľa počtu rokovacích dní: ${S.map((o) => `${o.c}. schôdza ${o.dni}`).join(', ')}.`],
     };
   },
   // Ústava SR čl. 84 ods. 4
@@ -483,14 +483,14 @@ export const TEMY = {
     };
   },
   'oblasti-hlasovani': (D) => {
-    const T = D.oblasti.temy, h = 340, b = body('j5-tem-1'), c = body('j5-tem-2'), z = `Zdroj: nrsr.sk k ${D.stav}`, k = ['spravodlivosť', 'dane<br>a rozpočet', 'ekonomika', 'rodina a<br>soc. veci', 'doprava<br>a bývanie'], l = ['štát<br>a ústava', 'zdravot-<br>níctvo', 'životné<br>prostredie', 'školstvo<br>a veda', 'zahraničie<br>a EÚ'];
+    const T = D.oblasti.temy, h = 340, b = body('j5-tem-1'), c = body('j5-tem-2'), z = `Zdroj: nrsr.sk k ${D.stav}`, k = ['spravodlivosť', 'dane<br>a rozpočet', 'ekonomika', 'rodina a<br>soc. veci', 'doprava<br>a bývanie'], l = ['štát<br>a ústava', 'životné<br>prostredie', 'zdravot-<br>níctvo', 'školstvo<br>a veda', 'bezpečnosť<br>a obrana'];
     const p = (t, m, o, dy) => t.map(([, v], i) => [STRED(`<b style="font-size:42px">${v}</b><br>${m[i]}`), o[`d${i}`][0], o[`d${i}`][1] - dy + 70, 27, '#fff']);
     return {
       snimky: [
         { typ: 'g', obr: obr('j5-tem-1'), hore: h, nadpis: 'O čom poslanci hlasujú<br>najčastejšie?', velkost: 76, p: p(T.slice(0, 5), k, b, h), html: veta('Jedna zložka je desať hlasovaní.', 1175), zdroj: z },
         { typ: 'g', obr: obr('j5-tem-2'), nadpis: 'Ďalších päť oblastí', velkost: 84, p: p(T.slice(5, 10), l, c, 0), html: veta('Jedno hlasovanie môže patriť do viacerých oblastí.', 1120), zdroj: z },
       ],
-      kontrola: T.slice(0, 10).map((x) => x[0].slice(0, 5)).join() === 'Justí,Dane ,Ekono,Sociá,Dopra,Štát ,Zdrav,Život,Škols,Zahra',
+      kontrola: T.slice(0, 10).map((x) => x[0].slice(0, 5)).join() === 'Justí,Dane ,Ekono,Sociá,Dopra,Štát ,Život,Zdrav,Škols,Bezpe',
       text: `O akých oblastiach sa v parlamente hlasuje najčastejšie? Počet hlasovaní ${OBD}:\n\n${T.slice(0, 10).map(([n, v], i) => `${i + 1}. ${n}: ${v}`).join('\n')}\n\nSpolu poslanci hlasovali ${cis(D.hlasovani)}-krát. Oblasti určujeme podľa názvu zákona, jedno hlasovanie môže patriť do viacerých a asi tretina, napríklad hlasovania o programe, do žiadnej.\n\nNa webe si pri každej oblasti pozriete všetky hlasovania.\n\nKtorá oblasť zaujíma vás?\n\nZdroj: nrsr.sk, 25. 10. 2023 – ${D.stav}, vlastné triedenie podľa názvov`,
       tagy: `${TAGY} #zakony #hlasovanie`,
       popisy: [`Päť stĺpcov zložiek: ${T.slice(0, 5).map((x) => x.join(' ')).join(', ')}.`, `Ďalšie oblasti: ${T.slice(5, 10).map((x) => x.join(' ')).join(', ')}.`],
@@ -592,11 +592,11 @@ export const TEMY = {
     const z = 'Zdroj: prepisy nrsr.sk k 15. 12. 2026';
     return {
       snimky: [
-        { typ: 'g', obr: obr('f3-dak1'), nadpis: 'Ktorým slovom rečníci<br>začínajú najčastejšie?', velkost: 72, html: veta('Prešli sme takmer 34-tisíc vystúpení od októbra 2023.', 1090), zdroj: z },
+        { typ: 'g', obr: obr('f3-dak1'), nadpis: 'Ktorým slovom rečníci<br>začínajú najčastejšie?', velkost: 72, html: veta('Prešli sme vyše 34-tisíc vystúpení od októbra 2023.', 1090), zdroj: z },
         { typ: 'g', obr: obr('f3-dak2'), nadpis: 'Slovom<br>ďakujem', velkost: 100, html: velke('6 z 10', 'vystúpení sa začína poďakovaním za slovo.', { v: 130, y: 1050, f: '#ffd27a' }), zdroj: z },
       ],
-      kontrola: Math.round(203130 / 33877) === 6,
-      text: `Ako sa začína vystúpenie v parlamente? Najčastejšie slovom ďakujem.\n\nOd októbra 2023 do 15. decembra 2026 ním rečníci začali 20 313 z 33 877 vystúpení. To je 60 %, teda šesť z desiatich.\n\nVedenie schôdze sme nerátali, len vystúpenia poslancov, ministrov a ďalších rečníkov.\n\nAký začiatok by ste čakali vy?\n\nZdroj: prepisy rozpravy na nrsr.sk, vlastný výpočet`,
+      kontrola: Math.round(205200 / 34325) === 6,
+      text: `Ako sa začína vystúpenie v parlamente? Najčastejšie slovom ďakujem.\n\nOd októbra 2023 do 15. decembra 2026 ním rečníci začali 20 520 z 34 325 vystúpení. To je 60 %, teda šesť z desiatich.\n\nVedenie schôdze sme nerátali, len vystúpenia poslancov, ministrov a ďalších rečníkov.\n\nAký začiatok by ste čakali vy?\n\nZdroj: prepisy rozpravy na nrsr.sk, vlastný výpočet`,
       tagy: `${TAGY} #rozprava #slova`,
       popisy: ['Rečník za pultom a nad ním bublina s otáznikom.', 'Desať rečníkov, šesť z nich má rozsvietenú bublinu.'],
     };
@@ -736,12 +736,12 @@ export const TEMY = {
     return {
       snimky: [
         { typ: 'g', obr: obr('f3-las1'), nadpis: 'Koľkokrát v parlamente<br>zaznela láska?', velkost: 72, html: veta('Spočítali sme všetky vystúpenia od októbra 2023.', 1090), zdroj: z },
-        { typ: 'g', obr: obr('f3-las2'), nadpis: '214-krát láska,<br>746-krát nenávisť', velkost: 76, p: [['láska', 214, b.ld, '#ff8fa0'], ['nenávisť', 746, b.nd, '#aab6cc']].map(([n, v, [x], f]) => [STRED(`<b style="font-size:58px;color:${f}">${v}</b><br>${n}`), x, 985, 38, '#fff']), html: veta('Jedno srdce aj jedna kocka je desať vyslovení.', 1110), zdroj: z },
+        { typ: 'g', obr: obr('f3-las2'), nadpis: '227-krát láska,<br>766-krát nenávisť', velkost: 76, p: [['láska', 227, b.ld, '#ff8fa0'], ['nenávisť', 766, b.nd, '#aab6cc']].map(([n, v, [x], f]) => [STRED(`<b style="font-size:58px;color:${f}">${v}</b><br>${n}`), x, 985, 38, '#fff']), html: veta('Jedno srdce aj jedna kocka je desať vyslovení.', 1110), zdroj: z },
       ],
-      kontrola: Math.round(214 / 10) === 21 && Math.round(746 / 10) === 75,
-      text: `Na Valentína jedno číslo z parlamentu: slovo láska zaznelo od októbra 2023 presne 214-krát.\n\nSlovo nenávisť 746-krát, teda viac ako trikrát častejšie.\n\nSlová rátame vo všetkých tvaroch. Nehovorí to nič o tom, čo rečník myslel, len ako často ich vyslovil.\n\nKtoré slovo by ste v parlamente chceli počuť častejšie?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet`,
+      kontrola: Math.round(227 / 10) === 23 && Math.round(766 / 10) === 77,
+      text: `Na Valentína jedno číslo z parlamentu: slovo láska zaznelo od októbra 2023 presne 227-krát.\n\nSlovo nenávisť 766-krát, teda viac ako trikrát častejšie.\n\nSlová rátame vo všetkých tvaroch. Nehovorí to nič o tom, čo rečník myslel, len ako často ich vyslovil.\n\nKtoré slovo by ste v parlamente chceli počuť častejšie?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet`,
       tagy: `${TAGY} #valentin #slova`,
-      popisy: ['Rečník, nad ktorým sa vznáša veľké srdce.', 'Dvadsaťjeden sŕdc a sedemdesiatpäť kociek, jedna značka je desať vyslovení.'],
+      popisy: ['Rečník, nad ktorým sa vznáša veľké srdce.', 'Dvadsaťtri sŕdc a sedemdesiatsedem kociek, jedna značka je desať vyslovení.'],
     };
   },
 };

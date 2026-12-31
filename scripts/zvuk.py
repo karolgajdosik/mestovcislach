@@ -36,15 +36,15 @@ def chyba(video: Path) -> str:
 
 
 def subory(priecinok: Path) -> list[Path]:
-    """Video pre Instagram a prípadné osobitné pre Facebook."""
-    return [f for f in (priecinok / "video.mp4", priecinok / "video-fb.mp4") if f.exists()]
+    """Video pre Instagram a prípadné osobitné pre Facebook, pri príbehu všetky jeho časti."""
+    return [f for f in (priecinok / "video.mp4", priecinok / "video-fb.mp4") if f.exists()] + sorted(priecinok.glob("[0-9].mp4"))
 
 
 def main() -> int:
     import sys
 
     import socialne as s
-    videa = [Path(a) for a in sys.argv[1:]] or [f for w in s.REELS for p in s.nacitaj(w) if p["schvalene"] is True and not (p["fb"] and p["ig"]) for f in subory(w.priecinok / p["id"])]
+    videa = [Path(a) for a in sys.argv[1:]] or [f for w in s.REELS + s.PRIBEHY for p in s.nacitaj(w) if p["schvalene"] is True and not s.hotove(p) for f in subory(w.priecinok / p["id"])]
     zle = 0
     for v in videa:
         c = chyba(v)

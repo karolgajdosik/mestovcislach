@@ -1,0 +1,42 @@
+name: Nočný test webu
+
+# Každú noc preklikne hlavné funkcie živého webu v mobilnom prehliadači (tests/e2e.mjs). Verejný repozitár, minúty sú zadarmo.
+# Pri chybe beh zlyhá: GitHub pošle e-mail a workflow „Oprava chýb“ spustí opravu.
+on:
+  schedule:
+    - cron: "47 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testy
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: tests
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Inštalácia
+        working-directory: tests
+        run: npm install --no-audit --no-fund --silent && npx playwright install --with-deps chromium
+      - name: Preklikanie webu
+        working-directory: tests
+        run: node e2e.mjs
+      - name: Snímky chýb
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: snimky-chyb
+          path: tests/test-chyba-*.png
+          if-no-files-found: ignore
+          retention-days: 14

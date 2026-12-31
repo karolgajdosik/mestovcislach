@@ -9,5 +9,14 @@
   "titulka": true,
   "fb": null,
   "ig": null,
-  "tema": "Zaujímavosti"
+  "tema": "Zaujímavosti",
+  "anketa": {
+    "otazka": "Akú farbu by mala v názve vaša obec?",
+    "moznosti": [
+      "Zelenú",
+      "Modrú",
+      "Zlatú",
+      "Inú"
+    ]
+  }
 }

@@ -4,6 +4,7 @@ python scripts/socialne.py kontrola   – overí kľúč, stránku a účet na I
 python scripts/socialne.py zverejni   – zverejní na web najviac jeden schválený príspevok, príbeh a video, ktorým už nastal dátum
 python scripts/socialne.py prispevky  – to isté, len príspevky a príbehy (doobeda); reels – len videá (poobede)
 python scripts/socialne.py vecer      – druhé video dňa: videá s poľom `cas`, len vo svoj deň (workflow socialne-vecer.yml)
+python scripts/socialne.py doplnit-odkaz – úspešnému videu na Facebooku doplní do popisu klikateľný odkaz na web (workflow socialne-statistiky.yml)
 python scripts/socialne.py mesto-dna  – séria Mesto dňa na Instagrame, najviac jeden kus za deň (workflow mesto-dna.yml)
 Prostredie: META_TOKEN, FB_STRANKA_ID (nepovinné, len Mesto v číslach; inak sa stránka nájde podľa názvu), GITHUB_REPOSITORY
 """
@@ -23,13 +24,16 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+import cisla
 import dohody
+import kvalita
 import socialne_cas
 import zvuk
 
 API = "https://graph.facebook.com/v27.0"
 KOREN = Path(__file__).resolve().parent.parent
 PREBIEHA = "prebieha"
+SIET = {"fb": "Facebooku", "ig": "Instagrame"}
 POKUSY_VIDEA = 3
 # Meta hlási vyčerpaný limit alebo dočasný blok (posledné tri sú podkódy: zablokovaný prístup, denný limit Instagramu, zablokovaná akcia).
 OBMEDZENIE = {4, 9, 17, 32, 341, 368, 613, 80001, 80002, 5258005, 2207042, 2207051}
@@ -71,7 +75,7 @@ REELS = [replace(w, priecinok=w.priecinok.with_name(w.priecinok.name.replace("pr
 # Mesto dňa: každý kus označí a za spoluautora pozve jedno mesto. Ide mimo denných časov, preto nie je v režimoch zverejni ani prispevky.
 MESTO_DNA = replace(WEBY[0], priecinok=KOREN / "socialne" / "mesto-dna", seria=True)
 VECER = [replace(w, vecer=True) for w in REELS]
-REZIMY = {"vecer": VECER, "kontrola": WEBY + PRIBEHY + REELS + [MESTO_DNA], "mesto-dna": [MESTO_DNA], "zverejni": WEBY + PRIBEHY + REELS, "prispevky": WEBY + PRIBEHY, "reels": REELS, "oprav-popis": WEBY}
+REZIMY = {"vecer": VECER, "kontrola": WEBY + PRIBEHY + REELS + [MESTO_DNA], "mesto-dna": [MESTO_DNA], "zverejni": WEBY + PRIBEHY + REELS, "prispevky": WEBY + PRIBEHY, "reels": REELS, "oprav-popis": WEBY, "doplnit-odkaz": REELS}
 # Posledná veta každého textu vedie na web. Na Instagrame sa na adresu v texte nedá kliknúť, preto spomína aj profil.
 VYZVY = {
     "mesto": ("Svoju obec nájdeš na {}", "adresu máš na obrázku aj v profile"),
@@ -81,6 +85,10 @@ VYZVY = {
 # Facebook stránkam bez predplatného dovolí dva príspevky alebo videá s odkazom za mesiac (počíta aj komentáre stránky).
 # Odkaz preto dostanú len tie s poľom fb_odkaz, v ostatných adresu webu nahrádza názov.
 MAX_ODKAZOV = 2
+# Odkazov je málo, preto ich dostanú videá, ktoré sa už rozbehli: od toľkých prehratí na Facebooku (december 2026: bežné video Mesta 300 až 1 300, úspešné 5 000 a viac).
+PREHRATIA_NA_ODKAZ = {"mesto": 3000, "doplatky": 1000, "fakticka": 500}
+DRUHY_ODKAZ = 3  # druhý odkaz v mesiaci do 20. dňa čaká na toľkokrát úspešnejšie video, potom už stačí základná hranica
+ODKAZ_DNI = 3  # staršie video už nové prehratia takmer nezbiera
 NAZVY_ADRIES = {"mestovcislach.sk": "Mesto v číslach", "doplatkyliekov.sk": "Doplatky liekov", "faktickapoznamka.sk": "Faktická poznámka", "nrsr.sk": "Národná rada SR"}
 ODKAZ = re.compile(r"https?://|\bwww\.|\b[a-z0-9-]+\.(?:sk|cz|eu|com|org|net)\b", re.I)
 
@@ -206,6 +214,15 @@ def pockaj(u: dict, kontajner: str, pokusy: int = 20) -> None:
     raise Chyba("Instagram nespracoval obrázok včas")
 
 
+def moznosti_ankety(a: dict) -> dict:
+    return {"poll_attachment": json.dumps(dict(zip(("option_a", "option_b", "option_c", "option_d"), a["moznosti"])), ensure_ascii=False)}
+
+
+def bez_ankety(p: dict, von: dict) -> None:
+    if von.get("caption_add_on_attachment_status") == "POLL_CREATION_FAILURE":
+        print(f"::warning::{p['id']}: príspevok vyšiel bez ankety")
+
+
 def na_instagram(u: dict, p: dict, obrazky: list[str]) -> str:
     if len(obrazky) == 1:
         obsah = {"image_url": obrazky[0]}
@@ -235,7 +252,7 @@ def na_instagram(u: dict, p: dict, obrazky: list[str]) -> str:
         pockaj(u, k)
         return volaj("POST", f"{u['ig']}/media_publish", u["token"], creation_id=k)["id"]
     try:
-        k = priprav(f"\n\n{a['otazka']}", poll_attachment=json.dumps(dict(zip(("option_a", "option_b", "option_c", "option_d"), a["moznosti"])), ensure_ascii=False)) if a else priprav("")
+        k = priprav(f"\n\n{a['otazka']}", **moznosti_ankety(a)) if a else priprav("")
     except Chyba as e:
         if not a:
             raise
@@ -244,8 +261,7 @@ def na_instagram(u: dict, p: dict, obrazky: list[str]) -> str:
         k = priprav("")
     pockaj(u, k)
     von = volaj("POST", f"{u['ig']}/media_publish", u["token"], creation_id=k)
-    if von.get("caption_add_on_attachment_status") == "POLL_CREATION_FAILURE":
-        print(f"::warning::{p['id']}: príspevok vyšiel bez ankety")
+    bez_ankety(p, von)
     return von["id"]
 
 
@@ -258,6 +274,40 @@ def pribeh_na_instagram(u: dict, p: dict, obrazky: list[str]) -> list[str]:
     casti = [volaj("POST", f"{u['ig']}/media", u["token"], image_url=o, media_type="STORIES")["id"] for o in obrazky]
     for c in casti:  # najprv musia byť pripravené všetky, aby nevyšla otázka bez odpovede
         pockaj(u, c)
+    return [volaj("POST", f"{u['ig']}/media_publish", u["token"], creation_id=c)["id"] for c in casti]
+
+
+def pribeh_video_na_facebook(u: dict, p: dict, videa: list[Path]) -> list[str]:
+    try:  # kým sa nezavolá finish, nič nevyjde a ďalší beh to smie skúsiť znova
+        casti = []
+        for f in videa:
+            v = volaj("POST", f"{u['fb']}/video_stories", u["token"], upload_phase="start")
+            nahraj(v["upload_url"], u["token"], f)
+            casti.append(v["video_id"])
+    except Chyba as e:
+        raise Nezverejnene(str(e)) from None
+    von = []
+    for c in casti:
+        von.append(str(volaj("POST", f"{u['fb']}/video_stories", u["token"], upload_phase="finish", video_id=c)["post_id"]))
+        for _ in range(40):  # ďalšia časť až po tejto, aby odpoveď nevyšla pred otázkou
+            stav = volaj("GET", c, u["token"], fields="status").get("status", {})
+            if stav.get("publishing_phase", {}).get("status") == "complete":
+                break
+            if "error" in (stav.get("video_status"), *(stav.get(f, {}).get("status") for f in ("uploading_phase", "processing_phase", "publishing_phase"))):
+                raise Chyba("Facebook nespracoval video príbehu")
+            time.sleep(15)
+        else:
+            raise Chyba("Facebook nespracoval video príbehu včas")
+    return von
+
+
+def pribeh_video_na_instagram(u: dict, p: dict, videa: list[Path]) -> list[str]:
+    try:
+        casti = [volaj("POST", f"{u['ig']}/media", u["token"], video_url=f"{u['zaklad']}/{f.name}", media_type="STORIES")["id"] for f in videa]
+        for c in casti:
+            pockaj(u, c, 40)
+    except Chyba as e:
+        raise Nezverejnene(str(e)) from None
     return [volaj("POST", f"{u['ig']}/media_publish", u["token"], creation_id=c)["id"] for c in casti]
 
 
@@ -274,18 +324,46 @@ def titulka_na_facebook(u: dict, p: dict, video_id: str, obal: Path) -> None:
         print(f"::warning::{p['id']}: fb titulný obrázok: {type(e).__name__}")
 
 
+def ai_oznacenie(p: dict) -> dict:
+    """Označenie „Vytvorené pomocou AI“. Meta ho od videí s realistickým umelým hlasom vyžaduje a neoznačené neodporúča ľuďom, ktorí nás nesledujú."""
+    return {"is_ai_generated": "true"} if "umelá inteligencia" in p["text"] else {}
+
+
+def s_oznacenim(p: dict, posli) -> dict:
+    """Pošle označenie AI; keď Meta odmietne práve toto pole, pošle video bez neho (hlas je priznaný aj v texte)."""
+    ai = ai_oznacenie(p)
+    try:
+        return posli(ai)
+    except Odmietnute as e:
+        if not ai or "is_ai_generated" not in str(e):
+            raise
+        print(f"::warning::{p['id']}: označenie AI Meta odmietla: {e}")
+        return posli({})
+
+
+def pozvi_na_facebooku(u: dict, p: dict, video_id: str) -> None:
+    """Pozve stránku partnera (fb_partner = jej ID) za spoluautora videa. Video je už vonku, preto je neúspech len varovanie."""
+    try:
+        volaj("POST", f"{video_id}/collaborators", u["token"], target_id=p["fb_partner"])
+        print(f"{p['id']}: fb pozvánka pre partnera odoslaná")
+    except Chyba as e:
+        print(f"::warning::{p['id']}: fb pozvánka pre partnera neodišla: {e}")
+
+
 def reel_na_facebook(u: dict, p: dict, video: Path) -> str:
     text_facebook(u, p)
     if (na_vysku := video.with_name("video-fb.mp4")).exists():  # Facebook berie len 9 : 16, Instagram aj 4 : 5
         video = na_vysku
     v = volaj("POST", f"{u['fb']}/video_reels", u["token"], upload_phase="start")
     nahraj(v["upload_url"], u["token"], video)
-    s_odkazom(u, p, lambda text: volaj("POST", f"{u['fb']}/video_reels", u["token"], upload_phase="finish", video_id=v["video_id"], video_state="PUBLISHED", description=text))
+    s_oznacenim(p, lambda ai: s_odkazom(u, p, lambda text: volaj("POST", f"{u['fb']}/video_reels", u["token"], upload_phase="finish", video_id=v["video_id"], video_state="PUBLISHED", description=text, **ai)))
     for _ in range(40):  # Meta prijme video hneď, ale spracuje ho až potom
         stav = volaj("GET", v["video_id"], u["token"], fields="status").get("status", {})
         if stav.get("publishing_phase", {}).get("status") == "complete":
             if p.get("titulka"):
                 titulka_na_facebook(u, p, str(v["video_id"]), video.with_name("obal.jpg"))
+            if p.get("fb_partner"):
+                pozvi_na_facebooku(u, p, str(v["video_id"]))
             return str(v["video_id"])
         if "error" in (stav.get("video_status"), *(stav.get(f, {}).get("status") for f in ("uploading_phase", "processing_phase", "publishing_phase"))):
             raise Chyba("Facebook nespracoval video")
@@ -295,6 +373,7 @@ def reel_na_facebook(u: dict, p: dict, video: Path) -> str:
 
 def reel_na_instagram(u: dict, p: dict, video: Path) -> str:
     pozvani = {"collaborators": json.dumps(p["spoluautori"])} if p.get("spoluautori") else {}
+    s_anketou = True
     for pokus in range(1, POKUSY_VIDEA + 1):  # bez media_publish nič nevyjde, nový pokus je bezpečný
         # Video si Meta stiahne z adresy; priame nahratie 30. 12. 2026 odmietla v 7 z 12 skúšok, adresu ani raz zo 6.
         # Posledný pokus ide inou cestou: priame nahratie a záber z videa, keby bola chyba v adrese alebo v titulnom obrázku.
@@ -302,7 +381,8 @@ def reel_na_instagram(u: dict, p: dict, video: Path) -> str:
         obal = {"cover_url": u["titulka"]} if not posledny and p.get("titulka") and u.get("titulka") else {"thumb_offset": str(p["nahlad_ms"])}
         zdroj = {"video_url": u["video"]} if not posledny and u.get("video") else {"upload_type": "resumable"}
         try:
-            k = volaj("POST", f"{u['ig']}/media", u["token"], media_type="REELS", caption=text_instagram(u, p), share_to_feed="true", **zdroj, **obal, **pozvani)
+            anketa = moznosti_ankety(p["anketa"]) if p.get("anketa") and s_anketou else {}
+            k = s_oznacenim(p, lambda ai: volaj("POST", f"{u['ig']}/media", u["token"], media_type="REELS", caption=text_instagram(u, p), share_to_feed="true", **zdroj, **obal, **pozvani, **anketa, **ai))
             if "upload_type" in zdroj:
                 nahraj(k["uri"], u["token"], video)
             pockaj(u, k["id"], 40)
@@ -310,13 +390,17 @@ def reel_na_instagram(u: dict, p: dict, video: Path) -> str:
         except Chyba as e:
             if pokus == POKUSY_VIDEA:
                 raise Nezverejnene(str(e)) from None
-            print(f"::warning::{p['id']}: ig pokus {pokus}: {e}")
+            print(f"::warning::{p['id']}: ig pokus {pokus}{' (s anketou)' if anketa else ''}: {e}")
+            s_anketou = False  # anketa nesmie zdržať video
             time.sleep(60 * pokus)
-    return volaj("POST", f"{u['ig']}/media_publish", u["token"], creation_id=k["id"])["id"]
+    von = volaj("POST", f"{u['ig']}/media_publish", u["token"], creation_id=k["id"])
+    bez_ankety(p, von)
+    return von["id"]
 
 
 SIETE = {"fb": na_facebook, "ig": na_instagram}
 SIETE_PRIBEHY = {"fb": pribeh_na_facebook, "ig": pribeh_na_instagram}
+SIETE_PRIBEHY_VIDEO = {"fb": pribeh_video_na_facebook, "ig": pribeh_video_na_instagram}
 SIETE_REELS = {"fb": reel_na_facebook, "ig": reel_na_instagram}
 
 
@@ -333,6 +417,11 @@ def odkazy(u: dict, p: dict) -> None:
         f = volaj("GET", p["fb"], u["token"], fields="permalink_url,published" if "nahlad_ms" in p else "permalink_url,is_published")
         odkaz = f.get("permalink_url") or ""
         print(f"{p['id']}: fb {'verejný' if f.get('is_published', f.get('published')) else 'NEZVEREJNENÝ'} {'https://www.facebook.com' if odkaz.startswith('/') else ''}{odkaz}")
+        if p.get("fb_partner"):
+            try:
+                print(f"{p['id']}: fb pozvánka", json.dumps(volaj("GET", f"{p['fb']}/collaborators", u["token"]).get("data", []), ensure_ascii=False))
+            except Chyba as e:
+                print(f"::warning::{p['id']}: stav fb pozvánky sa nedá zistiť: {e}")
     if p["ig"] and p["ig"] != PREBIEHA:
         print(f"{p['id']}: ig {volaj('GET', p['ig'], u['token'], fields='permalink').get('permalink')}")
         if p.get("spoluautori"):
@@ -343,8 +432,9 @@ def odkazy(u: dict, p: dict) -> None:
                 print(f"::warning::{p['id']}: stav pozvánky sa nedá zistiť: {e}")
 
 
-def zvuk_naozaj(u: dict, p: dict) -> None:
-    """Zmeria zvuk videa, ktoré Facebook a Instagram naozaj prehrávajú, a vypíše, či ho Meta nestlmila. Len číta."""
+def zvuk_naozaj(u: dict, p: dict) -> list[str]:
+    """Zmeria zvuk videa, ktoré Facebook a Instagram naozaj prehrávajú, a vráti, kde ho nepočuť (Meta ho mohla stlmiť). Len číta."""
+    zle = []
     for siet, pole in (("fb", "source,status"), ("ig", "media_url")):
         if not p[siet] or p[siet] == PREBIEHA:
             continue
@@ -358,10 +448,36 @@ def zvuk_naozaj(u: dict, p: dict) -> None:
                 f = Path(t) / f"{siet}.mp4"
                 f.write_bytes(requests.get(adresa, timeout=120).content)
                 h = zvuk.hlasitost(f)
+            if h is None or h < zvuk.MINIMUM:
+                zle.append(f"{p['id']}: na {SIET[siet]} vyšlo {'bez zvuku' if h is None else f'príliš ticho ({h:.0f} dB)'}")
             print(f"{p['id']}: {siet} zvuk: {'CHÝBA' if h is None else f'{h:.1f} dB nad 400 Hz'}{'' if h is not None and h >= zvuk.MINIMUM else ', na mobile nepočuť'}",
                   json.dumps(v["status"], ensure_ascii=False) if "status" in v else "")
         except (Chyba, requests.RequestException, RuntimeError) as e:
             print(f"::warning::{p['id']}: {siet} zvuk sa nedá zmerať: {e if isinstance(e, Chyba) else type(e).__name__}")
+    return zle
+
+
+def overenie(token: str, stranka: str, teraz: dt.datetime | None = None) -> list[str]:
+    """Po vydaní: čo za posledné dva dni malo vyjsť a nevyšlo, a kde pri videách nepočuť zvuk. Len číta."""
+    teraz = teraz or dt.datetime.now(ZoneInfo("Europe/Bratislava"))
+    zle = []
+    for w in WEBY + PRIBEHY + REELS:
+        u = None
+        for p in nacitaj(w):
+            if p["schvalene"] is not True or not p["datum"] or not 0 <= (teraz.date() - dt.date.fromisoformat(p["datum"])).days <= 1:
+                continue
+            malo = dt.datetime.combine(dt.date.fromisoformat(p["datum"]), dt.time.fromisoformat(p.get("cas") or ("15:23" if w.reel else "09:23")), teraz.tzinfo)
+            if not hotove(p):
+                if teraz - malo > dt.timedelta(hours=2):
+                    zle.append(f"{w.nazov}: {p['id']} malo vyjsť {malo:%-d. %-m. o %-H:%M} a nevyšlo na každej sieti")
+                continue
+            if w.reel or (w.pribeh and p.get("video") and teraz - malo < dt.timedelta(hours=23)):  # príbeh po dni zmizne
+                try:
+                    u = u or ucty(token, w, stranka if w.id == "mesto" else "")
+                    zle += [f"{w.nazov}: {c}" for c in zvuk_naozaj(u, p)]
+                except Chyba as e:
+                    print(f"::warning::{w.nazov}: {p['id']} sa nedá overiť: {e}")
+    return zle
 
 
 def nacitaj(w: Web) -> list[dict]:
@@ -437,15 +553,15 @@ def over_profily(u: dict, kusy: list[dict]) -> None:
             print(f"::warning::profil {ucet} sa nedá overiť: {e}")
 
 
-def bez_zvuku(w: Web, kusy: list[dict], dnes: dt.date) -> list[str]:
-    """Videá na rade, ktoré nemajú zvuk alebo by ich na mobile nebolo počuť. Von nejdú, ostatné nezdržia."""
-    return [f"{p['id']}: {c}" for p in kusy if vyber([p], dnes) for f in zvuk.subory(w.priecinok / p["id"]) if (c := zvuk.chyba(f))]
+def nekvalitne(w: Web, kusy: list[dict], dnes: dt.date) -> list[str]:
+    """Kusy na rade, ktoré nespĺňajú pravidlá kvality (socialne/KVALITA.md). Von nejdú, ostatné nezdržia. Platí pre všetko, čo robot vydáva."""
+    return [f"{p['id']}: {c}" for p in kusy if (w.seria or vyber([p], dnes)) and not hotove(p) and p["schvalene"] is True for c in kvalita.chyby(w, p)]
 
 
 def odtlacok_kusu(w: Web, p: dict) -> str:
     u, d = {"web": w.id}, w.priecinok / p["id"]
     subory = [f for f in (d / "video.mp4", d / "video-fb.mp4") if f.exists()] if w.reel else [d / f"{i + 1}.jpg" for i in range(len(p["popisy"]))]
-    return dohody.odtlacok([text_facebook(u, p, bool(p.get("fb_odkaz"))), text_instagram(u, p), json.dumps(p.get("anketa")), str(p.get("nahlad_ms"))], p.get("spoluautori", []), subory)
+    return dohody.odtlacok([text_facebook(u, p, bool(p.get("fb_odkaz"))), text_instagram(u, p), json.dumps(p.get("anketa")), str(p.get("nahlad_ms")), *([str(p["fb_partner"])] if p.get("fb_partner") else [])], p.get("spoluautori", []), subory)
 
 
 def podla_dohod(w: Web, vsetky: list[dict], teraz: dt.datetime) -> tuple[list[dict], list[str]]:
@@ -481,6 +597,43 @@ def oprav_popis(u: dict, p: dict) -> None:
     if not ok:
         raise Chyba(f"{p['id']}: popis na Facebooku sa nezmenil")
     print(f"{p['id']}: fb popis opravený")
+
+
+def doplnit_odkaz(w: Web, token: str, stranka: str) -> bool:
+    """Najúspešnejšiemu čerstvému videu doplní na Facebooku odkaz na web, ak stránke v mesiaci ešte ostáva. Text dohodnutý s partnerom nemení."""
+    dnes = den_planu()
+    mesiac = dnes.isoformat()[:7]
+    # Rátajú sa aj odkazy, ktoré sú v pláne mesiaca a ešte nevyšli, aby sa im miesto nevzalo.
+    minute = sum(1 for x in WEBY + REELS if x.id == w.id for p in nacitaj(x) if p.get("fb_odkaz") and p["schvalene"] is True and (p["datum"] or "")[:7] == mesiac)
+    if minute >= MAX_ODKAZOV:
+        return True
+    dohodnute = {i for web, _, i in dohody.nacitaj() if web == w.id}
+    kusy = [p for p in nacitaj(w) if p["fb"] and hotove(p) and PREBIEHA not in (p["fb"], p["ig"]) and (p["datum"] or "")[:7] == mesiac
+            and 0 <= (dnes - dt.date.fromisoformat(p["datum"])).days <= ODKAZ_DNI
+            and not (p.get("fb_odkaz") or p.get("odkaz_odmietnuty") or p.get("spoluautori") or p.get("presny_text") or p["id"] in dohodnute)]
+    if not kusy:
+        return True
+    u = ucty(token, w, stranka)
+    videa = [(v.get("views") or 0, p, v.get("description") or "") for p in kusy for v in [volaj("GET", p["fb"], u["token"], fields="views,description")]]
+    prehratia, p, popis = max(videa, key=lambda x: x[0])
+    if prehratia < PREHRATIA_NA_ODKAZ[w.id] * (DRUHY_ODKAZ if minute and dnes.day <= 20 else 1):
+        return True
+    if popis.split() != text_facebook(u, p).split():
+        print(f"::warning::{p['id']}: popis na Facebooku niekto upravil, odkaz sa nedopĺňa")
+        return True
+    adresa = p.get("odkaz") or f"https://{w.adresa}"
+    try:
+        volaj("POST", p["fb"], u["token"], description=text_facebook(u, p, True))
+        ok = adresa in volaj("GET", p["fb"], u["token"], fields="description").get("description", "")
+    except Odmietnute as e:
+        if e.kod in OBMEDZENIE:
+            raise
+        print(f"::warning::{p['id']}: Facebook odmietol odkaz: {e}")
+        ok = False
+    p["fb_odkaz" if ok else "odkaz_odmietnuty"] = True  # odmietnuté sa každú hodinu neskúša znova
+    uloz(w, p, "odkaz na web doplnený" if ok else "odkaz na web Facebook neprijal")
+    print(f"{p['id']}: {prehratia} prehratí, odkaz {'doplnený' if ok else 'neprijatý'}")
+    return True
 
 
 def git(*a: str) -> str:
@@ -535,6 +688,16 @@ def zverejni(u: dict, p: dict, obrazky: list[str] | Path, ulozit, siete: dict | 
     return chyby
 
 
+def zastup(w: Web, zadrzany: dict, dnes: dt.date) -> dict | None:
+    """Zadržané video ide do zásoby na opravu a jeho termín dostane iné schválené, aby web v ten deň nemlčal."""
+    if not (p := cisla.nahrada(w, nacitaj(w), dnes, w.vecer)):
+        print(f"{w.nazov}: náhrada zo zásoby nie je, termín ostane prázdny.")
+        return None
+    uloz(w, {**zadrzany, "datum": None, "zadrzane": dnes.isoformat()}, f"zadržané pre zlé číslo, ide {p['id']}")
+    print(f"{w.nazov}: namiesto {zadrzany['id']} ide {p['id']}.")
+    return p
+
+
 def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
     """Jeden web; vráti, či prebehol bez chyby."""
     if rezim == "kontrola":
@@ -558,6 +721,8 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
             if w.reel and 0 <= (den_planu() - dt.date.fromisoformat(p["datum"] or "2000-01-01")).days <= 3:
                 zvuk_naozaj(u, p)
         return bool(u["ig"])
+    if rezim == "doplnit-odkaz":
+        return doplnit_odkaz(w, token, stranka)
     if rezim == "oprav-popis":
         u = None
         for p in nacitaj(w):
@@ -575,12 +740,17 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
     kusy, porusene = (vsetky, []) if w.seria else podla_dohod(w, vsetky, dt.datetime.now(dt.timezone.utc))
     for c in porusene:
         print(f"::error::{w.nazov}, dohoda s partnerom: {c}")
-    if w.reel:
-        porusene += (neme := bez_zvuku(w, kusy, dnes))
-        kusy = [p for p in kusy if not any(c.startswith(f"{p['id']}: ") for c in neme)]
-        for c in neme:
-            print(f"::error::{w.nazov}, zvuk: {c}")
-    p = (vyber_seriu if w.seria else vyber_vecer if w.vecer else vyber)(kusy, dnes)
+    porusene += (zle := nekvalitne(w, kusy, dnes))
+    kusy = [p for p in kusy if not any(c.startswith(f"{p['id']}: ") for c in zle)]
+    for c in zle:
+        print(f"::error::{w.nazov}, kvalita: {c}")
+    vyber_kus = vyber_seriu if w.seria else vyber_vecer if w.vecer else vyber
+    p = vyber_kus(kusy, dnes)
+    while p and not (p["fb"] or p["ig"]) and (dovody := cisla.zle([(w, p)])):  # čo už na jednej sieti vyšlo, dokončí sa
+        print(f"::error::{w.nazov}, čísla: {p['id']} zadržané, {dovody[p['id']]}")
+        porusene.append(p["id"])
+        kusy = [x for x in kusy if x["id"] != p["id"]]
+        p = zastup(w, p, dnes) if w.reel else vyber_kus(kusy, dnes)
     if not p:
         print(f"{w.nazov}{', Mesto dňa' if w.seria else ', príbehy' if w.pribeh else ', videá' if w.reel else ''}: dnes nie je čo zverejniť.")
         return not porusene
@@ -599,6 +769,12 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
         for c in chyby:
             print(f"::error::{w.nazov}, videá: {c}")
         return not chyby and not porusene
+    if w.pribeh and p.get("video"):
+        u["zaklad"] = zaklad
+        chyby = zverejni(u, p, [w.priecinok / p["id"] / f"{i + 1}.mp4" for i in range(p["obrazkov"])], lambda q, popis: uloz(w, q, popis), SIETE_PRIBEHY_VIDEO)
+        for c in chyby:
+            print(f"::error::{w.nazov}, príbehy: {c}")
+        return not chyby and not porusene
     pocet = p["obrazkov"] if w.pribeh else len(p["popisy"])
     chyby = zverejni(u, p, [f"{zaklad}/{i + 1}.jpg" for i in range(pocet)], lambda q, popis: uloz(w, q, popis), SIETE_PRIBEHY if w.pribeh else SIETE)
     for c in chyby:
@@ -612,6 +788,13 @@ def main() -> int:
     if not token:
         print("::notice::META_TOKEN nie je nastavený, nič sa nerobí.")
         return 1 if rezim == "kontrola" else 0
+    if rezim == "overenie":
+        for c in (zle := overenie(token, stranka)):
+            print(f"- {c}")
+        if len(sys.argv) > 2:
+            with open(sys.argv[2], "a", encoding="utf-8") as f:
+                f.writelines(f"- **po vydaní** {c}\n" for c in zle)
+        return 1 if zle else 0
     ok = True
     obmedzenia.clear()
     for w in REZIMY[rezim]:

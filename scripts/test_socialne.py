@@ -8,6 +8,7 @@ from dataclasses import replace
 from pathlib import Path
 from unittest import mock
 
+from test_den_vopred import DenVopred  # noqa: F401  (spustí sa spolu s týmito testami)
 import socialne as s
 
 DNES = dt.date(2027, 1, 11)
@@ -220,6 +221,57 @@ class OpravaPopisu(unittest.TestCase):
         self.assertEqual(stav["message"], "Zdroj: dobré\n\nhttps://web")
 
 
+class DoplnenieOdkazu(unittest.TestCase):
+    W = next(w for w in s.REELS if w.id == "mesto")
+
+    def spusti(self, kusy, prehratia, dnes=DNES, odmietni=False, popis=None):
+        """Vráti kus, ktorý sa uložil, a texty odoslané na Facebook."""
+        poslane, ulozene = [], []
+
+        def falosne(m, c, t, **d):
+            if m == "POST":
+                if odmietni:
+                    raise s.Odmietnute("odkaz")
+                poslane.append((c, d["description"]))
+                return {}
+            text = next((x for k, x in poslane if k == c), popis or s.text_facebook(U, next(q for q in kusy if q["fb"] == c)))
+            return {"views": prehratia[c], "description": text}
+        with mock.patch.object(s, "nacitaj", lambda w: kusy if w == self.W else []), mock.patch.object(s, "ucty", return_value=U), \
+                mock.patch.object(s, "volaj", falosne), mock.patch.object(s, "den_planu", return_value=dnes), \
+                mock.patch.object(s, "uloz", lambda w, q, text: ulozene.append(q)), mock.patch("builtins.print"):
+            self.assertTrue(s.spusti(self.W, "doplnit-odkaz", "t", ""))
+        return ulozene, poslane
+
+    def test_najuspesnejsie_video(self):
+        ulozene, poslane = self.spusti([p("a", fb="1", ig="1"), p("b", fb="2", ig="2")], {"1": 3500, "2": 9000})
+        self.assertEqual([(q["id"], q["fb_odkaz"]) for q in ulozene], [("b", True)])
+        self.assertIn("https://mestovcislach.sk", poslane[0][1])
+
+    def test_malo_prehrati(self):
+        self.assertEqual(self.spusti([p(fb="1", ig="1")], {"1": 2999}), ([], []))
+
+    def test_druhy_odkaz_je_prisnejsi_do_20_dna(self):
+        def kusy(den):
+            return [p("x", fb="9", ig="9", fb_odkaz=True, datum="2027-01-02"), p(fb="1", ig="1", datum=den)]
+        self.assertFalse(self.spusti(kusy("2027-01-11"), {"1": 8000})[0])
+        self.assertTrue(self.spusti(kusy("2027-01-11"), {"1": 9000})[0])
+        self.assertTrue(self.spusti(kusy("2027-01-21"), {"1": 3000}, dt.date(2027, 1, 21))[0])
+
+    def test_limit_a_plan(self):
+        odkazy = [p("x", fb="9", ig="9", fb_odkaz=True), p("y", fb_odkaz=True, datum="2027-01-30")]  # druhý ešte len vyjde
+        self.assertEqual(self.spusti([*odkazy, p(fb="1", ig="1")], {"1": 90000}), ([], []))
+
+    def test_co_sa_nemeni(self):
+        for q in (dict(spoluautori=["mesto"]), dict(presny_text=True), dict(odkaz_odmietnuty=True), dict(datum="2027-01-05"), dict(ig=None), dict(fb=s.PREBIEHA), dict(id="trencin-najmensie-obce")):
+            self.assertEqual(self.spusti([p(**{"fb": "1", "ig": "1", **q})], {"1": 90000, s.PREBIEHA: 90000}), ([], []), q)
+        self.assertEqual(self.spusti([p(fb="1", ig="1")], {"1": 90000}, popis="ručne upravené"), ([], []))
+
+    def test_odmietnutie_sa_neopakuje(self):
+        ulozene, _ = self.spusti([p(fb="1", ig="1")], {"1": 90000}, odmietni=True)
+        self.assertTrue(ulozene[0]["odkaz_odmietnuty"])
+        self.assertNotIn("fb_odkaz", ulozene[0])
+
+
 class Stranka(unittest.TestCase):
     def test_najde_len_nasu_stranku(self):
         ine = {"id": "9", "name": "Iná"}
@@ -315,7 +367,7 @@ class DruheVideo(unittest.TestCase):
     def beh(self, rezim, kusy, pauza="", dnes=DNES):
         """Vráti id videí, ktoré robot na webe Mesto poslal."""
         von = []
-        with mock.patch.object(s, "nacitaj", return_value=kusy), mock.patch.object(s, "den_planu", return_value=dnes), mock.patch.object(s, "bez_zvuku", return_value=[]), \
+        with mock.patch.object(s, "nacitaj", return_value=kusy), mock.patch.object(s, "den_planu", return_value=dnes), mock.patch.object(s, "nekvalitne", return_value=[]), \
                 mock.patch.object(s, "ucty", return_value=dict(U)), mock.patch.object(s.socialne_cas, "pauza_do", return_value=pauza), \
                 mock.patch.object(s, "zverejni", lambda u, q, *a: von.append(q["id"]) or []), mock.patch("builtins.print"):
             self.assertTrue(s.spusti(s.REZIMY[rezim][0], rezim, "t", ""))
@@ -473,6 +525,65 @@ class Reels(unittest.TestCase):
             s.reel_na_facebook(U, self.Q, v)
         self.assertEqual([c.args[2].name for c in n.call_args_list], ["video.mp4", "video-fb.mp4"])
 
+    def test_oznacenie_umeleho_hlasu(self):
+        def beh(fn, text, odmietni=""):
+            vol = []
+
+            def falosne(m, c, t, **d):
+                if m == "POST" and (c == "2/media" or d.get("upload_phase") == "finish"):
+                    vol.append(d.get("is_ai_generated"))
+                    if odmietni and "is_ai_generated" in d:
+                        raise s.Odmietnute(odmietni)
+                return {"id": "k", "uri": "x", "video_id": "v1", "upload_url": "x", "status_code": "FINISHED", "status": {"publishing_phase": {"status": "complete"}}}
+            with mock.patch.object(s, "volaj", falosne), mock.patch.object(s, "nahraj"), mock.patch.object(s.time, "sleep"):
+                fn(U, {**self.Q, "text": text}, Path("v.mp4"))
+            return vol
+        for fn in (s.reel_na_facebook, s.reel_na_instagram):
+            self.assertEqual(beh(fn, "T\n\nHlas: umelá inteligencia."), ["true"])
+            self.assertEqual(beh(fn, "T"), [None])
+            self.assertEqual(beh(fn, "Hlas: umelá inteligencia.", "param is_ai_generated"), ["true", None])
+        with self.assertRaises(s.Odmietnute):  # iná chyba označenie nezhodí
+            beh(s.reel_na_facebook, "Hlas: umelá inteligencia.", "niečo iné")
+
+    def reel_s_anketou(self, odmietni):
+        vol, a = [], {"otazka": "Tipol si?", "moznosti": ["Áno", "Nie"]}
+
+        def falosne(m, c, t, **d):
+            if c == "2/media":
+                vol.append("poll_attachment" in d)
+                if odmietni and "poll_attachment" in d:
+                    raise s.Odmietnute("anketa nie")
+                self.assertEqual(d["caption"].count("Tipol si?"), 1)
+            return {"id": "k", "uri": "x", "status_code": "FINISHED"}
+        with mock.patch.object(s, "volaj", falosne), mock.patch.object(s, "nahraj"), mock.patch.object(s.time, "sleep"):
+            s.reel_na_instagram(U, {**self.Q, "text": "T Tipol si?", "anketa": a}, Path("v.mp4"))
+        return vol
+
+    def test_anketa_pod_videom(self):
+        self.assertEqual(self.reel_s_anketou(False), [True])
+        self.assertEqual(self.reel_s_anketou(True), [True, False])  # anketa nezdrží video
+
+    def test_pozvanka_na_facebooku(self):
+        for zlyha in (False, True):
+            vol = []
+
+            def falosne(m, c, t, **d):
+                if c == "v1/collaborators":
+                    vol.append(d)
+                    if zlyha:
+                        raise s.Odmietnute("nie")
+                return {"video_id": "v1", "upload_url": "x", "status": {"publishing_phase": {"status": "complete"}}}
+            with mock.patch.object(s, "volaj", falosne), mock.patch.object(s, "nahraj"):
+                self.assertEqual(s.reel_na_facebook(U, {**self.Q, "fb_partner": "77"}, Path("v.mp4")), "v1")
+                s.reel_na_facebook(U, self.Q, Path("v.mp4"))
+            self.assertEqual(vol, [{"target_id": "77"}])
+
+    def test_pripravene_ankety(self):
+        for w in s.REELS:
+            for q in s.nacitaj(w):
+                if q.get("anketa") or q.get("fb_partner"):
+                    self.assertEqual([x for x in s.kvalita.text(w, q) if "anket" in x or "fb_partner" in x], [], q["id"])
+
     def test_token_ide_len_mete(self):
         with mock.patch.object(s.requests, "post") as post, self.assertRaises(s.Chyba):
             s.nahraj("https://rupload.facebook.com.zle.example/x", "t", Path("v.mp4"))
@@ -492,8 +603,6 @@ class Reels(unittest.TestCase):
                     self.assertRegex(meno, r"^[a-z0-9._]{1,30}$")
                 if q["schvalene"] and q["datum"]:  # schválené bez dátumu = v zásobe, čaká na miesto v kalendári
                     dt.date.fromisoformat(q["datum"])
-                if q["schvalene"] and not (q["fb"] and q["ig"]):
-                    self.assertEqual([c for f in s.zvuk.subory(d) if (c := s.zvuk.chyba(f))], [], q["id"])
 
     def test_neme_a_tiche_video_nejde_von(self):
         with tempfile.TemporaryDirectory() as t:
@@ -507,10 +616,11 @@ class Reels(unittest.TestCase):
             self.assertIn("nepočuť", video("-f", "lavfi", "-i", "anullsrc"))
             self.assertEqual(ton(1000), "")
 
-    def test_neme_video_nezdrzi_ostatne(self):
-        w = s.REELS[0]
-        with mock.patch.object(s.zvuk, "subory", lambda d: [d]), mock.patch.object(s.zvuk, "chyba", lambda f: "nemá zvuk" if f.name == "a" else ""):
-            self.assertEqual(s.bez_zvuku(w, [p("a"), p("b"), p("c", datum="2027-02-01")], DNES), ["a: nemá zvuk"])
+    def test_chybny_kus_nezdrzi_ostatne(self):
+        for w in (s.WEBY[0], s.PRIBEHY[0], s.REELS[0], s.MESTO_DNA):  # kontrola platí pre každý druh, nie len pre videá
+            with mock.patch.object(s.kvalita, "chyby", lambda w, q: ["nemá zvuk"] if q["id"] == "a" else []):
+                self.assertEqual(s.nekvalitne(w, [p("a"), p("b")], DNES), ["a: nemá zvuk"])
+
 
 
 class Pribehy(unittest.TestCase):
@@ -535,6 +645,30 @@ class Pribehy(unittest.TestCase):
         self.assertEqual({d.get("media_type") for _, d in vol[:2]}, {"STORIES"})
         self.assertEqual([d["creation_id"] for _, d in vol[2:]], ["id1", "id2"])
         self.assertEqual(len(von), 2)
+
+    def test_video_na_facebook(self):
+        with mock.patch.object(s, "nahraj") as nahraj:
+            vol = []
+
+            def falosne(m, c, t, **d):
+                vol.append((m, c, d.get("upload_phase"), d.get("video_id")))
+                return {"video_id": f"v{len(vol)}", "upload_url": "x", "post_id": len(vol), "status": {"publishing_phase": {"status": "complete"}}}
+            with mock.patch.object(s, "volaj", falosne):
+                self.assertEqual(s.pribeh_video_na_facebook(U, {}, [Path("1.mp4"), Path("2.mp4")]), ["3", "5"])
+        self.assertEqual([x[2:] for x in vol if x[0] == "POST"], [("start", None), ("start", None), ("finish", "v1"), ("finish", "v2")])
+        self.assertEqual(nahraj.call_count, 2)
+
+    def test_video_na_instagram(self):
+        with mock.patch.object(s, "volaj", side_effect=[{"id": "a"}, {"id": "b"}, {"status_code": "FINISHED"}, {"status_code": "FINISHED"}, {"id": "1"}, {"id": "2"}]) as v:
+            self.assertEqual(s.pribeh_video_na_instagram(U | {"zaklad": "https://x/d"}, {}, [Path("1.mp4"), Path("2.mp4")]), ["1", "2"])
+        self.assertEqual([c.kwargs["video_url"] for c in v.call_args_list[:2]], ["https://x/d/1.mp4", "https://x/d/2.mp4"])
+        self.assertEqual(v.call_args_list[0].kwargs["media_type"], "STORIES")
+
+    def test_video_zlyha_pred_zverejnenim(self):
+        """Pred zverejnením je opakovanie bezpečné, po ňom už nie."""
+        with mock.patch.object(s, "volaj", side_effect=s.Chyba("x")):
+            for fn in s.SIETE_PRIBEHY_VIDEO.values():
+                self.assertRaises(s.Nezverejnene, fn, U | {"zaklad": ""}, {}, [Path("1.mp4")])
 
     def test_len_na_instagram(self):
         x = {"id": "a", "datum": "2027-01-03", "schvalene": True, "siete": ["ig"], "fb": None, "ig": None}
@@ -565,6 +699,78 @@ class Pribehy(unittest.TestCase):
                 self.assertEqual(len(list(d.glob("*.jpg"))), q["obrazkov"])
                 if q["schvalene"]:
                     dt.date.fromisoformat(q["datum"])
+
+
+class Kvalita(unittest.TestCase):
+    """Pravidlá zo socialne/KVALITA.md. Keď neprejdú, opraví sa kus, nie test."""
+    def test_vsetko_co_ma_vyjst(self):
+        self.assertEqual(s.kvalita.prejdi(s.kvalita.cakajuce()), {})
+
+    def test_kazdy_druh_ma_pravidla(self):
+        self.assertEqual({s.kvalita.druh(w) for r in s.REZIMY.values() for w in r}, set(s.kvalita.ROZMERY))
+
+    def test_pribeh_bez_hudby_nejde(self):
+        w = s.PRIBEHY[0]
+        q = next(x for x in s.nacitaj(w) if x["id"] == "male-obce")  # starý príbeh z obrázkov
+        self.assertIn("príbeh je len obrázok, nemá hudbu", s.kvalita.chyby(w, q))
+
+    def test_chyby_v_texte(self):
+        dobry = {"text": "Každý druhý byt je v bytovom dome. Zdroj: Štatistický úrad SR.", "tagy": "#a", "popisy": ["Graf bytov podľa krajov"]}
+        self.assertEqual(s.kvalita.text(s.WEBY[0], dobry), [])
+        for zmena, chyba in (({"text": "Každý druhý byt je v bytovom dome na Slovensku."}, "zdroj"), ({"text": dobry["text"] + " undefined"}, "undefined"), ({"popisy": [""]}, "nevidiacich"),
+                             ({"kreslene": True}, "hlasu"), ({"tagy": "#a #b #c #d #e #f"}, "značiek"), ({"text": dobry["text"] + " https://x.example"}, "odkaz")):
+            self.assertIn(chyba, " ".join(s.kvalita.text(s.WEBY[0], {**dobry, **zmena})), zmena)
+
+    def test_chyby_v_obraze(self):
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "1.mp4"
+
+            def video(obraz, *navyse):
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", obraz, "-f", "lavfi", "-i", "sine=f=1000:d=6", "-pix_fmt", "yuv420p", "-preset", "ultrafast", *navyse, str(f)], check=True)
+                return " ".join(s.kvalita.video(f, "pribeh"))
+            self.assertEqual(video("testsrc2=s=1080x1920:r=30:d=6"), "")
+            self.assertIn("čierny", video("color=black:s=1080x1920:r=30:d=6"))
+            self.assertIn("stojí", video("smptebars=s=1080x1920:r=30:d=6"))
+            self.assertIn("rozmer", video("testsrc2=s=1080x1350:r=30:d=6"))
+            self.assertIn("nemá zvuk", video("testsrc2=s=1080x1920:r=30:d=6", "-an"))
+            self.assertIn("skončí skôr", video("testsrc2=s=1080x1920:r=30:d=9"))
+
+
+class Cisla(unittest.TestCase):
+    """Zlé číslo nejde von: robot kus tesne pred vydaním prepočíta, zadrží a pošle náhradu zo zásoby."""
+    def spusti(self, vysledky, partner=False, w=None, zasoba=()):
+        dnes = s.den_planu().isoformat()
+        w = w or s.REELS[1]
+        kusy = [p(id="zly", datum=dnes, **({"spoluautori": ["profil"]} if partner else {})), *zasoba]
+        von, ulozene = [], []
+        prepocet = lambda kluce: [{"kluc": k, "stav": vysledky.get(k.split("/")[-1], "sedi"), "preco": "iné číslo", "partner": partner} for k in kluce]
+        with mock.patch.multiple(s, nacitaj=lambda w: kusy, podla_dohod=lambda w, v, t: (v, []), nekvalitne=lambda *a: [], ucty=lambda *a: dict(U), odkazov_v_mesiaci=lambda *a: 0,
+                                 git=lambda *a: "sha", uloz=lambda w, q, t: ulozene.append(q), zverejni=lambda u, q, *a: von.append(q) or []), \
+                mock.patch.dict(s.os.environ, {"GITHUB_REPOSITORY": "a/b"}), mock.patch.object(s.cisla, "prepocet", prepocet), mock.patch.object(s.kvalita, "chyby", lambda *a: []):
+            ok = s.spusti(w, "zverejni", "t", "")
+        return ok, von, ulozene
+
+    def test_spravne_ide(self):
+        ok, von, ulozene = self.spusti({})
+        self.assertEqual((ok, [q["id"] for q in von], ulozene), (True, ["zly"], []))
+
+    def test_zle_sa_zadrzi_a_ide_nahrada(self):
+        ok, von, ulozene = self.spusti({"zly": "nesedi", "a": "nesedi"}, zasoba=[p(id="a", datum=None), p(id="b", datum=None)])
+        self.assertEqual((ok, [q["id"] for q in von]), (False, ["b"]))
+        self.assertEqual(von[0]["datum"], s.den_planu().isoformat())
+        self.assertEqual([(q["id"], q["datum"]) for q in ulozene], [("zly", None)])
+
+    def test_bez_nahrady_nejde_nic(self):
+        self.assertEqual(self.spusti({"zly": "nesedi"})[1], [])
+        self.assertEqual(self.spusti({"zly": "nesedi"}, w=s.WEBY[1])[1], [])
+
+    def test_schvalene_partnerom_sa_nezadrzi(self):
+        ok, von, ulozene = self.spusti({"zly": "nesedi"}, partner=True)
+        self.assertEqual((ok, [q["id"] for q in von], ulozene), (True, ["zly"], []))
+
+    def test_porucha_prepoctu_vydanie_nezdrzi(self):
+        with mock.patch.object(s.cisla, "udaje", side_effect=OSError("sieť")):
+            self.assertEqual(s.cisla.zle([(s.REELS[1], p(id="x"))]), {})
 
 
 class Obsah(unittest.TestCase):

@@ -36,7 +36,7 @@
   ],
   "reels-fakticka/kolko-vystupeni": [
     [0.3, "Koľkokrát sa rečníci v parlamente ujali slova?", "Koľkokrát sa rečníci v parlamente ujali slova?"],
-    [3.0, "V tomto volebnom období už tridsaťštyritisíc sedemstošesťdesiatšesť ráz.", "V tomto volebnom období už 34766 ráz."],
+    [3.0, "V tomto volebnom období už tridsaťpäťtisíc dvestoosemdesiatjeden ráz.", "V tomto volebnom období už 35281 ráz."],
     [8.0, "Viac ako polovica z toho boli faktické poznámky.", "Viac ako polovica z toho boli faktické poznámky."]
   ],
   "reels/turisticke-trasy": [
@@ -75,7 +75,7 @@
   ],
   "reels-fakticka/skratene-konanie": [
     [0.3, "Koľkokrát schválil parlament skrátené legislatívne konanie?", "Koľkokrát schválil parlament skrátené legislatívne konanie?"],
-    [4.2, "Od októbra dvetisícdvadsaťtri šesťdesiatdeväťkrát.", "Od októbra 2023 69-krát."],
+    [4.2, "Od októbra dvetisícdvadsaťtri sedemdesiatkrát.", "Od októbra 2023 70-krát."],
     [8.5, "Navrhuje ho vláda a schvaľuje Národná rada.", "Navrhuje ho vláda a schvaľuje Národná rada."]
   ],
   "reels/cyklotrasy": [
@@ -89,7 +89,7 @@
   ],
   "reels-doplatky/lieky-bez-receptu": [
     [0.3, "Koľko hradených liekov kúpiš bez receptu?", "Koľko hradených liekov kúpiš bez receptu?"],
-    [3.3, "Len dvadsať balení zo štyritisícpäťstotridsiatichdvoch.", "Len 20 balení zo 4532."],
+    [3.3, "Len dvadsať balení z približne štyritisícpäťsto.", "Len 20 balení z približne 4500."],
     [8.4, "S receptom ti časť ceny uhradí poisťovňa.", "S receptom ti časť ceny uhradí poisťovňa."]
   ],
   "reels-fakticka/na-kolko-rokov": [
@@ -128,11 +128,11 @@
   "reels-fakticka/koho-navrhy-prejdu": [
     [0.3, "Čie návrhy sa častejšie stanú zákonom?", "Čie návrhy sa častejšie stanú zákonom?"],
     [3.2, "Vládne. Zákonom sa stali takmer tri štvrtiny z nich.", "Vládne. Zákonom sa stali takmer tri štvrtiny z nich."],
-    [8.5, "Z poslaneckých asi jedenásť percent.", "Z poslaneckých asi 11 percent."]
+    [8.5, "Z poslaneckých asi desať percent.", "Z poslaneckých asi 10 percent."]
   ],
   "reels-fakticka/nikto-proti": [
     [0.3, "Koľkokrát nebol v parlamente nikto proti?", "Koľkokrát nebol v parlamente nikto proti?"],
-    [3.4, "Od októbra dvetisícdvadsaťtri tisícštyristoštrnásťkrát.", "Od októbra 2023 1414-krát."],
+    [3.4, "Od októbra dvetisícdvadsaťtri tisícštyristoštyridsaťštyrikrát.", "Od októbra 2023 1444-krát."],
     [8.5, "Poslanci sa však mohli aj zdržať.", "Poslanci sa však mohli aj zdržať."]
   ],
   "reels-fakticka/remiza-v-parlamente": [
@@ -187,13 +187,13 @@
   ],
   "reels-fakticka/zmeny-v-zakone": [
     [0.3, "Koľkokrát sa hlasovalo o zmene v zákone?", "Koľkokrát sa hlasovalo o zmene v zákone?"],
-    [3.2, "Od októbra dvetisícdvadsaťtri tisícdvestopäťdesiatkrát.", "Od októbra 2023 1250-krát."],
+    [3.2, "Od októbra dvetisícdvadsaťtri tisícdvestoosemdesiatdvakrát.", "Od októbra 2023 1282-krát."],
     [8.5, "Prešlo asi štyridsaťjeden zo sto.", "Prešlo asi 41 zo 100."]
   ],
   "reels-fakticka/ked-prezident-vrati-zakon": [
     [0.3, "Čo sa stane, keď prezident zákon vráti?", "Čo sa stane, keď prezident zákon vráti?"],
     [3.2, "Poslanci hlasujú znova. Potrebujú aspoň sedemdesiatšesť hlasov.", "Poslanci hlasujú znova. Potrebujú aspoň 76 hlasov."],
-    [8.5, "Z trinástich zákonov ich takto prešlo dvanásť.", "Z 13 zákonov ich takto prešlo 12."]
+    [8.5, "Zo štrnástich zákonov ich takto prešlo trinásť.", "Zo 14 zákonov ich takto prešlo 13."]
   ],
   "reels/najvacsia-dedina": [
     [0.3, "Ktorá dedina má na Slovensku najviac obyvateľov?", "Ktorá dedina má na Slovensku najviac obyvateľov?"],
@@ -249,8 +249,8 @@
   ],
   "reels-fakticka/ako-sa-delia-hlasy": [
     [0.3, "Ako vyzerá priemerné hlasovanie v parlamente?", "Ako vyzerá priemerné hlasovanie v parlamente?"],
-    [3.6, "Za je sedemdesiatdva poslancov zo stopäťdesiatich.", "Za je 72 poslancov zo 150."],
-    [8.5, "Pätnásť ich zvyčajne chýba.", "15 ich zvyčajne chýba."]
+    [3.6, "Za je menej než polovica zo stopäťdesiatich poslancov.", "Za je menej než polovica zo 150 poslancov."],
+    [8.5, "Asi šestnásť ich zvyčajne chýba.", "Asi 16 ich zvyčajne chýba."]
   ],
   "youtube/slovensko-sto-policok": [
     [0.3, "Keby sa Slovensko zmestilo na sto políčok, štyridsaťjeden z nich by bol les.", "Keby sa Slovensko zmestilo na 100 políčok, 41 z nich by bol les."],
@@ -445,11 +445,11 @@
   ],
   "reels-fakticka/najcastejsie-meneny-zakon": [
     [0.3, "Ktorý zákon chceli poslanci a vláda meniť najčastejšie?", "Ktorý zákon chceli poslanci a vláda meniť najčastejšie?"],
-    [6.7, "Zákon o dani z príjmov. Týkalo sa ho štyridsať návrhov.", "Zákon o dani z príjmov. Týkalo sa ho 40 návrhov."]
+    [6.7, "Zákon o dani z príjmov. Týkalo sa ho štyridsaťštyri návrhov.", "Zákon o dani z príjmov. Týkalo sa ho 44 návrhov."]
   ],
   "reels-fakticka/prepisy-ako-knihy": [
     [0.3, "Koľko kníh by vyšlo z prepisov parlamentu?", "Koľko kníh by vyšlo z prepisov parlamentu?"],
-    [4.2, "Stosedemdesiatdeväť. Od októbra dvetisícdvadsaťtri tam zaznelo vyše štrnásť miliónov slov.", "179. Od októbra 2023 tam zaznelo vyše 14 miliónov slov."]
+    [4.2, "Stoosemdesiatdva. Od októbra dvetisícdvadsaťtri tam zaznelo vyše štrnásť miliónov slov.", "182. Od októbra 2023 tam zaznelo vyše 14 miliónov slov."]
   ],
   "reels-fakticka/ziadost-o-schodzu": [
     [0.3, "Koľko poslancov si môže vyžiadať schôdzu?", "Koľko poslancov si môže vyžiadať schôdzu?"],
@@ -797,7 +797,7 @@
   "reels-fakticka/plna-sala": [
     [0.3, "Koľkokrát bolo v sále všetkých stopäťdesiat poslancov?", "Koľkokrát bolo v sále všetkých 150 poslancov?"],
     [3.8, "Len pri štyridsiatich deviatich hlasovaniach v piatich dňoch.", "Len pri 49 hlasovaniach v 5 dňoch."],
-    [8.6, "Hlasovaní bolo vyše štyritisíc sedemsto.", "Hlasovaní bolo vyše 4700."]
+    [8.6, "Hlasovaní bolo vyše štyritisíc osemsto.", "Hlasovaní bolo vyše 4800."]
   ],
   "reels-fakticka/styri-symboly": [
     [0.3, "Koľko štátnych symbolov má Slovensko?", "Koľko štátnych symbolov má Slovensko?"],
@@ -809,7 +809,7 @@
   ],
   "reels-fakticka/rokovanie-po-polnoci": [
     [0.3, "V koľkých nociach poslanci rečnili po polnoci?", "V koľkých nociach poslanci rečnili po polnoci?"],
-    [4, "Od októbra dvetisíc dvadsaťtri v siedmich.", "Od októbra 2023 v 7."],
+    [4, "Od októbra dvetisíc dvadsaťtri v deviatich.", "Od októbra 2023 v 9."],
     [8.5, "Vyplýva to z prepisov rozpravy.", "Vyplýva to z prepisov rozpravy."]
   ],
   "reels-fakticka/spravodajca": [
@@ -858,7 +858,7 @@
   ],
   "reels-fakticka/otazniky": [
     [0.3, "Koľko otáznikov je v prepisoch z parlamentu?", "Koľko otáznikov je v prepisoch z parlamentu?"],
-    [6.7, "Vyše päťdesiatštyritisíc od októbra dvetisíc dvadsaťtri.", "Vyše 54 tisíc od októbra 2023."]
+    [6.7, "Takmer päťdesiatšesťtisíc od októbra dvetisíc dvadsaťtri.", "Takmer 56 tisíc od októbra 2023."]
   ],
   "reels-fakticka/dovodova-sprava": [
     [0.3, "Čo musí byť pri každom návrhu zákona?", "Čo musí byť pri každom návrhu zákona?"],
@@ -921,7 +921,7 @@
   "reels-fakticka/zviera-v-parlamente": [
     [0.3, "Ktoré zviera zaznelo v parlamente najčastejšie?", "Ktoré zviera zaznelo v parlamente najčastejšie?"],
     [4.2, "Medveď. Viac ako tisíckrát.", "Medveď. Viac ako tisíckrát."],
-    [8.6, "Vlk je až tretí.", "Vlk je až tretí."]
+    [8.6, "Vlk je až štvrtý.", "Vlk je až štvrtý."]
   ],
   "reels-fakticka/statny-smutok": [
     [0.3, "Kto vyhlasuje štátny smútok?", "Kto vyhlasuje štátny smútok?"],

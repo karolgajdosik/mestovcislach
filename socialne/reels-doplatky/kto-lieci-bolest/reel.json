@@ -8,5 +8,12 @@
   "tagy": "#slovensko #doplatkyliekov #zdravie #kviz #bolest",
   "titulka": true,
   "fb": null,
-  "ig": null
+  "ig": null,
+  "anketa": {
+    "otazka": "Poznal si toto slovo?",
+    "moznosti": [
+      "Áno",
+      "Nie"
+    ]
+  }
 }

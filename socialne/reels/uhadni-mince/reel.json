@@ -11,5 +11,13 @@
   "ig": null,
   "miesta": {
     "Kremnica": "/banskobystricky-kraj/ziar-nad-hronom/kremnica"
+  },
+  "anketa": {
+    "otazka": "Vyšiel ti tip na prvý pokus?",
+    "moznosti": [
+      "Áno",
+      "Až na druhý",
+      "Nie"
+    ]
   }
 }

@@ -5,7 +5,7 @@
          staníc v hraniciach obce (admin_level 8 s tagom ref = kód obce; Bratislava a Košice cez svoje okresy).
          Úplnosť OSM sa medzi obcami líši – na webe s poznámkou.
 
-  pamiatky – Wikidata: pamiatkové objekty a národné kultúrne pamiatky (P1435 = Q112086057 / Q960335), UNESCO (Q9259);
+  pamiatky – počty z registra MK SR (pamiatky_register.py), názvy a UNESCO z Wikidata: pamiatkové objekty a národné kultúrne pamiatky (P1435 = Q112086057 / Q960335), UNESCO (Q9259);
              obec cez P131 (miesto alebo jeho nadradená časť obce). Počet + najznámejšie podľa počtu jazykových verzií.
   trasy – OpenStreetMap: dĺžka cyklotrás (route=bicycle/mtb) a turistických trás (route=hiking) v katastri obce, km.
 
@@ -227,8 +227,9 @@ def pamiatky() -> None:
     print(f"Pamiatky: {len(obj)} objektov, {len(obce)} obcí, UNESCO {sum(1 for v in obce.values() if v.get('unesco'))}, spolu {sum(v['n'] for v in obce.values())}")
     if len(obce) < 1000:
         raise RuntimeError(f"Pamiatky: len {len(obce)} obcí")
-    zapis("pamiatky", {"zdroj": {"nazov": "Wikidata – pamiatkové objekty a národné kultúrne pamiatky (podľa ÚZPF Pamiatkového úradu SR)", "url": "https://www.wikidata.org"},
-                       "obce": dict(sorted(obce.items()))})
+    from pamiatky_register import ZDROJ, dopln, register
+    # počty z úradného registra: vo Wikidata majú niektoré mestá veľké medzery (Košice 136 z 796)
+    zapis("pamiatky", {"zdroj": ZDROJ, "obce": dopln(obce, register())})
 
 
 def trasy() -> None:

@@ -234,7 +234,7 @@ class Odpoved:
 class Zverejnenie(unittest.TestCase):
     ADRESA = "https://www.googleapis.com/upload/youtube/v3/videos?upload_id=1"
 
-    def spusti(self, zaciatok, nahratie=None, sukromie="public"):
+    def spusti(self, zaciatok, nahratie=None, sukromie="public", kvalita=()):
         kroky, q = [], p()
 
         def falosne(metoda, adresa, **k):
@@ -245,15 +245,20 @@ class Zverejnenie(unittest.TestCase):
                 return Odpoved(telo={"items": [{"status": {"uploadStatus": "processed", "privacyStatus": sukromie}, "processingDetails": {"processingStatus": "succeeded"}}]})
             return zaciatok if adresa.endswith("/videos") else Odpoved(403)
         chyba = None
-        with tempfile.TemporaryDirectory() as t, mock.patch.object(y.requests, "request", falosne), mock.patch("builtins.print"):
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(y.requests, "request", falosne), mock.patch.object(y.kvalita, "video", return_value=kvalita), mock.patch("builtins.print"):
             for f in ("video.mp4", "obal.jpg"):
                 (Path(t) / f).write_bytes(mp4())
             try:
                 y.zverejni({}, q, Path(t), lambda r, popis: kroky.append(r["yt"]))
             except s.Chyba as e:
                 chyba = e
-        self.assertEqual("yt_datum" in q, q["yt"] == "vid")
-        return q["yt"], kroky, chyba
+        self.assertEqual("yt_datum" in q, q.get("yt") == "vid")
+        return q.get("yt"), kroky, chyba
+
+    def test_nekvalitne_video_sa_nenahra(self):
+        yt, kroky, chyba = self.spusti(Odpoved(adresa=self.ADRESA), kvalita=["video.mp4 nemá zvuk"])
+        self.assertEqual((yt, kroky), (None, []))
+        self.assertIn("nemá zvuk", str(chyba))
 
     def test_stav_sa_ulozi_pred_nahratim_a_chyba_obrazka_nevadi(self):
         yt, kroky, chyba = self.spusti(Odpoved(adresa=self.ADRESA))

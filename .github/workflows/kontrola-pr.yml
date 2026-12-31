@@ -22,6 +22,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: 2  # porovnanie so základom PR pri prepočte čísel
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -31,15 +32,19 @@ jobs:
         run: python -m compileall -q scripts
       - name: Testy sociálnych sietí
         run: (command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) && pip install -q "requests>=2.34.2" && python scripts/test_socialne.py && python scripts/test_dohody.py && python scripts/test_youtube.py && python scripts/test_socialne_cas.py && python scripts/test_socialne_statistiky.py && python scripts/test_socialne_neverejne.py && python scripts/test_socialne_sledovane.py && python scripts/test_socialne_vzhlad.py && python scripts/test_navstevy_webov.py
+      - name: Test strážcu údajov
+        run: python scripts/test_strazca_poklesu.py && node --check tests/e2e.mjs
       - name: Test výpočtu sčítačov dopravy
         run: python scripts/test_scitace.py
       - name: Test výberu dňa pre počty vlakov
-        run: pip install -q -r scripts/requirements.txt && python scripts/test_vlaky.py
+        run: pip install -q -r scripts/requirements.txt && python scripts/test_vlaky.py && python scripts/test_druhy_zdroj.py
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci --no-audit --no-fund
+      - name: Čísla v zmenených príspevkoch a videách
+        run: node --test socialne/prepocet.test.mjs && python scripts/cisla.py --zmenene
       - name: Build webu
         run: npm run build
       - name: Limit Cloudflare Pages (20 000 súborov)

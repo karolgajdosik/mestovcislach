@@ -29,9 +29,13 @@ robot jedným kľúčom. Každý má tri obrázky (1080 × 1350) a text.
    Vecnú chybu v už zverejnenom popise na Facebooku opraví `oprav-popis` (v `prispevok.json` pole `oprava`: chybný a správny text); na Instagrame sa popis cez API meniť nedá.
    Na web a deň patrí najviac jeden príspevok, jeden príbeh, jedno video o 15:23 a jedno o 19:23, kontroluje to test. V jeden deň nesmú mať dva kusy webu rovnakú tému, číslo ani scénu.
 
+Pravidlá kvality pre všetko, čo ide von, sú v [`KVALITA.md`](KVALITA.md). Merateľné stráži `scripts/kvalita.py`: chybný kus neprejde kontrolou PR a robot ho nevydá.
+
 ## Príbehy
 
-Dvojica obrázkov 1080 × 1920 (otázka a odpoveď) v `pribehy/`, `pribehy-doplatky/` a `pribehy-fakticka/`, témy v `temy-pribehy.mjs`.
+Každý príbeh ide von ako video s hudbou (`1.mp4`, `2.mp4`, pole `video: true`), obrázok zvuk mať nemôže. Video točí `pribeh-video.mjs`, volajú ho všetky skripty nižšie; `1.jpg` je len náhľad. Bez počuteľného zvuku robot príbeh nepustí.
+Hotový schválený príbeh sa pretočí s `--znova`.
+Dvojica 1080 × 1920 (otázka a odpoveď) v `pribehy/`, `pribehy-doplatky/` a `pribehy-fakticka/`, témy v `temy-pribehy.mjs`.
 Výroba: `node socialne/vyrob.mjs [doplatky|fakticka] pribehy [téma …]`. Schvaľujú a zverejňujú sa rovnako ako príspevky (`datum`, `schvalene`
 v `pribeh.json`), tým istým workflowom, najviac jeden denne na web. Po 24 hodinách zmiznú. API Mety nevie pridať klikateľný odkaz,
 anketu ani inú nálepku, tie sa dajú pridať len ručne v aplikácii.
@@ -64,6 +68,8 @@ pre jednu zo šablón `rebricek`, `cislo`, `graf`, `kviz` alebo `mapa`. Hudbu po
 Hovorené slovo: `python3 socialne/hlas.py [reels/téma …]` nahovorí hotové video mužským hlasom podľa viet v `hlasy.json`, overí výslovnosť a čísla prepisom a stíši pod ním hudbu.
 Obraz nemení. Spúšťa sa až po `vyrob-reels.mjs`; ten pri `--znova` vyrobí video opäť bez hlasu. Zverejnené a s partnermi dohodnuté videá odmietne.
 
+Označenie AI: video s vetou „Hlas: umelá inteligencia.“ v texte pošle robot na Facebook aj Instagram s označením „Vytvorené pomocou AI“ (`is_ai_generated`). Meta ho pri realistickom umelom hlase vyžaduje, preto vetu z textu nemaž.
+
 Zvuk: robot aj kontrola PR odmietnu video bez zvuku alebo také, ktoré na mobile nepočuť (`python scripts/zvuk.py`, meria sa hlasitosť nad 400 Hz). Samotná hudba z `vyrob-reels.mjs` nestačí, je celá v basoch.
 Režim `kontrola` zmeria pri videách z posledných troch dní aj to, čo Facebook a Instagram naozaj prehrávajú.
 
@@ -87,16 +93,18 @@ Pole `tema` (jedno slovo, napr. Obyvatelia) je povinné, `yt_datum` zapíše rob
 
 ## Ankety a odkazy
 
-Príspevok môže mať pole `anketa` (`otazka` a 2 až 4 `moznosti` do 25 znakov); pridá sa len na Instagrame. Keď ju Meta odmietne, príspevok vyjde bez nej.
+Príspevok môže mať pole `anketa` (`otazka` a 2 až 4 `moznosti` do 25 znakov); pridá sa len na Instagrame. Keď ju Meta odmietne, príspevok vyjde bez nej. Pri videu musí byť `otazka` doslova v texte (robot ju nepridáva), pri otázkach o zdraví čitateľa anketu nedávaj.
 Adresa webu je na každom obrázku a vo videu. Poslednú vetu s webom pridáva robot sám (`VYZVY`), do textov sa nepíše: na Instagrame s adresou a odkazom v profile,
 na Facebooku s klikateľným odkazom len pri príspevkoch a videách s `fb_odkaz: true`. Facebook stránkam bez predplatného dovolí dva odkazy mesačne (ráta aj videá
 a vlastné komentáre), preto robot tretí v mesiaci nepošle a adresy v ostatných textoch nahrádza názvami. Nepovinné pole `odkaz` určí konkrétnu stránku webu.
+Voľné odkazy mesiaca doplní robot sám (režim `doplnit-odkaz`, každú hodinu): najúspešnejšiemu videu starému najviac 3 dni, keď prekročí `PREHRATIA_NA_ODKAZ`.
+Kusy s partnerom, s `presny_text` a ručne upravené popisy nemení. Keď Facebook odkaz odmietne, zapíše `odkaz_odmietnuty` a znova to neskúša.
 
 ## Spoločné príspevky
 
 Nepovinné pole `spoluautori` (najviac 3 mená profilov na Instagrame bez @) pošle týmto profilom pozvánku za spoluautora. Taký príspevok môže mať aj jediný obrázok.
 Pole `vykanie: true` dá vetu o webe do tvaru s vykaním, keď partner schválil taký text.
-Na Facebook ide ten istý príspevok bez pozvánky. `schvalene: true` sa nastaví až vtedy, keď oslovený profil súhlasil s konkrétnym obrázkom a textom.
+Na Facebook ide ten istý príspevok bez pozvánky. Pri videu sa dá pozvať aj stránka partnera na Facebooku: pole `fb_partner` s číselným ID jeho stránky, len keď partner súhlasil aj s Facebookom (najviac 10 pozvánok denne). Keď Meta túto pozvánku odmietne, video ostane vonku a robot vypíše varovanie. `schvalene: true` sa nastaví až vtedy, keď oslovený profil súhlasil s konkrétnym obrázkom a textom.
 Keď Meta pozvánku odmietne, príspevok na Instagrame nevyjde a beh skončí chybou.
 
 ### Dohody s partnermi

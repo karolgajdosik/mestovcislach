@@ -35,7 +35,7 @@ export const PRIBEHY = {
     'kolko-lekarni': (D) => kviz('Koľko lekární a ich pobočiek je na Slovensku?', ['Asi 700', `Asi ${cis(1400)}`, `Asi ${cis(Math.round(D.lekarni / 100) * 100)}`], 2, { pozadie: 'c0' },
       { pozadie: 'c0', cislo: cis(D.lekarni), velkost: 300, top: 530, textTop: 930, text: 'Najbližšiu k tebe nájdeš na mape na našom webe.' }, `Zdroj: e-VÚC, ${D.lekarneDen}`),
     'vratenie-doplatkov': () => kviz('Do koľkých dní ti poisťovňa vráti doplatky nad limit?', ['Do 90 dní', 'Do 180 dní', 'Do 1 roka'], 0, { pozadie: 'a' },
-      { pozadie: 'c1', cislo: '90 dní', velkost: 260, top: 540, textTop: 920, text: 'Počítajú sa od konca štvrťroka a\u00a0o\u00a0vrátenie netreba žiadať. Limit majú deti do 6 rokov, ľudia s ŤZP a\u00a0dôchodcovia.' }, 'Zdroj: zákon č. 363/2011, § 87a'),
+      { pozadie: 'c1', cislo: '90 dní', velkost: 260, top: 540, textTop: 920, text: 'Počítajú sa od konca štvrťroka a\u00a0o\u00a0vrátenie netreba žiadať. Limit majú deti do 6 rokov, ľudia s ŤZP a\u00a0dôchodcovia.' }, 'Zdroj: zákon č. 581/2004, § 6, a zákon č. 363/2011, § 87a a 87b'),
   },
   fakticka: {
     'zmena-ustavy': () => kviz('Koľko poslancov musí súhlasiť so zmenou ústavy?', ['76 zo 150', '90 zo 150', '100 zo 150'], 1, { pozadie: 'a' },

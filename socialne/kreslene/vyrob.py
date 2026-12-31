@@ -56,7 +56,7 @@ def zloz(p: dict, kam: Path) -> None:
                     "-c:a", "aac", "-b:a", "160k", "-t", str(dl), "-movflags", "+faststart", str(ciel / "video.mp4")], check=True)
     (ciel / "obal.jpg").write_bytes((kam / f"fr/{round(p['nahlad'] * 30):04d}.jpg").read_bytes())
     text = p["text"] if h.PRIZNANIE in p["text"] else f"{p['text']}\n{h.PRIZNANIE}"
-    udaje = {"id": p["id"], "datum": stary.get("datum"), "schvalene": stary.get("schvalene", False) and stary.get("text") == text, "nahlad_ms": round(p["nahlad"] * 1000),
+    udaje = {**stary, "id": p["id"], "datum": stary.get("datum"), "schvalene": stary.get("schvalene", False) and stary.get("text") == text, "nahlad_ms": round(p["nahlad"] * 1000),
              "text": text, "tagy": p["tagy"], "tema": p["tema"], "kreslene": True, **({"yt_nazov": p["yt_nazov"]} if "yt_nazov" in p else {}), "fb": None, "ig": None}
     (ciel / "reel.json").write_text(json.dumps(udaje, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     zvuk = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(ciel / "video.mp4"), "-map", "0:a", "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr

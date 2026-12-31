@@ -81,13 +81,13 @@ if W=='cla': # ústava a špirála čísel článkov
         x,zz=[(-2.6,1.75),(-3.0,2.75),(-1.7,3.25),(-2.7,3.85),(-1.45,4.35),(-2.75,4.95),(-1.5,5.5),(0,3.75),(0,5.0),(1.5,5.5),(2.75,4.95),(1.45,4.35),(2.7,3.85),(1.7,3.25)][i];y=.7+.25*math.sin(i*2.1);c=JAS[i%6];o=s.box((x,y,zz),(1.02,.09,.62),s.mat(c,rough=.4,coat=.5,e=.2),.07);n_=napis(s,t,(x,y-.06,zz),.4,s.mat('#0e1730' if i%6 in(1,2) else '#ffffff',e=.3));o.rotation_euler=(0,0,x*.05)
     P_(s,[(-3.0,-2.0,'#1f7ae0'),(-2.1,-2.3,'#ffb52e',1.2),(2.0,-2.2,'#c8102e'),(3.0,-1.9,'#23b39a')],1.7);s.point((0,-2.4,4.4),42,(1,.88,.62),.4);kam_(s,na=(0,.4,2.9),l=31);kon(s,'cla')
 if W=='zvi': # stĺpce podľa počtu slov, na nich zvieratá
-    s=S('fakticka',**RS);studio(s,.9,1000);N=[1151,326,205,187,176]
+    s=S('fakticka',**RS);studio(s,.9,1000);N=[1179,344,265,212,178]
     for i,n in enumerate(N):
-        X=(i-2)*1.83;h=n/1151*4.3;c=JAS[(1,0,4,2,3)[i]];s.box((X,.6,h/2),(1.5,1.5,h),s.mat(c,rough=.35,coat=.6,e=.12),.07);s.box((X,-.16,.06),(1.6,.05,.1),s.mat(c,e=1.8))
+        X=(i-2)*1.83;h=n/1179*4.3;c=JAS[(1,0,4,2,3)[i]];s.box((X,.6,h/2),(1.5,1.5,h),s.mat(c,rough=.35,coat=.6,e=.12),.07);s.box((X,-.16,.06),(1.6,.05,.1),s.mat(c,e=1.8))
         if i==0:medved(s,X,.6,h,1.8)
         elif i==4:k=krava(s,X-.1,.6,.62,-M2+.55);k.location.z=h
-        else:stvor(s,X,.6,h,(1.15,1.2,.92)[i-1],('#d9a05a','#8d97a8','#8a5230')[i-1],('#a8713a','#e8ecf2','#e8c9a0')[i-1],('pes','vlk','kon')[i-1])
-        s.an('t%d'%i,(X,.6,h+(2.5,1.7,1.85,2.15,1.55)[i]));s.an('d%d'%i,(X,-.9,0))
+        else:stvor(s,X,.6,h,(1.15,.92,1.2)[i-1],('#d9a05a','#8a5230','#8d97a8')[i-1],('#a8713a','#e8c9a0','#e8ecf2')[i-1],('pes','kon','vlk')[i-1])
+        s.an('t%d'%i,(X,.6,h+(2.5,1.7,2.15,1.85,1.55)[i]));s.an('d%d'%i,(X,-.9,0))
     P_(s,[(-3.7,-2.0,'#1f7ae0'),(-2.7,-2.3,'#ffb52e',1.15),(2.4,-2.2,'#c8102e'),(3.4,-2.0,'#23b39a')],1.6);s.point((-3.4,-2.2,6.6),45,(1,.88,.62),.5);kam_(s,na=(0,.4,2.6),l=32);kon(s,'zvi')
 if W=='smu': # vlajka na pol žrde, sviečky
     s=S('fakticka',**RN);noc3(s,e=560);namestie3(s,4.6,5.4);p=parlament(s);p.location=(0,5.6,.05);p.scale=(1.55,1.2,1.6);s.point((0,2.6,2.0),55,(1,.75,.42),.5);kv=s.mat('#d5dbe3',metal=.75,rough=.25);s.cyl((-.9,1.2,3.75),.075,7.5,kv,n=20);s.sph((-.9,1.2,7.55),.17,zl_(s),n=20);s.cyl((-.9,1.2,.2),.8,.4,s.mat('#24365c',rough=.4,coat=.5),.05,n=40)
@@ -350,7 +350,7 @@ if W=='nar2': # stĺpec mesiaca, jedna sviečka = jeden poslanec
 if W=='las1': # srdce nad rečniskom
     s=S('fakticka',**PS);stena(s);srdce3(s,(0,2.0,4.15),1.75);s.point((0,.2,4.2),50,(1,.4,.45),.5);z=stupen(s,0,.9,.35,'#ff6fa5',1.6);recnisko(s,0,.4,z,1.25,'#ff6fa5');osoba(s,(0,1.0,z),'#23365e',2.3,0,False);[srdce3(s,(x,yy,zz),k,c) for x,yy,zz,k,c in((-2.6,1.6,4.9,.42,'#ff6fa5'),(2.7,1.7,5.3,.5,'#ff3b4a'),(-3.4,1.4,3.6,.34,'#ff3b4a'),(3.4,1.4,3.8,.36,'#ff6fa5'),(-2.0,1.4,3.1,.26,'#ffb0c4'),(2.1,1.4,2.95,.28,'#ffb0c4'))];publikum(s,2,-1.2,8,1.4,.95,1.0);kp(s,na=(0,.4,2.3));kon(s,'las1',.5)
 if W=='las2': # jedna kocka = desať vyslovení
-    s=S('fakticka',**PS);studio(s,.9,900);n1_,n2_=21,75
+    s=S('fakticka',**PS);studio(s,.9,900);n1_,n2_=23,77
     for X,n,c,t in((-2.0,n1_,'#ff3b4a','l'),(2.0,n2_,'#4a5a80','n')):
         s.box((X,1.2,.15),(3.5,1.9,.3),s.mat('#14233f',rough=.35,coat=.5),.05);s.box((X,.24,.26),(3.5,.03,.05),s.mat(c,e=1.8))
         for j in range(n):

@@ -12,5 +12,14 @@
   "tema": "Školy",
   "miesta": {
     "Stupava": "/bratislavsky-kraj/malacky/stupava"
+  },
+  "anketa": {
+    "otazka": "Koľko žiakov má vaša škola?",
+    "moznosti": [
+      "Do 100",
+      "100 až 500",
+      "Viac",
+      "Neviem"
+    ]
   }
 }

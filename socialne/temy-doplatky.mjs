@@ -166,7 +166,7 @@ export const TEMY = {
         { typ: 'g', obr: obr('j-zoz-1'), hore: 330, nadpis: 'Od dnes platí nový zoznam.<br>Ako sa zmenili doplatky?', velkost: 64, p: [[STRED(`Stúpol<br><b>${n.up}</b>`), b.doluU[0], b.doluU[1] - 330 + 85, 46, '#ff9a8c'], [STRED(`Klesol<br><b>${n.down}</b>`), b.doluD[0], b.doluD[1] - 330 + 85, 46, '#7dffc0']], html: veta('Jedna škatuľka je jedno balenie lieku.', 1190), zdroj: z },
         { typ: 'g', obr: obr('j-zoz-2'), nadpis: 'Čo pribudlo a čo vypadlo?', velkost: 66, p: [[`Nové balenia <b>${n.new}</b>`, c.new[0], c.new[1] - 72, 44, '#7dffc0'], [`Už nie sú v zozname <b>${n.gone}</b>`, c.gone[0], c.gone[1] + 85, 44, '#ffb09c']], html: veta('Svoj liek si over vo vyhľadávači na webe.', 1170), zdroj: z },
       ],
-      kontrola: n.rok === 2027 && n.up === 68 && n.down === 38 && n.new === 25 && n.gone === 26, // počet škatuliek v scéne
+      kontrola: n.rok === 2027 && n.up === 68 && n.down === 53 && n.new === 38 && n.gone === 35, // počet škatuliek v scéne
       text: `Od dnes platí nový zoznam hradených liekov.\n\n• Doplatok stúpol pri ${n.up} baleniach\n• Doplatok klesol pri ${n.down} baleniach\n• Pribudlo ${n.new} balení\n• Vypadlo ${n.gone} balení\n\nVäčšina zo ${cis(D.balenia)} balení má doplatok rovnaký ako v decembri. Ten svoj si over vo vyhľadávači skôr, ako pôjdeš do lekárne.\n\nZdroj: Ministerstvo zdravotníctva SR, zoznamy od 1. 12. 2026 a 1. 1. ${n.rok}, vlastný výpočet`,
       tagy: `${TAGY} #novyrok #lekaren`,
       popisy: [`Od 1. januára ${n.rok} doplatok stúpol pri ${n.up} baleniach a klesol pri ${n.down}.`, `V zozname pribudlo ${n.new} balení a vypadlo ${n.gone}.`],

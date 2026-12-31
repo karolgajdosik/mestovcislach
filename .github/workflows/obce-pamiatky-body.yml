@@ -36,6 +36,7 @@ jobs:
         run: |
           git config user.name "mestovcislach-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/strazca_poklesu.py obce-pamiatky-body || true  # pri nápadnom poklese ostane predošlá verzia
           git add data/obce/pamiatky-body.json
           git diff --cached --quiet && exit 0
           git commit -m "Dáta: pamiatky pre prelet $(date -u +%Y-%m-%dT%H:%M)"

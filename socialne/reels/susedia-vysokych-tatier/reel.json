@@ -12,5 +12,14 @@
   "ig": null,
   "miesta": {
     "Vysoké Tatry": "/presovsky-kraj/poprad/vysoke-tatry"
+  },
+  "anketa": {
+    "otazka": "Koľko susedov má tvoja obec?",
+    "moznosti": [
+      "Do 5",
+      "6 až 10",
+      "Viac",
+      "Neviem"
+    ]
   }
 }

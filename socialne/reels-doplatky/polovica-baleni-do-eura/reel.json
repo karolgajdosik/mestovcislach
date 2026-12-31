@@ -8,5 +8,12 @@
   "tagy": "#slovensko #doplatkyliekov #lieky #kviz #doplatok",
   "titulka": true,
   "fb": null,
-  "ig": null
+  "ig": null,
+  "anketa": {
+    "otazka": "Tipol si správne?",
+    "moznosti": [
+      "Áno",
+      "Nie"
+    ]
+  }
 }

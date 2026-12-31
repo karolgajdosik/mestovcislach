@@ -24,6 +24,8 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+import cisla
+import kvalita
 import socialne as s
 
 API = "https://www.googleapis.com/youtube/v3"
@@ -276,6 +278,8 @@ def zverejni(h: dict, p: dict, adresar: Path, ulozit, na_web: bool = True, cakat
     """`na_web` = web má video ukázať hneď, inak až pri ďalšom nasadení (každé nasadenie míňa mesačný limit Cloudflare)."""
     video = (adresar / "video.mp4").read_bytes()
     over_subor(p, video)
+    if not p.get("film") and (zle := kvalita.video(adresar / "video.mp4", "reel")):
+        raise s.Chyba(f"{p['id']}: nespĺňa pravidlá kvality: {'; '.join(zle)}")
     p["yt_nazov"] = nazov(p)  # web a appka ukazujú rovnaký názov; nevyhovujúci zastaví beh skôr, než sa niečo zapíše
     p["yt"] = s.PREBIEHA
     ulozit(p, "yt prebieha")  # keď toto zlyhá, nič sa nezverejní
@@ -444,10 +448,16 @@ def main() -> int:
             return 0
         h = prihlas()
         over_kanal(h)
+        ok = True
         while p:  # film a krátke video v ten istý deň, alebo druhé video, keď prvý beh vypadol
+            if not p.get("film") and not p.get("zasoba") and (dovody := cisla.zle([(WEB, p)])):
+                print(f"::error::{p['id']}: na YouTube nejde, čísla nesedia: {dovody[p['id']]}")
+                ok, vsetky = False, [x for x in vsetky if x is not p]
+                p = vyber(vsetky) if rezim == "dalsie" else None
+                continue
             zverejni(h, p, priecinok(p), uloz, na_web=rezim == "video" or not (p.get("film") or dnesne(vsetky, dnes())))
             p = vyber(vsetky) if rezim == "dalsie" else None
-        return 0
+        return 0 if ok else 1
     except s.Chyba as e:
         if strop(e):  # nič sa nenahralo, video ostáva prvé v poradí
             print("::warning::Kanál má dnes vyčerpaný denný strop nahrávania, video pôjde v ďalšom behu.")

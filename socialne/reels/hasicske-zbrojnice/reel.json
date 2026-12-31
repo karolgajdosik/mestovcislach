@@ -4,10 +4,18 @@
   "cas": "19:23",
   "schvalene": true,
   "nahlad_ms": 2600,
-  "text": "Koľko slovenských obcí má hasičskú zbrojnicu alebo stanicu?\n\nNajmenej 1 711, teda asi šesť z desiatich. Toľko ich je zakreslených v mape OpenStreetMap, skutočný počet môže byť vyšší.\n\nVo väčšine z nich pôsobia dobrovoľní hasiči.\n\nMáte zbrojnicu aj u vás?\n\nZdroj: © prispievatelia OpenStreetMap, stav k 29. 12. 2026, vlastný výpočet\nHlas: umelá inteligencia.",
+  "text": "Koľko slovenských obcí má hasičskú zbrojnicu alebo stanicu?\n\nVyše 1 700, teda asi šesť z desiatich. Toľko ich je zakreslených v mape OpenStreetMap, skutočný počet môže byť vyšší.\n\nVo väčšine z nich pôsobia dobrovoľní hasiči.\n\nMáte zbrojnicu aj u vás?\n\nZdroj: © prispievatelia OpenStreetMap, stav k 29. 12. 2026, vlastný výpočet\nHlas: umelá inteligencia.",
   "tagy": "#slovensko #mestovcislach #kviz #hasici #obec",
   "tema": "Služby",
   "titulka": true,
   "fb": null,
-  "ig": null
+  "ig": null,
+  "anketa": {
+    "otazka": "Máte zbrojnicu aj u vás?",
+    "moznosti": [
+      "Áno",
+      "Nie",
+      "Neviem"
+    ]
+  }
 }

@@ -419,14 +419,14 @@ export const TEMY = {
   },
   // Január 18. až 24., scény januar-4.py a tabula.py
   'pamiatky': (D) => {
-    const P = D.pamiatky, o = P.viacNezLudi[0], b = body('j4-pam-2'), T = P.top.slice(0, 5), z = 'Zdroj: Wikidata podľa registra pamiatok';
+    const P = D.pamiatky, o = P.viacNezLudi[0], b = body('j4-pam-2'), T = P.top.slice(0, 6), z = 'Zdroj: MK SR, register pamiatok (2019)';
     return {
       snimky: [
         { typ: 'g', obr: obr('j4-pam-1'), nadpis: 'Dedina, kde je viac<br>pamiatok než ľudí', velkost: 80, html: velke(cis(o.v), `pamiatkových objektov má Osturňa. Ľudí v nej žije ${cis(o.obyv)}.`, { v: 170, y: 1050, f: '#ffc04d', tien: 120 }), zdroj: z },
-        { typ: 'g', obr: obr('j4-pam-2'), nadpis: 'Kde ich je najviac', velkost: 88, p: T.map((x, i) => [STRED(`${x.n.replace(' ', '<br>')}<br><b>${cis(x.v)}</b>`), b[`d${i}`][0] - (i ? 0 : 320), i ? b[`d${i}`][1] + (x.n.includes(' ') ? 82 : 64) : 400, i ? 36 : 44, i === 4 ? '#ffc04d' : '#fff', 1]), html: veta('Jeden domček je dvadsať objektov.', 1140), zdroj: z },
+        { typ: 'g', obr: obr('j4-pam-2'), nadpis: 'Kde ich je najviac', velkost: 88, p: T.map((x, i) => [STRED(`${x.n.replace(' ', '<br>')}<br><b>${cis(x.v)}</b>`), i ? b[`d${i}`][0] : 172, i > 1 ? b[`d${i}`][1] + (x.n.includes(' ') ? 82 : 64) : 405, i > 1 ? 34 : 42, i === 5 ? '#ffc04d' : '#fff', 1]), html: veta('Jeden domček je dvadsať objektov.', 1168), zdroj: z },
       ],
-      kontrola: P.viacNezLudi.length === 1 && o.n === 'Osturňa' && T.map((x) => x.n).join() === 'Bratislava,Levoča,Prešov,Banská Bystrica,Osturňa',
-      text: `V ktorej obci je viac pamiatok než ľudí?\n\nV Osturni v okrese Kežmarok. Má ${cis(o.v)} pamiatkových objektov a ${cis(o.obyv)} obyvateľov. Sú to najmä drevenice, ktoré tvoria pamiatkovú rezerváciu ľudovej architektúry.\n\nNajviac pamiatkových objektov majú:\n${T.map((x, i) => `${i + 1}. ${x.n}: ${cis(x.v)}`).join('\n')}\n\nV celej krajine ich je ${cis(P.spolu)} v ${cis(P.obci)} obciach a mestách. Osturňa je jediná, kde ich je viac než ľudí.\n\nKtorú pamiatku by si ukázal kamarátom?\n\nZdroj: Wikidata podľa Ústredného zoznamu pamiatkového fondu, obyvatelia ŠÚ SR ${D.rokObyv}`,
+      kontrola: P.viacNezLudi.length === 1 && o.n === 'Osturňa' && T.map((x) => x.n).join() === 'Bratislava,Košice,Levoča,Prešov,Banská Bystrica,Osturňa',
+      text: `V ktorej obci je viac pamiatok než ľudí?\n\nV Osturni v okrese Kežmarok. Má ${cis(o.v)} pamiatkových objektov a ${cis(o.obyv)} obyvateľov. Sú to najmä drevenice, ktoré tvoria pamiatkovú rezerváciu ľudovej architektúry.\n\nNajviac pamiatkových objektov majú:\n${T.map((x, i) => `${i + 1}. ${x.n}: ${cis(x.v)}`).join('\n')}\n\nV celej krajine ich je ${cis(P.spolu)} v ${cis(P.obci)} obciach a mestách. Osturňa je jediná, kde ich je viac než ľudí.\n\nKtorú pamiatku by si ukázal kamarátom?\n\nZdroj: Ministerstvo kultúry SR, register nehnuteľných pamiatok (stav k 19. 12. 2019), obyvatelia ŠÚ SR ${D.rokObyv}`,
       tagy: `${TAGY} #osturna #pamiatky #drevenice`,
       popisy: [`Drevenice s kostolom pod horami. Osturňa má ${o.v} pamiatkových objektov a ${o.obyv} obyvateľov.`, `Najviac pamiatkových objektov: ${T.map((x) => `${x.n} ${cis(x.v)}`).join(', ')}.`],
     };

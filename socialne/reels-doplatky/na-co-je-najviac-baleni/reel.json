@@ -4,9 +4,16 @@
   "cas": "19:23",
   "schvalene": true,
   "nahlad_ms": 2600,
-  "text": "Na čo je v zozname liekov, ktoré prepláca poisťovňa, najviac balení?\n\nNa srdce a cievy. Je ich vyše 860 zo 4 532. Tesne za nimi sú lieky na nervovú sústavu. Na dýchanie ich je asi 230 a na infekcie asi 260.\n\nRátame každú veľkosť balenia zvlášť.\n\nTipol si správne?\n\nZdroj: MZ SR, zoznam kategorizovaných liekov platný od 1. 1. 2027, vlastný výpočet\nHlas: umelá inteligencia.",
+  "text": "Na čo je v zozname liekov, ktoré prepláca poisťovňa, najviac balení?\n\nNa srdce a cievy. Je ich vyše 850 z približne 4 500. Tesne za nimi sú lieky na nervovú sústavu. Na dýchanie ich je asi 230 a na infekcie asi 260.\n\nRátame každú veľkosť balenia zvlášť.\n\nTipol si správne?\n\nZdroj: MZ SR, zoznam kategorizovaných liekov platný od 1. 1. 2027, vlastný výpočet\nHlas: umelá inteligencia.",
   "tagy": "#slovensko #doplatkyliekov #lieky #kviz #srdce",
   "titulka": true,
   "fb": null,
-  "ig": null
+  "ig": null,
+  "anketa": {
+    "otazka": "Tipol si správne?",
+    "moznosti": [
+      "Áno",
+      "Nie"
+    ]
+  }
 }
