@@ -1,0 +1,49 @@
+name: Hlas do preletov – výber nahrávok
+
+# Jednorazovo: z behu 52977787907 vyberie len nahrávky, ktoré sa v ňom naozaj zmenili.
+on:
+  push:
+    branches: [claude/project-thread-f779fp]
+    paths: [.github/workflows/prelety-hlas-vyber.yml]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  vyber:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 20
+          filter: blob:none
+          sparse-checkout: |
+            public/hlas
+            data/prelety-hlas
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: hlas-*
+          path: /tmp/a
+          run-id: 52977787907
+          github-token: ${{ github.token }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          find /tmp/a -maxdepth 3 | head
+          python3 - <<'P'
+          import glob, os, shutil, subprocess
+          vypis = subprocess.run(["git", "ls-tree", "-r", "8551ac9a", "data/prelety-hlas/"], capture_output=True, text=True, check=True).stdout
+          pred = {r.split("\t")[1]: r.split("\t")[0].split()[2] for r in vypis.splitlines()}
+          n = 0
+          for d in sorted(glob.glob("/tmp/a/hlas-*")):
+              for f in glob.glob(d + "/data/prelety-hlas/*.json"):
+                  k = os.path.basename(f)[:-5]
+                  h = subprocess.run(["git", "hash-object", f], capture_output=True, text=True, check=True).stdout.strip()
+                  if pred.get(f"data/prelety-hlas/{k}.json") != h:
+                      shutil.copy(f, f"data/prelety-hlas/{k}.json"); shutil.copy(f"{d}/public/hlas/obce/{k}.m4a", f"public/hlas/obce/{k}.m4a"); n += 1
+          print("zmenené", n)
+          P
+          git add public/hlas/obce data/prelety-hlas
+          git diff --cached --quiet || git commit -q -m "Hlas do preletov: doplnené nahrávky s opravenými vetami"
+          for k in 1 2 3 4; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q && break; sleep 5; done
