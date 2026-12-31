@@ -365,7 +365,12 @@ def uprac(h: dict, vymenene: list[dict]) -> None:
     """Chybnú kópiu zmaže, až keď je nová nahratá a spracovaná."""
     for p in vymenene:
         pockaj(h, p["yt"], 1)
-        posli("DELETE", f"{API}/videos", headers=h, params={"id": p["yt_stare"]})
+        try:
+            posli("DELETE", f"{API}/videos", headers=h, params={"id": p["yt_stare"]})
+        except s.Odmietnute as e:
+            if "videoNotFound" not in str(e):
+                raise
+            print(f"{p['id']}: chybná kópia na YouTube už nie je")
         del p["yt_stare"]
         uloz_bez_nasadenia(p, "chybná kópia na YouTube odstránená")
 

@@ -151,6 +151,16 @@ class Naraz(unittest.TestCase):
                     self.assertEqual(y.naraz({}, kusy), 0)
             self.assertEqual((mazanie, "yt_stare" in kusy[0]), (zmazane, bool(chyba)))
 
+    def test_kopia_ktora_uz_nie_je_nevadi_iny_zakaz_ano(self):
+        for dovod, ostane in (("404, videoNotFound", False), ("403, forbidden", True)):
+            q = p("a", yt="nove", yt_stare="stare")
+            with mock.patch.multiple(y, pockaj=mock.Mock(), uloz_bez_nasadenia=mock.Mock(), posli=mock.Mock(side_effect=s.Odmietnute(dovod))), mock.patch("builtins.print"):
+                if ostane:
+                    self.assertRaises(s.Odmietnute, y.uprac, {}, [q])
+                else:
+                    y.uprac({}, [q])
+            self.assertEqual("yt_stare" in q, ostane)
+
     def test_kontrola_ukaze_stav_a_chybajuce_v_zozname(self):
         odpovede = {"channels": {"items": [{"contentDetails": {"relatedPlaylists": {"uploads": "UU"}}}]}, "playlistItems": {"items": [{"contentDetails": {"videoId": "a"}}]},
                     "videos": {"items": [{"id": q, "status": {"privacyStatus": "public", "uploadStatus": "uploaded"}, "processingDetails": {"processingStatus": "processing"}} for q in "ab"]}}
