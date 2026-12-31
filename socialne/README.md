@@ -125,6 +125,7 @@ spomenie jeho profil v texte a pozve ho za spoluautora. Mesto o ňom vopred nevi
 - Len mestá, ktorých profil je potvrdený na ich úradnom webe, a nie tie, s ktorými sa rokuje alebo ktoré odmietli. Každú várku najprv schváli majiteľ (`schvalene: true`).
 - Keď Meta odmietne len označenie na obrázku ako neplatný údaj, kus vyjde bez neho. Pri každej inej chybe ostane `"prebieha"` a **celá séria stojí**, kým to niekto neskontroluje. Obmedzenie od Mety sa neobchádza.
 - Vynechaný deň (beh po 14:45) sa nedoháňa dvoma kusmi, ďalší vyjde na druhý deň. Deň vydania je v poli `vyslo`.
+- GitHub plánované spustenia niekedy vynechá celý deň (31. 12. 2026). Preto `socialne.yml` po príspevkoch o 9:23 a po videách o 15:23 spustí aj `mesto-dna.yml` a `socialne-vecer.yml`.
 - `mesto-dna.yml` s režimom `kontrola` overí, či profily existujú, a vypíše stav pozvánok.
 
 ## Stav a kľúč
