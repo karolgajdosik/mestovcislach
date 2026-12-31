@@ -210,7 +210,7 @@ for _k, _m in (("599981", "/kosice/"), ("524140", "/presov/")):
     O[_k] = [{"n": cist(x["n"]), "p": x["p"], "q": x["q"], "d": "KOSTOL" if re.search("Dóm|Kostol|chrám|Konkat", x["n"]) else "", "h": " ".join(v[0] for v in _v[x["n"]]), "t": " ".join(v[-1] for v in _v[x["n"]])}
              for x in B[_k] if x["n"] in _v and x["n"] not in ("Immaculata", "Mariánske súsošie", "Kaplnka svätej Rozálie")][:4]
 O["598186"] = [dict(x) for x in O["599981"]]  # Košice-Staré Mesto: tie isté pamiatky ako mesto
-O["529401"].insert(0, {"n": "Hrad Devín", "p": next(x["p"] for x in B["529401"] if x["n"] == "Devín"), "q": "devin", "d": "HRAD", "h": "Citadela hradu Devín pochádza z trinásteho storočia. Dnes je z neho zrúcanina.", "t": "Citadela pochádza z 13. storočia. Dnes je z neho zrúcanina.", "ruina": 1})
+O["529401"].insert(0, {"n": "Hrad Devín", "p": next(x["p"] for x in B["529401"] if x["n"] == "Devín"), "q": "devin", "d": "HRAD", "h": "Hrad Devín je dnes zrúcanina. Jeho citadela pochádza z trinásteho storočia.", "t": "Dnes je zrúcanina. Jeho citadela pochádza z 13. storočia.", "ruina": 1})
 
 
 def _od(v):
@@ -236,8 +236,8 @@ def hrad(k, zaciatok, n, p, ruina):
         print("Bez veku:", n, repr(t))
     z = " Dnes je z neho zrúcanina." if ruina else ""
     return {"n": n, "p": [round(c, 6) for c in (p or x["p"])], "q": "h" + v[0]["Č. ÚZPF NNKP"], "d": "HRAD",
-            "h": (f"{n} má najstaršiu časť {w[0]}." if w else f"{n} je národná kultúrna pamiatka.") + z,
-            "t": (f"Najstaršia časť je {w[1]}." if w else "Národná kultúrna pamiatka.") + z, **({"ruina": 1} if ruina else {})}
+            "h": (f"{n} má podľa registra pamiatok najstaršiu časť {w[0]}." if w else f"{n} je národná kultúrna pamiatka.") + z,
+            "t": (f"Najstaršia časť je podľa registra pamiatok {w[1]}." if w else "Národná kultúrna pamiatka.") + z, **({"ruina": 1} if ruina else {})}
 
 
 def _hlavna(k, c, n, p):
