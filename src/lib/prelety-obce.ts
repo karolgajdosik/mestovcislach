@@ -8,6 +8,8 @@ const TEXTY = json<{ obce: Record<string, Zaznam[]> }>('data', 'prelety-obce.jso
 const VEZE = json<Record<string, { p?: [number, number]; v?: [number, number]; f?: number; r?: 1 }>>('data', 'prelety-veze.json') ?? {};
 /** stred zástavby (bod miesta z OpenStreetMap); poloha obce v zozname je ťažisko katastra, často v lese */
 const STRED = json<Record<string, [number, number]>>('data', 'prelety-stred.json') ?? {};
+/** obce s vlastnými kópiami leteckých snímok (scripts/letecke), idú aj mimo Slovenska */
+const KOPIE = new Set(json<string[]>('data', 'prelety-kopie.json') ?? []);
 const DRUH: Record<string, Zastavka['d']> = { KOSTOL: 'kostol', KATEDRÁLA: 'kostol', HRAD: 'hrad', KAŠTIEĽ: 'kastiel' };
 const HLAS = new Map<string, [number, number][] | null>();
 const hlas = (kod: string) => { if (!HLAS.has(kod)) HLAS.set(kod, fs.existsSync(path.join(process.cwd(), 'public', 'hlas', 'obce', `${kod}.m4a`)) ? json<{ vety: [number, number][] }>('data', 'prelety-hlas', `${kod}.json`)?.vety ?? null : null); return HLAS.get(kod)!; };
@@ -15,6 +17,6 @@ const hlas = (kod: string) => { if (!HLAS.has(kod)) HLAS.set(kod, fs.existsSync(
 /** Údaje preletu pre obec, mesto alebo mestskú časť. Bez opísanej pamiatky je to krátky let bez hlasu. */
 export function preletObce(o: { kod?: string | null; nazov: string; pod: string; url: string; poloha?: [number, number] | null }): DataPreletu | null {
   if (!o.poloha) return null; const Z = (o.kod && TEXTY[o.kod]) || [], h = o.kod && Z.length ? hlas(o.kod) : null, ma = h && h.length === Z.length + 1;
-  return { n: o.nazov, pod: o.pod, u: o.url, s: (o.kod && STRED[o.kod]) || o.poloha, z: Z.map((z) => { const v = VEZE[`${o.kod}/${z.q}`]; return { n: z.n, t: z.t, p: v?.p ?? z.p, d: DRUH[z.d] ?? '', ...(v?.v && !z.ruina && { v: v.v, f: v.f }), ...((z.ruina || v?.r) && { r: 1 as const }), ...(z.drevo && { w: 1 as const }) }; }), ...(ma && { k: o.kod!, h }) };
+  return { n: o.nazov, pod: o.pod, u: o.url, ...(o.kod && KOPIE.has(o.kod) && { o: 1 as const }), s: (o.kod && STRED[o.kod]) || o.poloha, z: Z.map((z) => { const v = VEZE[`${o.kod}/${z.q}`]; return { n: z.n, t: z.t, p: v?.p ?? z.p, d: DRUH[z.d] ?? '', ...(v?.v && !z.ruina && { v: v.v, f: v.f }), ...((z.ruina || v?.r) && { r: 1 as const }), ...(z.drevo && { w: 1 as const }) }; }), ...(ma && { k: o.kod!, h }) };
 }
 export const pocetSHlasom = () => Object.keys(TEXTY).filter((k) => TEXTY[k].length && hlas(k)).length;

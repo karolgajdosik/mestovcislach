@@ -1,0 +1,45 @@
+name: Letecké snímky pre prelety (jednorazové)
+on:
+  push:
+    branches: [claude/project-thread-f779fp]
+permissions: { contents: read }
+concurrency: { group: letecke-snimky, cancel-in-progress: false }
+jobs:
+  kus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: { i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23] }
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install -q rasterio numpy pillow
+      - run: python letecke/letecke.py kus ${{ matrix.i }} ${{ strategy.job-total }} von
+      - uses: actions/upload-artifact@v7
+        with: { name: "snimky-${{ matrix.i }}", path: von, compression-level: 0, retention-days: 30 }
+  zverejni:
+    needs: kus
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { path: casti }
+      - run: pip install -q numpy pillow
+      - name: Spojiť, doplniť okolie a skontrolovať
+        run: |
+          mkdir w; for d in casti/*/w; do [ -d "$d" ] && cp -r "$d/." w/; done
+          python letecke/letecke.py zloz casti w
+          python letecke/dal.py w
+          python letecke/kontrola.py w
+          cp letecke/_headers letecke/licencia.txt w/
+      - uses: actions/upload-artifact@v7
+        with: { name: snimky-spolu, path: w, compression-level: 0, retention-days: 90 }
+      - name: Nahrať do úložiska
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@4 pages project create mesto-snimky --production-branch main || echo "projekt už je"
+          npx --yes wrangler@4 pages deploy w --project-name mesto-snimky --branch main --commit-dirty=true

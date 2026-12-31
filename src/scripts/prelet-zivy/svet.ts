@@ -3,7 +3,7 @@ import * as T from 'three';
 import { citaj, plocha } from './mvt';
 type B2 = [number, number];
 export type Miesto = { n: string; p: B2; druh: 'kostol' | 'hrad' | 'kastiel' | ''; veza?: B2; helma?: number; ruina?: boolean; drevo?: boolean };
-export type Zdroje = { dlazdica: (z: number, x: number, y: number) => string; vyska: (z: number, x: number, y: number) => string; /** snímka výrezu (EPSG:3857: západ, juh, východ, sever) v rozmere R × R */ foto: (b: [number, number, number, number], R: number) => Promise<ImageBitmap | null> };
+export type Zdroje = { dlazdica: (z: number, x: number, y: number) => string; vyska: (z: number, x: number, y: number) => string; /** snímka výrezu (EPSG:3857: západ, juh, východ, sever) v rozmere R × R */ foto: (b: [number, number, number, number], R: number, k: string) => Promise<ImageBitmap | null> };
 const OBVOD = 40075016.686, N = 2 ** 16;
 const orez = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x)), nah = (x: number, y = 0) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
 const obsah = (r: B2[]) => { let s = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) s += r[j][0] * r[i][1] - r[i][0] * r[j][1]; return s / 2; };
@@ -70,7 +70,7 @@ export class Zivy {
   }
   private async vyska(z: number, x: number, y: number) { const k = `${z}/${x}/${y}`; if (this.vys.has(k)) return; const b = await fetch(this.z.vyska(z, x, y)).then((r) => r.blob()), o = await createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }), c = new OffscreenCanvas(256, 256), g = c.getContext('2d', { willReadFrequently: true })!; g.drawImage(o, 0, 0); const a = g.getImageData(0, 0, 256, 256).data, d = new Float32Array(65536); for (let i = 0; i < 65536; i++) d[i] = a[i * 4] * 256 + a[i * 4 + 1] + a[i * 4 + 2] / 256 - 32768; this.vys.set(k, d); }
     chyby = 0; zruseny = false;
-  private async foto(z: number, x: number, y: number, e: number, R: number) { const s = OBVOD / 2 ** z, w = (x - e) * s - OBVOD / 2, n = OBVOD / 2 - (y - e) * s, d = s * (1 + 2 * e); this.poziadavky++; const o = this.zruseny ? null : await this.z.foto([w, n - d, w + d, n], R); if (!o) this.chyby++; return o; }
+  private async foto(z: number, x: number, y: number, e: number, R: number) { const s = OBVOD / 2 ** z, w = (x - e) * s - OBVOD / 2, n = OBVOD / 2 - (y - e) * s, d = s * (1 + 2 * e); this.poziadavky++; const o = this.zruseny ? null : await this.z.foto([w, n - d, w + d, n], R, `${z}/${x}/${y}`); if (!o) this.chyby++; return o; }
   private mat(tx: T.Texture | null) { return new T.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, uniforms: { ...this.U, tx: { value: tx } }, side: T.DoubleSide }); }
   /** kus zeme: z = úroveň dlaždice, R = rozmer snímky, e = presah snímky v podiele dlaždice (strechy na hrane) */
   private async kus(z: number, x: number, y: number, R: number, siet: number, e: number, von: (a: number, b: number) => boolean, koruny = 0) {
