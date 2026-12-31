@@ -64,14 +64,15 @@ export async function otvorZivy(d: DataPreletu, von?: { nadpis?: HTMLElement; po
   const zle = (s: string) => { cakaj.classList.add('pz-zle'); $('.pz-cakaj span').textContent = s; $('.pz-cakaj progress').remove(); };
   try {
     const probe = document.createElement('canvas').getContext('webgl2'); if (!probe) return zle('Tento prehliadač nevie zobraziť 3D prelet. Skúste iný prehliadač alebo počítač.'); probe.getExtension('WEBGL_lose_context')?.loseContext();
-    const [{ Zivy }, { najdiZdroj, stahovac, vZahranici }] = await Promise.all([import('./svet'), import('./snimky')]); if (hotovo) return;
-    const R = 6378137, y = R * Math.log(Math.tan(Math.PI / 4 + (d.s[0] * G) / 2)), x = R * d.s[1] * G, zd = await najdiZdroj(x, y); if (hotovo) return; if (!zd) {
+    const [{ Zivy }, { najdiZdroj, stahovac, kopie, vZahranici }] = await Promise.all([import('./svet'), import('./snimky')]); if (hotovo) return;
+    const R = 6378137, y = R * Math.log(Math.tan(Math.PI / 4 + (d.s[0] * G) / 2)), x = R * d.s[1] * G, zd = d.o && (await vZahranici()) ? null : await najdiZdroj(x, y), foto = zd ? stahovac(zd, stop.signal) : d.o ? kopie(stop.signal) : null; if (hotovo) return; if (!foto) {
       if (!(await vZahranici())) return zle('Úrad geodézie teraz letecké snímky neposiela. Skúste to, prosím, neskôr.');
       zle('Tento prelet zatiaľ ide len na Slovensku, lebo úrad geodézie posiela letecké snímky len tam. Tieto prelety miest si pozriete odkiaľkoľvek:');
       const n = document.createElement('nav'); n.className = 'pz-filmy'; n.setAttribute('aria-label', 'Prelety miest'); for (const [s, m] of FILMY) { const a = document.createElement('a'); a.href = `/videozona/?prelet=/${s}/`; a.textContent = m; n.append(a); } cakaj.append(n); return;
     }
+    if (!zd) $('.pz-kredit').append(' Vzdialené okolie: Sentinel-2 cloudless, EOX (obsahuje upravené údaje Copernicus Sentinel 2016).');
     const tj = (await fetch('https://tiles.openfreemap.org/planet', { signal: stop.signal }).then((r) => r.json())) as { tiles: string[] };
-    Z = new Zivy(plocha, d.s, { dlazdica: (z, a, b) => tj.tiles[0].replace('{z}', `${z}`).replace('{x}', `${a}`).replace('{y}', `${b}`), vyska: (z, a, b) => `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${a}/${b}.png`, foto: stahovac(zd, stop.signal) }, malo ? { px: 512, siet: 64, dal: 512, okruh: 420 } : { px: 1024, siet: 110, dal: 1024, okruh: 520 });
+    Z = new Zivy(plocha, d.s, { dlazdica: (z, a, b) => tj.tiles[0].replace('{z}', `${z}`).replace('{x}', `${a}`).replace('{y}', `${b}`), vyska: (z, a, b) => `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${a}/${b}.png`, foto }, malo ? { px: 512, siet: 64, dal: 512, okruh: 420 } : { px: 1024, siet: 110, dal: 1024, okruh: 520 });
     const pr = $<HTMLProgressElement>('.pz-cakaj progress'); await Promise.all([Z.postav(d.z.map((z) => ({ n: z.n, p: z.p, druh: z.d, veza: z.v, helma: z.f, ruina: !!z.r, drevo: !!z.w })), (q) => { pr.value = q; }), zvuky]); if (hotovo) return;
     if (Z.chyby > Z.poziadavky * 0.3) return zle('Letecké snímky sa nepodarilo načítať celé. Skúste to, prosím, neskôr.');
     kresli = kamera(Z, d, O, { uvod, popis, piny, cipy, scena, tma: $('.pz-tma'), cas: $('.pz-cas'), posuv });
