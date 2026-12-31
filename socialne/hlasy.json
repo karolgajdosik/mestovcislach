@@ -1131,11 +1131,6 @@
     [0.3, "Kto podpisuje nariadenie vlády?", "Kto podpisuje nariadenie vlády?"],
     [6.7, "Predseda vlády. Vláda ním spresňuje zákon.", "Predseda vlády. Vláda ním spresňuje zákon."]
   ],
-  "reels-fakticka/zakony-za-tri-roky": [
-    [0.3, "V ktorom roku pribudlo najviac zákonov?", "V ktorom roku pribudlo najviac zákonov?"],
-    [4, "V roku dvetisícdvadsaťštyri. Vyšlo ich stotridsaťštyri.", "V roku 2024. Vyšlo ich 134."],
-    [8.8, "Vlani stojedenásť, predvlani stoosem.", "Vlani 111, predvlani 108."]
-  ],
   "reels-fakticka/mesto-v-ustave": [
     [0.3, "Ktoré mesto spomína ústava?", "Ktoré mesto spomína ústava?"],
     [6.7, "Bratislavu. Je v nej ako hlavné mesto.", "Bratislavu. Je v nej ako hlavné mesto."]
@@ -1148,11 +1143,6 @@
   "reels-fakticka/clen-okrskovej-komisie": [
     [0.3, "Od koľkých rokov môžete sedieť vo volebnej komisii?", "Od koľkých rokov môžete sedieť vo volebnej komisii?"],
     [6.7, "Od osemnástich. Rovnako ako pri práve voliť.", "Od 18. Rovnako ako pri práve voliť."]
-  ],
-  "reels-fakticka/kto-ma-slovo": [
-    [0.3, "Kto má v parlamente slovo najčastejšie?", "Kto má v parlamente slovo najčastejšie?"],
-    [4, "Ten, kto schôdzu vedie.", "Ten, kto schôdzu vedie."],
-    [8.3, "Slovo mal približne dvadsaťšesťtisíckrát.", "Slovo mal približne 26000-krát."]
   ],
   "reels-fakticka/co-je-uznesenie": [
     [0.3, "Aký je rozdiel medzi zákonom a uznesením?", "Aký je rozdiel medzi zákonom a uznesením?"],
@@ -1167,10 +1157,6 @@
     [0.3, "Ako sa dostane nový bod na program schôdze?", "Ako sa dostane nový bod na program schôdze?"],
     [4, "Poslanec ho navrhne. Má na to minútu.", "Poslanec ho navrhne. Má na to minútu."],
     [8.5, "Rozhodne o tom hlasovanie.", "Rozhodne o tom hlasovanie."]
-  ],
-  "reels-fakticka/ospravedlnenie-poslanca": [
-    [0.3, "Koľko najviac smie trvať ospravedlnenie poslanca?", "Koľko najviac smie trvať ospravedlnenie poslanca?"],
-    [6.7, "Dve minúty. Inak mu môže hroziť pokuta.", "2 minúty. Inak mu môže hroziť pokuta."]
   ],
   "reels-fakticka/rovnost-hlasov": [
     [0.3, "Štátna komisia pre voľby hlasuje nerozhodne. Čo potom?", "Štátna komisia pre voľby hlasuje nerozhodne. Čo potom?"],
@@ -1194,9 +1180,23 @@
     [4.3, "Futbal. Zaznel dvestoštyridsaťkrát.", "Futbal. Zaznel 240-krát."],
     [8.6, "Hokej osemdesiatdeväťkrát.", "Hokej 89-krát."]
   ],
+  "reels-fakticka/zakony-za-tri-roky": [
+    [0.3, "V ktorom roku pribudlo najviac zákonov?", "V ktorom roku pribudlo najviac zákonov?"],
+    [4, "V roku dvetisícdvadsaťštyri. Vyšlo ich stotridsaťštyri.", "V roku 2024. Vyšlo ich 134."],
+    [8.6, "Vlani stojedenásť, rok predtým sto osem.", "Vlani 111, rok predtým 108."]
+  ],
+  "reels-fakticka/kto-ma-slovo": [
+    [0.3, "Kto má v parlamente slovo najčastejšie?", "Kto má v parlamente slovo najčastejšie?"],
+    [4, "Ten, kto schôdzu vedie.", "Ten, kto schôdzu vedie."],
+    [8.3, "Slovo mal približne dvadsaťšesťtisíckrát.", "Slovo mal približne 26 tisíckrát."]
+  ],
+  "reels-fakticka/ospravedlnenie-poslanca": [
+    [0.3, "Koľko najviac smie trvať ospravedlnenie poslanca?", "Koľko najviac smie trvať ospravedlnenie poslanca?"],
+    [6.7, "Dve minúty. Inak mu môže hroziť pokuta.", "Dve minúty. Inak mu môže hroziť pokuta."]
+  ],
   "reels-fakticka/ucast-vo-volbach": [
     [0.3, "Kedy bola účasť v parlamentných voľbách najvyššia?", "Kedy bola účasť v parlamentných voľbách najvyššia?"],
-    [4.2, "V roku tisícdeväťstodeväťdesiatosem. Prišlo osemdesiatštyri percent voličov.", "V roku 1998. Prišlo 84 percent voličov."],
-    [9.0, "Najmenej v roku dvetisícšesť, necelých päťdesiatpäť percent.", "Najmenej v roku 2006, necelých 55 percent."]
+    [3.9, "V roku tisícdeväťstodeväťdesiatosem, osemdesiatštyri percent.", "V roku 1998, 84 %."],
+    [8.9, "Najnižšia bola v roku dvetisícšesť.", "Najnižšia bola v roku 2006."]
   ]
 }
