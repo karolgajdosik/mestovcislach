@@ -66,6 +66,8 @@ pre jednu zo šablón `rebricek`, `cislo`, `graf`, `kviz` alebo `mapa`. Hudbu po
 Hovorené slovo: `python3 socialne/hlas.py [reels/téma …]` nahovorí hotové video mužským hlasom podľa viet v `hlasy.json`, overí výslovnosť a čísla prepisom a stíši pod ním hudbu.
 Obraz nemení. Spúšťa sa až po `vyrob-reels.mjs`; ten pri `--znova` vyrobí video opäť bez hlasu. Zverejnené a s partnermi dohodnuté videá odmietne.
 
+Označenie AI: video s vetou „Hlas: umelá inteligencia.“ v texte pošle robot na Facebook aj Instagram s označením „Vytvorené pomocou AI“ (`is_ai_generated`). Meta ho pri realistickom umelom hlase vyžaduje, preto vetu z textu nemaž.
+
 Zvuk: robot aj kontrola PR odmietnu video bez zvuku alebo také, ktoré na mobile nepočuť (`python scripts/zvuk.py`, meria sa hlasitosť nad 400 Hz). Samotná hudba z `vyrob-reels.mjs` nestačí, je celá v basoch.
 Režim `kontrola` zmeria pri videách z posledných troch dní aj to, čo Facebook a Instagram naozaj prehrávajú.
 

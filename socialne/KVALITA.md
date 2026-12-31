@@ -3,6 +3,23 @@
 Platia pre príspevky, videá, príbehy a upútavky, Mesto dňa, YouTube, príspevky do skupín, odpovede aj ukážky partnerom.
 Zadal ich majiteľ (december 2026). Pravidlo sa nikdy neobchádza: opraví sa kus, nie kontrola.
 
+## Päť úrovní kontroly
+
+| Úroveň | Čo sa kontroluje | Kedy a čím |
+| --- | --- | --- |
+| 1. Výroba | každé číslo má výpočet zo zdroja: šablóna v `temy*.mjs`, pri kreslených a ručne písaných kusoch riadok v `cisla.mjs`; do kusu sa zapíše odtlačok čísel v obraze | `vyrob.mjs`, `vyrob-reels.mjs` |
+| 2. Hotový kus | text, čísla v obraze a v hlase sa vypočítajú nanovo, zmeria sa zvuk a obraz; hlas sa prepíše späť na text | kontrola PR (`cisla.py --zmenene`, `kvalita.py`), `hlas.py` |
+| 3. Zmena údajov | všetky naplánované kusy sa porovnajú s dnešnými údajmi, kusy na 3 dni aj zvuk a obraz | dvakrát denne `socialne-cisla.yml`, výsledok v issue so štítkom `cisla` |
+| 4. Tesne pred vydaním | robot kus prepočíta a zmeria; zlý nepustí, video nahradí schváleným zo zásoby s inou témou | `socialne.py`, `youtube.py` |
+| 5. Po vydaní | či kus vyšiel na každej sieti a či v ňom naozaj počuť zvuk | `socialne.py overenie` v `socialne-cisla.yml` |
+
+- Kus, ktorý uvádza **starší dátum údajov** než dnešné, je v poriadku. Rovnaký alebo chýbajúci dátum a iné číslo znamená chybu.
+- Kus schválený **partnerom** sa nezadrží ani nezmení, rozdiel sa len oznámi majiteľovi.
+- Zadržané video ide do zásoby (`datum: null`, pole `zadrzane`). Po oprave pole zmazať a dať nový termín.
+- Porucha prepočtu (výpadok siete) vydanie nezdrží, len upozorní.
+- Údaj, ktorý sa mení často (počet balení v zozname, výpadky liekov), uvádzať zaokrúhlene.
+- Na príspevky do skupín, odpovede a ukážky partnerom robot nedosiahne: platí ručná časť a `python scripts/zvuk.py video.mp4`.
+
 ## Stráži robot (`scripts/kvalita.py`)
 
 Beží dvakrát: v kontrole PR (chybný kus sa nezaradí) a tesne pred zverejnením (chybný kus nejde von, ostatné nezdrží, beh skončí červený).
@@ -26,7 +43,7 @@ Beží dvakrát: v kontrole PR (chybný kus sa nezaradí) a tesne pred zverejnen
 
 Toto stroj spoľahlivo nezistí, preto to pred `schvalene: true` prejde ten, kto kus pripravil.
 
-1. **Čísla:** každé číslo overené v úradnom zdroji a zhodné s tým, čo dnes ukazuje náš web. Keď sa údaje medzitým doplnili, kus sa prerobí.
+1. **Čísla:** každé číslo overené v úradnom zdroji a zhodné s tým, čo dnes ukazuje náš web. Keď sa údaje medzitým doplnili, kus sa prerobí. Kus bez šablóny musí mať výpočet v `cisla.mjs`, inak ho ďalšie úrovne nemajú s čím porovnať.
 2. **Číslo je správne v každom zábere**, nikdy sa nedopočítava od nuly.
 3. **Obraz ukazuje tému** (scéna, mapa, ľudia, veci), nie holé číslo. Pozrieť snímky v plnej veľkosti, nie zmenšený prehľad. Nič neprekrýva text a nič dôležité nie je pod ovládaním siete (hore 260 px, dole 340 px).
 4. **Hudba je schválený podklad**, inú len po súhlase majiteľa.
@@ -35,7 +52,7 @@ Toto stroj spoľahlivo nezistí, preto to pred `schvalene: true` prejde ten, kto
 7. **Osobné údaje:** žiadne mená ani kontakty súkromných osôb.
 8. **Odpovede a správy partnerom:** overené čísla, zdroj, vlastný obrázok k otázke, odkaz na konkrétnu stránku (alebo dôvod, prečo chýba) a podpis.
 9. **Dohody:** schválený kus partnera sa nemení a nič sa nezverejní bez jeho súhlasu.
-10. **Po vydaní** overiť, že kus naozaj vyšiel, a pri videu aj so zvukom (`socialne.yml`, režim `kontrola`).
+10. **Po vydaní** to dvakrát denne overí robot. Dohodnutý kus partnera overiť hneď ručne (`socialne.yml`, režim `kontrola`).
 
 ## Nový druh kusu
 

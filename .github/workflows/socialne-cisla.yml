@@ -1,0 +1,56 @@
+name: Čísla v naplánovaných príspevkoch
+
+# Dvakrát denne prepočíta čísla všetkých schválených a nevydaných kusov z dnešných údajov (scripts/cisla.py), zmeria kvalitu a zvuk kusov
+# na najbližšie 3 dni a overí, či včerajšie a dnešné naozaj vyšli aj so zvukom. Pri probléme vedie jedno issue, sama ho zavrie.
+on:
+  schedule:  # časy sú v UTC
+    - cron: "37 4 * * *"
+    - cron: "37 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: socialne-cisla
+  cancel-in-progress: true
+
+jobs:
+  cisla:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: pip install -q "requests>=2.34.2" && (command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg))
+      - name: Čísla, kvalita a zvuk pred vydaním
+        run: python scripts/cisla.py --prehlad problemy.md || true
+      - name: Čo naozaj vyšlo
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          FB_STRANKA_ID: ${{ secrets.FB_STRANKA_ID }}
+        run: python scripts/socialne.py overenie problemy.md || true
+      - name: Issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEH: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -f problemy.md ] || { echo "::error::Kontrola neprebehla."; exit 1; }
+          cislo=$(gh issue list --state open --label cisla --json number -q '.[0].number')
+          if [ ! -s problemy.md ]; then
+            [ -z "$cislo" ] || gh issue close "$cislo" --comment "Všetky naplánované kusy už sedia."
+            exit 0
+          fi
+          { echo "Kontrola $(TZ=Europe/Bratislava date '+%-d. %-m. %Y %H:%M'), od najbližšieho termínu. Opraviť treba text, obraz aj hlas (postup v socialne/KVALITA.md). Kus so zlým číslom robot v deň vydania nepustí."; echo; head -c 55000 problemy.md; echo; echo "[Beh kontroly]($BEH)"; } > telo.md
+          if [ -n "$cislo" ]; then gh issue edit "$cislo" --body-file telo.md
+          else
+            gh label create cisla --color c8102e --description "Zlé číslo alebo zvuk v naplánovanom kuse" 2>/dev/null || true
+            gh issue create --title "Čísla v naplánovaných príspevkoch" --label cisla --body-file telo.md
+          fi

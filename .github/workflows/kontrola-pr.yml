@@ -22,6 +22,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: 2  # porovnanie so základom PR pri prepočte čísel
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -42,6 +43,8 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci --no-audit --no-fund
+      - name: Čísla v zmenených príspevkoch a videách
+        run: node --test socialne/prepocet.test.mjs && python scripts/cisla.py --zmenene
       - name: Build webu
         run: npm run build
       - name: Limit Cloudflare Pages (20 000 súborov)

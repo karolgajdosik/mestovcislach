@@ -163,7 +163,7 @@ if W=='vys2':
         s.point((X,2.0,1.1),16,(1,.68,.3),.2);s.an(n,(X,-3.6,.1))
     hviezdy(s,110,14,16,6,14);s.cam((0,-13.6,11.8),(0,-.05,.25),45.5,shift=(0,.0));s.render('j3-vys-2',.45)
 if W=='byt1': # 24 obytných domov, výška = počet dokončených bytov v roku
-    s=S('mesto',**{**R,**NOC});D=DM()['byty'];vecer(s,10,.75);s.area((-4,-11,9),(0,0,1.5),5,900,(1,.9,.75),True);s.floor(-.06,(.006,.011,.026),.4);b=[s.mat(c,rough=.5) for c in('#dfe6f2','#c3d0e4','#f0dcbc','#cfdcd4')];w=s.mat('#ffca70',e=2.6);tm=s.mat('#5b6b85',rough=.4);zl=s.mat('#ffb52e',rough=.4,e=.5);mx=max(d['spolu'] for d in D)
+    s=S('mesto',**{**R,**NOC});D=DM()['dokonceneByty'];vecer(s,10,.75);s.area((-4,-11,9),(0,0,1.5),5,900,(1,.9,.75),True);s.floor(-.06,(.006,.011,.026),.4);b=[s.mat(c,rough=.5) for c in('#dfe6f2','#c3d0e4','#f0dcbc','#cfdcd4')];w=s.mat('#ffca70',e=2.6);tm=s.mat('#5b6b85',rough=.4);zl=s.mat('#ffb52e',rough=.4,e=.5);mx=max(d['spolu'] for d in D)
     zem(s,0,0,8.4,7.4,'#46586a')
     for i,d in enumerate(D):
         c,r=i%6,i//6;X,Y=(c-2.5)*1.36,2.55-r*1.62;H=d['spolu']/mx*2.7;q=d['spolu']==mx;s.box((X,Y,.2+H/2),(.95,.72,H),b[(i*3+r)%4] if not q else s.mat('#ffd27a',rough=.4,e=.25),.02);s.box((X,Y,.2+H+.03),(1.02,.78,.07),tm if not q else zl,.01);k=0;z=.42

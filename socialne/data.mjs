@@ -92,7 +92,7 @@ export function januar2(koren, obce) {
     kratke: [...new Set(obce.filter((o) => o.n.length === 3).map((o) => o.n))].sort((a, b) => a.localeCompare(b, 'sk')), kratkych: obce.filter((o) => o.n.length === 3).length, dlhe: dl.slice(0, 4).map((o) => o.n),
     ovce: { pocet: ovce.length, body: ovce.filter((o) => o.p).map((o) => o.p), kraje: Object.entries(poKrajoch).sort((a, b) => b[1] - a[1]), najvacsia: [...ovce].sort((a, b) => b.obyv - a.obyv)[0].n },
     kina: { rok: ku.rok, spolu: kino.reduce((s, o) => s + o.v, 0), obci: kino.length, bez: mesta.filter((o) => !ku.obce[o.kod]?.kino).length, miest: mesta.length, top: kino, dediny: kino.filter((o) => !o.mesto).map((o) => o.n) },
-    vysoke: KRAJSKE.map((n) => ({ n, v: mesta.find((o) => o.n === n).vs })).sort((a, b) => b.v - a.v), byty: Object.entries(byty).sort().map(([r, [spolu, domy]]) => ({ r: Number(r), spolu, domy })),
+    vysoke: KRAJSKE.map((n) => ({ n, v: mesta.find((o) => o.n === n).vs })).sort((a, b) => b.v - a.v), dokonceneByty: Object.entries(byty).sort().map(([r, [spolu, domy]]) => ({ r: Number(r), spolu, domy })),
   };
 }
 
