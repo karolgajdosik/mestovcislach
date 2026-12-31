@@ -4,16 +4,19 @@ import Base from '../layouts/Base.astro';
 import '../styles/stranka.css';
 import KvizHra from '../components/KvizHra.astro';
 import { kvizSlovensko } from '../lib/kviz-slovensko';
+import { mesacne } from '../lib/kviz-mesiac';
 import { MESTA } from '../mesta';
-const otazky = kvizSlovensko();
+const { otazky, mesiace, spolu } = mesacne('slovensko', kvizSlovensko());
 const temy = [...new Set(otazky.map((o) => o.tema)), 'Na mape'];
 ---
-<Base title="Kvíz o Slovensku: rozsvieťte mapu – mestovcislach.sk" description={`${otazky.length} otázok o slovenských mestách, obciach a ľuďoch a hľadanie 141 miest na mape. Každá správna odpoveď rozsvieti ďalšie obce.`} og="/og/kviz-slovensko.jpg">
-  <KvizHra kluc="slovensko" nazov="Slovensko" titul="Kvíz o Slovensku" otazky={otazky} naMape>
+<Base title="Kvíz o Slovensku: rozsvieťte mapu – mestovcislach.sk" description={`Každý mesiac 30 nových otázok zo zásoby ${spolu} o slovenských mestách, obciach a ľuďoch a hľadanie 141 miest na mape. Každá správna odpoveď rozsvieti ďalšie obce.`} og="/og/kviz-slovensko.jpg">
+  <KvizHra kluc="slovensko" nazov="Slovensko" titul="Kvíz o Slovensku" otazky={otazky} mesiace={mesiace} naMape>
     <Fragment slot="uvod">
       <h1>Rozsvieťte Slovensko</h1>
-      <p>Desať otázok o našich mestách, obciach a ľuďoch. Mapa zhasne a každá správna odpoveď na nej rozsvieti ďalších 289 obcí.</p>
+      <p>Desať otázok o našich mestách, obciach a ľuďoch. Každá správna odpoveď rozsvieti 289 obcí a na konci uvidíte, koľko ich svieti na celej mape.</p>
+      <p class="kz-mesiac" hidden></p>
       <button type="button" class="kz-hlavne" data-kz="start">Začať kvíz</button>
+      <button type="button" class="kz-vedl" data-kz="mesiac" hidden></button>
       <p class="kz-rekord" hidden></p>
       <div class="kz-temy" role="group" aria-label="Alebo si vyberte tému">{temy.map((t) => <button type="button" data-kz="start" data-tema={t}>{t}</button>)}</div>
     </Fragment>
@@ -28,6 +31,6 @@ const temy = [...new Set(otazky.map((o) => o.tema)), 'Na mape'];
   import { Hra } from '../scripts/kviz-hra';
   const el = document.getElementById('kviz')!, h = new Hra(el);
   const t = new URLSearchParams(location.search).get('t');
-  if (t && t !== 'Na mape') el.querySelector<HTMLElement>(`[data-tema="${CSS.escape(t)}"]`)?.click();
+  if (t && t !== 'Na mape') el.querySelector<HTMLElement>(`[data-tema="${CSS.escape(t)}"]:not([hidden])`)?.click();
   if (import.meta.env.DEV) (window as any).__hra = h;
 </script>

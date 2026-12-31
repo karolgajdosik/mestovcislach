@@ -1,4 +1,4 @@
-"""Séria „Pýtate sa, čísla odpovedajú“, školská tabuľa s kriedovými domami: PCT=40 python3 tabula.py ot|odp|vyzva|vlaky1|vlaky2|pet1|pet2|chodci1|chodci2|zapo1|zapo2|naj1|naj2|stav1|stav2 (potrebuje bpy)"""
+"""Séria „Pýtate sa, čísla odpovedajú“, školská tabuľa s kriedovými domami: PCT=40 python3 tabula.py ot|odp|vyzva|vlaky1|vlaky2|pet1|pet2|chodci1|chodci2|zapo1|zapo2|naj1|naj2|cud1|cud2|cud3|stav1|stav2 (potrebuje bpy, cud3 aj shapely)"""
 import os,random,sys
 from kit import *
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
@@ -125,6 +125,32 @@ if V=='stav2': # výška od nuly podľa počtu nových bytov na 1 000 ľudí, ok
         x=130+i*440;y=Z0-v*1000/57.8
         krieda(lambda d:(panelak(d,x,360,y,.55),d.text((x+180,y-72),f'{v}'.replace('.',','),font=F(150),fill=255,anchor='mm'),d.text((x+180,Z0+88),o_,font=F(100),fill=250,anchor='mm')),c)
     krieda(lambda d:(d.text((1560,250),'Nové byty',font=F(230),fill=255,anchor='mm'),d.text((1560,450),'na 1 000 ľudí',font=F(190),fill=255,anchor='mm')),'#ffd84a')
+def kufor(d,x,y,b,h,w=11):
+    """Kufor kriedou, (x, y) je ľavý dolný roh"""
+    k=h/480;d.rounded_rectangle((x,y-h,x+b,y),int(46*k),outline=245,width=w);d.arc((x+b*.36,y-h-105*k,x+b*.64,y-h+75*k),180,360,fill=245,width=w)
+    for q in(.13,.87):ciara(d,(x+b*q,y-h+4),(x+b*q,y-4),max(5,w-4));d.rounded_rectangle((x+b*q-20*k,y-h*.94,x+b*q+20*k,y-h*.82),5,outline=235,width=max(4,w-5),fill=130)
+CUD=[('z Ukrajiny',221920,'#ffd84a'),('z krajín EÚ',55896,'#ff9a8a'),('odinakiaľ',99016,'#8fdcff')] # Polícia SR, platné pobyty 30. 6. 2026, spolu 376 832
+if V=='cud1': # príchod: ľudia s kuframi idú k domu
+    krieda(lambda d:ciara(d,(90,Z0),(2310,Z0),11),'#e9f0ea')
+    krieda(lambda d:(domcek(d,1700,Z0,560,14),[d.rounded_rectangle((a,Z0-290,a+90,Z0-190),6,outline=230,width=9,fill=120) for a in(1770,2100)]),'#8fdcff')
+    krieda(lambda d:(panak(d,360,Z0-14,1.75,17),panak(d,1290,Z0-14,1.75,17)),'#e9f0ea');krieda(lambda d:panak(d,890,Z0-14,1.35,15),'#ffd84a')
+    krieda(lambda d:[kufor(d,x+38,Z0-36,140,130,12) for x in(360,1290)],'#ff9a8a');krieda(lambda d:kufor(d,922,Z0-28,108,100,10),'#8fdcff')
+    krieda(lambda d:(d.text((1200,250),'Koľko cudzincov',font=F(290),fill=255,anchor='mm'),d.text((1200,520),'u nás žije?',font=F(290),fill=255,anchor='mm')),'#ffd84a')
+if V=='cud2': # plocha kufra podľa počtu platných pobytov
+    krieda(lambda d:ciara(d,(90,Z0-60),(2310,Z0-60),11),'#e9f0ea');x=135
+    for n_,v,c in CUD:
+        q_=math.sqrt(v/CUD[0][1]);b,h=880*q_,640*q_
+        krieda(lambda d:(kufor(d,x,Z0-72,b,h,max(9,int(15*q_))),d.text((x+b/2,Z0-72-h*.47),f'{v:,}'.replace(',',' '),font=F(int(200*q_)),fill=255,anchor='mm'),d.text((x+b/2,Z0+48),n_,font=F(125),fill=250,anchor='mm')),c);x+=b+110
+    krieda(lambda d:d.text((1200,235),'Odkiaľ sú?',font=F(320),fill=255,anchor='mm'),'#e9f0ea')
+KR={'Bratislavský':111103,'Trnavský':34096,'Trenčiansky':20944,'Nitriansky':38735,'Žilinský':25208,'Banskobystrický':16488,'Prešovský':24739,'Košický':49623} # bez občanov EÚ, spolu 320 936
+if V=='cud3': # mapa krajov, čísla v tisícoch
+    from shapely.geometry import shape
+    K=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../data/obce/mapa.json')))['kraje'];G={k['nazov'].replace(' kraj',''):shape(k['geom']) for k in K};B=[g.bounds for g in G.values()];x0,x1,y0=min(b[0] for b in B),max(b[2] for b in B),min(b[1] for b in B)
+    krieda(lambda d:d.text((1640,190),'V tisícoch',font=F(210),fill=250,anchor='mm'),'#ffd84a')
+    kx=math.cos(math.radians(48.7));m_=2180/((x1-x0)*kx);pt=lambda p:(110+(p[0]-x0)*kx*m_,Z0+60-(p[1]-y0)*m_);FB={'Bratislavský':'#ffd84a','Košický':'#ff9a8a','Nitriansky':'#8fdcff'}
+    for kn,g in G.items():
+        g=max(g.geoms,key=lambda a:a.area) if g.geom_type=='MultiPolygon' else g;q_=[pt(p) for p in g.simplify(.006).exterior.coords];a={'Bratislavský':(236,970),'Trnavský':(428,1010)}.get(kn) or pt(g.centroid.coords[0])
+        krieda(lambda d:(d.polygon(q_,fill=int(28+KR[kn]/111103*95)),d.line(q_+q_[:2],fill=240,width=9,joint='curve')),FB.get(kn,'#e9f0ea'));krieda(lambda d:d.text(a,str(round(KR[kn]/1000)),font=F({'Bratislavský':125,'Trnavský':118}.get(kn,190)),fill=255,anchor='mm',stroke_width=2),'#ffffff')
 for i,(rok,v,c) in enumerate(D if V=='odp' else []):
     x=170+i*545;w=430;y=Z0-v*q
     def dom(d):

@@ -31,6 +31,11 @@ export const CISLA = {
   'mesto/polovica-slovenska': (m) => { const l = m.obce.map((o) => o.l).sort((a, b) => b - a), p = sucet(l) / 2; let s = 0, n = 0; while (s < p) s += l[n++]; return [[n, n - 1].map((x) => `žije v ${x} obciach`), `Bratislava (${cis(m.ludi('582000'))})`, `Košice (${cis(m.ludi('599981'))})`]; },
   'mesto/jeden-v-domacnosti': (m) => { const o = Object.values(m.json('sodb2.json').obce).filter((x) => x.dom?.n), n = sucet(o.map((x) => x.dom.n)), j = sucet(o.map((x) => (x.dom.n * x.dom.jedn) / 100)); return [`V ${zo100(j, n)} zo 100`, `asi ${Math.round(j / 5000) * 5}-tisíc`]; },
   'mesto/kolko-odpadu': (m) => { const o = m.json('odpad.json'), x = m.obce.map((q) => ({ l: q.l, k: o.obce[q.kod]?.[o.rok]?.kg_zmes })).filter((q) => q.k != null), p = Math.round(sucet(x.map((q) => q.l * q.k)) / sucet(x.map((q) => q.l))); return [[p, p + 1].map((x) => `za rok ${x} kg`), `ako ${Math.round(p / 5)} plných vriec`]; },
+  'mesto/myjava-triedenie': (m) => {
+    const o = m.json('odpad.json'), k = new Set(m.json('mesta-statut.json').kody), v = (q) => o.obce[q.kod]?.[o.rok], x = m.obce.filter((q) => v(q)?.triedene != null);
+    const t = x.filter((q) => k.has(q.kod) && q.kraj === 'Trenčiansky kraj').sort((a, b) => v(b).triedene - v(a).triedene), i = t.findIndex((q) => q.kod === '504581');
+    return [`v roku ${o.rok} vytriedila ${cis(v(t[i]).triedene, 1)} %`, `Z ${t.length} miest Trenčianskeho kraja je to ${['', 'druhý ', 'tretí '][i] ?? `NESEDÍ ${i + 1}. `}najlepší`, `Slovensko je to ${cis(sucet(x.map((q) => v(q).t * v(q).triedene)) / sucet(x.map((q) => v(q).t)), 1)} %`];
+  },
   'mesto/chranene-stromy': (m) => { const c = m.json('chranene.json').obce, t = m.obce.map((o) => [o.nazov, c[o.kod]?.stromy ?? 0]).sort((a, b) => b[1] - a[1]).slice(0, 5); return t.map(([n, x]) => `${n} ${x}`); },
   'mesto/kde-sa-zosuva-svah': (m) => { const g = m.json('geologia.json').obce, t = m.obce.map((o) => [o.nazov, g[o.kod]?.n ?? 0]).sort((a, b) => b[1] - a[1]); return [`v ${cis(t.filter((x) => x[1]).length)} obciach`, ...t.slice(0, 5).map(([n, x]) => `${n} ${x}`)]; },
   'mesto/radon-pod-nohami': (m) => { const g = Object.values(m.json('geologia.json').obce), n = (x) => g.filter((o) => o.radon === x).length; return [`vysoké riziko v ${n('vysoké')} obciach`, `stredné v ${cis(n('stredné'))} obciach`, `nízke v ${cis(n('nízke'))} obciach`]; },

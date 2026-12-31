@@ -8,6 +8,7 @@ import PozriObec from '../../../components/PozriObec.astro';
 import { videoCasti } from '../../../lib/video-data';
 import { polohaCasti } from '../../../lib/stvrte';
 import { pamiatkyPreletu, kodyCasti } from '../../../lib/obce';
+import { preletObce } from '../../../lib/prelety-obce';
 import path from 'node:path';
 import Base from '../../../layouts/Base.astro';
 import { profily, type Profil, type Porovnanie } from '../../../lib/profil-mc';
@@ -118,7 +119,7 @@ const temySc = [
     [['peniaze', 'Peniaze', true]],
   ]} />
 
-  <PozriObec nazov={p.mc} nad="nad mestskou časťou" video={videoMc} prelet={preletMc} />
+  <PozriObec nazov={p.mc} nad="nad mestskou časťou" video={videoMc} prelet={preletMc} foto={preletMc?.pamiatky.find((x) => x.f?.u)?.f} zivy={polMc && preletObce({ kod: kodyCasti('bratislava')[p.mc], nazov: p.mc, pod: 'mestská časť Bratislavy', url: Astro.url.pathname.replace(/\/?$/, '/'), poloha: polMc.stred })} />
   <div class="ob-blok" id="prakticky"><h2>Prakticky</h2><p>Školy, služby, voľby, výstavba a bezpečnosť.</p></div>
   <div class="mriezka">
     <section class="card" id="sluzby">

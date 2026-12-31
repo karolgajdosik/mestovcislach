@@ -1,5 +1,5 @@
 // Spoločná hra pre všetky kvízy (src/components/KvizHra.astro): Slovensko, krajské mesto, obec aj Súťaž miest.
-// Každá správna odpoveď rozsvieti na nočnej mape ďalší diel obcí. Odpovede ostávajú v prehliadači, do počítadla
+// Každá správna odpoveď rozsvieti na nočnej mape ďalší diel obcí. Svetlá vidno len po odpovedi a vo výsledku, počas otázky je mapa tmavá. Odpovede ostávajú v prehliadači, do počítadla
 // (functions/api/kviz.ts) ide len to, že sa kvíz začal a dohral.
 import { zapocitaj } from './kviz-pocitadlo';
 import { NocnaMapa, vzdialenost, zMasky } from './kviz-mapa';
@@ -18,16 +18,22 @@ const pokoj = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NA_MAPE = 'Na mape', TOL_KM = 25;
 const obcePad = (n: number) => (n === 1 ? 'obec' : n > 1 && n < 5 ? 'obce' : 'obcí');
 
+/** mesiace v tvaroch „január“ a „1. februára“ */
+const MES = ['január', 'február', 'marec', 'apríl', 'máj', 'jún', 'júl', 'august', 'september', 'október', 'november', 'december'];
+const MES_2 = ['januára', 'februára', 'marca', 'apríla', 'mája', 'júna', 'júla', 'augusta', 'septembra', 'októbra', 'novembra', 'decembra'];
+const poradieM = (m: string) => Number(m.slice(5)) - 1;
+
 export class Hra {
   el: HTMLElement; mapa: NocnaMapa | null = null; otazky: Otz[] = []; dobre: boolean[] = []; haky: Haky = {};
   private zasob: Otz[]; private kluc: string; private nazov: string; private stred: number; private naMape: boolean; private KOLO: number;
-  private i = 0; private hier = 0; private cakam = false; private odp: string[] = []; private tema = ''; private odlozene: [number, number] | null = null; private posl: [Otz, string, boolean] | null = null;
+  private i = 0; private hier = 0; private cakam = false; private odp: string[] = []; private tema = ''; private posl: [Otz, string, boolean] | null = null;
   private $ = (s: string) => this.el.querySelector<HTMLElement>(s)!;
 
   constructor(el: HTMLElement) {
     this.el = el;
     const d = JSON.parse(el.dataset.kviz!);
     this.zasob = d.otazky; this.kluc = d.kluc; this.nazov = d.nazov; this.stred = d.stred ?? -1; this.naMape = !!d.naMape; this.KOLO = d.kolo ?? 10;
+    if (d.mesiace) { this.vsetky = d.otazky; this.mesiace = d.mesiace; this.nastavMesiac(this.dnesny()); }
     NocnaMapa.vytvor(this.$('.kz-mapa')).then((m) => {
       this.mapa = m; m.ram = () => this.volne(); el.dataset.mapa = '1';
       if (el.dataset.stav === 'uvod') this.uvodnaMapa(); else this.obnovMapu();
@@ -39,6 +45,7 @@ export class Hra {
       else if (a === 'dalej') this.dalej();
       else if (a === 'znova') this.novaHra();
       else if (a === 'temy') this.naUvod();
+      else if (a === 'mesiac') this.nastavMesiac(this.mesiac === this.dnesny() ? this.minuly() : this.dnesny());
       else if (a === 'zdielat') this.zdielaj(b);
       else if (a === 'obrazok') this.stiahni();
       else if (a === 'neviem') this.odpovedzMapa(null);
@@ -52,6 +59,22 @@ export class Hra {
     this.rekord();
   }
 
+  // ---------- mesiac (src/lib/kviz-mesiac.ts): stránka má otázky minulého, tohto aj budúceho mesiaca ----------
+  private vsetky: Otz[] = []; private mesiace: Record<string, string[]> | null = null;
+  /** mesiac, ktorého otázky sa hrajú, napríklad „2027-02“; prázdne pri kvízoch bez obmeny */
+  mesiac = '';
+  private dnesny() { const t = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Bratislava', year: 'numeric', month: '2-digit' }).format(new Date()), k = Object.keys(this.mesiace!).sort(); return k.filter((m) => m <= t).pop() ?? k[0]; }
+  private minuly() { return Object.keys(this.mesiace!).sort().filter((m) => m < this.dnesny()).pop() ?? ''; }
+  private nastavMesiac(m: string) {
+    this.mesiac = m; const ids = new Set(this.mesiace![m]), dnes = this.dnesny(), min = this.minuly(), stary = m !== dnes;
+    this.zasob = this.vsetky.filter((q) => ids.has(q.id));
+    const p = this.el.querySelector<HTMLElement>('.kz-mesiac'), b = this.el.querySelector<HTMLElement>('[data-kz="mesiac"]');
+    if (p) { p.hidden = false; p.textContent = stary ? `Hráte otázky za ${MES[poradieM(m)]}.` : `Otázky na ${MES[poradieM(m)]}, nové pribudnú 1. ${MES_2[(poradieM(m) + 1) % 12]}.`; }
+    if (b) { b.hidden = !min; b.textContent = stary ? `Späť na ${MES[poradieM(dnes)]}` : min ? `Zahrať ${MES[poradieM(min)]}` : ''; }
+    // téma, na ktorú je tento mesiac málo otázok, sa neponúka
+    this.el.querySelectorAll<HTMLElement>('[data-tema]').forEach((t) => { t.hidden = t.dataset.tema !== NA_MAPE && this.zasob.filter((q) => q.tema === t.dataset.tema).length < 4; });
+  }
+
   // ---------- mapa ----------
   private volne() {
     const m = this.$('.kz-mapa'), w = m.clientWidth, h = m.clientHeight, a = m.getBoundingClientRect(), p = this.$('.kz-panel').getBoundingClientRect();
@@ -61,11 +84,12 @@ export class Hra {
   }
   private uvodnaMapa() { const m = this.mapa!; m.nastav(() => true); m.zvyrazni(); m.body(); if (this.haky.uvod) { m.cele(0); this.haky.uvod(m); } else if (this.stred >= 0) { const p = m.poloha(this.stred); this.blizko(p, 0); m.body([{ n: this.nazov, i: this.stred }], () => 'ine'); } else m.cele(0); }
   private blizko(p: [number, number], ms = 1300) { this.mapa!.zaber([[p[0] - 0.55, p[1] - 0.36], [p[0] + 0.55, p[1] + 0.36]], ms, 1); }
-  private obnovMapu() { const m = this.mapa!; m.nastav(() => false); const cakaNaMapu = this.el.dataset.stav === 'hra' && !this.cakam && this.posl; for (const d of cakaNaMapu ? this.dobre.slice(0, -1) : this.dobre) if (d) this.svetla(this.zaciatok()); if (cakaNaMapu) this.ukazNaMape(...cakaNaMapu); else if (this.el.dataset.stav === 'hra') this.zaberOtazky(); else { if (this.dobre.every(Boolean)) m.nastav(() => true); m.cele(0); this.nadpis(); } }
-  private zaciatok(): [number, number] { const m = this.mapa!; if (this.stred >= 0) return m.poloha(this.stred); const t = [...m.obce.mesta.keys()]; return m.poloha(t[Math.floor(Math.random() * t.length)]); }
+  private obnovMapu() { const m = this.mapa!; m.nastav(() => false); const cakaNaMapu = this.el.dataset.stav === 'hra' && !this.cakam && this.posl; for (const d of cakaNaMapu ? this.dobre.slice(0, -1) : this.dobre) if (d) this.svetla(this.zaciatok(), false); if (cakaNaMapu) this.ukazNaMape(...cakaNaMapu); else if (this.el.dataset.stav === 'hra') this.zaberOtazky(); else { if (this.dobre.every(Boolean)) m.nastav(() => true); else m.rozsvietVsetky(0); m.cele(0); this.nadpis(); } }
+  /** kde sa rozsvecuje: v kvíze obce okolo nej, inak po celej mape (kruh okolo náhodného mesta vyzeral, akoby sa týkal otázky) */
+  private zaciatok(): [number, number] | null { return this.stred >= 0 ? this.mapa!.poloha(this.stred) : null; }
   private zaberOtazky() {
     const m = this.mapa; if (!m) return; const o = this.otazky[this.i];
-    m.tuk = null; m.kurzor(null); m.oblukom(null); m.zvyrazni(); m.body();
+    m.tuk = null; m.kurzor(null); m.oblukom(null); m.zvyrazni(); m.body(); m.zhasni();
     if (o.typ === 'mapa' && this.cakam) { m.cele(900); m.tuk = (p) => this.odpovedzMapa(p); return; }
     if (this.stred >= 0) { this.blizko(m.poloha(this.stred), 900); m.body([{ n: this.nazov, i: this.stred }], () => 'ine'); } else m.cele(900);
   }
@@ -84,14 +108,18 @@ export class Hra {
     let od = this.zaciatok();
     if (body?.length) {
       const vlastne = (x: Bod) => (x.n === spr ? 'dobre' : x.n === tip ? 'zle' : o.body && o.moznosti.length && !o.moznosti.includes(x.n) && x === body![0] ? 'dobre' : 'ine') as 'dobre' | 'zle' | 'ine';
-      m.body(body, vlastne); od = m.poloha(body[0].i);
+      m.body(body, vlastne); { const s = body.find((x) => vlastne(x) === 'dobre'); if (s) od = m.poloha(s.i); }
       const pts = body.map((x) => m.poloha(x.i)), sir = Math.max(...pts.map((p) => p[0])) - Math.min(...pts.map((p) => p[0]));
       if (pts.length > 1 && sir > 2.6) m.cele(1200); else m.zaber(pts.flatMap(([x, y]) => [[x - 0.45, y - 0.3], [x + 0.45, y + 0.45]] as [number, number][]), 1200, 1.2);
     }
     this.$('.kz-legenda').innerHTML = a.length && o.legenda ? `<span class="a">${hx(o.legenda[0])}</span>${o.legenda[1] ? `<span class="b">${hx(o.legenda[1])}</span>` : ''}` : '';
-    if (a.length) { m.body(); m.zvyrazni(a, b); m.cele(1000); if (dobre) this.odlozene = od; } else if (dobre) this.svetla(od);
+    if (a.length) { m.body(); m.zvyrazni(a, b); m.cele(1000); if (dobre) this.svetla(od, false); } else if (dobre) this.svetla(od);
   }
-  private svetla(od: [number, number]) { this.mapa?.rozsviet(Math.ceil(this.mapa.obce.n / this.otazky.length), od); }
+  private svetla(od: [number, number] | null, ukaz = true) {
+    const m = this.mapa; if (!m) return; const n = m.rozsviet(Math.ceil(m.obce.n / this.otazky.length), od, ukaz); if (!ukaz) return;
+    if (this.stred >= 0) m.rozsvietVsetky(0); // v kvíze obce rastie jeden kruh okolo nej, nie samostatné prstence
+    if (n && this.otazky.length > 1) this.$('.kz-legenda').innerHTML = `<span class="a">Za správnu odpoveď ste rozsvietili ${tis(n)} ${obcePad(n)}</span>`;
+  }
 
   // ---------- priebeh ----------
   naUvod() { this.el.dataset.stav = 'uvod'; this.$('.kz-pod').hidden = true; this.rekord(); if (this.mapa) this.uvodnaMapa(); this.el.scrollIntoView({ block: 'start', behavior: pokoj ? 'auto' : 'smooth' }); }
@@ -115,10 +143,10 @@ export class Hra {
   novaHra() { const o = this.vyber(); if (!o.length) return; if (this.el.dataset.stav === 'koniec') this.hier++; this.spusti(o); }
   /** spustí hru s hotovým zoznamom otázok; `hotove` sú skoršie odpovede (Súťaž miest po obnovení stránky) */
   spusti(o: Otz[], hotove: boolean[] = [], odp: string[] = []) {
-    this.otazky = o; this.dobre = hotove.slice(); this.odp = odp.slice(); this.i = hotove.length; this.odlozene = null;
+    this.otazky = o; this.dobre = hotove.slice(); this.odp = odp.slice(); this.i = hotove.length;
     this.el.dataset.stav = 'hra'; this.$('.kz-pod').hidden = true;
     this.$('.kz-lampy').innerHTML = o.map(() => '<i></i>').join('');
-    if (this.mapa) { this.mapa.nastav(() => false); for (const d of this.dobre) if (d) this.svetla(this.zaciatok()); }
+    if (this.mapa) { this.mapa.nastav(() => false); for (const d of this.dobre) if (d) this.svetla(this.zaciatok(), false); }
     if (this.i >= o.length) this.koniec(true); else this.ukaz();
   }
   private lampy() { [...this.$('.kz-lampy').children].forEach((l, k) => { l.className = k < this.dobre.length ? (this.dobre[k] ? 'ok' : 'zle') : k === this.i ? 'teraz' : ''; }); }
@@ -126,7 +154,7 @@ export class Hra {
     const o = this.otazky[this.i], typ = o.typ ?? 'abc', M = this.$('.kz-moznosti');
     this.cakam = true; this.el.dataset.typ = typ; delete this.el.dataset.odpoved;
     this.$('.kz-poradie').textContent = `${this.i + 1} z ${this.otazky.length}`; this.lampy(); this.$('.kz-legenda').textContent = '';
-    this.$('.kz-tema').textContent = o.tema; this.$('.kz-q').textContent = o.q;
+    this.$('.kz-tema').textContent = o.tema; this.$('.kz-q').textContent = o.q.replace(/(\d) (?=\d{3})/g, '$1\u00a0');
     this.$('.kz-odp').hidden = true; this.$('.kz-graf').hidden = true; this.$('.kz-graf').classList.remove('ukaz');
     if (typ === 'abc') {
       M.innerHTML = o.moznosti.map((t) => `<button type="button" class="kz-m"><span>${hx(t)}</span></button>`).join('');
@@ -190,7 +218,6 @@ export class Hra {
   }
   private dalej() {
     if (this.cakam) return; if (this.haky.dalej) return this.haky.dalej(); this.i++;
-    if (this.odlozene) { const od = this.odlozene; this.odlozene = null; this.mapa?.zvyrazni(); this.svetla(od); }
     if (this.i < this.otazky.length) this.ukaz(); else this.koniec();
   }
 
@@ -216,7 +243,7 @@ export class Hra {
     if (!ticho && !this.haky.bezPocitadla) zapocitaj('koniec', this.hier);
     this.el.dataset.stav = 'koniec'; delete this.el.dataset.odpoved; this.lampy(); this.$('.kz-poradie').textContent = `${b} z ${n}`; this.$('.kz-legenda').textContent = '';
     const m = this.mapa; 
-    if (m) { m.tuk = null; m.zvyrazni(); m.body(); m.oblukom(null); if (b === n) m.rozsviet(m.obce.n, this.zaciatok()); m.cele(1500); }
+    if (m) { m.tuk = null; m.zvyrazni(); m.body(); m.oblukom(null); if (b === n) m.rozsviet(m.obce.n, null, false); m.rozsvietVsetky(); m.cele(1500); }
     this.nadpis();
     let rek = ''; try { const k = `kviz-rekord-${this.kluc}`, s = Number(localStorage.getItem(k)) || 0; if (!this.tema && b > s) { localStorage.setItem(k, String(b)); if (s) rek = ` Je to váš nový rekord, predtým ${s}.`; } } catch { /* bez úložiska */ }
     this.$('.kz-vys-p').textContent = `Správne ste odpovedali ${b} z ${n}. ${p === 1 ? 'Ani jedna obec nezostala v tme.' : p >= 0.7 ? 'To je naozaj dobrý výsledok.' : p >= 0.4 ? 'Pár čísel prekvapí aj miestnych.' : 'Skúste to znova, otázky budú iné.'}${rek}`;

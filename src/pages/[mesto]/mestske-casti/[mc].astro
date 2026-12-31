@@ -7,6 +7,7 @@ import PozriObec from '../../../components/PozriObec.astro';
 import { videoCasti } from '../../../lib/video-data';
 import { polohaCasti } from '../../../lib/stvrte';
 import { pamiatkyPreletu, kodyCasti } from '../../../lib/obce';
+import { preletObce } from '../../../lib/prelety-obce';
 import '../../../styles/stranka.css';
 import { MESTA, type Mesto } from '../../../mesta';
 import { castiMesta, type ProfilCasti, type Ukazovatel } from '../../../lib/casti-mesta';
@@ -104,7 +105,7 @@ const temySc = [
     [['vyvoj', 'Vývoj', graf], ['ludia', 'Kto tu býva', maSklad], ['dalsie-cisla', 'Ďalšie čísla', m.slug === 'kosice' || m.slug === 'bratislava']],
   ]} />
 
-  <PozriObec nazov={p.n} nad="nad mestskou časťou" video={videoMc} prelet={preletMc} />
+  <PozriObec nazov={p.n} nad="nad mestskou časťou" video={videoMc} prelet={preletMc} foto={preletMc?.pamiatky.find((x) => x.f?.u)?.f} zivy={polMc && preletObce({ kod: kodyCasti(m.slug)[p.n], nazov: p.n, pod: m.slug === 'kosice' ? 'mestská časť Košíc' : `mestská časť, ${m.nazov}`, url: Astro.url.pathname.replace(/\/?$/, '/'), poloha: polMc.stred })} />
 
   {(p.dostupnost.some((d) => d.m != null) || kom || nr || ep) && <div class="ob-blok" id="prakticky"><h2>Prakticky</h2><p>Čo je blízko pešo a ako sa tu volí.</p></div>}
 

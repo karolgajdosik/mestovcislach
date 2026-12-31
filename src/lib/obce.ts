@@ -161,7 +161,7 @@ export function kvizObce(o: Obec): OtazkaObce[] {
     if (m) out.push({ q: `Koľko percent obyvateľov tu má vysokoškolské vzdelanie?`, moznosti: m, spravna: 0, vysv: `Podľa sčítania 2021 je to ${des(vs)} %.` });
   }
   const v = o.volby2026;
-  const bt = (m: string) => m.split(/[\s,]+/).filter((s) => s && !s.includes('.') && !/^(PhD|MBA|LL|MPH|MPA|DiS|CSc|ArtD|MSc)$/i.test(s)).join(' ');
+  const bt = (m: string) => m.split(/[\s,]+/).filter((s) => s && !s.includes('.') && !/^(PhD|MBA|DBA|LL|MPH|MPA|DiS|CSc|ArtD|MSc)$/i.test(s)).join(' ');
   if (v && v.starosta.length >= 2) {
     const k = v.starosta.slice(0, 4);
     out.push({ q: `Kto tu vyhral voľby na čelo samosprávy v roku 2026?`, moznosti: k.map((x) => bt(x.meno)), spravna: Math.max(0, k.findIndex((x) => x.zvoleny)),
