@@ -9,5 +9,12 @@
   "tema": "Zaujímavosti",
   "titulka": true,
   "fb": null,
-  "ig": null
+  "ig": null,
+  "anketa": {
+    "otazka": "Má strom v názve aj tvoja obec?",
+    "moznosti": [
+      "Áno",
+      "Nie"
+    ]
+  }
 }

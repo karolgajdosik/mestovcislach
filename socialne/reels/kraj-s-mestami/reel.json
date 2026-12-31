@@ -10,5 +10,13 @@
   "yt_nazov": "Ktorý kraj má na Slovensku najviac miest?",
   "titulka": true,
   "fb": null,
-  "ig": null
+  "ig": null,
+  "anketa": {
+    "otazka": "Tipol si správne?",
+    "moznosti": [
+      "Áno",
+      "Nie",
+      "Tesne vedľa"
+    ]
+  }
 }

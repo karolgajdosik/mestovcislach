@@ -12,5 +12,13 @@
   "tema": "Mestá",
   "miesta": {
     "Holíč": "/trnavsky-kraj/skalica/holic"
+  },
+  "anketa": {
+    "otazka": "Vyšiel ti tip na prvý pokus?",
+    "moznosti": [
+      "Áno",
+      "Až na druhý",
+      "Nie"
+    ]
   }
 }

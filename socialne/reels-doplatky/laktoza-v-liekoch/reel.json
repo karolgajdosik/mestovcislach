@@ -8,5 +8,12 @@
   "tagy": "#slovensko #doplatkyliekov #lieky #kviz #laktoza",
   "titulka": true,
   "fb": null,
-  "ig": null
+  "ig": null,
+  "anketa": {
+    "otazka": "Vedel si o tom?",
+    "moznosti": [
+      "Áno",
+      "Nie"
+    ]
+  }
 }

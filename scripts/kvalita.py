@@ -103,6 +103,13 @@ def text(w, p: dict) -> list[str]:
         s.text_facebook({"web": w.id}, p)
     except s.Chyba as e:
         zle.append(str(e))
+    if a := p.get("anketa"):
+        if not 2 <= len(a["moznosti"]) <= 4 or any(not 1 <= len(m) <= 25 for m in a["moznosti"]) or len(s.moznosti_ankety(a)["poll_attachment"]) > 200:
+            zle.append("anketa má mať 2 až 4 možnosti do 25 znakov")
+        if w.reel and a["otazka"] not in t:
+            zle.append("otázka ankety nie je v texte videa")
+    if p.get("fb_partner") and not (w.reel and p.get("spoluautori") and str(p["fb_partner"]).isdigit()):
+        zle.append("fb_partner (číselné ID stránky) patrí len k videu so spoluautori")
     if len(s.text_instagram({"web": w.id}, p, (p.get("anketa") or {}).get("otazka", ""))) > 2200:
         zle.append("text je pre Instagram pridlhý")
     return zle

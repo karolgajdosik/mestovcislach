@@ -12,5 +12,13 @@
   "ig": null,
   "miesta": {
     "Snina": "/presovsky-kraj/snina/snina"
+  },
+  "anketa": {
+    "otazka": "Poznáš Poloniny?",
+    "moznosti": [
+      "Bol som tam",
+      "Len z počutia",
+      "Nie"
+    ]
   }
 }

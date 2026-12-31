@@ -214,6 +214,15 @@ def pockaj(u: dict, kontajner: str, pokusy: int = 20) -> None:
     raise Chyba("Instagram nespracoval obrázok včas")
 
 
+def moznosti_ankety(a: dict) -> dict:
+    return {"poll_attachment": json.dumps(dict(zip(("option_a", "option_b", "option_c", "option_d"), a["moznosti"])), ensure_ascii=False)}
+
+
+def bez_ankety(p: dict, von: dict) -> None:
+    if von.get("caption_add_on_attachment_status") == "POLL_CREATION_FAILURE":
+        print(f"::warning::{p['id']}: príspevok vyšiel bez ankety")
+
+
 def na_instagram(u: dict, p: dict, obrazky: list[str]) -> str:
     if len(obrazky) == 1:
         obsah = {"image_url": obrazky[0]}
@@ -243,7 +252,7 @@ def na_instagram(u: dict, p: dict, obrazky: list[str]) -> str:
         pockaj(u, k)
         return volaj("POST", f"{u['ig']}/media_publish", u["token"], creation_id=k)["id"]
     try:
-        k = priprav(f"\n\n{a['otazka']}", poll_attachment=json.dumps(dict(zip(("option_a", "option_b", "option_c", "option_d"), a["moznosti"])), ensure_ascii=False)) if a else priprav("")
+        k = priprav(f"\n\n{a['otazka']}", **moznosti_ankety(a)) if a else priprav("")
     except Chyba as e:
         if not a:
             raise
@@ -252,8 +261,7 @@ def na_instagram(u: dict, p: dict, obrazky: list[str]) -> str:
         k = priprav("")
     pockaj(u, k)
     von = volaj("POST", f"{u['ig']}/media_publish", u["token"], creation_id=k)
-    if von.get("caption_add_on_attachment_status") == "POLL_CREATION_FAILURE":
-        print(f"::warning::{p['id']}: príspevok vyšiel bez ankety")
+    bez_ankety(p, von)
     return von["id"]
 
 
@@ -333,6 +341,15 @@ def s_oznacenim(p: dict, posli) -> dict:
         return posli({})
 
 
+def pozvi_na_facebooku(u: dict, p: dict, video_id: str) -> None:
+    """Pozve stránku partnera (fb_partner = jej ID) za spoluautora videa. Video je už vonku, preto je neúspech len varovanie."""
+    try:
+        volaj("POST", f"{video_id}/collaborators", u["token"], target_id=p["fb_partner"])
+        print(f"{p['id']}: fb pozvánka pre partnera odoslaná")
+    except Chyba as e:
+        print(f"::warning::{p['id']}: fb pozvánka pre partnera neodišla: {e}")
+
+
 def reel_na_facebook(u: dict, p: dict, video: Path) -> str:
     text_facebook(u, p)
     if (na_vysku := video.with_name("video-fb.mp4")).exists():  # Facebook berie len 9 : 16, Instagram aj 4 : 5
@@ -345,6 +362,8 @@ def reel_na_facebook(u: dict, p: dict, video: Path) -> str:
         if stav.get("publishing_phase", {}).get("status") == "complete":
             if p.get("titulka"):
                 titulka_na_facebook(u, p, str(v["video_id"]), video.with_name("obal.jpg"))
+            if p.get("fb_partner"):
+                pozvi_na_facebooku(u, p, str(v["video_id"]))
             return str(v["video_id"])
         if "error" in (stav.get("video_status"), *(stav.get(f, {}).get("status") for f in ("uploading_phase", "processing_phase", "publishing_phase"))):
             raise Chyba("Facebook nespracoval video")
@@ -354,6 +373,7 @@ def reel_na_facebook(u: dict, p: dict, video: Path) -> str:
 
 def reel_na_instagram(u: dict, p: dict, video: Path) -> str:
     pozvani = {"collaborators": json.dumps(p["spoluautori"])} if p.get("spoluautori") else {}
+    s_anketou = True
     for pokus in range(1, POKUSY_VIDEA + 1):  # bez media_publish nič nevyjde, nový pokus je bezpečný
         # Video si Meta stiahne z adresy; priame nahratie 30. 12. 2026 odmietla v 7 z 12 skúšok, adresu ani raz zo 6.
         # Posledný pokus ide inou cestou: priame nahratie a záber z videa, keby bola chyba v adrese alebo v titulnom obrázku.
@@ -361,7 +381,8 @@ def reel_na_instagram(u: dict, p: dict, video: Path) -> str:
         obal = {"cover_url": u["titulka"]} if not posledny and p.get("titulka") and u.get("titulka") else {"thumb_offset": str(p["nahlad_ms"])}
         zdroj = {"video_url": u["video"]} if not posledny and u.get("video") else {"upload_type": "resumable"}
         try:
-            k = s_oznacenim(p, lambda ai: volaj("POST", f"{u['ig']}/media", u["token"], media_type="REELS", caption=text_instagram(u, p), share_to_feed="true", **zdroj, **obal, **pozvani, **ai))
+            anketa = moznosti_ankety(p["anketa"]) if p.get("anketa") and s_anketou else {}
+            k = s_oznacenim(p, lambda ai: volaj("POST", f"{u['ig']}/media", u["token"], media_type="REELS", caption=text_instagram(u, p), share_to_feed="true", **zdroj, **obal, **pozvani, **anketa, **ai))
             if "upload_type" in zdroj:
                 nahraj(k["uri"], u["token"], video)
             pockaj(u, k["id"], 40)
@@ -369,9 +390,12 @@ def reel_na_instagram(u: dict, p: dict, video: Path) -> str:
         except Chyba as e:
             if pokus == POKUSY_VIDEA:
                 raise Nezverejnene(str(e)) from None
-            print(f"::warning::{p['id']}: ig pokus {pokus}: {e}")
+            print(f"::warning::{p['id']}: ig pokus {pokus}{' (s anketou)' if anketa else ''}: {e}")
+            s_anketou = False  # anketa nesmie zdržať video
             time.sleep(60 * pokus)
-    return volaj("POST", f"{u['ig']}/media_publish", u["token"], creation_id=k["id"])["id"]
+    von = volaj("POST", f"{u['ig']}/media_publish", u["token"], creation_id=k["id"])
+    bez_ankety(p, von)
+    return von["id"]
 
 
 SIETE = {"fb": na_facebook, "ig": na_instagram}
@@ -393,6 +417,11 @@ def odkazy(u: dict, p: dict) -> None:
         f = volaj("GET", p["fb"], u["token"], fields="permalink_url,published" if "nahlad_ms" in p else "permalink_url,is_published")
         odkaz = f.get("permalink_url") or ""
         print(f"{p['id']}: fb {'verejný' if f.get('is_published', f.get('published')) else 'NEZVEREJNENÝ'} {'https://www.facebook.com' if odkaz.startswith('/') else ''}{odkaz}")
+        if p.get("fb_partner"):
+            try:
+                print(f"{p['id']}: fb pozvánka", json.dumps(volaj("GET", f"{p['fb']}/collaborators", u["token"]).get("data", []), ensure_ascii=False))
+            except Chyba as e:
+                print(f"::warning::{p['id']}: stav fb pozvánky sa nedá zistiť: {e}")
     if p["ig"] and p["ig"] != PREBIEHA:
         print(f"{p['id']}: ig {volaj('GET', p['ig'], u['token'], fields='permalink').get('permalink')}")
         if p.get("spoluautori"):
@@ -532,7 +561,7 @@ def nekvalitne(w: Web, kusy: list[dict], dnes: dt.date) -> list[str]:
 def odtlacok_kusu(w: Web, p: dict) -> str:
     u, d = {"web": w.id}, w.priecinok / p["id"]
     subory = [f for f in (d / "video.mp4", d / "video-fb.mp4") if f.exists()] if w.reel else [d / f"{i + 1}.jpg" for i in range(len(p["popisy"]))]
-    return dohody.odtlacok([text_facebook(u, p, bool(p.get("fb_odkaz"))), text_instagram(u, p), json.dumps(p.get("anketa")), str(p.get("nahlad_ms"))], p.get("spoluautori", []), subory)
+    return dohody.odtlacok([text_facebook(u, p, bool(p.get("fb_odkaz"))), text_instagram(u, p), json.dumps(p.get("anketa")), str(p.get("nahlad_ms")), *([str(p["fb_partner"])] if p.get("fb_partner") else [])], p.get("spoluautori", []), subory)
 
 
 def podla_dohod(w: Web, vsetky: list[dict], teraz: dt.datetime) -> tuple[list[dict], list[str]]:

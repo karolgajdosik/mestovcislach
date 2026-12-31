@@ -9,5 +9,13 @@
   "tema": "Služby",
   "titulka": true,
   "fb": null,
-  "ig": null
+  "ig": null,
+  "anketa": {
+    "otazka": "Máte zbrojnicu aj u vás?",
+    "moznosti": [
+      "Áno",
+      "Nie",
+      "Neviem"
+    ]
+  }
 }

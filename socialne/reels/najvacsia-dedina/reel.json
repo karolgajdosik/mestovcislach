@@ -12,5 +12,12 @@
   "ig": null,
   "miesta": {
     "Bernolákovo": "/bratislavsky-kraj/senec/bernolakovo"
+  },
+  "anketa": {
+    "otazka": "Tipol si správne?",
+    "moznosti": [
+      "Áno",
+      "Nie"
+    ]
   }
 }

@@ -11,5 +11,13 @@
   "ig": null,
   "miesta": {
     "Štúrovo": "/nitriansky-kraj/nove-zamky/sturovo"
+  },
+  "anketa": {
+    "otazka": "Ktorý breh máš radšej?",
+    "moznosti": [
+      "Štúrovo",
+      "Ostrihom",
+      "Nebol som tam"
+    ]
   }
 }

@@ -12,5 +12,13 @@
   "tema": "Príroda",
   "miesta": {
     "Banská Bystrica": "/banska-bystrica"
+  },
+  "anketa": {
+    "otazka": "Kam chodíte do lesa vy?",
+    "moznosti": [
+      "Mám ho za domom",
+      "Autom alebo busom",
+      "Do lesa nechodím"
+    ]
   }
 }

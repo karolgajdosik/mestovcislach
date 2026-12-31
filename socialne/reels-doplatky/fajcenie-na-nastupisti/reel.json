@@ -8,5 +8,12 @@
   "tagy": "#slovensko #doplatkyliekov #zdravie #kviz #fajcenie",
   "titulka": true,
   "fb": null,
-  "ig": null
+  "ig": null,
+  "anketa": {
+    "otazka": "Vedel si to?",
+    "moznosti": [
+      "Áno",
+      "Nie"
+    ]
+  }
 }
