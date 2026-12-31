@@ -57,10 +57,10 @@ const zostavene = new Date().toISOString();
   <section class="card" id="kvizy">
     <h2>Kvízy – koľko sa hrá</h2>
     <p class="pozn" id="kz-stav">Načítavam…</p>
-    <div class="ob-obal" tabindex="0" role="region" aria-label="Kvízy podľa mesiacov"><table class="ob-tab" id="kz-mes" hidden><thead><tr><th>Mesiac</th><th class="num">Spustené</th><th class="num">Dohrané</th><th class="num">Rôznych kvízov</th></tr></thead><tbody></tbody></table></div>
+    <div class="ob-obal" tabindex="0" role="region" aria-label="Kvízy podľa mesiacov"><table class="ob-tab" id="kz-mes" hidden><thead><tr><th>Mesiac</th><th class="num">Spustené</th><th class="num">Dohrané</th><th class="num">Zdieľané</th><th class="num">Hrané cez výzvu</th><th class="num">Rôznych kvízov</th></tr></thead><tbody></tbody></table></div>
     <h3 id="kz-top-h" hidden>Najhrávanejšie kvízy tento mesiac</h3>
     <div class="ob-obal" tabindex="0" role="region" aria-label="Najhrávanejšie kvízy"><table class="ob-tab" id="kz-top" hidden><thead><tr><th>Kvíz</th><th class="num">Spustené</th><th class="num">Dohrané</th></tr></thead><tbody></tbody></table></div>
-    <p class="zdroj">Anonymné počítadlo od 24. 11. 2026: kvíz sa započíta pri prvej odpovedi a pri výsledku. Uhádni obec sa počíta od 27. 12. 2026, ako dohraná pri piatom tipe. Ukladajú sa len počty za kvíz a mesiac – žiadne IP adresy, identifikátory ani odpovede; roboty sa nepočítajú.</p>
+    <p class="zdroj">Anonymné počítadlo od 24. 11. 2026: kvíz sa započíta pri prvej odpovedi a pri výsledku. Uhádni obec sa počíta od 27. 12. 2026, ako dohraná pri piatom tipe. Zdieľané je, keď hráč ťukne na Facebook, Instagram, pošle výsledok v správe alebo si obrázok stiahne, hrané cez výzvu, keď začne hrať človek, ktorý prišiel cez poslaný výsledok (oboje od januára 2027). Ukladajú sa len počty za kvíz a mesiac – žiadne IP adresy, identifikátory ani odpovede; roboty sa nepočítajú.</p>
   </section>
   <section class="card" id="studio">
     <h2>Dátové štúdio – čo sa používa</h2>
@@ -116,7 +116,7 @@ const zostavene = new Date().toISOString();
       const m = Object.entries(d.mesiace as Record<string, any>).filter(([, v]) => v.spustene || v.dohrane);
       if (!m.length) { kz.textContent = 'Zatiaľ žiadne odohrané kvízy (počítadlo beží od 24. 11. 2026).'; return; }
       kz.hidden = true;
-      mes.tBodies[0].innerHTML = m.map(([k, v]) => `<tr><td>${M[Number(k.slice(5)) - 1]} ${k.slice(0, 4)}</td><td class="num">${v.spustene.toLocaleString('sk-SK')}</td><td class="num">${v.dohrane.toLocaleString('sk-SK')}</td><td class="num">${v.kvizov}</td></tr>`).join('');
+      mes.tBodies[0].innerHTML = m.map(([k, v]) => `<tr><td>${M[Number(k.slice(5)) - 1]} ${k.slice(0, 4)}</td><td class="num">${v.spustene.toLocaleString('sk-SK')}</td><td class="num">${v.dohrane.toLocaleString('sk-SK')}</td><td class="num">${(v.zdielane ?? 0).toLocaleString('sk-SK')}</td><td class="num">${(v.vyzvy ?? 0).toLocaleString('sk-SK')}</td><td class="num">${v.kvizov}</td></tr>`).join('');
       mes.hidden = false;
       const t = (m[0][1].top as [string, number, number][]);
       if (t.length) {

@@ -283,13 +283,22 @@ export class NocnaMapa {
       g.globalAlpha = 1;
     }
   }
-  /** Snímka celej mapy v dnešnom stave (obrázok na zdieľanie). */
-  snimka(w: number, h: number): HTMLCanvasElement {
-    const z = { w: this.w, h: this.h, dpr: this.dpr, kam: { ...this.kam }, ciel: { ...this.ciel }, trv: this.trv, ram: this.ram, st: this.stlpy, sp: this.spoj, tl: this.tlm, zb: this.zaberBody, zm: this.zaberMin, pokoj: this.pokoj };
+  /** svetelný stĺp nad obcou, aby ju bolo na snímke hneď vidno */
+  private majak(g: CanvasRenderingContext2D, i: number) {
+    const x0 = X(this.o.lo[i]), z0 = Z(this.o.la[i]), [x, y] = this.px(x0, this.vyska(this.o.lo[i], this.o.la[i]), z0), v = 150;
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for (const [s, a] of [[22, 0.16], [10, 0.4], [4, 1]]) { const l = g.createLinearGradient(0, y - v, 0, y); l.addColorStop(0, 'rgba(255,220,150,0)'); l.addColorStop(1, `rgba(255,214,130,${a})`); g.fillStyle = l; g.fillRect(x - s / 2, y - v, s, v); }
+    g.globalCompositeOperation = 'source-over'; g.strokeStyle = '#ffffff'; g.lineWidth = 4; g.beginPath(); g.ellipse(x, y, 17, 12, 0, 0, 7); g.stroke(); g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(x, y, 6, 4.5, 0, 0, 7); g.fill(); g.restore();
+  }
+  /** Snímka celej mapy v dnešnom stave (obrázok na zdieľanie); `miesto` = obec, nad ktorou má byť svetelný stĺp. */
+  snimka(w: number, h: number, miesto = -1): HTMLCanvasElement {
+    for (const [i] of this.cakaju) { if (!this.stav[i]) this.ziar(i); this.stav[i] = 1; } this.cakaju = []; this.zmena = true;
+    const z = { nak: this.naklon,  w: this.w, h: this.h, dpr: this.dpr, kam: { ...this.kam }, ciel: { ...this.ciel }, trv: this.trv, ram: this.ram, st: this.stlpy, sp: this.spoj, tl: this.tlm, zb: this.zaberBody, zm: this.zaberMin, pokoj: this.pokoj };
     const vel = (a: number, b: number) => { for (const c of [this.gc, this.c]) { c.width = a; c.height = b; } };
-    this.w = w; this.h = h; this.dpr = 1; this.ram = () => ({ x: 30, y: 20, w: w - 60, h: h - 60 }); this.stlpy = []; this.spoj = null; this.tlm = 0; this.pokoj = true; vel(w, h); this.cele(0); this.prekresli();
+    this.w = w; this.h = h; this.dpr = 1; this.ram = () => ({ x: 30, y: 20, w: w - 60, h: h - 60 }); this.stlpy = []; this.spoj = null; this.tlm = 0; this.pokoj = true; vel(w, h); if (this.gl) this.naklon = 0.86; this.cele(0); this.prekresli();
     const out = Object.assign(document.createElement('canvas'), { width: w, height: h }), x = out.getContext('2d')!; if (this.gl) x.drawImage(this.gc, 0, 0); x.drawImage(this.c, 0, 0);
-    Object.assign(this, { w: z.w, h: z.h, dpr: z.dpr, kam: z.kam, ciel: z.ciel, trv: z.trv, ram: z.ram, stlpy: z.st, spoj: z.sp, tlm: z.tl, zaberBody: z.zb, zaberMin: z.zm, pokoj: z.pokoj }); vel(Math.round(z.w * z.dpr), Math.round(z.h * z.dpr)); this.prekresli();
+    if (miesto >= 0) this.majak(x, miesto);
+    Object.assign(this, { naklon: z.nak, w: z.w, h: z.h, dpr: z.dpr, kam: z.kam, ciel: z.ciel, trv: z.trv, ram: z.ram, stlpy: z.st, spoj: z.sp, tlm: z.tl, zaberBody: z.zb, zaberMin: z.zm, pokoj: z.pokoj }); vel(Math.round(z.w * z.dpr), Math.round(z.h * z.dpr)); this.prekresli();
     return out;
   }
 }

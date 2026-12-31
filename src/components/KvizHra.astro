@@ -4,16 +4,17 @@
 import '../styles/kviz.css';
 import { KANAL } from '../lib/videa';
 import type { Otazka } from '../lib/kviz-typy';
-interface Props { kluc: string; nazov: string; titul: string; otazky: Otazka[]; stred?: number; naMape?: boolean; kolo?: number; bezNovej?: boolean; id?: string; mesiace?: Record<string, string[]> }
-const { kluc, nazov, titul, otazky, stred, naMape, kolo = 10, bezNovej, id = 'kviz', mesiace } = Astro.props;
+interface Props { kluc: string; nazov: string; titul: string; otazky: Otazka[]; stred?: number; /** nadpis na obrázku s výsledkom */ karta?: string; naMape?: boolean; kolo?: number; bezNovej?: boolean; id?: string; mesiace?: Record<string, string[]> }
+const { kluc, nazov, titul, otazky, stred, karta = nazov, naMape, kolo = 10, bezNovej, id = 'kviz', mesiace } = Astro.props;
 ---
-<section class="kz" id={id} data-stav="uvod" data-titul={titul} data-kviz={JSON.stringify({ kluc, nazov, otazky, stred, naMape, kolo, mesiace })}>
+<section class="kz" id={id} data-stav="uvod" data-titul={titul} data-karta={karta} data-kviz={JSON.stringify({ kluc, nazov, otazky, stred, naMape, kolo, mesiace })}>
   <div class="kz-javisko">
     <div class="kz-mapa" aria-label="Mapa Slovenska" role="application"></div>
+    <img class="kz-karta" alt="" width="1080" height="1350">
     <div class="kz-lista"><div class="kz-lampy" aria-hidden="true"></div><p class="kz-poradie"></p></div>
     <p class="kz-legenda"></p>
     <div class="kz-panel">
-      <div class="kz-uvod"><slot name="uvod" /></div>
+      <div class="kz-uvod"><p class="kz-vyzva" hidden></p><slot name="uvod" /></div>
       <div class="kz-otazka">
         <slot name="hlava" />
         <p class="kz-tema"></p>
@@ -30,12 +31,16 @@ const { kluc, nazov, titul, otazky, stred, naMape, kolo = 10, bezNovej, id = 'kv
       <div class="kz-koniec">
         <h2 class="kz-vys-q" tabindex="-1"></h2>
         <p class="kz-vys-p"></p>
+        <p class="kz-zdiel">Ukážte výsledok svojim známym</p>
         <div class="kz-akcie">
-          {!bezNovej && <button type="button" class="kz-hlavne" data-kz="znova">Hrať znova</button>}
-          <button type="button" class={bezNovej ? 'kz-hlavne' : 'kz-vedl'} data-kz="zdielat">Poslať výsledok</button>
+          <button type="button" class="kz-hlavne kz-fb" data-kz="facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3A21 21 0 0 0 14.4 4.2c-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></svg>Facebook</button>
+          <button type="button" class="kz-hlavne kz-ig" data-kz="instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg>Instagram</button>
+          <button type="button" class="kz-vedl" data-kz="zdielat">Poslať v správe</button>
           <button type="button" class="kz-vedl" data-kz="obrazok">Stiahnuť obrázok</button>
+          {!bezNovej && <button type="button" class="kz-vedl" data-kz="znova">Hrať znova</button>}
           {naMape && <button type="button" class="kz-vedl" data-kz="temy">Vybrať tému</button>}
         </div>
+        <p class="kz-pozn" role="status" hidden></p>
         <p class="kz-yt"><a href={KANAL} rel="noopener">Videá o Slovensku na YouTube</a></p>
         <slot name="koniec" />
       </div>
