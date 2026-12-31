@@ -121,7 +121,9 @@ def chyby(w, p: dict) -> list[str]:
 def cakajuce() -> list[tuple]:
     import socialne as s
     import youtube
-    return [(w, p) for w in s.WEBY + s.PRIBEHY + s.REELS + [s.MESTO_DNA] for p in s.nacitaj(w) if p["schvalene"] is True and not s.hotove(p)] \
+    # video Mesta, ktoré už na sieťach vyšlo, ale na YouTube ešte len pôjde, je stále na ceste von
+    na_youtube = lambda w, p: w is s.REELS[0] and youtube.moze_ist(p)
+    return [(w, p) for w in s.WEBY + s.PRIBEHY + s.REELS + [s.MESTO_DNA] for p in s.nacitaj(w) if p["schvalene"] is True and (not s.hotove(p) or na_youtube(w, p))] \
         + [(youtube.ZASOBA, p) for p in s.nacitaj(youtube.ZASOBA) if p["schvalene"] is True and not p.get("yt")]
 
 
