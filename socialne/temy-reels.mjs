@@ -816,7 +816,7 @@ export const REELS = {
     return {
       kontrola: n > 1700 && n < 1800 && Math.round((10 * n) / D.obci) === 6,
       obraz: { typ: 'kviz3d', scena: ['n2-has-0', 'n2-has'], posun: -105, nadpis: 'Koľko našich obcí má hasičskú zbrojnicu?', velkostNadpisu: 82, moznosti: ['Asi 300', 'Asi 900', 'Vyše 1 700'], spravna: 2, vysvetlenie: 'Je to asi šesť obcí z desiatich.', zdroj: 'Zdroj: © prispievatelia OpenStreetMap' },
-      text: `Koľko slovenských obcí má hasičskú zbrojnicu alebo stanicu?\n\nNajmenej ${cis(n)}, teda asi šesť z desiatich. Toľko ich je zakreslených v mape OpenStreetMap, skutočný počet môže byť vyšší.\n\nVo väčšine z nich pôsobia dobrovoľní hasiči.\n\nMáte zbrojnicu aj u vás?\n\nZdroj: © prispievatelia OpenStreetMap, stav k 29. 12. 2026, vlastný výpočet`,
+      text: `Koľko slovenských obcí má hasičskú zbrojnicu alebo stanicu?\n\nVyše 1 700, teda asi šesť z desiatich. Toľko ich je zakreslených v mape OpenStreetMap, skutočný počet môže byť vyšší.\n\nVo väčšine z nich pôsobia dobrovoľní hasiči.\n\nMáte zbrojnicu aj u vás?\n\nZdroj: © prispievatelia OpenStreetMap, stav k 29. 12. 2026, vlastný výpočet`,
       tagy: '#slovensko #mestovcislach #kviz #hasici #obec',
     };
   },
