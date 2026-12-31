@@ -314,13 +314,30 @@ def titulka_na_facebook(u: dict, p: dict, video_id: str, obal: Path) -> None:
         print(f"::warning::{p['id']}: fb titulný obrázok: {type(e).__name__}")
 
 
+def ai_oznacenie(p: dict) -> dict:
+    """Označenie „Vytvorené pomocou AI“. Meta ho od videí s realistickým umelým hlasom vyžaduje a neoznačené neodporúča ľuďom, ktorí nás nesledujú."""
+    return {"is_ai_generated": "true"} if "umelá inteligencia" in p["text"] else {}
+
+
+def s_oznacenim(p: dict, posli) -> dict:
+    """Pošle označenie AI; keď Meta odmietne práve toto pole, pošle video bez neho (hlas je priznaný aj v texte)."""
+    ai = ai_oznacenie(p)
+    try:
+        return posli(ai)
+    except Odmietnute as e:
+        if not ai or "is_ai_generated" not in str(e):
+            raise
+        print(f"::warning::{p['id']}: označenie AI Meta odmietla: {e}")
+        return posli({})
+
+
 def reel_na_facebook(u: dict, p: dict, video: Path) -> str:
     text_facebook(u, p)
     if (na_vysku := video.with_name("video-fb.mp4")).exists():  # Facebook berie len 9 : 16, Instagram aj 4 : 5
         video = na_vysku
     v = volaj("POST", f"{u['fb']}/video_reels", u["token"], upload_phase="start")
     nahraj(v["upload_url"], u["token"], video)
-    s_odkazom(u, p, lambda text: volaj("POST", f"{u['fb']}/video_reels", u["token"], upload_phase="finish", video_id=v["video_id"], video_state="PUBLISHED", description=text))
+    s_oznacenim(p, lambda ai: s_odkazom(u, p, lambda text: volaj("POST", f"{u['fb']}/video_reels", u["token"], upload_phase="finish", video_id=v["video_id"], video_state="PUBLISHED", description=text, **ai)))
     for _ in range(40):  # Meta prijme video hneď, ale spracuje ho až potom
         stav = volaj("GET", v["video_id"], u["token"], fields="status").get("status", {})
         if stav.get("publishing_phase", {}).get("status") == "complete":
@@ -342,7 +359,7 @@ def reel_na_instagram(u: dict, p: dict, video: Path) -> str:
         obal = {"cover_url": u["titulka"]} if not posledny and p.get("titulka") and u.get("titulka") else {"thumb_offset": str(p["nahlad_ms"])}
         zdroj = {"video_url": u["video"]} if not posledny and u.get("video") else {"upload_type": "resumable"}
         try:
-            k = volaj("POST", f"{u['ig']}/media", u["token"], media_type="REELS", caption=text_instagram(u, p), share_to_feed="true", **zdroj, **obal, **pozvani)
+            k = s_oznacenim(p, lambda ai: volaj("POST", f"{u['ig']}/media", u["token"], media_type="REELS", caption=text_instagram(u, p), share_to_feed="true", **zdroj, **obal, **pozvani, **ai))
             if "upload_type" in zdroj:
                 nahraj(k["uri"], u["token"], video)
             pockaj(u, k["id"], 40)

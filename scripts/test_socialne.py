@@ -524,6 +524,26 @@ class Reels(unittest.TestCase):
             s.reel_na_facebook(U, self.Q, v)
         self.assertEqual([c.args[2].name for c in n.call_args_list], ["video.mp4", "video-fb.mp4"])
 
+    def test_oznacenie_umeleho_hlasu(self):
+        def beh(fn, text, odmietni=""):
+            vol = []
+
+            def falosne(m, c, t, **d):
+                if m == "POST" and (c == "2/media" or d.get("upload_phase") == "finish"):
+                    vol.append(d.get("is_ai_generated"))
+                    if odmietni and "is_ai_generated" in d:
+                        raise s.Odmietnute(odmietni)
+                return {"id": "k", "uri": "x", "video_id": "v1", "upload_url": "x", "status_code": "FINISHED", "status": {"publishing_phase": {"status": "complete"}}}
+            with mock.patch.object(s, "volaj", falosne), mock.patch.object(s, "nahraj"), mock.patch.object(s.time, "sleep"):
+                fn(U, {**self.Q, "text": text}, Path("v.mp4"))
+            return vol
+        for fn in (s.reel_na_facebook, s.reel_na_instagram):
+            self.assertEqual(beh(fn, "T\n\nHlas: umelá inteligencia."), ["true"])
+            self.assertEqual(beh(fn, "T"), [None])
+            self.assertEqual(beh(fn, "Hlas: umelá inteligencia.", "param is_ai_generated"), ["true", None])
+        with self.assertRaises(s.Odmietnute):  # iná chyba označenie nezhodí
+            beh(s.reel_na_facebook, "Hlas: umelá inteligencia.", "niečo iné")
+
     def test_token_ide_len_mete(self):
         with mock.patch.object(s.requests, "post") as post, self.assertRaises(s.Chyba):
             s.nahraj("https://rupload.facebook.com.zle.example/x", "t", Path("v.mp4"))
