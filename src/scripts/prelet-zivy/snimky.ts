@@ -17,12 +17,14 @@ async function stiahni(u: string, ms: number, znak?: AbortSignal) {
 const ags: Sablona = (b, R) => `${AGS}/export?bbox=${b.map((x) => x.toFixed(2)).join(',')}&bboxSR=3857&imageSR=3857&size=${R},${R}&format=jpg&transparent=false&f=image`;
 const wms = (vrstva: string): Sablona => (b, R) => `${WMS}?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=${encodeURIComponent(vrstva)}&STYLES=&CRS=EPSG:3857&BBOX=${b.map((x) => x.toFixed(2)).join(',')}&WIDTH=${R}&HEIGHT=${R}&FORMAT=image/jpeg`;
 
-let zdroj: Promise<Sablona | null> | null = null;
+let zdroj: Promise<Sablona | null> | null = null, krajina: Promise<boolean> | null = null;
+export const vZahranici = () => (krajina ??= cas(fetch('/cdn-cgi/trace').then((r) => (r.ok ? r.text() : '')), 3000).then((t) => /^loc=(?!SK|XX|T1)[A-Z]{2}$/m.test(t), () => false));
 /** Nájde spôsob, ktorým sa dajú snímky čítať; `x`, `y` je stred obce v EPSG:3857. */
 export function najdiZdroj(x: number, y: number) {
   return (zdroj ??= (async () => {
-    const skus = async (s: Sablona) => { try { const o = await stiahni(s([x - 400, y - 400, x + 400, y + 400], 512), 15000), ok = skutocna(o); o.close(); return ok; } catch { return false; } };
-    if (await skus(ags)) return ags;
+    // krajinu pozná Cloudflare; mimo Slovenska služba neodpovedá, preto sa na ňu nečaká dlho
+    const doma = !(await vZahranici()), skus = async (s: Sablona) => { try { const o = await stiahni(s([x - 400, y - 400, x + 400, y + 400], 512), doma ? 15000 : 4000), ok = skutocna(o); o.close(); return ok; } catch { return false; } };
+    if (await skus(ags)) return ags; if (!doma) { zdroj = null; return null; }
     try {
       const t = await cas(fetch(`${WMS}?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0`, { mode: 'cors' }).then((r) => (r.ok ? r.text() : Promise.reject())), 8000), d = new DOMParser().parseFromString(t, 'text/xml');
       for (const v of [...new Set([...d.getElementsByTagName('Name')].filter((n) => n.parentElement?.tagName === 'Layer').map((n) => n.textContent?.trim()).filter(Boolean) as string[])].slice(0, 8)) if (await skus(wms(v))) return wms(v);
