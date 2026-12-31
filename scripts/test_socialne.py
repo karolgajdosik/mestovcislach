@@ -220,6 +220,57 @@ class OpravaPopisu(unittest.TestCase):
         self.assertEqual(stav["message"], "Zdroj: dobré\n\nhttps://web")
 
 
+class DoplnenieOdkazu(unittest.TestCase):
+    W = next(w for w in s.REELS if w.id == "mesto")
+
+    def spusti(self, kusy, prehratia, dnes=DNES, odmietni=False, popis=None):
+        """Vráti kus, ktorý sa uložil, a texty odoslané na Facebook."""
+        poslane, ulozene = [], []
+
+        def falosne(m, c, t, **d):
+            if m == "POST":
+                if odmietni:
+                    raise s.Odmietnute("odkaz")
+                poslane.append((c, d["description"]))
+                return {}
+            text = next((x for k, x in poslane if k == c), popis or s.text_facebook(U, next(q for q in kusy if q["fb"] == c)))
+            return {"views": prehratia[c], "description": text}
+        with mock.patch.object(s, "nacitaj", lambda w: kusy if w == self.W else []), mock.patch.object(s, "ucty", return_value=U), \
+                mock.patch.object(s, "volaj", falosne), mock.patch.object(s, "den_planu", return_value=dnes), \
+                mock.patch.object(s, "uloz", lambda w, q, text: ulozene.append(q)), mock.patch("builtins.print"):
+            self.assertTrue(s.spusti(self.W, "doplnit-odkaz", "t", ""))
+        return ulozene, poslane
+
+    def test_najuspesnejsie_video(self):
+        ulozene, poslane = self.spusti([p("a", fb="1", ig="1"), p("b", fb="2", ig="2")], {"1": 3500, "2": 9000})
+        self.assertEqual([(q["id"], q["fb_odkaz"]) for q in ulozene], [("b", True)])
+        self.assertIn("https://mestovcislach.sk", poslane[0][1])
+
+    def test_malo_prehrati(self):
+        self.assertEqual(self.spusti([p(fb="1", ig="1")], {"1": 2999}), ([], []))
+
+    def test_druhy_odkaz_je_prisnejsi_do_20_dna(self):
+        def kusy(den):
+            return [p("x", fb="9", ig="9", fb_odkaz=True, datum="2027-01-02"), p(fb="1", ig="1", datum=den)]
+        self.assertFalse(self.spusti(kusy("2027-01-11"), {"1": 8000})[0])
+        self.assertTrue(self.spusti(kusy("2027-01-11"), {"1": 9000})[0])
+        self.assertTrue(self.spusti(kusy("2027-01-21"), {"1": 3000}, dt.date(2027, 1, 21))[0])
+
+    def test_limit_a_plan(self):
+        odkazy = [p("x", fb="9", ig="9", fb_odkaz=True), p("y", fb_odkaz=True, datum="2027-01-30")]  # druhý ešte len vyjde
+        self.assertEqual(self.spusti([*odkazy, p(fb="1", ig="1")], {"1": 90000}), ([], []))
+
+    def test_co_sa_nemeni(self):
+        for q in (dict(spoluautori=["mesto"]), dict(presny_text=True), dict(odkaz_odmietnuty=True), dict(datum="2027-01-05"), dict(ig=None), dict(fb=s.PREBIEHA), dict(id="trencin-najmensie-obce")):
+            self.assertEqual(self.spusti([p(**{"fb": "1", "ig": "1", **q})], {"1": 90000, s.PREBIEHA: 90000}), ([], []), q)
+        self.assertEqual(self.spusti([p(fb="1", ig="1")], {"1": 90000}, popis="ručne upravené"), ([], []))
+
+    def test_odmietnutie_sa_neopakuje(self):
+        ulozene, _ = self.spusti([p(fb="1", ig="1")], {"1": 90000}, odmietni=True)
+        self.assertTrue(ulozene[0]["odkaz_odmietnuty"])
+        self.assertNotIn("fb_odkaz", ulozene[0])
+
+
 class Stranka(unittest.TestCase):
     def test_najde_len_nasu_stranku(self):
         ine = {"id": "9", "name": "Iná"}

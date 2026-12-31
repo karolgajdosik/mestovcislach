@@ -89,6 +89,8 @@ Príspevok môže mať pole `anketa` (`otazka` a 2 až 4 `moznosti` do 25 znakov
 Adresa webu je na každom obrázku a vo videu. Poslednú vetu s webom pridáva robot sám (`VYZVY`), do textov sa nepíše: na Instagrame s adresou a odkazom v profile,
 na Facebooku s klikateľným odkazom len pri príspevkoch a videách s `fb_odkaz: true`. Facebook stránkam bez predplatného dovolí dva odkazy mesačne (ráta aj videá
 a vlastné komentáre), preto robot tretí v mesiaci nepošle a adresy v ostatných textoch nahrádza názvami. Nepovinné pole `odkaz` určí konkrétnu stránku webu.
+Voľné odkazy mesiaca doplní robot sám (režim `doplnit-odkaz`, každú hodinu): najúspešnejšiemu videu starému najviac 3 dni, keď prekročí `PREHRATIA_NA_ODKAZ`.
+Kusy s partnerom, s `presny_text` a ručne upravené popisy nemení. Keď Facebook odkaz odmietne, zapíše `odkaz_odmietnuty` a znova to neskúša.
 
 ## Spoločné príspevky
 

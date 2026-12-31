@@ -4,6 +4,7 @@ python scripts/socialne.py kontrola   – overí kľúč, stránku a účet na I
 python scripts/socialne.py zverejni   – zverejní na web najviac jeden schválený príspevok, príbeh a video, ktorým už nastal dátum
 python scripts/socialne.py prispevky  – to isté, len príspevky a príbehy (doobeda); reels – len videá (poobede)
 python scripts/socialne.py vecer      – druhé video dňa: videá s poľom `cas`, len vo svoj deň (workflow socialne-vecer.yml)
+python scripts/socialne.py doplnit-odkaz – úspešnému videu na Facebooku doplní do popisu klikateľný odkaz na web (workflow socialne-statistiky.yml)
 python scripts/socialne.py mesto-dna  – séria Mesto dňa na Instagrame, najviac jeden kus za deň (workflow mesto-dna.yml)
 Prostredie: META_TOKEN, FB_STRANKA_ID (nepovinné, len Mesto v číslach; inak sa stránka nájde podľa názvu), GITHUB_REPOSITORY
 """
@@ -71,7 +72,7 @@ REELS = [replace(w, priecinok=w.priecinok.with_name(w.priecinok.name.replace("pr
 # Mesto dňa: každý kus označí a za spoluautora pozve jedno mesto. Ide mimo denných časov, preto nie je v režimoch zverejni ani prispevky.
 MESTO_DNA = replace(WEBY[0], priecinok=KOREN / "socialne" / "mesto-dna", seria=True)
 VECER = [replace(w, vecer=True) for w in REELS]
-REZIMY = {"vecer": VECER, "kontrola": WEBY + PRIBEHY + REELS + [MESTO_DNA], "mesto-dna": [MESTO_DNA], "zverejni": WEBY + PRIBEHY + REELS, "prispevky": WEBY + PRIBEHY, "reels": REELS, "oprav-popis": WEBY}
+REZIMY = {"vecer": VECER, "kontrola": WEBY + PRIBEHY + REELS + [MESTO_DNA], "mesto-dna": [MESTO_DNA], "zverejni": WEBY + PRIBEHY + REELS, "prispevky": WEBY + PRIBEHY, "reels": REELS, "oprav-popis": WEBY, "doplnit-odkaz": REELS}
 # Posledná veta každého textu vedie na web. Na Instagrame sa na adresu v texte nedá kliknúť, preto spomína aj profil.
 VYZVY = {
     "mesto": ("Svoju obec nájdeš na {}", "adresu máš na obrázku aj v profile"),
@@ -81,6 +82,10 @@ VYZVY = {
 # Facebook stránkam bez predplatného dovolí dva príspevky alebo videá s odkazom za mesiac (počíta aj komentáre stránky).
 # Odkaz preto dostanú len tie s poľom fb_odkaz, v ostatných adresu webu nahrádza názov.
 MAX_ODKAZOV = 2
+# Odkazov je málo, preto ich dostanú videá, ktoré sa už rozbehli: od toľkých prehratí na Facebooku (december 2026: bežné video Mesta 300 až 1 300, úspešné 5 000 a viac).
+PREHRATIA_NA_ODKAZ = {"mesto": 3000, "doplatky": 1000, "fakticka": 500}
+DRUHY_ODKAZ = 3  # druhý odkaz v mesiaci do 20. dňa čaká na toľkokrát úspešnejšie video, potom už stačí základná hranica
+ODKAZ_DNI = 3  # staršie video už nové prehratia takmer nezbiera
 NAZVY_ADRIES = {"mestovcislach.sk": "Mesto v číslach", "doplatkyliekov.sk": "Doplatky liekov", "faktickapoznamka.sk": "Faktická poznámka", "nrsr.sk": "Národná rada SR"}
 ODKAZ = re.compile(r"https?://|\bwww\.|\b[a-z0-9-]+\.(?:sk|cz|eu|com|org|net)\b", re.I)
 
@@ -483,6 +488,43 @@ def oprav_popis(u: dict, p: dict) -> None:
     print(f"{p['id']}: fb popis opravený")
 
 
+def doplnit_odkaz(w: Web, token: str, stranka: str) -> bool:
+    """Najúspešnejšiemu čerstvému videu doplní na Facebooku odkaz na web, ak stránke v mesiaci ešte ostáva. Text dohodnutý s partnerom nemení."""
+    dnes = den_planu()
+    mesiac = dnes.isoformat()[:7]
+    # Rátajú sa aj odkazy, ktoré sú v pláne mesiaca a ešte nevyšli, aby sa im miesto nevzalo.
+    minute = sum(1 for x in WEBY + REELS if x.id == w.id for p in nacitaj(x) if p.get("fb_odkaz") and p["schvalene"] is True and (p["datum"] or "")[:7] == mesiac)
+    if minute >= MAX_ODKAZOV:
+        return True
+    dohodnute = {i for web, _, i in dohody.nacitaj() if web == w.id}
+    kusy = [p for p in nacitaj(w) if p["fb"] and hotove(p) and PREBIEHA not in (p["fb"], p["ig"]) and (p["datum"] or "")[:7] == mesiac
+            and 0 <= (dnes - dt.date.fromisoformat(p["datum"])).days <= ODKAZ_DNI
+            and not (p.get("fb_odkaz") or p.get("odkaz_odmietnuty") or p.get("spoluautori") or p.get("presny_text") or p["id"] in dohodnute)]
+    if not kusy:
+        return True
+    u = ucty(token, w, stranka)
+    videa = [(v.get("views") or 0, p, v.get("description") or "") for p in kusy for v in [volaj("GET", p["fb"], u["token"], fields="views,description")]]
+    prehratia, p, popis = max(videa, key=lambda x: x[0])
+    if prehratia < PREHRATIA_NA_ODKAZ[w.id] * (DRUHY_ODKAZ if minute and dnes.day <= 20 else 1):
+        return True
+    if popis.split() != text_facebook(u, p).split():
+        print(f"::warning::{p['id']}: popis na Facebooku niekto upravil, odkaz sa nedopĺňa")
+        return True
+    adresa = p.get("odkaz") or f"https://{w.adresa}"
+    try:
+        volaj("POST", p["fb"], u["token"], description=text_facebook(u, p, True))
+        ok = adresa in volaj("GET", p["fb"], u["token"], fields="description").get("description", "")
+    except Odmietnute as e:
+        if e.kod in OBMEDZENIE:
+            raise
+        print(f"::warning::{p['id']}: Facebook odmietol odkaz: {e}")
+        ok = False
+    p["fb_odkaz" if ok else "odkaz_odmietnuty"] = True  # odmietnuté sa každú hodinu neskúša znova
+    uloz(w, p, "odkaz na web doplnený" if ok else "odkaz na web Facebook neprijal")
+    print(f"{p['id']}: {prehratia} prehratí, odkaz {'doplnený' if ok else 'neprijatý'}")
+    return True
+
+
 def git(*a: str) -> str:
     return subprocess.run(["git", *a], cwd=KOREN, check=True, capture_output=True, text=True).stdout.strip()
 
@@ -558,6 +600,8 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
             if w.reel and 0 <= (den_planu() - dt.date.fromisoformat(p["datum"] or "2000-01-01")).days <= 3:
                 zvuk_naozaj(u, p)
         return bool(u["ig"])
+    if rezim == "doplnit-odkaz":
+        return doplnit_odkaz(w, token, stranka)
     if rezim == "oprav-popis":
         u = None
         for p in nacitaj(w):
