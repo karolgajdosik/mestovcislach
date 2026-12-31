@@ -136,6 +136,9 @@ class Naraz(unittest.TestCase):
     def test_len_co_je_na_webe_a_jedno_nasadenie(self):
         self.assertEqual(self.spusti(self.kusy()), ["z2", "z1", "vydane", "Sociálne siete: 3 videí na YouTube, nasadenie webu"])
 
+    def test_video_z_pozvanky_ide_pred_zasobou(self):
+        self.assertEqual(self.spusti([*self.kusy(), p("pozvanka", yt_prednost=True)])[:2], ["pozvanka", "z2"])
+
     def test_strop_kanala_zastavi_a_ulozi_hotove(self):
         self.assertEqual(self.spusti(self.kusy(), "vydane"), ["z2", "z1", "Sociálne siete: 2 videí na YouTube, nasadenie webu"])
 
@@ -150,6 +153,16 @@ class Naraz(unittest.TestCase):
                 else:
                     self.assertEqual(y.naraz({}, kusy), 0)
             self.assertEqual((mazanie, "yt_stare" in kusy[0]), (zmazane, bool(chyba)))
+
+    def test_kopia_ktora_uz_nie_je_nevadi_iny_zakaz_ano(self):
+        for dovod, ostane in (("404, videoNotFound", False), ("403, forbidden", True)):
+            q = p("a", yt="nove", yt_stare="stare")
+            with mock.patch.multiple(y, pockaj=mock.Mock(), uloz_bez_nasadenia=mock.Mock(), posli=mock.Mock(side_effect=s.Odmietnute(dovod))), mock.patch("builtins.print"):
+                if ostane:
+                    self.assertRaises(s.Odmietnute, y.uprac, {}, [q])
+                else:
+                    y.uprac({}, [q])
+            self.assertEqual("yt_stare" in q, ostane)
 
     def test_kontrola_ukaze_stav_a_chybajuce_v_zozname(self):
         odpovede = {"channels": {"items": [{"contentDetails": {"relatedPlaylists": {"uploads": "UU"}}}]}, "playlistItems": {"items": [{"contentDetails": {"videoId": "a"}}]},
@@ -181,6 +194,11 @@ def mp4(sirka=1080, vyska=1920, pasp=(1, 1)) -> bytes:
 
 
 class Subory(unittest.TestCase):
+    def test_workflow_ma_ffmpeg(self):
+        """31. 12. 2026: kontrola videa pred nahratím potrebuje ffprobe, workflow ho nemal a nič sa nenahralo."""
+        w = (Path(y.__file__).resolve().parents[1] / ".github/workflows/youtube.yml").read_text(encoding="utf-8")
+        self.assertLess(w.index("install -y -qq ffmpeg"), w.index("name: Spustiť"))
+
     def test_chybny_pomer_sa_nenahra(self):
         y.over_subor({"id": "a"}, mp4())
         y.over_subor({"id": "a", "film": True}, mp4(1920, 1080))

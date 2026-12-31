@@ -2,14 +2,14 @@
  "mesto": "trencin",
  "ico": "00312037",
  "od": "2022-01-01",
- "do": "2026-12-29",
+ "do": "2026-12-30",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 12844,
+  "zaznamov": 12847,
   "skryte_fyzicke_osoby": 7059,
   "roky": {
    "2022": {
@@ -37,8 +37,8 @@
     "fo_suma": 9669829
    },
    "2026": {
-    "pocet": 2585,
-    "suma": 109738553,
+    "pocet": 2588,
+    "suma": 109812891,
     "fo_pocet": 1301,
     "fo_suma": 2634269
    }
@@ -59,8 +59,8 @@
    {
     "ico": "46715894",
     "nazov": "Adifex a.s.",
-    "pocet": 22,
-    "suma": 31043084
+    "pocet": 24,
+    "suma": 31117422
    },
    {
     "ico": "37920413",
@@ -83,7 +83,7 @@
    {
     "ico": "54345987",
     "nazov": "Kreatívny inštitút Trenčín,n.o. Anglická verzia názvu je: Creative Institute Trenčín, n.o.",
-    "pocet": 287,
+    "pocet": 288,
     "suma": 7524546
    },
    {
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-30T12:59:41+00:00"
+ "aktualizovane": "2026-12-31T13:18:45+00:00"
 }

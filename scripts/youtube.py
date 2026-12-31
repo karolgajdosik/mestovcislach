@@ -328,10 +328,10 @@ def posli_commit(sprava: str) -> None:
 
 
 def naraz(h: dict, vsetky: list[dict]) -> int:
-    """Najprv zásoba od konca, naposledy najnovšie videá zo sietí, aby boli na kanáli navrchu. Web sa nasadí raz, na konci."""
+    """Najprv chybné kópie a videá s prednosťou (pozvánky v príbehoch), potom zásoba od konca, naposledy najnovšie videá zo sietí, aby boli na kanáli navrchu. Web sa nasadí raz, na konci."""
     if any(p.get("yt") == s.PREBIEHA for p in vsetky):
         raise s.Chyba("Nejasný stav po prerušenom behu, treba skontrolovať kanál")
-    rad, hotove, chyba = sorted((p for p in vsetky if na_webe(p, dnes())), key=lambda p: (not p.get("yt_stare"), 0, -p["poradie"], "") if p.get("zasoba") else (True, 1, 0, p["datum"])), [], None
+    rad, hotove, chyba = sorted((p for p in vsetky if na_webe(p, dnes())), key=lambda p: (not p.get("yt_stare"), 1, 0, -p["poradie"], "") if p.get("zasoba") else (True, 0 if p.get("yt_prednost") else 1, 1, 0, p["datum"])), [], None
     print(f"Na rade: {len(rad)}")
     for p in rad[:NARAZ]:
         p["yt_naraz"] = True
@@ -365,7 +365,12 @@ def uprac(h: dict, vymenene: list[dict]) -> None:
     """Chybnú kópiu zmaže, až keď je nová nahratá a spracovaná."""
     for p in vymenene:
         pockaj(h, p["yt"], 1)
-        posli("DELETE", f"{API}/videos", headers=h, params={"id": p["yt_stare"]})
+        try:
+            posli("DELETE", f"{API}/videos", headers=h, params={"id": p["yt_stare"]})
+        except s.Odmietnute as e:
+            if "videoNotFound" not in str(e):
+                raise
+            print(f"{p['id']}: chybná kópia na YouTube už nie je")
         del p["yt_stare"]
         uloz_bez_nasadenia(p, "chybná kópia na YouTube odstránená")
 
