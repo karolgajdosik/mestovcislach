@@ -227,7 +227,7 @@ export const REELS = {
   'fakticka/skratene-konanie': (D) => {
     const S = D.skratene, n = S.reduce((s, [, p]) => s + p, 0), b = body('j-skr-2');
     return {
-      kontrola: S.length === 4 && n === 69,
+      kontrola: S.length === 4 && n === 70,
       obraz: { typ: 'scena', scena: ['j-skr-2-0', 'j-skr-2'], nadpis: 'Koľkokrát prešlo skrátené konanie?', body: S.map(([r, p], i) => [`${r}<br><b>${p}</b>`, b[`h${i}`][0], b[`h${i}`][1] + (i === 3 ? -55 : 45), ['#7fe0ff', '#ffc04d', '#b9a2ff', '#ff9fca'][i]]), vy: 1330, veta: `Spolu ${n}-krát od októbra 2023. Jeden spis je jedno schválenie.`, zaver: 'Skrátené konanie navrhuje vláda a schvaľuje parlament.', zdroj: `Zdroj: nrsr.sk, stav ${D.stav}` },
       text: `Skrátené legislatívne konanie je rýchlejšia cesta, pri ktorej pre návrh zákona neplatia bežné lehoty. Navrhuje ho vláda a hlasuje o ňom Národná rada.\n\nOd októbra 2023 ho schválila ${n}-krát:\n${S.map(([r, p]) => `• ${r}: ${p}`).join('\n')}\n\nZdroj: nrsr.sk k ${D.stav}, zákon č. 350/1996 Z. z., § 89`,
       tagy: '#slovensko #parlament #narodnarada #zakony',
@@ -307,8 +307,8 @@ export const REELS = {
   'fakticka/koho-navrhy-prejdu': (D) => {
     const N = D.navrhy, b = body('j2-nav-2'), pc = ([a, z]) => Math.round((100 * z) / a);
     return {
-      kontrola: N.poslanci[0] === 460 && N.vlada[0] === 299,
-      obraz: { typ: 'scena', scena: ['j2-nav-2-0', 'j2-nav-2'], nadpis: 'Čie návrhy sa častejšie stanú zákonom?', velkostNadpisu: 80, body: [['poslanci', 'Poslanci', '#8fb4ff'], ['vlada', 'Vláda', '#ffd27a']].map(([k, t, f]) => [`${t}<br><b>${N[k][1]} z ${N[k][0]}</b>`, b[k][0], b[k][1] - 75, f]), vy: 650, veta: 'Zelené listy už vyšli v Zbierke zákonov.', zaver: `Vláde vyšlo ${pc(N.vlada)} % návrhov, poslancom ${pc(N.poslanci)} %.`, zdroj: `Zdroj: nrsr.sk, ${D.stav}` },
+      kontrola: N.poslanci[0] === 505 && N.vlada[0] === 300,
+      obraz: { typ: 'scena', scena: ['j2-nav-2-0', 'j2-nav-2'], nadpis: 'Čie návrhy sa častejšie stanú zákonom?', velkostNadpisu: 80, body: [['poslanci', 'Poslanci', '#8fb4ff'], ['vlada', 'Vláda', '#ffd27a']].map(([k, t, f]) => [`${t}<br><b>${N[k][1]} z ${N[k][0]}</b>`, b[k][0], b[k][1] - 75, f]), vy: 608, veta: 'Zelené listy už vyšli v Zbierke zákonov.', zaver: `Vláde vyšlo ${pc(N.vlada)} % návrhov, poslancom ${pc(N.poslanci)} %.`, zdroj: `Zdroj: nrsr.sk, ${D.stav}` },
       text: `Čie návrhy sa častejšie stanú zákonom, poslancov alebo vlády?\n\nOd októbra 2023 vyšlo v Zbierke zákonov:\n• ${N.vlada[1]} z ${N.vlada[0]} návrhov vlády (${pc(N.vlada)} %),\n• ${N.poslanci[1]} z ${N.poslanci[0]} návrhov poslancov (${pc(N.poslanci)} %).\n\nRátame návrhy, o ktorých sa hlasovalo. Časť z nich sa ešte prerokúva.\n\nPrekvapil vás ten rozdiel?\n\nZdroj: nrsr.sk k ${D.stav}, vlastný výpočet`,
       tagy: '#slovensko #parlament #narodnarada #zakony #vlada',
     };
@@ -316,7 +316,7 @@ export const REELS = {
   'fakticka/nikto-proti': (D) => {
     const B = D.bezProti;
     return {
-      kontrola: B.spolu === 1414 && Math.round(B.podiel) === 30,
+      kontrola: B.spolu === 1444 && Math.round(B.podiel) === 30,
       obraz: { typ: 'scena', scena: ['j2-proti-1-0', 'j2-proti-1'], nadpis: 'Koľkokrát nebol v parlamente nikto proti?', velkostNadpisu: 80, cislo: B.spolu, vx: 560, vy: 682, veta: `hlasovaní zo ${cis(D.hlasovani)}<br>od októbra 2023`, zaver: `Je to asi ${Math.round(B.podiel)} zo 100. Poslanci sa však mohli aj zdržať.`, zdroj: `Zdroj: nrsr.sk, ${D.stav}` },
       text: `Koľkokrát nebol pri hlasovaní v parlamente nikto proti?\n\nOd októbra 2023 to bolo ${cis(B.spolu)}-krát zo ${cis(D.hlasovani)} hlasovaní, teda asi ${Math.round(B.podiel)} zo 100.\n\nNeznamená to, že boli všetci za. Poslanci sa mohli zdržať alebo nehlasovať.\n\nČakali ste viac, alebo menej?\n\nZdroj: nrsr.sk k ${D.stav}, bez prezentácií, vlastný výpočet`,
       tagy: '#slovensko #parlament #narodnarada #hlasovanie',
@@ -414,7 +414,7 @@ export const REELS = {
   'fakticka/zmeny-v-zakone': (D) => {
     const P = D.pozmenujuce, pc = ([a, c]) => Math.round((100 * c) / a);
     return {
-      kontrola: P.spolu[0] === 1250 && P.spolu[1] === 514,
+      kontrola: P.spolu[0] === 1282 && P.spolu[1] === 531,
       obraz: { typ: 'scena', scena: ['j3-poz-1-0', 'j3-poz-1'], nadpis: 'Koľkokrát sa hlasovalo o zmene v zákone?', velkostNadpisu: 80, cislo: P.spolu[0], velkost: 120, posun: 45, vx: 430, vy: 650, veta: 'hlasovaní od<br>októbra 2023', zaver: `Prešlo ${P.spolu[1]} z nich, teda asi ${pc(P.spolu)} zo\u00a0100.`, zdroj: `Zdroj: nrsr.sk, ${D.stav}` },
       text: `Skôr než poslanci hlasujú o celom zákone, rozhodujú o jeho zmenách. Volajú sa pozmeňujúce návrhy.\n\nOd októbra 2023 o nich hlasovali ${cis(P.spolu[0])}-krát a prešlo ${cis(P.spolu[1])} z nich, teda asi ${pc(P.spolu)} zo 100. Pri návrhoch z rozpravy to bolo ${pc(P.rozprava)} zo 100, pri návrhoch z výborov ${pc(P.vybory)}.\n\nČakali ste viac, alebo menej?\n\nZdroj: nrsr.sk k ${D.stav}, vlastný výpočet`,
       tagy: '#slovensko #parlament #narodnarada #zakony',
@@ -423,7 +423,7 @@ export const REELS = {
   'fakticka/ked-prezident-vrati-zakon': (D) => {
     const [n, z] = D.vratene;
     return {
-      kontrola: n === 13 && z === 12,
+      kontrola: n === 14 && z === 13,
       obraz: { typ: 'scena', scena: ['j3-vra-1-0', 'j3-vra-1'], nadpis: 'Čo sa stane, keď prezident zákon vráti?', velkostNadpisu: 80, vy: 1385, veta: 'Poslanci hlasujú znova. Treba 76 hlasov.', zaver: `Z ${n} vrátených zákonov schválili znova ${z}.`, zdroj: `Zdroj: Ústava SR, nrsr.sk, ${D.stav}` },
       text: `Prezident môže schválený zákon do 15 dní vrátiť parlamentu. Poslanci potom hlasujú znova a potrebujú aspoň 76 hlasov.\n\nOd októbra 2023 takto opätovne hlasovali o ${n} zákonoch. Schválili ich ${z}, jeden neprešiel.\n\nVedeli ste to?\n\nZdroj: Ústava SR, čl. 84, 87 a 102, nrsr.sk k ${D.stav}, vlastný výpočet`,
       tagy: '#slovensko #parlament #narodnarada #prezident #zakony',
@@ -524,7 +524,7 @@ export const REELS = {
   'fakticka/ako-sa-delia-hlasy': (D) => {
     const P = D.priemerne, b = body('j4-hla-1'), f = (v) => cis(v, 1);
     return {
-      kontrola: f(P.Z) === '71,8' && f(P.P) === '33,5' && f(P['?']) === '28,7' && f(P[0]) === '15,4',
+      kontrola: f(P.Z) === '71,5' && f(P.P) === '33,5' && f(P['?']) === '28,7' && f(P[0]) === '15,7',
       obraz: { typ: 'scena', scena: ['j4-hla-1-0', 'j4-hla-1'], posun: 60, nadpis: 'Ako vyzerá priemerné hlasovanie v parlamente?', velkostNadpisu: 78, body: [['za', 'Z', '#7dffb4', -20], ['zdržalo sa', '?', '#ffd27a', -30], ['proti', 'P', '#ff9a90', -20], ['chýba', 0, '#c9d3e6', 40]].map(([t, k, c, dy]) => [`${t}<br><b>${f(P[k])}</b>`, Math.min(b[k][0], 955), b[k][1] + dy, c]), vy: 1385, veta: 'Poslancov z celkového počtu 150.', zaver: 'Zákon prejde, keď je „za“ väčšina prítomných.', zdroj: `Zdroj: nrsr.sk, ${D.stav}` },
       text: `Keby sme všetky hlasovania od októbra 2023 spriemerovali do jedného, zo 150 poslancov by asi:\n\n• ${f(P.Z)} hlasovalo za,\n• ${f(P.P)} proti,\n• ${f(P['?'])} sa zdržalo,\n• ${f(P[0])} chýbalo,\n• menej než jeden bol v sále, no nehlasoval.\n\nBežný zákon prejde, keď je za väčšina prítomných. V sále ich musí byť aspoň 76.\n\nPrekvapilo vás niektoré číslo?\n\nZdroj: nrsr.sk k ${D.stav}, ${cis(D.hlasovani)} hlasovaní, vlastný výpočet`,
       tagy: '#slovensko #parlament #narodnarada #hlasovanie',
@@ -677,7 +677,7 @@ export const REELS = {
     tagy: '#slovensko #doplatkyliekov #lieky #kviz #grapefruit',
   }),
   'fakticka/ako-najst-hlasovanie': (D) => ({
-    kontrola: D.hlasovani === 4757,
+    kontrola: D.hlasovani === 4842,
     obraz: { typ: 'scena', scena: ['j5-hla-1-0', 'j5-hla-1'], nadpis: 'Ako zistíte, ako poslanci hlasovali?', velkostNadpisu: 80, vy: 1385, veta: 'Stačí napísať jedno slovo.', zaver: `Na webe je ${cis(D.hlasovani)} hlasovaní.`, zdroj: `Zdroj: nrsr.sk, ${D.stav}` },
     text: `Ako poslanci hlasovali o rozpočte alebo o dôchodkoch? Zistíte to za pol minúty:\n\n1. otvorte na našom webe stránku Hlasovania\n2. napíšte slovo, číslo tlače alebo schôdzu\n3. vyberte hlasovanie a uvidíte, ako hlasoval každý poslanec\n\nK ${D.stav} je tam ${cis(D.hlasovani)} hlasovaní od októbra 2023.\n\nKtoré hlasovanie si pozriete ako prvé?\n\nZdroj: nrsr.sk`,
     tagy: '#slovensko #parlament #narodnarada #hlasovanie #poslanci',
@@ -685,16 +685,16 @@ export const REELS = {
   'fakticka/najcastejsie-meneny-zakon': (D) => {
     const T = D.novely.top;
     return {
-      kontrola: T[0][0] === '595/2003' && T[0][1] > T[1][1] + 5 && D.novely.tlaci > 600,
+      kontrola: T[0][0] === '595/2003' && T[0][1] === 44 && T[1][1] === T[2][1] && D.novely.tlaci === 690,
       obraz: { typ: 'kviz3d', scena: ['j5-zak-1-0', 'j5-zak-1'], posun: -90, nadpis: 'Ktorý zákon chceli poslanci a vláda meniť najčastejšie?', velkostNadpisu: 76, moznosti: ['Trestný zákon', 'Zákon o dani z príjmov', 'Zákonník práce'], spravna: 1, vysvetlenie: `Týkalo sa ho ${T[0][1]} zo ${D.novely.tlaci} návrhov od októbra 2023.`, zdroj: `Zdroj: nrsr.sk, ${D.stav}` },
-      text: `Ktorý zákon chceli poslanci a vláda meniť najčastejšie?\n\nZákon o dani z príjmov. Od októbra 2023 sa v parlamente hlasovalo o ${D.novely.tlaci} návrhoch, ktoré menia iný zákon, a tohto sa týkalo ${T[0][1]} z nich. Druhý je zákon o sociálnom poistení (${T[1][1]}) a tretí Trestný zákon (${T[2][1]}).\n\nRátame zákon, ktorý je v názve návrhu uvedený ako prvý.\n\nTipli ste si správne?\n\nZdroj: nrsr.sk k ${D.stav}, vlastný výpočet`,
+      text: `Ktorý zákon chceli poslanci a vláda meniť najčastejšie?\n\nZákon o dani z príjmov. Od októbra 2023 sa v parlamente hlasovalo o ${D.novely.tlaci} návrhoch, ktoré menia iný zákon, a tohto sa týkalo ${T[0][1]} z nich. Nasledujú Trestný zákon a zákon o sociálnom poistení, oba po ${T[1][1]}.\n\nRátame zákon, ktorý je v názve návrhu uvedený ako prvý.\n\nTipli ste si správne?\n\nZdroj: nrsr.sk k ${D.stav}, vlastný výpočet`,
       tagy: '#slovensko #parlament #narodnarada #kviz #zakony',
     };
   },
   'fakticka/prepisy-ako-knihy': (D) => {
     const n = Math.round(D.slova.slov / 80000), mil = cis(D.slova.slov / 1e6, 1);
     return {
-      kontrola: n === 179 && mil === '14,3',
+      kontrola: n === 182 && mil === '14,5',
       obraz: { typ: 'scena', scena: ['j5-slo-4-0', 'j5-slo-4'], posun: 150, nadpis: 'Koľko kníh by vyšlo z prepisov parlamentu?', velkostNadpisu: 84, cislo: n, vx: 400, vy: 655, veta: 'kníh po 80-tisíc<br>slov', zaver: `Spolu je to ${mil} milióna slov.`, zdroj: `Zdroj: prepisy nrsr.sk, ${D.stav}` },
       text: `Koľko kníh by vyšlo z toho, čo od októbra 2023 zaznelo v Národnej rade?\n\nAsi ${n}. Prepisy vystúpení majú spolu ${mil} milióna slov a na jednu knihu sme rátali 80-tisíc.\n\nVedenie schôdze sme nerátali.\n\nKoľko kníh prečítate za rok vy?\n\nZdroj: prepisy rozpravy na nrsr.sk k ${D.stav}, vlastný výpočet`,
       tagy: '#slovensko #parlament #narodnarada #rozprava #knihy',
@@ -1334,8 +1334,8 @@ export const REELS = {
   // Koniec videí 1. až 14. 2. 2027
 
   'fakticka/plna-sala': () => ({
-    obraz: { typ: 'scena', scena: ['f2-sal-0', 'f2-sal'], posun: 95, body: [['49 zo 4 757 hlasovaní', 540, 740, '#fff']], nadpis: "Koľkokrát bolo v sále všetkých 150 poslancov?", velkostNadpisu: 78, vy: 1385, veta: "Len pri 49 hlasovaniach od októbra 2023.", zaver: "Podarilo sa to len v piatich dňoch.", zdroj: "Zdroj: nrsr.sk, stav k 15. 12. 2026" },
-    text: "Všetkých 150 poslancov bolo prítomných len pri 49 zo 4 757 hlasovaní od októbra 2023.\n\nPodarilo sa to v piatich dňoch. Najviac takých hlasovaní, 23, bolo 1. decembra 2026.\n\nČakali by ste viac alebo menej?\n\nZdroj: hlasovania Národnej rady na nrsr.sk, stav k 15. 12. 2026, prezentácie sa nepočítajú",
+    obraz: { typ: 'scena', scena: ['f2-sal-0', 'f2-sal'], posun: 95, body: [['49 zo 4 842 hlasovaní', 540, 740, '#fff']], nadpis: "Koľkokrát bolo v sále všetkých 150 poslancov?", velkostNadpisu: 78, vy: 1385, veta: "Len pri 49 hlasovaniach od októbra 2023.", zaver: "Podarilo sa to len v piatich dňoch.", zdroj: "Zdroj: nrsr.sk, stav k 15. 12. 2026" },
+    text: "Všetkých 150 poslancov bolo prítomných len pri 49 zo 4 842 hlasovaní od októbra 2023.\n\nPodarilo sa to v piatich dňoch. Najviac takých hlasovaní, 23, bolo 1. decembra 2026.\n\nČakali by ste viac alebo menej?\n\nZdroj: hlasovania Národnej rady na nrsr.sk, stav k 15. 12. 2026, prezentácie sa nepočítajú",
     tagy: "#slovensko #parlament #narodnarada #hlasovanie #cisla",
   }),
   'fakticka/styri-symboly': () => ({
@@ -1349,8 +1349,8 @@ export const REELS = {
     tagy: "#slovensko #parlament #kviz #volby #hlasovanie",
   }),
   'fakticka/rokovanie-po-polnoci': () => ({
-    obraz: { typ: 'scena', scena: ['f2-noc-0', 'f2-noc'], posun: 45, body: [['7 nocí', 540, 1010, '#fff']], nadpis: "V koľkých nociach poslanci rečnili po polnoci?", velkostNadpisu: 76, vy: 1385, veta: "V 7 nociach od októbra 2023.", zaver: "Zaznamenali to prepisy rozpravy.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, december 2026" },
-    text: "Od októbra 2023 pokračovala rozprava v parlamente po polnoci v siedmich nociach.\n\nSpočítali sme to z časov jednotlivých vystúpení v prepisoch Národnej rady.\n\nDokážete o polnoci ešte sústredene počúvať?\n\nZdroj: prepisy rozpravy na nrsr.sk, december 2026",
+    obraz: { typ: 'scena', scena: ['f2-noc-0', 'f2-noc'], posun: 45, body: [['9 nocí', 540, 1010, '#fff']], nadpis: "V koľkých nociach poslanci rečnili po polnoci?", velkostNadpisu: 76, vy: 1385, veta: "V 9 nociach od októbra 2023.", zaver: "Zaznamenali to prepisy rozpravy.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, december 2026" },
+    text: "Od októbra 2023 pokračovala rozprava v parlamente po polnoci v deviatich nociach.\n\nSpočítali sme to z časov jednotlivých vystúpení v prepisoch Národnej rady.\n\nDokážete o polnoci ešte sústredene počúvať?\n\nZdroj: prepisy rozpravy na nrsr.sk, december 2026",
     tagy: "#slovensko #parlament #narodnarada #rozprava #noc",
   }),
   'fakticka/spravodajca': () => ({
@@ -1404,8 +1404,8 @@ export const REELS = {
     tagy: "#slovensko #parlament #narodnarada #hlasovanie #pravidla",
   }),
   'fakticka/otazniky': () => ({
-    obraz: { typ: 'kviz3d', scena: ['f2-ota-0', 'f2-ota'], posun: -190, nadpis: "Koľko otáznikov je v prepisoch z parlamentu?", velkostNadpisu: 82, moznosti: ["Asi 5-tisíc", "Asi 54-tisíc", "Asi 540-tisíc"], spravna: 1, vysvetlenie: "Presne 54 311 od októbra 2023.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, december 2026" },
-    text: "V prepisoch vystúpení z Národnej rady je 54 311 otáznikov. Počítali sme od októbra 2023 do decembra 2026.\n\nKoľko z tých otázok malo podľa vás odpoveď?\n\nZdroj: prepisy rozpravy na nrsr.sk, vlastný výpočet, december 2026",
+    obraz: { typ: 'kviz3d', scena: ['f2-ota-0', 'f2-ota'], posun: -190, nadpis: "Koľko otáznikov je v prepisoch z parlamentu?", velkostNadpisu: 82, moznosti: ["Asi 6-tisíc", "Asi 56-tisíc", "Asi 560-tisíc"], spravna: 1, vysvetlenie: "Presne 55 901 od októbra 2023.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, december 2026" },
+    text: "V prepisoch vystúpení z Národnej rady je 55 901 otáznikov. Počítali sme od októbra 2023 do decembra 2026.\n\nKoľko z tých otázok malo podľa vás odpoveď?\n\nZdroj: prepisy rozpravy na nrsr.sk, vlastný výpočet, december 2026",
     tagy: "#slovensko #parlament #kviz #narodnarada #rozprava",
   }),
   'fakticka/dovodova-sprava': () => ({
@@ -1478,8 +1478,8 @@ export const REELS = {
     tagy: "#slovensko #parlament #kviz #ustava #vedeliste",
   }),
   'fakticka/zviera-v-parlamente': () => ({
-    obraz: { typ: "scena", scena: ["f3-zvi-0", "f3-zvi"], posun: 60, body: [["medveď 1 151", 171, 540, "#ffd27a"], ["pes 326", 363, 926, "#fff"], ["vlk 205", 540, 955, "#fff"], ["kôň 187", 717, 933, "#fff"], ["krava 176", 891, 993, "#fff"]], nadpis: "Ktoré zviera zaznelo v parlamente najčastejšie?", velkostNadpisu: 78, vy: 1385, veta: "Medveď. Viac ako tisíckrát.", zaver: "Vlk je až tretí.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, k 15. 12. 2026" },
-    text: "Ktoré zviera spomínajú rečníci v parlamente najčastejšie?\n\nMedveďa. Od októbra 2023 zaznel 1 151-krát.\n\n• medveď: 1 151\n• pes: 326\n• vlk: 205\n• kôň: 187\n• krava: 176\n\nSlová rátame vo všetkých tvaroch. Tipli by ste si medveďa?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet",
+    obraz: { typ: "scena", scena: ["f3-zvi-0", "f3-zvi"], posun: 60, body: [["medveď 1 157", 171, 540, "#ffd27a"], ["pes 339", 363, 926, "#fff"], ["vlk 207", 540, 955, "#fff"], ["kôň 193", 717, 933, "#fff"], ["krava 176", 891, 993, "#fff"]], nadpis: "Ktoré zviera zaznelo v parlamente najčastejšie?", velkostNadpisu: 78, vy: 1385, veta: "Medveď. Viac ako tisíckrát.", zaver: "Vlk je až tretí.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, k 15. 12. 2026" },
+    text: "Ktoré zviera spomínajú rečníci v parlamente najčastejšie?\n\nMedveďa. Od októbra 2023 zaznel 1 157-krát.\n\n• medveď: 1 157\n• pes: 339\n• vlk: 207\n• kôň: 193\n• krava: 176\n\nSlová rátame vo všetkých tvaroch. Tipli by ste si medveďa?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet",
     tagy: "#slovensko #parlament #narodnarada #medved #cisla",
   }),
   'fakticka/statny-smutok': () => ({
@@ -1493,8 +1493,8 @@ export const REELS = {
     tagy: "#slovensko #parlament #vlada #minister #vedeliste",
   }),
   'fakticka/mesto-v-parlamente': () => ({
-    obraz: { typ: "scena", scena: ["f3-mes-0", "f3-mes"], posun: 60, body: [["Bratislava 1 848", 240, 765, "#ffd27a"], ["Košice 984", 891, 828, "#fff"], ["Prešov 429", 742, 874, "#fff"], ["B. Bystrica 267", 540, 1014, "#fff"], ["Nitra 162", 343, 1106, "#fff"], ["Žilina 161", 442, 872, "#fff"]], nadpis: "Ktoré mesto zaznelo v parlamente najčastejšie?", velkostNadpisu: 78, vy: 1385, veta: "Bratislava. Druhé sú Košice, tretí je Prešov.", zaver: "Takmer dvakrát častejšie než Košice.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, k 15. 12. 2026" },
-    text: "Ktoré mesto spomínajú v parlamente najčastejšie?\n\n• Bratislava: 1 848\n• Košice: 984\n• Prešov: 429\n• Banská Bystrica: 267\n• Nitra: 162\n• Žilina: 161\n\nRátame názov mesta vo všetkých tvaroch od októbra 2023.\n\nNájdete vo výbere svoje mesto?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet",
+    obraz: { typ: "scena", scena: ["f3-mes-0", "f3-mes"], posun: 60, body: [["Bratislava 1 890", 240, 765, "#ffd27a"], ["Košice 986", 891, 828, "#fff"], ["Prešov 431", 742, 874, "#fff"], ["B. Bystrica 276", 540, 1014, "#fff"], ["Nitra 164", 343, 1106, "#fff"], ["Žilina 169", 442, 872, "#fff"]], nadpis: "Ktoré mesto zaznelo v parlamente najčastejšie?", velkostNadpisu: 78, vy: 1385, veta: "Bratislava. Druhé sú Košice, tretí je Prešov.", zaver: "Takmer dvakrát častejšie než Košice.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, k 15. 12. 2026" },
+    text: "Ktoré mesto spomínajú v parlamente najčastejšie?\n\n• Bratislava: 1 890\n• Košice: 986\n• Prešov: 431\n• Banská Bystrica: 276\n• Žilina: 169\n• Nitra: 164\n\nRátame názov mesta vo všetkých tvaroch od októbra 2023.\n\nNájdete vo výbere svoje mesto?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet",
     tagy: "#slovensko #parlament #narodnarada #mesta #cisla",
   }),
   'fakticka/kolko-komor': () => ({
@@ -1533,8 +1533,8 @@ export const REELS = {
     tagy: "#slovensko #parlament #kviz #volby #prieskum",
   }),
   'fakticka/sused-v-parlamente': () => ({
-    obraz: { typ: "scena", scena: ["f3-sse-0", "f3-sse"], posun: 60, body: [["2 028", 170, 1238, "#fff"], ["1 992", 355, 1238, "#fff"], ["1 000", 540, 1238, "#fff"], ["941", 725, 1238, "#fff"], ["670", 910, 1238, "#fff"]], nadpis: "Ktorý sused zaznel v parlamente najčastejšie?", velkostNadpisu: 80, vy: 1385, veta: "Ukrajina, tesne pred Českom.", zaver: "Najmenej často Rakúsko.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, k 15. 12. 2026" },
-    text: "Ktorého zo susedov spomínajú v parlamente najčastejšie?\n\n• Ukrajina: 2 028\n• Česko: 1 992\n• Poľsko: 1 000\n• Maďarsko: 941\n• Rakúsko: 670\n\nRátame názvy krajín vo všetkých tvaroch od októbra 2023.\n\nČakali by ste iné poradie?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet",
+    obraz: { typ: "scena", scena: ["f3-sse-0", "f3-sse"], posun: 60, body: [["2 037", 170, 1238, "#fff"], ["2 007", 355, 1238, "#fff"], ["1 006", 540, 1238, "#fff"], ["954", 725, 1238, "#fff"], ["675", 910, 1238, "#fff"]], nadpis: "Ktorý sused zaznel v parlamente najčastejšie?", velkostNadpisu: 80, vy: 1385, veta: "Ukrajina, tesne pred Českom.", zaver: "Najmenej často Rakúsko.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, k 15. 12. 2026" },
+    text: "Ktorého zo susedov spomínajú v parlamente najčastejšie?\n\n• Ukrajina: 2 037\n• Česko: 2 007\n• Poľsko: 1 006\n• Maďarsko: 954\n• Rakúsko: 675\n\nRátame názvy krajín vo všetkých tvaroch od októbra 2023.\n\nČakali by ste iné poradie?\n\nZdroj: prepisy rozpravy na nrsr.sk k 15. 12. 2026, vlastný výpočet",
     tagy: "#slovensko #parlament #narodnarada #susedia #cisla",
   }),
   'fakticka/farby-vlajky': () => ({

@@ -72,12 +72,12 @@ if W=='vra1':
     g=s.mat('#8fb4ff',e=1.0);s.line([(.0,-1.3,.09),(-1.6,-.8,.09),(-2.6,.4,.09),(-2.5,2.2,.09)],.05,g,typ='NURBS');k=s.cyl((-2.5,2.35,.1),.16,.38,g,n=20,r2=.01);k.rotation_euler=(-math.pi/2,0,0)
     for x,y,c,o_ in((-.6,-2.3,'#c8102e',math.pi+.2),(.2,-2.7,'#ffb52e',math.pi-.2),(-3.4,-.6,'#1f7ae0',math.pi-.4)):osoba(s,(x,y,.05),c,1.35,o_,False)
     les(s,f,lambda x,y:y>7.4 or abs(x)>5.6 and y>-2,440,-15,15,-2,20,(1,2.0),0,('#2f7d45','#27693f','#3b8f4a'));hviezdy(s,140,17,21,8,18);s.an('palac',(-1.75,3.2,3.6));s.an('parl',(2.0,-1.0,.05));s.cam((0,-16.8,7.4),(0,.6,1.75),31.5,shift=(0,.0));s.render('j3-vra-1',.5)
-if W=='vra2': # trinásť vrátených zákonov na stole, jeden nedostal dosť hlasov
-    s=S('fakticka',**STUDIO);studio(s,.85,760);n,ok=DF()['vratene'];print(n,ok);a=spis(s,'#2dffa6',1.2);b=spis(s,'#ff5a4a',1.4);la=s.mat('#7a5230',rough=.4,coat=.5);ra=[5,4,4];i=0;k=0
+if W=='vra2': # štrnásť vrátených zákonov na stole, jeden nedostal dosť hlasov
+    s=S('fakticka',**STUDIO);studio(s,.85,760);n,ok=DF()['vratene'];print(n,ok);a=spis(s,'#2dffa6',1.2);b=spis(s,'#ff5a4a',1.4);la=s.mat('#7a5230',rough=.4,coat=.5);ra=[5,5,4];assert sum(ra)==n and ok==n-1;i=0;k=0
     for r,q in enumerate(ra):
-        y=1.9-r*1.75;z=.9-r*.35;s.box((0,y,z/2),(7.6 if r==0 else 6.6,.9,z),s.mat('#14233f',rough=.35,coat=.5),.03);s.box((0,y,z+.02),(7.7 if r==0 else 6.7,1.0,.05),la,.02)
+        y=1.9-r*1.75;z=.9-r*.35;s.box((0,y,z/2),(7.6 if q==5 else 6.6,.9,z),s.mat('#14233f',rough=.35,coat=.5),.03);s.box((0,y,z+.02),(7.7 if q==5 else 6.7,1.0,.05),la,.02)
         for c in range(q):
-            x=(c-(q-1)/2)*1.5;zly=i==10;s.copy(b if zly else a,(x,y,z+.68),(-.12,0,rnd.uniform(-.06,.06)),(1.12,)*3);m=s.mat('#ff5a4a' if zly else '#2dffa6',e=1.8);s.tor((x,y,z+.06),.52,.022,m);s.an('zly',(x,y-.5,z)) if zly else 0
+            x=(c-(q-1)/2)*1.5;zly=i==11;s.copy(b if zly else a,(x,y,z+.68),(-.12,0,rnd.uniform(-.06,.06)),(1.12,)*3);m=s.mat('#ff5a4a' if zly else '#2dffa6',e=1.8);s.tor((x,y,z+.06),.52,.022,m);s.an('zly',(x,y-.5,z)) if zly else 0
             if zly:[s.box((x+.4,y-.22,z+1.15),(.42,.05,.09),m,0,rot=(0,t,0)) for t in(.78,-.78)]
             else:s.line([(x+.25,y-.22,z+1.15),(x+.36,y-.22,z+1.03),(x+.58,y-.22,z+1.32)],.035,m);k+=1
             i+=1

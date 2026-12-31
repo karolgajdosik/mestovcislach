@@ -350,7 +350,7 @@ if W=='nar2': # stĺpec mesiaca, jedna sviečka = jeden poslanec
 if W=='las1': # srdce nad rečniskom
     s=S('fakticka',**PS);stena(s);srdce3(s,(0,2.0,4.15),1.75);s.point((0,.2,4.2),50,(1,.4,.45),.5);z=stupen(s,0,.9,.35,'#ff6fa5',1.6);recnisko(s,0,.4,z,1.25,'#ff6fa5');osoba(s,(0,1.0,z),'#23365e',2.3,0,False);[srdce3(s,(x,yy,zz),k,c) for x,yy,zz,k,c in((-2.6,1.6,4.9,.42,'#ff6fa5'),(2.7,1.7,5.3,.5,'#ff3b4a'),(-3.4,1.4,3.6,.34,'#ff3b4a'),(3.4,1.4,3.8,.36,'#ff6fa5'),(-2.0,1.4,3.1,.26,'#ffb0c4'),(2.1,1.4,2.95,.28,'#ffb0c4'))];publikum(s,2,-1.2,8,1.4,.95,1.0);kp(s,na=(0,.4,2.3));kon(s,'las1',.5)
 if W=='las2': # jedna kocka = desať vyslovení
-    s=S('fakticka',**PS);studio(s,.9,900);n1_,n2_=21,75
+    s=S('fakticka',**PS);studio(s,.9,900);n1_,n2_=23,77
     for X,n,c,t in((-2.0,n1_,'#ff3b4a','l'),(2.0,n2_,'#4a5a80','n')):
         s.box((X,1.2,.15),(3.5,1.9,.3),s.mat('#14233f',rough=.35,coat=.5),.05);s.box((X,.24,.26),(3.5,.03,.05),s.mat(c,e=1.8))
         for j in range(n):

@@ -69,7 +69,7 @@ if W=='fpo2': # dva rečnícke pulty s hodinami: dve minúty a jedna minúta
     b=bublina(s,'#5f8dff',.6);s.copy(b,(-.75,-.2,3.0),(0,0,0),(1.35,)*3)
     for a,z_ in((0,2.55),(math.pi,3.1)):q=s.line([(3.35,.0,z_),(4.0,.0,z_)],.06,s.mat('#ffc04d',e=1.6));k=s.cyl((4.05 if not a else 3.3,0,z_),.16,.3,s.mat('#ffc04d',e=1.6),0,(0,math.pi/2 if not a else -math.pi/2,0),20,.01)
     s.cam((0,-14.4,5.0),(0,0,2.3),45,shift=(0,.0));s.render('j4-fpo-2',.45)
-if W=='scm1': # 32 kalendárnych listov vedie k parlamentu
+if W=='scm1': # 37 kalendárnych listov vedie k parlamentu
     s=S('fakticka',**NOC);D=DF()['najdlhsie'][0];n=D['dni'];print(D);f=lambda x,y:max(0,y-7)**1.35*.28+.04*math.sin(x)*math.cos(y);krajina(s,f,-17,17,-12,22,'#27523f');vecer(s,10,.75);s.area((-3,-11,9),(0,0,1.5),5,800,(1,.88,.7),True);p=parlament(s);p=p if p else None
     if p:p.location=(0,5.2,.05);p.scale=(1.35,)*3
     s.point((0,3.0,1.6),50,(1,.78,.45),.5);C=[(-3.0,-3.6),(0,-4.0),(3.0,-3.2),(2.9,-1.6),(0,-1.5),(-2.8,-1.0),(-2.6,.6),(0,.9),(2.5,1.4),(1.6,2.7),(0,3.0)];P=[(a[0]+(b_[0]-a[0])*i/20,a[1]+(b_[1]-a[1])*i/20) for a,b_ in zip(C,C[1:]) for i in range(20)]+[C[-1]];L=[0]
