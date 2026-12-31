@@ -791,6 +791,22 @@ export const TEMY = {
       popisy: ['Školská tabuľa s domami, kľúčom a otázkou, koľko ľudí býva v nájme.', 'Sto kriedových domov, šesť z nich je žltých: v nájme býva 6,2 % ľudí.', 'Výzva: napíš otázku do komentára.'],
     };
   },
+  // Polícia SR, platné pobyty k 30. 6. 2026 (minv.sk/?rocenky, hárky LM_2, LM_2.1 a LM_2.2). Pred vydaním pozrieť, či nevyšla ročenka za celý rok 2026.
+  'otazka-cudzinci': (D) => {
+    const z = 'Zdroj: Polícia SR, 30. 6. 2026', UA = 221920, EU = 55896, INI = 320936 - UA, vs = 320936 + EU, lani = 342048, BA = 111103, dole = (t) => `<div class="tmd" style="height:300px;background:linear-gradient(#03050900,#030509e8 40%)"></div><div style="left:72px;top:1130px;width:936px;font-size:35px;line-height:1.28;font-weight:700">${t}</div>`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('t-cud1'), nadpis: 'Koľko u nás žije<br>cudzincov?', velkost: 76, html: OTAZKY, zdroj: z },
+        { typ: 'g', obr: obr('t-cud2'), nadpis: `Platný pobyt má<br>${cis(vs)} cudzincov`, velkost: 76, html: OTAZKY + dole(`To je o ${cis(vs - lani)} viac ako pred rokom.<br>Najviac ľudí je z\u00a0Ukrajiny, takmer 59 zo 100.`), zdroj: z },
+        { typ: 'g', obr: obr('t-cud3'), nadpis: 'Tretina je<br>v Bratislavskom kraji', velkost: 76, html: OTAZKY + dole('Platné pobyty v\u00a0krajoch, bez občanov Európskej únie. Tých polícia v\u00a0prehľade krajov neuvádza.'), zdroj: z },
+        VYZVA,
+      ],
+      kontrola: vs === 376832 && INI === 99016 && Math.round((1000 * UA) / vs) === 589 && Math.round((100 * vs) / D.obce.reduce((s, o) => s + (o.obyv ?? 0), 0)) === 7 && Math.round((100 * BA) / 320936) === 35 && [BA, 34096, 20944, 38735, 25208, 16488, 24739, 49623].reduce((a, b) => a + b) === 320936,
+      text: `Koľko u nás žije cudzincov?\n\nNa konci júna 2026 malo na Slovensku platný pobyt ${cis(vs)} cudzincov. Na každých 100 obyvateľov je to asi 7.\n\nOdkiaľ sú:\n• z Ukrajiny ${cis(UA)}\n• z krajín EÚ ${cis(EU)}, najviac z Česka\n• odinakiaľ ${cis(INI)}, najviac zo Srbska a Vietnamu\n\nDočasné útočisko malo ${cis(147346)} ľudí. Je to ochrana pre tých, ktorí odišli pred vojnou na Ukrajine.\n\nČíslo hovorí o platných pobytoch, nie o tom, koľko ľudí tu práve je.\n\nČo by si chcel vedieť o svojom meste? Napíš do komentára.\n\nZdroj: Prezídium Policajného zboru, prehľad migrácie za 1. polrok 2026`,
+      tagy: `${TAGY} #cudzinci #obyvatelia #kraje`,
+      popisy: ['Školská tabuľa s otázkou, koľko cudzincov u nás žije. Kriedou nakreslení ľudia s kuframi idú k domu.', `Tri kufre podľa počtu platných pobytov: z Ukrajiny ${cis(UA)}, z krajín EÚ ${cis(EU)}, odinakiaľ ${cis(INI)}.`, 'Mapa krajov, platné pobyty bez občanov EÚ v tisícoch: Bratislavský 111, Košický 50, Nitriansky 39, Trnavský 34, Žilinský 25, Prešovský 25, Trenčiansky 21, Banskobystrický 16.', 'Výzva: napíš otázku do komentára.'],
+    };
+  },
   'obce-s-laskou': (D) => {
     const L = D.lub, z = 'Zdroj: ŠÚ SR, 31. 12. 2025', v = L[0], m = L.at(-1);
     return {
