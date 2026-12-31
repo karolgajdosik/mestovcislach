@@ -746,11 +746,11 @@ export const TEMY = {
   },
   // 15. až 28. 2. 2027, scény f4.py
   'kto-o-com-rozhoduje': () => {
-    const b1 = body('f4-obv1'), b2 = body('f4-obv2'), z = 'Zdroj: zákony č. 369/1990 Zb. a 302/2001 Z. z., Ústava SR';
+    const b1 = body('f4-obv1'), b2 = body('f4-obv2'), z = 'Zdroj: zákony č. 369/1990 Zb.<br>a 302/2001 Z. z., Ústava SR';
     return {
       snimky: [
-        { typ: 'g', obr: obr('f4-obv1'), nadpis: 'Kto rozhoduje o ceste,<br>škole a dani?', velkost: 76, p: ['Obec', 'Kraj', 'Parlament'].map((t, i) => [STRED(`<b>${t}</b>`), b1[`d${i}`][0], 985, 40, ['#7fe9cf', '#a9c4ff', '#ffd27a'][i]]), html: veta('Každý z nich má na starosti niečo iné.', 1090), zdroj: z },
-        { typ: 'g', obr: obr('f4-obv2'), nadpis: 'Komu teda<br>napísať?', velkost: 92, p: [['Obec', 'odpad, osvetlenie,<br>miestne cesty', '#7fe9cf'], ['Kraj', 'stredné školy,<br>sociálne služby', '#a9c4ff'], ['Parlament', 'zákony a štátny<br>rozpočet', '#ffd27a']].map(([n, t, f], i) => [STRED(`<b style="font-size:42px;color:${f}">${n}</b><br>${t}`), b2[`d${i}`][0], 985, 31, '#fff']), html: veta('Každú úroveň volíme v iných voľbách.', 1125), zdroj: z },
+        { typ: 'g', obr: obr('f4-obv1'), nadpis: 'Kto rozhoduje o ceste,<br>škole a dani?', velkost: 76, p: ['Obec', 'Kraj', 'Parlament'].map((t, i) => [STRED(`<b>${t}</b>`), b1[`d${i}`][0], 1022, 40, ['#7fe9cf', '#a9c4ff', '#ffd27a'][i]]), html: veta('Každý z nich má na starosti niečo iné.', 1112), zdroj: z },
+        { typ: 'g', obr: obr('f4-obv2'), nadpis: 'Komu teda<br>napísať?', velkost: 92, p: [['Obec', 'odpad, osvetlenie,<br>miestne cesty', '#7fe9cf'], ['Kraj', 'stredné školy,<br>sociálne služby', '#a9c4ff'], ['Parlament', 'zákony a štátny<br>rozpočet', '#ffd27a']].map(([n, t, f], i) => [STRED(`<b style="font-size:42px;color:${f}">${n}</b><br>${t}`), b2[`d${i}`][0], 1022, 31, '#fff']), html: veta('Každú úroveň volíme v iných voľbách.', 1145), zdroj: z },
       ],
       kontrola: true,
       text: `Nesvieti lampa, zmenil sa zákon alebo riešite strednú školu? Každú vec má na starosti niekto iný.\n\n• Obec: miestne cesty, verejné osvetlenie, odpad, zeleň a miestne dane\n• Kraj: podmienky pre stredné školy, sociálne služby, kultúra a cestovný ruch\n• Parlament: zákony a štátny rozpočet\n\nPoslanci Národnej rady teda o lampe na vašej ulici nerozhodujú, tá patrí obci.\n\nKomu ste naposledy písali vy?\n\nZdroj: zákon č. 369/1990 Zb. o obecnom zriadení, § 4, zákon č. 302/2001 Z. z. o samosprávnych krajoch, § 4, Ústava SR, čl. 86`,
@@ -762,8 +762,8 @@ export const TEMY = {
     const b = body('f4-nov2'), z = 'Zdroj: zákon č. 400/2015 Z. z., § 6';
     return {
       snimky: [
-        { typ: 'g', obr: obr('f4-nov1'), nadpis: 'Čo je novela<br>zákona?', velkost: 100, html: veta('Zákon, ktorý mení iný zákon. Ako záplata na kabáte.', 1090), zdroj: z },
-        { typ: 'g', obr: obr('f4-nov2'), nadpis: 'Zákon ostáva,<br>mení sa jeho časť', velkost: 84, p: [['pred novelou', b.d0, '#a9c4ff'], ['po novele', b.d1, '#7fe9cf']].map(([t, [x], f]) => [STRED(`<b>${t}</b>`), x, 985, 40, f]), html: veta('Novela niečo škrtne, doplní alebo prepíše.', 1090), zdroj: z },
+        { typ: 'g', obr: obr('f4-nov1'), nadpis: 'Čo je novela<br>zákona?', velkost: 100, html: veta('Zákon, ktorý mení iný zákon. Ako záplata na kabáte.', 1085), zdroj: z },
+        { typ: 'g', obr: obr('f4-nov2'), nadpis: 'Zákon ostáva,<br>mení sa jeho časť', velkost: 84, p: [['pred novelou', b.d0, '#a9c4ff'], ['po novele', b.d1, '#7fe9cf']].map(([t, [x], f]) => [STRED(`<b>${t}</b>`), x, 1022, 40, f]), html: veta('Novela niečo škrtne, doplní alebo prepíše.', 1112), zdroj: z },
       ],
       kontrola: true,
       text: `V správach často počujete, že parlament schválil novelu. Čo to znamená?\n\nNovela je zákon, ktorý mení alebo dopĺňa iný, už platný zákon. Pôvodný zákon ostáva, zmení sa len to, čo novela vymenuje. Spoznáte ju podľa názvu, začína sa slovami „ktorým sa mení a dopĺňa zákon“.\n\nJe to podobné ako záplata na kabáte: nový kus látky, ale ten istý kabát.\n\nPočuli ste už niekedy vysvetlenie tohto slova?\n\nZdroj: zákon č. 400/2015 Z. z. o tvorbe právnych predpisov, § 6`,
@@ -772,11 +772,11 @@ export const TEMY = {
     };
   },
   'pokuta-za-rusenie': () => {
-    const b = body('f4-rus2'), z = 'Zdroj: zákon č. 350/1996 Z. z., § 32 a § 139';
+    const b = body('f4-rus2'), z = 'Zdroj: zákon č. 350/1996 Z. z.,<br>§ 32 a 139';
     return {
       snimky: [
-        { typ: 'g', obr: obr('f4-rus1'), nadpis: 'Čo hrozí poslancovi,<br>ktorý ruší schôdzu?', velkost: 78, html: veta('Najprv výzva, potom vykázanie zo sály. A môže prísť aj pokuta.', 1090), zdroj: z },
-        { typ: 'g', obr: obr('f4-rus2'), nadpis: 'Pokuta až<br>2 000 eur', velkost: 100, p: [['až 2 000 €', 'prvýkrát', b.d0, '#ffd27a'], ['až 4 000 €', 'znova do roka', b.d1, '#ff9d90']].map(([n, t, [x], f]) => [STRED(`<b style="font-size:50px;color:${f}">${n}</b><br>${t}`), x, 985, 36, '#fff']), html: veta('Jedna bankovka v kope je sto eur.', 1120), zdroj: z },
+        { typ: 'g', obr: obr('f4-rus1'), nadpis: 'Čo hrozí poslancovi,<br>ktorý ruší schôdzu?', velkost: 78, html: veta('Najprv výzva, potom vykázanie zo sály. A môže prísť aj pokuta.', 1085), zdroj: z },
+        { typ: 'g', obr: obr('f4-rus2'), nadpis: 'Pokuta až<br>2 000 eur', velkost: 100, p: [['až 2 000 €', 'prvýkrát', b.d0, '#ffd27a'], ['až 4 000 €', 'znova do roka', b.d1, '#ff9d90']].map(([n, t, [x], f]) => [STRED(`<b style="font-size:50px;color:${f}">${n}</b><br>${t}`), x, 1022, 36, '#fff']), html: veta('Jedna bankovka v kope je sto eur.', 1140), zdroj: z },
       ],
       kontrola: true,
       text: `Čo sa stane, keď poslanec ruší schôdzu Národnej rady?\n\nPredsedajúci ho najprv vyzve, aby prestal. Keď to nepomôže, môže ho vykázať zo sály do konca dňa. Hlasovať o zákonoch však vykázaný poslanec môže ďalej.\n\nMandátový a imunitný výbor môže navrhnúť aj pokutu až do 2 000 eur. Keď poslanec poriadok naruší znova do jedného roka, môže byť dvojnásobná.\n\nPripadá vám taká pokuta vysoká, alebo nízka?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 32 a § 139 ods. 5`,
@@ -785,11 +785,11 @@ export const TEMY = {
     };
   },
   'zmluva-na-webe': () => {
-    const b = body('f4-zml2'), z = 'Zdroj: Občiansky zákonník, § 47a, zákon č. 211/2000 Z. z., § 5a';
+    const b = body('f4-zml2'), z = 'Zdroj: Občiansky zákonník, § 47a,<br>zákon č. 211/2000 Z. z., § 5a';
     return {
       snimky: [
-        { typ: 'g', obr: obr('f4-zml1'), nadpis: 'Zmluva štátu začne platiť<br>až zverejnením?', velkost: 68, html: veta('Účinná je až deň po tom, čo ju zverejnia na webe.', 1090), zdroj: z },
-        { typ: 'g', obr: obr('f4-zml2'), nadpis: 'Bez zverejnenia<br>sa nedá použiť', velkost: 82, p: [['Podpis', 'ešte neúčinná', '#a9c4ff'], ['Zverejnenie', 'na webe', '#ffd27a'], ['Deň potom', 'účinná', '#7fe9cf']].map(([n, t, f], i) => [STRED(`<b style="font-size:42px;color:${f}">${n}</b><br>${t}`), b[`d${i}`][0], 985, 34, '#fff']), html: veta('Po troch mesiacoch bez zverejnenia akoby nevznikla.', 1110), zdroj: z },
+        { typ: 'g', obr: obr('f4-zml1'), nadpis: 'Zmluva štátu začne platiť<br>až zverejnením?', velkost: 68, html: veta('Účinná je až deň po tom, čo ju zverejnia na webe.', 1085), zdroj: z },
+        { typ: 'g', obr: obr('f4-zml2'), nadpis: 'Bez zverejnenia<br>sa nedá použiť', velkost: 82, p: [['Podpis', 'ešte neúčinná', '#a9c4ff'], ['Zverejnenie', 'na webe', '#ffd27a'], ['Deň potom', 'účinná', '#7fe9cf']].map(([n, t, f], i) => [STRED(`<b style="font-size:42px;color:${f}">${n}</b><br>${t}`), b[`d${i}`][0], 1022, 34, '#fff']), html: veta('Do troch mesiacov, inak akoby nevznikla.', 1135), zdroj: z },
       ],
       kontrola: true,
       text: `Keď zmluvu podpíše ministerstvo či iný úrad, podpis väčšinou nestačí.\n\nAk zákon žiada jej zverejnenie, je účinná až deň po tom, čo sa objaví na webe. Dovtedy sa podľa nej nedá plniť. A keď ju nezverejnia do troch mesiacov, platí, že uzavretá nebola.\n\nZmluvy ministerstiev a ďalších ústredných úradov nájdete v Centrálnom registri zmlúv, ktorý je verejný. Výnimky sú len pri mimoriadnych udalostiach a v prípadoch, ktoré určuje zákon.\n\nHľadali ste už v ňom niekedy?\n\nZdroj: zákon č. 40/1964 Zb., § 47a, zákon č. 211/2000 Z. z., § 5a`,
@@ -801,7 +801,7 @@ export const TEMY = {
     const z = 'Zdroj: zákon č. 180/2014 Z. z., § 8';
     return {
       snimky: [
-        { typ: 'g', obr: obr('f4-okr1'), nadpis: 'Čo je volebný<br>okrsok?', velkost: 100, html: veta('Časť obce, ktorej obyvatelia volia v jednej miestnosti.', 1090), zdroj: z },
+        { typ: 'g', obr: obr('f4-okr1'), nadpis: 'Čo je volebný<br>okrsok?', velkost: 100, html: veta('Časť obce, ktorej obyvatelia volia v jednej miestnosti.', 1085), zdroj: z },
         { typ: 'g', obr: obr('f4-okr2'), nadpis: 'Koľko ľudí<br>k nemu patrí?', velkost: 96, html: velke('1 000', 'voličov má mať spravidla jeden okrsok. Presne toľko postáv je aj na obrázku.', { v: 170, y: 975, f: '#ffd27a' }), zdroj: z },
       ],
       kontrola: true,
@@ -814,8 +814,8 @@ export const TEMY = {
     const b = body('f4-zen2'), z = 'Zdroj: nrsr.sk, k 15. 12. 2026';
     return {
       snimky: [
-        { typ: 'g', obr: obr('f4-zen1'), nadpis: 'Koľko žien sedí<br>v parlamente?', velkost: 88, html: veta('Zlatou farbou sú ženy, modrou muži.', 1090), zdroj: z },
-        { typ: 'g', obr: obr('f4-zen2'), nadpis: 'Menej ako<br>každé štvrté miesto', velkost: 80, p: [['34', 'žien', b.z, '#ffd27a'], ['115', 'mužov', b.m, '#a9c4ff']].map(([n, t, [x], f]) => [STRED(`<b style="font-size:62px;color:${f}">${n}</b><br>${t}`), x, 960, 38, '#fff']), html: veta('Jedna postava je jeden poslanec alebo poslankyňa.', 1115), zdroj: z },
+        { typ: 'g', obr: obr('f4-zen1'), nadpis: 'Koľko žien sedí<br>v parlamente?', velkost: 88, html: veta('Zlatou farbou sú ženy, modrou muži.', 1085), zdroj: z },
+        { typ: 'g', obr: obr('f4-zen2'), nadpis: 'Menej ako<br>každé štvrté miesto', velkost: 80, p: [['34', 'žien', b.z, '#ffd27a'], ['115', 'mužov', b.m, '#a9c4ff']].map(([n, t, [x], f]) => [STRED(`<b style="font-size:62px;color:${f}">${n}</b><br>${t}`), x, 1000, 38, '#fff']), html: veta('Každá postava je jeden človek v sále.', 1140), zdroj: z },
       ],
       kontrola: 34 + 115 === 149 && 34 / 149 < 0.25,
       text: `Koľko žien je dnes medzi poslancami Národnej rady?\n\nK 15. decembru 2026 ich bolo 34 zo 149 poslancov, ktorí mali v ten deň mandát. To je 23 percent, teda menej ako každé štvrté miesto. Mužov bolo 115.\n\nPočet sa počas volebného obdobia mení, lebo za poslancov, ktorí odídu, nastupujú náhradníci.\n\nČakali by ste viac alebo menej?\n\nZdroj: nrsr.sk, zoznam poslancov pri poslednom hlasovaní 15. 12. 2026, vlastný výpočet`,
@@ -824,11 +824,11 @@ export const TEMY = {
     };
   },
   'statny-jazyk': () => {
-    const z = 'Zdroj: Ústava SR, čl. 6, zákon č. 270/1995 Z. z.';
+    const z = 'Zdroj: Ústava SR, čl. 6,<br>zákon č. 270/1995 Z. z.';
     return {
       snimky: [
-        { typ: 'g', obr: obr('f4-jaz1'), nadpis: 'Ktorý jazyk<br>určila ústava?', velkost: 94, html: veta('Štátnym jazykom je slovenčina. Hovorí to šiesty článok.', 1090), zdroj: z },
-        { typ: 'g', obr: obr('f4-jaz2'), nadpis: 'Úrady ho musia<br>používať', velkost: 90, html: veta('Pri národnostných menšinách určuje zákon, kedy možno na úrade použiť aj ich jazyk.', 1090), zdroj: z },
+        { typ: 'g', obr: obr('f4-jaz1'), nadpis: 'Ktorý jazyk<br>určila ústava?', velkost: 94, html: veta('Štátnym jazykom je slovenčina, hovorí to jej šiesty článok.', 1085), zdroj: z },
+        { typ: 'g', obr: obr('f4-jaz2'), nadpis: 'Úrady ho musia<br>používať', velkost: 90, html: veta('Kedy možno na úrade použiť aj jazyk menšiny, určuje zákon.', 1085), zdroj: z },
       ],
       kontrola: true,
       text: `Dnes je Medzinárodný deň materinského jazyka. Čo o jazyku hovorí naša ústava?\n\nV šiestom článku stojí, že na území Slovenskej republiky je štátnym jazykom slovenský jazyk. Štátne orgány aj samospráva ho podľa zákona musia používať v úradnom styku.\n\nPoužívanie iných jazykov v úradnom styku ustanovuje osobitný zákon, napríklad pri jazykoch národnostných menšín.\n\nKtoré slovenské slovo máte najradšej?\n\nZdroj: Ústava Slovenskej republiky, čl. 6, zákon č. 270/1995 Z. z. o štátnom jazyku, § 1 a 3`,
@@ -837,11 +837,11 @@ export const TEMY = {
     };
   },
   'euro-za-hlas': () => {
-    const b = body('f4-hla2'), z = 'Zdroj: zákon č. 85/2005 Z. z., § 26, Štatistický úrad SR';
+    const b = body('f4-hla2'), z = 'Zdroj: zákon č. 85/2005 Z. z., § 26,<br>Štatistický úrad SR';
     return {
       snimky: [
         { typ: 'g', obr: obr('f4-hla1'), nadpis: 'Koľko dostane strana<br>za váš hlas?', velkost: 80, html: velke('13,04 €', 'vychádzalo za jeden hlas vo voľbách v roku 2023.', { v: 150, y: 985, f: '#ffd27a' }), zdroj: z },
-        { typ: 'g', obr: obr('f4-hla2'), nadpis: 'Musí však získať<br>viac ako 3 percentá', velkost: 80, p: [[STRED('<b>3 %</b>'), 1000, b.h[1] - 34, 40, '#ff9d90'], ...['nič', 'príspevok', 'príspevok'].map((t, i) => [STRED(`<b>${t}</b>`), b[`d${i}`][0], 985, 38, i ? '#ffd27a' : '#c9d6ee'])], html: veta('Za hlas je 1 % priemernej mzdy z roku pred voľbami.', 1090), zdroj: z },
+        { typ: 'g', obr: obr('f4-hla2'), nadpis: 'Musí však získať<br>viac ako 3 percentá', velkost: 80, p: [[STRED('<b>3 %</b>'), 1000, b.h[1] - 34, 40, '#ff9d90'], ...['nič', 'príspevok', 'príspevok'].map((t, i) => [STRED(`<b>${t}</b>`), b[`d${i}`][0], 1022, 38, i ? '#ffd27a' : '#c9d6ee'])], html: veta('Za každý hlas je 1 % priemernej mzdy.', 1112), zdroj: z },
       ],
       kontrola: Math.abs(1304 * 0.01 - 13.04) < 1e-9,
       text: `Viete, že každý hlas vo voľbách do parlamentu má aj hodnotu v eurách?\n\nStrana, ktorá získa viac ako 3 percentá platných hlasov, dostane zo štátneho rozpočtu príspevok za každý z nich. Je to jedno percento priemernej mesačnej mzdy za rok pred voľbami.\n\nPríklad: v roku 2022 bola priemerná mzda 1 304 eur, vo voľbách 2023 teda na jeden hlas vychádzalo 13,04 eura.\n\nStrana pod 3 percentami nedostane nič. Vedeli ste o tom?\n\nZdroj: zákon č. 85/2005 Z. z. o politických stranách, § 26, Štatistický úrad SR (mzda za rok 2022)`,
@@ -853,8 +853,8 @@ export const TEMY = {
     const b = body('f4-uct2'), z = 'Zdroj: zákon č. 85/2005 Z. z., § 30';
     return {
       snimky: [
-        { typ: 'g', obr: obr('f4-uct1'), nadpis: 'Účty politických strán<br>si môžete pozrieť', velkost: 76, html: veta('Každý rok musia zverejniť, koľko dostali a z čoho žijú.', 1090), zdroj: z },
-        { typ: 'g', obr: obr('f4-uct2'), nadpis: 'Dva dátumy,<br>ktoré platia každý rok', velkost: 76, p: [['odovzdať správu', b.a, '#7fe9cf'], ['zverejniť správu', b.b, '#ffd27a']].map(([t, [x], f]) => [STRED(`<b>${t}</b>`), x, 985, 38, f]), html: veta('Na webe potom ostane desať rokov.', 1090), zdroj: z },
+        { typ: 'g', obr: obr('f4-uct1'), nadpis: 'Účty politických strán<br>si môžete pozrieť', velkost: 76, html: veta('Každý rok musia zverejniť, koľko dostali a z čoho žijú.', 1085), zdroj: z },
+        { typ: 'g', obr: obr('f4-uct2'), nadpis: 'Dva dátumy,<br>ktoré platia každý rok', velkost: 76, p: [['odovzdať správu', b.a, '#7fe9cf'], ['zverejniť správu', b.b, '#ffd27a']].map(([t, [x], f]) => [STRED(`<b>${t}</b>`), x, 1022, 38, f]), html: veta('Na webe potom ostane desať rokov.', 1112), zdroj: z },
       ],
       kontrola: true,
       text: `Z čoho žijú politické strany? Odpoveď musia zverejniť každý rok.\n\nVýročnú správu odovzdajú najneskôr 30. apríla. Štátna komisia ju zverejní najneskôr 31. júla a na webe ostane desať rokov.\n\nNájdete v nej príjmy, dary, pôžičky aj počet členov strany.\n\nPozreli ste si už niekedy takú správu?\n\nZdroj: zákon č. 85/2005 Z. z. o politických stranách a politických hnutiach, § 30`,
@@ -866,8 +866,8 @@ export const TEMY = {
     const z = 'Zdroj: zákon č. 400/2015 Z. z., § 7 a 14';
     return {
       snimky: [
-        { typ: 'g', obr: obr('f4-knz1'), nadpis: 'Ako čítať zákon, ktorý<br>desaťkrát zmenili?', velkost: 72, html: veta('Hľadajte konsolidované znenie. Všetky zmeny sú v ňom už zapracované.', 1090), zdroj: z },
-        { typ: 'g', obr: obr('f4-knz2'), nadpis: 'Vyberiete si deň<br>a vidíte, čo platilo', velkost: 78, html: veta('Znenia zákonov po dňoch ukazuje štátny portál Slov-Lex. Je zadarmo.', 1090), zdroj: z },
+        { typ: 'g', obr: obr('f4-knz1'), nadpis: 'Ako čítať zákon, ktorý<br>desaťkrát zmenili?', velkost: 72, html: veta('Hľadajte konsolidované znenie. Všetky zmeny sú v ňom už zapracované.', 1085), zdroj: z },
+        { typ: 'g', obr: obr('f4-knz2'), nadpis: 'Vyberiete si deň<br>a vidíte, čo platilo', velkost: 78, html: veta('Znenia zákonov po dňoch ukazuje štátny portál Slov-Lex. Je zadarmo.', 1085), zdroj: z },
       ],
       kontrola: true,
       text: `Zákon sa časom mení a každá zmena vyjde zvlášť. Kto by si ich mal skladať dokopy?\n\nNemusíte. Na portáli Slov-Lex nájdete konsolidované znenie, teda text, do ktorého sú všetky novely už zapracované. Pripravuje ho ministerstvo spravodlivosti a dá sa pozrieť k rôznym dňom, takže vidíte aj to, čo platilo kedysi.\n\nKeď čítate zákon, vždy si pozrite, ku ktorému dňu je jeho znenie.\n\nKtorý zákon ste naposledy hľadali?\n\nZdroj: zákon č. 400/2015 Z. z. o tvorbe právnych predpisov, § 7 a 14`,
@@ -879,8 +879,8 @@ export const TEMY = {
     const z = 'Zdroj: zákon č. 181/2014 Z. z., § 15';
     return {
       snimky: [
-        { typ: 'g', obr: obr('f4-bil1'), nadpis: 'Kto zaplatil<br>volebný bilbord?', velkost: 92, html: veta('Musí to byť napísané priamo na ňom.', 1090), zdroj: z },
-        { typ: 'g', obr: obr('f4-bil2'), nadpis: 'Hľadajte<br>malé písmená', velkost: 96, html: veta('Pri firme či strane názov, sídlo a IČO, pri človeku meno a obec.', 1090), zdroj: z },
+        { typ: 'g', obr: obr('f4-bil1'), nadpis: 'Kto zaplatil<br>volebný bilbord?', velkost: 92, html: veta('Musí to byť napísané priamo na ňom.', 1085), zdroj: z },
+        { typ: 'g', obr: obr('f4-bil2'), nadpis: 'Hľadajte<br>malé písmená', velkost: 96, html: veta('Pri firme či strane názov, sídlo a IČO, pri človeku meno a obec.', 1085), zdroj: z },
       ],
       kontrola: true,
       text: `Volebný plagát, bilbord aj platená inzercia musia prezradiť, kto si ich objednal a kto ich dodal.\n\nPri firme, strane či inej organizácii tam má byť názov, sídlo a IČO. Pri človeku meno, priezvisko a obec, v ktorej má trvalý pobyt. Zákon to žiada pri každom spôsobe volebnej kampane, len pri drobnostiach, ako sú perá a odznaky, stačí objednávateľ.\n\nVšimli ste si niekedy tento údaj?\n\nZdroj: zákon č. 181/2014 Z. z. o volebnej kampani, § 15`,
@@ -889,11 +889,11 @@ export const TEMY = {
     };
   },
   'pomoc-za-plentou': () => {
-    const b = body('f4-ple2'), z = 'Zdroj: zákon č. 180/2014 Z. z., § 24 ods. 6';
+    const b = body('f4-ple2'), z = 'Zdroj: zákon č. 180/2014 Z. z.,<br>§ 24 ods. 6';
     return {
       snimky: [
-        { typ: 'g', obr: obr('f4-ple1'), nadpis: 'Smie vám niekto<br>pomôcť za plentou?', velkost: 82, html: veta('Áno, keď si lístok nemôžete upraviť sami.', 1090), zdroj: z },
-        { typ: 'g', obr: obr('f4-ple2'), nadpis: 'Kedy si môžete<br>vziať pomocníka', velkost: 86, p: ['nemôžem<br>čítať', 'nemôžem<br>písať', 'zdravotné<br>postihnutie'].map((t, i) => [STRED(`<b>${t}</b>`), b[`d${i}`][0], 985, 37, ['#a9c4ff', '#ffd27a', '#7fe9cf'][i]]), html: veta('Nesmie to byť člen volebnej komisie.', 1115), zdroj: z },
+        { typ: 'g', obr: obr('f4-ple1'), nadpis: 'Smie vám niekto<br>pomôcť za plentou?', velkost: 82, html: veta('Áno, keď si lístok nemôžete upraviť sami.', 1085), zdroj: z },
+        { typ: 'g', obr: obr('f4-ple2'), nadpis: 'Kedy si môžete<br>vziať pomocníka', velkost: 86, p: ['nemôžem<br>čítať', 'nemôžem<br>písať', 'zdravotné<br>postihnutie'].map((t, i) => [STRED(`<b>${t}</b>`), b[`d${i}`][0], 1022, 37, ['#a9c4ff', '#ffd27a', '#7fe9cf'][i]]), html: veta('Nesmie to byť člen volebnej komisie.', 1140), zdroj: z },
       ],
       kontrola: true,
       text: `Za plentu chodí volič sám. Zákon však pozná výnimku.\n\nKto si hlasovací lístok nemôže upraviť sám pre zdravotné postihnutie alebo preto, že nemôže čítať či písať, smie si vziať so sebou iného človeka. Stačí to pred hlasovaním povedať komisii.\n\nPomocník upraví lístok podľa pokynov voliča. Nesmie ním byť člen okrskovej volebnej komisie a obaja dostanú vopred poučenie.\n\nPoznáte niekoho, komu táto informácia pomôže? Pošlite mu ju.\n\nZdroj: zákon č. 180/2014 Z. z. o podmienkach výkonu volebného práva, § 24 ods. 6`,
@@ -905,8 +905,8 @@ export const TEMY = {
     const z = 'Zdroj: zákon č. 180/2014 Z. z., § 27';
     return {
       snimky: [
-        { typ: 'g', obr: obr('f4-poz1'), nadpis: 'Kto môže<br>pozorovať voľby?', velkost: 94, html: veta('Aj vy. Stačí o to prejaviť záujem.', 1090), zdroj: z },
-        { typ: 'g', obr: obr('f4-poz2'), nadpis: 'Môžete ostať<br>aj pri sčítaní', velkost: 94, html: veta('Vykázať vás smú, len keď rušíte priebeh alebo v miestnosti nie je dosť miesta.', 1090), zdroj: z },
+        { typ: 'g', obr: obr('f4-poz1'), nadpis: 'Kto môže<br>pozorovať voľby?', velkost: 94, html: veta('Aj vy. Stačí o to prejaviť záujem.', 1085), zdroj: z },
+        { typ: 'g', obr: obr('f4-poz2'), nadpis: 'Môžete ostať<br>aj pri sčítaní', velkost: 94, html: veta('Vykázať vás smú, len keď rušíte priebeh alebo v miestnosti nie je dosť miesta.', 1085), zdroj: z },
       ],
       kontrola: true,
       text: `Voľby sa dajú pozorovať naživo, a nemusíte na to byť v komisii.\n\nVo volebnej miestnosti smú byť pozorovatelia medzinárodných organizácií a aj iní ľudia, ktorí prejavili záujem sledovať priebeh volieb a sčítanie hlasov.\n\nKomisia ich môže vykázať len vtedy, keď ohrozujú priebeh hlasovania či sčítania, alebo keď je v miestnosti málo miesta.\n\nZaujímalo by vás pozrieť si, ako sa hlasy počítajú?\n\nZdroj: zákon č. 180/2014 Z. z. o podmienkach výkonu volebného práva, § 27`,
@@ -918,8 +918,8 @@ export const TEMY = {
     const b = body('f4-zoz2'), z = 'Zdroj: zákon č. 180/2014 Z. z., § 9 a 10';
     return {
       snimky: [
-        { typ: 'g', obr: obr('f4-zoz1'), nadpis: 'Ste v zozname<br>voličov?', velkost: 100, html: veta('Môžete si to overiť aj mimo volieb, na obecnom úrade.', 1090), zdroj: z },
-        { typ: 'g', obr: obr('f4-zoz2'), nadpis: 'Našli ste chybu?<br>Obec ju musí riešiť', velkost: 80, p: [[STRED('<b>odpoveď obce</b>'), b.d[0], 985, 38, '#7fe9cf']], html: veta('Žiadosti vyhovie, alebo do troch dní napíše, prečo nemôže.', 1090), zdroj: z },
+        { typ: 'g', obr: obr('f4-zoz1'), nadpis: 'Ste v zozname<br>voličov?', velkost: 100, html: veta('Môžete si to overiť aj mimo volieb, na obecnom úrade.', 1085), zdroj: z },
+        { typ: 'g', obr: obr('f4-zoz2'), nadpis: 'Našli ste chybu?<br>Obec ju musí riešiť', velkost: 80, p: [[STRED('<b>odpoveď obce</b>'), b.d[0], 1022, 38, '#7fe9cf']], html: veta('Žiadosti vyhovie, alebo do troch dní napíše, prečo nemôže.', 1112), zdroj: z },
       ],
       kontrola: true,
       text: `Zoznam voličov vedie obec, v ktorej máte trvalý pobyt. V Bratislave a Košiciach mestská časť.\n\nV úradných hodinách si môžete overiť, či v ňom ste a či sú vaše údaje správne. Keď nájdete chybu, požiadajte o opravu. Obec vám vyhovie, alebo do troch dní písomne oznámi, prečo nemôže.\n\nOplatí sa to najmä po sťahovaní alebo po zmene priezviska.\n\nOverovali ste si to už niekedy?\n\nZdroj: zákon č. 180/2014 Z. z. o podmienkach výkonu volebného práva, § 9 a 10`,
