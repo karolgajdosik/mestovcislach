@@ -124,7 +124,7 @@ export const OBLASTI: Oblast[] = [
     { k: 'zastr', n: 'Rast zastavaných plôch od 2015', j: '%', d: 1, z: 'ÚGKK SR, 2015 – 2025' },
     { k: 'chran', n: 'Chránené územia (európske a maloplošné)', j: '', d: 0, z: 'ŠOP SR' },
     { k: 'zosuv', n: 'Zosuvy pôdy', j: '', d: 0, z: 'ŠGÚDŠ' },
-    { k: 'pam', n: 'Pamiatkové objekty', j: '', d: 0, z: 'Wikidata / Pamiatkový úrad SR' },
+    { k: 'pam', n: 'Pamiatkové objekty', j: '', d: 0, z: 'Ministerstvo kultúry SR, register pamiatok (2019)' },
     { k: 'zmienka', n: 'Prvá písomná zmienka', j: 'rok', d: 0, z: 'Wikidata' },
   ] },
   { id: 'klima', n: 'Klíma a ovzdušie', popis: 'teplota, zrážky, mrazy, prach', polia: [

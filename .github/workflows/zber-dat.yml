@@ -86,6 +86,7 @@ jobs:
         run: |
           git config user.name "mestovcislach-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/strazca_poklesu.py zber-dat || true  # pri nápadnom poklese ostane predošlá verzia
           git add data/ public/data/rajonizacia-bratislava.json public/data/obvody-zs-bratislava.geojson public/data/hlasovania-msz*.json
           if git diff --cached --quiet; then
             echo "Žiadne nové dáta."
