@@ -1,7 +1,8 @@
 name: Sociálne siete – čísla
 
 # Každú hodinu prečíta naše príspevky a počty (lajky, komentáre, zdieľania, prehratia videí, ankety, sledovatelia) pre Riadiace centrum.
-# Výsledok je siete.json a obrázky ručne pridaných príspevkov (obr/) a zašifrované neverejné čísla (neverejne.cms) a príspevky sledovaných profilov (sledovane.cms) na vetve siete-data (jeden commit, prepisuje sa). Nič nezverejňuje.
+# Výsledok je siete.json a obrázky ručne pridaných príspevkov (obr/) a zašifrované neverejné čísla (neverejne.cms) a príspevky sledovaných profilov (sledovane.cms) na vetve siete-data (jeden commit, prepisuje sa).
+# Nič nové nezverejňuje, len na konci doplní odkaz na web do popisu videa, ktoré sa na Facebooku rozbehlo (najviac dva mesačne na web).
 on:
   schedule:
     - cron: "25 * * * *"
@@ -71,3 +72,11 @@ jobs:
           git add .
           git -c user.name="mestovcislach-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Čísla zo sietí"
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" siete-data
+      - name: Odkaz na web k úspešnému videu
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          FB_STRANKA_ID: ${{ secrets.FB_STRANKA_ID }}
+        run: |
+          git config user.name "mestovcislach-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/socialne.py doplnit-odkaz
