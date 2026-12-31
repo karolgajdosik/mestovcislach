@@ -313,7 +313,7 @@ export const TEMY = {
         { typ: 'g', obr: obr('j2-dazd-2'), hore: H, nadpis: 'Najviac v Námestove a Trstenej,<br>najmenej v Moldave', velkost: 56, ...popisy(L), html: `${popisy(L).html}${veta(`Na severe Oravy spadne takmer dvakrát toľko vody ako v Moldave nad Bodvou.`, 1100)}`, legendaTop: 1010, legenda: [['málo zrážok', '#c9a45a'], ['veľa zrážok', '#6a3fd0']], zdroj: z },
       ],
       kontrola: a[0] === 'Námestovo' && a2[0] === 'Trstená' && a[1] === a2[1] && m[0] === 'Moldava nad Bodvou' && a[1] / m[1] > 1.75,
-      text: `Kde na Slovensku najviac prší a sneží?\n\nMestá s najvyšším úhrnom zrážok za rok:\n${D.dazdMesta.slice(0, 4).map(([n, v]) => `• ${n}: ${cis(v)} mm`).join('\n')}\n\nNajmenej z miest má ${m[0]}, ${cis(m[1])} mm. Priemer Slovenska je ${cis(D.zrazkySR)} mm.\n\nDní so snežením je najviac v meste ${D.snehMesta[0][0]}, v priemere ${D.snehMesta[0][1]} za rok. Prší u vás viac alebo menej?\n\nZdroj: Open-Meteo, model ERA5 (Copernicus), priemer rokov ${D.klimaObdobie}. Ide o výpočet z modelu pre štvorce asi 25 km, nie o meranie v obci.`,
+      text: `Kde na Slovensku najviac prší a sneží?\n\nMestá s najvyšším úhrnom zrážok za rok:\n${D.dazdMesta.slice(0, 4).map(([n, v]) => `• ${n}: ${cis(v)} mm`).join('\n')}\n\nNajmenej z miest má ${m[0]}, ${cis(m[1])} mm. Priemer Slovenska je ${cis(D.zrazkySR)} mm.\n\nPrší u vás viac alebo menej?\n\nZdroj: Open-Meteo, model ERA5 (Copernicus), priemer rokov ${D.klimaObdobie}. Ide o výpočet z modelu pre štvorce asi 25 km, nie o meranie v obci.`,
       tagy: `${TAGY} #pocasie #dazd #orava`,
       popisy: [`Ľudia s dáždnikmi v dedine pod horami. Priemer Slovenska je ${cis(D.zrazkySR)} mm zrážok za rok.`, `Mapa zrážok: ${a[0]} a ${a2[0]} ${cis(a[1])} mm, ${m[0]} ${cis(m[1])} mm.`],
     };
