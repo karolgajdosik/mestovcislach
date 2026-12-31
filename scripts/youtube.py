@@ -24,6 +24,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+import kvalita
 import socialne as s
 
 API = "https://www.googleapis.com/youtube/v3"
@@ -276,6 +277,8 @@ def zverejni(h: dict, p: dict, adresar: Path, ulozit, na_web: bool = True, cakat
     """`na_web` = web má video ukázať hneď, inak až pri ďalšom nasadení (každé nasadenie míňa mesačný limit Cloudflare)."""
     video = (adresar / "video.mp4").read_bytes()
     over_subor(p, video)
+    if not p.get("film") and (zle := kvalita.video(adresar / "video.mp4", "reel")):
+        raise s.Chyba(f"{p['id']}: nespĺňa pravidlá kvality: {'; '.join(zle)}")
     p["yt_nazov"] = nazov(p)  # web a appka ukazujú rovnaký názov; nevyhovujúci zastaví beh skôr, než sa niečo zapíše
     p["yt"] = s.PREBIEHA
     ulozit(p, "yt prebieha")  # keď toto zlyhá, nič sa nezverejní

@@ -25,6 +25,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 import dohody
+import kvalita
 import socialne_cas
 import zvuk
 
@@ -266,6 +267,40 @@ def pribeh_na_instagram(u: dict, p: dict, obrazky: list[str]) -> list[str]:
     return [volaj("POST", f"{u['ig']}/media_publish", u["token"], creation_id=c)["id"] for c in casti]
 
 
+def pribeh_video_na_facebook(u: dict, p: dict, videa: list[Path]) -> list[str]:
+    try:  # kým sa nezavolá finish, nič nevyjde a ďalší beh to smie skúsiť znova
+        casti = []
+        for f in videa:
+            v = volaj("POST", f"{u['fb']}/video_stories", u["token"], upload_phase="start")
+            nahraj(v["upload_url"], u["token"], f)
+            casti.append(v["video_id"])
+    except Chyba as e:
+        raise Nezverejnene(str(e)) from None
+    von = []
+    for c in casti:
+        von.append(str(volaj("POST", f"{u['fb']}/video_stories", u["token"], upload_phase="finish", video_id=c)["post_id"]))
+        for _ in range(40):  # ďalšia časť až po tejto, aby odpoveď nevyšla pred otázkou
+            stav = volaj("GET", c, u["token"], fields="status").get("status", {})
+            if stav.get("publishing_phase", {}).get("status") == "complete":
+                break
+            if "error" in (stav.get("video_status"), *(stav.get(f, {}).get("status") for f in ("uploading_phase", "processing_phase", "publishing_phase"))):
+                raise Chyba("Facebook nespracoval video príbehu")
+            time.sleep(15)
+        else:
+            raise Chyba("Facebook nespracoval video príbehu včas")
+    return von
+
+
+def pribeh_video_na_instagram(u: dict, p: dict, videa: list[Path]) -> list[str]:
+    try:
+        casti = [volaj("POST", f"{u['ig']}/media", u["token"], video_url=f"{u['zaklad']}/{f.name}", media_type="STORIES")["id"] for f in videa]
+        for c in casti:
+            pockaj(u, c, 40)
+    except Chyba as e:
+        raise Nezverejnene(str(e)) from None
+    return [volaj("POST", f"{u['ig']}/media_publish", u["token"], creation_id=c)["id"] for c in casti]
+
+
 def titulka_na_facebook(u: dict, p: dict, video_id: str, obal: Path) -> None:
     """Vlastný titulný obrázok. Video je už vonku, preto je neúspech len varovanie a ostane záber z videa."""
     try:
@@ -322,6 +357,7 @@ def reel_na_instagram(u: dict, p: dict, video: Path) -> str:
 
 SIETE = {"fb": na_facebook, "ig": na_instagram}
 SIETE_PRIBEHY = {"fb": pribeh_na_facebook, "ig": pribeh_na_instagram}
+SIETE_PRIBEHY_VIDEO = {"fb": pribeh_video_na_facebook, "ig": pribeh_video_na_instagram}
 SIETE_REELS = {"fb": reel_na_facebook, "ig": reel_na_instagram}
 
 
@@ -442,9 +478,9 @@ def over_profily(u: dict, kusy: list[dict]) -> None:
             print(f"::warning::profil {ucet} sa nedá overiť: {e}")
 
 
-def bez_zvuku(w: Web, kusy: list[dict], dnes: dt.date) -> list[str]:
-    """Videá na rade, ktoré nemajú zvuk alebo by ich na mobile nebolo počuť. Von nejdú, ostatné nezdržia."""
-    return [f"{p['id']}: {c}" for p in kusy if vyber([p], dnes) for f in zvuk.subory(w.priecinok / p["id"]) if (c := zvuk.chyba(f))]
+def nekvalitne(w: Web, kusy: list[dict], dnes: dt.date) -> list[str]:
+    """Kusy na rade, ktoré nespĺňajú pravidlá kvality (socialne/KVALITA.md). Von nejdú, ostatné nezdržia. Platí pre všetko, čo robot vydáva."""
+    return [f"{p['id']}: {c}" for p in kusy if (w.seria or vyber([p], dnes)) and not hotove(p) and p["schvalene"] is True for c in kvalita.chyby(w, p)]
 
 
 def odtlacok_kusu(w: Web, p: dict) -> str:
@@ -619,11 +655,10 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
     kusy, porusene = (vsetky, []) if w.seria else podla_dohod(w, vsetky, dt.datetime.now(dt.timezone.utc))
     for c in porusene:
         print(f"::error::{w.nazov}, dohoda s partnerom: {c}")
-    if w.reel:
-        porusene += (neme := bez_zvuku(w, kusy, dnes))
-        kusy = [p for p in kusy if not any(c.startswith(f"{p['id']}: ") for c in neme)]
-        for c in neme:
-            print(f"::error::{w.nazov}, zvuk: {c}")
+    porusene += (zle := nekvalitne(w, kusy, dnes))
+    kusy = [p for p in kusy if not any(c.startswith(f"{p['id']}: ") for c in zle)]
+    for c in zle:
+        print(f"::error::{w.nazov}, kvalita: {c}")
     p = (vyber_seriu if w.seria else vyber_vecer if w.vecer else vyber)(kusy, dnes)
     if not p:
         print(f"{w.nazov}{', Mesto dňa' if w.seria else ', príbehy' if w.pribeh else ', videá' if w.reel else ''}: dnes nie je čo zverejniť.")
@@ -642,6 +677,12 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
         chyby = zverejni(u, p, w.priecinok / p["id"] / "video.mp4", lambda q, popis: uloz(w, q, popis), SIETE_REELS)
         for c in chyby:
             print(f"::error::{w.nazov}, videá: {c}")
+        return not chyby and not porusene
+    if w.pribeh and p.get("video"):
+        u["zaklad"] = zaklad
+        chyby = zverejni(u, p, [w.priecinok / p["id"] / f"{i + 1}.mp4" for i in range(p["obrazkov"])], lambda q, popis: uloz(w, q, popis), SIETE_PRIBEHY_VIDEO)
+        for c in chyby:
+            print(f"::error::{w.nazov}, príbehy: {c}")
         return not chyby and not porusene
     pocet = p["obrazkov"] if w.pribeh else len(p["popisy"])
     chyby = zverejni(u, p, [f"{zaklad}/{i + 1}.jpg" for i in range(pocet)], lambda q, popis: uloz(w, q, popis), SIETE_PRIBEHY if w.pribeh else SIETE)
