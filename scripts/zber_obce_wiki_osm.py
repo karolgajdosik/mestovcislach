@@ -182,6 +182,11 @@ def osm() -> None:
                   "obce": dict(sorted(obce.items()))})
 
 
+# Košice: Wikidata k mestu priraďuje len časť objektov (136), úradný register ich má 796.
+# Ministerstvo kultúry, data.slovensko.sk, nehnuteľné národné kultúrne pamiatky, stav 19. 12. 2019; v ostatných mestách sa počty líšia o jednotky.
+REGISTER_PAMIATOK = {"599981": 796}
+
+
 def pamiatky() -> None:
     q = """SELECT DISTINCT ?x ?lau ?d ?sl ?nazov WHERE {
       VALUES ?d { wd:Q112086057 wd:Q960335 wd:Q9259 }
@@ -224,6 +229,9 @@ def pamiatky() -> None:
         v["top"] = top[:4]
         if not v["unesco"]:
             del v["unesco"]
+    for kod, n in REGISTER_PAMIATOK.items():
+        if kod in obce:
+            obce[kod]["n"] = max(obce[kod]["n"], n)
     print(f"Pamiatky: {len(obj)} objektov, {len(obce)} obcí, UNESCO {sum(1 for v in obce.values() if v.get('unesco'))}, spolu {sum(v['n'] for v in obce.values())}")
     if len(obce) < 1000:
         raise RuntimeError(f"Pamiatky: len {len(obce)} obcí")
