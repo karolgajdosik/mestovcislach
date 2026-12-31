@@ -64,8 +64,12 @@ export async function otvorZivy(d: DataPreletu, von?: { nadpis?: HTMLElement; po
   const zle = (s: string) => { cakaj.classList.add('pz-zle'); $('.pz-cakaj span').textContent = s; $('.pz-cakaj progress').remove(); };
   try {
     const probe = document.createElement('canvas').getContext('webgl2'); if (!probe) return zle('Tento prehliadač nevie zobraziť 3D prelet. Skúste iný prehliadač alebo počítač.'); probe.getExtension('WEBGL_lose_context')?.loseContext();
-    const [{ Zivy }, { najdiZdroj, stahovac }] = await Promise.all([import('./svet'), import('./snimky')]); if (hotovo) return;
-    const R = 6378137, y = R * Math.log(Math.tan(Math.PI / 4 + (d.s[0] * G) / 2)), x = R * d.s[1] * G, zd = await najdiZdroj(x, y); if (hotovo) return; if (!zd) return zle('Úrad geodézie teraz letecké snímky neposiela alebo sa na jeho službu nedá pripojiť mimo Slovenska. Skúste to, prosím, neskôr.');
+    const [{ Zivy }, { najdiZdroj, stahovac, vZahranici }] = await Promise.all([import('./svet'), import('./snimky')]); if (hotovo) return;
+    const R = 6378137, y = R * Math.log(Math.tan(Math.PI / 4 + (d.s[0] * G) / 2)), x = R * d.s[1] * G, zd = await najdiZdroj(x, y); if (hotovo) return; if (!zd) {
+      if (!(await vZahranici())) return zle('Úrad geodézie teraz letecké snímky neposiela. Skúste to, prosím, neskôr.');
+      zle('Tento prelet zatiaľ ide len na Slovensku, lebo úrad geodézie posiela letecké snímky len tam. Tieto prelety miest si pozriete odkiaľkoľvek:');
+      const n = document.createElement('nav'); n.className = 'pz-filmy'; n.setAttribute('aria-label', 'Prelety miest'); for (const [s, m] of FILMY) { const a = document.createElement('a'); a.href = `/videozona/?prelet=/${s}/`; a.textContent = m; n.append(a); } cakaj.append(n); return;
+    }
     const tj = (await fetch('https://tiles.openfreemap.org/planet', { signal: stop.signal }).then((r) => r.json())) as { tiles: string[] };
     Z = new Zivy(plocha, d.s, { dlazdica: (z, a, b) => tj.tiles[0].replace('{z}', `${z}`).replace('{x}', `${a}`).replace('{y}', `${b}`), vyska: (z, a, b) => `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${a}/${b}.png`, foto: stahovac(zd, stop.signal) }, malo ? { px: 512, siet: 64, dal: 512, okruh: 420 } : { px: 1024, siet: 110, dal: 1024, okruh: 520 });
     const pr = $<HTMLProgressElement>('.pz-cakaj progress'); await Promise.all([Z.postav(d.z.map((z) => ({ n: z.n, p: z.p, druh: z.d, veza: z.v, helma: z.f, ruina: !!z.r, drevo: !!z.w })), (q) => { pr.value = q; }), zvuky]); if (hotovo) return;
@@ -76,6 +80,7 @@ export async function otvorZivy(d: DataPreletu, von?: { nadpis?: HTMLElement; po
   } catch (e) { if (!hotovo) { console.warn(e); zle('Prelet sa nepodarilo načítať. Skontrolujte pripojenie a skúste to znova.'); } }
 }
 
+const FILMY = [['bratislava', 'Bratislava'], ['trnava', 'Trnava'], ['trencin', 'Trenčín'], ['nitra', 'Nitra'], ['zilina', 'Žilina'], ['banska-bystrica', 'Banská Bystrica']];
 type Prvky = { uvod: HTMLElement; popis: HTMLElement; piny: HTMLElement[]; cipy: HTMLElement[]; scena: HTMLElement; tma: HTMLElement; cas: HTMLElement; posuv: HTMLInputElement };
 function kamera(Z: Svet, d: DataPreletu, O: ReturnType<typeof os>, E: Prvky) {
   const Q = d.z.map((z) => { const v = Z.vrchy.get(z.n), [x, y] = Z.xz(z.p), h = Z.h(x, y), o = v ?? { x, z: y, y: h, top: h + 14, r: 22, vx: x, vz: y }, r = Math.min(46, Math.max(17, o.r + 4)); return { ...o, r, S: v ? Math.min(2.15, Math.max(1.5, 54 / r)) : 1.35 }; });
