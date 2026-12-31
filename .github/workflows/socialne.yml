@@ -112,3 +112,35 @@ jobs:
       rezim: reels
       den: ${{ needs.cas.outputs.den }}
     secrets: inherit
+
+  # GitHub niekedy plánované spustenia celý deň vynechá (31. 12. 2026 Mesto dňa o 12:23). Tento beh preto po svojom zverejnení spustí aj Mesto dňa a druhé video dňa.
+  # Oba workflowy si čas aj to, či kus už vyšiel, overia samy, takže spustenie navyše nič nepokazí.
+  dalsie-po-prispevkoch:
+    needs: [cas, hned, nacas]
+    if: ${{ !cancelled() && needs.cas.result == 'success' && inputs.rezim != 'kontrola' && inputs.rezim != 'oprav-popis' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh workflow run mesto-dna.yml --ref main -f rezim=podla-planu
+          gh workflow run socialne-vecer.yml --ref main -f rezim=podla-planu
+
+  dalsie-po-videach:
+    needs: [cas, reels]
+    if: ${{ !cancelled() && needs.cas.result == 'success' && needs.reels.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh workflow run mesto-dna.yml --ref main -f rezim=podla-planu
+          gh workflow run socialne-vecer.yml --ref main -f rezim=podla-planu
