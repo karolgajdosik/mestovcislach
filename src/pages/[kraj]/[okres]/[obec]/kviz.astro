@@ -20,7 +20,7 @@ const u = urlObce(o), kolo = Math.min(10, otazky.length);
   <KvizHra kluc={`obec-${o.kod}`} nazov={o.nazov} titul={`Kvíz: ${o.nazov}`} otazky={otazky} stred={indexObce(o.kod)} kolo={kolo}>
     <Fragment slot="uvod">
       <h1>Kvíz: <span translate="no">{o.nazov}</span></h1>
-      <p>{kolo} náhodných otázok z {otazky.length}. Každá správna odpoveď rozsvieti na mape ďalšie obce v okolí, až kým nesvieti celé Slovensko.</p>
+      <p>{kolo} náhodných otázok z {otazky.length}. Každá správna odpoveď rozsvieti na mape ďalšie obce v okolí. Na konci uvidíte, či svieti celé Slovensko.</p>
       <button type="button" class="kz-hlavne" data-kz="start">Začať kvíz</button>
       <p class="kz-rekord" hidden></p>
     </Fragment>
