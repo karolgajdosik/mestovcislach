@@ -181,6 +181,11 @@ def mp4(sirka=1080, vyska=1920, pasp=(1, 1)) -> bytes:
 
 
 class Subory(unittest.TestCase):
+    def test_workflow_ma_ffmpeg(self):
+        """31. 12. 2026: kontrola videa pred nahratím potrebuje ffprobe, workflow ho nemal a nič sa nenahralo."""
+        w = (Path(y.__file__).resolve().parents[1] / ".github/workflows/youtube.yml").read_text(encoding="utf-8")
+        self.assertLess(w.index("install -y -qq ffmpeg"), w.index("name: Spustiť"))
+
     def test_chybny_pomer_sa_nenahra(self):
         y.over_subor({"id": "a"}, mp4())
         y.over_subor({"id": "a", "film": True}, mp4(1920, 1080))
