@@ -207,6 +207,14 @@ class Pozvanka(unittest.TestCase):
         self.assertIn("profil Pending", str(vypis.call_args_list))
 
 
+class KontrolaOznacenia(unittest.TestCase):
+    def test_vypise_oznacenie_ai(self):
+        for ma, ocakavane in ((True, "ig označenie AI áno"), (False, "ig označenie AI CHÝBA")):
+            with mock.patch.object(s, "volaj", lambda m, c, t, **d: {"is_ai_generated": ma} if d["fields"] == "is_ai_generated" else {"permalink": "https://x"}), mock.patch("builtins.print") as von:
+                s.odkazy(U, {"id": "a", "text": "Hlas: umelá inteligencia.", "fb": None, "ig": "9"})
+            self.assertIn(ocakavane, " ".join(str(x) for c in von.call_args_list for x in c.args))
+
+
 class OpravaPopisu(unittest.TestCase):
     def test_zmeni_len_chybny_text(self):
         stav = {"message": "Zdroj: zlé\n\nhttps://web"}
