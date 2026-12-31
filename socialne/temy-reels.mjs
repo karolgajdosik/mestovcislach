@@ -185,7 +185,7 @@ export const REELS = {
   'doplatky/zmena-doplatkov': (D) => {
     const n = D.novyRok, b = body('j-zoz-1');
     return {
-      kontrola: n.rok === 2027 && n.up === 68 && n.down === 38,
+      kontrola: n.rok === 2027 && n.up === 68 && n.down === 53,
       obraz: { typ: 'scena', scena: ['j-zoz-1-0', 'j-zoz-1'], nadpis: 'Koľkým liekom sa dnes mení doplatok?', body: [[`Stúpol<br><b>${n.up}</b>`, b.doluU[0], b.doluU[1] - 240, '#ff9a8c'], [`Klesol<br><b>${n.down}</b>`, b.doluD[0], b.doluD[1] - 160, '#7dffc0']], vy: 1390, veta: 'Jedna škatuľka je jedno balenie lieku.', zaver: 'Svoj doplatok si over ešte pred cestou do lekárne.', zdroj: `Zdroj: MZ SR, zoznam od 1. 1. ${n.rok}` },
       text: `Od 1. januára platí nový zoznam hradených liekov. Doplatok sa mení pri ${n.up + n.down} baleniach: pri ${n.up} stúpol a pri ${n.down} klesol.\n\nTen svoj si over ešte pred cestou do lekárne.\n\nZdroj: Ministerstvo zdravotníctva SR, zoznam od 1. 1. ${n.rok}, vlastný výpočet`,
       tagy: '#slovensko #doplatkyliekov #zdravie #lekaren #novyrok',
