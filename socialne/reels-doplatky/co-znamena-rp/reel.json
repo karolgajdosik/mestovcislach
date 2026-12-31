@@ -7,5 +7,12 @@
   "tagy": "#slovensko #doplatkyliekov #lekaren #kviz #recept",
   "titulka": true,
   "fb": null,
-  "ig": null
+  "ig": null,
+  "anketa": {
+    "otazka": "Tipol si správne?",
+    "moznosti": [
+      "Áno",
+      "Nie"
+    ]
+  }
 }

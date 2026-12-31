@@ -8,5 +8,13 @@
   "tagy": "#slovensko #doplatkyliekov #lieky #kviz #poistovna",
   "titulka": true,
   "fb": null,
-  "ig": null
+  "ig": null,
+  "anketa": {
+    "otazka": "Tipol si si toľko?",
+    "moznosti": [
+      "Áno",
+      "Menej",
+      "Viac"
+    ]
+  }
 }

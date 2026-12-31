@@ -12,5 +12,13 @@
   "tema": "Mestá",
   "miesta": {
     "Komárno": "/nitriansky-kraj/komarno/komarno"
+  },
+  "anketa": {
+    "otazka": "Vyšiel ti tip na prvý pokus?",
+    "moznosti": [
+      "Áno",
+      "Až na druhý",
+      "Nie"
+    ]
   }
 }

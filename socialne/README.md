@@ -91,7 +91,7 @@ Pole `tema` (jedno slovo, napr. Obyvatelia) je povinné, `yt_datum` zapíše rob
 
 ## Ankety a odkazy
 
-Príspevok môže mať pole `anketa` (`otazka` a 2 až 4 `moznosti` do 25 znakov); pridá sa len na Instagrame. Keď ju Meta odmietne, príspevok vyjde bez nej.
+Príspevok môže mať pole `anketa` (`otazka` a 2 až 4 `moznosti` do 25 znakov); pridá sa len na Instagrame. Keď ju Meta odmietne, príspevok vyjde bez nej. Pri videu musí byť `otazka` doslova v texte (robot ju nepridáva), pri otázkach o zdraví čitateľa anketu nedávaj.
 Adresa webu je na každom obrázku a vo videu. Poslednú vetu s webom pridáva robot sám (`VYZVY`), do textov sa nepíše: na Instagrame s adresou a odkazom v profile,
 na Facebooku s klikateľným odkazom len pri príspevkoch a videách s `fb_odkaz: true`. Facebook stránkam bez predplatného dovolí dva odkazy mesačne (ráta aj videá
 a vlastné komentáre), preto robot tretí v mesiaci nepošle a adresy v ostatných textoch nahrádza názvami. Nepovinné pole `odkaz` určí konkrétnu stránku webu.
@@ -102,7 +102,7 @@ Kusy s partnerom, s `presny_text` a ručne upravené popisy nemení. Keď Facebo
 
 Nepovinné pole `spoluautori` (najviac 3 mená profilov na Instagrame bez @) pošle týmto profilom pozvánku za spoluautora. Taký príspevok môže mať aj jediný obrázok.
 Pole `vykanie: true` dá vetu o webe do tvaru s vykaním, keď partner schválil taký text.
-Na Facebook ide ten istý príspevok bez pozvánky. `schvalene: true` sa nastaví až vtedy, keď oslovený profil súhlasil s konkrétnym obrázkom a textom.
+Na Facebook ide ten istý príspevok bez pozvánky. Pri videu sa dá pozvať aj stránka partnera na Facebooku: pole `fb_partner` s číselným ID jeho stránky, len keď partner súhlasil aj s Facebookom (najviac 10 pozvánok denne). Keď Meta túto pozvánku odmietne, video ostane vonku a robot vypíše varovanie. `schvalene: true` sa nastaví až vtedy, keď oslovený profil súhlasil s konkrétnym obrázkom a textom.
 Keď Meta pozvánku odmietne, príspevok na Instagrame nevyjde a beh skončí chybou.
 
 ### Dohody s partnermi

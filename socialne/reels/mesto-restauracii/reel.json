@@ -12,5 +12,13 @@
   "tema": "Služby",
   "miesta": {
     "Bojnice": "/trenciansky-kraj/prievidza/bojnice"
+  },
+  "anketa": {
+    "otazka": "Kam chodíte na kávu vy?",
+    "moznosti": [
+      "Do kaviarne",
+      "Len doma",
+      "Kávu nepijem"
+    ]
   }
 }

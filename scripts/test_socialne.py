@@ -544,6 +544,45 @@ class Reels(unittest.TestCase):
         with self.assertRaises(s.Odmietnute):  # iná chyba označenie nezhodí
             beh(s.reel_na_facebook, "Hlas: umelá inteligencia.", "niečo iné")
 
+    def reel_s_anketou(self, odmietni):
+        vol, a = [], {"otazka": "Tipol si?", "moznosti": ["Áno", "Nie"]}
+
+        def falosne(m, c, t, **d):
+            if c == "2/media":
+                vol.append("poll_attachment" in d)
+                if odmietni and "poll_attachment" in d:
+                    raise s.Odmietnute("anketa nie")
+                self.assertEqual(d["caption"].count("Tipol si?"), 1)
+            return {"id": "k", "uri": "x", "status_code": "FINISHED"}
+        with mock.patch.object(s, "volaj", falosne), mock.patch.object(s, "nahraj"), mock.patch.object(s.time, "sleep"):
+            s.reel_na_instagram(U, {**self.Q, "text": "T Tipol si?", "anketa": a}, Path("v.mp4"))
+        return vol
+
+    def test_anketa_pod_videom(self):
+        self.assertEqual(self.reel_s_anketou(False), [True])
+        self.assertEqual(self.reel_s_anketou(True), [True, False])  # anketa nezdrží video
+
+    def test_pozvanka_na_facebooku(self):
+        for zlyha in (False, True):
+            vol = []
+
+            def falosne(m, c, t, **d):
+                if c == "v1/collaborators":
+                    vol.append(d)
+                    if zlyha:
+                        raise s.Odmietnute("nie")
+                return {"video_id": "v1", "upload_url": "x", "status": {"publishing_phase": {"status": "complete"}}}
+            with mock.patch.object(s, "volaj", falosne), mock.patch.object(s, "nahraj"):
+                self.assertEqual(s.reel_na_facebook(U, {**self.Q, "fb_partner": "77"}, Path("v.mp4")), "v1")
+                s.reel_na_facebook(U, self.Q, Path("v.mp4"))
+            self.assertEqual(vol, [{"target_id": "77"}])
+
+    def test_pripravene_ankety(self):
+        for w in s.REELS:
+            for q in s.nacitaj(w):
+                if q.get("anketa") or q.get("fb_partner"):
+                    self.assertEqual([x for x in s.kvalita.text(w, q) if "anket" in x or "fb_partner" in x], [], q["id"])
+
     def test_token_ide_len_mete(self):
         with mock.patch.object(s.requests, "post") as post, self.assertRaises(s.Chyba):
             s.nahraj("https://rupload.facebook.com.zle.example/x", "t", Path("v.mp4"))

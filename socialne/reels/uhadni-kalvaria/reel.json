@@ -11,5 +11,12 @@
   "tema": "Mestá",
   "miesta": {
     "Banská Štiavnica": "/banskobystricky-kraj/banska-stiavnica/banska-stiavnica"
+  },
+  "anketa": {
+    "otazka": "Tipovali ste správne?",
+    "moznosti": [
+      "Áno",
+      "Nie"
+    ]
   }
 }

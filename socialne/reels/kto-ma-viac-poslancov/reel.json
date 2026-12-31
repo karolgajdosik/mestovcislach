@@ -13,5 +13,12 @@
   "miesta": {
     "Bratislava": "/bratislava",
     "Košice": "/kosice"
+  },
+  "anketa": {
+    "otazka": "Čakali ste to?",
+    "moznosti": [
+      "Áno",
+      "Nie"
+    ]
   }
 }

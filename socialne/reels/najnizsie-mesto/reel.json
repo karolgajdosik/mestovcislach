@@ -14,5 +14,14 @@
   },
   "titulka": true,
   "fb": null,
-  "ig": null
+  "ig": null,
+  "anketa": {
+    "otazka": "A v akej výške bývaš ty?",
+    "moznosti": [
+      "Do 200 m",
+      "200 až 400 m",
+      "400 až 700 m",
+      "Vyššie"
+    ]
+  }
 }

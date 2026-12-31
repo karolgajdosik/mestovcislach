@@ -12,5 +12,14 @@
   "ig": null,
   "miesta": {
     "Oravská Polhora": "/zilinsky-kraj/namestovo/oravska-polhora"
+  },
+  "anketa": {
+    "otazka": "Ktorú z týchto štyroch poznáš?",
+    "moznosti": [
+      "Oravská Polhora",
+      "Patince",
+      "Záhorská Ves",
+      "Nová Sedlica"
+    ]
   }
 }

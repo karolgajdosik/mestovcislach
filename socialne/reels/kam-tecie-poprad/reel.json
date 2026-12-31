@@ -9,5 +9,12 @@
   "tema": "Príroda",
   "titulka": true,
   "fb": null,
-  "ig": null
+  "ig": null,
+  "anketa": {
+    "otazka": "Vyšiel ti tip?",
+    "moznosti": [
+      "Áno, Baltské",
+      "Nie, Čierne"
+    ]
+  }
 }

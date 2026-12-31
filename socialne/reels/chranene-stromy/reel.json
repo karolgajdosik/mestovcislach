@@ -9,5 +9,12 @@
   "tema": "Príroda",
   "titulka": true,
   "fb": null,
-  "ig": null
+  "ig": null,
+  "anketa": {
+    "otazka": "Poznáš chránený strom vo svojom okolí?",
+    "moznosti": [
+      "Áno",
+      "Nie"
+    ]
+  }
 }

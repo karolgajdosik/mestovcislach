@@ -9,5 +9,14 @@
   "titulka": true,
   "fb": null,
   "ig": null,
-  "tema": "Mestá"
+  "tema": "Mestá",
+  "anketa": {
+    "otazka": "Koľko miest je vo vašom okrese?",
+    "moznosti": [
+      "Jedno",
+      "Dve",
+      "Tri a viac",
+      "Neviem"
+    ]
+  }
 }

@@ -12,5 +12,12 @@
   "ig": null,
   "miesta": {
     "Dudince": "/banskobystricky-kraj/krupina/dudince"
+  },
+  "anketa": {
+    "otazka": "Vyšiel ti tip?",
+    "moznosti": [
+      "Áno, Dudince",
+      "Nie, iné mesto"
+    ]
   }
 }
