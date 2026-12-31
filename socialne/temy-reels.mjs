@@ -64,7 +64,7 @@ export const REELS = {
     const t = D.obce.filter((o) => o.cyklo).sort((a, b) => b.cyklo - a.cyklo).slice(0, 5);
     return {
       obraz: { typ: 'scena', scena: ['r-cyklo-0', 'r-cyklo-1'], nadpis: 'Kde je najviac cyklotrás?', body: t.map((o, i) => [`${o.n}<br><b>${cis(o.cyklo)} km</b>`, ...popisBodu(body('r-cyklo-0')[o.n], { Bratislava: [75, -70], Košice: [0, 220], Ružomberok: [-110, -130], 'Banská Bystrica': [-90, 185], 'Vysoké Tatry': [60, -120] }[o.n], i ? '#ffffff' : '#ffc04d')]), veta: 'Čím vyšší stĺpec, tým viac kilometrov značených trás', zaver: 'Koľko kilometrov cyklotrás má tvoja obec?', zdroj: `Zdroj: OpenStreetMap, ${D.denTrasy}` },
-      text: `Kde na Slovensku vedie najviac kilometrov značených cyklotrás?\n\n${t.map((o, i) => `${i + 1}. ${o.n}: ${cis(o.cyklo)} km`).join('\n')}\n\nJazdíš aj v zime?\n\nZdroj: © prispievatelia OpenStreetMap, ${D.denTrasy}, trasy na území obce`,
+      text: `Kde na Slovensku vedie najviac kilometrov značených cyklotrás?\n\n${t.map((o, i) => `${i + 1}. ${o.n}: ${cis(o.cyklo)} km`).join('\n')}\n\nRátame všetky značené trasy, teda aj tie po cestách a lesom, nielen vybudované cyklochodníky.\n\nJazdíš aj v zime?\n\nZdroj: © prispievatelia OpenStreetMap, ${D.denTrasy}, trasy na území obce`,
       tagy: '#slovensko #mestovcislach #cyklotrasy #bicykel',
     };
   },
