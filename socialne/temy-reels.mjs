@@ -9,6 +9,9 @@ const popisBodu = ([x, y], [dx, dy], farba) => [x + dx, y + dy, farba, [x, y]];
 const farby = (z) => z.map(([t, f]) => `<span style="position:static;color:${f};margin-right:30px">● ${t}</span>`).join('');
 const velke = (v, t) => `<b style="font:700 68px/1 JB;letter-spacing:-.06em">${v}</b>${t && `<br>${t}`}`;
 
+/** Počet balení v zozname MZ SR sa mení aj medzi vydaniami, preto ho videá uvádzajú zaokrúhlene. */
+const ASI4500 = (n) => n > 4450 && n < 4550;
+
 export const REELS = {
   'mesto/obce-od-1993': (D) => {
     const n = D.roky.length - 1, x = D.historia.filter((o) => o.r[0] && o.r[n]), hore = x.filter((o) => o.r[n] > o.r[0]).length, dole = x.filter((o) => o.r[n] < o.r[0]).length;
@@ -246,9 +249,9 @@ export const REELS = {
   'doplatky/lieky-bez-receptu': (D) => {
     const v = D.vydaj;
     return {
-      kontrola: v.volne === 20 && v.spolu === 4532, // toľko krabičiek je v scéne
-      obraz: { typ: 'scena', scena: ['j2-predpis-1-0', 'j2-predpis-1'], nadpis: 'Koľko hradených liekov kúpiš bez receptu?', cislo: v.volne, vx: 320, vy: 682, veta: `balení zo ${cis(v.spolu)}.<br>Svietia zelenou.`, zaver: 'S receptom ti časť ceny uhradí poisťovňa. Bez neho platíš celú.', zdroj: `Zdroj: MZ SR a ŠÚKL, zoznam od ${v.den}` },
-      text: `V zozname hradených liekov je ${cis(v.spolu)} balení. Bez receptu z nich kúpiš len ${v.volne}, ostatné ti lekáreň vydá iba na predpis.\n\nAj pri týchto ${v.volne} sa recept oplatí: poisťovňa uhradí svoju časť. Bez receptu zaplatíš celú cenu.\n\nVedel si to?\n\nZdroj: Ministerstvo zdravotníctva SR, zoznam od ${v.den}, spôsob výdaja podľa registra liekov ŠÚKL, vlastný výpočet`,
+      kontrola: v.volne === 20 && ASI4500(v.spolu), // v scéne je 20 zelených zo 4 532 krabičiek, celkový počet sa v zozname mení, preto zaokrúhlene
+      obraz: { typ: 'scena', scena: ['j2-predpis-1-0', 'j2-predpis-1'], nadpis: 'Koľko hradených liekov kúpiš bez receptu?', cislo: v.volne, vx: 320, vy: 682, veta: 'balení z približne 4 500.<br>Svietia zelenou.', zaver: 'S receptom ti časť ceny uhradí poisťovňa. Bez neho platíš celú.', zdroj: `Zdroj: MZ SR a ŠÚKL, zoznam od ${v.den}` },
+      text: `V zozname hradených liekov je približne 4 500 balení. Bez receptu z nich kúpiš len ${v.volne}, ostatné ti lekáreň vydá iba na predpis.\n\nAj pri týchto ${v.volne} sa recept oplatí: poisťovňa uhradí svoju časť. Bez receptu zaplatíš celú cenu.\n\nVedel si to?\n\nZdroj: Ministerstvo zdravotníctva SR, zoznam od ${v.den}, spôsob výdaja podľa registra liekov ŠÚKL, vlastný výpočet`,
       tagy: '#slovensko #doplatkyliekov #zdravie #lekaren #recept',
     };
   },
@@ -840,9 +843,9 @@ export const REELS = {
     tagy: '#slovensko #doplatkyliekov #zdravie #kviz #klby',
   }),
   'doplatky/na-co-je-najviac-baleni': (D) => ({
-    kontrola: D.zoznam.spolu === 4532 && D.zoznam.srdce > 860 && D.zoznam.srdce > D.zoznam.nervy,
-    obraz: { typ: 'kviz3d', scena: ['j6-srd-0', 'j6-srd'], posun: -200, nadpis: 'Na čo je v zozname liekov najviac balení?', velkostNadpisu: 80, moznosti: ['Na infekcie', 'Na dýchanie', 'Na srdce a cievy'], spravna: 2, vysvetlenie: `Je ich vyše 860 zo ${cis(D.zoznam.spolu)} balení.`, zdroj: `Zdroj: MZ SR, zoznam od ${D.zoznam.den}` },
-    text: `Na čo je v zozname liekov, ktoré prepláca poisťovňa, najviac balení?\n\nNa srdce a cievy. Je ich vyše 860 zo ${cis(D.zoznam.spolu)}. Tesne za nimi sú lieky na nervovú sústavu. Na dýchanie ich je asi 230 a na infekcie asi 260.\n\nRátame každú veľkosť balenia zvlášť.\n\nTipol si správne?\n\nZdroj: MZ SR, zoznam kategorizovaných liekov platný od ${D.zoznam.den}, vlastný výpočet`,
+    kontrola: ASI4500(D.zoznam.spolu) && D.zoznam.srdce > 850 && D.zoznam.srdce > D.zoznam.nervy,
+    obraz: { typ: 'kviz3d', scena: ['j6-srd-0', 'j6-srd'], posun: -200, nadpis: 'Na čo je v zozname liekov najviac balení?', velkostNadpisu: 80, moznosti: ['Na infekcie', 'Na dýchanie', 'Na srdce a cievy'], spravna: 2, vysvetlenie: `Je ich vyše 850 z približne 4 500 balení.`, zdroj: `Zdroj: MZ SR, zoznam od ${D.zoznam.den}` },
+    text: `Na čo je v zozname liekov, ktoré prepláca poisťovňa, najviac balení?\n\nNa srdce a cievy. Je ich vyše 850 z približne 4 500. Tesne za nimi sú lieky na nervovú sústavu. Na dýchanie ich je asi 230 a na infekcie asi 260.\n\nRátame každú veľkosť balenia zvlášť.\n\nTipol si správne?\n\nZdroj: MZ SR, zoznam kategorizovaných liekov platný od ${D.zoznam.den}, vlastný výpočet`,
     tagy: '#slovensko #doplatkyliekov #lieky #kviz #srdce',
   }),
   'doplatky/pobocky-poistovni': (D) => {
@@ -913,9 +916,9 @@ export const REELS = {
   'doplatky/lieky-od-odbornika': (D) => {
     const Z = D.zoznam;
     return {
-      kontrola: Z.odbornik > 2880 && Z.odbornik < 2900 && Z.odbornik / Z.spolu < 2 / 3 && Z.odbornik / Z.spolu > 0.62,
-      obraz: { typ: 'scena', scena: ['j6-odb-0', 'j6-odb'], nadpis: 'Prečo ti niektoré lieky predpíše len odborník?', velkostNadpisu: 80, vy: 1385, veta: 'Zoznam určuje, kto ich smie predpísať.', zaver: `Platí to pre vyše 2 880 zo ${cis(Z.spolu)} balení.`, zdroj: `Zdroj: MZ SR, zoznam od ${Z.den}` },
-      text: `Pri liekoch, ktoré prepláca poisťovňa, často rozhoduje aj to, ktorý lekár ich predpíše. Volá sa to preskripčné obmedzenie.\n\nMajú ho takmer dve tretiny balení v zozname, vyše 2 880 zo ${cis(Z.spolu)}.\n\nČo to znamená pre teba?\n• liek predpíše lekár s určenou odbornosťou,\n• všeobecný lekár ho často môže predpísať na odporúčanie odborníka.\n\nKto môže predpísať tvoj liek, nájdeš na jeho stránke u nás na webe.\n\nStalo sa ti, že ťa pre recept poslali k špecialistovi?\n\nZdroj: MZ SR, zoznam kategorizovaných liekov platný od ${Z.den}, vlastný výpočet`,
+      kontrola: ASI4500(Z.spolu) && Z.odbornik > 2850 && Z.odbornik < 2950 && Z.odbornik / Z.spolu < 2 / 3 && Z.odbornik / Z.spolu > 0.62,
+      obraz: { typ: 'scena', scena: ['j6-odb-0', 'j6-odb'], nadpis: 'Prečo ti niektoré lieky predpíše len odborník?', velkostNadpisu: 80, vy: 1385, veta: 'Zoznam určuje, kto ich smie predpísať.', zaver: `Platí to pre asi 2 900 z približne 4 500 balení.`, zdroj: `Zdroj: MZ SR, zoznam od ${Z.den}` },
+      text: `Pri liekoch, ktoré prepláca poisťovňa, často rozhoduje aj to, ktorý lekár ich predpíše. Volá sa to preskripčné obmedzenie.\n\nMajú ho takmer dve tretiny balení v zozname, asi 2 900 z približne 4 500.\n\nČo to znamená pre teba?\n• liek predpíše lekár s určenou odbornosťou,\n• všeobecný lekár ho často môže predpísať na odporúčanie odborníka.\n\nKto môže predpísať tvoj liek, nájdeš na jeho stránke u nás na webe.\n\nStalo sa ti, že ťa pre recept poslali k špecialistovi?\n\nZdroj: MZ SR, zoznam kategorizovaných liekov platný od ${Z.den}, vlastný výpočet`,
       tagy: '#slovensko #doplatkyliekov #lieky #recept #lekar',
     };
   },
@@ -959,9 +962,9 @@ export const REELS = {
     tagy: '#slovensko #doplatkyliekov #lieky #sukl #pacient',
   }),
   'doplatky/kolko-je-tabliet': (D) => ({
-    kontrola: D.zoznam.tablety > 2550 && D.zoznam.tablety < 2600 && D.zoznam.tablety > D.zoznam.spolu / 2,
-    obraz: { typ: 'kviz3d', scena: ['j6-tab-0', 'j6-tab'], posun: -220, nadpis: 'Akú časť zoznamu liekov tvoria tablety?', velkostNadpisu: 82, moznosti: ['Asi štvrtinu', 'Asi tretinu', 'Viac ako polovicu'], spravna: 2, vysvetlenie: `Je to vyše 2 550 zo ${cis(D.zoznam.spolu)} balení.`, zdroj: `Zdroj: MZ SR, zoznam od ${D.zoznam.den}` },
-    text: `Sirupy, masti, kvapky, kapsuly, injekcie, tablety. Akú časť zoznamu liekov, ktoré prepláca poisťovňa, tvoria tablety?\n\nViac ako polovicu, vyše 2 550 zo ${cis(D.zoznam.spolu)} balení.\n\nNie každá tableta sa môže rozpoliť. Ryha ešte nemusí znamenať, že sa dá deliť, píše sa to v príbalovom letáku.\n\nČo sa ti užíva lepšie, tableta alebo sirup?\n\nZdroj: MZ SR, zoznam kategorizovaných liekov platný od ${D.zoznam.den}, vlastný výpočet`,
+    kontrola: ASI4500(D.zoznam.spolu) && D.zoznam.tablety > 2500 && D.zoznam.tablety < 2600 && D.zoznam.tablety > D.zoznam.spolu / 2,
+    obraz: { typ: 'kviz3d', scena: ['j6-tab-0', 'j6-tab'], posun: -220, nadpis: 'Akú časť zoznamu liekov tvoria tablety?', velkostNadpisu: 82, moznosti: ['Asi štvrtinu', 'Asi tretinu', 'Viac ako polovicu'], spravna: 2, vysvetlenie: `Je to vyše 2 500 z približne 4 500 balení.`, zdroj: `Zdroj: MZ SR, zoznam od ${D.zoznam.den}` },
+    text: `Sirupy, masti, kvapky, kapsuly, injekcie, tablety. Akú časť zoznamu liekov, ktoré prepláca poisťovňa, tvoria tablety?\n\nViac ako polovicu, vyše 2 500 z približne 4 500 balení.\n\nNie každá tableta sa môže rozpoliť. Ryha ešte nemusí znamenať, že sa dá deliť, píše sa to v príbalovom letáku.\n\nČo sa ti užíva lepšie, tableta alebo sirup?\n\nZdroj: MZ SR, zoznam kategorizovaných liekov platný od ${D.zoznam.den}, vlastný výpočet`,
     tagy: '#slovensko #doplatkyliekov #lieky #kviz #tablety',
   }),
   'doplatky/lekar-pre-seniorov': (D) => {
