@@ -696,6 +696,43 @@ class Kvalita(unittest.TestCase):
             self.assertIn("skončí skôr", video("testsrc2=s=1080x1920:r=30:d=9"))
 
 
+class Cisla(unittest.TestCase):
+    """Zlé číslo nejde von: robot kus tesne pred vydaním prepočíta, zadrží a pošle náhradu zo zásoby."""
+    def spusti(self, vysledky, partner=False, w=None, zasoba=()):
+        dnes = s.den_planu().isoformat()
+        w = w or s.REELS[1]
+        kusy = [p(id="zly", datum=dnes, **({"spoluautori": ["profil"]} if partner else {})), *zasoba]
+        von, ulozene = [], []
+        prepocet = lambda kluce: [{"kluc": k, "stav": vysledky.get(k.split("/")[-1], "sedi"), "preco": "iné číslo", "partner": partner} for k in kluce]
+        with mock.patch.multiple(s, nacitaj=lambda w: kusy, podla_dohod=lambda w, v, t: (v, []), nekvalitne=lambda *a: [], ucty=lambda *a: dict(U), odkazov_v_mesiaci=lambda *a: 0,
+                                 git=lambda *a: "sha", uloz=lambda w, q, t: ulozene.append(q), zverejni=lambda u, q, *a: von.append(q) or []), \
+                mock.patch.dict(s.os.environ, {"GITHUB_REPOSITORY": "a/b"}), mock.patch.object(s.cisla, "prepocet", prepocet), mock.patch.object(s.kvalita, "chyby", lambda *a: []):
+            ok = s.spusti(w, "zverejni", "t", "")
+        return ok, von, ulozene
+
+    def test_spravne_ide(self):
+        ok, von, ulozene = self.spusti({})
+        self.assertEqual((ok, [q["id"] for q in von], ulozene), (True, ["zly"], []))
+
+    def test_zle_sa_zadrzi_a_ide_nahrada(self):
+        ok, von, ulozene = self.spusti({"zly": "nesedi", "a": "nesedi"}, zasoba=[p(id="a", datum=None), p(id="b", datum=None)])
+        self.assertEqual((ok, [q["id"] for q in von]), (False, ["b"]))
+        self.assertEqual(von[0]["datum"], s.den_planu().isoformat())
+        self.assertEqual([(q["id"], q["datum"]) for q in ulozene], [("zly", None)])
+
+    def test_bez_nahrady_nejde_nic(self):
+        self.assertEqual(self.spusti({"zly": "nesedi"})[1], [])
+        self.assertEqual(self.spusti({"zly": "nesedi"}, w=s.WEBY[1])[1], [])
+
+    def test_schvalene_partnerom_sa_nezadrzi(self):
+        ok, von, ulozene = self.spusti({"zly": "nesedi"}, partner=True)
+        self.assertEqual((ok, [q["id"] for q in von], ulozene), (True, ["zly"], []))
+
+    def test_porucha_prepoctu_vydanie_nezdrzi(self):
+        with mock.patch.object(s.cisla, "udaje", side_effect=OSError("sieť")):
+            self.assertEqual(s.cisla.zle([(s.REELS[1], p(id="x"))]), {})
+
+
 class Obsah(unittest.TestCase):
     def test_pripravene_prispevky(self):
         for w in s.WEBY:

@@ -342,7 +342,7 @@ export const REELS = {
     };
   },
   'mesto/kolko-bytov-pribudlo': (D) => {
-    const B = D.byty, x = (r) => B.find((o) => o.r === r), max = B.reduce((a, b) => (b.spolu > a.spolu ? b : a)), b = body('j3-byt-1'), n = x(2025);
+    const B = D.dokonceneByty, x = (r) => B.find((o) => o.r === r), max = B.reduce((a, b) => (b.spolu > a.spolu ? b : a)), b = body('j3-byt-1'), n = x(2025);
     return {
       kontrola: max.r === 2020 && B.at(-1).r === 2025 && B.filter((o) => o.r > 2004).every((o) => o.spolu >= n.spolu),
       obraz: { typ: 'scena', scena: ['j3-byt-1-0', 'j3-byt-1'], nadpis: 'Koľko bytov a domov u nás ročne pribudne?', velkostNadpisu: 80, vy: 1385, veta: 'Vyššia budova znamená viac nových bytov.', body: [[2020, -105], [2025, -80]].map(([r, dy]) => [`${r}<br><b>${cis(x(r).spolu)}</b>`, b[`r${r}`][0], b[`r${r}`][1] + dy, r === 2025 ? '#ffc04d' : '#ffffff']), zaver: 'V roku 2025 ich pribudlo najmenej od roku 2004.', zdroj: 'Zdroj: ŠÚ SR, dokončené byty' },

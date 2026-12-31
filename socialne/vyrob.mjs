@@ -2,6 +2,7 @@
 // Príbehy: node socialne/vyrob.mjs [doplatky|fakticka] pribehy [téma …]  →  socialne/pribehy[-web]/<téma>/{1,2}.{jpg,mp4} + pribeh.json
 // --znova prekreslí obrázky schválených, ešte nezverejnených (nový vzhľad); text musí ostať rovnaký, inak skončí chybou.
 // Už zverejnené alebo schválené príspevky neprepíše. Potrebuje `npm ci` a Playwright s Chromium.
+import { odtlacokObrazu } from './prepocet.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -50,10 +51,10 @@ for (const id of chcem) {
       await natoc(p, path.join(dir, `${i + 1}.mp4`), 7, { poradie: i ? 1 : 0 });
     }
   }
-  if (stary?.schvalene && !pribehy) fs.writeFileSync(subor, JSON.stringify({ ...stary, popisy: t.popisy }, null, 2) + '\n');
+  if (stary?.schvalene && !pribehy) fs.writeFileSync(subor, JSON.stringify({ ...stary, popisy: t.popisy, obraz: odtlacokObrazu(t.snimky) }, null, 2) + '\n');
   if (stary?.schvalene && pribehy) fs.writeFileSync(subor, JSON.stringify({ ...stary, video: true }, null, 2) + '\n');
   if (stary?.schvalene) { console.log(id, 'prekreslené'); continue; }
-  fs.writeFileSync(subor, JSON.stringify({ id, datum: stary?.datum ?? null, schvalene: false, ...(pribehy ? { obrazkov: t.snimky.length, video: true } : { ...(t.vykanie && { vykanie: true }), text: t.text, tagy: t.tagy, popisy: t.popisy, ...(stary?.anketa && { anketa: stary.anketa }), ...(stary?.fb_odkaz && { fb_odkaz: true }), ...(stary?.spoluautori && { spoluautori: stary.spoluautori }) }), fb: null, ig: null }, null, 2) + '\n');
+  fs.writeFileSync(subor, JSON.stringify({ id, datum: stary?.datum ?? null, schvalene: false, ...(pribehy ? { obrazkov: t.snimky.length, video: true } : { ...(t.vykanie && { vykanie: true }), text: t.text, tagy: t.tagy, popisy: t.popisy, obraz: odtlacokObrazu(t.snimky), ...(stary?.anketa && { anketa: stary.anketa }), ...(stary?.fb_odkaz && { fb_odkaz: true }), ...(stary?.spoluautori && { spoluautori: stary.spoluautori }) }), fb: null, ig: null }, null, 2) + '\n');
   console.log(id, 'hotovo');
 }
 await b.close();
