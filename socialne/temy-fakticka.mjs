@@ -863,7 +863,7 @@ export const TEMY = {
     };
   },
   'uplne-znenie': () => {
-    const z = 'Zdroj: zákon č. 400/2015 Z. z., § 7 a 14';
+    const z = 'Zdroj: zákon č. 400/2015 Z. z.,<br>§ 7 a 14';
     return {
       snimky: [
         { typ: 'g', obr: obr('f4-knz1'), nadpis: 'Ako čítať zákon, ktorý<br>desaťkrát zmenili?', velkost: 72, html: veta('Hľadajte konsolidované znenie. Všetky zmeny sú v ňom už zapracované.', 1085), zdroj: z },
