@@ -35,6 +35,11 @@ export const CISLA = {
   'mesto/kde-sa-zosuva-svah': (m) => { const g = m.json('geologia.json').obce, t = m.obce.map((o) => [o.nazov, g[o.kod]?.n ?? 0]).sort((a, b) => b[1] - a[1]); return [`v ${cis(t.filter((x) => x[1]).length)} obciach`, ...t.slice(0, 5).map(([n, x]) => `${n} ${x}`)]; },
   'mesto/radon-pod-nohami': (m) => { const g = Object.values(m.json('geologia.json').obce), n = (x) => g.filter((o) => o.radon === x).length; return [`vysoké riziko v ${n('vysoké')} obciach`, `stredné v ${cis(n('stredné'))} obciach`, `nízke v ${cis(n('nízke'))} obciach`]; },
   'mesto/kolko-sme-zastavali': (m) => { const u = m.json('uzemie.json').obce, z = m.obce.map((o) => [o.nazov, u[o.kod]?.zast ? u[o.kod].zast[2] - u[o.kod].zast[1] : 0]), s = sucet(z.map((x) => x[1])); return [`pribudlo ${cis(s)} hektárov`, `Priemerne ${cis(s / 3653, 1)} hektára`, ...z.sort((a, b) => b[1] - a[1]).slice(0, 4).map(([n, x]) => `${n} ${cis(x)} ha`)]; },
+  'mesto/odkial-ma-obec-peniaze': (m) => {
+    const h = Object.values(m.json('hospodarenie.json').obce).map((o) => o.roky?.['2025']).filter((x) => x?.vynosy != null), s = (k) => sucet(h.map((x) => x[k] ?? 0)), v = s('vynosy'), d = zo100(s('danove_vynosy'), v), t = zo100(s('transfery_prijate'), v);
+    return [`• ${d} eur z daní`, `• ${t} eur z transferov`, `• ${100 - d - t} eur z poplatkov`, `závierky ${cis(h.length)} obcí`];
+  },
+  'mesto/obce-ktore-sa-osamostatnili': (m) => { const o = Object.values(m.json('odclenene.json').obce), n = o.filter((x) => x[1] === '2002-12-07').length; return [`osamostatnilo ${o.length} obcí`, `7. decembra 2002, ${n === 8 ? 'osem' : 'NESEDÍ'}`]; },
   'doplatky/rok-s-doplatkami': (m, d) => {
     const a = d.archiv('2026-01'), k = Object.keys(a).filter((x) => x in d.plati), r = k.map((x) => Math.round(100 * (d.plati[x] - a[x][2]))), n = (f) => k.filter((x) => f(a[x][2], d.plati[x])).length;
     return [`Zo ${cis(k.length)} balení`, `• ${cis(r.filter((x) => !x).length)} má doplatok rovnaký`, `pri ${r.filter((x) => x > 0).length} stúpol`, `pri ${r.filter((x) => x < 0).length} klesol`, `${n((x, y) => x > 0 && y === 0)} balení je po novom bez doplatku`, `pri ${n((x, y) => x === 0 && y > 0)} sa naopak`];

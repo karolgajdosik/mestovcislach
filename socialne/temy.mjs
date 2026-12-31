@@ -805,4 +805,189 @@ export const TEMY = {
     };
   },
   // Koniec príspevkov 1. až 14. 2. 2027
+  // Ročné priemery PM10 podľa meracích staníc (ovzdusie.json), každá stanica raz, pomenovaná podľa najbližšej obce. Veľká Ida = stanica pri oceliarňach.
+  'kde-je-najviac-prachu': (D) => {
+    const P = D.prach, T = P.slice(0, 5), m = P.at(-1), b = body('f5-pra2'), z = 'Zdroj: SHMÚ, rok 2025';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('f5-pra1'), nadpis: 'Kde je vo vzduchu<br>najviac prachu?', velkost: 82, html: velke(cis(T[0].v, 1), `mikrogramov na kubický meter nameria stanica pri\u00a0obci ${T[0].n}.`, { v: 150, y: 1060, f: '#ffc04d', tien: 60 }), zdroj: z },
+        { typ: 'g', obr: obr('f5-pra2'), nadpis: 'Päť staníc<br>s najvyšším číslom', velkost: 80, html: veta(`Jemný prach PM10, priemer za rok. V\u00a0obci ${m.n} pod Tatrami je to ${cis(m.v, 1)}.`, 1105), p: T.flatMap((x, i) => [[`<b>${cis(x.v, 1)}</b>`, b[`k${i}`][0], b[`k${i}`][1] - 40, 46, '#ffd27a'], [STRED(x.n.replace(' ', '<br>')), b[`d${i}`][0], b[`d${i}`][1] + 50, 32, '#fff']]), zdroj: z },
+      ],
+      kontrola: T.map((x) => x.n).join() === 'Veľká Ida,Jelšava,Prešov,Košice,Plášťovce' && T.map((x) => x.v).join() === '30.7,26.5,25.5,24,23.9' && m.n === 'Stará Lesná' && T[0].v < 40,
+      text: `Kde je vo vzduchu najviac prachu?\n\nPriemer jemného prachu PM10 za rok 2025, v mikrogramoch na kubický meter:\n${T.map((x, i) => `${i + 1}. ${x.n}: ${cis(x.v, 1)}`).join('\n')}\n\nNajmenej ho namerali v obci ${m.n} pod Tatrami, ${cis(m.v, 1)}.\n\nPovolený ročný priemer je dnes 40, od roku 2030 to má byť 20. Vo Veľkej Ide meria priemyselná stanica pri oceliarňach, v Prešove a Košiciach stoja stanice pri rušných cestách. Prach vzniká aj pri kúrení drevom.\n\nPoznáš miesto, kde sa ti dýcha najlepšie?\n\nZdroj: Slovenský hydrometeorologický ústav, ${P.length} meracích staníc, rok 2025, vlastné zoradenie`,
+      tagy: `${TAGY} #ovzdusie #prach #zdravie`,
+      popisy: [`Rušná cesta, komíny a meracia stanica. Pri obci ${T[0].n} nameria ${cis(T[0].v, 1)} mikrogramu prachu na kubický meter.`, `Sklené valce s prachom: ${T.map((x) => `${x.n} ${cis(x.v, 1)}`).join(', ')}.`],
+    };
+  },
+  // Medziročný rast cien bývania podľa správ ŠÚ SR: 29. 11. 2025 (13,4), 27. 2. 2026 (12,8), 30. 5. 2026 (14,4), 31. 8. 2026 (13,6), 30. 11. 2026 (10,1). 4. štvrťrok 2026 vyjde až koncom februára 2027.
+  'ceny-bytov-spomalili': () => {
+    const R = [['leto', 2025, 13.4], ['jeseň', 2025, 12.8], ['zima', 2026, 14.4], ['jar', 2026, 13.6], ['leto', 2026, 10.1]], b = body('f5-byt2'), z = 'Zdroj: ŠÚ SR, 3. štvrťrok 2026', n = R.at(-1)[2];
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('f5-byt1'), nadpis: 'O koľko zdraželi byty<br>a domy za rok?', velkost: 78, html: velke(`${cis(n, 1)} %`, 'Rast je najpomalší za sedem štvrťrokov.', { v: 140, y: 1060, f: '#ffc04d', tien: 60 }), zdroj: z },
+        { typ: 'g', obr: obr('f5-byt2'), nadpis: 'Zdražovanie<br>trochu spomalilo', velkost: 84, html: veta('O koľko percent boli ceny vyššie než pred rokom. Údaj je za každý štvrťrok.', 1105), p: R.flatMap(([, r, v], i) => [[`<b>${cis(v, 1)}</b>`, b[`k${i}`][0], b[`k${i}`][1] - 40, 46, i === 4 ? '#ffc04d' : '#fff'], [STRED(`${['3.', '4.', '1.', '2.', '3.'][i]} štvrťrok<br>${r}`), b[`d${i}`][0], b[`d${i}`][1] + 50, 30, '#fff']]), zdroj: z },
+      ],
+      kontrola: R.map((x) => x[2]).join() === '13.4,12.8,14.4,13.6,10.1',
+      text: `O koľko zdraželi byty a domy za rok?\n\nV 3. štvrťroku 2026 boli v priemere o ${cis(n, 1)} % drahšie než pred rokom. Je to najpomalší rast za sedem štvrťrokov.\n\n• staršie byty a domy: 10,3 %\n• novostavby: 8,8 %\n\nNajviac zdražel Bratislavský kraj, o 10,8 %, najmenej Nitriansky, o 7,9 %.\n\nČísla za koniec roka 2026 zverejní Štatistický úrad ešte len neskôr.\n\nKoľko stojí byt alebo dom u vás?\n\nZdroj: Štatistický úrad SR, ceny nehnuteľností na bývanie, 3. štvrťrok 2026`,
+      tagy: `${TAGY} #byvanie #byt #dom`,
+      popisy: [`Dom a bytovka s cenovkami. Ceny stúpli za rok o ${cis(n, 1)} %.`, `Domy na stupňoch podľa rastu cien: ${R.map(([, r, v], i) => `${['3.', '4.', '1.', '2.', '3.'][i]} štvrťrok ${r} ${cis(v, 1)} %`).join(', ')}.`],
+    };
+  },
+  'centra-volneho-casu': (D) => {
+    const C = D.cvc, z = 'Zdroj: ŠÚ SR, 2025';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('f5-cvc1'), nadpis: 'Kam na krúžok,<br>keď nie je škola?', velkost: 82, html: velke(cis(C.obci), 'obcí a miest má centrum voľného času.', { v: 170, y: 1060, f: '#ffc04d', tien: 60 }), zdroj: z },
+        { typ: 'g', obr: obr('f5-cvc2'), nadpis: 'Najviac centier<br>majú Košice', velkost: 84, html: veta(`Je ich tam ${C.top[0].v}, na celom Slovensku ${cis(C.spolu)}.`, 1100), zdroj: z },
+      ],
+      kontrola: C.obci === 228 && C.spolu === 410 && C.top.slice(0, 3).map((x) => x.n + x.v).join() === 'Košice35,Bratislava11,Prešov11',
+      text: `Kam na krúžok, keď nie je škola?\n\nV strednej časti Slovenska sú práve jarné prázdniny. Centrum voľného času má ${cis(C.obci)} obcí a miest a spolu ich je ${cis(C.spolu)}.\n\nNajviac ich majú:\n${C.top.slice(0, 5).map((x) => `• ${x.n}: ${x.v}`).join('\n')}\n\nMnohé cez prázdniny pripravujú denné tábory. Opýtaj sa v tom najbližšom, či majú voľné miesto.\n\nNa aký krúžok si chodil ty?\n\nZdroj: Štatistický úrad SR, kultúra a voľný čas 2025, vlastný výpočet`,
+      tagy: `${TAGY} #jarneprazdniny #deti #kruzok`,
+      popisy: [`Deti s loptou, robotom, gitarou a šachom pred centrom voľného času. Má ho ${cis(C.obci)} obcí.`, `Mapa Slovenska s centrami voľného času, najvyššie sú Košice s počtom ${C.top[0].v}.`],
+    };
+  },
+  'samosprava-investicie': (D) => {
+    const S = D.investicie, b = body('f5-inv2'), z = `Zdroj: rozpočty obcí, ${S.rok}`, l = S.pasma;
+    return {
+      vykanie: true,
+      snimky: [
+        { typ: 'g', obr: obr('f5-inv1'), nadpis: 'Koľko dáva obec<br>na nové veci?', velkost: 82, html: SERIA.replace('top:352px', 'top:985px') + velke(`${cis(Math.round(S.v))} €`, 'na obyvateľa investovala prostredná obec za rok.', { v: 150, y: 1075, f: '#ffc04d', tien: 130 }), zdroj: z },
+        { typ: 'g', obr: obr('f5-inv2'), nadpis: 'Najmenej investujú<br>najmenšie obce', velkost: 78, html: veta('Eurá na obyvateľa podľa počtu ľudí v\u00a0obci, prostredná hodnota.', 1090), p: pasma5(l, b, (x) => `${cis(Math.round(x.v))} €`), zdroj: z },
+        PONUKA,
+      ],
+      kontrola: Math.round(S.v) === 131 && l.map((x) => Math.round(x.v)).join() === '98,138,153,156,178' && S.nula === 229,
+      text: `Číslo pre samosprávu: ${cis(Math.round(S.v))} € na obyvateľa\n\nToľko dala prostredná slovenská obec v roku ${S.rok} na investície, napríklad na cesty, budovy a ich veľké opravy.\n\nPodľa počtu obyvateľov:\n${l.map((x) => `• ${x.n}: ${cis(Math.round(x.v))} €`).join('\n')}\n\nV ${cis(S.nula)} obciach nebola v tom roku žiadna investícia. Suma sa z roka na rok mení, jedna nová škola ju zdvihne niekoľkonásobne.\n\nRátali sme len rozpočet samotného úradu, bez obecných podnikov.\n\nČo staviate alebo opravujete vy?\n\nPracujete pre obec alebo mesto? Pripravíme vám grafiku s vašimi číslami a porovnaním s okolím. Napíšte nám správu.\n\nZdroj: Rozpočtový portál Ministerstva financií SR, skutočné výdavky ${S.rok}, ${cis(S.pocet)} obcí, vlastný výpočet`,
+      tagy: `${TAGY} #samosprava #starosta #rozpocet`,
+      popisy: [`Škola v lešení, žeriav a bager. Prostredná obec investovala ${cis(Math.round(S.v))} € na obyvateľa.`, `Stĺpce podľa veľkosti obce: ${l.map((x) => `${x.n} ${cis(Math.round(x.v))} €`).join(', ')}.`, 'Ponuka: pripravíme grafiku s číslami vašej obce.'],
+    };
+  },
+  'samosprava-majetok': (D) => {
+    const S = D.majetok, b = body('f5-maj2'), z = `Zdroj: účtovné závierky obcí, ${S.rok}`, l = S.pasma;
+    return {
+      vykanie: true,
+      snimky: [
+        { typ: 'g', obr: obr('f5-maj1'), nadpis: 'Akú hodnotu má<br>majetok obce?', velkost: 82, html: SERIA.replace('top:352px', 'top:985px') + velke(`${cis(Math.round(S.v))} €`, 'na obyvateľa v\u00a0prostrednej obci.', { v: 140, y: 1080, f: '#ffc04d', tien: 135 }), zdroj: z },
+        { typ: 'g', obr: obr('f5-maj2'), nadpis: 'Väčšia obec<br>má majetku viac', velkost: 84, html: veta('Eurá na obyvateľa podľa počtu ľudí v\u00a0obci, prostredná hodnota.', 1090), p: pasma5(l, b, (x) => cis(Math.round(x.v))), zdroj: z },
+        PONUKA,
+      ],
+      kontrola: Math.round(S.v) === 2765 && l.map((x) => Math.round(x.v)).join() === '2420,2665,2894,3105,3472',
+      text: `Číslo pre samosprávu: ${cis(Math.round(S.v))} € na obyvateľa\n\nTakýto majetok mala prostredná slovenská obec na konci roka ${S.rok}. Patria sem cesty, škola, úrad, pozemky, lampy aj peniaze na účte.\n\nPodľa počtu obyvateľov:\n${l.map((x) => `• ${x.n}: ${cis(Math.round(x.v))} €`).join('\n')}\n\nIde o účtovnú hodnotu. Starší majetok je v nej už odpísaný, hoci obci ešte slúži.\n\nČo z obecného majetku by potrebovalo opravu u vás?\n\nPracujete pre obec alebo mesto? Pripravíme vám grafiku s vašimi číslami a porovnaním s okolím. Napíšte nám správu.\n\nZdroj: Register účtovných závierok, majetok spolu k 31. 12. ${S.rok}, ${cis(S.pocet)} obcí, vlastný výpočet`,
+      tagy: `${TAGY} #samosprava #starosta #majetok`,
+      popisy: [`Úrad, škola, cesta a hasiči na veľkej minci. Prostredná obec má majetok ${cis(Math.round(S.v))} € na obyvateľa.`, `Stĺpce podľa veľkosti obce: ${l.map((x) => `${x.n} ${cis(Math.round(x.v))} €`).join(', ')}.`, 'Ponuka: pripravíme grafiku s číslami vašej obce.'],
+    };
+  },
+  'galerie-na-slovensku': (D) => {
+    const G = D.galerie, z = 'Zdroj: ŠÚ SR, 2025';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('f5-gal1'), nadpis: 'V koľkých obciach<br>je galéria?', velkost: 84, html: velke(cis(G.obci), `z ${cis(D.obce.length)} miest a obcí`, { v: 190, y: 1060, f: '#ffc04d', tien: 60 }), zdroj: z },
+        { typ: 'g', obr: obr('f5-gal2'), nadpis: 'Za obrazmi sa dá ísť<br>aj do Važca', velkost: 78, html: veta(`Galérií je spolu ${cis(G.spolu)}. Po dve majú Bratislava, Košice a\u00a0Liptovský Mikuláš.`, 1080), zdroj: z },
+      ],
+      kontrola: G.obci === 29 && G.spolu === 32 && G.top.filter((x) => x.v === 2).length === 3 && D.obce.some((o) => o.n === 'Važec' && o.obyv === 2366),
+      text: `V koľkých obciach je galéria?\n\nV ${cis(G.obci)} z ${cis(D.obce.length)}. Spolu ich je ${cis(G.spolu)}, po dve majú Bratislava, Košice a Liptovský Mikuláš.\n\nNájdeš ich aj v menších mestách, napríklad v Medzilaborciach, Turčianskych Tepliciach, Námestove alebo Štúrove. Najmenšou obcou v zozname je Važec s ${cis(2366)} obyvateľmi.\n\nJe nedeľa, čo tak zájsť za obrazmi?\n\nV ktorej galérii sa ti páčilo?\n\nZdroj: Štatistický úrad SR, galérie v obciach v roku 2025, vlastný výpočet`,
+      tagy: `${TAGY} #galeria #umenie #vylet`,
+      popisy: [`Sála galérie s obrazmi, sochou a návštevníkmi. Galériu má ${cis(G.obci)} obcí.`, 'Obrazy na stojanoch rozmiestnené na mape Slovenska.'],
+    };
+  },
+  // Maturita, písomná časť z matematiky: 2025 NIVAM (51,9 %), 2026 MŠVVaM SR cez TASR 26. 5. 2026 (58,2 %, písalo 4 379 žiakov; slovenský jazyk 60,9 %).
+  'maturita-z-matematiky': () => {
+    const b = body('f5-matu2'), z = 'Zdroj: MŠVVaM SR, NIVAM';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('f5-matu1'), nadpis: 'Ako dopadla maturita<br>z matematiky?', velkost: 78, html: velke('58,2 %', 'bodov získal priemerný maturant v roku 2026.', { v: 140, y: 1060, f: '#ffc04d', tien: 60 }), zdroj: z },
+        { typ: 'g', obr: obr('f5-matu2'), nadpis: 'Lepšie než<br>rok predtým', velkost: 92, html: veta('Priemerná úspešnosť písomného testu z\u00a0matematiky.', 1130), p: [['51,9 %', '2025', 0, '#fff'], ['58,2 %', '2026', 1, '#fff']].flatMap(([v, r, i, f]) => [[`<b>${v}</b>`, b[`h${i}`][0], b[`h${i}`][1], 58, f], [r, b[`d${i}`][0], b[`d${i}`][1] + 40, 44, '#fff']]), zdroj: z },
+      ],
+      kontrola: true,
+      text: `Ako dopadla maturita z matematiky?\n\nPriemerný maturant získal v písomnom teste v roku 2026 58,2 % bodov. Rok predtým to bolo 51,9 %.\n\nTest písalo ${cis(4379)} žiakov. Zo slovenského jazyka a literatúry bola priemerná úspešnosť 60,9 %.\n\nTesty nie sú každý rok rovnako ťažké, preto rozdiel neznamená len lepšie vedomosti.\n\nČo si maturoval ty? A dal by si matematiku dnes?\n\nZdroj: Ministerstvo školstva SR (TASR, 26. 5. 2026), NIVAM, externá časť maturity 2025`,
+      tagy: `${TAGY} #maturita #matematika #skola`,
+      popisy: ['Školská lavica s pravítkom, kružidlom a kalkulačkou. Priemerná úspešnosť bola 58,2 %.', 'Dve ceruzky podľa úspešnosti: 51,9 % v roku 2025 a 58,2 % v roku 2026.'],
+    };
+  },
+  'samosprava-nezavisli': (D) => {
+    const N = D.nezavisli, b = body('f5-nez2'), z = 'Zdroj: ŠÚ SR, voľby 2026', l = N.pasma, p = Math.round((100 * N.ma) / N.pocet);
+    return {
+      vykanie: true,
+      snimky: [
+        { typ: 'g', obr: obr('f5-nez1'), nadpis: 'Koľko starostov<br>vyhralo bez strany?', velkost: 80, html: SERIA.replace('top:352px', 'top:985px') + velke(`${p} %`, `Ako nezávislých ich ľudia zvolili ${cis(N.ma)}.`, { v: 160, y: 1075, f: '#ffc04d', tien: 130 }), zdroj: z },
+        { typ: 'g', obr: obr('f5-nez2'), nadpis: 'Vo väčších obciach<br>ich je viac', velkost: 82, html: veta('Podiel nezávislých starostov a\u00a0primátorov podľa počtu ľudí v obci.', 1090), p: pasma5(l, b, (x) => `${Math.round(x.v)} %`), zdroj: z },
+        PONUKA,
+      ],
+      kontrola: N.ma === 1544 && N.pocet === 2875 && p === 54 && l.map((x) => Math.round(x.v)).join() === '45,49,65,67,67',
+      text: `Číslo pre samosprávu: ${p} % starostov bez strany\n\nVo voľbách v roku 2026 si ľudia zvolili ${cis(N.ma)} nezávislých starostov a primátorov z ${cis(N.pocet)}. Ostatných navrhli politické strany alebo ich koalície.\n\nPodiel nezávislých podľa počtu obyvateľov:\n${l.map((x) => `• ${x.n}: ${Math.round(x.v)} %`).join('\n')}\n\nNezávislý kandidát potrebuje podpisy obyvateľov obce, stranícky ich zbierať nemusí.\n\nAko je to u vás?\n\nPracujete pre obec alebo mesto? Pripravíme vám grafiku s vašimi číslami a porovnaním s okolím. Napíšte nám správu.\n\nZdroj: Štatistický úrad SR, voľby do orgánov samosprávy obcí 2026, vlastný výpočet`,
+      tagy: `${TAGY} #samosprava #starosta #volby`,
+      popisy: [`Zvolený starosta pred obecným úradom. Nezávislých je ${p} %.`, `Podiel nezávislých podľa veľkosti obce: ${l.map((x) => `${x.n} ${Math.round(x.v)} %`).join(', ')}.`, 'Ponuka: pripravíme grafiku s číslami vašej obce.'],
+    };
+  },
+  // Bratislava a Košice sa tu rátajú ako jeden okres (úradne ich je päť a štyri)
+  'kraje-podla-okresov': (D) => {
+    const K = D.okresy2.kraje, b = body('f5-okk2'), z = 'Zdroj: ŠÚ SR, územné členenie', v = (n) => K.find((x) => x[0].startsWith(n))[1], P = ['Banskobystrický', 'Prešovský', 'Žilinský', 'Trenčiansky', 'Košický', 'Trnavský', 'Nitriansky', 'Bratislavský'], S = ['BB', 'PO', 'ZA', 'TN', 'KE', 'TT', 'NR', 'BA'];
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('f5-okk1'), nadpis: 'Ktorý kraj má<br>najviac okresov?', velkost: 86, html: velke('13', 'ich majú rovnako Prešovský aj Banskobystrický kraj.', { v: 190, y: 1060, f: '#ffc04d', tien: 60 }), zdroj: z },
+        { typ: 'g', obr: obr('f5-okk2'), nadpis: 'Od trinástich<br>po štyri', velkost: 92, html: veta('Jeden domček je jeden okres. Bratislavu a\u00a0Košice rátame ako jeden.', 1105), p: P.flatMap((n, i) => [[`<b>${v(n)}</b>`, b[`k${i}`][0], b[`k${i}`][1] - 18, 44, '#ffd27a'], [S[i], b[`d${i}`][0], b[`d${i}`][1] + 38, 36, '#fff']]), zdroj: z },
+      ],
+      kontrola: P.map(v).join() === '13,13,11,9,8,7,7,4',
+      text: `Ktorý kraj má najviac okresov?\n\nPrvenstvo si delia dva, Prešovský a Banskobystrický. Oba majú 13.\n\n${P.map((n) => `• ${n} kraj: ${v(n)}`).join('\n')}\n\nBratislavu aj Košice sme rátali ako jeden okres. Úradne sa Bratislava delí na päť okresov a Košice na štyri, spolu ich je potom 79.\n\nZ ktorého okresu si ty?\n\nZdroj: Štatistický úrad SR, územné členenie, vlastný výpočet`,
+      tagy: `${TAGY} #okres #kraj #zemepis`,
+      popisy: ['Mapa krajov Slovenska s počtom okresov.', `Domčeky podľa počtu okresov: ${P.map((n) => `${n} kraj ${v(n)}`).join(', ')}.`],
+    };
+  },
+  'samosprava-poslanci': (D) => {
+    const Q = D.poslanci, b = body('f5-pos2'), z = 'Zdroj: ŠÚ SR, voľby 2026', l = Q.pasma, naj = Object.entries(Q.poc).sort((a, c) => c[1] - a[1])[0];
+    return {
+      vykanie: true,
+      snimky: [
+        { typ: 'g', obr: obr('f5-pos1'), nadpis: 'Koľko poslancov<br>rozhoduje o obci?', velkost: 82, html: SERIA.replace('top:352px', 'top:985px') + velke(naj[0], `Toľko miest má zastupiteľstvo najčastejšie, v ${cis(naj[1])} obciach.`, { v: 170, y: 1070, f: '#ffc04d', tien: 125 }), zdroj: z },
+        { typ: 'g', obr: obr('f5-pos2'), nadpis: 'Čím väčšia obec,<br>tým viac poslancov', velkost: 80, html: veta('Priemerný počet miest v\u00a0zastupiteľstve podľa počtu ľudí v obci.', 1090), p: l.map((x, i) => [STRED(`<b style="font-size:50px;color:#ffd27a">${cis(x.v, 1)}</b><br>${x.n}`), b[`k${i}`][0], b[`k${i}`][1] - (i > 2 ? 26 : 50), 30, '#fff']), zdroj: z },
+        PONUKA,
+      ],
+      kontrola: naj[0] === '5' && naj[1] === 1188 && Q.spolu === 19956 && Q.zvoleni === 19899 && l.map((x) => x.v.toFixed(1)).join() === '4.8,6.4,8.1,9.3,16.3' && Q.top[0].v === 51 && Q.top[1].v === 45,
+      text: `Číslo pre samosprávu: ${cis(Q.spolu)} miest v zastupiteľstvách\n\nToľko poslancov si mohli ľudia vo voľbách v roku 2026 zvoliť vo všetkých ${cis(Q.obci)} mestách a obciach. Obsadili sa takmer všetky miesta, ${cis(Q.zvoleni)}.\n\nNajčastejšie má zastupiteľstvo päť členov, v ${cis(naj[1])} obciach. Priemer podľa počtu obyvateľov:\n${l.map((x) => `• ${x.n}: ${cis(x.v, 1)}`).join('\n')}\n\nNajviac ich majú Košice (51) a Bratislava (45), bez poslancov mestských častí.\n\nPočet určuje zastupiteľstvo pred voľbami v rozpätí podľa zákona. Koľko ich máte vy?\n\nPracujete pre obec alebo mesto? Pripravíme vám grafiku s vašimi číslami a porovnaním s okolím. Napíšte nám správu.\n\nZdroj: Štatistický úrad SR, voľby do orgánov samosprávy obcí 2026, vlastný výpočet`,
+      tagy: `${TAGY} #samosprava #starosta #poslanci`,
+      popisy: [`Zastupiteľstvo malej obce s piatimi poslancami. Toľko ich má ${cis(naj[1])} obcí.`, `Priemerný počet poslancov podľa veľkosti obce: ${l.map((x) => `${x.n} ${cis(x.v, 1)}`).join(', ')}.`, 'Ponuka: pripravíme grafiku s číslami vašej obce.'],
+    };
+  },
+  'ako-dlho-lezal-sneh': (D) => {
+    const v = (n) => D.shmu[n].sneh, b = body('f5-sne2'), z = 'Zdroj: SHMÚ, október 2025 až apríl 2026', T = ['Poprad', 'Žilina', 'Rožňava', 'Nitra', 'Piešťany'];
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('f5-sne1'), nadpis: 'Ako dlho ležal<br>minulú zimu sneh?', velkost: 82, html: velke(v('Poprad'), 'dní bol v Poprade aspoň\u00a0centimeter\u00a0snehu.', { v: 180, y: 1060, f: '#ffc04d', tien: 60 }), zdroj: z },
+        { typ: 'g', obr: obr('f5-sne2'), nadpis: 'Poprad mal sneh takmer<br>šesťkrát dlhšie než Piešťany', velkost: 66, html: veta('Dni, keď ležal aspoň centimeter snehu.', 1105), p: T.flatMap((n, i) => [[`<b>${v(n)}</b>`, b[`k${i}`][0], b[`k${i}`][1] - (i === 4 ? 34 : 0), 54, '#ffd27a'], [STRED(n), b[`d${i}`][0], b[`d${i}`][1] + 50, 32, '#fff']]), zdroj: z },
+      ],
+      kontrola: T.map(v).join() === '64,40,38,18,11',
+      text: `Ako dlho ležal minulú zimu sneh?\n\nPočet dní, keď ho na stanici namerali aspoň centimeter:\n${T.map((n) => `• ${n}: ${v(n)}`).join('\n')}\n\nMedzi Popradom a Piešťanmi je rozdiel ${v('Poprad') - v('Piešťany')} dní. Ide o jednu zimu, od októbra 2025 do apríla 2026.\n\nKoľko snehu je dnes u vás pred domom?\n\nZdroj: Slovenský hydrometeorologický ústav, denné merania na staniciach, vlastný výpočet`,
+      tagy: `${TAGY} #sneh #zima #poprad`,
+      popisy: [`Horská dedina v snehu a pluh. V Poprade ležal sneh ${v('Poprad')} dní.`, `Snehové stĺpce podľa počtu dní so snehom: ${T.map((n) => `${n} ${v(n)}`).join(', ')}.`],
+    };
+  },
+  // Dokončené byty 2021 až 2025 podľa okresov (okresy.json, ŠÚ SR), na 1 000 obyvateľov k 31. 12. 2025
+  'otazka-kde-sa-stavia': (D) => {
+    const V = D.vystavba, z = 'Zdroj: ŠÚ SR, 2021 až 2025', m = V.at(-1);
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('t-stav1'), nadpis: 'Kde sa najviac<br>stavajú byty?', velkost: 74, html: OTAZKY, zdroj: z },
+        { typ: 'g', obr: obr('t-stav2'), nadpis: 'Okolo Senca<br>a na juhozápade', velkost: 74, html: OTAZKY + `<div class="tmd" style="height:300px;background:linear-gradient(#03050900,#030509e8 40%)"></div>` + `<div style="left:72px;top:1130px;width:936px;font-size:35px;line-height:1.28;font-weight:700">Nové byty na 1 000 ľudí za päť rokov podľa okresov. V\u00a0okrese ${m.n} pribudol na tisíc ľudí asi jeden byt.</div>`, zdroj: z },
+        VYZVA,
+      ],
+      kontrola: V.slice(0, 5).map((x) => `${x.n}${x.na1000.toFixed(1)}`).join() === 'Senec57.8,Dunajská Streda37.5,Malacky34.4,Trnava32.5,Galanta30.2' && m.n === 'Revúca' && m.v === 40 && V[0].v === 6257,
+      text: `Kde sa na Slovensku najviac stavajú byty?\n\nNové byty na 1 000 obyvateľov za roky 2021 až 2025, podľa okresov:\n${V.slice(0, 5).map((x, i) => `${i + 1}. ${x.n}: ${cis(x.na1000, 1)}`).join('\n')}\n\nV okrese Senec ich za päť rokov dokončili ${cis(V[0].v)}. Rátajú sa byty v bytovkách aj v rodinných domoch.\n\nNa opačnom konci je okres ${m.n}, kde pribudlo ${m.v} bytov.\n\nČo by si chcel vedieť o svojom meste? Napíš do komentára.\n\nZdroj: Štatistický úrad SR, dokončené byty 2021 až 2025, vlastný výpočet`,
+      tagy: `${TAGY} #byvanie #vystavba #senec`,
+      popisy: ['Školská tabuľa so žeriavom, domami a otázkou, kde sa najviac stavajú byty.', `Stĺpce na tabuli, nové byty na 1 000 ľudí: ${V.slice(0, 5).map((x) => `${x.n} ${cis(x.na1000, 1)}`).join(', ')}.`, 'Výzva: napíš otázku do komentára.'],
+    };
+  },
+  // V názve zviera počuť, pôvod názvu môže byť iný. Vybrané ručne.
+  'zvierata-v-nazvoch': (D) => {
+    const Z = [['Medveďov', 'Dunajská Streda'], ['Vlky', 'Senec'], ['Vlčany', 'Šaľa'], ['Jelenec', 'Nitra'], ['Bobrov', 'Námestovo'], ['Raková', 'Čadca'], ['Sokolovce', 'Piešťany'], ['Havranec', 'Svidník'], ['Orlov', 'Stará Ľubovňa'], ['Jastrabá', 'Žiar nad Hronom'], ['Včelince', 'Rimavská Sobota']], z = 'Zdroj: ŠÚ SR, zoznam obcí', h = D.obce.find((o) => o.n === 'Havranec').obyv;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('f5-zvi1'), nadpis: 'V názve ktorej obce<br>počuť zviera?', velkost: 78, html: `<div class="tmd" style="height:330px;background:linear-gradient(#03050900,#030509e0 45%)"></div>` + veta('Medveď, vlk, jeleň, sokol aj rak. Na Slovensku ich je celá zoologická záhrada.', 1100), zdroj: z },
+        { typ: 'g', obr: obr('f5-zvi2'), nadpis: 'Dvanásť obcí<br>so zvieraťom v názve', velkost: 78, html: veta(`Najmenší je Havranec, žije v ňom ${h}\u00a0ľudí.`, 1110), zdroj: z },
+      ],
+      kontrola: Z.every(([n, o]) => D.obce.some((x) => x.n === n && x.okr === o)) && D.obce.some((x) => x.n === 'Rybník') && h === 16,
+      text: `V názve ktorej obce počuť zviera?\n\n${Z.map(([n, o]) => `• ${n}, okres ${o}`).join('\n')}\n• Rybník, v okresoch Levice a Revúca\n\nNajmenšia z nich je Havranec, žije v nej ${h} ľudí. Názov mohol vzniknúť aj inak, napríklad podľa mena zakladateľa.\n\nPoznáš ďalšiu? Zoznam určite nie je úplný.\n\nZdroj: Štatistický úrad SR, zoznam obcí a obyvatelia k 31. 12. 2025, vlastný výber`,
+      tagy: `${TAGY} #obec #zvierata #nazvy`,
+      popisy: ['Zvieratá pri značkách obcí Medveďov, Vlčany, Jelenec, Sokolovce a Raková.', `Dvanásť značiek obcí: ${Z.map((x) => x[0]).join(', ')}, Rybník.`],
+    };
+  },
+  // Koniec príspevkov 15. až 28. 2. 2027
 };
