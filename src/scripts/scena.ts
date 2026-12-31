@@ -110,7 +110,7 @@ export async function spustiScenu(host: HTMLElement, tvorba: (J: Jadro) => Scena
   }
   let last = 0, vidno = true, raf = 0, parna = false;
   function slucka(t: number) {
-    raf = 0; if (!vidno || koniec) return; raf = requestAnimationFrame(slucka); if (document.hidden) { last = t; return; }
+    raf = 0; if (!vidno || koniec) return; raf = requestAnimationFrame(slucka); if (document.hidden || document.documentElement.classList.contains('pz-otvorene')) { last = t; return; }
     // v pokoji stačí polovica snímok (batéria), pri pohybe kamery a ťahaní plná rýchlosť; bez pohybu sa kreslí len po zmene
     if (zive > 0) zive--; else if (pokoj) { last = t; return; } else { parna = !parna; if (parna) return; }
     const ms = t - last; last = t; okno++; if (ms > (zive > 0 ? 42 : 60)) pomale++; if (okno >= 24) { if (pomale > 16 && slabe < 2) { slabe++; velkost(); } okno = pomale = 0; }

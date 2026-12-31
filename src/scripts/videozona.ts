@@ -12,7 +12,6 @@ const subor = (t: string) => bez(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g
 const hx = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 const cas = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const pokoj = matchMedia('(prefers-reduced-motion: reduce)').matches, setri = !!(navigator as any).connection?.saveData;
-const stare = !!$('#vz-tipy'); // starší prelet nad mapou, prepína STARE_PRELETY v src/lib/prelety.ts
 let index: Promise<Riadok[]> | null = null;
 const nacitajIndex = () => (index ??= fetch('/data/videozona.json').then((r): Promise<Riadok[]> => r.json()).catch((e) => { index = null; throw e; }));
 const adresa = (p: Record<string, string>) => { const q = new URLSearchParams(p).toString(); history.replaceState(null, '', `/videozona/${q ? `?${q}` : ''}`); };
@@ -37,7 +36,7 @@ async function pusti(p: Polozka, o: { hraj?: boolean; zvuk?: boolean; t?: number
   $('#vz-nazov').textContent = p.nazov; $('#vz-popis').textContent = p.popis; $('#vz-platno').setAttribute('aria-label', `Film: ${p.nazov}. ${p.popis}`);
   $$('.vz-program [data-film]').forEach((b) => { if (b.dataset.film === p.kluc) { b.setAttribute('aria-current', 'true'); const z = $('.vz-program ol'), li = b.parentElement!; if (z.scrollHeight > z.clientHeight + 4) z.scrollTo({ top: li.offsetTop - z.offsetTop - 60, behavior: 'smooth' }); else z.scrollTo({ left: li.offsetLeft - z.offsetLeft - 20, behavior: 'smooth' }); } else b.removeAttribute('aria-current'); });
   const cisla = $<HTMLAnchorElement>('#vz-cisla'); cisla.hidden = !p.cisla; if (p.cisla) cisla.href = p.cisla;
-  $('.vz-info [data-k="prelet"]').hidden = !p.miesto || !(stare || filmPreletu(p.miesto[2]));
+  $('.vz-info [data-k="prelet"]').hidden = !p.miesto;
   if (url) { adresa(p.odkaz); document.title = `${p.nazov} – Videozóna – mestovcislach.sk`; }
   const cakaj = window.setTimeout(() => { nacitava.hidden = false; nacitava.textContent = 'Pripravujem film…'; }, 250);
   try { if (await kino.pusti(p, hraj, t)) { pripravene = true; if (!hraj) ram.dataset.stav = 'stoji'; } } catch (e) { console.warn(e); if (teraz === p) { nacitava.textContent = 'Film sa nepodarilo načítať. Skúste to znova.'; nacitava.hidden = false; clearTimeout(cakaj); return; } }
@@ -151,6 +150,7 @@ function naseptavac(q: HTMLInputElement, casti: boolean, vyber: (r: Riadok) => v
   q.addEventListener('blur', () => setTimeout(zavri, 120));
 }
 naseptavac($('#vz-q'), true, (r) => { ($('#vz-q') as HTMLInputElement).blur(); void miesto(r[2]); });
+naseptavac($('#vz-qp'), true, (r) => { ($('#vz-qp') as HTMLInputElement).blur(); void prelet(r[2], r[0]); });
 const duel: Record<string, Riadok | null> = { a: null, b: null };
 for (const x of ['a', 'b']) { const q = $<HTMLInputElement>(`#vz-${x}`); q.addEventListener('input', () => { duel[x] = null; }); naseptavac(q, false, (r) => { duel[x] = r; if (x === 'a' && !duel.b) $<HTMLInputElement>('#vz-b').focus(); }); }
 $('#vz-suboj').addEventListener('submit', async (e) => {
@@ -195,7 +195,16 @@ async function ukazMiesto(u: string, n: string, lenPrelet: boolean) {
     const mc = /\/mestske-casti\//.test(u); if (mc) $('#vz-dm').hidden = true; else dmMiesto(u, n);
   } catch { if (moje === poradie) { stavM.hidden = false; stavM.textContent = `${n} sa nepodarilo načítať. Skúste to znova.`; } }
 }
-const prelet = async (u: string, n: string) => { const f = filmPreletu(u); if (f) otvorPrelet(f); else if (stare) await ukazMiesto(u, n, true); else await miesto(u, false); };
+/** krajské mestá majú film, ostatné obce živý prelet z údajov svojej stránky */
+const prelet = async (u: string, n: string) => {
+  const f = filmPreletu(/^\/bratislava\/mestske-casti\/stare-mesto/.test(u) ? '/bratislava/' : u); if (f) return otvorPrelet(f); if (!/^\/[a-z0-9/-]*$/i.test(u)) return;
+  kino.pauza(); skryKoniec();
+  try {
+    const [r, { otvorZivy }] = await Promise.all([fetch(u), import('./prelet-zivy/okno')]); if (!r.ok) throw new Error(String(r.status));
+    const z = new DOMParser().parseFromString(await r.text(), 'text/html').querySelector<HTMLElement>('.pv-zivy')?.dataset.zivy; if (!z) { await miesto(u, false); return; }
+    adresa({ m: u, prelet: '1' }); document.title = `${n} z výšky – Videozóna – mestovcislach.sk`; await otvorZivy(JSON.parse(z), { strana: true, poZavreti: () => adresa({}) });
+  } catch { sekM.hidden = false; $('#vz-miesto-h').textContent = n; stavM.hidden = false; stavM.textContent = `Prelet nad ${n} sa nepodarilo načítať. Skúste to znova.`; }
+};
 function dmMiesto(u: string, n: string) { if (dmU === u) return; dmU = u; dmN = n; dmOv?.zrus(); dmOv = null; $('#vz-dm-model').innerHTML = ''; $('#vz-dm').hidden = false; }
 async function dmSpusti(nahrat: boolean) {
   if (dmBezi) return; dmBezi = true; kino.pauza(); const st = $('#vz-dm-stav');
@@ -220,8 +229,8 @@ function filter(tl: HTMLElement[], polozky: HTMLElement[], kluc: 'tema' | 'krajp
   viac?.addEventListener('click', () => { vsetko = true; pouzi(''); });
 }
 filter($$('[data-tema][aria-pressed]'), $$('#vz-reg > li'), 'tema', (li) => li.dataset.tema!, 12, document.getElementById('vz-viac'));
-if (stare) filter($$('[data-krajp]'), $$('#vz-tipy > li'), 'krajp', (li) => li.dataset.kraj!, 12);
-if (stare) $('#vz-tipy').addEventListener('click', (e) => { const a = (e.target as HTMLElement).closest<HTMLElement>('a[data-prelet]'); if (!a || (e as MouseEvent).metaKey || (e as MouseEvent).ctrlKey || (e as MouseEvent).shiftKey) return; e.preventDefault(); void prelet(a.dataset.prelet!, a.dataset.n!); });
+filter($$('[data-krajp]'), $$('#vz-tipy > li'), 'krajp', (li) => li.dataset.kraj!, 12);
+$('#vz-tipy').addEventListener('click', (e) => { const a = (e.target as HTMLElement).closest<HTMLElement>('a[data-prelet]'); if (!a || (e as MouseEvent).metaKey || (e as MouseEvent).ctrlKey || (e as MouseEvent).shiftKey) return; e.preventDefault(); void prelet(a.dataset.prelet!, a.dataset.n!); });
 
 // ---------- filmové prelety krajských miest ----------
 const oknoP = $<HTMLDialogElement>('#vz-prelet-okno'), videoP = $<HTMLVideoElement>('video', oknoP), filmyP = $$<HTMLAnchorElement>('#vz-fm a'); let kartaP: HTMLAnchorElement | null = null, zastavP = () => {};
