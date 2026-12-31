@@ -6,6 +6,7 @@ import '../../styles/stranka.css';
 import KvizHra from '../../components/KvizHra.astro';
 import { MESTA, type Mesto } from '../../mesta';
 import { kviz } from '../../lib/kviz';
+import { mesacne, NA_MESIAC } from '../../lib/kviz-mesiac';
 import { kvizMestaNavyse } from '../../lib/kviz-obec';
 
 export function getStaticPaths() {
@@ -13,16 +14,18 @@ export function getStaticPaths() {
 }
 const { m, o } = Astro.props as { m: Mesto; o: ReturnType<typeof kviz> };
 const navyse = kvizMestaNavyse(m.nazov);
-const otazky = [...o, ...navyse.otazky];
+const { otazky, mesiace, spolu } = mesacne(m.slug, [...o, ...navyse.otazky]);
 const ine = MESTA.filter((x) => x.aktivne && x.slug !== m.slug);
 const kolo = Math.min(10, otazky.length); // otázok v jednej hre
 ---
-<Base title={`Poznáš svoje mesto? Kvíz – ${m.nazov} – mestovcislach.sk`} description={`Kvíz o meste ${m.nazov}: ${kolo} náhodných otázok zo zásobníka ${otazky.length} – obyvatelia, voľby, školy, doprava, bývanie, peniaze mesta. Koľko trafíte?`}>
-  <KvizHra kluc={m.slug} nazov={m.nazov} titul={`Kvíz: ${m.nazov}`} otazky={otazky} stred={navyse.stred} kolo={kolo}>
+<Base title={`Poznáš svoje mesto? Kvíz – ${m.nazov} – mestovcislach.sk`} description={`Kvíz o meste ${m.nazov}: ${kolo} náhodných otázok, každý mesiac nové zo zásoby ${spolu} – obyvatelia, voľby, školy, doprava, bývanie, peniaze mesta. Koľko trafíte?`}>
+  <KvizHra kluc={m.slug} nazov={m.nazov} titul={`Kvíz: ${m.nazov}`} otazky={otazky} mesiace={mesiace} stred={navyse.stred} kolo={kolo}>
     <Fragment slot="uvod">
       <h1>Poznáte svoje mesto? <span translate="no">{m.nazov}</span></h1>
-      <p>{kolo} náhodných otázok z {otazky.length}, takže každá hra je iná. Každá správna odpoveď rozsvieti na mape ďalšie obce v okolí. Na konci uvidíte, či svieti celé Slovensko.</p>
+      <p>{kolo} náhodných otázok z {NA_MESIAC}, ktoré sa každý mesiac menia. Každá správna odpoveď rozsvieti na mape ďalšie obce v okolí. Na konci uvidíte, či svieti celé Slovensko.</p>
+      <p class="kz-mesiac" hidden></p>
       <button type="button" class="kz-hlavne" data-kz="start">Začať kvíz</button>
+      <button type="button" class="kz-vedl" data-kz="mesiac" hidden></button>
       <p class="kz-rekord" hidden></p>
     </Fragment>
     <section slot="pod">

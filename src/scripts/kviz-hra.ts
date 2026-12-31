@@ -18,6 +18,11 @@ const pokoj = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NA_MAPE = 'Na mape', TOL_KM = 25;
 const obcePad = (n: number) => (n === 1 ? 'obec' : n > 1 && n < 5 ? 'obce' : 'obcí');
 
+/** mesiace v tvaroch „január“ a „1. februára“ */
+const MES = ['január', 'február', 'marec', 'apríl', 'máj', 'jún', 'júl', 'august', 'september', 'október', 'november', 'december'];
+const MES_2 = ['januára', 'februára', 'marca', 'apríla', 'mája', 'júna', 'júla', 'augusta', 'septembra', 'októbra', 'novembra', 'decembra'];
+const poradieM = (m: string) => Number(m.slice(5)) - 1;
+
 export class Hra {
   el: HTMLElement; mapa: NocnaMapa | null = null; otazky: Otz[] = []; dobre: boolean[] = []; haky: Haky = {};
   private zasob: Otz[]; private kluc: string; private nazov: string; private stred: number; private naMape: boolean; private KOLO: number;
@@ -28,6 +33,7 @@ export class Hra {
     this.el = el;
     const d = JSON.parse(el.dataset.kviz!);
     this.zasob = d.otazky; this.kluc = d.kluc; this.nazov = d.nazov; this.stred = d.stred ?? -1; this.naMape = !!d.naMape; this.KOLO = d.kolo ?? 10;
+    if (d.mesiace) { this.vsetky = d.otazky; this.mesiace = d.mesiace; this.nastavMesiac(this.dnesny()); }
     NocnaMapa.vytvor(this.$('.kz-mapa')).then((m) => {
       this.mapa = m; m.ram = () => this.volne(); el.dataset.mapa = '1';
       if (el.dataset.stav === 'uvod') this.uvodnaMapa(); else this.obnovMapu();
@@ -39,6 +45,7 @@ export class Hra {
       else if (a === 'dalej') this.dalej();
       else if (a === 'znova') this.novaHra();
       else if (a === 'temy') this.naUvod();
+      else if (a === 'mesiac') this.nastavMesiac(this.mesiac === this.dnesny() ? this.minuly() : this.dnesny());
       else if (a === 'zdielat') this.zdielaj(b);
       else if (a === 'obrazok') this.stiahni();
       else if (a === 'neviem') this.odpovedzMapa(null);
@@ -50,6 +57,22 @@ export class Hra {
       if ((o.typ ?? 'abc') === 'abc' && k >= 0 && k < o.moznosti.length) { e.preventDefault(); this.odpovedz(k); }
     });
     this.rekord();
+  }
+
+  // ---------- mesiac (src/lib/kviz-mesiac.ts): stránka má otázky minulého, tohto aj budúceho mesiaca ----------
+  private vsetky: Otz[] = []; private mesiace: Record<string, string[]> | null = null;
+  /** mesiac, ktorého otázky sa hrajú, napríklad „2027-02“; prázdne pri kvízoch bez obmeny */
+  mesiac = '';
+  private dnesny() { const t = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Bratislava', year: 'numeric', month: '2-digit' }).format(new Date()), k = Object.keys(this.mesiace!).sort(); return k.filter((m) => m <= t).pop() ?? k[0]; }
+  private minuly() { return Object.keys(this.mesiace!).sort().filter((m) => m < this.dnesny()).pop() ?? ''; }
+  private nastavMesiac(m: string) {
+    this.mesiac = m; const ids = new Set(this.mesiace![m]), dnes = this.dnesny(), min = this.minuly(), stary = m !== dnes;
+    this.zasob = this.vsetky.filter((q) => ids.has(q.id));
+    const p = this.el.querySelector<HTMLElement>('.kz-mesiac'), b = this.el.querySelector<HTMLElement>('[data-kz="mesiac"]');
+    if (p) { p.hidden = false; p.textContent = stary ? `Hráte otázky za ${MES[poradieM(m)]}.` : `Otázky na ${MES[poradieM(m)]}, nové pribudnú 1. ${MES_2[(poradieM(m) + 1) % 12]}.`; }
+    if (b) { b.hidden = !min; b.textContent = stary ? `Späť na ${MES[poradieM(dnes)]}` : min ? `Zahrať ${MES[poradieM(min)]}` : ''; }
+    // téma, na ktorú je tento mesiac málo otázok, sa neponúka
+    this.el.querySelectorAll<HTMLElement>('[data-tema]').forEach((t) => { t.hidden = t.dataset.tema !== NA_MAPE && this.zasob.filter((q) => q.tema === t.dataset.tema).length < 4; });
   }
 
   // ---------- mapa ----------

@@ -1,0 +1,38 @@
+name: Kontrola kvízov
+
+# Každý deň prepočíta otázky kvízov na tento a budúci mesiac z aktuálnych údajov:
+# jednoznačná správna odpoveď, 30 otázok v každom kvíze a nezávislý prepočet čísel v Pythone.
+# Otázku, ku ktorej chýbajú údaje, nahradí zostavenie webu náhradnou; tu sa odhalí, čo nesedí.
+# Pri zlyhaní založí issue „Automatická oprava chýb“.
+on:
+  schedule:
+    - cron: "35 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kvizy
+  cancel-in-progress: true
+
+jobs:
+  kvizy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Otázky na tento a budúci mesiac
+        run: node scripts/kvizy.mjs kontrola "$RUNNER_TEMP/kvizy.json"
+      - name: Nezávislý prepočet odpovedí
+        run: python scripts/test_kvizy.py "$RUNNER_TEMP/kvizy.json"

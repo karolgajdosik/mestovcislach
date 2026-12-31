@@ -35,6 +35,9 @@
 .kz-uvod h1, .kz-vys-q { margin: 0; font-size: clamp(2.5rem, 4.6vw, 4rem); line-height: 1; font-weight: 700; letter-spacing: -.045em; text-wrap: balance; }
 .kz-vys-q { font-size: clamp(2.2rem, 3.8vw, 3.3rem); }
 .kz-uvod p, .kz-vys-p { margin: 18px 0 0; max-width: 34em; font-size: 1.08rem; line-height: 1.5; color: #c9d6ec; }
+.kz .kz-mesiac { margin-top: 14px; font-size: 1rem; font-weight: 600; color: var(--biela); }
+.kz-uvod .kz-vedl[data-kz='mesiac'] { margin: 10px 0 0 10px; }
+.kz [hidden] { display: none !important; }
 .kz .kz-rekord { margin-top: 14px; font-size: .95rem; color: var(--svetlo); }
 .kz-tema { margin: 0 0 10px; font-weight: 500; color: var(--svetlo); }
 .kz-q { margin: 0; font-size: clamp(1.5rem, 2.3vw, 2.05rem); line-height: 1.16; font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
@@ -140,7 +143,8 @@
   .kz[data-typ='mapa'][data-stav='hra'] .kz-mapa { height: clamp(200px, 30svh, 340px); }
   .kz[data-stav='hra'] .kz-dalej { width: 100%; }
   .kz[data-odpoved] .kz-q { font-size: 1.24rem; } .kz[data-odpoved] .kz-tema { display: none; } .kz[data-odpoved] .kz-moznosti { margin-top: 12px; } .kz[data-odpoved] .kz-m:not(.prec) { min-height: 44px; }
-  .kz-uvod > .kz-hlavne { width: 100%; }
+  .kz-uvod > .kz-hlavne, .kz-uvod .kz-vedl[data-kz='mesiac'] { width: 100%; justify-content: center; }
+  .kz-uvod .kz-vedl[data-kz='mesiac'] { margin-left: 0; }
   .kz-akcie > * { flex: 1 1 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .kz *, .kz *::after { animation: none !important; transition: none !important; } }

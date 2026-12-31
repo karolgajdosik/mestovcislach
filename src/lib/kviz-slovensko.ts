@@ -3,6 +3,8 @@
 // (pri každom je zdroj). Overené 30. 12. 2026.
 import { citaj } from './adresa';
 import { zoznam, obceKraja, kraje, posledne, jeMesto, km, type ObecZoznam } from './obce';
+import { porovnanie, hash } from './kviz-obec';
+import { ukazovateleObci } from './kviz-ukazovatele';
 import type { Otazka, Bod, Graf } from './kviz-typy';
 
 const tis = (n: number) => Math.round(n).toLocaleString('sk-SK');
@@ -280,6 +282,19 @@ export function kvizSlovensko(): Otazka[] {
   uh('matica', 'Matica slovenská tu má sídlo, založili ju tu v roku 1863.', 'Martin', ['Liptovský Mikuláš', 'Ružomberok', 'Dolný Kubín'], 'V Martine je aj Národný cintorín.', 'Matica slovenská');
   uh('rimsky-napis', 'Na skale pod hradom je rímsky nápis z roku 179.', 'Trenčín', ['Nitra', 'Bojnice', 'Považská Bystrica'], 'Miesto sa v ňom volá Laugaricio.', 'Mesto Trenčín');
   uh('janosik', 'V roku 1713 tu súdili Juraja Jánošíka.', 'Liptovský Mikuláš', ['Žilina', 'Martin', 'Čadca'], 'Sídlila tu Liptovská stolica.', 'Mesto Liptovský Mikuláš');
+
+  // ---------- Mestá v krajoch: tie isté ukazovatele ako v kvízoch obcí (src/lib/kviz-ukazovatele.ts) ----------
+  const TEMA: Record<string, string> = { 'Bývanie': B, 'Odpad': B, 'Služby': B, 'Školy': B, 'Voľby': L, 'Obyvatelia': L, 'História': M, 'Príroda a územie': P, 'Počasie': P, 'Práca a peniaze': R, 'Peniaze samosprávy': R };
+  for (const u of ukazovateleObci()) {
+    if (!u.naj || u.id === 'nezamestnanost') continue;
+    // z každého ukazovateľa najviac štyri kraje, aby sa otázky na seba príliš nepodobali
+    for (const k of kraje().slice().sort((a, b) => hash(`${u.id}|${a.slug}`) - hash(`${u.id}|${b.slug}`)).slice(0, 4)) {
+      const lud = (o: ObecZoznam) => o.obyvatelia || 1, r = mesta.filter((o) => o.kraj === k.nazov).map((o) => ({ o, v: (u.hodnota(o.kod) ?? NaN) / (u.naObyv ? lud(o) / 1000 : 1) })).filter((x) => isFinite(x.v)).sort((a, b) => b.v - a.v);
+      if (r.length < 5 || r[0].v < r[1].v * 1.03) continue; // víťaz musí byť jasný aj medzi mestami, ktoré nie sú v možnostiach
+      const h = hash(`${k.slug}|${u.id}`) % 2, q = porovnanie(u, `k-${u.id}-${k.slug.replace('-kraj', '')}`, `Ktoré mesto v ${k.nazov.replace(/[ýy] kraj$/, 'om kraji')}`, [[r[0], r[1 + h], r[2 + h], r.at(-1)!].map((x) => x.o), [r[0], r[2], r[3], r[4]].map((x) => x.o)].filter((x) => new Set(x).size === 4));
+      if (q) ot.push({ ...q, tema: TEMA[u.tema] ?? M });
+    }
+  }
 
   return (cache = ot);
 }

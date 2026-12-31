@@ -6,22 +6,25 @@ import '../../../../styles/obce.css';
 import KvizHra from '../../../../components/KvizHra.astro';
 import { vacsieObce, kvizObce, urlObce, type Obec } from '../../../../lib/obce';
 import { kvizObceVsetko } from '../../../../lib/kviz-obec';
+import { mesacne, NA_MESIAC } from '../../../../lib/kviz-mesiac';
 import { indexObce } from '../../../../lib/kviz-slovensko';
 
 export function getStaticPaths() {
   return vacsieObce().map((o) => ({ params: { kraj: o.kraj_slug, okres: o.okres_slug, obec: o.slug }, props: { o } })).filter(({ props }) => kvizObce(props.o).length >= 5);
 }
 const { o } = Astro.props as { o: Obec };
-const otazky = kvizObceVsetko(o);
+const { otazky, mesiace, spolu } = mesacne(`obec-${o.kod}`, kvizObceVsetko(o));
 const u = urlObce(o), kolo = Math.min(10, otazky.length);
 ---
-<Base title={`Kvíz: ${o.nazov} – koľko trafíte? – mestovcislach.sk`} description={`${otazky.length} otázok, ${o.nazov}: obyvatelia, príroda, bývanie, voľby a okolie. V každej hre ${kolo} náhodných.`}
+<Base title={`Kvíz: ${o.nazov} – koľko trafíte? – mestovcislach.sk`} description={`${spolu} otázok, ${o.nazov}: obyvatelia, príroda, bývanie, voľby a okolie. Každý mesiac nový výber.`}
   drobceky={[[o.kraj, `/${o.kraj_slug}`], [`Okres ${o.okres}`, `/${o.kraj_slug}/${o.okres_slug}`], [o.nazov, u], ['Kvíz', `${u}/kviz`]]}>
-  <KvizHra kluc={`obec-${o.kod}`} nazov={o.nazov} titul={`Kvíz: ${o.nazov}`} otazky={otazky} stred={indexObce(o.kod)} kolo={kolo}>
+  <KvizHra kluc={`obec-${o.kod}`} nazov={o.nazov} titul={`Kvíz: ${o.nazov}`} otazky={otazky} mesiace={mesiace} stred={indexObce(o.kod)} kolo={kolo}>
     <Fragment slot="uvod">
       <h1>Kvíz: <span translate="no">{o.nazov}</span></h1>
-      <p>{kolo} náhodných otázok z {otazky.length}. Každá správna odpoveď rozsvieti na mape ďalšie obce v okolí. Na konci uvidíte, či svieti celé Slovensko.</p>
+      <p>{kolo} náhodných otázok z {NA_MESIAC}, ktoré sa každý mesiac menia. Každá správna odpoveď rozsvieti na mape ďalšie obce v okolí. Na konci uvidíte, či svieti celé Slovensko.</p>
+      <p class="kz-mesiac" hidden></p>
       <button type="button" class="kz-hlavne" data-kz="start">Začať kvíz</button>
+      <button type="button" class="kz-vedl" data-kz="mesiac" hidden></button>
       <p class="kz-rekord" hidden></p>
     </Fragment>
     <section slot="pod">

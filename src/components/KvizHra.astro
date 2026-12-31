@@ -4,10 +4,10 @@
 import '../styles/kviz.css';
 import { KANAL } from '../lib/videa';
 import type { Otazka } from '../lib/kviz-typy';
-interface Props { kluc: string; nazov: string; titul: string; otazky: Otazka[]; stred?: number; naMape?: boolean; kolo?: number; bezNovej?: boolean; id?: string }
-const { kluc, nazov, titul, otazky, stred, naMape, kolo = 10, bezNovej, id = 'kviz' } = Astro.props;
+interface Props { kluc: string; nazov: string; titul: string; otazky: Otazka[]; stred?: number; naMape?: boolean; kolo?: number; bezNovej?: boolean; id?: string; mesiace?: Record<string, string[]> }
+const { kluc, nazov, titul, otazky, stred, naMape, kolo = 10, bezNovej, id = 'kviz', mesiace } = Astro.props;
 ---
-<section class="kz" id={id} data-stav="uvod" data-titul={titul} data-kviz={JSON.stringify({ kluc, nazov, otazky, stred, naMape, kolo })}>
+<section class="kz" id={id} data-stav="uvod" data-titul={titul} data-kviz={JSON.stringify({ kluc, nazov, otazky, stred, naMape, kolo, mesiace })}>
   <div class="kz-javisko">
     <div class="kz-mapa" aria-label="Mapa Slovenska" role="application"></div>
     <div class="kz-lista"><div class="kz-lampy" aria-hidden="true"></div><p class="kz-poradie"></p></div>
