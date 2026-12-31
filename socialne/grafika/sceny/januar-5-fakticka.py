@@ -42,13 +42,17 @@ def symbol(s,i,x,y,z):
     elif i==7:t=strom(s,0,'#2f8d45');t.location=(x-.2,y,z-.02);t.scale=(1.0,)*3;s.sph((x+.33,y-.05,z+.25),.24,s.mat('#ffd23e',e=1.4),n=20)
     elif i==8: # čiapka absolventa a kniha
         s.box((x,y,z+.1),(.8,.6,.16),s.mat('#c8102e',rough=.5),.02);s.cyl((x,y,z+.3),.22,.2,s.mat('#1b2744',rough=.6),n=28);q=s.box((x,y,z+.43),(.72,.72,.04),s.mat('#1b2744',rough=.6),.01);q.rotation_euler=(0,0,.78);s.line([(x,y,z+.46),(x+.38,y-.1,z+.45),(x+.4,y-.12,z+.2)],.014,zl)
+    elif i==10: # štít: bezpečnosť a obrana
+        for k,c,e,y0 in((1,'#c9d3de',.1,0),(.8,'#2f5bd8',.35,-.05)):o=s.poly([(a*k,b*k) for a,b in((-.38,.42),(0,.52),(.38,.42),(.38,.02),(.25,-.27),(0,-.5),(-.25,-.27),(-.38,.02))],-.05,.05,s.mat(c,rough=.3,coat=.7,e=e),.01);o.rotation_euler=(math.pi/2,0,0);o.location=(x,y+y0,z+.55)
+        s.sph((x,y-.12,z+.6),.13,zl,(1,.4,1),24)
     else:s.cyl((x,y,z+.05),.22,.08,s.mat('#7a5230'),.02);s.sph((x,y,z+.48),.34,s.mat('#1f7ae0',rough=.2,coat=1),n=28);[s.sph((x+a,y-.2+b_*.1,z+.48+b_),r_,s.mat('#2f9d55',rough=.7),(1,.9,.8),12) for a,b_,r_ in((-.12,.1,.16),(.13,-.06,.15),(.02,.2,.1))];s.tor((x,y,z+.48),.39,.02,zl,(math.pi/2,0,0))
 if W in('tem1','tem2'): # zložka = desať hlasovaní
+    SYM={'Justí':0,'Dane ':1,'Ekono':2,'Sociá':3,'Dopra':4,'Štát ':5,'Zdrav':6,'Život':7,'Škols':8,'Zahra':9,'Bezpe':10}
     t1=W=='tem1';s=S('fakticka',**{**(R if t1 else {}),**STUDIO});studio(s,.85,780);T=TEM()[:5] if t1 else TEM()[5:10];kk=.052 if t1 else .085
     for i,(n,v) in enumerate(T):
         X=(i-2)*1.62;c=('#5f8dff','#ffc04d','#23b39a','#ff7a6a','#a98bff')[i];z=stupen(s,X,0,.22,c,.78);k=round(v/10);z_=zlozka(s,c);print(n,v,k)
         for j in range(k):s.copy(z_,(X+rnd.uniform(-.03,.03),rnd.uniform(-.03,.03),z+.03+j*kk),(0,0,rnd.uniform(-.06,.06)),(.86,.86,kk/.085*.98))
-        symbol(s,i+(0 if t1 else 5),X,0,z+k*kk+.0);s.an(f'd{i}',(X,-.85,0));s.an(f'h{i}',(X,0,z+k*kk+1.25));s.an(f'v{i}',(X,-.55,z+k*kk*.5))
+        symbol(s,SYM[n[:5]],X,0,z+k*kk+.0);s.an(f'd{i}',(X,-.85,0));s.an(f'h{i}',(X,0,z+k*kk+1.25));s.an(f'v{i}',(X,-.55,z+k*kk*.5))
     osoba(s,(-3.3 if t1 else -3.2,-1.55,0),'#3b4a6b',1.45,.4+math.pi*0,False);osoba(s,(3.3 if t1 else 3.2,-1.55,0),'#1f7ae0',1.45,-.4,False)
     if t1:s.cam((0,-17.5,6.8),(0,0,1.75),37,shift=(0,.03));s.render('j5-tem-1',.45)
     else:s.cam((0,-14.4,5.8),(0,0,1.5),47,shift=(0,.0));s.render('j5-tem-2',.45)
