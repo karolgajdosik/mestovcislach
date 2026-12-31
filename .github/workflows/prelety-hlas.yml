@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [claude/project-thread-f779fp]
-    paths: [data/prelety-obce.json, scripts/prelety_hlas.py]
+    paths: [data/prelety-obce.json, scripts/prelety_hlas.py, .github/workflows/prelety-hlas.yml]
 
 permissions:
   contents: write
@@ -34,6 +34,7 @@ jobs:
             /socialne/*.py
             /data/prelety-obce.json
             /data/prelety-hlas/
+            /data/mesta/
             /data/obce/zoznam.json
             /data/obce/mesta-statut.json
             /public/hlas/obce/
