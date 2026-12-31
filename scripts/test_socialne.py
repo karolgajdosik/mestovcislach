@@ -366,7 +366,7 @@ class DruheVideo(unittest.TestCase):
     def beh(self, rezim, kusy, pauza="", dnes=DNES):
         """Vráti id videí, ktoré robot na webe Mesto poslal."""
         von = []
-        with mock.patch.object(s, "nacitaj", return_value=kusy), mock.patch.object(s, "den_planu", return_value=dnes), mock.patch.object(s, "bez_zvuku", return_value=[]), \
+        with mock.patch.object(s, "nacitaj", return_value=kusy), mock.patch.object(s, "den_planu", return_value=dnes), mock.patch.object(s, "nekvalitne", return_value=[]), \
                 mock.patch.object(s, "ucty", return_value=dict(U)), mock.patch.object(s.socialne_cas, "pauza_do", return_value=pauza), \
                 mock.patch.object(s, "zverejni", lambda u, q, *a: von.append(q["id"]) or []), mock.patch("builtins.print"):
             self.assertTrue(s.spusti(s.REZIMY[rezim][0], rezim, "t", ""))
@@ -543,8 +543,6 @@ class Reels(unittest.TestCase):
                     self.assertRegex(meno, r"^[a-z0-9._]{1,30}$")
                 if q["schvalene"] and q["datum"]:  # schválené bez dátumu = v zásobe, čaká na miesto v kalendári
                     dt.date.fromisoformat(q["datum"])
-                if q["schvalene"] and not (q["fb"] and q["ig"]):
-                    self.assertEqual([c for f in s.zvuk.subory(d) if (c := s.zvuk.chyba(f))], [], q["id"])
 
     def test_neme_a_tiche_video_nejde_von(self):
         with tempfile.TemporaryDirectory() as t:
@@ -558,10 +556,11 @@ class Reels(unittest.TestCase):
             self.assertIn("nepočuť", video("-f", "lavfi", "-i", "anullsrc"))
             self.assertEqual(ton(1000), "")
 
-    def test_neme_video_nezdrzi_ostatne(self):
-        w = s.REELS[0]
-        with mock.patch.object(s.zvuk, "subory", lambda d: [d]), mock.patch.object(s.zvuk, "chyba", lambda f: "nemá zvuk" if f.name == "a" else ""):
-            self.assertEqual(s.bez_zvuku(w, [p("a"), p("b"), p("c", datum="2027-02-01")], DNES), ["a: nemá zvuk"])
+    def test_chybny_kus_nezdrzi_ostatne(self):
+        for w in (s.WEBY[0], s.PRIBEHY[0], s.REELS[0], s.MESTO_DNA):  # kontrola platí pre každý druh, nie len pre videá
+            with mock.patch.object(s.kvalita, "chyby", lambda w, q: ["nemá zvuk"] if q["id"] == "a" else []):
+                self.assertEqual(s.nekvalitne(w, [p("a"), p("b")], DNES), ["a: nemá zvuk"])
+
 
 
 class Pribehy(unittest.TestCase):
@@ -586,6 +585,30 @@ class Pribehy(unittest.TestCase):
         self.assertEqual({d.get("media_type") for _, d in vol[:2]}, {"STORIES"})
         self.assertEqual([d["creation_id"] for _, d in vol[2:]], ["id1", "id2"])
         self.assertEqual(len(von), 2)
+
+    def test_video_na_facebook(self):
+        with mock.patch.object(s, "nahraj") as nahraj:
+            vol = []
+
+            def falosne(m, c, t, **d):
+                vol.append((m, c, d.get("upload_phase"), d.get("video_id")))
+                return {"video_id": f"v{len(vol)}", "upload_url": "x", "post_id": len(vol), "status": {"publishing_phase": {"status": "complete"}}}
+            with mock.patch.object(s, "volaj", falosne):
+                self.assertEqual(s.pribeh_video_na_facebook(U, {}, [Path("1.mp4"), Path("2.mp4")]), ["3", "5"])
+        self.assertEqual([x[2:] for x in vol if x[0] == "POST"], [("start", None), ("start", None), ("finish", "v1"), ("finish", "v2")])
+        self.assertEqual(nahraj.call_count, 2)
+
+    def test_video_na_instagram(self):
+        with mock.patch.object(s, "volaj", side_effect=[{"id": "a"}, {"id": "b"}, {"status_code": "FINISHED"}, {"status_code": "FINISHED"}, {"id": "1"}, {"id": "2"}]) as v:
+            self.assertEqual(s.pribeh_video_na_instagram(U | {"zaklad": "https://x/d"}, {}, [Path("1.mp4"), Path("2.mp4")]), ["1", "2"])
+        self.assertEqual([c.kwargs["video_url"] for c in v.call_args_list[:2]], ["https://x/d/1.mp4", "https://x/d/2.mp4"])
+        self.assertEqual(v.call_args_list[0].kwargs["media_type"], "STORIES")
+
+    def test_video_zlyha_pred_zverejnenim(self):
+        """Pred zverejnením je opakovanie bezpečné, po ňom už nie."""
+        with mock.patch.object(s, "volaj", side_effect=s.Chyba("x")):
+            for fn in s.SIETE_PRIBEHY_VIDEO.values():
+                self.assertRaises(s.Nezverejnene, fn, U | {"zaklad": ""}, {}, [Path("1.mp4")])
 
     def test_len_na_instagram(self):
         x = {"id": "a", "datum": "2027-01-03", "schvalene": True, "siete": ["ig"], "fb": None, "ig": None}
@@ -616,6 +639,41 @@ class Pribehy(unittest.TestCase):
                 self.assertEqual(len(list(d.glob("*.jpg"))), q["obrazkov"])
                 if q["schvalene"]:
                     dt.date.fromisoformat(q["datum"])
+
+
+class Kvalita(unittest.TestCase):
+    """Pravidlá zo socialne/KVALITA.md. Keď neprejdú, opraví sa kus, nie test."""
+    def test_vsetko_co_ma_vyjst(self):
+        self.assertEqual(s.kvalita.prejdi(s.kvalita.cakajuce()), {})
+
+    def test_kazdy_druh_ma_pravidla(self):
+        self.assertEqual({s.kvalita.druh(w) for r in s.REZIMY.values() for w in r}, set(s.kvalita.ROZMERY))
+
+    def test_pribeh_bez_hudby_nejde(self):
+        w = s.PRIBEHY[0]
+        q = next(x for x in s.nacitaj(w) if x["id"] == "male-obce")  # starý príbeh z obrázkov
+        self.assertIn("príbeh je len obrázok, nemá hudbu", s.kvalita.chyby(w, q))
+
+    def test_chyby_v_texte(self):
+        dobry = {"text": "Každý druhý byt je v bytovom dome. Zdroj: Štatistický úrad SR.", "tagy": "#a", "popisy": ["Graf bytov podľa krajov"]}
+        self.assertEqual(s.kvalita.text(s.WEBY[0], dobry), [])
+        for zmena, chyba in (({"text": "Každý druhý byt je v bytovom dome na Slovensku."}, "zdroj"), ({"text": dobry["text"] + " undefined"}, "undefined"), ({"popisy": [""]}, "nevidiacich"),
+                             ({"kreslene": True}, "hlasu"), ({"tagy": "#a #b #c #d #e #f"}, "značiek"), ({"text": dobry["text"] + " https://x.example"}, "odkaz")):
+            self.assertIn(chyba, " ".join(s.kvalita.text(s.WEBY[0], {**dobry, **zmena})), zmena)
+
+    def test_chyby_v_obraze(self):
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "1.mp4"
+
+            def video(obraz, *navyse):
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", obraz, "-f", "lavfi", "-i", "sine=f=1000:d=6", "-pix_fmt", "yuv420p", "-preset", "ultrafast", *navyse, str(f)], check=True)
+                return " ".join(s.kvalita.video(f, "pribeh"))
+            self.assertEqual(video("testsrc2=s=1080x1920:r=30:d=6"), "")
+            self.assertIn("čierny", video("color=black:s=1080x1920:r=30:d=6"))
+            self.assertIn("stojí", video("smptebars=s=1080x1920:r=30:d=6"))
+            self.assertIn("rozmer", video("testsrc2=s=1080x1350:r=30:d=6"))
+            self.assertIn("nemá zvuk", video("testsrc2=s=1080x1920:r=30:d=6", "-an"))
+            self.assertIn("skončí skôr", video("testsrc2=s=1080x1920:r=30:d=9"))
 
 
 class Obsah(unittest.TestCase):

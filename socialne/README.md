@@ -29,9 +29,13 @@ robot jedným kľúčom. Každý má tri obrázky (1080 × 1350) a text.
    Vecnú chybu v už zverejnenom popise na Facebooku opraví `oprav-popis` (v `prispevok.json` pole `oprava`: chybný a správny text); na Instagrame sa popis cez API meniť nedá.
    Na web a deň patrí najviac jeden príspevok, jeden príbeh, jedno video o 15:23 a jedno o 19:23, kontroluje to test. V jeden deň nesmú mať dva kusy webu rovnakú tému, číslo ani scénu.
 
+Pravidlá kvality pre všetko, čo ide von, sú v [`KVALITA.md`](KVALITA.md). Merateľné stráži `scripts/kvalita.py`: chybný kus neprejde kontrolou PR a robot ho nevydá.
+
 ## Príbehy
 
-Dvojica obrázkov 1080 × 1920 (otázka a odpoveď) v `pribehy/`, `pribehy-doplatky/` a `pribehy-fakticka/`, témy v `temy-pribehy.mjs`.
+Každý príbeh ide von ako video s hudbou (`1.mp4`, `2.mp4`, pole `video: true`), obrázok zvuk mať nemôže. Video točí `pribeh-video.mjs`, volajú ho všetky skripty nižšie; `1.jpg` je len náhľad. Bez počuteľného zvuku robot príbeh nepustí.
+Hotový schválený príbeh sa pretočí s `--znova`.
+Dvojica 1080 × 1920 (otázka a odpoveď) v `pribehy/`, `pribehy-doplatky/` a `pribehy-fakticka/`, témy v `temy-pribehy.mjs`.
 Výroba: `node socialne/vyrob.mjs [doplatky|fakticka] pribehy [téma …]`. Schvaľujú a zverejňujú sa rovnako ako príspevky (`datum`, `schvalene`
 v `pribeh.json`), tým istým workflowom, najviac jeden denne na web. Po 24 hodinách zmiznú. API Mety nevie pridať klikateľný odkaz,
 anketu ani inú nálepku, tie sa dajú pridať len ručne v aplikácii.
