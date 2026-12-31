@@ -32,6 +32,8 @@ TICHO = 14  # dní, v ktorých sa na webe nesmie zopakovať téma náhradného k
 def udaje() -> dict[str, str]:
     """Údaje Doplatkov a Faktickej: priečinok vedľa, inak čerstvá kópia z GitHubu. Vráti premenné prostredia pre node."""
     env = dict(os.environ)
+    if not (KOREN / "node_modules/rolldown").exists():  # data.mjs ním prekladá výpočty webu
+        subprocess.run(["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund", "--loglevel=error"], cwd=KOREN, check=True, capture_output=True, text=True, timeout=240)
     docasne = Path(tempfile.gettempdir()) / "udaje-webov"
     for kluc, meno in REPA.items():
         d = Path(env.get(kluc) or KOREN.parent / meno)
@@ -142,8 +144,9 @@ def main() -> int:
     nesedi = [x for x in v if x["stav"] == "nesedi"]
     for x in nesedi:
         print(x["datum"] or "zásoba    ", x["kluc"], popis(x))
-    print(f"Prepočítaných {len(v)}, nesedí {len(nesedi)}")
-    return 1 if nesedi or not (v or kluce) else 0
+    neoverene = [x for x in v if x["stav"] == "neoverene"]
+    print(f"Prepočítaných {len(v)}, nesedí {len(nesedi)}, neoverených {len(neoverene)}")
+    return 1 if nesedi or neoverene or not v else 0
 
 
 if __name__ == "__main__":

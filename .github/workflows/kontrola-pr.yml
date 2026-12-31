@@ -40,9 +40,9 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      - run: npm ci --no-audit --no-fund
       - name: Čísla v zmenených príspevkoch a videách
         run: node --test socialne/prepocet.test.mjs && python scripts/cisla.py --zmenene
-      - run: npm ci --no-audit --no-fund
       - name: Build webu
         run: npm run build
       - name: Limit Cloudflare Pages (20 000 súborov)
