@@ -19,7 +19,7 @@ export async function nacitaj(koren) {
   const body = lekarne.filter((l) => l.g).map((l) => l.g);
   const full = json('data/full.json'), skupiny = full.groups.map((g) => g.i.map((x) => x.dop).filter((d) => d != null)), balenia = skupiny.flat();
   const rozdiely = skupiny.filter((s) => s.length > 1).map((s) => Math.max(...s) - Math.min(...s));
-  const prvy = Object.values(json('data/history/2025-01.json')).map((x) => x[2]).filter((d) => d != null);
+  const PRIEMER_2025 = 14.102367831541219; // priemer 4 464 balení v zozname z januára 2025; história v repozitári drží len 24 mesiacov, súbor tam už nie je
   const priemer = (a) => a.reduce((s, x) => s + x, 0) / a.length;
   const kosik = citaj('site/data/index-doplatkov.csv').trim().split('\n').pop().split(';');
   const mzda = Number(citaj('scripts/build_pages.py').match(/^ {4}2027: ([\d.]+),/m)[1]);
@@ -111,7 +111,7 @@ export async function nacitaj(koren) {
     nove: { pocet: nove.zaznamy.length, od: den(nove.od), do: den(nove.datum), odbory: Object.entries(odbory).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'sk')) },
     kraje, obce: obce.filter((o) => o.p).map((o) => ({ ...o, km: Math.min(...body.map((b) => km(o.p, b))) })),
     lekarni: lekarne.length, lekarneDen: den(reg.datum), zoznamDen: den(full.platnostIso), novyRok: json('data/novy_rok.json'),
-    balenia: full.groups.reduce((s, g) => s + g.i.length, 0), bezDoplatku: balenia.filter((d) => d === 0).length, priemer: priemer(balenia), priemer2025: priemer(prvy),
+    balenia: full.groups.reduce((s, g) => s + g.i.length, 0), bezDoplatku: balenia.filter((d) => d === 0).length, priemer: priemer(balenia), priemer2025: PRIEMER_2025,
     skupin: rozdiely.length, rozdielAspon: (eur) => rozdiely.filter((r) => r >= eur - 1e-9).length, kosik,
     kupele: { den: den(kup.datum), zariadeni: kup.kupele.length, miesta: [...new Set(kup.kupele.map((x) => x.m))].sort((a, b) => a.localeCompare(b, 'sk')) },
     ambulancie: { den: den(lekari.datum), dospeli: dosp.length, deti: dorast.length, body: dosp.filter((l) => l[0]).map((l) => [l[0], l[1]]), kraje: vKrajoch(dosp) }, zubov: zub.length, zubariKraje: vKrajoch(zub), zubari: vKrajoch(zub).map((x) => [x.n, x.na10]),
