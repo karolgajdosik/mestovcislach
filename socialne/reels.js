@@ -137,22 +137,23 @@ const POHYB={
    for(const q of P){const s=t-q.k;if(s<0||s>2)continue;g.save();g.globalAlpha=Math.min(1,(2-s)*1.6);g.translate(540+Math.cos(q.a)*q.v*s*(1-.18*s),y+680*m+Math.sin(q.a)*q.v*s+520*s*s);g.rotate(q.r+q.w*s);g.scale(1,Math.abs(Math.cos(q.w*s*1.3))*.8+.2);g.fillStyle=q.c;g.fillRect(-q.s/2,-q.s*1.2,q.s,q.s*2.4);g.restore()}}}},
  // Poslanci vstávajú vo vlne, svetlo ide s ňou
  sala(){const I=Array.from({length:10},(_,i)=>obr(`z-sal-${i}.jpg`)),sv=bod('120,255,200');
-  return{obr:I,posun:95,uder:t=>t<2.4?Math.exp(-(t%1.2)*5):0,kresli(g,t,x,y,m){const q=(t/1.3+.25)%1,a=q*10,i=Math.floor(a),f=a-i;scenaObr(g,I[i],x,y,1080*m,1920*m);g.globalAlpha=f;scenaObr(g,I[(i+1)%10],x,y,1080*m,1920*m);
-   g.globalCompositeOperation='lighter';ziar(g,sv,-100+1280*q,y+1010*m,360,.28);ziar(g,sv,x+490*m,y+550*m,420,.12+.1*Math.sin(t*5));g.globalCompositeOperation='source-over'}}},
+  return{obr:I,posun:95,uder:t=>t<2.4?Math.exp(-(t%1.2)*5):0,kresli(g,t,x,y,m){const q=((t+.3)%1.5)/.95;scenaObr(g,I[q<1?Math.floor(q*10):0],x,y,1080*m,1920*m);
+   g.globalCompositeOperation='lighter';if(q<1)ziar(g,sv,-100+1280*q,y+1010*m,360,.28);ziar(g,sv,x+490*m,y+550*m,420,.12+.1*Math.sin(t*5));g.globalCompositeOperation='source-over'}}},
  // Sova krúti hlavou a žmurká, nad domami stúpajú písmená z, okná parlamentu dýchajú
- noc(){const I=[0,1,2,3,4,5].map(i=>obr(`z-noc-${i}.jpg`)),sv=bod('255,215,120'),Z=[[339,1052],[174,1111],[789,1044],[685,1100]];
+ noc(){const I=[0,1,2,3,4,5].map(i=>obr(`z-noc-${i}.jpg`)),sv=bod('255,215,120'),Z=[[405,1085],[789,1044],[685,1100]];
   return{obr:I,posun:45,uder:t=>Math.exp(-(t%1.5)*5)*(t<3?1:0),kresli(g,t,x,y,m){const zm=t%1.9,i=zm>.05&&zm<.17?5:Math.round(2+2*Math.max(-1,Math.min(1,1.5*Math.sin(t*3.3-1.2))));scenaObr(g,I[i],x,y,1080*m,1920*m);
    g.globalCompositeOperation='lighter';ziar(g,sv,x+540*m,y+720*m,430,.22+.16*Math.sin(t*4.2));const s=(t-.35)%4;if(s>=0&&s<.8){const a=x+(150+760*s)*m,b=y+(40+300*s)*m,z=g.createLinearGradient(a-190,b-75,a,b);z.addColorStop(0,'#fff0');z.addColorStop(1,'#fff');g.globalAlpha=Math.sin(Math.PI*s/.8);g.strokeStyle=z;g.lineWidth=5;g.beginPath();g.moveTo(a-190,b-75);g.lineTo(a,b);g.stroke()}
    g.globalCompositeOperation='source-over';g.fillStyle='#fff';g.textAlign='center';
    Z.forEach(([a,b],j)=>{for(let k=0;k<3;k++){const s=((t+j*.37+k*.7)/2.1)%1;g.globalAlpha=Math.sin(Math.PI*s);g.font=`700 ${30+52*s}px SG`;g.fillText('z',x+(a+26*Math.sin(s*7+j)+46*s)*m,y+(b-150*s)*m)}})}}},
  // Ručička dobehne na nulu, časomer zazvoní a zatrasie sa
  casomer(){const I=[obr('z-cas-0.jpg')],sv=bod('255,80,70'),C=[540,688.3],L=130,N=1.25;
-  return{obr:I,posun:60,uder:t=>t<N?0:Math.exp(-((t-N)%3.2)*2.2),kresli(g,t,x,y,m){const c=(t-N+32)%3.2,zv=t>=N?Math.exp(-c*2.2):0,zost=t<N?N-t:Math.max(0,3.2-c),tr=zv>.12?Math.sin(t*95)*9*zv:0;x+=tr;
-   scenaObr(g,I[0],x,y,1080*m,1920*m);g.globalCompositeOperation='lighter';g.globalAlpha=.4*zv;g.drawImage(I[0],x,y,1080*m,1920*m);ziar(g,sv,x+C[0]*m,y+C[1]*m,420,.75*zv);g.globalCompositeOperation='source-over';
+  return{obr:I,posun:105,uder:t=>t<N?0:Math.exp(-((t-N)%3.2)*2.2),kresli(g,t,x,y,m){const c=(t-N+32)%3.2,zv=t>=N?Math.exp(-c*2.2):0,zost=t<N?N-t:Math.max(0,3.2-c),tr=zv>.12?Math.sin(t*95)*9*zv:0;x+=tr;
+   scenaObr(g,I[0],x,y,1080*m,1920*m);g.globalCompositeOperation='lighter';g.globalAlpha=.4*zv;g.drawImage(I[0],x,y,1080*m,1920*m);ziar(g,sv,x+C[0]*m,y+C[1]*m,420,.5*zv);g.globalCompositeOperation='source-over';
    const X=x+C[0]*m,Y=y+C[1]*m,nula=zv>.25,a=nula?0:-2*Math.PI*zost/3.2;
    for(let k=0;k<3;k++){const s=(c*1.6+k/3)%1,v=zv*(1-s);g.globalAlpha=v;g.strokeStyle='#ff8a6a';g.lineWidth=9;for(const q of[0,Math.PI]){g.beginPath();g.arc(X,Y,(225+190*s)*m,q-.42,q+.42);g.stroke()}}
-   g.globalAlpha=1;g.font=`700 ${42*m}px JB`;g.textAlign='center';g.fillStyle=nula?'#ff6a5a':'#ffd0c8';g.fillText(`0:0${nula?0:Math.ceil(zost)}`,X,y+(756.8+15)*m);
-   g.save();g.translate(X,Y);g.rotate(a);g.shadowColor='#0006';g.shadowBlur=12;g.shadowOffsetY=7;g.fillStyle='#d0202e';g.beginPath();g.roundRect(-5*m,-L*m,10*m,(L+28)*m,5);g.fill();g.beginPath();g.arc(0,0,14*m,0,7);g.fill();g.restore()}}},
+   g.globalAlpha=1;
+   g.save();g.translate(X,Y);g.rotate(a);g.shadowColor='#0006';g.shadowBlur=12;g.shadowOffsetY=7;g.fillStyle='#d0202e';g.beginPath();g.roundRect(-5*m,-L*m,10*m,(L+28)*m,5);g.fill();g.beginPath();g.arc(0,0,14*m,0,7);g.fill();g.restore();
+   g.fillStyle='#14181f';g.beginPath();g.roundRect(X-72*m,y+726*m,144*m,62*m,8);g.fill();g.font=`700 ${42*m}px JB`;g.textAlign='center';g.fillStyle=nula?'#ff5a4a':'#ffd0c8';g.fillText(`0:0${nula?0:Math.ceil(zost)}`,X,y+(756.8+15)*m);}}},
  // Z knihy vyletujú otázniky
  otazniky(){const I=[obr('z-ota-0.jpg'),obr('z-otazniky.png')],rn=nahoda(11),N=90,P=Array.from({length:N},(_,i)=>({o:i/N,a:(rn()-.5)*2,c:i%6,w:rn()*6,s:.55+.75*rn(),r:(rn()-.5)*.9}));
   return{obr:I,uder:()=>0,kresli(g,t,x,y,m){scenaObr(g,I[0],x,y,1080*m,1920*m);const sv=this.sv??=bod('255,230,160');g.globalCompositeOperation='lighter';ziar(g,sv,x+540*m,y+1080*m,330,.3+.12*Math.sin(t*5));g.globalCompositeOperation='source-over';

@@ -1477,7 +1477,7 @@ export const REELS = {
   // Koniec videí 15. až 28. 2. 2027
 
   'fakticka/plna-sala': () => ({
-    obraz: { typ: 'scena', scena: ['f2-sal-0', 'f2-sal'], posun: 95, body: [['49 zo 4 842 hlasovaní', 540, 740, '#fff']], nadpis: "Koľkokrát bolo v sále všetkých 150 poslancov?", velkostNadpisu: 78, vy: 1385, veta: "Len pri 49 hlasovaniach od októbra 2023.", zaver: "Podarilo sa to len v piatich dňoch.", zdroj: "Zdroj: nrsr.sk, stav k 15. 12. 2026" },
+    obraz: { typ: 'zaciatok', pohyb: 'sala', cislo: ["Len 49-krát", "bolo v sále všetkých 150 poslancov"], velkost: 150, velkostVety: 54, veta: "Zo 4 842 hlasovaní od októbra 2023", zaver: "Podarilo sa to len v piatich dňoch.", otazka: "Čakali by ste viac alebo menej?", zdroj: "Zdroj: nrsr.sk, stav k 15. 12. 2026" },
     text: "Všetkých 150 poslancov bolo prítomných len pri 49 zo 4 842 hlasovaní od októbra 2023.\n\nPodarilo sa to v piatich dňoch. Najviac takých hlasovaní, 23, bolo 1. decembra 2026.\n\nČakali by ste viac alebo menej?\n\nZdroj: hlasovania Národnej rady na nrsr.sk, stav k 15. 12. 2026, prezentácie sa nepočítajú",
     tagy: "#slovensko #parlament #narodnarada #hlasovanie #cisla",
   }),
@@ -1492,7 +1492,7 @@ export const REELS = {
     tagy: "#slovensko #parlament #kviz #volby #hlasovanie",
   }),
   'fakticka/rokovanie-po-polnoci': () => ({
-    obraz: { typ: 'scena', scena: ['f2-noc-0', 'f2-noc'], posun: 45, body: [['9 nocí', 540, 1010, '#fff']], nadpis: "V koľkých nociach poslanci rečnili po polnoci?", velkostNadpisu: 76, vy: 1385, veta: "V 9 nociach od októbra 2023.", zaver: "Zaznamenali to prepisy rozpravy.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, december 2026" },
+    obraz: { typ: 'zaciatok', pohyb: 'noc', cislo: ["V 9 nociach", "rečnili poslanci po polnoci"], velkost: 150, veta: "Od októbra 2023 do decembra 2026", zaver: "Zaznamenali to prepisy rozpravy.", otazka: "Dokážete o polnoci ešte sústredene počúvať?", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, december 2026" },
     text: "Od októbra 2023 pokračovala rozprava v parlamente po polnoci v deviatich nociach.\n\nSpočítali sme to z časov jednotlivých vystúpení v prepisoch Národnej rady.\n\nDokážete o polnoci ešte sústredene počúvať?\n\nZdroj: prepisy rozpravy na nrsr.sk, december 2026",
     tagy: "#slovensko #parlament #narodnarada #rozprava #noc",
   }),
@@ -1547,7 +1547,7 @@ export const REELS = {
     tagy: "#slovensko #parlament #narodnarada #hlasovanie #pravidla",
   }),
   'fakticka/otazniky': () => ({
-    obraz: { typ: 'kviz3d', scena: ['f2-ota-0', 'f2-ota'], posun: -190, nadpis: "Koľko otáznikov je v prepisoch z parlamentu?", velkostNadpisu: 82, moznosti: ["Asi 6-tisíc", "Asi 56-tisíc", "Asi 560-tisíc"], spravna: 1, vysvetlenie: "Presne 55 901 od októbra 2023.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, december 2026" },
+    obraz: { typ: 'kviz3d', pohyb: 'otazniky', scena: ['f2-ota-0', 'f2-ota'], posun: -190, nadpis: "Koľko otáznikov je v prepisoch z parlamentu?", velkostNadpisu: 82, moznosti: ["Asi 6-tisíc", "Asi 56-tisíc", "Asi 560-tisíc"], spravna: 1, vysvetlenie: "Presne 55 901 od októbra 2023.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, december 2026" },
     text: "V prepisoch vystúpení z Národnej rady je 55 901 otáznikov. Počítali sme od októbra 2023 do decembra 2026.\n\nKoľko z tých otázok malo podľa vás odpoveď?\n\nZdroj: prepisy rozpravy na nrsr.sk, vlastný výpočet, december 2026",
     tagy: "#slovensko #parlament #kviz #narodnarada #rozprava",
   }),
@@ -1585,7 +1585,7 @@ export const REELS = {
     tagy: "#slovensko #parlament #kviz #politika #obcan",
   }),
   'fakticka/casomer': () => ({
-    obraz: { typ: 'scena', scena: ['f2-cas-0', 'f2-cas'], posun: 60, body: [['2 892-krát', 540, 905, '#fff']], nadpis: "Koľkokrát rečníka zastavil časomer?", velkostNadpisu: 78, vy: 1385, veta: "Takmer 2 900-krát od októbra 2023.", zaver: "Po vypršaní času ho preruší.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, december 2026" },
+    obraz: { typ: 'zaciatok', pohyb: 'casomer', cislo: ["2 892-krát", "zastavil rečníka časomer"], veta: "Od októbra 2023 do decembra 2026", zaver: "Po vypršaní času ho preruší.", otazka: "Zmestíte sa do času vy?", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, december 2026" },
     text: "Keď poslancovi v parlamente vyprší čas, časomer ho preruší.\n\nV prepisoch od októbra 2023 do decembra 2026 je to zapísané 2 892-krát.\n\nZmestíte sa do času, keď niečo vysvetľujete?\n\nZdroj: prepisy rozpravy na nrsr.sk, vlastný výpočet, december 2026",
     tagy: "#slovensko #parlament #narodnarada #rozprava #cisla",
   }),
