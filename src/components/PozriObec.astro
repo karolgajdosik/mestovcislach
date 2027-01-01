@@ -3,7 +3,7 @@
 // Údaje pripraví stránka (obec, mestská časť, mesto) – komponent nič nesťahuje pri načítaní stránky okrem fotky do videa.
 import type { VideoData } from '../scripts/video-obce';
 import { KANAL, videaMiesta } from '../lib/videa';
-import { preletMesta, STARE_PRELETY } from '../lib/prelety';
+import { popisPreletu, preletMesta, STARE_PRELETY } from '../lib/prelety';
 import { os, type DataPreletu } from '../scripts/prelet-zivy/os';
 import '../styles/obce.css';
 
@@ -29,7 +29,7 @@ const yt = prazdny ? [] : videaMiesta(Astro.url.pathname);
 <section class="card pv" id="video" aria-labelledby="pv-h" hidden={prazdny}>
   <h2 id="pv-h">{prazdny ? nazov : vyska || zivy || prelet ? `Video a prelet ${nad}` : `Video ${/časť/.test(nad) ? 'o mestskej časti' : /mest/.test(nad) ? 'o meste' : 'o obci'}`}</h2>
   {!prazdny && <p class="pv-vz">{/časť/.test(nad) ? <a href="/videozona/">Filmy z dát a krátke videá vo Videozóne →</a> : <a href={`/videozona/?m=${encodeURIComponent(Astro.url.pathname.replace(/\/?$/, '/'))}`}>Pozrite si aj nový film vo Videozóne →</a>}</p>}
-  {vyska && <a class="pv-vyska" href={`/videozona/?prelet=${vyska.slug}`}><img src={vyska.obal} alt="" loading="lazy" decoding="async" width="960" height="396" /><span><b>{vyska.nazov} z výšky</b><small>Prelet nad pamiatkami s hlasom, {Math.floor(vyska.trv / 60)}:{String(vyska.trv % 60).padStart(2, '0')}</small></span></a>}
+  {vyska && <a class="pv-vyska" href={`/videozona/?prelet=${vyska.slug}`}><img src={vyska.obal} alt="" loading="lazy" decoding="async" width="960" height="396" /><span><b>{vyska.nazov} z výšky</b><small>{popisPreletu(vyska)}</small></span>{vyska.dron && <em>Záber: {vyska.dron} / Pexels</em>}</a>}
   {zivy && <button type="button" class:list={['pv-vyska', 'pv-zivy', !foto && 'pv-bez']} data-zivy={JSON.stringify(zivy)}>{foto && <img src={foto.u} alt="" loading="lazy" decoding="async" width="960" height="396" referrerpolicy="no-referrer" />}<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg></i><span><b>{zivy.n} z výšky</b><small>{sHlasom}{Math.floor(dlzka / 60)}:{String(dlzka % 60).padStart(2, '0')}</small></span>{foto?.a && <em>Foto: {foto.a}{foto.l && `, ${foto.l}`}</em>}</button>}
   <div class="pv-mriezka">
     {video && <div class="pv-video" data-video={JSON.stringify(video)}>
@@ -108,8 +108,8 @@ const yt = prazdny ? [] : videaMiesta(Astro.url.pathname);
   .pv-zivy.pv-bez { min-height: 210px; background: linear-gradient(160deg, #1d4f7c, #0b1531 70%); }
   .pv-zivy i { position: absolute; right: 20px; bottom: 18px; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #ffcf5a; color: #101626; } .pv-zivy i svg { width: 30px; height: 30px; fill: currentColor; }
   .pv-zivy span { padding-right: 96px; }
-  .pv-zivy em { position: absolute; top: 10px; right: 14px; max-width: 60%; font-size: 0.72rem; font-style: normal; text-shadow: 0 1px 4px #000; }
-  @media (max-width: 600px) { .pv-zivy img { aspect-ratio: 16 / 10; } }
+  .pv-vyska em { position: absolute; top: 10px; right: 14px; max-width: 60%; font-size: 0.72rem; font-style: normal; text-shadow: 0 1px 4px #000; }
+  @media (max-width: 600px) { .pv-vyska img { aspect-ratio: 16 / 10; } }
   .pv-mriezka { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
   /* položky mriežky nesmú rásť podľa obsahu (dlhý pás zastávok by roztiahol mapu na tisíce px) */
   .pv-mriezka > * { min-width: 0; }
