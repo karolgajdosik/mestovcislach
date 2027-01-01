@@ -290,7 +290,7 @@ def pribeh_video_na_facebook(u: dict, p: dict, videa: list[Path]) -> list[str]:
     for c in casti:
         von.append(str(volaj("POST", f"{u['fb']}/video_stories", u["token"], upload_phase="finish", video_id=c)["post_id"]))
         for _ in range(40):  # ďalšia časť až po tejto, aby odpoveď nevyšla pred otázkou
-            stav = volaj("GET", c, u["token"], fields="status").get("status", {})
+            stav = stav_videa(u, c)
             if stav.get("publishing_phase", {}).get("status") == "complete":
                 break
             if "error" in (stav.get("video_status"), *(stav.get(f, {}).get("status") for f in ("uploading_phase", "processing_phase", "publishing_phase"))):
@@ -350,6 +350,17 @@ def pozvi_na_facebooku(u: dict, p: dict, video_id: str) -> None:
         print(f"::warning::{p['id']}: fb pozvánka pre partnera neodišla: {e}")
 
 
+def stav_videa(u: dict, video_id: str) -> dict:
+    """Stav prijatého videa. Meta ho občas ešte nenájde (1. 1. 2027, kód 100/33, video pritom vyšlo), preto chyba čítania znamená len čakať ďalej."""
+    try:
+        return volaj("GET", video_id, u["token"], fields="status").get("status", {})
+    except Chyba as e:
+        if OBMEDZENIE & {getattr(e, "kod", None)}:
+            raise
+        print(f"::warning::stav videa sa zatiaľ nedá prečítať: {e}")
+        return {}
+
+
 def reel_na_facebook(u: dict, p: dict, video: Path) -> str:
     text_facebook(u, p)
     if (na_vysku := video.with_name("video-fb.mp4")).exists():  # Facebook berie len 9 : 16, Instagram aj 4 : 5
@@ -358,7 +369,7 @@ def reel_na_facebook(u: dict, p: dict, video: Path) -> str:
     nahraj(v["upload_url"], u["token"], video)
     s_oznacenim(p, lambda ai: s_odkazom(u, p, lambda text: volaj("POST", f"{u['fb']}/video_reels", u["token"], upload_phase="finish", video_id=v["video_id"], video_state="PUBLISHED", description=text, **ai)))
     for _ in range(40):  # Meta prijme video hneď, ale spracuje ho až potom
-        stav = volaj("GET", v["video_id"], u["token"], fields="status").get("status", {})
+        stav = stav_videa(u, v["video_id"])
         if stav.get("publishing_phase", {}).get("status") == "complete":
             if p.get("titulka"):
                 titulka_na_facebook(u, p, str(v["video_id"]), video.with_name("obal.jpg"))
