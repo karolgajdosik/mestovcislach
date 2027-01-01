@@ -795,9 +795,10 @@
     [8.4, "Miest má najviac zo všetkých krajov.", "Miest má najviac zo všetkých krajov."]
   ],
   "reels-fakticka/plna-sala": [
-    [0.3, "Koľkokrát bolo v sále všetkých stopäťdesiat poslancov?", "Koľkokrát bolo v sále všetkých 150 poslancov?"],
-    [3.8, "Len pri štyridsiatich deviatich hlasovaniach v piatich dňoch.", "Len pri 49 hlasovaniach v 5 dňoch."],
-    [8.6, "Hlasovaní bolo vyše štyritisíc osemsto.", "Hlasovaní bolo vyše 4800."]
+    [0.05, "Len štyridsaťdeväťkrát bolo v sále všetkých stopäťdesiat poslancov.", "Len 49-krát bolo v sále všetkých 150 poslancov."],
+    [4.1, "Hlasovaní bolo vyše štyritisíc osemsto.", "Hlasovaní bolo vyše 4800."],
+    [6.8, "Podarilo sa to len v piatich dňoch.", "Podarilo sa to len v piatich dňoch."],
+    [9.2, "Čakali by ste viac alebo menej?", "Čakali by ste viac alebo menej?"]
   ],
   "reels-fakticka/styri-symboly": [
     [0.3, "Koľko štátnych symbolov má Slovensko?", "Koľko štátnych symbolov má Slovensko?"],
@@ -808,9 +809,10 @@
     [6.7, "Do desiatej večer. Volí sa od siedmej ráno.", "Do desiatej večer. Volí sa od 7 ráno."]
   ],
   "reels-fakticka/rokovanie-po-polnoci": [
-    [0.3, "V koľkých nociach poslanci rečnili po polnoci?", "V koľkých nociach poslanci rečnili po polnoci?"],
-    [4, "Od októbra dvetisíc dvadsaťtri v deviatich.", "Od októbra 2023 v 9."],
-    [8.5, "Vyplýva to z prepisov rozpravy.", "Vyplýva to z prepisov rozpravy."]
+    [0.05, "V deviatich nociach rečnili poslanci po polnoci.", "V deviatich nociach rečnili poslanci po polnoci."],
+    [3.7, "Počítali sme od októbra dvetisíc dvadsaťtri.", "Počítali sme od októbra 2023."],
+    [6.7, "Vyplýva to z prepisov rozpravy.", "Vyplýva to z prepisov rozpravy."],
+    [9.1, "Dokážete o polnoci ešte sústredene počúvať?", "Dokážete o polnoci ešte sústredene počúvať?"]
   ],
   "reels-fakticka/spravodajca": [
     [0.3, "Kto hovorí hneď po autorovi zákona?", "Kto hovorí hneď po autorovi zákona?"],
@@ -890,8 +892,10 @@
     [6.7, "Desaťtisíc. Podpísať môže občan od pätnástich rokov.", "10 000. Podpísať môže občan od 15 rokov."]
   ],
   "reels-fakticka/casomer": [
-    [0.3, "Koľkokrát rečníka v parlamente zastavil časomer?", "Koľkokrát rečníka v parlamente zastavil časomer?"],
-    [4, "Od októbra dvetisíc dvadsaťtri takmer dvetisícdeväťstokrát.", "Od októbra 2023 takmer 2900-krát."]
+    [0.05, "Dvetisíc osemsto deväťdesiatdvakrát zastavil rečníka časomer.", "2892-krát zastavil rečníka časomer."],
+    [4.1, "Počítali sme od októbra dvetisíc dvadsaťtri.", "Počítali sme od októbra 2023."],
+    [7, "Po vypršaní času ho preruší.", "Po vypršaní času ho preruší."],
+    [9.2, "Zmestíte sa do času vy?", "Zmestíte sa do času vy?"]
   ],
   "reels-fakticka/trojvrsie": [
     [0.3, "Akej farby je trojvršie v štátnom znaku?", "Akej farby je trojvršie v štátnom znaku?"],

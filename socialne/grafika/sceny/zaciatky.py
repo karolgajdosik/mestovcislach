@@ -1,5 +1,5 @@
 """Faktická poznámka, videá s pohybom od prvej sekundy (šablóna zaciatok a kviz3d s pohybom v reels.js): python3 zaciatky.py pots|sals|nocs|otas|cass (náhľad PCT=35).
-Scény sú v f2.py, tu sa z nich len vyberie to, čo sa hýbe, a vykreslí po polohách. Hotové obrázky rovno uloží do socialne/grafika ako z-<názov>-<poloha>.jpg a bodky do z-<názov>.json."""
+Scény sú v f2.py, tu sa z nich len vyberie to, čo sa hýbe, a vykreslí po polohách. Hotové obrázky rovno uloží do socialne/grafika ako z-<názov>-<poloha>.jpg."""
 import re
 from importlib import import_module
 globals().update({k:v for k,v in vars(import_module('f2')).items() if not k.startswith('__')})
@@ -29,7 +29,7 @@ def polohy(nazov,n,nastav,pas=None,g=.45):
         else:zaklad=im
         ziara(im,g).save(f'{PRAC}/o/{m}.jpg',quality=90)
         if HOT:shutil.copy(f'{PRAC}/o/{m}.jpg',KAM)
-    if HOT:shutil.copy(f'{PRAC}/o/z-{nazov}-0.json',f'{KAM}/z-{nazov}.json')
+
 if W=='pots': # tlieskajúce ruky, 0 = otvorené, 6 = dotyk
     _o=osoba;osoba=lambda *a,**k:V.append(_o(*a,**k))
     blok('pot',("ruka(s,-1.15,4.15,-1,'#23365e');ruka(s,1.15,4.15,1,'#c8102e')","RU=[ruka(s,-1.15,4.15,-1,'#23365e'),ruka(s,1.15,4.15,1,'#c8102e')]"),("konfety(s,70,.4,1.6,8.3);",""))
@@ -55,6 +55,7 @@ if W=='nocs': # sova krúti hlavou a žmurkne, písmená z kreslí až video
         for o in OC:o.hide_render=f==5
     s.an('sova',(-2.1,-4.7,4.5));bpy.context.view_layer.update();v=world_to_camera_view(s.sc,s.c,Vector((-2.1,-4.7,4.3)));print(v)
     polohy('noc',6,na,(max(0,v.x-.13),v.x+.13,1-v.y-.1,1-v.y+.08),.6)
+# z-ota-0 treba ešte preniesť cez vloz.py (vyhladí horizont), z-otazniky.png skopírovať z $GRAFIKA/o ručne
 if W=='otas': # kniha bez otáznikov a hárok s otáznikmi (6 farieb x 4 natočenia)
     blok('ota',("for i in range(110)","for i in range(0)"));s.an('kniha',(0,.5,z+.5));polohy('ota',1,lambda f:None)
     s=S('fakticka',**RS);s.lights(.9,9);s.area((0,-9,6),(0,0,3),6,700,(1,.95,.88),True)
