@@ -376,9 +376,9 @@ export const REELS = {
   'doplatky/co-este-hradi-poistovna': (D) => {
     const P = D.pomocky;
     return {
-      kontrola: P.spolu === 4316,
-      obraz: { typ: 'scena', scena: ['j3-pom-1-0', 'j3-pom-1'], nadpis: 'Čo všetko hradí poisťovňa okrem liekov?', velkostNadpisu: 80, cislo: P.spolu, vy: 1385, veta: 'zdravotníckych pomôcok bolo v zozname', zaver: 'Predpisuje ich lekár na poukaz.', zdroj: 'Zdroj: MZ SR, zoznam od 1. 10. 2026' },
-      text: `Poisťovňa nehradí len lieky. V zozname platnom od 1. októbra 2026 bolo aj ${cis(P.spolu)} zdravotníckych pomôcok: obväzy, okuliare, ortézy, barly, načúvacie prístroje či vozíky.\n\nPredpisuje ich lekár na poukaz. Pri každej je určené, koľko zaplatí poisťovňa a ako často na ňu máš nárok.\n\nVedel si to?\n\nZdroj: Ministerstvo zdravotníctva SR, zoznam kategorizovaných zdravotníckych pomôcok od 1. 10. 2026`,
+      kontrola: P.od === '2027-01-01' && P.spolu === 4357,
+      obraz: { typ: 'scena', scena: ['j3-pom-1-0', 'j3-pom-1'], nadpis: 'Čo všetko hradí poisťovňa okrem liekov?', velkostNadpisu: 80, cislo: P.spolu, vy: 1385, veta: 'zdravotníckych pomôcok je v zozname', zaver: 'Predpisuje ich lekár na poukaz.', zdroj: 'Zdroj: MZ SR, zoznam od 1. 1. 2027' },
+      text: `Poisťovňa nehradí len lieky. V zozname platnom od 1. januára 2027 je aj ${cis(P.spolu)} zdravotníckych pomôcok: obväzy, okuliare, ortézy, barly, načúvacie prístroje či vozíky.\n\nPredpisuje ich lekár na poukaz. Pri každej je určené, koľko zaplatí poisťovňa a ako často na ňu máš nárok.\n\nVedel si to?\n\nZdroj: Ministerstvo zdravotníctva SR, zoznam kategorizovaných zdravotníckych pomôcok od 1. 1. 2027`,
       tagy: '#slovensko #doplatkyliekov #zdravie #pomocky #poistovna',
     };
   },
@@ -930,7 +930,7 @@ export const REELS = {
   'doplatky/sestra-pride-domov': (D) => {
     const O = D.odbory.ados;
     return {
-      kontrola: O.pocet === 289 && O.miest === 149,
+      kontrola: O.pocet === 289 && O.miest === 150,
       obraz: { typ: 'scena', scena: ['j6-ado-0', 'j6-ado'], nadpis: 'Môže zdravotná sestra prísť až domov?', velkostNadpisu: 84, vy: 1385, veta: 'Áno. Návštevu navrhne tvoj lekár.', zaver: `Agentúry pôsobia v ${O.miest} mestách a obciach.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
       text: `Blízky sa vrátil z nemocnice a potrebuje preväzy alebo injekcie? Sestra môže prísť za ním domov.\n\nZabezpečujú to agentúry domácej ošetrovateľskej starostlivosti, skrátene ADOS. Na Slovensku majú ${O.pocet} pracovísk v ${O.miest} mestách a obciach:\n\n${O.kraje.map(([n, p]) => `• ${n}: ${p}`).join('\n')}\n\nAko na to? Opýtaj sa všeobecného lekára, ten starostlivosť navrhne. Čo presne hradí poisťovňa, ti povie agentúra vopred.\n\nPošli to niekomu, kto sa doma o niekoho stará.\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
       tagy: '#slovensko #doplatkyliekov #zdravie #ados #starostlivost',

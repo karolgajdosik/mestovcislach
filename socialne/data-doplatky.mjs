@@ -19,7 +19,7 @@ export async function nacitaj(koren) {
   const body = lekarne.filter((l) => l.g).map((l) => l.g);
   const full = json('data/full.json'), skupiny = full.groups.map((g) => g.i.map((x) => x.dop).filter((d) => d != null)), balenia = skupiny.flat();
   const rozdiely = skupiny.filter((s) => s.length > 1).map((s) => Math.max(...s) - Math.min(...s));
-  const prvy = Object.values(json('data/history/2025-01.json')).map((x) => x[2]).filter((d) => d != null);
+  const PRIEMER_2025 = 14.102367831541219; // priemer 4 464 balení v zozname z januára 2025; história v repozitári drží len 24 mesiacov, súbor tam už nie je
   const priemer = (a) => a.reduce((s, x) => s + x, 0) / a.length;
   const kosik = citaj('site/data/index-doplatkov.csv').trim().split('\n').pop().split(';');
   const mzda = Number(citaj('scripts/build_pages.py').match(/^ {4}2027: ([\d.]+),/m)[1]);
@@ -55,9 +55,11 @@ export async function nacitaj(koren) {
   const pediatri = Object.entries(KRAJ).map(([k, n]) => { const p = dorast.filter((x) => x.includes(k)).length, d = DETI(n); return { n: n.replace(' kraj', ''), p, deti: d, na1: d / p }; }).sort((x, y) => x.na1 - y.na1);
   // Odborné ambulancie na 16. až 31. januára 2027: odbor sa berie ako celá položka, ráta sa len zariadenie s „ambulanciou“ v názve (bez jednodňovej starostlivosti, stacionárov a laboratórií), časti Bratislavy a Košíc sú jedno mesto
   const poloha = (n) => { const o = obce.filter((q) => (q.n === n || q.n.replace(' - ', '-') === n) && q.p).sort((q, w) => w.obyv - q.obyv)[0]; return o ? o.p : null; };
+  // Ambulancia bez adresy: obec je v názve medzi čiarkami, pred ňou však býva aj ulica („ADOS, Riečna, Tomášovce“) alebo zvyšok odboru („…, balneológie a liečebnej rehabilitácie, …“).
+  const nazvyObci = new Set(obce.map((o) => o.n)), zNazvu = (t) => t.split(',').slice(1).map((c) => mestoZ(c.trim())).find((c) => nazvyObci.has(c)) ?? '';
   const odbor = (n, vsetko = false) => {
     const l = lekari.lekari.filter((x) => (lekari.odbory[x[4]] ?? '').split(/,\s*/).some((y) => y.toLowerCase() === n) && (vsetko || /ambulanc/i.test(x[2].split(',')[0]))), m = {};
-    for (const x of l) { const n2 = mestoZ(x[3]) || (x[2].split(',')[1] ?? '').trim(); if (n2) m[n2] = (m[n2] ?? 0) + 1; }
+    for (const x of l) { const n2 = mestoZ(x[3]) || zNazvu(x[2]); if (n2) m[n2] = (m[n2] ?? 0) + 1; }
     return { pocet: l.length, miest: Object.keys(m).length, kraje: Object.entries(KRAJ).map(([k, n2]) => [n2.replace(' kraj', ''), l.filter((x) => x.includes(k)).length]).sort((x, y) => y[1] - x[1]), mesta: Object.entries(m).sort((x, y) => y[1] - x[1]).map(([n2, p]) => [n2, p, poloha(n2)]) };
   };
   const odbory2 = { psychiater: odbor('detská psychiatria'), reuma: odbor('reumatológia'), endo: odbor('endokrinológia'), koza: odbor('dermatovenerológia'), bolest: odbor('algeziológia'), logoped: odbor('klinická logopédia'), alergia: odbor('klinická imunológia a alergológia'), oci: odbor('oftalmológia'), geriater: odbor('geriatria'), strojcek: odbor('čeľustná ortopédia'), ados: odbor('domáca ošetrovateľská starostlivosť', true), rezonancia: odbor('magnetická rezonancia', true),
@@ -111,7 +113,7 @@ export async function nacitaj(koren) {
     nove: { pocet: nove.zaznamy.length, od: den(nove.od), do: den(nove.datum), odbory: Object.entries(odbory).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'sk')) },
     kraje, obce: obce.filter((o) => o.p).map((o) => ({ ...o, km: Math.min(...body.map((b) => km(o.p, b))) })),
     lekarni: lekarne.length, lekarneDen: den(reg.datum), zoznamDen: den(full.platnostIso), novyRok: json('data/novy_rok.json'),
-    balenia: full.groups.reduce((s, g) => s + g.i.length, 0), bezDoplatku: balenia.filter((d) => d === 0).length, priemer: priemer(balenia), priemer2025: priemer(prvy),
+    balenia: full.groups.reduce((s, g) => s + g.i.length, 0), bezDoplatku: balenia.filter((d) => d === 0).length, priemer: priemer(balenia), priemer2025: PRIEMER_2025,
     skupin: rozdiely.length, rozdielAspon: (eur) => rozdiely.filter((r) => r >= eur - 1e-9).length, kosik,
     kupele: { den: den(kup.datum), zariadeni: kup.kupele.length, miesta: [...new Set(kup.kupele.map((x) => x.m))].sort((a, b) => a.localeCompare(b, 'sk')) },
     ambulancie: { den: den(lekari.datum), dospeli: dosp.length, deti: dorast.length, body: dosp.filter((l) => l[0]).map((l) => [l[0], l[1]]), kraje: vKrajoch(dosp) }, zubov: zub.length, zubariKraje: vKrajoch(zub), zubari: vKrajoch(zub).map((x) => [x.n, x.na10]),
