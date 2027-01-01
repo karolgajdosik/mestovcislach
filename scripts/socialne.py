@@ -440,11 +440,11 @@ def odkazy(u: dict, p: dict) -> None:
 def zvuk_naozaj(u: dict, p: dict) -> list[str]:
     """Zmeria zvuk videa, ktoré Facebook a Instagram naozaj prehrávajú, a vráti, kde ho nepočuť (Meta ho mohla stlmiť). Len číta."""
     zle = []
-    for siet, pole in (("fb", "source,status"), ("ig", "media_url")):
-        if not p[siet] or p[siet] == PREBIEHA:
-            continue
+    # Príbeh má na každej sieti zoznam čísel, jedno za každý obrázok či video.
+    kusy = [(siet, pole, x) for siet, pole in (("fb", "source,status"), ("ig", "media_url")) if p[siet] and p[siet] != PREBIEHA for x in (p[siet] if isinstance(p[siet], list) else [p[siet]])]
+    for siet, pole, cislo in kusy:
         try:
-            v = volaj("GET", p[siet], u["token"], fields=pole)
+            v = volaj("GET", cislo, u["token"], fields=pole)
             adresa = v.get("source") or v.get("media_url") or ""
             if not re.match(r"https://[a-z0-9.-]+\.(?:fbcdn\.net|cdninstagram\.com)/", adresa):
                 print(f"{p['id']}: {siet} zvuk: sieť video na meranie nedala (pri Instagrame to môže znamenať autorské práva)")
@@ -482,6 +482,8 @@ def overenie(token: str, stranka: str, teraz: dt.datetime | None = None) -> list
                     zle += [f"{w.nazov}: {c}" for c in zvuk_naozaj(u, p)]
                 except Chyba as e:
                     print(f"::warning::{w.nazov}: {p['id']} sa nedá overiť: {e}")
+                except Exception as e:  # noqa: BLE001 – chyba pri jednom kuse nesmie potichu zastaviť kontrolu ostatných
+                    zle.append(f"{w.nazov}: {p['id']} sa po vydaní neoveril, chyba v kontrole ({type(e).__name__})")
     return zle
 
 
