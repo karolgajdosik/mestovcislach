@@ -144,6 +144,10 @@ Keď Instagram odmietne nahrať video, robot to skúsi trikrát. Ak neuspeje, vr
 Secrets repozitára: `META_TOKEN` (kľúč s právami na stránku a Instagram) a nepovinné `FB_STRANKA_ID` (inak sa stránka nájde podľa názvu). Účet na Instagrame sa nájde cez prepojenú stránku.
 Obrázky si Meta sťahuje z verejného repozitára (raw.githubusercontent.com), preto nezaberajú limit súborov Cloudflare Pages. Stavy zverejnenia robot ukladá so značkou `[CF-Pages-Skip]`, aby sa kvôli nim nenasadzoval web. Bez značky idú len zverejnené videá Mesta v číslach, tie web ukazuje. Keď web začne ukazovať aj niečo iné z `socialne/`, treba upraviť `meni_web` v `scripts/socialne.py`.
 
+**Zmeny, ktoré sa webu netýkajú.** Pull request, ktorý mení len `scripts/`, `.github/` alebo priečinky v `socialne/`, ktoré web nečíta (napríklad `mesto-dna`), má mať `[CF-Pages-Skip]` na začiatku každého commitu aj v názve. Inak Cloudflare zbytočne stavia celý web dvakrát. Web číta `socialne/reels`, `youtube`, `web`, `prelety` a `dohody.json`, tie značku mať nesmú.
+
+**Keď nasadenie webu zlyhá**, príspevky to nezastaví: robot berie plán aj obrázky priamo z vetvy `main` na GitHube. Na webe zatiaľ ostáva posledná úspešná verzia. Ak rovnaký obsah v náhľade pull requestu prešiel, najskôr ide o jednorazovú chybu na strane Cloudflare a stačí „Retry deployment“ alebo ďalšia zmena v `main`.
+
 ## Čísla z príspevkov
 
 Workflow `socialne-statistiky.yml` každú hodinu spustí `scripts/socialne_statistiky.py` a uloží `siete.json` na vetvu `siete-data`
