@@ -155,6 +155,13 @@ polovica kľúča je `socialne/siete-data.pem`, súkromnú má len Riadiace cent
 V tom istom behu sa čítajú aj návštevy všetkých webov za dnešok a dva dni dozadu (`scripts/navstevy_webov.py`), aj tie idú len do `neverejne.cms`.
 Vďaka tomu ich tlačidlo Synchronizovať v Riadiacom centre obnoví pri každom ťuknutí bez platených minút.
 
+## Skrývanie nadávok a spamu
+
+`scripts/socialne_moderovanie.py` v tom istom behu posúdi komentáre pod našimi príspevkami. Hrubú nadávku a spam skryje (nemaže), drsnejšie slovo a bežný odkaz
+len označí pre Riadiace centrum, kritiku nechá tak. Komentár, ktorý majiteľ znova zobrazí, už neskryje. Keď by ich naraz bolo viac než päť, neskryje nič a ohlási to.
+Kľúč na to potrebuje `pages_manage_engagement` a `instagram_manage_comments`, bez nich sa len zapíše, čo by sa skrylo. Cudzie skupiny Meta cez API nesprístupňuje.
+Zmenu pravidiel najprv schvaľuje majiteľ.
+
 ## Sledované profily (námety)
 
 `socialne/sledovane.json` je zoznam cudzích verejných profilov, z ktorých čerpáme námety: `instagram` (mená účtov), `youtube` (ID kanálov) a `weby` (adresy RSS). `scripts/socialne_sledovane.py` ich raz za deň prečíta v rámci workflowu „Sociálne siete – čísla“, po zmene zoznamu pri najbližšom behu. Instagram ide cez Business Discovery s naším kľúčom, preto len firemné a tvorcovské účty; Facebook sa nečíta.
