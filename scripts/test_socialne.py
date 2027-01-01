@@ -808,5 +808,26 @@ class Obsah(unittest.TestCase):
             dt.date.fromisoformat(q["datum"])
 
 
+class PoVydani(unittest.TestCase):
+    """Zvuk sa meria v každom videu príbehu (zoznam čísel) a chyba pri jednom kuse nezastaví kontrolu ostatných."""
+
+    def test_pribeh_ma_zoznam_cisel(self):
+        pytane = []
+        with mock.patch.object(s, "volaj", lambda m, c, t, **d: pytane.append(c) or {}), mock.patch("builtins.print"):
+            s.zvuk_naozaj(U, p(fb=["1", "2"], ig=["3", "4"]))
+            s.zvuk_naozaj(U, p(fb="5", ig=s.PREBIEHA))
+        self.assertEqual(pytane, ["1", "2", "3", "4", "5"])
+
+    def test_chyba_kontroly_sa_nahlasi(self):
+        w = next(x for x in s.REELS if x.id == "mesto")
+        kusy = [p("a", fb="1", ig="2"), p("b", fb="3", ig="4")]
+        with mock.patch.object(s, "WEBY", []), mock.patch.object(s, "PRIBEHY", []), mock.patch.object(s, "REELS", [w]), mock.patch.object(s, "nacitaj", lambda w: kusy), \
+                mock.patch.object(s, "ucty", lambda *a: U), mock.patch.object(s, "hotove", lambda q: True), \
+                mock.patch.object(s, "zvuk_naozaj", mock.Mock(side_effect=[AttributeError("x"), ["b: ticho"]])):
+            zle = s.overenie("t", "1", dt.datetime(2027, 1, 11, 20, tzinfo=dt.timezone.utc))
+        self.assertEqual(len(zle), 2)
+        self.assertIn("AttributeError", zle[0])
+
+
 if __name__ == "__main__":
     unittest.main()
