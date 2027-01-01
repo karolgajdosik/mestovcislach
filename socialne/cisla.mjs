@@ -36,6 +36,10 @@ export const CISLA = {
   'mesto/polovica-slovenska': (m) => { const l = m.obce.map((o) => o.l).sort((a, b) => b - a), p = sucet(l) / 2; let s = 0, n = 0; while (s < p) s += l[n++]; return [[n, n - 1].map((x) => `žije v ${x} obciach`), `Bratislava (${cis(m.ludi('582000'))})`, `Košice (${cis(m.ludi('599981'))})`]; },
   'mesto/jeden-v-domacnosti': (m) => { const o = Object.values(m.json('sodb2.json').obce).filter((x) => x.dom?.n), n = sucet(o.map((x) => x.dom.n)), j = sucet(o.map((x) => (x.dom.n * x.dom.jedn) / 100)); return [`V ${zo100(j, n)} zo 100`, `asi ${Math.round(j / 5000) * 5}-tisíc`]; },
   'mesto/kolko-odpadu': (m) => { const o = m.json('odpad.json'), x = m.obce.map((q) => ({ l: q.l, k: o.obce[q.kod]?.[o.rok]?.kg_zmes })).filter((q) => q.k != null), p = Math.round(sucet(x.map((q) => q.l * q.k)) / sucet(x.map((q) => q.l))); return [[p, p + 1].map((x) => `za rok ${x} kg`), `ako ${Math.round(p / 5)} plných vriec`]; },
+  'mesto/pezinok-vinice': (m) => {
+    const u = m.json('uzemie.json'), t = m.obce.map((o) => [o.kod, u.obce[o.kod]]).filter(([, x]) => x?.p).map(([k, x]) => [k, (x.ha * (x.p.vin ?? 0)) / 100, x.p]).sort((a, b) => b[1] - a[1]), i = t.findIndex((x) => x[0] === '508179'), [, ha, p] = t[i], spolu = p.vin + p.les;
+    return [`približne ${cis(ha)} hektárov viníc, ${i ? `NESEDÍ ${i + 1}. ` : 'najviac'} zo`, `tvoria ${cis(p.vin, 1)} % územia`, `zaberajú ${cis(p.les, 1)} %, sú to ${Math.abs(spolu - 200 / 3) < 2 ? 'približne dve tretiny' : `NESEDÍ ${cis(spolu, 1)} %`}`, `za rok ${u.rok}`];
+  },
   'mesto/myjava-triedenie': (m) => {
     const o = m.json('odpad.json'), k = new Set(m.json('mesta-statut.json').kody), v = (q) => o.obce[q.kod]?.[o.rok], x = m.obce.filter((q) => v(q)?.triedene != null);
     const t = x.filter((q) => k.has(q.kod) && q.kraj === 'Trenčiansky kraj').sort((a, b) => v(b).triedene - v(a).triedene), i = t.findIndex((q) => q.kod === '504581');
