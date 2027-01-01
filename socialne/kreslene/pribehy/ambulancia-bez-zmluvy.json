@@ -1,0 +1,38 @@
+{
+  "web": "doplatky",
+  "nazov": "Ambulancia so zmluvou a bez zmluvy",
+  "tema": "Poistenie",
+  "nahlad": 2,
+  "vety": [
+    [
+      "Dve ambulancie vedľa seba. V jednej ukážeš preukaz, v druhej platíš. Prečo?",
+      "Dve ambulancie vedľa seba. V jednej ukážeš preukaz, v druhej platíš. Prečo?"
+    ],
+    [
+      "Prvá má zmluvu s tvojou poisťovňou. Vyšetrenie hradené z poistenia zaplatí poisťovňa.",
+      "Prvá má zmluvu s tvojou poisťovňou. Vyšetrenie hradené z poistenia zaplatí poisťovňa."
+    ],
+    [
+      "Druhá ju nemá. Spravidla platíš sám podľa cenníka.",
+      "Druhá ju nemá. Spravidla platíš sám podľa cenníka."
+    ],
+    [
+      "Cenník musí byť vyvesený na viditeľnom mieste.",
+      "Cenník musí byť vyvesený na viditeľnom mieste."
+    ],
+    [
+      "Výnimka je neodkladná pomoc. Tú uhradí poisťovňa aj bez zmluvy.",
+      "Výnimka je neodkladná pomoc. Tú uhradí poisťovňa aj bez zmluvy."
+    ],
+    [
+      "Pri objednávaní sa preto spýtaj, či majú zmluvu s tvojou poisťovňou.",
+      "Pri objednávaní sa preto spýtaj, či majú zmluvu s tvojou poisťovňou."
+    ],
+    [
+      "Svojho lekára nájdeš na webe Doplatky liekov.",
+      "Svojho lekára nájdeš na webe Doplatky liekov."
+    ]
+  ],
+  "text": "Prečo v jednej ambulancii ukážeš len preukaz a v druhej platíš?\n\nRozhoduje zmluva s tvojou zdravotnou poisťovňou:\n\n• so zmluvou: hradené vyšetrenie zaplatí poisťovňa\n• bez zmluvy: spravidla platíš sám podľa cenníka\n• neodkladná starostlivosť: poisťovňa ju uhradí aj ambulancii bez zmluvy\n\nLekár môže mať zmluvu len s niektorou poisťovňou. Pri objednávaní preto povedz, v ktorej si poistený, a opýtaj sa na cenu vopred.\n\nStalo sa ti, že si o platbe zistil až na mieste?\n\nZdroj: zákony č. 581/2004 Z. z., § 8, a č. 578/2004 Z. z., § 79, stav k 31. 12. 2026",
+  "tagy": "#doplatkyliekov #poistovna #ambulancia #lekar #slovensko"
+}
