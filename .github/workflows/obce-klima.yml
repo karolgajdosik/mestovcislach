@@ -26,10 +26,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Od 8. januára nové obdobie: ERA5 mešká asi 5 dní (ODKLAD_DNI v zber_obce_klima.py).
       - name: Treba sťahovať?
         id: treba
         run: |
-          OBD="$(( $(date -u +%Y) - 10 ))–$(( $(date -u +%Y) - 1 ))"
+          ROK=$(date -u -d '7 days ago' +%Y)
+          OBD="$(( ROK - 10 ))–$(( ROK - 1 ))"
           if [ -f data/obce/klima.json ] && [ "$(jq -r '.hotovo' data/obce/klima.json)" = "true" ] && [ "$(jq -r '.obdobie' data/obce/klima.json)" = "$OBD" ]; then
             echo "Klíma $OBD je hotová."; echo "ano=0" >> "$GITHUB_OUTPUT"
           else
@@ -60,6 +62,8 @@ jobs:
           if git diff --cached --quiet; then
             echo "Žiadne nové dáta."
           else
-            git commit -m "Dáta: obce – klíma $(date -u +%Y-%m-%d)"
+            # rozpracovaná časť web nemení, netreba ho zostavovať
+            git diff --cached --quiet -- data/obce/klima.json && SKIP="[CF-Pages-Skip] " || SKIP=""
+            git commit -m "${SKIP}Dáta: obce – klíma $(date -u +%Y-%m-%d)"
             for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push && break; sleep $((i * 5)); done
           fi
