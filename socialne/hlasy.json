@@ -1100,6 +1100,92 @@
     [4.0, "Úrad pri ňom často neposudzuje, či účinkuje.", "Úrad pri ňom často neposudzuje, či účinkuje."],
     [8.5, "Vtedy to musí byť napísané na obale.", "Vtedy to musí byť napísané na obale."]
   ],
+  "reels/kde-zije-viac-deti": [
+    [0.3, "Kde žije na počet ľudí viac detí, v Bratislave či v Košiciach?", "Kde žije na počet ľudí viac detí, v Bratislave či v Košiciach?"],
+    [6.7, "V Bratislave. Je ich tam pätnásť zo sto obyvateľov.", "V Bratislave. Je ich tam 15 zo 100 obyvateľov."]
+  ],
+  "reels/uhadni-radnicu": [
+    [0.3, "Uhádni mesto. Jeho stará radnica stojí uprostred námestia.", "Uhádni mesto. Jeho stará radnica stojí uprostred námestia."],
+    [6.7, "Je to Bardejov. V zozname UNESCO je od roku dvetisíc.", "Je to Bardejov. V zozname UNESCO je od roku 2000."]
+  ],
+  "reels/okres-s-najviac-obcami": [
+    [0.3, "Ktorý slovenský okres má najviac obcí?", "Ktorý slovenský okres má najviac obcí?"],
+    [6.7, "Košice okolie. Je ich v ňom stoštrnásť.", "Košice-okolie. Je ich v ňom 114."]
+  ],
+  "reels/uhadni-tank": [
+    [0.3, "Uhádni mesto. Má drevený kostolík aj historický tank.", "Uhádni mesto. Má drevený kostolík aj historický tank."],
+    [6.7, "Je to Svidník. Neďaleko je Duklianske bojisko.", "Je to Svidník. Neďaleko je Duklianske bojisko."]
+  ],
+  "reels/treti-najludnatejsi-okres": [
+    [0.3, "Ktorý okres je po Bratislave a Košiciach najľudnatejší?", "Ktorý okres je po Bratislave a Košiciach najľudnatejší?"],
+    [6.7, "Prešov. Žije v ňom stosedemdesiatšesťtisíc ľudí.", "Prešov. Žije v ňom 176 tisíc ľudí."]
+  ],
+  "reels/uhadni-drevenice": [
+    [0.3, "Uhádni mesto. Má drevenice z UNESCO a vyrába papier.", "Uhádni mesto. Má drevenice z UNESCO a vyrába papier."],
+    [6.7, "Je to Ružomberok. Patrí k nemu osada Vlkolínec.", "Je to Ružomberok. Patrí k nemu osada Vlkolínec."]
+  ],
+  "reels/kde-castejsie-mrzne": [
+    [0.3, "Kde častejšie mrzne, v Žiline alebo na Sliači?", "Kde častejšie mrzne, v Žiline alebo na Sliači?"],
+    [6.7, "Na Sliači, stodvadsaťpäť dní za rok. V Žiline stošesť.", "Na Sliači, 125 dní za rok. V Žiline 106."]
+  ],
+  "reels/rieka-v-nazvoch": [
+    [0.3, "Ktorá rieka je v názvoch slovenských obcí najčastejšie?", "Ktorá rieka je v názvoch slovenských obcí najčastejšie?"],
+    [6.7, "Váh. V názve ho má trinásť obcí a miest.", "Váh. V názve ho má 13 obcí a miest."]
+  ],
+  "reels/nitra-alebo-trencin-vzduch": [
+    [0.3, "Kde je čistejší vzduch, v Nitre alebo v Trenčíne?", "Kde je čistejší vzduch, v Nitre alebo v Trenčíne?"],
+    [6.7, "O kúsok v Nitre. Meracia stanica tam zachytí menej prachu.", "O kúsok v Nitre. Meracia stanica tam zachytí menej prachu."]
+  ],
+  "reels/uhadni-kupele-na-vahu": [
+    [0.3, "Uhádni mesto. Má krytý most a sochu muža, ktorý láme barlu.", "Uhádni mesto. Má krytý most a sochu muža, ktorý láme barlu."],
+    [6.7, "Sú to Piešťany. Kúpele tu ležia na ostrove na Váhu.", "Sú to Piešťany. Kúpele tu ležia na ostrove na Váhu."]
+  ],
+  "reels/nova-alebo-stara": [
+    [0.3, "Je na Slovensku viac obcí Nových, alebo Starých?", "Je na Slovensku viac obcí Nových, alebo Starých?"],
+    [6.7, "Nových je dvadsaťsedem, Starých len štrnásť.", "Nových je 27, Starých len 14."]
+  ],
+  "reels/uhadni-cervene-vino": [
+    [0.3, "Uhádni mesto. Má rotundu na kopci a rodí sa v ňom červené víno.", "Uhádni mesto. Má rotundu na kopci a rodí sa v ňom červené víno."],
+    [6.7, "Je to Skalica. Leží na Záhorí, pri českej hranici.", "Je to Skalica. Leží na Záhorí, pri českej hranici."]
+  ],
+  "reels/na-ktore-pismeno": [
+    [0.3, "Na ktoré písmeno sa začína najviac slovenských obcí?", "Na ktoré písmeno sa začína najviac slovenských obcí?"],
+    [6.7, "Na ká. Je ich dvestošesťdesiatosem.", "Na K. Je ich 268."]
+  ],
+  "reels/kde-sneh-lezal-dlhsie": [
+    [0.3, "Kde ležal minulú zimu sneh dlhšie, v Košiciach alebo v Dudinciach?", "Kde ležal minulú zimu sneh dlhšie, v Košiciach alebo v Dudinciach?"],
+    [6.7, "V Dudinciach, tridsaťtri dní. V Košiciach dvadsaťsedem.", "V Dudinciach, 33 dní. V Košiciach 27."]
+  ],
+  "reels/mesta-nad-50-tisic": [
+    [0.3, "Koľko slovenských miest má viac než päťdesiattisíc ľudí?", "Koľko slovenských miest má viac než 50 tisíc ľudí?"],
+    [4.4, "Iba deväť. Bratislava ich má takmer päťstotisíc.", "Iba 9. Bratislava ich má takmer 500 tisíc."],
+    [9.0, "Najtesnejšie sa zmestil Martin.", "Najtesnejšie sa zmestil Martin."]
+  ],
+  "reels/bratislavsky-kraj": [
+    [0.3, "Bratislavský kraj v troch číslach.", "Bratislavský kraj v troch číslach."],
+    [3.2, "Sedemstoštyridsaťtisíc ľudí a sedemdesiatdva obcí.", "740 tisíc ľudí a 72 obcí."],
+    [8.4, "Za desať rokov tu pribudlo stošesťtisíc ľudí.", "Za 10 rokov tu pribudlo 106 tisíc ľudí."]
+  ],
+  "reels/obce-samych-zahrad": [
+    [0.3, "Kde zaberajú záhrady najväčšiu časť obce?", "Kde zaberajú záhrady najväčšiu časť obce?"],
+    [3.8, "V Zlatne pri Poltári. Je to takmer pätina územia.", "V Zlatne pri Poltári. Je to takmer pätina územia."],
+    [8.6, "Na celom Slovensku len jeden a pol percenta.", "Na celom Slovensku len 1,5 percenta."]
+  ],
+  "reels/jazyky-v-obciach": [
+    [0.3, "Akým jazykom hovoria naše obce?", "Akým jazykom hovoria naše obce?"],
+    [3.0, "V tristoosemdesiatich piatich je najčastejšia maďarčina.", "V 385 je najčastejšia maďarčina."],
+    [7.3, "V päťdesiatich štyroch rusínčina, v tridsiatich rómčina.", "V 54 rusínčina, v 30 rómčina."]
+  ],
+  "reels/milion-aut": [
+    [0.3, "Koľko áut sa u nás vyrobí za jeden rok?", "Koľko áut sa u nás vyrobí za jeden rok?"],
+    [3.6, "V roku dvetisícdvadsaťpäť ich bolo milión sedemdesiattisíc.", "V roku 2025 ich bolo 1 070 000."],
+    [9.0, "Vyrábajú ich štyri automobilky.", "Vyrábajú ich 4 automobilky."]
+  ],
+  "reels/najzastavanejsie-mesta": [
+    [0.3, "Ktoré mesto má zastavanú najväčšiu časť územia?", "Ktoré mesto má zastavanú najväčšiu časť územia?"],
+    [3.9, "Svit. Budovy, dvory a cesty zaberajú štyridsať percent.", "Svit. Budovy, dvory a cesty zaberajú 40 percent."],
+    [8.8, "Za ním sú Leopoldov a Čierna nad Tisou.", "Za ním sú Leopoldov a Čierna nad Tisou."]
+  ],
   "reels-doplatky/kto-lieci-sportovca": [
     [0.3, "Ktorý lekár sa špecializuje na športovcov?", "Ktorý lekár sa špecializuje na športovcov?"],
     [6.7, "Telovýchovný lekár. Robí aj športové prehliadky.", "Telovýchovný lekár. Robí aj športové prehliadky."]

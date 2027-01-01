@@ -1,0 +1,73 @@
+{
+ "zdroj": "SHMÚ, opendata.shmu.sk",
+ "zima": "október 2025 až apríl 2026",
+ "rok_mrazu": 2025,
+ "stanice": {
+  "Piešťany": {
+   "sneh": 11,
+   "sneh_max": 5,
+   "novy_sneh": 6,
+   "mraz_rok": 87
+  },
+  "Žilina": {
+   "sneh": 40,
+   "sneh_max": 20,
+   "novy_sneh": 15,
+   "mraz_rok": 106
+  },
+  "Nitra": {
+   "sneh": 18,
+   "sneh_max": 7,
+   "novy_sneh": 9,
+   "mraz_rok": 76
+  },
+  "Prievidza": {
+   "sneh": 31,
+   "sneh_max": 16,
+   "novy_sneh": 13,
+   "mraz_rok": 92
+  },
+  "Dudince": {
+   "sneh": 33,
+   "sneh_max": 18,
+   "novy_sneh": 10,
+   "mraz_rok": 97
+  },
+  "Žiar nad Hronom": {
+   "sneh": 32,
+   "sneh_max": 16,
+   "novy_sneh": 13,
+   "mraz_rok": 106
+  },
+  "Sliač": {
+   "sneh": 29,
+   "sneh_max": 16,
+   "novy_sneh": 10,
+   "mraz_rok": 125
+  },
+  "Lučenec": {
+   "sneh": 29,
+   "sneh_max": 17,
+   "novy_sneh": 10,
+   "mraz_rok": 98
+  },
+  "Poprad": {
+   "sneh": 64,
+   "sneh_max": 21,
+   "novy_sneh": 20,
+   "mraz_rok": 145
+  },
+  "Rožňava": {
+   "sneh": 38,
+   "sneh_max": 10,
+   "novy_sneh": 11,
+   "mraz_rok": 96
+  },
+  "Košice": {
+   "sneh": 27,
+   "sneh_max": 11,
+   "novy_sneh": 10,
+   "mraz_rok": 92
+  }
+ }
+}

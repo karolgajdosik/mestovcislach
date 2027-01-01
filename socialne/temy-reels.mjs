@@ -1335,6 +1335,146 @@ export const REELS = {
     };
   },
   // Koniec videí 1. až 14. 2. 2027
+  'mesto/kde-zije-viac-deti': (D) => ({
+    kontrola: D.detiVek.Bratislava.toFixed(1) === '15.1' && D.detiVek['Košice'].toFixed(1) === '13.9',
+    obraz: { typ: 'kviz3d', scena: ['f5-deti-0', 'f5-deti'], posun: -150, nadpis: "Kde žije na počet ľudí viac detí?", velkostNadpisu: 84, moznosti: ["V Bratislave", "V Košiciach", "Rovnako"], spravna: 0, vysvetlenie: "Deti do 14 rokov tvoria 15,1 % ľudí.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+    text: "Kde žije na počet ľudí viac detí, v Bratislave či v Košiciach?\n\nV Bratislave. Deti do 14 rokov tam tvoria 15,1 % obyvateľov, v Košiciach 13,9 %.\n\nVeľké mesto teda nemusí byť mestom bez detí. Do Bratislavy a okolia sa sťahujú mladé rodiny.\n\nKde by si chcel vyrastať ty?\n\nZdroj: Štatistický úrad SR, vekové skupiny obyvateľov, 31. 12. 2025, vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #deti #bratislava",
+  }),
+  'mesto/uhadni-radnicu': (D) => ({
+    kontrola: D.obce.some((o) => o.n === 'Bardejov' && o.obyv === 29495),
+    obraz: { typ: 'kviz3d', scena: ['f5-bard-0', 'f5-bard'], posun: -120, nadpis: "Uhádni mesto: radnica stojí v strede námestia", velkostNadpisu: 80, moznosti: ["Kežmarok", "Prešov", "Bardejov"], spravna: 2, vysvetlenie: "Od roku 2000 je v UNESCO.", zdroj: "Zdroj: Pamiatkový úrad SR" },
+    text: "Uhádni mesto: stará radnica stojí uprostred námestia a vedľa nej bazilika svätého Egídia.\n\nBardejov. Historické jadro mesta je od roku 2000 v zozname svetového dedičstva UNESCO. V meste je 188 kultúrnych pamiatok a žije v ňom 29 495 ľudí.\n\nVyšiel ti tip na prvý pokus?\n\nZdroj: Pamiatkový úrad SR; Štatistický úrad SR, 31. 12. 2025",
+    tagy: "#slovensko #mestovcislach #kviz #bardejov #unesco",
+  }),
+  'mesto/okres-s-najviac-obcami': (D) => ({
+    kontrola: D.okresy2.obci.slice(0, 3).map((x) => x.join(' ')).join() === 'Košice - okolie 114,Rimavská Sobota 107,Prešov 91',
+    obraz: { typ: 'kviz3d', scena: ['f5-okob-0', 'f5-okob'], posun: -140, nadpis: "Ktorý okres má najviac obcí?", velkostNadpisu: 88, moznosti: ["Rimavská Sobota", "Košice-okolie", "Prešov"], spravna: 1, vysvetlenie: "Je ich v ňom 114.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+    text: "Ktorý okres má najviac obcí a miest?\n\nKošice-okolie, je ich v ňom 114.\n\n• Košice-okolie 114\n• Rimavská Sobota 107\n• Prešov 91\n\nSamotné mesto Košice doň nepatrí, tvorí vlastné okresy.\n\nKoľko obcí svojho okresu by si vymenoval?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025, vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #okres #kosiceokolie",
+  }),
+  'mesto/uhadni-tank': (D) => ({
+    kontrola: D.obce.some((o) => o.n === 'Svidník' && o.obyv === 9500),
+    obraz: { typ: 'kviz3d', scena: ['f5-svid-0', 'f5-svid'], posun: -150, nadpis: "Uhádni mesto: drevený kostolík a tank", velkostNadpisu: 84, moznosti: ["Snina", "Svidník", "Stropkov"], spravna: 1, vysvetlenie: "Blízko neho je Duklianske bojisko.", zdroj: "Zdroj: SNM, Vojenský historický ústav" },
+    text: "Uhádni mesto: má skanzen s dreveným kostolíkom aj vojenské múzeum s tankmi.\n\nSvidník. Neďaleko sa na jeseň 1944 bojovalo o Dukliansky priesmyk a techniku z bojov vidieť v meste aj v jeho okolí. V skanzene stojí drevený kostolík a staré rusínske domy.\n\nŽije tu 9 500 ľudí a lesy pokrývajú 47 % územia mesta.\n\nVyšiel ti tip na prvý pokus?\n\nZdroj: Slovenské národné múzeum; Vojenský historický ústav; Štatistický úrad SR, 31. 12. 2025",
+    tagy: "#slovensko #mestovcislach #kviz #svidnik #dukla",
+  }),
+  'mesto/treti-najludnatejsi-okres': (D) => ({
+    kontrola: D.okresy2.obyv.slice(0, 3).map((x) => x.join(' ')).join() === 'Prešov 176096,Nitra 164220,Žilina 159997',
+    obraz: { typ: 'kviz3d', scena: ['f5-ludi-0', 'f5-ludi'], posun: -190, nadpis: "Ktorý okres je po Bratislave a Košiciach najľudnatejší?", velkostNadpisu: 74, moznosti: ["Nitra", "Žilina", "Prešov"], spravna: 2, vysvetlenie: "Žije v ňom 176 096 ľudí.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+    text: "Ktorý okres je po Bratislave a Košiciach najľudnatejší?\n\nPrešov, žije v ňom 176 096 ľudí.\n\n• Prešov 176 096\n• Nitra 164 220\n• Žilina 159 997\n\nBratislavu a Košice sme rátali ako celé mestá.\n\nKoľko ľudí žije v tvojom okrese?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025, vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #okres #presov",
+  }),
+  'mesto/uhadni-drevenice': (D) => ({
+    kontrola: D.obce.some((o) => o.n === 'Ružomberok' && o.obyv === 26099) && Math.round(D.uzemie('Ružomberok').les) === 62,
+    obraz: { typ: 'kviz3d', scena: ['f5-ruzo-0', 'f5-ruzo'], posun: -120, nadpis: "Uhádni mesto: drevenice z UNESCO a výroba papiera", velkostNadpisu: 78, moznosti: ["Ružomberok", "Dolný Kubín", "Liptovský Mikuláš"], spravna: 0, vysvetlenie: "Patrí k nemu osada Vlkolínec.", zdroj: "Zdroj: Pamiatkový úrad SR" },
+    text: "Uhádni mesto: patrí k nemu osada s drevenicami zo zoznamu UNESCO a vyrába sa v ňom papier.\n\nRužomberok. Osada Vlkolínec je v zozname svetového dedičstva od roku 1993. Mesto má 26 099 obyvateľov a lesy pokrývajú 62 % jeho územia.\n\nVyšiel ti tip na prvý pokus?\n\nZdroj: Pamiatkový úrad SR; Štatistický úrad SR, 31. 12. 2025",
+    tagy: "#slovensko #mestovcislach #kviz #ruzomberok #vlkolinec",
+  }),
+  'mesto/kde-castejsie-mrzne': (D) => ({
+    kontrola: D.shmu['Sliač'].mraz_rok === 125 && D.shmu['Žilina'].mraz_rok === 106,
+    obraz: { typ: 'kviz3d', scena: ['f5-mraz-0', 'f5-mraz'], posun: -150, nadpis: "Kde častejšie mrzne?", velkostNadpisu: 100, moznosti: ["V Žiline", "Na Sliači", "Rovnako"], spravna: 1, vysvetlenie: "125 dní za rok, v Žiline 106.", zdroj: "Zdroj: SHMÚ, namerané v roku 2025" },
+    text: "Kde častejšie mrzne, v Žiline či na Sliači?\n\nNa Sliači. V roku 2025 tam teplota klesla pod nulu počas 125 dní, v Žiline počas 106.\n\nSliač leží v kotline, kde sa v noci drží studený vzduch. Preto je tam ráno často chladnejšie než v niektorých mestách ďalej na severe.\n\nKoľko stupňov máte dnes ráno?\n\nZdroj: Slovenský hydrometeorologický ústav, namerané na letiskách, rok 2025, vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #zilina #sliac",
+  }),
+  'mesto/rieka-v-nazvoch': (D) => ({
+    kontrola: ['Váhom', 'Hronom', 'Žitavou'].map((r) => D.obce.filter((o) => o.n.includes(`nad ${r}`)).length).join() === '13,9,7',
+    obraz: { typ: 'kviz3d', scena: ['f5-riek-0', 'f5-riek'], posun: -120, nadpis: "Ktorá rieka je v názvoch obcí najčastejšie?", velkostNadpisu: 80, moznosti: ["Hron", "Váh", "Žitava"], spravna: 1, vysvetlenie: "„Nad Váhom“ má v názve 13 obcí.", zdroj: "Zdroj: ŠÚ SR, zoznam obcí" },
+    text: "Ktorá rieka je v názvoch slovenských obcí najčastejšie?\n\nVáh. Slová „nad Váhom“ má v názve 13 obcí a miest.\n\n• nad Váhom 13\n• nad Hronom 9\n• nad Žitavou 7\n\nPatria k nim napríklad Nové Mesto nad Váhom, Žiar nad Hronom či Nová Ves nad Žitavou.\n\nPri ktorej rieke bývaš ty?\n\nZdroj: Štatistický úrad SR, zoznam obcí, vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #vah #hron",
+  }),
+  'mesto/nitra-alebo-trencin-vzduch': (D) => ({
+    kontrola: D.prach.some((x) => x.n === 'Nitra' && x.v === 19.1) && D.prach.some((x) => x.n === 'Trenčín' && x.v === 21),
+    obraz: { typ: 'kviz3d', scena: ['f5-vzdu-0', 'f5-vzdu'], posun: -130, nadpis: "Kde je čistejší vzduch?", velkostNadpisu: 96, moznosti: ["V Nitre", "V Trenčíne", "Rovnako"], spravna: 0, vysvetlenie: "Prachu je tam 19,1, v Trenčíne 21,0.", zdroj: "Zdroj: SHMÚ, rok 2025" },
+    text: "Kde je čistejší vzduch, v Nitre či v Trenčíne?\n\nV roku 2025 o kúsok v Nitre. Priemer jemného prachu PM10 v mikrogramoch na kubický meter:\n• Nitra 19,1\n• Trenčín 21,0\n\nObe stanice stoja pri rušnej ceste, preto sa dajú porovnať. Povolený ročný priemer je 40.\n\nKde sa ti dýcha najlepšie?\n\nZdroj: Slovenský hydrometeorologický ústav, stanice pri ceste, rok 2025",
+    tagy: "#slovensko #mestovcislach #kviz #nitra #trencin",
+  }),
+  'mesto/uhadni-kupele-na-vahu': (D) => ({
+    kontrola: D.obce.some((o) => o.n === 'Piešťany' && o.obyv === 26086) && D.uzemie('Piešťany').voda === 10.7,
+    obraz: { typ: 'kviz3d', scena: ['f5-pies-0', 'f5-pies'], posun: -120, nadpis: "Uhádni mesto: krytý most a muž, ktorý láme barlu", velkostNadpisu: 78, moznosti: ["Trenčianske Teplice", "Bojnice", "Piešťany"], spravna: 2, vysvetlenie: "Kúpele ležia na ostrove na Váhu.", zdroj: "Zdroj: Pamiatkový úrad SR" },
+    text: "Uhádni mesto: cez Váh v ňom vedie krytý most a víta ťa socha muža, ktorý láme barlu.\n\nPiešťany. Kolonádový most spája mesto s Kúpeľným ostrovom a barlolamač je symbolom liečby. Mesto má 26 086 obyvateľov a voda pokrýva 10,7 % jeho územia.\n\nVyšiel ti tip na prvý pokus?\n\nZdroj: Pamiatkový úrad SR; Štatistický úrad SR, 31. 12. 2025",
+    tagy: "#slovensko #mestovcislach #kviz #piestany #kupele",
+  }),
+  'mesto/nova-alebo-stara': (D) => ({
+    kontrola: D.zaciatky.novy === 27 && D.zaciatky.stary === 14,
+    obraz: { typ: 'kviz3d', scena: ['f5-novy-0', 'f5-novy'], posun: -210, nadpis: "Je viac obcí Nových, či Starých?", velkostNadpisu: 86, moznosti: ["Nových", "Starých", "Rovnako"], spravna: 0, vysvetlenie: "Nových je 27, Starých len 14.", zdroj: "Zdroj: ŠÚ SR, zoznam obcí" },
+    text: "Je na Slovensku viac obcí Nových, či Starých?\n\nNových, skoro dvojnásobne. Slovom Nová, Nový alebo Nové sa začína 27 názvov, slovom Stará, Starý alebo Staré 14.\n\nNiektoré tvoria dvojice, napríklad Nová a Stará Lesná, Nová a Stará Ľubovňa alebo Nový a Starý Tekov.\n\nPoznáš ďalšiu takú dvojicu?\n\nZdroj: Štatistický úrad SR, zoznam obcí, vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #obec #nazvy",
+  }),
+  'mesto/uhadni-cervene-vino': (D) => ({
+    kontrola: D.obce.some((o) => o.n === 'Skalica' && o.obyv === 15358) && D.uzemie('Skalica').vin === 2.9,
+    obraz: { typ: 'kviz3d', scena: ['f5-skal-0', 'f5-skal'], posun: -120, nadpis: "Uhádni mesto: rotunda na kopci a červené víno", velkostNadpisu: 80, moznosti: ["Modra", "Skalica", "Pezinok"], spravna: 1, vysvetlenie: "Leží na Záhorí pri českej hranici.", zdroj: "Zdroj: Pamiatkový úrad SR" },
+    text: "Uhádni mesto: nad domami stojí stará rotunda a na svahoch sa rodí červené víno.\n\nSkalica. Rotunda svätého Juraja je tu od stredoveku a vinice pokrývajú 2,9 % územia mesta. Skalický rubín patrí k najznámejším slovenským červeným vínam. Žije tu 15 358 ľudí.\n\nVyšiel ti tip na prvý pokus?\n\nZdroj: Pamiatkový úrad SR; Štatistický úrad SR, 31. 12. 2025",
+    tagy: "#slovensko #mestovcislach #kviz #skalica #zahorie",
+  }),
+  'mesto/na-ktore-pismeno': (D) => ({
+    kontrola: D.zaciatky.pismena.slice(0, 3).join() === 'K,268,B,237,V,231',
+    obraz: { typ: 'kviz3d', scena: ['f5-pism-0', 'f5-pism'], posun: -130, nadpis: "Na ktoré písmeno sa začína najviac obcí?", velkostNadpisu: 82, moznosti: ["Na B", "Na K", "Na V"], spravna: 1, vysvetlenie: "Je ich 268, na B 237 a na V 231.", zdroj: "Zdroj: ŠÚ SR, zoznam obcí" },
+    text: "Na ktoré písmeno sa začína najviac slovenských obcí?\n\nNa K, je ich 268. Napríklad Košice, Komárno, Krupina alebo Kežmarok.\n\n• K 268\n• B 237\n• V 231\n\nNa ktoré písmeno sa začína tá tvoja?\n\nZdroj: Štatistický úrad SR, zoznam obcí, vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #obec #abeceda",
+  }),
+  'mesto/kde-sneh-lezal-dlhsie': (D) => ({
+    kontrola: D.shmu.Dudince.sneh === 33 && D.shmu['Košice'].sneh === 27,
+    obraz: { typ: 'kviz3d', scena: ['f5-snez-0', 'f5-snez'], posun: -130, nadpis: "Kde ležal minulú zimu sneh dlhšie?", velkostNadpisu: 84, moznosti: ["V Košiciach", "V Dudinciach", "Rovnako"], spravna: 1, vysvetlenie: "33 dní, v Košiciach 27.", zdroj: "Zdroj: SHMÚ, október 2025 až apríl 2026" },
+    text: "Kde ležal minulú zimu sneh dlhšie, v Košiciach či v Dudinciach?\n\nPrekvapivo v Dudinciach, hoci ležia na teplom juhu. Aspoň centimeter snehu tam bol 33 dní, v Košiciach 27.\n\nJe to jedna zima, iný rok môže dopadnúť inak.\n\nKoľko dní bol sneh u vás?\n\nZdroj: Slovenský hydrometeorologický ústav, namerané na staniciach od októbra 2025 do apríla 2026, vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #sneh #kosice",
+  }),
+  'mesto/mesta-nad-50-tisic': (D) => {
+    const b = body('f5-m50'), M = D.velkeMesta, S = ['BA', 'KE', 'PO', 'ZA', 'NR', 'BB', 'TT', 'TN', 'MT'], t = (v, n, f) => `<b style="font:700 ${f}px/1 JB;letter-spacing:-.05em">${v}</b><br>${n}`;
+    return {
+      kontrola: M.length === 9 && M.map((x) => x.n).join() === 'Bratislava,Košice,Prešov,Žilina,Nitra,Banská Bystrica,Trnava,Trenčín,Martin' && M.at(-1).v === 50153,
+      obraz: { typ: 'scena', scena: ['f5-m50-0', 'f5-m50'], posun: 60, nadpis: "Koľko miest má viac než 50-tisíc ľudí?", velkostNadpisu: 84, body: M.map((x, i) => [t(Math.round(x.v / 1000), S[i], 54), i < 2 ? b[`h${i}`][0] + (i ? 125 : 150) : b[`h${i}`][0], i < 2 ? b[`h${i}`][1] + (i ? 45 : 130) : b[`h${i}`][1] - 45, i === 8 ? '#ffd84d' : i < 2 ? '#8fd0ff' : '#fff']), vy: 1430, veta: "", zaver: "Deväť. Martin len o 153 ľudí.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025, v tisícoch" },
+      text: `Koľko slovenských miest má viac než 50-tisíc ľudí?\n\nIba deväť:\n${M.map((x) => `• ${x.n}: ${cis(x.v)}`).join('\n')}\n\nMartin sa do zoznamu zmestil len o 153 ľudí a jeho počet dlhodobo klesá.\n\nV ktorom z nich si bol naposledy?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025`,
+      tagy: "#slovensko #mestovcislach #mesto #martin #obyvatelia",
+    };
+  },
+  'mesto/bratislavsky-kraj': (D) => {
+    const b = body('f5-brat'), k = D.obce.filter((o) => o.kraj === 'Bratislavský kraj');
+    return {
+      kontrola: k.length === 72 && k.reduce((a, o) => a + o.obyv, 0) === 739518 && D.mestaKraje.find((x) => x.n === 'Bratislavský kraj').p === 7,
+      obraz: { typ: 'scena', scena: ['f5-brat-0', 'f5-brat'], posun: 60, nadpis: "Bratislavský kraj v troch číslach", velkostNadpisu: 82, body: [[velke('739 518', 'obyvateľov'), b.u[0], b.u[1] - 65, '#ffd84d'], [velke('72', 'obcí, z toho 7 miest'), b.l[0] + 90, b.l[1] + 60, '#7dffb4'], [velke('+106 383', 'ľudí za 10 rokov'), b.r[0] - 60, b.r[1] + 40, '#8fd0ff']], vy: 1395, veta: "", zaver: "Obcí má najmenej, ľudia však pribúdajú.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+      text: "Bratislavský kraj za 15 sekúnd:\n\n• 739 518 obyvateľov\n• 72 obcí, z toho 7 miest, najmenej zo všetkých krajov\n• za desať rokov o 106 383 ľudí viac\n\nČasť rozdielu spravilo sčítanie v roku 2021, ktoré počty obyvateľov spresnilo.\n\nČo ešte by mal o Bratislavskom kraji každý vedieť?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025 a 31. 12. 2015",
+      tagy: "#slovensko #mestovcislach #bratislava #bratislavskykraj #obec",
+    };
+  },
+  'mesto/obce-samych-zahrad': (D) => {
+    const b = body('f5-zahr'), Z = D.zahrady;
+    return {
+      kontrola: Z.map((x) => `${x.n} ${x.v}`).join() === 'Zlatno 19.7,Králiky 19.1,Bočiar 18,Píla 14.9,Marianka 11.4' && Z[0].okr === 'Poltár',
+      obraz: { typ: 'scena', scena: ['f5-zahr-0', 'f5-zahr'], posun: 30, nadpis: "Kde zaberajú záhrady najviac miesta?", velkostNadpisu: 84, body: Z.map((x, i) => [`<b style="font:700 56px/1 JB;letter-spacing:-.05em">${cis(x.v, 1)} %</b><br>${x.n}`, b[`d${i}`][0], b[`d${i}`][1] - 25, i ? '#fff' : '#ffd84d']), vy: 1470, veta: "", zaver: "Priemer Slovenska je 1,5 %.", zdroj: "Zdroj: ŠÚ SR, 2025, podiel z územia obce" },
+      text: "Kde zaberajú záhrady najväčšiu časť obce?\n\nPodiel záhrad na území obce:\n1. Zlatno, okres Poltár: 19,7 %\n2. Králiky, okres Banská Bystrica: 19,1 %\n3. Bočiar, okres Košice-okolie: 18,0 %\n4. Píla, okres Pezinok: 14,9 %\n5. Marianka, okres Malacky: 11,4 %\n\nNa celom Slovensku je to 1,5 %. Prvé miesta majú obce s malým územím.\n\nČo budeš tento rok sadiť ako prvé?\n\nZdroj: Štatistický úrad SR, druhy pozemkov podľa katastra, 2025, vlastný výpočet",
+      tagy: "#slovensko #mestovcislach #zahrada #jar #obec",
+    };
+  },
+  'mesto/jazyky-v-obciach': (D) => {
+    const b = body('f5-jazy'), J = D.jazyky.poc;
+    return {
+      kontrola: D.jazyky.obci === 2880 && J['Slovenský'] === 2411 && J['Maďarský'] === 385 && J['Rusínsky'] === 54 && J['Rómsky'] === 30,
+      obraz: { typ: 'scena', scena: ['f5-jazy-0', 'f5-jazy'], posun: 60, nadpis: "Aký jazyk je v obci najčastejší?", velkostNadpisu: 86, body: [[velke('2 411', 'slovenčina'), 330, 615, '#8fd0ff'], [velke('385', 'maďarčina'), b.hu[0], b.hu[1] + 215, '#7dffb4'], [velke('54', 'rusínčina'), 860, 590, '#ffd84d'], [velke('30', 'rómčina'), b.ro[0] + 70, b.ro[1] + 290, '#ff9ec2']], vy: 1355, veta: "Počet obcí, kde je najčastejší.", zaver: "Ako sa hovorí u vás doma?", zdroj: "Zdroj: ŠÚ SR, sčítanie 2021" },
+      text: "Aký materinský jazyk je v našich obciach najčastejší?\n\n• slovenčina v 2 411 obciach\n• maďarčina v 385\n• rusínčina v 54\n• rómčina v 30\n\nPri každej obci sme vzali jazyk, ktorý pri sčítaní uviedlo najviac ľudí. V tej istej obci sa často hovorí viacerými jazykmi. Mapa ukazuje oblasti len približne.\n\nAko sa povie „dobrý deň“ u vás doma?\n\nZdroj: Štatistický úrad SR, sčítanie obyvateľov 2021, 2 880 obcí, vlastný výpočet",
+      tagy: "#slovensko #mestovcislach #jazyk #scitanie #materinskyjazyk",
+    };
+  },
+  // Združenie automobilového priemyslu SR, predbežný údaj za rok 2025; rok 2026 vyjde v polovici januára 2027 (potom prerobiť)
+  'mesto/milion-aut': (D) => {
+    const b = body('f5-auta'), t = (n, z) => `<b style="font-size:42px">${n}</b><br>${z}`;
+    return {
+      kontrola: D.obce.length === 2887,
+      obraz: { typ: 'scena', scena: ['f5-auta-0', 'f5-auta'], posun: 60, nadpis: "Koľko áut vyrobí Slovensko za rok?", velkostNadpisu: 84, body: [[`<b style="font:700 106px/1 JB;letter-spacing:-.06em">1 070 000</b><br>áut v roku 2025`, 540, 622, '#ffd84d']], vy: 1355, veta: "Vyrábajú ich štyri automobilky.", zaver: "Na tisíc ľudí je to asi 200 áut.", zdroj: "Zdroj: ZAP SR, rok 2025, predbežne" },
+      text: "Koľko áut vyrobí Slovensko za rok?\n\nV roku 2025 to bolo podľa predbežných čísel približne 1 070 000 áut. Na tisíc obyvateľov je to asi 200.\n\nAutomobilky:\n• Volkswagen v Bratislave\n• Stellantis v Trnave\n• Kia v Tepličke nad Váhom pri Žiline\n• Jaguar Land Rover v Nitre\n\nKaždých tridsať sekúnd tak pribudne jedno auto.\n\nPracuje niekto z tvojej rodiny v automobilke?\n\nZdroj: Zväz automobilového priemyslu SR, predbežný údaj za rok 2025",
+      tagy: "#slovensko #mestovcislach #auto #automobilka #praca",
+    };
+  },
+  'mesto/najzastavanejsie-mesta': (D) => {
+    const b = body('f5-svit'), Z = D.zastavane.slice(0, 3);
+    return {
+      kontrola: Z.map((x) => `${x.n} ${x.v}`).join() === 'Svit 40.6,Leopoldov 36.4,Čierna nad Tisou 32.9',
+      obraz: { typ: 'scena', scena: ['f5-svit-0', 'f5-svit'], posun: 20, nadpis: "Ktoré mesto je najviac zastavané?", velkostNadpisu: 84, body: Z.map((x, i) => [velke(`${cis(x.v, 1)} %`, x.n), b[`d${i}`][0] + (i ? 0 : 340), b[`d${i}`][1] + (i ? -10 : -130), i ? '#fff' : '#ffd84d']), vy: 1470, veta: "", zaver: "Bratislava má zastavaných 22 %.", zdroj: "Zdroj: ŠÚ SR, 2025, podiel z územia mesta" },
+      text: "Ktoré mesto má zastavanú najväčšiu časť územia?\n\n1. Svit: 40,6 %\n2. Leopoldov: 36,4 %\n3. Čierna nad Tisou: 32,9 %\n\nRátajú sa budovy, dvory, cesty a železnica. Všetky tri sú malé mestá pri dôležitej trati a majú len málo polí či lesov. Bratislava má zastavaných 22 % územia.\n\nChýba ti v tvojom meste zeleň?\n\nZdroj: Štatistický úrad SR, zastavané plochy a nádvoria podľa katastra, 2025, vlastný výpočet",
+      tagy: "#slovensko #mestovcislach #mesto #svit #zelen",
+    };
+  },
+  // Koniec videí 15. až 28. 2. 2027
 
   'fakticka/plna-sala': () => ({
     obraz: { typ: 'scena', scena: ['f2-sal-0', 'f2-sal'], posun: 95, body: [['49 zo 4 842 hlasovaní', 540, 740, '#fff']], nadpis: "Koľkokrát bolo v sále všetkých 150 poslancov?", velkostNadpisu: 78, vy: 1385, veta: "Len pri 49 hlasovaniach od októbra 2023.", zaver: "Podarilo sa to len v piatich dňoch.", zdroj: "Zdroj: nrsr.sk, stav k 15. 12. 2026" },

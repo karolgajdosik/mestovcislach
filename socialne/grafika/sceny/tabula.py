@@ -1,4 +1,4 @@
-"""Séria „Pýtate sa, čísla odpovedajú“, školská tabuľa s kriedovými domami: PCT=40 python3 tabula.py ot|odp|vyzva|vlaky1|vlaky2|pet1|pet2|chodci1|chodci2|zapo1|zapo2|naj1|naj2|cud1|cud2|cud3 (potrebuje bpy, cud3 aj shapely)"""
+"""Séria „Pýtate sa, čísla odpovedajú“, školská tabuľa s kriedovými domami: PCT=40 python3 tabula.py ot|odp|vyzva|vlaky1|vlaky2|pet1|pet2|chodci1|chodci2|zapo1|zapo2|naj1|naj2|cud1|cud2|cud3|stav1|stav2 (potrebuje bpy, cud3 aj shapely)"""
 import os,random,sys
 from kit import *
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
@@ -19,7 +19,7 @@ def c80(d):
     for x in range(110,2290,75):ciara(d,(x,y80),(x+42,y80),8)
     d.text((120,y80-20),'80 000?',font=F(135),fill=245,anchor='ls')
 if V=='odp':krieda(c80,'#ff9a8a')
-if V in('ot','odp','vlaky1','pet1','pet2','zapo1','zapo2','naj1'):krieda(lambda d:ciara(d,(90,Z0),(2310,Z0),11),'#e9f0ea')
+if V in('ot','odp','vlaky1','pet1','pet2','zapo1','zapo2','naj1','stav1','stav2'):krieda(lambda d:ciara(d,(90,Z0),(2310,Z0),11),'#e9f0ea')
 def panelak(d,x,w,y,plne=.5):
     for a,b in(((x,Z0),(x,y)),((x,y),(x+w,y)),((x+w,y),(x+w,Z0))):ciara(d,a,b,11)
     ry=y+45
@@ -109,6 +109,22 @@ if V=='naj1':
 if V=='naj2': # zo sto ľudí šiesti v nájme (Eurostat 2025)
     krieda(lambda d:[domcek(d,130+(i%20)*108,640+(i//20)*150,82,6) for i in range(6,100)],'#e9f0ea');krieda(lambda d:[domcek(d,130+(i%20)*108,640+(i//20)*150,82,11) for i in range(6)],'#ffd84a')
     krieda(lambda d:d.text((1200,290),'Asi 6 ľudí zo 100',font=F(330),fill=255,anchor='mm'),'#ffd84a')
+def zeriav(d,x,y,h,w=12):
+    """Vežový žeriav kriedou, (x, y) je päta veže"""
+    for a in(-26,26):ciara(d,(x+a,y),(x+a,y-h),w)
+    n=int(h/70)
+    for i in range(n):ciara(d,(x-26 if i%2 else x+26,y-i*70),(x+26 if i%2 else x-26,y-(i+1)*70),7)
+    ciara(d,(x-190,y-h),(x+430,y-h),w);ciara(d,(x-26,y-h),(x,y-h-110),w);ciara(d,(x+26,y-h),(x,y-h-110),w);ciara(d,(x,y-h-110),(x+400,y-h),7);ciara(d,(x,y-h-110),(x-180,y-h),7);d.rectangle((x-190,y-h,x-120,y-h+62),outline=240,width=w,fill=110)
+    ciara(d,(x+350,y-h),(x+350,y-h+190),7);d.rectangle((x+290,y-h+190,x+410,y-h+250),outline=245,width=w-2,fill=130)
+STAV=[('Senec',57.8,'#ffd84a'),('Dun. Streda',37.5,'#8fdcff'),('Malacky',34.4,'#e9f0ea'),('Trnava',32.5,'#ff9a8a'),('Galanta',30.2,'#8fdcff')]
+if V=='stav1':
+    krieda(lambda d:(panelak(d,1000,360,900,.6),panelak(d,1420,300,1010,.3)),'#8fdcff');krieda(lambda d:zeriav(d,1840,Z0,500),'#ff9a8a');krieda(lambda d:(domcek(d,150,Z0,360,12),domcek(d,570,Z0,330,12)),'#e9f0ea')
+    krieda(lambda d:(d.text((1200,215),'Kde sa najviac',font=F(290),fill=255,anchor='mm'),d.text((1200,490),'stavajú byty?',font=F(290),fill=255,anchor='mm')),'#ffd84a')
+if V=='stav2': # výška od nuly podľa počtu nových bytov na 1 000 ľudí, okresy 2021 až 2025
+    for i,(o_,v,c) in enumerate(STAV):
+        x=130+i*440;y=Z0-v*1000/57.8
+        krieda(lambda d:(panelak(d,x,360,y,.55),d.text((x+180,y-72),f'{v}'.replace('.',','),font=F(150),fill=255,anchor='mm'),d.text((x+180,Z0+88),o_,font=F(100),fill=250,anchor='mm')),c)
+    krieda(lambda d:(d.text((1560,250),'Nové byty',font=F(230),fill=255,anchor='mm'),d.text((1560,450),'na 1 000 ľudí',font=F(190),fill=255,anchor='mm')),'#ffd84a')
 def kufor(d,x,y,b,h,w=11):
     """Kufor kriedou, (x, y) je ľavý dolný roh"""
     k=h/480;d.rounded_rectangle((x,y-h,x+b,y),int(46*k),outline=245,width=w);d.arc((x+b*.36,y-h-105*k,x+b*.64,y-h+75*k),180,360,fill=245,width=w)
