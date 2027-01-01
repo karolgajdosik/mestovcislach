@@ -459,6 +459,25 @@ class Reels(unittest.TestCase):
         with self.assertRaises(s.Chyba):
             self.posli(s.reel_na_facebook, {"video_status": "error"})
 
+    def test_facebook_video_hned_nenajde(self):
+        """1. 1. 2027: po prijatí videa prvé čítanie stavu zlyhalo, video pritom vyšlo."""
+        for kod, prejde in ((100, True), (368, False)):
+            stavy = [s.Odmietnute("x"), {"publishing_phase": {"status": "complete"}}]
+            stavy[0].kod = kod
+
+            def falosne(m, c, t, **d):
+                if m == "POST":
+                    return {"video_id": "v1", "upload_url": "https://rupload.facebook.com/b"}
+                if isinstance(x := stavy.pop(0), Exception):
+                    raise x
+                return {"status": x}
+            with mock.patch.object(s, "volaj", falosne), mock.patch.object(s, "nahraj"), mock.patch.object(s.time, "sleep"), mock.patch("builtins.print"):
+                if prejde:
+                    self.assertEqual(s.reel_na_facebook(U, self.Q, Path("v.mp4")), "v1")
+                else:
+                    with self.assertRaises(s.Chyba):
+                        s.reel_na_facebook(U, self.Q, Path("v.mp4"))
+
     def test_instagram(self):
         self.assertEqual(self.posli(s.reel_na_instagram, {}), ("k", ["2/media", "2/media_publish"], 1))
 
