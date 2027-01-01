@@ -1,6 +1,6 @@
 // Údaje a časová os živého preletu (používa ich stránka pri zostavení aj okno v prehliadači).
 export type Zastavka = { n: string; t: string; p: [number, number]; d: 'kostol' | 'hrad' | 'kastiel' | ''; v?: [number, number]; f?: number; r?: 1; w?: 1 };
-export type DataPreletu = { n: string; pod: string; u: string; s: [number, number]; z: Zastavka[]; /** súbor s hlasom a [začiatok, koniec] viet: úvod, zastávky */ k?: string; h?: [number, number][]; /** obec má vlastné kópie leteckých snímok (idú aj zo zahraničia) */ o?: 1 };
+export type DataPreletu = { n: string; pod: string; u: string; s: [number, number]; z: Zastavka[]; /** súbor s hlasom a [začiatok, koniec] viet: úvod, zastávky */ k?: string; h?: [number, number][]; /** číslo úložiska s vlastnými kópiami leteckých snímok obce (idú aj zo zahraničia) */ o?: number };
 /** Časová os: úvod 9 s, pri zastávke toľko, koľko trvá veta (najmenej 9,5 s), presun 3,2 s, záver 6,5 s. */
 export function os(d: DataPreletu) {
   const U = 9, PR = 3.2, z: { a: number; b: number }[] = []; let t = d.z.length ? U : 15;
