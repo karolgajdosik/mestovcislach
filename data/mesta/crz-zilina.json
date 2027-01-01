@@ -2,7 +2,7 @@
  "mesto": "zilina",
  "ico": "00321796",
  "od": "2022-01-01",
- "do": "2026-12-30",
+ "do": "2026-12-31",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
@@ -47,14 +47,14 @@
    {
     "ico": "36400491",
     "nazov": "T + T, a.s.",
-    "pocet": 10,
-    "suma": 79680084
+    "pocet": 7,
+    "suma": 73681691
    },
    {
     "ico": "50349287",
     "nazov": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky",
-    "pocet": 59,
-    "suma": 58345416
+    "pocet": 42,
+    "suma": 49588196
    },
    {
     "ico": "00682420",
@@ -65,20 +65,8 @@
    {
     "ico": "53946600",
     "nazov": "Technické služby mesta Žilina, s.r.o.",
-    "pocet": 32,
-    "suma": 14696171
-   },
-   {
-    "ico": "31320155",
-    "nazov": "Všeobecná úverová banka, a.s.",
-    "pocet": 8,
-    "suma": 13870000
-   },
-   {
-    "ico": "53106563",
-    "nazov": "PROFI-GARDEN, s.r.o.",
-    "pocet": 3,
-    "suma": 9209198
+    "pocet": 28,
+    "suma": 14605651
    },
    {
     "ico": "46282041",
@@ -89,38 +77,20 @@
    {
     "ico": "00681156",
     "nazov": "Ministerstvo práce, sociálnych vecí a rodiny SR",
-    "pocet": 13,
-    "suma": 5080970
-   },
-   {
-    "ico": "31588506",
-    "nazov": "ERPOS, spol. s r.o.",
-    "pocet": 27,
-    "suma": 4187633
-   },
-   {
-    "ico": "30794536",
-    "nazov": "Úrad práce, sociálnych vecí a rodiny Žilina",
-    "pocet": 8,
-    "suma": 3614518
-   },
-   {
-    "ico": "30796491",
-    "nazov": "Environmentálny fond",
-    "pocet": 12,
-    "suma": 3292415
-   },
-   {
-    "ico": "50131711",
-    "nazov": "G&E Trading, a.s.",
     "pocet": 5,
-    "suma": 3014199
+    "suma": 2993810
    },
    {
     "ico": "31612989",
     "nazov": "CORA GEO, s. r. o.",
-    "pocet": 4,
+    "pocet": 2,
     "suma": 2992890
+   },
+   {
+    "ico": "31588506",
+    "nazov": "ERPOS, spol. s r.o.",
+    "pocet": 19,
+    "suma": 2971536
    },
    {
     "ico": null,
@@ -129,28 +99,28 @@
     "suma": 2642847
    },
    {
-    "ico": "50724592",
-    "nazov": "Občianske združenie BRIOSO",
+    "ico": "30794536",
+    "nazov": "Úrad práce, sociálnych vecí a rodiny Žilina",
+    "pocet": 6,
+    "suma": 2448617
+   },
+   {
+    "ico": "31320155",
+    "nazov": "Všeobecná úverová banka, a.s.",
     "pocet": 4,
-    "suma": 2482465
+    "suma": 1870000
    },
    {
     "ico": "42181810",
     "nazov": "Ministerstvo životného prostredia SR",
-    "pocet": 2,
-    "suma": 2343449
-   },
-   {
-    "ico": "36373869",
-    "nazov": "HALAČ, s.r.o.",
-    "pocet": 4,
-    "suma": 1928500
+    "pocet": 1,
+    "suma": 1727888
    },
    {
     "ico": "48282235",
     "nazov": "FEROSTA a spol., s.r.o.",
-    "pocet": 4,
-    "suma": 1747109
+    "pocet": 3,
+    "suma": 1650968
    },
    {
     "ico": "55695523",
@@ -159,10 +129,40 @@
     "suma": 1647966
    },
    {
-    "ico": "46931317",
-    "nazov": "Správa športových zariadení mesta Žilina, s.r.o.",
-    "pocet": 17,
-    "suma": 1330086
+    "ico": "45425434",
+    "nazov": "LICITOR development, s.r.o.",
+    "pocet": 5,
+    "suma": 1315790
+   },
+   {
+    "ico": "50724592",
+    "nazov": "Občianske združenie BRIOSO",
+    "pocet": 2,
+    "suma": 1227092
+   },
+   {
+    "ico": "00314714",
+    "nazov": "Úrad práce, sociálnych vecí a rodiny Žilina",
+    "pocet": 1,
+    "suma": 1180674
+   },
+   {
+    "ico": "50131711",
+    "nazov": "G&E Trading, a.s.",
+    "pocet": 2,
+    "suma": 1065590
+   },
+   {
+    "ico": "46120602",
+    "nazov": "Metrostav DS a.s.",
+    "pocet": 6,
+    "suma": 1016279
+   },
+   {
+    "ico": "42349826",
+    "nazov": "Nadácia Kia Motors Slovakia",
+    "pocet": 12,
+    "suma": 995740
    }
   ],
   "najvacsie_12_mesiacov": [
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-31T13:18:45+00:00"
+ "aktualizovane": "2027-01-01T13:50:50+00:00"
 }

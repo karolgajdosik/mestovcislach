@@ -2,15 +2,15 @@
  "mesto": "banska-bystrica",
  "ico": "00313271",
  "od": "2022-01-01",
- "do": "2026-12-30",
+ "do": "2026-12-31",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 8423,
-  "skryte_fyzicke_osoby": 4207,
+  "zaznamov": 8435,
+  "skryte_fyzicke_osoby": 4211,
   "roky": {
    "2022": {
     "pocet": 1257,
@@ -37,66 +37,60 @@
     "fo_suma": 4197336
    },
    "2026": {
-    "pocet": 2113,
-    "suma": 115643169,
-    "fo_pocet": 1132,
-    "fo_suma": 5781013
+    "pocet": 2125,
+    "suma": 115700057,
+    "fo_pocet": 1136,
+    "fo_suma": 5783602
    }
   },
   "dodavatelia_posledne_3_roky": [
    {
     "ico": "50349287",
     "nazov": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky",
-    "pocet": 50,
-    "suma": 57980367
-   },
-   {
-    "ico": "36854140",
-    "nazov": "Československá obchodná banka, a. s.",
-    "pocet": 48,
-    "suma": 19008372
-   },
-   {
-    "ico": "00002801",
-    "nazov": "Slovenská inovačná a energetická agentúra",
-    "pocet": 8,
-    "suma": 17549950
-   },
-   {
-    "ico": "36039225",
-    "nazov": "MBB a. s.",
-    "pocet": 70,
-    "suma": 16951209
+    "pocet": 45,
+    "suma": 50237547
    },
    {
     "ico": "30416094",
     "nazov": "Ministerstvo dopravy, výstavby a regionálneho rozvoja SR",
-    "pocet": 17,
-    "suma": 14583776
+    "pocet": 16,
+    "suma": 14142478
    },
    {
     "ico": "35815256",
     "nazov": "Slovenský plynárenský priemysel, a.s.",
-    "pocet": 7,
-    "suma": 13937762
+    "pocet": 6,
+    "suma": 13853247
    },
    {
-    "ico": "00681156",
-    "nazov": "Ministerstvo práce, sociálnych vecí a rodiny Slovenskej republiky",
-    "pocet": 16,
-    "suma": 13717448
+    "ico": "36854140",
+    "nazov": "Československá obchodná banka, a. s.",
+    "pocet": 41,
+    "suma": 13000120
+   },
+   {
+    "ico": "36039225",
+    "nazov": "MBB a. s.",
+    "pocet": 53,
+    "suma": 12813818
    },
    {
     "ico": "34115901",
     "nazov": "Marius Pedersen, a.s.",
-    "pocet": 7,
-    "suma": 11997001
+    "pocet": 5,
+    "suma": 11997000
    },
    {
-    "ico": "30794536",
-    "nazov": "Ústredie práce, sociálnych vecí a rodiny, Úrad práce, sociálnych vecí a rodiny Banská Bystrica",
-    "pocet": 78,
-    "suma": 8467165
+    "ico": "00002801",
+    "nazov": "Slovenská inovačná a energetická agentúra",
+    "pocet": 6,
+    "suma": 11226688
+   },
+   {
+    "ico": "00681156",
+    "nazov": "Ministerstvo práce, sociálnych vecí a rodiny Slovenskej republiky",
+    "pocet": 8,
+    "suma": 9457152
    },
    {
     "ico": null,
@@ -105,28 +99,16 @@
     "suma": 8193272
    },
    {
-    "ico": "36780979",
-    "nazov": "PERLA GASTRO, s.r.o",
-    "pocet": 4,
-    "suma": 8080048
-   },
-   {
     "ico": "53112938",
     "nazov": "YUCON, s.r.o.",
     "pocet": 6,
     "suma": 7857882
    },
    {
-    "ico": "36054666",
-    "nazov": "Slovenská autobusová doprava Zvolen, akciová spoločnosť",
-    "pocet": 2,
-    "suma": 6117538
-   },
-   {
-    "ico": "36016411",
-    "nazov": "Dopravný podnik mesta Banská Bystrica, a.s.",
-    "pocet": 3,
-    "suma": 5375426
+    "ico": "30794536",
+    "nazov": "Ústredie práce, sociálnych vecí a rodiny, Úrad práce, sociálnych vecí a rodiny Banská Bystrica",
+    "pocet": 57,
+    "suma": 7179560
    },
    {
     "ico": "31602363",
@@ -135,16 +117,16 @@
     "suma": 5034196
    },
    {
-    "ico": "31627421",
-    "nazov": "PEMAX PLUS, spol. s r.o.",
-    "pocet": 13,
-    "suma": 4906495
+    "ico": "36780979",
+    "nazov": "PERLA GASTRO, s.r.o",
+    "pocet": 2,
+    "suma": 4772712
    },
    {
-    "ico": "42181810",
-    "nazov": "Ministerstvo životného prostredia Slovenskej republiky",
-    "pocet": 3,
-    "suma": 3945028
+    "ico": "31627421",
+    "nazov": "PEMAX PLUS, spol. s r.o.",
+    "pocet": 8,
+    "suma": 3807563
    },
    {
     "ico": "31631134",
@@ -163,6 +145,24 @@
     "nazov": "DAG SLOVAKIA, a.s.",
     "pocet": 2,
     "suma": 3004441
+   },
+   {
+    "ico": "47764821",
+    "nazov": "P.S. in, a.s.",
+    "pocet": 1,
+    "suma": 2625390
+   },
+   {
+    "ico": "35727951",
+    "nazov": "SMS a.s.",
+    "pocet": 3,
+    "suma": 2462419
+   },
+   {
+    "ico": "36016411",
+    "nazov": "Dopravný podnik mesta Banská Bystrica, a.s.",
+    "pocet": 2,
+    "suma": 2001558
    }
   ],
   "najvacsie_12_mesiacov": [
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-31T13:18:45+00:00"
+ "aktualizovane": "2027-01-01T13:50:50+00:00"
 }
