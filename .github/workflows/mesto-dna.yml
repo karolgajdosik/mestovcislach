@@ -16,6 +16,10 @@ on:
         type: choice
         options: [kontrola, podla-planu, mesto-dna]
         default: kontrola
+      profily:
+        description: "len pri kontrole: ďalšie účty na Instagrame na overenie, oddelené čiarkou"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -45,6 +49,7 @@ jobs:
     with:
       rezim: ${{ needs.cas.outputs.hned }}
       den: ${{ needs.cas.outputs.den }}
+      profily: ${{ inputs.profily }}
     secrets: inherit
 
   cakaj:
