@@ -1507,7 +1507,7 @@ export const REELS = {
     tagy: "#slovensko #parlament #kviz #narodnarada #poslanci",
   }),
   'fakticka/potlesk-v-sale': () => ({
-    obraz: { typ: 'scena', scena: ['f2-pot-0', 'f2-pot'], posun: 100, body: [['5 108-krát', 540, 1040, '#fff']], nadpis: "Koľkokrát zapísali v prepisoch potlesk?", velkostNadpisu: 84, vy: 1385, veta: "Viac ako 5-tisíckrát od októbra 2023.", zaver: "Aj dlhotrvajúci či búrlivý.", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, december 2026" },
+    obraz: { typ: 'zaciatok', pohyb: 'potlesk', cislo: ["5 108-krát", "zapísali v parlamente potlesk"], veta: "Od októbra 2023 do decembra 2026", zaver: "Niekedy aj dlhotrvajúci či\u00a0búrlivý.", otazka: "Kedy ste naposledy tlieskali vy?", zdroj: "Zdroj: prepisy rozpravy, nrsr.sk, december 2026" },
     text: "V prepisoch z Národnej rady je potlesk zapísaný 5 108-krát. Počítali sme od októbra 2023 do decembra 2026.\n\nZapisovatelia pritom rozlišujú aj dlhotrvajúci či búrlivý potlesk.\n\nKedy ste naposledy tlieskali vy?\n\nZdroj: prepisy rozpravy na nrsr.sk, vlastný výpočet, december 2026",
     tagy: "#slovensko #parlament #narodnarada #rozprava #cisla",
   }),
