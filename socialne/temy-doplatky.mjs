@@ -277,16 +277,16 @@ export const TEMY = {
   },
   // Január 11. až 17., scény januar-3-doplatky.py
   'hradene-pomocky': (D) => {
-    const P = D.pomocky, b = body('j3-pom-1'), c = body('j3-pom-2'), h = 330, x = (k) => P.skupiny.find((o) => o.k === k).p, z = 'Zdroj: MZ SR, zoznam od 1. 10. 2026';
+    const P = D.pomocky, b = body('j3-pom-1'), c = body('j3-pom-2'), h = 330, x = (k) => P.skupiny.find((o) => o.k === k).p, z = 'Zdroj: MZ SR, zoznam od 1. 1. 2027';
     return {
       snimky: [
-        { typ: 'g', obr: obr('j3-pom-1'), hore: h, nadpis: 'Poisťovňa nehradí<br>len lieky', velkost: 80, p: [['vozík', 0], ['ortéza', 1], ['barla', 2], ['okuliare', 3], ['načúvací prístroj', 4], ['obväz', 5]].map(([t, i]) => [t, b[`p${i}`][0], [440, 530, 530][i] ?? b[`p${i}`][1] - h + 30, 29, '#fff', 1]), html: velke(cis(P.spolu), 'zdravotníckych pomôcok bolo v zozname hradených pomôcok', { v: 150, y: 1060, f: '#7dffc0', tien: 80 }), zdroj: z },
+        { typ: 'g', obr: obr('j3-pom-1'), hore: h, nadpis: 'Poisťovňa nehradí<br>len lieky', velkost: 80, p: [['vozík', 0], ['ortéza', 1], ['barla', 2], ['okuliare', 3], ['načúvací prístroj', 4], ['obväz', 5]].map(([t, i]) => [t, b[`p${i}`][0], [440, 530, 530][i] ?? b[`p${i}`][1] - h + 30, 29, '#fff', 1]), html: velke(cis(P.spolu), 'zdravotníckych pomôcok je v zozname hradených pomôcok', { v: 150, y: 1060, f: '#7dffc0', tien: 80 }), zdroj: z },
         { typ: 'g', obr: obr('j3-pom-2'), nadpis: 'Čoho je v zozname<br>najviac?', velkost: 80, p: [['A', 'obväzy<br>a náplasti'], ['J', 'ortézy<br>a protézy'], ['N', 'pomôcky<br>na sluch'], ['L', 'vozíky<br>a chodúľky'], ['D', 'pre ľudí<br>s cukrovkou']].map(([k, t], i) => [STRED(`<b style="font-size:46px;color:#7dffc0">${cis(x(k))}</b><br>${t}`), c[`d${i}`][0], c[`d${i}`][1] + 40, 29, '#fff']), html: veta('Predpisuje ich lekár na poukaz. Doplatok aj počet kusov určuje zoznam.', 1115), zdroj: z },
       ],
-      kontrola: P.spolu > 4000 && x('A') > x('J') && x('J') > x('N') && x('N') > x('L') && x('L') > x('D'),
-      text: `Poisťovňa nehradí len lieky. Prispieva aj na zdravotnícke pomôcky.\n\nV zozname platnom od 1. októbra 2026 ich bolo ${cis(P.spolu)}. Napríklad:\n• obväzy, náplasti a pomôcky na podanie lieku: ${cis(x('A'))}\n• ortézy, protézy a príslušenstvo: ${cis(x('J'))}\n• načúvacie prístroje a príslušenstvo: ${cis(x('N'))}\n• vozíky, chodúľky a postele: ${cis(x('L'))}\n• pomôcky pre ľudí s cukrovkou: ${cis(x('D'))}\n\nPri každej je určené, koľko zaplatí poisťovňa a ako často na ňu máš nárok. Opýtaj sa na to svojho lekára.\n\nVedel si, že sú v zozname aj okuliare?\n\nZdroj: Ministerstvo zdravotníctva SR, zoznam kategorizovaných zdravotníckych pomôcok od 1. 10. 2026, vlastný výpočet`,
+      kontrola: P.od === '2027-01-01' && P.spolu > 4000 && x('A') > x('J') && x('J') > x('N') && x('N') > x('L') && x('L') > x('D'),
+      text: `Poisťovňa nehradí len lieky. Prispieva aj na zdravotnícke pomôcky.\n\nV zozname platnom od 1. januára 2027 ich je ${cis(P.spolu)}. Napríklad:\n• obväzy, náplasti a pomôcky na podanie lieku: ${cis(x('A'))}\n• ortézy, protézy a príslušenstvo: ${cis(x('J'))}\n• načúvacie prístroje a príslušenstvo: ${cis(x('N'))}\n• vozíky, chodúľky a postele: ${cis(x('L'))}\n• pomôcky pre ľudí s cukrovkou: ${cis(x('D'))}\n\nPri každej je určené, koľko zaplatí poisťovňa a ako často na ňu máš nárok. Opýtaj sa na to svojho lekára.\n\nVedel si, že sú v zozname aj okuliare?\n\nZdroj: Ministerstvo zdravotníctva SR, zoznam kategorizovaných zdravotníckych pomôcok od 1. 1. 2027, vlastný výpočet`,
       tagy: `${TAGY} #pomocky #poistovna`,
-      popisy: [`Vozík, ortéza, barla, okuliare, načúvací prístroj a obväz. V zozname bolo ${cis(P.spolu)} zdravotníckych pomôcok.`, `Počty: obväzy a náplasti ${cis(x('A'))}, ortézy a protézy ${cis(x('J'))}, pomôcky na sluch ${cis(x('N'))}, vozíky a chodúľky ${cis(x('L'))}, pre ľudí s cukrovkou ${cis(x('D'))}.`],
+      popisy: [`Vozík, ortéza, barla, okuliare, načúvací prístroj a obväz. V zozname je ${cis(P.spolu)} zdravotníckych pomôcok.`, `Počty: obväzy a náplasti ${cis(x('A'))}, ortézy a protézy ${cis(x('J'))}, pomôcky na sluch ${cis(x('N'))}, vozíky a chodúľky ${cis(x('L'))}, pre ľudí s cukrovkou ${cis(x('D'))}.`],
     };
   },
   // Rozsah prehliadky: zákon č. 577/2004 Z. z., príloha č. 2, znenie od 1. 1. 2027
