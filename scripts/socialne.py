@@ -175,7 +175,7 @@ def text_facebook(u: dict, p: dict, odkaz: bool = False) -> str:
     veta, kde = vyzva(u, p)
     adresa = next(w.adresa for w in WEBY if w.id == u["web"])
     if odkaz:
-        return f"{bez_odkazov(p['text'])}\n\n{veta.format(p.get('odkaz') or f'https://{adresa}')}"
+        return f"{bez_odkazov(p['text'])}\n\n{(p.get('odkaz_veta') or veta).format(p.get('odkaz') or f'https://{adresa}')}"
     return bez_odkazov(f"{p['text']}\n\n{veta.format(f'webe {NAZVY_ADRIES[adresa]}')}, {kde.replace('na obrázku', 'vo videu') if 'nahlad_ms' in p else kde}.")
 
 

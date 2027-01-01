@@ -331,6 +331,7 @@ class Odkazy(unittest.TestCase):
     def test_odkaz_len_ked_je_volny(self):
         self.assertIn("https://mestovcislach.sk", self.posli({"odkaz_volny": True}, fb_odkaz=True)[-1])
         self.assertIn("https://mestovcislach.sk/x/", self.posli({"odkaz_volny": True}, fb_odkaz=True, odkaz="https://mestovcislach.sk/x/")[-1])
+        self.assertTrue(self.posli({"odkaz_volny": True}, fb_odkaz=True, odkaz="https://mestovcislach.sk/x/", odkaz_veta="Stiahni: {}")[-1].endswith("\n\nStiahni: https://mestovcislach.sk/x/"))
         for u, q in (({"odkaz_volny": False}, {"fb_odkaz": True}), ({"odkaz_volny": True}, {})):
             self.assertNotRegex(self.posli(u, **q)[-1], s.ODKAZ)
 
