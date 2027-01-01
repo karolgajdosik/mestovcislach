@@ -9,7 +9,7 @@ import { MESTA } from '../mesta';
 import { FILMY } from '../lib/filmy-zoznam';
 import { KANAL, KRATKE, PREMIERY } from '../lib/videa';
 import { SIETE } from '../lib/siete';
-import { PRELETY, preletMesta } from '../lib/prelety';
+import { autorPreletu, PRELETY, preletMesta } from '../lib/prelety';
 import { preletObce } from '../lib/prelety-obce';
 import '../styles/stranka.css';
 import '../styles/studio3d.css';
@@ -44,7 +44,7 @@ const pocetText = (n: number, a: string, b: string, c: string) => `${n} ${n === 
 const den = (d: string) => { const [r, m, x] = d.split('-').map(Number); return `${x}. ${m}. ${r}`; };
 const web = Astro.site?.href.replace(/\/$/, '') ?? 'https://mestovcislach.sk';
 const popis = `${FILMY.length} filmov z dát o Slovensku, film o každej z ${spolu.toLocaleString('sk-SK')} obcí, súboj dvoch miest, krátke videá a prelety nad mestami a hradmi zo skutočných záberov.`;
-const jsonld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Krátke videá Mesta v číslach', itemListElement: [...PRELETY.map((p, i) => ({ '@type': 'ListItem', position: KRATKE.length + i + 1, item: { '@type': 'VideoObject', name: `${p.nazov} z výšky`, description: `${p.dron ? 'Skutočné zábery z dronu' : 'Prelet cez pamiatky'}: ${p.zastavky.map((z) => z[0]).join(', ')}.`, thumbnailUrl: `${web}${p.obal}`, contentUrl: `${web}${p.mp4}`, uploadDate: p.dron ? '2027-01-01T13:00:00+01:00' : '2026-12-31T09:00:00+01:00', duration: `PT${p.trv}S`, inLanguage: 'sk' } })), ...KRATKE.map((v, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'VideoObject', name: v.nazov, description: v.popis.replace(/\n/g, ' '), thumbnailUrl: `${web}${v.obal}`, contentUrl: `${web}${v.mp4}`, uploadDate: `${v.datum}T09:00:00+01:00`, ...(v.trv ? { duration: `PT${v.trv}S` } : {}), inLanguage: 'sk' } }))] };
+const jsonld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Krátke videá Mesta v číslach', itemListElement: [...PRELETY.map((p, i) => ({ '@type': 'ListItem', position: KRATKE.length + i + 1, item: { '@type': 'VideoObject', name: `${p.nazov} z výšky`, description: `${p.dron ? 'Skutočné zábery z dronu' : p.google ? 'Let nad mestom z Google Earth' : 'Prelet cez pamiatky'}: ${p.zastavky.map((z) => z[0]).join(', ')}.`, thumbnailUrl: `${web}${p.obal}`, contentUrl: `${web}${p.mp4}`, uploadDate: p.dron || p.google ? '2027-01-01T13:00:00+01:00' : '2026-12-31T09:00:00+01:00', duration: `PT${p.trv}S`, inLanguage: 'sk' } })), ...KRATKE.map((v, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'VideoObject', name: v.nazov, description: v.popis.replace(/\n/g, ' '), thumbnailUrl: `${web}${v.obal}`, contentUrl: `${web}${v.mp4}`, uploadDate: `${v.datum}T09:00:00+01:00`, ...(v.trv ? { duration: `PT${v.trv}S` } : {}), inLanguage: 'sk' } }))] };
 const PARY: [string, string, string, string][] = [['Bratislava', '/bratislava/', 'Košice', '/kosice/'], ['Nitra', '/nitra/', 'Žilina', '/zilina/'], ['Trnava', '/trnava/', 'Trenčín', '/trencin/'], ['Prešov', '/presov/', 'Banská Bystrica', '/banska-bystrica/']];
 const LUPA = '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>';
 ---
@@ -109,19 +109,19 @@ const LUPA = '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>';
     <section class="vz-filmy" id="z-vysky" aria-labelledby="vz-f-h">
       <div class="vz-hlava">
         <h2 id="vz-f-h">Mestá a hrady z výšky</h2>
-        <p>Sedem miest na skutočných záberoch z dronu, s informáciami o pamiatkach priamo v obraze. Trnavu, Nitru, Banskú Bystricu a Žilinu obletíte nad leteckou snímkou so skutočnými výškami.</p>
+        <p>Sedem miest na skutočných záberoch z dronu, s informáciami o pamiatkach priamo v obraze. Košice, Nitru, Prešov, Trnavu a Žilinu obletíte v 3D snímkach z Google Earth, Banskú Bystricu nad leteckou snímkou so skutočnými výškami.</p>
       </div>
       <ul class="vz-fm" id="vz-fm">
         {PRELETY.map((p) => (
           <li>
-            <a href={p.mp4} data-slug={p.slug} data-cesta={p.cesta} data-zdroj={p.dron ? `Skutočné zábery z dronu: ${p.dron} / Pexels. Hlas: umelá inteligencia.` : 'Výšky: ÚGKK SR. Letecké snímky: GKÚ Bratislava, NLC. Budovy: © OpenStreetMap. Steny a okná domov sú dokreslené. Hlas: umelá inteligencia.'} data-hls={p.hls} data-zastavky={JSON.stringify(p.zastavky)}>
-              <span class="vz-fo"><img src={p.obal} alt="" loading="lazy" decoding="async" width="960" height="396" /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg><time datetime={`PT${p.trv}S`}>{cas(p.trv)}</time></span>
+            <a href={p.mp4} data-slug={p.slug} data-cesta={p.cesta} data-zdroj={p.dron ? `Skutočné zábery z dronu: ${p.dron} / Pexels. Hlas: umelá inteligencia.` : p.google ? 'Zábery: Google Earth (Airbus, Landsat / Copernicus, Data SIO). Hlas: umelá inteligencia.' : 'Výšky: ÚGKK SR. Letecké snímky: GKÚ Bratislava, NLC. Budovy: © OpenStreetMap. Steny a okná domov sú dokreslené. Hlas: umelá inteligencia.'} data-hls={p.hls} data-google={p.google ? '' : undefined} data-zastavky={JSON.stringify(p.zastavky)}>
+              <span class="vz-fo"><img src={p.obal} alt="" loading="lazy" decoding="async" width="960" height="396" /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg><time datetime={`PT${p.trv}S`}>{cas(p.trv)}</time>{p.google && <em translate="no">{autorPreletu(p)}</em>}</span>
               <b translate="no">{p.nazov}</b><small translate="no">{p.zastavky.slice(0, 3).map((z) => z[0]).join(', ')}</small>
             </a>
           </li>
         ))}
       </ul>
-      <p class="zdroj">Zábery z dronu: {[...new Set(PRELETY.flatMap((p) => p.dron ?? []))].join(', ')}, <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels</a>. Ostatné štyri mestá, výšky: ÚGKK SR, letecké snímky: GKÚ Bratislava, NLC, obe CC BY 4.0. Dlaždice: <a href="https://www.freemap.sk" target="_blank" rel="noopener">Freemap Slovakia</a>. Budovy: © OpenStreetMap. Steny a okná domov sú dokreslené. Hlas: umelá inteligencia.</p>
+      <p class="zdroj">Zábery z dronu: {[...new Set(PRELETY.flatMap((p) => p.dron ?? []))].join(', ')}, <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels</a>. Košice, Nitra, Prešov, Trnava, Žilina: Google Earth (Airbus, Landsat / Copernicus, Data SIO). Banská Bystrica, výšky: ÚGKK SR, letecké snímky: GKÚ Bratislava, NLC, obe CC BY 4.0. Dlaždice: <a href="https://www.freemap.sk" target="_blank" rel="noopener">Freemap Slovakia</a>. Budovy: © OpenStreetMap. Steny a okná domov sú dokreslené. Hlas: umelá inteligencia.</p>
     </section>
 
     <section class="vz-vyrob" id="vyrob" aria-labelledby="vz-vyrob-h">
