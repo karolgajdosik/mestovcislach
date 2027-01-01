@@ -21,6 +21,7 @@ import requests
 
 import navstevy_webov
 import socialne as s
+import socialne_moderovanie as moderovanie
 import socialne_neverejne as neverejne
 import youtube
 from socialne_cas import MESTO_DNA
@@ -193,7 +194,7 @@ def pribehy(w: s.Web, vonku: dict | None = None, predosle: list[dict] = ()) -> l
     return von
 
 
-def web(w: s.Web, token: str, stranka: str, predosle: dict | None = None, tajne: dict | None = None) -> dict:
+def web(w: s.Web, token: str, stranka: str, predosle: dict | None = None, tajne: dict | None = None, tokeny: dict | None = None) -> dict:
     chyby: list[str] = []
     out = {"id": w.id, "nazov": w.nazov, "fb": None, "ig": None, "prispevky": [], "pribehy": [], "chyby": chyby}
     pribeh, reel = (next(x for x in zoznam if x.id == w.id) for zoznam in (s.PRIBEHY, s.REELS))
@@ -222,6 +223,8 @@ def web(w: s.Web, token: str, stranka: str, predosle: dict | None = None, tajne:
     out["pribehy"] = pribehy(pribeh, vonku, stare_pribehy)
     if u and tajne is not None:
         tajne[w.id] = neverejne.web(u, out, reels, vonku or {}, s.nacitaj(pribeh), dt.datetime.now(dt.timezone.utc))
+        if tokeny is not None:
+            tokeny[w.id] = u["token"]
     return out
 
 
@@ -268,9 +271,14 @@ def main() -> int:
     teraz = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     minule = {w["id"]: w for w in stare.get("weby", [])}
     tajne: dict = {}
-    weby = [web(w, token, stranka if i == 0 else "", minule.get(w.id), tajne) for i, w in enumerate(s.WEBY)]
+    tokeny: dict = {}
+    weby = [web(w, token, stranka if i == 0 else "", minule.get(w.id), tajne, tokeny) for i, w in enumerate(s.WEBY)]
     for w in weby:
         obrazky(w, Path(sys.argv[2]).parent)
+    skryte, spravy = moderovanie.moderuj(tajne, tokeny, moderovanie.nacitaj(Path(sys.argv[1]).parent / "stare" / "moderovanie.json"))
+    Path(sys.argv[2]).with_name("moderovanie.json").write_text(json.dumps(skryte), encoding="utf-8")
+    for c in spravy:
+        print(c)
     chyby_yt: list[str] = []
     yt = skus(chyby_yt, "YouTube", lambda: youtube.statistiky(stare.get("youtube"), dt.datetime.now(youtube.PASMO))) or stare.get("youtube")
     yt_tajne = skus(chyby_yt, "YouTube, dopozeranie", lambda: youtube.dopozeranie(youtube.prihlas())) if os.environ.get("YT_REFRESH_TOKEN") else None

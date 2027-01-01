@@ -134,6 +134,17 @@ def najdi_stranku(token: str, nazov: str) -> str:
     return nase[0]
 
 
+def skryvanie(token: str) -> None:
+    """Vypíše, či kľúč smie skrývať komentáre; chýbajúce povolenie kontrolu nezhodí, zverejňovanie funguje aj bez neho."""
+    try:
+        ma = {p["permission"] for p in volaj("GET", "me/permissions", token).get("data", []) if p.get("status") == "granted"}
+    except Chyba as e:
+        print(f"Skrývanie komentárov: povolenia sa nedajú prečítať, {e}")
+        return
+    chyba = {"pages_manage_engagement", "instagram_manage_comments"} - ma
+    print(f"Skrývanie komentárov: {'CHÝBA ' + ', '.join(sorted(chyba)) if chyba else 'kľúč má povolenia'}")
+
+
 def ucty(token: str, w: Web, stranka: str = "") -> dict:
     stranka = stranka or najdi_stranku(token, w.nazov)
     s = volaj("GET", stranka, token, fields="name,access_token,instagram_business_account{id,username}")
@@ -819,6 +830,8 @@ def main() -> int:
             with open(sys.argv[2], "a", encoding="utf-8") as f:
                 f.writelines(f"- **po vydaní** {c}\n" for c in zle)
         return 1 if zle else 0
+    if rezim == "kontrola":
+        skryvanie(token)
     ok = True
     obmedzenia.clear()
     for w in REZIMY[rezim]:
