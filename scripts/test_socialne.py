@@ -813,10 +813,10 @@ class PoVydani(unittest.TestCase):
 
     def test_pribeh_ma_zoznam_cisel(self):
         pytane = []
-        with mock.patch.object(s, "volaj", lambda m, c, t, **d: pytane.append(c) or {}), mock.patch("builtins.print"):
+        with mock.patch.object(s, "volaj", lambda m, c, t, **d: {"data": [{"post_id": "1", "media_id": "v1"}, {"post_id": "2", "media_id": "v2"}]} if c == "1/stories" else pytane.append(c) or {}), mock.patch("builtins.print"):
             s.zvuk_naozaj(U, p(fb=["1", "2"], ig=["3", "4"]))
             s.zvuk_naozaj(U, p(fb="5", ig=s.PREBIEHA))
-        self.assertEqual(pytane, ["1", "2", "3", "4", "5"])
+        self.assertEqual(pytane, ["v1", "v2", "3", "4", "5"])
 
     def test_chyba_kontroly_sa_nahlasi(self):
         w = next(x for x in s.REELS if x.id == "mesto")

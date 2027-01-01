@@ -442,8 +442,14 @@ def zvuk_naozaj(u: dict, p: dict) -> list[str]:
     zle = []
     # Príbeh má na každej sieti zoznam čísel, jedno za každý obrázok či video.
     kusy = [(siet, pole, x) for siet, pole in (("fb", "source,status"), ("ig", "media_url")) if p[siet] and p[siet] != PREBIEHA for x in (p[siet] if isinstance(p[siet], list) else [p[siet]])]
+    videa = {}
     for siet, pole, cislo in kusy:
         try:
+            if siet == "fb" and isinstance(p["fb"], list):  # pri príbehu máme číslo príspevku, video má vlastné
+                videa = videa or {str(x["post_id"]): x.get("media_id") for x in volaj("GET", f"{u['fb']}/stories", u["token"], fields="post_id,media_id").get("data", [])}
+                if not (cislo := videa.get(str(cislo))):
+                    print(f"::warning::{p['id']}: fb zvuk sa nedá zmerať: Facebook príbeh nevrátil")
+                    continue
             v = volaj("GET", cislo, u["token"], fields=pole)
             adresa = v.get("source") or v.get("media_url") or ""
             if not re.match(r"https://[a-z0-9.-]+\.(?:fbcdn\.net|cdninstagram\.com)/", adresa):
