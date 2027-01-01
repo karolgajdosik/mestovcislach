@@ -53,6 +53,10 @@ export const CISLA = {
     const h = Object.values(m.json('hospodarenie.json').obce).map((o) => o.roky?.['2025']).filter((x) => x?.vynosy != null), s = (k) => sucet(h.map((x) => x[k] ?? 0)), v = s('vynosy'), d = zo100(s('danove_vynosy'), v), t = zo100(s('transfery_prijate'), v);
     return [`• ${d} eur z daní`, `• ${t} eur z transferov`, `• ${100 - d - t} eur z poplatkov`, `závierky ${cis(h.length)} obcí`];
   },
+  'mesto/voda-z-kohutika': (m) => {
+    const b = m.json('byvanie.json'), o = Object.values(b.obce).filter((x) => x.studna != null && x.domov), n = sucet(o.map((x) => x.domov)), p = (k) => sucet(o.map((x) => x.domov * x[k])) / n;
+    return [`sčítaní v roku ${b.rok}`, `takmer ${Math.ceil(p('studna'))} domov zo 100`, `Vlastný zdroj: ${cis(p('studna'), 1)} % domov`, `Verejná sieť: ${cis(p('vodovod'), 1)} % domov`, `V ${cis(o.filter((x) => x.studna > 50).length)} obciach`, `Štvrtok na Ostrove: ${cis(b.obce['501913'].studna, 1)} % domov`];
+  },
   'mesto/obce-ktore-sa-osamostatnili': (m) => { const o = Object.values(m.json('odclenene.json').obce), n = o.filter((x) => x[1] === '2002-12-07').length; return [`osamostatnilo ${o.length} obcí`, `7. decembra 2002, ${n === 8 ? 'osem' : 'NESEDÍ'}`]; },
   'doplatky/rok-s-doplatkami': (m, d) => {
     const a = d.archiv('2026-01'), k = Object.keys(a).filter((x) => x in d.plati), r = k.map((x) => Math.round(100 * (d.plati[x] - a[x][2]))), n = (f) => k.filter((x) => f(a[x][2], d.plati[x])).length;
