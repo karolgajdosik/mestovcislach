@@ -238,7 +238,8 @@ const filmPreletu = (u: string) => filmyP.find((a) => a.dataset.cesta === cesta(
 function otvorPrelet(a: HTMLAnchorElement) {
   zastavP(); kartaP = a; kino.pauza(); skryKoniec(); const n = $('b', a).textContent!, z: [string, number][] = JSON.parse(a.dataset.zastavky!);
   $('#vz-p-n').textContent = `${n} z výšky`; $('#vz-p-z').innerHTML = z.map(([x, t]) => `<button type="button" data-t="${t}" translate="no">${hx(x)}</button>`).join('');
-  const st = $<HTMLAnchorElement>('[data-p="stiahni"]', oknoP); st.href = a.href; st.download = `mestovcislach-${a.dataset.slug}-z-vysky.mp4`; $<HTMLAnchorElement>('[data-p="mesto"]', oknoP).href = a.dataset.cesta!;
+  const st = $<HTMLAnchorElement>('[data-p="stiahni"]', oknoP); st.href = a.href; st.hidden = 'google' in a.dataset; st.download = `mestovcislach-${a.dataset.slug}-z-vysky.mp4`; // zábery z Google Earth na stiahnutie neponúkame
+  $<HTMLAnchorElement>('[data-p="mesto"]', oknoP).href = a.dataset.cesta!;
   $('#vz-p-zdroj').textContent = a.dataset.zdroj!; videoP.poster = $<HTMLImageElement>('img', a).src; if (!oknoP.open) oknoP.showModal();
   adresa({ prelet: a.dataset.slug! }); document.title = `${n} z výšky – Videozóna – mestovcislach.sk`;
   zastavP = pustPrelet(videoP, a.dataset.hls!, a.href, innerWidth > 860 && !setri);
