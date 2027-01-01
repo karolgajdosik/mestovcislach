@@ -232,14 +232,14 @@ filter($$('[data-tema][aria-pressed]'), $$('#vz-reg > li'), 'tema', (li) => li.d
 filter($$('[data-krajp]'), $$('#vz-tipy > li'), 'krajp', (li) => li.dataset.kraj!, 12);
 $('#vz-tipy').addEventListener('click', (e) => { const a = (e.target as HTMLElement).closest<HTMLElement>('a[data-prelet]'); if (!a || (e as MouseEvent).metaKey || (e as MouseEvent).ctrlKey || (e as MouseEvent).shiftKey) return; e.preventDefault(); void prelet(a.dataset.prelet!, a.dataset.n!); });
 
-// ---------- filmové prelety krajských miest ----------
+// ---------- filmové prelety miest a hradov ----------
 const oknoP = $<HTMLDialogElement>('#vz-prelet-okno'), videoP = $<HTMLVideoElement>('video', oknoP), filmyP = $$<HTMLAnchorElement>('#vz-fm a'); let kartaP: HTMLAnchorElement | null = null, zastavP = () => {};
-const filmPreletu = (u: string) => filmyP.find((a) => `/${a.dataset.slug}/` === cesta(u));
+const filmPreletu = (u: string) => filmyP.find((a) => a.dataset.cesta === cesta(u) || `/${a.dataset.slug}/` === cesta(u));
 function otvorPrelet(a: HTMLAnchorElement) {
   zastavP(); kartaP = a; kino.pauza(); skryKoniec(); const n = $('b', a).textContent!, z: [string, number][] = JSON.parse(a.dataset.zastavky!);
   $('#vz-p-n').textContent = `${n} z výšky`; $('#vz-p-z').innerHTML = z.map(([x, t]) => `<button type="button" data-t="${t}" translate="no">${hx(x)}</button>`).join('');
-  const st = $<HTMLAnchorElement>('[data-p="stiahni"]', oknoP); st.href = a.href; st.download = `mestovcislach-${a.dataset.slug}-z-vysky.mp4`; $<HTMLAnchorElement>('[data-p="mesto"]', oknoP).href = `/${a.dataset.slug}/`;
-  videoP.poster = $<HTMLImageElement>('img', a).src; if (!oknoP.open) oknoP.showModal();
+  const st = $<HTMLAnchorElement>('[data-p="stiahni"]', oknoP); st.href = a.href; st.download = `mestovcislach-${a.dataset.slug}-z-vysky.mp4`; $<HTMLAnchorElement>('[data-p="mesto"]', oknoP).href = a.dataset.cesta!;
+  $('#vz-p-zdroj').textContent = a.dataset.zdroj!; videoP.poster = $<HTMLImageElement>('img', a).src; if (!oknoP.open) oknoP.showModal();
   adresa({ prelet: a.dataset.slug! }); document.title = `${n} z výšky – Videozóna – mestovcislach.sk`;
   zastavP = pustPrelet(videoP, a.dataset.hls!, a.href, innerWidth > 860 && !setri);
 }

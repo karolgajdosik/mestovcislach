@@ -1,31 +1,144 @@
 {
- "trencin": {
-  "nazov": "Trenčín",
-  "trv": 131,
+ "bratislava": {
+  "nazov": "Bratislava",
+  "cesta": "/bratislava/",
+  "dron": "Austria by Öffis",
+  "dir": "bratislava-dron",
+  "trv": 34,
   "zastavky": [
    [
-    "Evanjelický kostol",
-    19.4
+    "Bratislavský hrad",
+    5.6
    ],
    [
-    "Kaplnka svätej Anny",
-    32.7
+    "Dóm svätého Martina",
+    19.3
    ],
    [
-    "Synagóga v Trenčíne",
-    41.7
+    "Koruna na veži",
+    25.9
+   ]
+  ]
+ },
+ "trencin": {
+  "nazov": "Trenčín",
+  "cesta": "/trencin/",
+  "dron": "Arnis Rascal",
+  "dir": "trencin-dron",
+  "trv": 19,
+  "zastavky": [
+   [
+    "Rímsky nápis z roku 179",
+    5.0
    ],
    [
-    "Trenčiansky hrad",
-    58.3
+    "Matúšova veža",
+    11.0
+   ]
+  ]
+ },
+ "bojnice": {
+  "nazov": "Bojnice",
+  "cesta": "/trenciansky-kraj/prievidza/bojnice/",
+  "dron": "Jozef Papp",
+  "dir": "bojnice-dron",
+  "trv": 22,
+  "zastavky": [
+   [
+    "Prvá zmienka 1113",
+    4.2
    ],
    [
-    "Laugaricio, rímsky nápis na skale",
-    92.2
+    "Prestavba Jána Pálffyho",
+    9.0
    ],
    [
-    "Farský kostol Narodenia Panny Márie",
-    108.2
+    "Jaskyňa pod nádvorím",
+    14.7
+   ]
+  ]
+ },
+ "oravsky-hrad": {
+  "nazov": "Oravský hrad",
+  "cesta": "/zilinsky-kraj/dolny-kubin/oravsky-podzamok/",
+  "dron": "Jozef Papp",
+  "dir": "oravsky-hrad-dron",
+  "trv": 22,
+  "zastavky": [
+   [
+    "Vznik hradu po roku 1241",
+    5.2
+   ],
+   [
+    "154 miestností",
+    10.6
+   ],
+   [
+    "Požiar v roku 1800",
+    16.4
+   ]
+  ]
+ },
+ "spissky-hrad": {
+  "nazov": "Spišský hrad",
+  "cesta": "/presovsky-kraj/levoca/spisske-podhradie/",
+  "dron": "Jozef Papp",
+  "dir": "spissky-hrad-dron",
+  "trv": 31,
+  "zastavky": [
+   [
+    "Spišská Kapitula",
+    0.4
+   ],
+   [
+    "Spišský hrad",
+    8.0
+   ],
+   [
+    "Požiar v roku 1780",
+    15.2
+   ],
+   [
+    "Svetové dedičstvo UNESCO",
+    21.4
+   ]
+  ]
+ },
+ "krasna-horka": {
+  "nazov": "Krásna Hôrka",
+  "cesta": "/kosicky-kraj/roznava/krasnohorske-podhradie/",
+  "dron": "Jozef Papp",
+  "dir": "krasna-horka-dron",
+  "trv": 21,
+  "zastavky": [
+   [
+    "Rodinné múzeum 1857",
+    6.2
+   ],
+   [
+    "Požiar v roku 2012",
+    12.2
+   ]
+  ]
+ },
+ "strecno": {
+  "nazov": "Strečno",
+  "cesta": "/zilinsky-kraj/zilina/strecno/",
+  "dron": "Jozef Papp",
+  "dir": "strecno-dron",
+  "trv": 22,
+  "zastavky": [
+   [
+    "Žofia Bosniaková",
+    4.2
+   ],
+   [
+    "Zbúranie hradu",
+    9.8
+   ],
+   [
+    "Otvorenie v roku 1995",
+    14.9
    ]
   ]
  },
@@ -56,36 +169,6 @@
    [
     "Kostol svätej Heleny",
     90.7
-   ]
-  ]
- },
- "bratislava": {
-  "nazov": "Bratislava",
-  "trv": 112,
-  "zastavky": [
-   [
-    "Most SNP",
-    20.2
-   ],
-   [
-    "Bratislavský hrad",
-    35.7
-   ],
-   [
-    "Katedrála svätého Martina",
-    54.4
-   ],
-   [
-    "Universitas Istropolitana",
-    72.0
-   ],
-   [
-    "Kostol svätej Alžbety",
-    80.3
-   ],
-   [
-    "Grasalkovičov palác",
-    88.3
    ]
   ]
  },
