@@ -11,6 +11,7 @@ import { obr, body, popisy, velke, veta } from './grafika.mjs';
 const STRED = (h) => `<div style="position:static;text-align:center;line-height:1.2">${h}</div>`;
 // Posuny popisov od bodov v scéne j-kup-2
 const POSUN = { Piešťany: [-60, 190], 'Trenčianske Teplice': [-40, -160], Bojnice: [30, 230], Dudince: [60, 200], 'Bardejovské Kúpele': [20, -90], Štós: [110, 180], Číž: [70, 160], Smrdáky: [0, -110], 'Vyšné Ružbachy': [-60, -170], 'Rajecké Teplice': [-70, -205] };
+const TMA = '<div class="tmd" style="height:auto;top:930px;background:linear-gradient(#03050900,#030509d9 130px,#030509f5)"></div>';
 export const TEMY = {
   // Na pripnutie: platí dlhodobo, preto sa počet balení zaokrúhľuje nadol. Tvrdenia podľa stránok O nás a Ako počítame.
   'kto-sme': (D) => {
@@ -919,4 +920,16 @@ export const TEMY = {
       popisy: [`Farebná závitnica DNA a ľudia so srdiečkami. Ambulancií lekárskej genetiky je ${h.pocet}.`, `Mapa Slovenska so ${h.miest} mestami, kde je lekárska genetika.`],
     };
   },
+  // Predstavenie appky. Obrazovky sú skutočné (kreslene/appka), názvy liekov na nich sú rozmazané. Keď appka vyjde aj v App Store, vetu o Androide prepísať.
+  'appka-v-mobile': () => ({
+    snimky: [
+      { typ: 'g', obr: obr('app-1'), hore: 285, nadpis: 'Doplatky liekov<br>už aj v mobile', velkost: 88, html: TMA + veta('Nová appka je zadarmo, bez reklám a bez registrácie.', 1092), zdroj: 'Obrazovka z appky, 1. 1. 2027' },
+      { typ: 'g', obr: obr('app-2'), hore: 285, nadpis: 'Odfoť krabičku,<br>uvidíš doplatok', velkost: 88, html: TMA + veta('A aj lacnejší liek s rovnakou látkou.', 1092), zdroj: 'Ukážka, MZ SR od 1. 1. 2027, názvy sú rozmazané.<br>O zámene sa poraď s lekárom alebo lekárnikom.' },
+      { typ: 'g', obr: obr('app-3'), hore: 285, nadpis: 'Lekár, lekáreň<br>aj nemocnica v okolí', velkost: 84, html: TMA + veta('Pri lekárovi uvidíš aj to, či dnes nehlási neprítomnosť.', 1092), zdroj: 'Zdroj: registre samosprávnych krajov a ÚDZS' },
+      { typ: 'g', obr: obr('app-4'), hore: 285, nadpis: 'Stiahni si ju<br>v Google Play', velkost: 96, html: TMA + veta('Hľadaj názov Doplatky liekov. Zatiaľ je pre telefóny s Androidom.', 1092), zdroj: 'Vydáva IT Future s. r. o.' },
+    ],
+    text: `Doplatky liekov máš odteraz aj v mobile. 📱\n\nNová appka je v obchode Google Play, zadarmo, bez reklám a bez registrácie. Nájdeš ju pod názvom Doplatky liekov.\n\nČo v nej spravíš:\n• odfotíš krabičku alebo recept a vidíš doplatok, aj lacnejší liek s rovnakou látkou\n• nájdeš lekára, lekáreň, pohotovosť alebo nemocnicu v okolí\n• vypočítaš si, či ti má poisťovňa vrátiť časť doplatkov\n• pozrieš si výpadky a oznamy pri jednotlivých liekoch\n\nZatiaľ je pre telefóny s Androidom.\n\nVyskúšaj ju a napíš nám, čo v nej chýba. A pošli ju rodičom, im sa zíde najviac.\n\nAppka neradí pri liečbe, o zámene lieku sa poraď s lekárom alebo lekárnikom.\n\nZdroj údajov: Ministerstvo zdravotníctva SR, ŠÚKL, samosprávne kraje a ÚDZS`,
+    tagy: `${TAGY} #aplikacia`,
+    popisy: ['Telefón s appkou Doplatky liekov v lekárni, vedľa neho kapsula a krabičky liekov.', 'Krabička lieku a telefón, na ktorom je doplatok 2,70 € a lacnejší liek s rovnakou látkou za 0,20 €. Názvy liekov sú rozmazané.', 'Telefón s mapou ambulancií v okolí, lekárka a špendlíky na mape.', 'Kapsula a ľudia pred lekárňou pri telefóne s appkou. Appka je v Google Play pre telefóny s Androidom.'],
+  }),
 };

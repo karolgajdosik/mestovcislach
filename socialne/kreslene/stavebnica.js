@@ -102,7 +102,7 @@ const logo=web=>{const r=62/32;q.save();q.shadowColor='#0008';q.shadowBlur=14;q.
  if(web==='fakticka'){for(const[x,y]of[[12,44],[16.5,31],[25.5,21.5],[38.5,21.5],[47.5,31],[52,44]]){q.fillStyle='#8ab4ff';q.beginPath();q.arc(64+x*r/2,262+y*r/2,4.2*r/2,0,7);q.fill()}}
  riadok(ZNACKY[web][0],142,305,34)};
 /** Veľké tlačidlo s adresou webu na konci. */
-const adresa=(t,web,y=1460)=>{const k=pruz(t,0,.45),b=os(t,0,.15);if(b<=0)return;const[,u,c,f]=ZNACKY[web];q.save();q.globalAlpha=b;q.translate(W/2-20,y);q.scale(.85+.15*k,.85+.15*k);q.shadowColor='#0009';q.shadowBlur=34;q.fillStyle=c;q.beginPath();q.roundRect(-400,-62,800,124,62);q.fill();q.shadowBlur=0;q.fillStyle=f;q.font='700 62px SG';q.textAlign='center';q.textBaseline='middle';q.fillText(u,0,2);q.restore()};
+const adresa=(t,web,y=1460,ine)=>{const k=pruz(t,0,.45),b=os(t,0,.15);if(b<=0)return;const[,u,c,f]=ZNACKY[web];q.save();q.globalAlpha=b;q.translate(W/2-20,y);q.scale(.85+.15*k,.85+.15*k);q.shadowColor='#0009';q.shadowBlur=34;q.fillStyle=c;q.beginPath();q.roundRect(-400,-62,800,124,62);q.fill();q.shadowBlur=0;q.fillStyle=f;q.font='700 62px SG';q.textAlign='center';q.textBaseline='middle';q.fillText(ine??u,0,2);q.restore()};
 // ---------- strih ----------
 /** zabery: [{veta, kres(t,d,v) → [scéna, kamera], text(t,d,v)}]; veta = pri ktorej vete záber začne, t = čas v zábere, d = jeho dĺžka, v(i) = kedy v zábere začne veta i. */
 const film=(web,zabery)=>{const DL=CAS.dl,S=zabery.map((z,i)=>i?CAS.zac[z.veta]-.15:0).concat(DL),v=i=>j=>CAS.zac[j]-S[i],tm=ZNACKY[web][4];
