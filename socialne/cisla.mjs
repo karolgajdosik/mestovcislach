@@ -28,6 +28,11 @@ export const CISLA = {
     const po = m.json('pohyb.json'), saldo = (a) => sucet(a.map((o) => sucet(Object.values(po.obce[o.kod]?.rad ?? {}).map((r) => r[2] ?? 0)))), a = m.obce.filter((o) => o.l > 20000 && o.l < 100000), b = m.obce.filter((o) => o.l < 5000);
     return [`${a.length} miest`, `obyvateľmi: ${cis(saldo(a))} ľudí`, `obyvateľov: +${cis(saldo(b))} ľudí`];
   },
+  'mesto/kosice-hlavne-mesto': (m) => {
+    const r = Math.PI / 180, km = ([a, b], [c, d]) => 12742 * Math.asin(Math.sqrt(Math.sin(((c - a) * r) / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin(((d - b) * r) / 2) ** 2));
+    const BA = [48.1486, 17.1077], blizsie = (s) => m.obce.filter((o) => km(o.poloha, s) < km(o.poloha, BA)), l = (a) => sucet(a.map((o) => o.l)), vs = l(m.obce), ke = blizsie([48.7203, 21.2581]), bb = blizsie([48.7363, 19.1462]);
+    return [`ako do Bratislavy: ${cis(l(ke) / 1e6, 1)} milióna ľudí a ${cis(ke.length)} obcí z ${cis(m.obce.length)}`, `bližšie do Bratislavy: ${cis(Math.round((vs - l(ke)) / 1e5) / 10)} milióny ľudí, teda ${zo100(vs - l(ke), vs)} zo 100`, `ako Bratislavu ${zo100(l(bb), vs)} ľudí zo 100`];
+  },
   'mesto/polovica-slovenska': (m) => { const l = m.obce.map((o) => o.l).sort((a, b) => b - a), p = sucet(l) / 2; let s = 0, n = 0; while (s < p) s += l[n++]; return [[n, n - 1].map((x) => `žije v ${x} obciach`), `Bratislava (${cis(m.ludi('582000'))})`, `Košice (${cis(m.ludi('599981'))})`]; },
   'mesto/jeden-v-domacnosti': (m) => { const o = Object.values(m.json('sodb2.json').obce).filter((x) => x.dom?.n), n = sucet(o.map((x) => x.dom.n)), j = sucet(o.map((x) => (x.dom.n * x.dom.jedn) / 100)); return [`V ${zo100(j, n)} zo 100`, `asi ${Math.round(j / 5000) * 5}-tisíc`]; },
   'mesto/kolko-odpadu': (m) => { const o = m.json('odpad.json'), x = m.obce.map((q) => ({ l: q.l, k: o.obce[q.kod]?.[o.rok]?.kg_zmes })).filter((q) => q.k != null), p = Math.round(sucet(x.map((q) => q.l * q.k)) / sucet(x.map((q) => q.l))); return [[p, p + 1].map((x) => `za rok ${x} kg`), `ako ${Math.round(p / 5)} plných vriec`]; },
