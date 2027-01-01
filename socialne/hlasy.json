@@ -1099,5 +1099,105 @@
     [0.3, "Čo znamená nápis homeopatický liek?", "Čo znamená nápis homeopatický liek?"],
     [4.0, "Úrad pri ňom často neposudzuje, či účinkuje.", "Úrad pri ňom často neposudzuje, či účinkuje."],
     [8.5, "Vtedy to musí byť napísané na obale.", "Vtedy to musí byť napísané na obale."]
+  ],
+  "reels-doplatky/kto-lieci-sportovca": [
+    [0.3, "Ktorý lekár sa špecializuje na športovcov?", "Ktorý lekár sa špecializuje na športovcov?"],
+    [6.7, "Telovýchovný lekár. Robí aj športové prehliadky.", "Telovýchovný lekár. Robí aj športové prehliadky."]
+  ],
+  "reels-doplatky/kto-lieci-cukrovku": [
+    [0.3, "Ktorý lekár sa špecializuje na cukrovku?", "Ktorý lekár sa špecializuje na cukrovku?"],
+    [6.7, "Diabetológ. Prvý odber ti spraví tvoj všeobecný lekár.", "Diabetológ. Prvý odber ti spraví tvoj všeobecný lekár."]
+  ],
+  "reels-doplatky/kto-je-pracovny-lekar": [
+    [0.3, "Kto lieči choroby z povolania?", "Kto lieči choroby z povolania?"],
+    [6.7, "Pracovný lekár. Zistí, či choroba súvisí s tvojou prácou.", "Pracovný lekár. Zistí, či choroba súvisí s tvojou prácou."]
+  ],
+  "reels-doplatky/kto-operuje-slepe-crevo": [
+    [0.3, "Kto ti vyoperuje slepé črevo?", "Kto ti vyoperuje slepé črevo?"],
+    [6.7, "Chirurg. S prudkou bolesťou brucha nečakaj.", "Chirurg. S prudkou bolesťou brucha nečakaj."]
+  ],
+  "reels-doplatky/kto-lieci-krv": [
+    [0.3, "Ktorý lekár sa venuje chorobám krvi?", "Ktorý lekár sa venuje chorobám krvi?"],
+    [6.7, "Hematológ. Pošle ťa k nemu lekár, ktorý videl výsledky.", "Hematológ. Pošle ťa k nemu lekár, ktorý videl výsledky."]
+  ],
+  "reels-doplatky/kto-operuje-mozog": [
+    [0.3, "Kto operuje mozog a chrbticu?", "Kto operuje mozog a chrbticu?"],
+    [6.7, "Neurochirurg. Neurológ lieči bez skalpela.", "Neurochirurg. Neurológ lieči bez skalpela."]
+  ],
+  "reels-doplatky/detsky-neurolog": [
+    [0.3, "Ku komu s dieťaťom, ktoré často bolí hlava?", "Ku komu s dieťaťom, ktoré často bolí hlava?"],
+    [6.7, "Detský neurológ. Pošle vás k nemu váš pediater.", "Detský neurológ. Pošle vás k nemu váš pediater."]
+  ],
+  "reels-doplatky/kde-liecia-zavislosti": [
+    [0.3, "Kde ti pomôžu so závislosťou?", "Kde ti pomôžu so závislosťou?"],
+    [4.0, "V sedemnástich mestách. Koleso znamená ambulanciu.", "V 17 mestách. Koleso znamená ambulanciu."],
+    [8.5, "Je to choroba a dá sa liečiť.", "Je to choroba a dá sa liečiť."]
+  ],
+  "reels-doplatky/slovenske-firmy": [
+    [0.3, "Koľko liekov v zozname patrí slovenským firmám?", "Koľko liekov v zozname patrí slovenským firmám?"],
+    [4.0, "Vyše tristotridsať balení z približne štyroch tisíc päťsto.", "Vyše 330 balení z približne 4500."],
+    [8.5, "To je asi každé trináste balenie.", "To je asi každé 13 balenie."]
+  ],
+  "reels-doplatky/gynekologicka-od-kolkych": [
+    [0.3, "Od koľkých rokov má žena nárok na prehliadku u gynekológa?", "Od koľkých rokov má žena nárok na prehliadku u gynekológa?"],
+    [6.7, "Od osemnástich rokov, raz za rok.", "Od 18 rokov, raz za rok."]
+  ],
+  "reels-doplatky/co-je-sukl-kod": [
+    [0.3, "Čo je šúkl kód lieku?", "Čo je šúkl kód lieku?"],
+    [4.0, "Päť znakov, ktoré patria jednému baleniu.", "5 znakov, ktoré patria jednému baleniu."],
+    [8.5, "Iná sila či počet tabliet má iný kód.", "Iná sila či počet tabliet má iný kód."]
+  ],
+  "reels-doplatky/dorastovy-lekar": [
+    [0.3, "Kde je lekár pre dospievajúcich?", "Kde je lekár pre dospievajúcich?"],
+    [4.0, "V deväťdesiatich štyroch mestách a obciach. Tam je ruksak.", "V 94 mestách a obciach. Tam je ruksak."],
+    [8.5, "Často je to pediater, ktorého už poznáš.", "Často je to pediater, ktorého už poznáš."]
+  ],
+  "reels-doplatky/nemocnice-pre-deti": [
+    [0.3, "Ktoré nemocnice liečia aj deti?", "Ktoré nemocnice liečia aj deti?"],
+    [4.0, "Päťdesiatdva nemocníc v štyridsiatich ôsmich mestách. Tam sedí macko.", "52 nemocníc v 48 mestách. Tam sedí macko."],
+    [8.5, "Je medzi nimi aj tvoje mesto?", "Je medzi nimi aj tvoje mesto?"]
+  ],
+  "reels-doplatky/co-znamena-retard": [
+    [0.3, "Čo znamená slovo retard v názve lieku?", "Čo znamená slovo retard v názve lieku?"],
+    [4.0, "Látka sa z neho uvoľňuje postupne.", "Látka sa z neho uvoľňuje postupne."],
+    [8.5, "Preto ho nedrv, kým sa nespýtaš lekárnika.", "Preto ho nedrv, kým sa nespýtaš lekárnika."]
+  ],
+  "reels-doplatky/indikacne-obmedzenie": [
+    [0.3, "Koľko liekov hradí poisťovňa len pri určitej chorobe?", "Koľko liekov hradí poisťovňa len pri určitej chorobe?"],
+    [6.7, "Asi polovicu. Spýtaj sa na to ešte v ambulancii.", "Asi polovicu. Spýtaj sa na to ešte v ambulancii."]
+  ],
+  "reels-doplatky/co-je-genericky-liek": [
+    [0.3, "Čo je generický liek?", "Čo je generický liek?"],
+    [4.0, "Má rovnaké liečivo ako originálny liek.", "Má rovnaké liečivo ako originálny liek."],
+    [8.5, "Iný je názov, výrobca a často aj cena.", "Iný je názov, výrobca a často aj cena."]
+  ],
+  "reels-doplatky/co-je-anamneza": [
+    [0.3, "Čo je anamnéza?", "Čo je anamnéza?"],
+    [4.0, "Otázky o tebe, o rodine aj o liekoch.", "Otázky o tebe, o rodine aj o liekoch."],
+    [8.5, "Lekár z nich poskladá celý príbeh.", "Lekár z nich poskladá celý príbeh."]
+  ],
+  "reels-doplatky/kod-diagnozy": [
+    [0.3, "Čo znamená kód jé nula šesť na papieri od lekára?", "Čo znamená kód J06 na papieri od lekára?"],
+    [6.7, "Prechladnutie. Presne akútnu infekciu horných dýchacích ciest.", "Prechladnutie. Presne akútnu infekciu horných dýchacích ciest."]
+  ],
+  "reels-doplatky/kde-transplantuju-oblicku": [
+    [0.3, "Kde na Slovensku transplantujú obličky?", "Kde na Slovensku transplantujú obličky?"],
+    [4.0, "V štyroch mestách. V každom je jedna oblička.", "V štyroch mestách. V každom je jedna oblička."],
+    [8.5, "Darcom môže byť aj živý človek.", "Darcom môže byť aj živý človek."]
+  ],
+  "reels-doplatky/kde-operuju-srdce": [
+    [0.3, "Kde na Slovensku operujú srdce?", "Kde na Slovensku operujú srdce?"],
+    [4.0, "V troch mestách. V Bratislave, Banskej Bystrici a Košiciach.", "V troch mestách. V Bratislave, Banskej Bystrici a Košiciach."],
+    [8.5, "Pri bolesti na hrudi hneď volaj záchranku.", "Pri bolesti na hrudi hneď volaj záchranku."]
+  ],
+  "reels-doplatky/co-je-placebo": [
+    [0.3, "Čo je placebo?", "Čo je placebo?"],
+    [4.0, "Vyzerá ako liek, no účinnú látku nemá.", "Vyzerá ako liek, no účinnú látku nemá."],
+    [8.5, "V štúdiách ukáže, či liek naozaj funguje.", "V štúdiách ukáže, či liek naozaj funguje."]
+  ],
+  "reels-doplatky/akutna-alebo-chronicka": [
+    [0.3, "Akútna alebo chronická choroba. Aký je rozdiel?", "Akútna alebo chronická choroba. Aký je rozdiel?"],
+    [4.0, "Akútna príde náhle a trvá krátko.", "Akútna príde náhle a trvá krátko."],
+    [8.5, "Chronická trvá dlho, často roky.", "Chronická trvá dlho, často roky."]
   ]
 }

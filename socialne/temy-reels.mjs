@@ -1695,4 +1695,124 @@ export const REELS = {
     text: 'Na krabičke je napísané „homeopatický liek“. Čo to znamená?\n\nTakýto liek môže získať zjednodušenú registráciu. Úrad pri nej kontroluje kvalitu a stupeň zriedenia, výrobca však nemusí dokazovať, že liek účinkuje. Na obale preto musí byť napísané „Homeopatický liek bez schválených terapeutických indikácií“.\n\nVo videu je nakreslené postupné riedenie látky.\n\nHomeopatickým liekom si nenahrádzaj liečbu, ktorú ti určil lekár. Poraď sa s ním alebo s lekárnikom.\n\nVšimol si si už tento nápis?\n\nZdroj: zákon č. 362/2011 Z. z., § 50 a § 53, stav k 30. 12. 2026',
     tagy: '#slovensko #doplatkyliekov #lieky #homeopatia #lekaren',
   }),
+  // Doplatky na 15. až 28. februára 2027 (scény februar-2-doplatky.py). Po 1. 2. prepočítať: slovenske-firmy a indikacne-obmedzenie.
+  ...Object.fromEntries([
+    ['kto-lieci-sportovca', 'spt', 'sport', -190, 'Ktorý lekár sa špecializuje na športovcov?', 82, ['Telovýchovný lekár', 'Angiológ', 'Geriater'], 0, 53, 30, 'Pravidelne trénuješ a chceš vedieť, či to tvoje telo zvláda. Ku komu ísť?', 'K lekárovi so špecializáciou telovýchovné lekárstvo.', 'Robí športové prehliadky, posúdi záťaž a poradí s návratom k športu po zranení.\n\nKeď sa po úraze nevieš postaviť na nohu alebo rukou pohnúť, choď najprv na úrazovú ambulanciu alebo chirurgiu.', 'Aký šport robíš?', '#sport'],
+    ['kto-lieci-cukrovku', 'cuk', 'diab', -185, 'Ktorý lekár sa špecializuje na cukrovku?', 82, ['Nefrológ', 'Diabetológ', 'Hematológ'], 1, 301, 104, 'Časté močenie, veľký smäd a únava môžu byť príznakom cukrovky. Kto sa na ňu špecializuje?', 'Diabetológ.', 'Začni u svojho všeobecného lekára, cukor v krvi skontroluje z odberu. K diabetológovi ťa pošle, keď treba.\n\nNefrológ sa venuje obličkám a hematológ krvi.', 'Kedy ti naposledy merali cukor?', '#cukrovka'],
+    ['kto-je-pracovny-lekar', 'pra', 'praca', -150, 'Kto lieči choroby z\u00a0povolania?', 88, ['Röntgenológ', 'Pracovný lekár', 'Logopéd'], 1, 121, 51, 'Roky pracuješ v hluku, prachu alebo s vibrujúcim náradím a začali ťažkosti. Kto sa im venuje?', 'Lekár so špecializáciou pracovné lekárstvo.', 'Zisťuje, či choroba súvisí s prácou, a posudzuje aj to, či na danú prácu zdravotne stačíš.\n\nZačni u svojho všeobecného lekára a povedz mu presne, čo v práci robíš a ako dlho.', 'Čo dáva tvojmu telu v práci najviac zabrať?', '#praca'],
+    ['kto-operuje-slepe-crevo', 'sle', 'chirurg', -190, 'Kto ti vyoperuje slepé črevo?', 90, ['Gastroenterológ', 'Internista', 'Chirurg'], 2, 530, 118, 'Bolesť začne okolo pupka a presunie sa doprava dole. Môže to byť zápal slepého čreva. Kto ho operuje?', 'Chirurg.', 'S takouto bolesťou nečakaj na objednanie, choď hneď k lekárovi alebo na urgentný príjem. Pri prudkej bolesti s vysokou horúčkou volaj 155.\n\nChirurg v ambulancii ošetruje aj rany, abscesy či zarastené nechty.', 'Máš ešte svoje slepé črevo?', '#chirurg'],
+    ['kto-lieci-krv', 'hem', 'krvLekar', -160, 'Ktorý lekár sa venuje chorobám krvi?', 86, ['Hepatológ', 'Endokrinológ', 'Hematológ'], 2, 133, 57, 'Z odberu vyšiel zlý krvný obraz. Ktorý odborník sa mu venuje?', 'Hematológ.', 'Rieši napríklad vážnejšiu málokrvnosť alebo poruchy zrážania krvi. Pošle ťa k nemu lekár, ktorý výsledky hodnotil.\n\nHepatológ sa venuje pečeni a endokrinológ hormónom.', 'Pýtaš sa lekára, čo znamenajú tvoje výsledky?', '#krv'],
+    ['kto-operuje-mozog', 'nch', 'neurochir', -155, 'Kto operuje mozog a\u00a0chrbticu?', 92, ['Neurológ', 'Neurochirurg', 'Psychiater'], 1, 50, 15, 'Vyšetrenie ukázalo, že bude treba operáciu mozgu alebo chrbtice. Kto ju robí?', 'Neurochirurg.', 'Neurológ choroby nervov lieči bez skalpela, neurochirurg operuje. Chrbticu operujú aj niektorí ortopédi.\n\nOchrnutie, porucha reči alebo strata citu v nohách nepočká, volaj 155.', 'Poznal si rozdiel medzi neurológom a neurochirurgom?', '#mozog'],
+    ['detsky-neurolog', 'dne', 'detskyNeuro', -200, 'Ku komu s dieťaťom, ktoré často bolí hlava?', 80, ['Detský neurológ', 'Detský zubár', 'Alergológ'], 0, 65, 38, 'Dieťa si často pýta tíšenie na hlavu alebo malo záchvat kŕčov. Kto mu pomôže?', 'Detský neurológ.', 'Prvý krok je vždy váš pediater, ten rozhodne o ďalšom vyšetrení. Zapisujte si, kedy a ako dlho hlava bolí.\n\nNáhla prudká bolesť hlavy s vracaním, kŕče alebo porucha vedomia sú dôvod volať 155.', 'Bolieva hlava aj vaše deti?', '#deti'],
+  ].map(([id, sc, odb, posun, nadpis, velkostNadpisu, moznosti, spravna, pocet, miest, uvod, odpoved, rada, otazka, tag]) => [`doplatky/${id}`, (D) => {
+    const O = D.odbory[odb], kr = (i) => O.kraje[i][0].replace(/ý$/, 'om');
+    return {
+      kontrola: O.pocet === pocet && O.miest === miest,
+      obraz: { typ: 'kviz3d', scena: [`d15-${sc}-0`, `d15-${sc}`], posun, nadpis, velkostNadpisu, moznosti, spravna, vysvetlenie: `Ambulancií má ${pocet} v ${miest} mestách a obciach.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `${uvod}\n\n${odpoved} Na Slovensku je takýchto ambulancií ${pocet}, v ${miest} mestách a obciach. Najviac v ${kr(0)} (${O.kraje[0][1]}) a ${kr(1)} kraji (${O.kraje[1][1]}).\n\n${rada}\n\n${otazka}\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+      tagy: `#slovensko #doplatkyliekov #zdravie #kviz ${tag}`,
+    };
+  }])),
+  'doplatky/kde-liecia-zavislosti': (D) => {
+    const O = D.odbory.zavislosti;
+    return {
+      kontrola: O.pocet === 23 && O.miest === 17,
+      obraz: { typ: 'scena', scena: ['d15-zav-0', 'd15-zav'], nadpis: 'Kde ti pomôžu so závislosťou?', velkostNadpisu: 88, vy: 1385, veta: `V ${O.miest} mestách. Koleso znamená ambulanciu.`, zaver: `Spolu ich je na Slovensku ${O.pocet}.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `Alkohol, drogy, hazard. Závislosť je choroba a dá sa liečiť.\n\nAmbulancií, ktoré majú odbor medicína drogových závislostí, je na Slovensku ${O.pocet}:\n\n${O.mesta.map(([n, p]) => `• ${n}${p > 1 ? `: ${p}` : ''}`).join('\n')}\n\nPomôže aj psychiater alebo klinický psychológ, tých je oveľa viac. Prvý krok môže byť aj rozhovor so všeobecným lekárom, o všetkom musí mlčať.\n\nPošli to potichu niekomu, komu to môže pomôcť.\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #zavislost #mapa',
+    };
+  },
+  'doplatky/slovenske-firmy': (D) => {
+    const n = D.february2.slovenske, d = Math.floor(n / 10) * 10;
+    return {
+      kontrola: d === 330 && n / D.february2.liekov > 0.07 && n / D.february2.liekov < 0.08,
+      obraz: { typ: 'scena', scena: ['d15-fir-0', 'd15-fir'], posun: 20, nadpis: 'Koľko liekov v zozname patrí slovenským firmám?', velkostNadpisu: 78, vy: 1385, veta: `Vyše ${d} balení z približne 4 500.`, zaver: 'To je asi každé trináste balenie.', zdroj: `Zdroj: MZ SR, zoznam od ${D.zoznam.den}` },
+      text: `V zozname liekov, ktoré prepláca poisťovňa, je približne 4 500 balení. Koľko z nich má registrované slovenská firma?\n\nVyše ${d}, teda asi každé trináste.\n\nPočítali sme podľa sídla držiteľa registrácie, teda firmy, ktorá za liek zodpovedá. Vyrábať sa môže aj v zahraničí.\n\nZvyšné balenia patria firmám z iných európskych krajín.\n\nTipol by si viac alebo menej?\n\nZdroj: MZ SR, zoznam kategorizovaných liekov platný od ${D.zoznam.den}, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #lieky #lekaren #zaujimavosti',
+    };
+  },
+  'doplatky/gynekologicka-od-kolkych': () => ({
+    obraz: { typ: 'kviz3d', scena: ['d15-gyn-0', 'd15-gyn'], posun: -190, nadpis: 'Prehliadka u\u00a0gynekológa. Od koľkých rokov?', velkostNadpisu: 80, moznosti: ['Od 15 rokov', 'Od 18 rokov', 'Od 25 rokov'], spravna: 1, vysvetlenie: 'Raz za rok. Pri prvom tehotenstve aj skôr.', zdroj: 'Zdroj: zákon č. 577/2004 Z. z., príloha č. 2' },
+    text: 'Od koľkých rokov má žena nárok na preventívnu prehliadku u gynekológa?\n\nOd 18 rokov, a to raz za rok. Ak otehotnie skôr, nárok má od prvého tehotenstva.\n\nČo k nej patrí:\n• gynekologické vyšetrenie aj vyšetrenie prsníkov\n• ultrazvuk malej panvy\n• ster z krčka maternice podľa pravidiel skríningu\n• rady o antikoncepcii a ochrane pred infekciami\n\nS ťažkosťami môžeš ísť v každom veku.\n\nPripomeň to kamarátke, dcére alebo sestre.\n\nZdroj: zákon č. 577/2004 Z. z., príloha č. 2, stav k 31. 12. 2026',
+    tagy: '#slovensko #doplatkyliekov #zdravie #kviz #prevencia',
+  }),
+  'doplatky/co-je-sukl-kod': () => ({
+    obraz: { typ: 'scena', scena: ['d15-kod-0', 'd15-kod'], posun: 10, nadpis: 'Čo je ŠÚKL kód lieku?', velkostNadpisu: 96, vy: 1385, veta: 'Päť znakov, ktoré patria jednému baleniu.', zaver: 'Iná sila či počet tabliet má iný kód.', zdroj: 'Zdroj: ŠÚKL, databáza liekov' },
+    text: 'Dva lieky s rovnakým názvom a predsa iné. Ako ich rozlíšiť? Podľa ŠÚKL kódu.\n\nJe to päť znakov, ktoré Štátny ústav pre kontrolu liečiv pridelí každému baleniu. Iná sila, iný počet tabliet, iný kód. V databáze ich je vyše 50-tisíc. Kód vo videu je vymyslený.\n\nNačo ti je:\n• nájdeš podľa neho presne svoje balenie a jeho doplatok\n• v zozname liekov sa ti nepomýlia dve podobné škatuľky\n\nVyhľadáš ho na webe ŠÚKL, na krabičke byť nemusí.\n\nVedel si o ňom?\n\nZdroj: ŠÚKL, Výročná správa 2025 a databáza registrovaných liekov',
+    tagy: '#slovensko #doplatkyliekov #lieky #sukl #lekaren',
+  }),
+  'doplatky/dorastovy-lekar': (D) => {
+    const O = D.odbory.dorast;
+    return {
+      kontrola: O.pocet === 156 && O.miest === 94,
+      obraz: { typ: 'scena', scena: ['d15-dor-0', 'd15-dor'], nadpis: 'Kde je lekár pre dospievajúcich?', velkostNadpisu: 88, vy: 1385, veta: `V ${O.miest} mestách a obciach. Tam je ruksak.`, zaver: `Ambulancií je spolu ${O.pocet}.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `Dorastové lekárstvo je samostatný odbor. Venuje sa zdraviu dospievajúcich, teda aj rastu, puberte či nálade.\n\nV registroch krajov ho má ${O.pocet} ambulancií v ${O.miest} mestách a obciach:\n\n${O.kraje.map(([n, p]) => `• ${n} kraj: ${p}`).join('\n')}\n\nVäčšinou ide o ambulancie pediatrov, ktorí majú aj tento odbor. Tínedžer teda nemusí hľadať nového lekára, pomôže mu aj jeho pediater.\n\nMáš doma tínedžera? Pošli mu to.\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #tinedzer #mapa',
+    };
+  },
+  'doplatky/nemocnice-pre-deti': (D) => {
+    const P = D.february2.pediatria;
+    return {
+      kontrola: P.pocet === 52 && P.miest === 48,
+      obraz: { typ: 'scena', scena: ['d15-ped-0', 'd15-ped'], nadpis: 'Ktoré nemocnice liečia aj deti?', velkostNadpisu: 88, vy: 1385, veta: `${P.pocet} nemocníc v ${P.miest} mestách. Tam sedí macko.`, zaver: 'Každá má program nemocničnej pediatrie.', zdroj: 'Zdroj: MZ SR, programy nemocníc 2026' },
+      text: `Kam s dieťaťom, keď musí do nemocnice? Program nemocničnej pediatrie má na Slovensku ${P.pocet} nemocníc v ${P.miest} mestách:\n\n${P.mesta.map((x) => x[0]).sort((a, b) => a.localeCompare(b, 'sk')).join(', ')}.\n\nDo nemocnice posiela väčšinou pediater alebo pohotovosť. Pri ohrození života volaj 155, sanitka vezme dieťa tam, kde mu vedia pomôcť.\n\nJe tvoje mesto v zozname?\n\nZdroj: Ministerstvo zdravotníctva SR, programy nemocníc, rok 2026, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #deti #mapa',
+    };
+  },
+  'doplatky/co-znamena-retard': () => ({
+    obraz: { typ: 'scena', scena: ['d15-ret-0', 'd15-ret'], posun: 20, nadpis: 'Čo znamená „retard“ v\u00a0názve lieku?', velkostNadpisu: 88, vy: 1385, veta: 'Látka sa z neho uvoľňuje postupne.', zaver: 'Preto ho nedrv, kým sa nespýtaš.', zdroj: 'Zdroj: príbalové letáky, ŠÚKL' },
+    text: 'Na krabičke je za názvom slovo retard, prípadne SR, XR alebo ER. Čo to znamená?\n\nLiek uvoľňuje účinnú látku postupne, celé hodiny. V letáku sa taká tableta volá „s predĺženým uvoľňovaním“.\n\nPreto pozor:\n• nedrv ju ani nežuj, celá dávka by sa mohla uvoľniť naraz\n• či sa dá rozpoliť, píše leták, pri rôznych liekoch je to rôzne\n• keď ju nevieš prehltnúť, povedz to lekárnikovi alebo lekárovi\n\nMáš taký liek doma? Pozri sa na krabičku.\n\nZdroj: príbalové letáky liekov, ŠÚKL',
+    tagy: '#slovensko #doplatkyliekov #lieky #lekarnik #letak',
+  }),
+  'doplatky/indikacne-obmedzenie': (D) => {
+    const k = D.february2.indikacne / D.february2.liekov;
+    return {
+      kontrola: k > 0.46 && k < 0.55,
+      obraz: { typ: 'kviz3d', scena: ['d15-ind-0', 'd15-ind'], posun: -125, nadpis: 'Koľko liekov hradia len pri určitej chorobe?', velkostNadpisu: 84, moznosti: ['Asi desatinu', 'Asi štvrtinu', 'Asi polovicu'], spravna: 2, vysvetlenie: 'Volá sa to indikačné obmedzenie.', zdroj: `Zdroj: MZ SR, zoznam od ${D.zoznam.den}` },
+      text: `Lekár ti predpíše liek zo zoznamu, no poisťovňa ho aj tak nemusí zaplatiť. Prečo?\n\nAsi polovica balení v zozname má indikačné obmedzenie. Poisťovňa ich hradí len pri určitej chorobe alebo až vtedy, keď iná liečba nestačila.\n\nKeď podmienku nespĺňaš, liek si platíš celý. Preto sa už v ambulancii spýtaj:\n• hradí mi ho poisťovňa pri mojej diagnóze?\n• ak nie, je iný, ktorý hradí?\n\nStalo sa ti to niekedy?\n\nZdroj: MZ SR, zoznam kategorizovaných liekov platný od ${D.zoznam.den}, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #lieky #kviz #poistovna',
+    };
+  },
+  'doplatky/co-je-genericky-liek': () => ({
+    obraz: { typ: 'scena', scena: ['d15-gen-0', 'd15-gen'], posun: 0, nadpis: 'Čo je generický liek?', velkostNadpisu: 96, vy: 1385, veta: 'Má rovnaké liečivo ako originálny liek.', zaver: 'Iný je názov, výrobca a často aj cena.', zdroj: 'Zdroj: zákon č. 363/2011 Z. z.' },
+    text: 'Lekárnik ponúkne inú krabičku a povie, že je to generikum. Čo to znamená?\n\nGenerický liek obsahuje rovnaké liečivo ako originálny liek. Registrovať ho musí úrad, tak ako každý iný liek.\n\nČo býva iné:\n• názov, výrobca a vzhľad\n• pomocné látky, pri alergii či neznášanlivosti si ich skontroluj\n• cena a doplatok\n\nKeď chceš ušetriť, spýtaj sa v lekárni na náhradu s rovnakou látkou a nižším doplatkom.\n\nBerieš originál alebo generikum?\n\nZdroj: zákony č. 363/2011 a č. 362/2011 Z. z., stav k 31. 12. 2026',
+    tagy: '#slovensko #doplatkyliekov #lieky #generikum #lekaren',
+  }),
+  'doplatky/co-je-anamneza': () => ({
+    obraz: { typ: 'scena', scena: ['d15-ana-0', 'd15-ana'], posun: 10, nadpis: 'Čo je anamnéza?', velkostNadpisu: 104, vy: 1385, veta: 'Otázky o tebe, o rodine aj o liekoch.', zaver: 'Lekár z nich poskladá celý príbeh.', zdroj: 'Zdroj: zákon č. 577/2004 Z. z., príloha č. 2' },
+    text: 'Lekár sa pýta, na čo zomrel dedko a či fajčíš. Volá sa to anamnéza a nie je to zo zvedavosti.\n\nPriprav si na ňu:\n• aké choroby a operácie si mal\n• čo berieš, aj výživové doplnky\n• na čo máš alergiu\n• aké vážne choroby má vaša rodina\n• čo robíš v práci, či fajčíš a piješ\n\nNapíš si to do telefónu, u lekára sa na polovicu vecí zabúda. Hovor pravdu, zdravotníci o nej musia mlčať.\n\nVieš, aké choroby sa vracajú vo vašej rodine?\n\nZdroj: zákon č. 577/2004 Z. z., príloha č. 2 (obsah prehliadky), stav k 31. 12. 2026',
+    tagy: '#slovensko #doplatkyliekov #zdravie #lekar #prevencia',
+  }),
+  'doplatky/kod-diagnozy': () => ({
+    obraz: { typ: 'kviz3d', scena: ['d15-j06-0', 'd15-j06'], posun: -185, nadpis: 'Čo znamená kód J06 na papieri od lekára?', velkostNadpisu: 82, moznosti: ['Zlomenú ruku', 'Prechladnutie', 'Vysoký tlak'], spravna: 1, vysvetlenie: 'Infekcia horných dýchacích ciest.', zdroj: 'Zdroj: klasifikácia chorôb MKCH-10' },
+    text: 'Na papieri od lekára je kód J06. Čo to znamená?\n\nAkútnu infekciu horných dýchacích ciest, ľudovo prechladnutie. Každá diagnóza má svoj kód z medzinárodnej klasifikácie chorôb. Písmeno určuje skupinu:\n\n• I: choroby srdca a ciev\n• J: choroby dýchacích ciest\n• K: choroby tráviacich orgánov\n• M: choroby svalov a kostí\n• S: úrazy\n\nKód ti nemusí nič hovoriť a hľadať ho na internete vie vystrašiť. Najlepšie ti ho vysvetlí lekár.\n\nMáš doma papier s kódom? Ktoré písmeno na ňom je?\n\nZdroj: Medzinárodná klasifikácia chorôb, 10. revízia (MKCH-10)',
+    tagy: '#slovensko #doplatkyliekov #zdravie #kviz #diagnoza',
+  }),
+  'doplatky/kde-transplantuju-oblicku': () => {
+    const b = body('d15-obl');
+    return {
+      obraz: { typ: 'scena', scena: ['d15-obl-0', 'd15-obl'], nadpis: 'Kde na Slovensku transplantujú obličky?', velkostNadpisu: 82, body: [['Bratislava', 60, 95], ['Martin', -120, -215], ['Banská Bystrica', 30, 130], ['Košice', 0, 110]].map(([n, dx, dy]) => [n, ...popisBodu(b[n], [dx, dy], '#ffd27a')]), vy: 1385, veta: 'V štyroch mestách. V každom je jedna oblička.', zaver: 'Darcom môže byť aj živý človek.', zdroj: 'Zdroj: TASR a SITA, transplantačné centrá' },
+      text: 'Keď obličky zlyhajú, človek chodí na dialýzu, alebo dostane novú. Transplantácie obličiek robia na Slovensku štyri centrá:\n\n• Bratislava\n• Banská Bystrica\n• Martin\n• Košice\n\nObličku môže darovať aj živý človek, najčastejšie niekto z rodiny. Po smrti je u nás darcom každý, kto s tým za života písomne nevyjadril nesúhlas.\n\nPovedz svojim blízkym, aký je tvoj postoj. V ťažkej chvíli im to pomôže.\n\nZdroj: SITA, rozhovor s hlavnou odborníčkou pre transplantácie, a TASR, 2024. Zákon č. 317/2016 Z. z.',
+      tagy: '#slovensko #doplatkyliekov #zdravie #transplantacia #oblicky',
+    };
+  },
+  'doplatky/kde-operuju-srdce': (D) => {
+    const P = D.february2.srdce, b = body('d15-srd');
+    return {
+      kontrola: P.pocet === 6 && P.miest === 3,
+      obraz: { typ: 'scena', scena: ['d15-srd-0', 'd15-srd'], nadpis: 'Kde na Slovensku operujú srdce?', velkostNadpisu: 88, body: [['Bratislava', 70, 100], ['Banská Bystrica', 0, 130], ['Košice', 0, 120]].map(([n, dx, dy]) => [n, ...popisBodu(b[n], [dx, dy], '#ff9fae')]), vy: 1385, veta: 'V troch mestách, v šiestich nemocniciach.', zaver: 'Bolesť na hrudi? Volaj 155.', zdroj: 'Zdroj: MZ SR, programy nemocníc 2026' },
+      text: `Operácia srdca sa nerobí v každej nemocnici. Kardiochirurgický program má ${P.pocet} nemocníc a všetky sú v troch mestách:\n\n${P.mesta.map(([n, p]) => `• ${n}: ${p}`).join('\n')}\n\nO operácii rozhodujú kardiológ a kardiochirurg spolu. Na plánovaný zákrok ťa objednajú, pri infarkte ťa sanitka alebo vrtuľník vezme tam, kde ti pomôžu najskôr.\n\nTlak na hrudi, ktorý neprechádza, dýchavica a studený pot: volaj 155.\n\nPošli to niekomu, na kom ti záleží.\n\nZdroj: Ministerstvo zdravotníctva SR, programy nemocníc, rok 2026, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #srdce #mapa',
+    };
+  },
+  'doplatky/co-je-placebo': () => ({
+    obraz: { typ: 'scena', scena: ['d15-pla-0', 'd15-pla'], posun: 10, nadpis: 'Čo je placebo?', velkostNadpisu: 104, vy: 1385, veta: 'Vyzerá ako liek, no účinnú látku nemá.', zaver: 'V štúdiách ukáže, či liek naozaj funguje.', zdroj: 'Zdroj: nariadenie (EÚ) č. 536/2014' },
+    text: 'Dve rovnaké kapsuly. V jednej je liek, v druhej nič. Tá druhá sa volá placebo.\n\nPoužíva sa v klinických štúdiách. Časť ľudí dostane liek, časť placebo a často ani lekár nevie, kto čo má. Keď sa ľuďom s liekom darí lepšie, je to dôkaz, že účinkuje.\n\nZaujímavé je, že niektorým ľuďom sa uľaví aj po placebe. Volá sa to placebo efekt.\n\nV lekárni ti placebo namiesto lieku nedajú. Do štúdie sa dá vstúpiť len s písomným súhlasom.\n\nPrihlásil by si sa do klinickej štúdie?\n\nZdroj: nariadenie (EÚ) č. 536/2014 o klinickom skúšaní liekov',
+    tagy: '#slovensko #doplatkyliekov #lieky #placebo #veda',
+  }),
+  'doplatky/akutna-alebo-chronicka': () => ({
+    obraz: { typ: 'scena', scena: ['d15-akc-0', 'd15-akc'], posun: 20, nadpis: 'Akútna alebo chronická choroba?', velkostNadpisu: 88, vy: 1385, veta: 'Akútna príde náhle a trvá krátko.', zaver: 'Chronická trvá dlho, často roky.', zdroj: 'Zdroj: klasifikácia chorôb MKCH-10' },
+    text: 'V správe od lekára býva slovo akútny alebo chronický. Aký je v tom rozdiel?\n\n• Akútna choroba vznikne náhle a väčšinou trvá dni až týždne. Napríklad chrípka.\n• Chronická trvá dlho, často celé roky. Napríklad cukrovka alebo astma.\n\nSlovo nehovorí o tom, čo je horšie. Akútna choroba môže ohroziť život za pár hodín a s chronickou sa dá dobre žiť, keď ju liečiš a chodíš na kontroly.\n\nKtoré slovo z lekárskej správy by si chcel vysvetliť? Napíš do komentára.\n\nZdroj: Medzinárodná klasifikácia chorôb, 10. revízia (MKCH-10)',
+    tagy: '#slovensko #doplatkyliekov #zdravie #slovnik #lekar',
+  }),
 };
