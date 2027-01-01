@@ -578,14 +578,32 @@ def vyber_seriu(vsetky: list[dict], dnes: dt.date) -> dict | None:
     return min(cakaju, key=lambda p: (p["datum"], p["id"]), default=None)
 
 
-def over_profily(u: dict, kusy: list[dict]) -> None:
-    """Vypíše, či profily čakajúcich kusov existujú. Meta takto vráti len profesionálne účty, preto osobný profil (kód 110) nie je chyba behu, len varovanie."""
-    for ucet in sorted({m for p in kusy if not hotove(p) for m in p["spoluautori"]}):
+def over_profily(u: dict, kusy: list[dict], dalsie: str = "") -> None:
+    """Vypíše, či profily čakajúcich kusov (a `dalsie` mená oddelené čiarkou) existujú. Meta takto vráti len profesionálne účty,
+    preto osobný profil (kód 110) nie je chyba behu. Pri ňom sa skúsi, či Meta prijme označenie a pozvánku v kuse, ktorý sa nezverejní."""
+    cakaju = [p for p in kusy if not hotove(p)]
+    mena = {m for p in cakaju for m in p["spoluautori"]} | {m for m in re.split(r"[,\s]+", dalsie) if re.fullmatch(r"[A-Za-z0-9._]{1,30}", m)}
+    for ucet in sorted(mena):
         try:
             x = volaj("GET", u["ig"], u["token"], fields=f"business_discovery.username({ucet}){{username,name,followers_count,media_count}}")["business_discovery"]
             print(f"profil {ucet}: {x.get('name')}, sledovateľov {x.get('followers_count')}, príspevkov {x.get('media_count')}")
         except Chyba as e:
             print(f"::warning::profil {ucet} sa nedá overiť: {e}")
+            if getattr(e, "kod", None) == 110 and cakaju:
+                skus_oznacenie(u, ucet, next((p for p in cakaju if ucet in p["spoluautori"]), cakaju[0]))
+
+
+def skus_oznacenie(u: dict, ucet: str, p: dict) -> None:
+    """Pripraví kus s pozvánkou a s označením, ale NEZVEREJNÍ ho (bez media_publish ho Meta po 24 hodinách zahodí). Nikto nič nevidí ani nedostane."""
+    obrazok = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/main/{(MESTO_DNA.priecinok / p['id']).relative_to(KOREN).as_posix()}/1.jpg"
+    for co, pole in (("pozvánka", {"collaborators": json.dumps([ucet])}), ("označenie", {"user_tags": json.dumps([{"username": ucet, "x": 0.5, "y": 0.5}])})):
+        try:
+            pockaj(u, volaj("POST", f"{u['ig']}/media", u["token"], image_url=obrazok, **pole)["id"], 4)
+            print(f"profil {ucet}, {co}: Meta prijala (skúška bez zverejnenia)")
+        except Chyba as e:
+            print(f"::warning::profil {ucet}, {co}: Meta neprijala (skúška bez zverejnenia): {e}")
+            if getattr(e, "kod", None) in OBMEDZENIE:
+                raise
 
 
 def nekvalitne(w: Web, kusy: list[dict], dnes: dt.date) -> list[str]:
@@ -744,7 +762,7 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
         if w.seria:
             for p in (kusy := nacitaj(w)):
                 odkazy(u, p)
-            over_profily(u, kusy)
+            over_profily(u, kusy, os.environ.get("PROFILY", ""))
             return True
         if not w.reel:
             print(f"Stránka: {u['nazov']} | Instagram: {u['ig_meno'] or 'NEPREPOJENÝ'}")

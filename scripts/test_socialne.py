@@ -122,6 +122,32 @@ class MestoDna(unittest.TestCase):
     def test_ide_len_vo_vlastnom_rezime(self):
         self.assertEqual({r for r, w in s.REZIMY.items() if s.MESTO_DNA in w}, {"kontrola", "mesto-dna"})
 
+    def test_kontrola_profilov_nic_nezverejni(self):
+        volania = []
+
+        def odmietni(text, kod):
+            e = s.Odmietnute(text)
+            e.kod = kod
+            return e
+
+        def volaj(metoda, cesta, token, **d):
+            volania.append((metoda, cesta))
+            if "business_discovery.username(firma)" in d.get("fields", ""):
+                return {"business_discovery": {"name": "Firma"}}
+            if metoda == "GET" and cesta == "1":
+                raise odmietni("Invalid user id", 110)
+            if "user_tags" in d:
+                raise odmietni("neplatné", 100)
+            return {"id": "9", "status_code": "FINISHED"}
+        with mock.patch.object(s, "volaj", volaj), mock.patch.dict(s.os.environ, {"GITHUB_REPOSITORY": "a/b"}), mock.patch("builtins.print") as von:
+            s.over_profily({"ig": "1", "token": "t"}, [p(**self.Q)], "firma, zlé{meno}")
+        text = "\n".join(str(c.args[0]) for c in von.call_args_list)
+        self.assertIn("profil firma: Firma", text)
+        self.assertIn("pozvánka: Meta prijala", text)
+        self.assertIn("označenie: Meta neprijala", text)
+        self.assertNotIn("zlé", text)
+        self.assertFalse([c for _, c in volania if "media_publish" in c])
+
     def test_pripravene_kusy(self):
         kusy = s.nacitaj(s.MESTO_DNA)
         dni = [q["datum"] for q in kusy]

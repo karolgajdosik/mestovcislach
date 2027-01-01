@@ -10,6 +10,9 @@ on:
       den:  # deň plánu (RRRR-MM-DD); prázdny = dnešok
         type: string
         default: ""
+      profily:  # len kontrola: ďalšie účty na overenie, oddelené čiarkou
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -40,6 +43,7 @@ jobs:
           FB_STRANKA_ID: ${{ secrets.FB_STRANKA_ID }}
           REZIM: ${{ inputs.rezim }}
           DEN: ${{ inputs.den }}
+          PROFILY: ${{ inputs.profily }}
         run: |
           git config user.name "mestovcislach-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
