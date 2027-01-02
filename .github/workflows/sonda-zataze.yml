@@ -1,0 +1,33 @@
+name: Sonda – environmentálne záťaže (dočasná)
+on:
+  push:
+    branches: [claude/project-thread-26y9aj]
+    paths: [".github/workflows/sonda-zataze.yml"]
+permissions:
+  contents: read
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          cat > s.py <<'P'
+          import json, urllib.request as u, urllib.parse as q, collections
+          B="https://arc.sazp.sk/arcgis/rest/services/env_zataze/environmentalna_zataz/MapServer"
+          def g(p, **a):
+              a["f"]="json"
+              r=u.Request(B+p+"?"+q.urlencode(a), headers={"User-Agent":"mestovcislach.sk (info@mestovcislach.sk)"})
+              return json.load(u.urlopen(r, timeout=40))
+          m=g(""); print({k:m.get(k) for k in ("description","serviceDescription","copyrightText","maxRecordCount","capabilities","error")})
+          for l in m.get("layers",[])+m.get("tables",[]):
+              d=g(f"/{l['id']}"); print("==",l["id"],l["name"],d.get("geometryType"),d.get("maxRecordCount"))
+              fs=d.get("fields") or []
+              if not fs: continue
+              print("pocet",g(f"/{l['id']}/query",where="1=1",returnCountOnly="true"))
+              r=g(f"/{l['id']}/query",where="1=1",outFields="*",returnGeometry="false")
+              rows=[x["attributes"] for x in r.get("features",[])]
+              for f in fs:
+                  c=collections.Counter(str(x.get(f["name"])) for x in rows)
+                  print("  ",f["name"],f["type"],f["alias"],"roznych",len(c),"prazdnych",c.get("None",0), c.most_common() if len(c)<=12 else "")
+          P
+          python3 s.py
