@@ -2,14 +2,14 @@
  "mesto": "nitra",
  "ico": "00308307",
  "od": "2022-01-01",
- "do": "2026-12-30",
+ "do": "2026-12-31",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 15639,
+  "zaznamov": 15640,
   "skryte_fyzicke_osoby": 10210,
   "roky": {
    "2022": {
@@ -37,8 +37,8 @@
     "fo_suma": 4260935
    },
    "2026": {
-    "pocet": 3910,
-    "suma": 57141991,
+    "pocet": 3911,
+    "suma": 57252383,
     "fo_pocet": 2803,
     "fo_suma": 4979332
    }
@@ -47,20 +47,20 @@
    {
     "ico": "50349287",
     "nazov": "Ministerstvo investícií, regionálneho rozvoja a informatizácie SR",
-    "pocet": 47,
-    "suma": 30380547
+    "pocet": 30,
+    "suma": 21908211
    },
    {
     "ico": "47240768",
     "nazov": "BAUMANN Nitra s. r. o.",
-    "pocet": 31,
-    "suma": 8749625
+    "pocet": 27,
+    "suma": 7887291
    },
    {
     "ico": "00681156",
     "nazov": "Ministerstvo práce, sociálnych vecí a rodiny SR",
-    "pocet": 24,
-    "suma": 7952163
+    "pocet": 16,
+    "suma": 6217979
    },
    {
     "ico": "57013454",
@@ -87,40 +87,22 @@
     "suma": 2560731
    },
    {
-    "ico": "30416094",
-    "nazov": "Ministerstvo dopravy Slovenskej republiky",
-    "pocet": 6,
-    "suma": 2540510
-   },
-   {
     "ico": "57013527",
     "nazov": "Spojená materská škola, Dolnočermánska 57, Nitra",
     "pocet": 4,
     "suma": 2360081
    },
    {
-    "ico": "36547522",
-    "nazov": "PP INVEST s. r. o.",
-    "pocet": 6,
-    "suma": 2171768
-   },
-   {
-    "ico": "36530328",
-    "nazov": "ELLIO, spol. s r.o.",
-    "pocet": 3,
-    "suma": 2013536
+    "ico": "30416094",
+    "nazov": "Ministerstvo dopravy Slovenskej republiky",
+    "pocet": 5,
+    "suma": 1973122
    },
    {
     "ico": "37966456",
     "nazov": "Správa zariadení sociálnych služieb",
-    "pocet": 43,
-    "suma": 1976947
-   },
-   {
-    "ico": "34104402",
-    "nazov": "Novosedlík, spol. s.r.o.",
-    "pocet": 2,
-    "suma": 1863068
+    "pocet": 32,
+    "suma": 1832978
    },
    {
     "ico": "57012644",
@@ -129,16 +111,16 @@
     "suma": 1823997
    },
    {
-    "ico": "00164381",
-    "nazov": "Ministerstvo školstva, vedy, výskumu a športu Slovenskej republiky",
-    "pocet": 9,
-    "suma": 1731642
+    "ico": "36530328",
+    "nazov": "ELLIO, spol. s r.o.",
+    "pocet": 2,
+    "suma": 1788909
    },
    {
-    "ico": "35613998",
-    "nazov": "ARS STUDIO - Štúdio umenia, občianske združenie",
-    "pocet": 12,
-    "suma": 1658157
+    "ico": "36547522",
+    "nazov": "PP INVEST s. r. o.",
+    "pocet": 4,
+    "suma": 1766408
    },
    {
     "ico": "00002801",
@@ -163,6 +145,24 @@
     "nazov": "Spojená materská škola, Párovská 36, Nitra",
     "pocet": 6,
     "suma": 1309939
+   },
+   {
+    "ico": "35871113",
+    "nazov": "EEI s.r.o.",
+    "pocet": 3,
+    "suma": 1175391
+   },
+   {
+    "ico": "37865609",
+    "nazov": "Základná škola Tulipánová",
+    "pocet": 4,
+    "suma": 1131843
+   },
+   {
+    "ico": "17316014",
+    "nazov": "Slovenská humanitná rada",
+    "pocet": 2,
+    "suma": 1115406
    }
   ],
   "najvacsie_12_mesiacov": [
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-31T13:18:45+00:00"
+ "aktualizovane": "2027-01-01T13:50:50+00:00"
 }

@@ -2,6 +2,7 @@ name: Sociálne siete – čísla
 
 # Každú hodinu prečíta naše príspevky a počty (lajky, komentáre, zdieľania, prehratia videí, ankety, sledovatelia) pre Riadiace centrum.
 # Výsledok je siete.json a obrázky ručne pridaných príspevkov (obr/) a zašifrované neverejné čísla (neverejne.cms) a príspevky sledovaných profilov (sledovane.cms) na vetve siete-data (jeden commit, prepisuje sa).
+# Skryje hrubé nadávky a spam v komentároch pod našimi príspevkami (scripts/socialne_moderovanie.py, stav moderovanie.json sú len odtlačky ID).
 # Nič nové nezverejňuje, len na konci doplní odkaz na web do popisu videa, ktoré sa na Facebooku rozbehlo (najviac dva mesačne na web).
 on:
   schedule:
@@ -37,7 +38,7 @@ jobs:
             git fetch -q --depth 1 origin siete-data
             git show FETCH_HEAD:siete.json > "$RUNNER_TEMP/predosle.json"
             mkdir "$RUNNER_TEMP/stare"
-            for f in sledovane.cms sledovane-stav.json; do
+            for f in sledovane.cms sledovane-stav.json moderovanie.json; do
               git show "FETCH_HEAD:$f" > "$RUNNER_TEMP/stare/$f" 2> /dev/null || rm -f "$RUNNER_TEMP/stare/$f"
             done
           else

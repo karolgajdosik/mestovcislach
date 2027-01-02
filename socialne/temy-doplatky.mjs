@@ -11,6 +11,7 @@ import { obr, body, popisy, velke, veta } from './grafika.mjs';
 const STRED = (h) => `<div style="position:static;text-align:center;line-height:1.2">${h}</div>`;
 // Posuny popisov od bodov v scéne j-kup-2
 const POSUN = { Piešťany: [-60, 190], 'Trenčianske Teplice': [-40, -160], Bojnice: [30, 230], Dudince: [60, 200], 'Bardejovské Kúpele': [20, -90], Štós: [110, 180], Číž: [70, 160], Smrdáky: [0, -110], 'Vyšné Ružbachy': [-60, -170], 'Rajecké Teplice': [-70, -205] };
+const TMA = '<div class="tmd" style="height:auto;top:930px;background:linear-gradient(#03050900,#030509d9 130px,#030509f5)"></div>';
 export const TEMY = {
   // Na pripnutie: platí dlhodobo, preto sa počet balení zaokrúhľuje nadol. Tvrdenia podľa stránok O nás a Ako počítame.
   'kto-sme': (D) => {
@@ -277,16 +278,16 @@ export const TEMY = {
   },
   // Január 11. až 17., scény januar-3-doplatky.py
   'hradene-pomocky': (D) => {
-    const P = D.pomocky, b = body('j3-pom-1'), c = body('j3-pom-2'), h = 330, x = (k) => P.skupiny.find((o) => o.k === k).p, z = 'Zdroj: MZ SR, zoznam od 1. 10. 2026';
+    const P = D.pomocky, b = body('j3-pom-1'), c = body('j3-pom-2'), h = 330, x = (k) => P.skupiny.find((o) => o.k === k).p, z = 'Zdroj: MZ SR, zoznam od 1. 1. 2027';
     return {
       snimky: [
-        { typ: 'g', obr: obr('j3-pom-1'), hore: h, nadpis: 'Poisťovňa nehradí<br>len lieky', velkost: 80, p: [['vozík', 0], ['ortéza', 1], ['barla', 2], ['okuliare', 3], ['načúvací prístroj', 4], ['obväz', 5]].map(([t, i]) => [t, b[`p${i}`][0], [440, 530, 530][i] ?? b[`p${i}`][1] - h + 30, 29, '#fff', 1]), html: velke(cis(P.spolu), 'zdravotníckych pomôcok bolo v zozname hradených pomôcok', { v: 150, y: 1060, f: '#7dffc0', tien: 80 }), zdroj: z },
+        { typ: 'g', obr: obr('j3-pom-1'), hore: h, nadpis: 'Poisťovňa nehradí<br>len lieky', velkost: 80, p: [['vozík', 0], ['ortéza', 1], ['barla', 2], ['okuliare', 3], ['načúvací prístroj', 4], ['obväz', 5]].map(([t, i]) => [t, b[`p${i}`][0], [440, 530, 530][i] ?? b[`p${i}`][1] - h + 30, 29, '#fff', 1]), html: velke(cis(P.spolu), 'zdravotníckych pomôcok je v zozname hradených pomôcok', { v: 150, y: 1060, f: '#7dffc0', tien: 80 }), zdroj: z },
         { typ: 'g', obr: obr('j3-pom-2'), nadpis: 'Čoho je v zozname<br>najviac?', velkost: 80, p: [['A', 'obväzy<br>a náplasti'], ['J', 'ortézy<br>a protézy'], ['N', 'pomôcky<br>na sluch'], ['L', 'vozíky<br>a chodúľky'], ['D', 'pre ľudí<br>s cukrovkou']].map(([k, t], i) => [STRED(`<b style="font-size:46px;color:#7dffc0">${cis(x(k))}</b><br>${t}`), c[`d${i}`][0], c[`d${i}`][1] + 40, 29, '#fff']), html: veta('Predpisuje ich lekár na poukaz. Doplatok aj počet kusov určuje zoznam.', 1115), zdroj: z },
       ],
-      kontrola: P.spolu > 4000 && x('A') > x('J') && x('J') > x('N') && x('N') > x('L') && x('L') > x('D'),
-      text: `Poisťovňa nehradí len lieky. Prispieva aj na zdravotnícke pomôcky.\n\nV zozname platnom od 1. októbra 2026 ich bolo ${cis(P.spolu)}. Napríklad:\n• obväzy, náplasti a pomôcky na podanie lieku: ${cis(x('A'))}\n• ortézy, protézy a príslušenstvo: ${cis(x('J'))}\n• načúvacie prístroje a príslušenstvo: ${cis(x('N'))}\n• vozíky, chodúľky a postele: ${cis(x('L'))}\n• pomôcky pre ľudí s cukrovkou: ${cis(x('D'))}\n\nPri každej je určené, koľko zaplatí poisťovňa a ako často na ňu máš nárok. Opýtaj sa na to svojho lekára.\n\nVedel si, že sú v zozname aj okuliare?\n\nZdroj: Ministerstvo zdravotníctva SR, zoznam kategorizovaných zdravotníckych pomôcok od 1. 10. 2026, vlastný výpočet`,
+      kontrola: P.od === '2027-01-01' && P.spolu > 4000 && x('A') > x('J') && x('J') > x('N') && x('N') > x('L') && x('L') > x('D'),
+      text: `Poisťovňa nehradí len lieky. Prispieva aj na zdravotnícke pomôcky.\n\nV zozname platnom od 1. januára 2027 ich je ${cis(P.spolu)}. Napríklad:\n• obväzy, náplasti a pomôcky na podanie lieku: ${cis(x('A'))}\n• ortézy, protézy a príslušenstvo: ${cis(x('J'))}\n• načúvacie prístroje a príslušenstvo: ${cis(x('N'))}\n• vozíky, chodúľky a postele: ${cis(x('L'))}\n• pomôcky pre ľudí s cukrovkou: ${cis(x('D'))}\n\nPri každej je určené, koľko zaplatí poisťovňa a ako často na ňu máš nárok. Opýtaj sa na to svojho lekára.\n\nVedel si, že sú v zozname aj okuliare?\n\nZdroj: Ministerstvo zdravotníctva SR, zoznam kategorizovaných zdravotníckych pomôcok od 1. 1. 2027, vlastný výpočet`,
       tagy: `${TAGY} #pomocky #poistovna`,
-      popisy: [`Vozík, ortéza, barla, okuliare, načúvací prístroj a obväz. V zozname bolo ${cis(P.spolu)} zdravotníckych pomôcok.`, `Počty: obväzy a náplasti ${cis(x('A'))}, ortézy a protézy ${cis(x('J'))}, pomôcky na sluch ${cis(x('N'))}, vozíky a chodúľky ${cis(x('L'))}, pre ľudí s cukrovkou ${cis(x('D'))}.`],
+      popisy: [`Vozík, ortéza, barla, okuliare, načúvací prístroj a obväz. V zozname je ${cis(P.spolu)} zdravotníckych pomôcok.`, `Počty: obväzy a náplasti ${cis(x('A'))}, ortézy a protézy ${cis(x('J'))}, pomôcky na sluch ${cis(x('N'))}, vozíky a chodúľky ${cis(x('L'))}, pre ľudí s cukrovkou ${cis(x('D'))}.`],
     };
   },
   // Rozsah prehliadky: zákon č. 577/2004 Z. z., príloha č. 2, znenie od 1. 1. 2027
@@ -758,4 +759,177 @@ export const TEMY = {
       popisy: [`Obrovský zub s kefkou a penou. Ambulancií dentálnej hygieny je ${h.pocet}.`, `Mapa krajov podľa počtu ambulancií: ${h.kraje.map(([k, v]) => `${k} ${v}`).join(', ')}.`],
     };
   },
+  // Doplatky na 15. až 28. februára 2027 (scény februar-2-doplatky.py). Po 1. 2. prepočítať: prerusene-dodavky, dieteticke-potraviny, kolko-je-registracii a pomôcky.
+  'otrava-kam-volat': () => {
+    const b = body('d15-otr-2'), z = 'Zdroj: Národné toxikologické informačné centrum';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('d15-otr-1'), nadpis: 'Dieťa vypilo čistič.<br>Kam volať?', velkost: 84, html: `<div class="tmd" style="height:auto;top:965px;background:linear-gradient(#03050900,#030509e8 80px,#030509f5)"></div><div style="left:72px;top:1030px;width:936px;font:700 104px/1 JB;letter-spacing:-.06em;color:#7dffc0">02 5477 4166</div><div style="left:72px;top:1145px;width:936px;font-size:41px;line-height:1.2;font-weight:700">Toxikologické centrum, nonstop. Pri ohrození života volaj 155.</div>`, zdroj: z },
+        { typ: 'g', obr: obr('d15-otr-2'), nadpis: 'Čo si pripraviť<br>k telefónu', velkost: 88, p: [['obal', 'Čo to bolo?', '#ffb0d0'], ['čas', 'Kedy sa to stalo?', '#ffd27a'], ['váha', 'Koľko dieťa váži?', '#8fe0ff']].map(([v, t2, f], i) => [STRED(`<b style="font-size:46px;color:${f}">${v}</b><br>${t2}`), b[`d${i}`][0], b[`d${i}`][1] + 62, 32, '#fff']), html: veta('Vracanie nevyvolávaj, pri čističi by to mohlo popáliť hrdlo ešte raz.', 1130), zdroj: 'Zdroj: toxikologické centrum (NTIC)' },
+      ],
+      kontrola: true,
+      text: `Čistič, lieky, huby. Pri podozrení na otravu volaj Národné toxikologické informačné centrum: 02 5477 4166. Funguje nepretržite.\n\nPriprav si:\n• obal, aby si vedel prečítať, čo to bolo\n• kedy a koľko sa toho dostalo do tela\n• vek a váhu\n\nVracanie sám nevyvolávaj. Keď človek nereaguje, zle dýcha alebo má kŕče, volaj hneď 155.\n\nUlož si číslo do telefónu hneď teraz, potom ho už hľadať nebudeš.\n\nZdroj: Národné toxikologické informačné centrum, Univerzitná nemocnica Bratislava`,
+      tagy: `${TAGY} #deti #prvapomoc`,
+      popisy: ['Otvorená skrinka s čistiacimi prostriedkami, pri nej dieťa a rodič s telefónom. Toxikologické centrum: 02 5477 4166.', 'Tri veci k telefónu: obal, čas, kedy sa to stalo, a váha dieťaťa.'],
+    };
+  },
+  'skratky-na-krabicke': () => {
+    const b = body('d15-skr-2'), z = 'Zdroj: ŠÚKL, databáza liekov';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('d15-skr-1'), nadpis: 'Čo znamená<br>tbl flm 30x10 mg', velkost: 88, html: veta('30 filmom obalených tabliet a v každej 10 miligramov liečiva.', 1090), zdroj: z },
+        { typ: 'g', obr: obr('d15-skr-2'), nadpis: 'Tri skratky,<br>ktoré sa zídu', velkost: 88, p: [['tbl', 'tablety', '#8fe0ff'], ['cps', 'kapsuly', '#d3b8ff'], ['sol', 'roztok', '#7dffc0']].map(([v, t2, f], i) => [STRED(`<b style="font-size:64px;color:${f}">${v}</b><br>${t2}`), b[`d${i}`][0], b[`d${i}`][1] + 72, 38, '#fff']), html: veta('Sú z latinčiny a nájdeš ich na krabičke aj v zozname liekov.', 1130), zdroj: z },
+      ],
+      kontrola: true,
+      text: `„tbl flm 30x10 mg“. Vyzerá to ako tajný kód, no prečítaš ho ľahko:\n\n• tbl: tablety\n• flm: filmom obalené\n• 30x: počet kusov v balení\n• 10 mg: množstvo liečiva v jednej tablete\n\nĎalšie skratky:\n• cps: kapsuly\n• sol: roztok\n• gto: kvapky\n• ung: masť\n\nPri porovnávaní dvoch balení pozeraj na silu aj na počet kusov. Lacnejšie balenie môže mať menej tabliet.\n\nMáš doma skratku, ktorej nerozumieš? Napíš ju do komentára, bez názvu lieku.\n\nZdroj: ŠÚKL, databáza registrovaných liekov`,
+      tagy: `${TAGY} #lieky #lekaren`,
+      popisy: ['Veľká krabička s nápisom tbl flm 30x10 mg, čo je 30 filmom obalených tabliet po 10 miligramov.', 'Skratky: tbl sú tablety, cps kapsuly, sol roztok.'],
+    };
+  },
+  'barly-na-poukaz': (D) => {
+    const [a, d, p, s] = D.february2.barly, b = body('d15-bar-2'), z = `Zdroj: MZ SR, zoznam od ${D.february2.pomOd}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('d15-bar-1'), nadpis: 'Barly na poukaz.<br>Koľko doplatíš?', velkost: 84, html: velke(`${s.bez} z ${s.p}`, 'druhov bariel je úplne bez doplatku', { v: 130, y: 1080, f: '#8fe0ff', tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr('d15-bar-2'), nadpis: 'Z čoho sa dá<br>vyberať', velkost: 88, p: [[a, 'predlakťové', '#8fe0ff'], [d, 'detské', '#ffd27a'], [p, 'podpazušné', '#7dffc0']].map(([v, t2, f], i) => [STRED(`<b style="font-size:62px;color:${f}">${v.p}</b><br>${t2}`), b[`d${i}`][0], b[`d${i}`][1] + 56, 34, '#fff']), html: veta(`Najvyšší doplatok je ${eur(s.max)}. Nárok máš raz za dva roky.`, 1140), zdroj: z },
+      ],
+      kontrola: s.p === a.p + d.p + p.p && s.bez === a.bez + d.bez + p.bez && s.bez === 13 && s.p === 53,
+      text: `Zlomená noha alebo operácia kolena? Barly ti chirurg alebo ortopéd môže predpísať na poukaz.\n\nV zozname pomôcok je ich ${s.p} druhov:\n• predlakťové pre dospelých: ${a.p}, bez doplatku ${a.bez}\n• predlakťové detské: ${d.p}, bez doplatku ${d.bez}\n• podpazušné: ${p.p}, bez doplatku ${p.bez}\n\nNajvyšší doplatok je ${eur(s.max)}. Poisťovňa na ne prispieva raz za dva roky.\n\nVo výdajni sa spýtaj rovno na druh bez doplatku a nechaj si barly nastaviť podľa výšky.\n\nMáš doma barly, ktoré už nepotrebuješ? Možno chýbajú niekomu v okolí.\n\nZdroj: Ministerstvo zdravotníctva SR, zoznam zdravotníckych pomôcok platný od ${D.february2.pomOd}, vlastný výpočet`,
+      tagy: `${TAGY} #barly #pomocky`,
+      popisy: [`Obrovské barly a človek so sadrou. Bez doplatku je ${s.bez} z ${s.p} druhov.`, `Tri druhy bariel: predlakťové ${a.p}, detské ${d.p}, podpazušné ${p.p}.`],
+    };
+  },
+  'kompresivne-pancuchy': (D) => {
+    const p = D.february2.pancuchy, b = body('d15-pan-2'), z = `Zdroj: MZ SR, zoznam od ${D.february2.pomOd}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('d15-pan-1'), nadpis: 'Kompresívne pančuchy<br>na poukaz', velkost: 80, html: velke(p.bez, `druhov je bez doplatku. Spolu ich je v\u00a0zozname vyše ${Math.floor(p.p / 10) * 10}.`, { v: 180, y: 1060, f: '#d3b8ff', tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr('d15-pan-2'), nadpis: 'Koľko ich dostaneš<br>za rok', velkost: 88, p: [['2 páry', 'lýtkové', '#8fe0ff'], ['2 páry', 'stehenné', '#ffb0d0'], ['2 kusy', 'nohavice', '#d3b8ff']].map(([v, t2, f], i) => [STRED(`<b style="font-size:50px;color:${f}">${v}</b><br>${t2}`), b[`d${i}`][0], b[`d${i}`][1] + 66, 36, '#fff']), html: veta(`Najvyšší doplatok je ${eur(p.max)}, preto sa oplatí porovnať.`, 1130), zdroj: z },
+      ],
+      kontrola: p.bez === 54 && p.p > 150 && p.p < 160,
+      text: `Opuchnuté nohy, kŕčové žily či stav po trombóze. Cievny lekár, chirurg či internista ti môže predpísať kompresívne pančuchy na poukaz.\n\n• v zozname je ich vyše ${Math.floor(p.p / 10) * 10} druhov\n• ${p.bez} z nich je bez doplatku\n• najvyšší doplatok je ${eur(p.max)}\n• lýtkové a stehenné máš 2 páry za rok, pančuchové nohavice 2 kusy\n\nVeľkosť sa meria na nohe, najlepšie ráno, kým nie je opuchnutá. Zle zvolené môžu škodiť, preto si ich nekupuj od oka.\n\nPošli to niekomu, kto celý deň stojí na nohách.\n\nZdroj: Ministerstvo zdravotníctva SR, zoznam zdravotníckych pomôcok platný od ${D.february2.pomOd}, vlastný výpočet`,
+      tagy: `${TAGY} #krcovezily #pomocky`,
+      popisy: [`Nohy vo fialových pančuchách, šípky ukazujú tlak. Bez doplatku je ${p.bez} druhov.`, 'Za rok: lýtkové 2 páry, stehenné 2 páry, pančuchové nohavice 2 kusy.'],
+    };
+  },
+  'dieteticke-potraviny': (D) => {
+    const n = Math.floor(D.february2.dietetika / 100) * 100, b = body('d15-die-2'), z = `Zdroj: MZ SR, zoznam od ${D.zoznam.den}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('d15-die-1'), nadpis: 'Aj jedlo môže byť<br>na poukaz', velkost: 88, html: velke(`${n}+`, 'dietetických potravín je v zozname, na ktorý prispieva poisťovňa', { v: 160, y: 1070, f: '#ffd27a', tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr('d15-die-2'), nadpis: 'Pre koho sú', velkost: 100, p: [['bez bielkovín', 'pri vrodenej<br>poruche výmeny látok', '#ffd27a'], ['pre bábätká', 'napríklad pri<br>alergii na mlieko', '#ffb0d0'], ['výživa sondou', 'keď človek<br>nemôže jesť', '#8fe0ff']].map(([v, t2, f], i) => [STRED(`<b style="font-size:38px;color:${f}">${v}</b><br>${t2}`), b[`d${i}`][0], b[`d${i}`][1] + 80, 29, '#fff']), html: veta('Predpisuje ich lekár, poisťovňa ich hradí len pri určených chorobách.', 1140), zdroj: z },
+      ],
+      kontrola: n === 700,
+      text: `Múka, chlieb alebo mlieko na lekársky poukaz? Niektorí ľudia bežné jedlo jesť nemôžu.\n\nMinisterstvo vedie zoznam dietetických potravín a je v ňom vyše ${n} položiek. Napríklad:\n• potraviny s nízkym obsahom bielkovín pri vrodených poruchách látkovej výmeny, ako je fenylketonúria\n• špeciálna výživa pre bábätká, napríklad pri alergii na mlieko\n• tekutá výživa a výživa sondou, keď človek nemôže jesť normálne\n\nPredpisuje ich lekár a poisťovňa ich hradí len pri určených chorobách.\n\nVedel si, že aj jedlo môže byť na poukaz?\n\nZdroj: Ministerstvo zdravotníctva SR, zoznam kategorizovaných dietetických potravín platný od ${D.zoznam.den}`,
+      tagy: `${TAGY} #vyziva #alergia`,
+      popisy: [`Regály so špeciálnymi potravinami. V zozname ich je vyše ${n}.`, 'Tri skupiny: potraviny bez bielkovín, výživa pre bábätká a výživa sondou.'],
+    };
+  },
+  ...Object.fromEntries([
+    ['kde-je-nefrolog', 'nef', 'nefro', 137, 64, 'Kto sa stará<br>o obličky', 'nefrologických ambulancií je v', '#ff9fae', 'Nefrológ sa stará o obličky, tie totiž dlho nebolia. Príde sa na to z krvi alebo z moču.', 'Kedy k nemu lekár posiela najčastejšie:\n• zlé výsledky krvi či bielkovina v moči\n• dlhodobo vysoký tlak alebo cukrovka\n• opakované zápaly či kamene', 'Dal si si už tento rok urobiť preventívny odber?', '#oblicky #nefrolog', 'Dve veľké obličky a okolo nich kvapky vody.', 'Počet nefrologických ambulancií v registroch krajov.'],
+    ['klinicky-psycholog', 'psy', 'psycholog', 518, 97, 'Psychológ hradený<br>poisťovňou', 'ambulancií klinickej psychológie je v', '#d3b8ff', 'Klinický psychológ je zdravotník. Keď má zmluvu s tvojou poisťovňou, vyšetrenie na odporúčanie lekára neplatíš.', 'Ako na to:\n• povedz o ťažkostiach všeobecnému lekárovi alebo psychiatrovi\n• v ambulancii sa vopred spýtaj, či má zmluvu s tvojou poisťovňou\n• zapíš sa aj na čakaciu listinu\n\nKeď je najhoršie, nečakaj na termín. Linka dôvery Nezábudka má nonstop číslo 0800 800 566.', 'Pošli to niekomu, komu je teraz ťažko.', '#psycholog #dusevnezdravie', 'Rozhovor v dvoch kreslách, nad ním sa rozmotáva klbko.', 'Počet ambulancií klinickej psychológie v registroch krajov.'],
+    ['detsky-kardiolog', 'dks', 'detskeSrdce', 79, 44, 'Šelest na srdci dieťaťa.<br>Ku komu ísť?', 'ambulancií detskej kardiológie je v', '#ff9fae', 'Pediater pri prehliadke počul šelest na srdci. U detí je častý a väčšinou neškodný, overí to detský kardiológ.', 'Čo býva súčasťou vyšetrenia:\n• počúvanie srdca a tlak\n• EKG\n• ultrazvuk srdca\n\nNič z toho nebolí. Dieťaťu to povedzte vopred.\n\nKeď dieťa pri námahe odpadne alebo mu modrejú pery, volaj 155.', 'Mali ste aj vy doma šelest, ktorý sa stratil?', '#deti #srdce', 'Dieťa drží červený balón v tvare srdca, lekár ho počúva.', 'Počet ambulancií detskej kardiológie v registroch krajov.'],
+  ].map(([id, sc, odb, pocet, miest, nadpis, ciVeta, farba, uvod, rada, otazka, tag, alt, veta2]) => [id, (D) => {
+    const h = D.odbory[odb], b = body(`d15-${sc}-2`), z = `Zdroj: e-VÚC, ${D.ambulancie.den}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr(`d15-${sc}-1`), nadpis, velkost: sc === 'dks' ? 78 : 86, html: velke(h.pocet, `${ciVeta} ${h.miest} mestách a\u00a0obciach`, { v: 180, y: 1060, f: farba, tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr(`d15-${sc}-2`), nadpis: `Najviac ich má<br>${h.kraje[0][0]} kraj`, velkost: 84, p: h.kraje.map(([k, v]) => [String(v), b[k][0] + ({ Prešovský: 70, Košický: 75, Bratislavský: 0 }[k] ?? 0), b[k][1] + ({ Prešovský: -10, Košický: 40 }[k] ?? 34), 42, '#fff', 1]), html: veta(veta2, 1080), zdroj: z },
+      ],
+      kontrola: h.pocet === pocet && h.miest === miest && h.kraje[0][1] > h.kraje[1][1],
+      text: `${uvod}\n\nTakýchto ambulancií je na Slovensku ${h.pocet}, v ${h.miest} mestách a obciach:\n${h.kraje.map(([k, v]) => `• ${k} kraj: ${v}`).join('\n')}\n\n${rada}\n\n${otazka}\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+      tagy: `${TAGY} ${tag}`,
+      popisy: [`${alt} Ambulancií je ${h.pocet} v ${h.miest} mestách a obciach.`, `Mapa krajov podľa počtu ambulancií: ${h.kraje.map(([k, v]) => `${k} ${v}`).join(', ')}.`],
+    };
+  }])),
+  'prerusene-dodavky': (D) => {
+    const n = D.february2.prerusene, r = Math.round(n / 50) * 50, b = body('d15-pre-2'), z = `Zdroj: ŠÚKL a MZ SR, ${D.vypadky.den}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('d15-pre-1'), nadpis: 'Dodávka je prerušená.<br>Čo to znamená?', velkost: 78, html: velke(`asi ${r}`, 'hradených balení má na ŠÚKL-e hlásené prerušené dodávky', { v: 120, y: 1080, f: '#ffd27a', tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr('d15-pre-2'), nadpis: 'Skôr než prídeš<br>do lekárne', velkost: 88, p: [['zisti', 'stav na webe<br>ŠÚKL', '#8fe0ff'], ['zavolaj', 'lekáreň môže mať<br>ešte zásobu', '#7dffc0'], ['pýtaj si', 'náhradu s rovnakou<br>látkou', '#ffd27a']].map(([v, t2, f], i) => [STRED(`<b style="font-size:44px;color:${f}">${v}</b><br>${t2}`), b[`d${i}`][0], b[`d${i}`][1] + 64, 30, '#fff']), html: veta('Prerušená neznamená zrušená. Dodávky sa môžu obnoviť.', 1140), zdroj: z },
+      ],
+      kontrola: n > 350 && n < 450,
+      text: `Pri lieku svieti „prerušené dodávky“. Čo to znamená?\n\nVýrobca nahlásil Štátnemu ústavu pre kontrolu liečiv, že liek dočasne nedodáva. Lekárne ho však ešte môžu mať na sklade. Pri „zrušenej“ dodávke sa už s návratom nepočíta.\n\nK ${D.vypadky.den} mala prerušené dodávky zhruba ${r} balení z približne 4 500 hradených.\n\nČo urobiť:\n1. Nenechávaj si recept na posledný deň.\n2. Zavolaj vopred, či ho lekáreň má.\n3. Spýtaj sa na náhradu s rovnakou látkou.\n4. Keď nie je, obráť sa na lekára.\n\nStalo sa ti, že si liek zháňal po celom meste?\n\nZdroj: ŠÚKL a Ministerstvo zdravotníctva SR, k ${D.vypadky.den}, vlastný výpočet`,
+      tagy: `${TAGY} #lieky #lekaren`,
+      popisy: [`Regál v lekárni s prázdnym miestom a dodávka s liekmi. Prerušené dodávky má asi ${r} hradených balení.`, 'Tri kroky: zisti stav na webe ŠÚKL, zavolaj do lekárne, pýtaj si náhradu.'],
+    };
+  },
+  'kolko-je-registracii': (D) => {
+    const b = body('d15-reg-2'), z = 'Zdroj: ŠÚKL, Výročná správa 2025';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('d15-reg-1'), nadpis: 'Koľko liekov má<br>na Slovensku registráciu', velkost: 76, html: velke('7 684', 'platných registrácií viedol ŠÚKL na konci roka 2025', { v: 150, y: 1075, f: '#8fe0ff', tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr('d15-reg-2'), nadpis: 'Hradené je asi<br>každé dvanáste balenie', velkost: 78, p: [['vyše 50 000', 'balení v databáze ŠÚKL', '#8fe0ff'], ['asi 4 500', 'v zozname hradených', '#7dffc0']].map(([v, t2, f], i) => [STRED(`<b style="font-size:54px;color:${f}">${v}</b><br>${t2}`), b[`d${i}`][0] + (i ? 10 : -10), b[`d${i}`][1] + 74, 34, '#fff']), html: veta('Mnohé z ostatných sa u nás ani nepredávajú.', 1140), zdroj: `Zdroj: ŠÚKL, MZ SR, ${D.zoznam.den}` },
+      ],
+      kontrola: Math.round(53930 / D.february2.liekov) === 12,
+      text: `Skôr než sa liek dostane do lekárne, musí mať registráciu. Úrad pri nej posúdi, či je účinný, bezpečný a kvalitný.\n\nNa konci roka 2025 bolo na Slovensku platných 7 684 registrácií.\n\nJeden liek máva viac síl a veľkostí, preto je balení v databáze oveľa viac, vyše 50-tisíc. Mnohé z nich sa u nás ani nepredávajú. V zozname, na ktorý prispieva poisťovňa, je približne 4 500 balení, teda asi každé dvanáste.\n\nTipol by si si, že ich je toľko?\n\nZdroj: ŠÚKL, Výročná správa 2025, a Ministerstvo zdravotníctva SR, zoznam platný od ${D.zoznam.den}, vlastný výpočet`,
+      tagy: `${TAGY} #lieky #zaujimavosti`,
+      popisy: ['Archív plný farebných zložiek a človek na rebríku. Platných registrácií je 7 684.', 'Vysoká kopa krabičiek a pri nej štyri krabičky: vyše 50 000 balení v databáze, asi 4 500 v zozname hradených.'],
+    };
+  },
+  'inhalator-na-poukaz': (D) => {
+    const [n, p] = D.february2.inhalacia, b = body('d15-inh-2'), z = `Zdroj: MZ SR, zoznam od ${D.february2.pomOd}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('d15-inh-1'), nadpis: 'Inhalátor pre dieťa<br>na poukaz', velkost: 86, html: velke(`${p.bez} z ${p.p}`, 'inhalačných prístrojov v zozname je bez doplatku', { v: 140, y: 1075, f: '#8fe0ff', tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr('d15-inh-2'), nadpis: 'Nadstavec alebo<br>prístroj', velkost: 88, p: [['nadstavec', `${n.p} druhov, ${n.bez} bez doplatku<br>jeden za rok`, '#8fe0ff'], ['prístroj', `${p.p} druhov bez doplatku<br>dýzový raz za 10 rokov`, '#7dffc0']].map(([v, t2, f], i) => [STRED(`<b style="font-size:44px;color:${f}">${v}</b><br>${t2}`), b[`d${i}`][0] + (i ? 25 : -25), b[`d${i}`][1] + 66, 32, '#fff']), html: veta('Nadstavec sa nasadí na sprej a liek sa lepšie dostane do pľúc.', 1140), zdroj: z },
+      ],
+      kontrola: n.p === 23 && n.bez === 10 && p.p === 8 && p.bez === 8,
+      text: `Dieťa má astmu alebo opakované zápaly priedušiek? Pomôcky na inhalovanie môže lekár predpísať na poukaz.\n\nNadstavec na sprej:\n• ${n.p} druhov, ${n.bez} bez doplatku\n• najvyšší doplatok ${eur(n.max)}\n• jeden za rok\n\nInhalačný prístroj:\n• ${p.p} druhov, všetky bez doplatku\n• dýzový raz za 10 rokov\n\nPoukaz píše alergológ alebo pľúcny lekár a prístroj musí vopred schváliť poisťovňa. Spýtaj sa naň skôr, než ho kúpiš za svoje.\n\nMáte doma inhalátor? Bol na poukaz?\n\nZdroj: Ministerstvo zdravotníctva SR, zoznam zdravotníckych pomôcok platný od ${D.february2.pomOd}, vlastný výpočet`,
+      tagy: `${TAGY} #astma #deti`,
+      popisy: [`Veľký inhalačný nadstavec a rodina s lekárom. Všetkých ${p.p} prístrojov v zozname je bez doplatku.`, `Nadstavec: ${n.p} druhov, ${n.bez} bez doplatku. Prístroj: ${p.p} druhov bez doplatku.`],
+    };
+  },
+  'lupa-na-poukaz': (D) => {
+    const { lupy: l, dalekohlady: d } = D.february2, b = body('d15-lup-2'), z = `Zdroj: MZ SR, zoznam od ${D.february2.pomOd}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('d15-lup-1'), nadpis: 'Nevidíš na noviny<br>ani s okuliarmi?', velkost: 86, html: velke(`${l.bez} z ${l.p}`, 'lúp v zozname pomôcok je bez doplatku', { v: 140, y: 1075, f: '#7dffc0', tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr('d15-lup-2'), nadpis: 'Čo môže byť<br>na poukaz', velkost: 88, p: [['lupa', `${l.bez} z ${l.p} bez doplatku<br>raz za 3 roky`, '#8fe0ff'], ['ďalekohľad', `${d.bez} z ${d.p} bez doplatku<br>raz za 5 rokov`, '#ffd27a']].map(([v, t2, f], i) => [STRED(`<b style="font-size:44px;color:${f}">${v}</b><br>${t2}`), b[`d${i}`][0], b[`d${i}`][1] + 56, 32, '#fff']), html: veta('Pri slabom zraku, keď okuliare nestačia. Predpíše očný lekár.', 1140), zdroj: z },
+      ],
+      kontrola: l.p === 22 && l.bez === 14 && d.p === 8 && d.bez === 7,
+      text: `Babka už neprečíta noviny ani s okuliarmi? Lupu môže dostať na poukaz.\n\n• lupy: ${l.p} druhov, ${l.bez} bez doplatku, raz za 3 roky\n• ďalekohľadové systémy na čítanie či pozeranie do diaľky: ${d.p} druhov, ${d.bez} bez doplatku, raz za 5 rokov\n\nPodmienkou je slabý zrak aj s okuliarmi, zraková ostrosť pod 0,3. Zmeria ju a pomôcku predpíše očný lekár.\n\nMnohí o tejto možnosti nevedia. Povedz o nej doma.\n\nZdroj: Ministerstvo zdravotníctva SR, zoznam zdravotníckych pomôcok platný od ${D.february2.pomOd}, vlastný výpočet`,
+      tagy: `${TAGY} #zrak #seniori`,
+      popisy: [`Starší človek pri stole, veľká lupa zväčšuje noviny. Bez doplatku je ${l.bez} z ${l.p} lúp.`, `Lupa: ${l.bez} z ${l.p} bez doplatku. Ďalekohľad: ${d.bez} z ${d.p} bez doplatku.`],
+    };
+  },
+  'infektolog-pred-cestou': (D) => {
+    const h = D.odbory.infekt, b = body('d15-inf-2'), z = `Zdroj: e-VÚC, ${D.ambulancie.den}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('d15-inf-1'), nadpis: 'Letíš do trópov?<br>Najprv k infektológovi', velkost: 78, html: velke(h.pocet, `ambulancií infektológie je v ${h.miest} mestách a obciach`, { v: 180, y: 1060, f: '#7dffc0', tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr('d15-inf-2'), nadpis: 'Kde je najbližšia', velkost: 96, p: [['Bratislava', 95, 88], ['Trenčín', -35, -80], ['Martin', 25, -88], ['Banská Bystrica', 40, 84], ['Košice', 10, 84]].map(([m, x, y]) => [`${m} ${h.mesta.find((q) => q[0] === m)[1]}`, b[m][0] + x, b[m][1] + y, 30, '#fff', 1]), html: veta(`Lietadlo je v každom meste, kde infektológ ordinuje. Najviac ambulancií má ${h.kraje[0][0]} kraj.`, 1060), zdroj: z },
+      ],
+      kontrola: h.pocet === 57 && h.miest === 28 && h.kraje[0][0] === 'Košický',
+      text: `Dovolenka v exotike začína očkovaním. S prípravou začni aspoň šesť týždňov pred cestou, niektoré vakcíny sa dávajú vo viacerých dávkach.\n\nPoradí ti infektológ. Ambulancií infektológie je na Slovensku ${h.pocet}, v ${h.miest} mestách a obciach. Vopred zavolaj, či robia aj očkovanie pred cestou, a spýtaj sa na cenu, vakcíny na cesty si väčšinou platíš.\n\nVezmi si:\n• kam presne ideš a na ako dlho\n• očkovací preukaz\n• zoznam liekov, ktoré berieš\n\nKeď po návrate dostaneš horúčku, povedz lekárovi, kde si bol.\n\nKam sa chystáš ty?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+      tagy: `${TAGY} #cestovanie #ockovanie`,
+      popisy: [`Glóbus, palma, kufor a lekár s injekciou. Ambulancií infektológie je ${h.pocet}.`, `Mapa Slovenska s lietadlami v ${h.miest} mestách a obciach, kde ordinuje infektológ.`],
+    };
+  },
+  'den-zriedkavych-chorob': (D) => {
+    const h = D.odbory.genetik, b = body('d15-zri-2'), z = `Zdroj: e-VÚC, ${D.ambulancie.den}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('d15-zri-1'), nadpis: 'Dnes je Deň<br>zriedkavých chorôb', velkost: 88, html: velke(h.pocet, `ambulancií lekárskej genetiky na Slovensku pátra po ich príčine`, { v: 180, y: 1060, f: '#ffb0d0', tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr('d15-zri-2'), nadpis: `Nájdeš ich<br>v ${h.miest} mestách`, velkost: 92, p: [['Bratislava', 68, 56], ['Nitra', 100, 40], ['Martin', 20, -150], ['Banská Bystrica', 60, 50], ['Košice', 10, 54]].map(([m, x, y]) => [`${m} ${h.mesta.find((q) => q[0] === m)[1]}`, b[`o_${m}`][0] + x, b[`o_${m}`][1] + y, 30, '#fff', 1]), html: veta(`Najviac v Bratislave, ${h.mesta[0][1]}. Genetik zistí, či je choroba dedičná.`, 1080), zdroj: z },
+      ],
+      kontrola: h.pocet === 43 && h.miest === 13 && h.mesta[0][0] === 'Bratislava',
+      text: `Každá z nich je vzácna, no spolu ich sú tisíce. Zriedkavé choroby majú svoj deň, vždy posledný deň februára.\n\nVäčšina z nich má pôvod v génoch, preto k diagnóze často vedie cesta cez lekárskeho genetika. Ambulancií lekárskej genetiky je na Slovensku ${h.pocet}:\n\n${h.mesta.map(([m, p]) => `• ${m}${p > 1 ? `: ${p}` : ''}`).join('\n')}\n\nNa vyšetrenie ťa pošle lekár. Pomôže mu, keď vieš, aké choroby mali rodičia a starí rodičia.\n\nPoznáš niekoho so zriedkavou chorobou? Zdieľaj, nech o nej vie viac ľudí.\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+      tagy: `${TAGY} #zriedkavechoroby #genetika`,
+      popisy: [`Farebná závitnica DNA a ľudia so srdiečkami. Ambulancií lekárskej genetiky je ${h.pocet}.`, `Mapa Slovenska so ${h.miest} mestami, kde je lekárska genetika.`],
+    };
+  },
+  // Predstavenie appky. Obrazovky sú skutočné (kreslene/appka), názvy liekov na nich sú rozmazané. Keď appka vyjde aj v App Store, vetu o Androide prepísať.
+  'appka-v-mobile': () => ({
+    snimky: [
+      { typ: 'g', obr: obr('app-1'), hore: 285, nadpis: 'Doplatky liekov<br>už aj v mobile', velkost: 88, html: TMA + veta('Nová appka je zadarmo, bez reklám a bez registrácie.', 1092), zdroj: 'Obrazovka z appky, 1. 1. 2027' },
+      { typ: 'g', obr: obr('app-2'), hore: 285, nadpis: 'Odfoť krabičku,<br>uvidíš doplatok', velkost: 88, html: TMA + veta('A aj lacnejší liek s rovnakou látkou.', 1092), zdroj: 'Ukážka, MZ SR od 1. 1. 2027, názvy sú rozmazané.<br>O zámene sa poraď s lekárom alebo lekárnikom.' },
+      { typ: 'g', obr: obr('app-3'), hore: 285, nadpis: 'Lekár, lekáreň<br>aj nemocnica v okolí', velkost: 84, html: TMA + veta('Pri lekárovi uvidíš aj to, či dnes nehlási neprítomnosť.', 1092), zdroj: 'Zdroj: registre samosprávnych krajov a ÚDZS' },
+      { typ: 'g', obr: obr('app-4'), hore: 285, nadpis: 'Stiahni si ju<br>v Google Play', velkost: 96, html: TMA + veta('Hľadaj názov Doplatky liekov. Zatiaľ je pre telefóny s Androidom.', 1092), zdroj: 'Vydáva IT Future s. r. o.' },
+    ],
+    text: `Doplatky liekov máš odteraz aj v mobile. 📱\n\nNová appka je v obchode Google Play, zadarmo, bez reklám a bez registrácie. Nájdeš ju pod názvom Doplatky liekov.\n\nČo v nej spravíš:\n• odfotíš krabičku alebo recept a vidíš doplatok, aj lacnejší liek s rovnakou látkou\n• nájdeš lekára, lekáreň, pohotovosť alebo nemocnicu v okolí\n• vypočítaš si, či ti má poisťovňa vrátiť časť doplatkov\n• pozrieš si výpadky a oznamy pri jednotlivých liekoch\n\nZatiaľ je pre telefóny s Androidom.\n\nVyskúšaj ju a napíš nám, čo v nej chýba. A pošli ju rodičom, im sa zíde najviac.\n\nAppka neradí pri liečbe, o zámene lieku sa poraď s lekárom alebo lekárnikom.\n\nZdroj údajov: Ministerstvo zdravotníctva SR, ŠÚKL, samosprávne kraje a ÚDZS`,
+    tagy: `${TAGY} #aplikacia`,
+    popisy: ['Telefón s appkou Doplatky liekov v lekárni, vedľa neho kapsula a krabičky liekov.', 'Krabička lieku a telefón, na ktorom je doplatok 2,70 € a lacnejší liek s rovnakou látkou za 0,20 €. Názvy liekov sú rozmazané.', 'Telefón s mapou ambulancií v okolí, lekárka a špendlíky na mape.', 'Kapsula a ľudia pred lekárňou pri telefóne s appkou. Appka je v Google Play pre telefóny s Androidom.'],
+  }),
 };

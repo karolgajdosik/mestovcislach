@@ -65,7 +65,7 @@ export async function otvorZivy(d: DataPreletu, von?: { nadpis?: HTMLElement; po
   try {
     const probe = document.createElement('canvas').getContext('webgl2'); if (!probe) return zle('Tento prehliadač nevie zobraziť 3D prelet. Skúste iný prehliadač alebo počítač.'); probe.getExtension('WEBGL_lose_context')?.loseContext();
     const [{ Zivy }, { najdiZdroj, stahovac, kopie, vZahranici }] = await Promise.all([import('./svet'), import('./snimky')]); if (hotovo) return;
-    const R = 6378137, y = R * Math.log(Math.tan(Math.PI / 4 + (d.s[0] * G) / 2)), x = R * d.s[1] * G, zd = d.o && (await vZahranici()) ? null : await najdiZdroj(x, y), foto = zd ? stahovac(zd, stop.signal) : d.o ? kopie(stop.signal) : null; if (hotovo) return; if (!foto) {
+    const R = 6378137, y = R * Math.log(Math.tan(Math.PI / 4 + (d.s[0] * G) / 2)), x = R * d.s[1] * G, zd = d.o && (await vZahranici()) ? null : await najdiZdroj(x, y), foto = zd ? stahovac(zd, stop.signal) : d.o ? kopie(d.o, stop.signal) : null; if (hotovo) return; if (!foto) {
       if (!(await vZahranici())) return zle('Úrad geodézie teraz letecké snímky neposiela. Skúste to, prosím, neskôr.');
       zle('Tento prelet zatiaľ ide len na Slovensku, lebo úrad geodézie posiela letecké snímky len tam. Tieto prelety miest si pozriete odkiaľkoľvek:');
       const n = document.createElement('nav'); n.className = 'pz-filmy'; n.setAttribute('aria-label', 'Prelety miest'); for (const [s, m] of FILMY) { const a = document.createElement('a'); a.href = `/videozona/?prelet=/${s}/`; a.textContent = m; n.append(a); } cakaj.append(n); return;

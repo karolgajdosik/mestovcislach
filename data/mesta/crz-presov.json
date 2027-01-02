@@ -2,15 +2,15 @@
  "mesto": "presov",
  "ico": "00327646",
  "od": "2022-01-01",
- "do": "2026-12-30",
+ "do": "2026-12-31",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 6453,
-  "skryte_fyzicke_osoby": 1629,
+  "zaznamov": 6475,
+  "skryte_fyzicke_osoby": 1632,
   "roky": {
    "2022": {
     "pocet": 1140,
@@ -37,84 +37,78 @@
     "fo_suma": 8470220
    },
    "2026": {
-    "pocet": 1301,
-    "suma": 93494685,
-    "fo_pocet": 355,
-    "fo_suma": 5503592
+    "pocet": 1323,
+    "suma": 99463394,
+    "fo_pocet": 358,
+    "fo_suma": 5743780
    }
   },
   "dodavatelia_posledne_3_roky": [
    {
     "ico": "50349287",
     "nazov": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky",
-    "pocet": 82,
-    "suma": 63206111
+    "pocet": 57,
+    "suma": 55116694
    },
    {
     "ico": "36205214",
     "nazov": "KOSIT a.s.",
-    "pocet": 4,
+    "pocet": 3,
     "suma": 43383945
    },
    {
     "ico": "31718914",
     "nazov": "Technické služby mesta Prešov, a.s.",
-    "pocet": 78,
-    "suma": 26530062
-   },
-   {
-    "ico": "50494970",
-    "nazov": "FUTBAL TATRAN ARÉNA, s.r.o.",
-    "pocet": 38,
-    "suma": 20976120
-   },
-   {
-    "ico": "31320155",
-    "nazov": "Všeobecná úverová banka, a.s.",
-    "pocet": 6,
-    "suma": 18500050
+    "pocet": 51,
+    "suma": 15227208
    },
    {
     "ico": "00681156",
     "nazov": "Ministerstvo práce, sociálnych vecí a rodiny Slovenskej republiky",
-    "pocet": 24,
-    "suma": 17573219
+    "pocet": 11,
+    "suma": 12608163
+   },
+   {
+    "ico": "31320155",
+    "nazov": "Všeobecná úverová banka, a.s.",
+    "pocet": 3,
+    "suma": 12500000
    },
    {
     "ico": "36854140",
     "nazov": "Československá obchodná banka, a.s.",
-    "pocet": 26,
+    "pocet": 19,
     "suma": 12015000
-   },
-   {
-    "ico": "55472672",
-    "nazov": "Mestský podnik služieb Prešov, s. r. o.",
-    "pocet": 57,
-    "suma": 11002623
    },
    {
     "ico": "00155764",
     "nazov": "PEhAES, a.s.",
-    "pocet": 6,
+    "pocet": 5,
     "suma": 10302882
+   },
+   {
+    "ico": "55472672",
+    "nazov": "Mestský podnik služieb Prešov, s. r. o.",
+    "pocet": 55,
+    "suma": 9746180
+   },
+   {
+    "ico": "50494970",
+    "nazov": "FUTBAL TATRAN ARÉNA, s.r.o.",
+    "pocet": 19,
+    "suma": 9362000
    },
    {
     "ico": "31651518",
     "nazov": "EUROVIA SK, a.s.",
-    "pocet": 12,
-    "suma": 7191986
+    "pocet": 10,
+    "suma": 6582928
    },
    {
-    "ico": "30416094",
-    "nazov": "Ministerstvo dopravy SR",
-    "pocet": 15,
-    "suma": 5141686
-   },
-   {
-    "ico": "37870475",
-    "nazov": "Prešovský samosprávny kraj",
-    "pocet": 34,
-    "suma": 4584163
+    "ico": "46475869",
+    "nazov": "DRYADA garden, s.r.o.",
+    "pocet": 2,
+    "suma": 4305787
    },
    {
     "ico": "57517801",
@@ -129,16 +123,16 @@
     "suma": 4181005
    },
    {
-    "ico": "36449717",
-    "nazov": "EKO SVIP, s.r.o.",
-    "pocet": 5,
-    "suma": 3724444
-   },
-   {
     "ico": "35867523",
     "nazov": "VSE Solutions s.r.o.",
     "pocet": 1,
     "suma": 3414464
+   },
+   {
+    "ico": "30416094",
+    "nazov": "Ministerstvo dopravy SR",
+    "pocet": 5,
+    "suma": 3393304
    },
    {
     "ico": "00164381",
@@ -147,22 +141,28 @@
     "suma": 3315044
    },
    {
-    "ico": "36469149",
-    "nazov": "IL Prešov, spol. s r.o.",
-    "pocet": 6,
-    "suma": 3072265
-   },
-   {
-    "ico": "52846059",
-    "nazov": "Fond na podporu športu",
-    "pocet": 4,
-    "suma": 2994163
+    "ico": "36449717",
+    "nazov": "EKO SVIP, s.r.o.",
+    "pocet": 3,
+    "suma": 3059034
    },
    {
     "ico": "30794560",
     "nazov": "Úrad práce sociálnych vecí a rodiny Prešov",
     "pocet": 3,
     "suma": 2873237
+   },
+   {
+    "ico": "36456861",
+    "nazov": "IBEG, a.s.",
+    "pocet": 6,
+    "suma": 2446716
+   },
+   {
+    "ico": "36469149",
+    "nazov": "IL Prešov, spol. s r.o.",
+    "pocet": 4,
+    "suma": 2441962
    }
   ],
   "najvacsie_12_mesiacov": [
@@ -231,6 +231,22 @@
     "url": "https://www.crz.gov.sk/zmluva/12721553/"
    },
    {
+    "datum": "2026-12-28",
+    "dodavatel": "DRYADA garden, s.r.o.",
+    "ico": "46475869",
+    "suma": 2152893.6,
+    "popis": "Rámcova dohoda",
+    "url": "https://www.crz.gov.sk/zmluva/13301085/"
+   },
+   {
+    "datum": "2026-12-29",
+    "dodavatel": "DRYADA garden, s.r.o.",
+    "ico": "46475869",
+    "suma": 2152893.6,
+    "popis": "Rámcova dohoda",
+    "url": "https://www.crz.gov.sk/zmluva/13301845/"
+   },
+   {
     "datum": "2026-08-28",
     "dodavatel": "Materská škola, Hviezdoslavova 10, Prešov",
     "ico": "57517801",
@@ -269,22 +285,6 @@
     "suma": 1493242.79,
     "popis": "Dodatok o navýšení finančného príspevku k dohode č. 2024/PO/043",
     "url": "https://www.crz.gov.sk/zmluva/12928426/"
-   },
-   {
-    "datum": "2026-10-12",
-    "dodavatel": "Úrad práce sociálnych vecí a rodiny Prešov",
-    "ico": "30794560",
-    "suma": 1493242.79,
-    "popis": "Dodatok č. 4 k Dohode o poskytnutí finančného príspevku na opatrovateľskú službu číslo: 2024/PO/043 uzatvorenej dňa 24.4.2024 v súlade s § 269 ods. 2 zákona č. 513/1991 Zb. Obchodný zákonník v znení n",
-    "url": "https://www.crz.gov.sk/zmluva/12937654/"
-   },
-   {
-    "datum": "2026-09-01",
-    "dodavatel": "TATRAN rescue capital, družstvo",
-    "ico": "57731497",
-    "suma": 1400000.0,
-    "popis": "Zmluva o prevode akcií",
-    "url": "https://www.crz.gov.sk/zmluva/12750961/"
    }
   ],
   "dotacie_poskytnute": [
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-31T13:18:45+00:00"
+ "aktualizovane": "2027-01-01T13:50:50+00:00"
 }

@@ -795,9 +795,10 @@
     [8.4, "Miest má najviac zo všetkých krajov.", "Miest má najviac zo všetkých krajov."]
   ],
   "reels-fakticka/plna-sala": [
-    [0.3, "Koľkokrát bolo v sále všetkých stopäťdesiat poslancov?", "Koľkokrát bolo v sále všetkých 150 poslancov?"],
-    [3.8, "Len pri štyridsiatich deviatich hlasovaniach v piatich dňoch.", "Len pri 49 hlasovaniach v 5 dňoch."],
-    [8.6, "Hlasovaní bolo vyše štyritisíc osemsto.", "Hlasovaní bolo vyše 4800."]
+    [0.05, "Len štyridsaťdeväťkrát bolo v sále všetkých stopäťdesiat poslancov.", "Len 49-krát bolo v sále všetkých 150 poslancov."],
+    [4.1, "Hlasovaní bolo vyše štyritisíc osemsto.", "Hlasovaní bolo vyše 4800."],
+    [6.8, "Podarilo sa to len v piatich dňoch.", "Podarilo sa to len v piatich dňoch."],
+    [9.2, "Čakali by ste viac alebo menej?", "Čakali by ste viac alebo menej?"]
   ],
   "reels-fakticka/styri-symboly": [
     [0.3, "Koľko štátnych symbolov má Slovensko?", "Koľko štátnych symbolov má Slovensko?"],
@@ -808,9 +809,10 @@
     [6.7, "Do desiatej večer. Volí sa od siedmej ráno.", "Do desiatej večer. Volí sa od 7 ráno."]
   ],
   "reels-fakticka/rokovanie-po-polnoci": [
-    [0.3, "V koľkých nociach poslanci rečnili po polnoci?", "V koľkých nociach poslanci rečnili po polnoci?"],
-    [4, "Od októbra dvetisíc dvadsaťtri v deviatich.", "Od októbra 2023 v 9."],
-    [8.5, "Vyplýva to z prepisov rozpravy.", "Vyplýva to z prepisov rozpravy."]
+    [0.05, "V deviatich nociach rečnili poslanci po polnoci.", "V deviatich nociach rečnili poslanci po polnoci."],
+    [3.7, "Počítali sme od októbra dvetisíc dvadsaťtri.", "Počítali sme od októbra 2023."],
+    [6.7, "Vyplýva to z prepisov rozpravy.", "Vyplýva to z prepisov rozpravy."],
+    [9.1, "Dokážete o polnoci ešte sústredene počúvať?", "Dokážete o polnoci ešte sústredene počúvať?"]
   ],
   "reels-fakticka/spravodajca": [
     [0.3, "Kto hovorí hneď po autorovi zákona?", "Kto hovorí hneď po autorovi zákona?"],
@@ -822,8 +824,10 @@
     [6.7, "Najviac troch. Každý pracuje len pre neho.", "Najviac troch. Každý pracuje len pre neho."]
   ],
   "reels-fakticka/potlesk-v-sale": [
-    [0.3, "Koľkokrát zapísali v prepisoch z parlamentu potlesk?", "Koľkokrát zapísali v prepisoch z parlamentu potlesk?"],
-    [4.3, "Od októbra dvetisíc dvadsaťtri viac ako päťtisíckrát.", "Od októbra 2023 viac ako 5000-krát."]
+    [0.05, "Päťtisíc stoosemkrát zapísali v parlamente potlesk.", "5108-krát zapísali v parlamente potlesk."],
+    [3.7, "Počítali sme od októbra dvetisíc dvadsaťtri.", "Počítali sme od októbra 2023."],
+    [6.8, "Niekedy aj dlhotrvajúci či búrlivý.", "Niekedy aj dlhotrvajúci či búrlivý."],
+    [9.2, "Kedy ste naposledy tlieskali vy?", "Kedy ste naposledy tlieskali vy?"]
   ],
   "reels-fakticka/volebna-kaucia": [
     [0.3, "Od koľkých percent hlasov sa strane vráti volebná kaucia?", "Od koľkých percent hlasov sa strane vráti volebná kaucia?"],
@@ -888,8 +892,10 @@
     [6.7, "Desaťtisíc. Podpísať môže občan od pätnástich rokov.", "10 000. Podpísať môže občan od 15 rokov."]
   ],
   "reels-fakticka/casomer": [
-    [0.3, "Koľkokrát rečníka v parlamente zastavil časomer?", "Koľkokrát rečníka v parlamente zastavil časomer?"],
-    [4, "Od októbra dvetisíc dvadsaťtri takmer dvetisícdeväťstokrát.", "Od októbra 2023 takmer 2900-krát."]
+    [0.05, "Dvetisíc osemsto deväťdesiatdvakrát zastavil rečníka časomer.", "2892-krát zastavil rečníka časomer."],
+    [4.1, "Počítali sme od októbra dvetisíc dvadsaťtri.", "Počítali sme od októbra 2023."],
+    [7, "Po vypršaní času ho preruší.", "Po vypršaní času ho preruší."],
+    [9.2, "Zmestíte sa do času vy?", "Zmestíte sa do času vy?"]
   ],
   "reels-fakticka/trojvrsie": [
     [0.3, "Akej farby je trojvršie v štátnom znaku?", "Akej farby je trojvršie v štátnom znaku?"],
@@ -1099,6 +1105,192 @@
     [0.3, "Čo znamená nápis homeopatický liek?", "Čo znamená nápis homeopatický liek?"],
     [4.0, "Úrad pri ňom často neposudzuje, či účinkuje.", "Úrad pri ňom často neposudzuje, či účinkuje."],
     [8.5, "Vtedy to musí byť napísané na obale.", "Vtedy to musí byť napísané na obale."]
+  ],
+  "reels/kde-zije-viac-deti": [
+    [0.3, "Kde žije na počet ľudí viac detí, v Bratislave či v Košiciach?", "Kde žije na počet ľudí viac detí, v Bratislave či v Košiciach?"],
+    [6.7, "V Bratislave. Je ich tam pätnásť zo sto obyvateľov.", "V Bratislave. Je ich tam 15 zo 100 obyvateľov."]
+  ],
+  "reels/uhadni-radnicu": [
+    [0.3, "Uhádni mesto. Jeho stará radnica stojí uprostred námestia.", "Uhádni mesto. Jeho stará radnica stojí uprostred námestia."],
+    [6.7, "Je to Bardejov. V zozname UNESCO je od roku dvetisíc.", "Je to Bardejov. V zozname UNESCO je od roku 2000."]
+  ],
+  "reels/okres-s-najviac-obcami": [
+    [0.3, "Ktorý slovenský okres má najviac obcí?", "Ktorý slovenský okres má najviac obcí?"],
+    [6.7, "Košice okolie. Je ich v ňom stoštrnásť.", "Košice-okolie. Je ich v ňom 114."]
+  ],
+  "reels/uhadni-tank": [
+    [0.3, "Uhádni mesto. Má drevený kostolík aj historický tank.", "Uhádni mesto. Má drevený kostolík aj historický tank."],
+    [6.7, "Je to Svidník. Neďaleko je Duklianske bojisko.", "Je to Svidník. Neďaleko je Duklianske bojisko."]
+  ],
+  "reels/treti-najludnatejsi-okres": [
+    [0.3, "Ktorý okres je po Bratislave a Košiciach najľudnatejší?", "Ktorý okres je po Bratislave a Košiciach najľudnatejší?"],
+    [6.7, "Prešov. Žije v ňom stosedemdesiatšesťtisíc ľudí.", "Prešov. Žije v ňom 176 tisíc ľudí."]
+  ],
+  "reels/uhadni-drevenice": [
+    [0.3, "Uhádni mesto. Má drevenice z UNESCO a vyrába papier.", "Uhádni mesto. Má drevenice z UNESCO a vyrába papier."],
+    [6.7, "Je to Ružomberok. Patrí k nemu osada Vlkolínec.", "Je to Ružomberok. Patrí k nemu osada Vlkolínec."]
+  ],
+  "reels/kde-castejsie-mrzne": [
+    [0.3, "Kde častejšie mrzne, v Žiline alebo na Sliači?", "Kde častejšie mrzne, v Žiline alebo na Sliači?"],
+    [6.7, "Na Sliači, stodvadsaťpäť dní za rok. V Žiline stošesť.", "Na Sliači, 125 dní za rok. V Žiline 106."]
+  ],
+  "reels/rieka-v-nazvoch": [
+    [0.3, "Ktorá rieka je v názvoch slovenských obcí najčastejšie?", "Ktorá rieka je v názvoch slovenských obcí najčastejšie?"],
+    [6.7, "Váh. V názve ho má trinásť obcí a miest.", "Váh. V názve ho má 13 obcí a miest."]
+  ],
+  "reels/nitra-alebo-trencin-vzduch": [
+    [0.3, "Kde je čistejší vzduch, v Nitre alebo v Trenčíne?", "Kde je čistejší vzduch, v Nitre alebo v Trenčíne?"],
+    [6.7, "O kúsok v Nitre. Meracia stanica tam zachytí menej prachu.", "O kúsok v Nitre. Meracia stanica tam zachytí menej prachu."]
+  ],
+  "reels/uhadni-kupele-na-vahu": [
+    [0.3, "Uhádni mesto. Má krytý most a sochu muža, ktorý láme barlu.", "Uhádni mesto. Má krytý most a sochu muža, ktorý láme barlu."],
+    [6.7, "Sú to Piešťany. Kúpele tu ležia na ostrove na Váhu.", "Sú to Piešťany. Kúpele tu ležia na ostrove na Váhu."]
+  ],
+  "reels/nova-alebo-stara": [
+    [0.3, "Je na Slovensku viac obcí Nových, alebo Starých?", "Je na Slovensku viac obcí Nových, alebo Starých?"],
+    [6.7, "Nových je dvadsaťsedem, Starých len štrnásť.", "Nových je 27, Starých len 14."]
+  ],
+  "reels/uhadni-cervene-vino": [
+    [0.3, "Uhádni mesto. Má rotundu na kopci a rodí sa v ňom červené víno.", "Uhádni mesto. Má rotundu na kopci a rodí sa v ňom červené víno."],
+    [6.7, "Je to Skalica. Leží na Záhorí, pri českej hranici.", "Je to Skalica. Leží na Záhorí, pri českej hranici."]
+  ],
+  "reels/na-ktore-pismeno": [
+    [0.3, "Na ktoré písmeno sa začína najviac slovenských obcí?", "Na ktoré písmeno sa začína najviac slovenských obcí?"],
+    [6.7, "Na ká. Je ich dvestošesťdesiatosem.", "Na K. Je ich 268."]
+  ],
+  "reels/kde-sneh-lezal-dlhsie": [
+    [0.3, "Kde ležal minulú zimu sneh dlhšie, v Košiciach alebo v Dudinciach?", "Kde ležal minulú zimu sneh dlhšie, v Košiciach alebo v Dudinciach?"],
+    [6.7, "V Dudinciach, tridsaťtri dní. V Košiciach dvadsaťsedem.", "V Dudinciach, 33 dní. V Košiciach 27."]
+  ],
+  "reels/mesta-nad-50-tisic": [
+    [0.3, "Koľko slovenských miest má viac než päťdesiattisíc ľudí?", "Koľko slovenských miest má viac než 50 tisíc ľudí?"],
+    [4.4, "Iba deväť. Bratislava ich má takmer päťstotisíc.", "Iba 9. Bratislava ich má takmer 500 tisíc."],
+    [9.0, "Najtesnejšie sa zmestil Martin.", "Najtesnejšie sa zmestil Martin."]
+  ],
+  "reels/bratislavsky-kraj": [
+    [0.3, "Bratislavský kraj v troch číslach.", "Bratislavský kraj v troch číslach."],
+    [3.2, "Sedemstoštyridsaťtisíc ľudí a sedemdesiatdva obcí.", "740 tisíc ľudí a 72 obcí."],
+    [8.4, "Za desať rokov tu pribudlo stošesťtisíc ľudí.", "Za 10 rokov tu pribudlo 106 tisíc ľudí."]
+  ],
+  "reels/obce-samych-zahrad": [
+    [0.3, "Kde zaberajú záhrady najväčšiu časť obce?", "Kde zaberajú záhrady najväčšiu časť obce?"],
+    [3.8, "V Zlatne pri Poltári. Je to takmer pätina územia.", "V Zlatne pri Poltári. Je to takmer pätina územia."],
+    [8.6, "Na celom Slovensku len jeden a pol percenta.", "Na celom Slovensku len 1,5 percenta."]
+  ],
+  "reels/jazyky-v-obciach": [
+    [0.3, "Akým jazykom hovoria naše obce?", "Akým jazykom hovoria naše obce?"],
+    [3.0, "V tristoosemdesiatich piatich je najčastejšia maďarčina.", "V 385 je najčastejšia maďarčina."],
+    [7.3, "V päťdesiatich štyroch rusínčina, v tridsiatich rómčina.", "V 54 rusínčina, v 30 rómčina."]
+  ],
+  "reels/milion-aut": [
+    [0.3, "Koľko áut sa u nás vyrobí za jeden rok?", "Koľko áut sa u nás vyrobí za jeden rok?"],
+    [3.6, "V roku dvetisícdvadsaťpäť ich bolo milión sedemdesiattisíc.", "V roku 2025 ich bolo 1 070 000."],
+    [9.0, "Vyrábajú ich štyri automobilky.", "Vyrábajú ich 4 automobilky."]
+  ],
+  "reels/najzastavanejsie-mesta": [
+    [0.3, "Ktoré mesto má zastavanú najväčšiu časť územia?", "Ktoré mesto má zastavanú najväčšiu časť územia?"],
+    [3.9, "Svit. Budovy, dvory a cesty zaberajú štyridsať percent.", "Svit. Budovy, dvory a cesty zaberajú 40 percent."],
+    [8.8, "Za ním sú Leopoldov a Čierna nad Tisou.", "Za ním sú Leopoldov a Čierna nad Tisou."]
+  ],
+  "reels-doplatky/kto-lieci-sportovca": [
+    [0.3, "Ktorý lekár sa špecializuje na športovcov?", "Ktorý lekár sa špecializuje na športovcov?"],
+    [6.7, "Telovýchovný lekár. Robí aj športové prehliadky.", "Telovýchovný lekár. Robí aj športové prehliadky."]
+  ],
+  "reels-doplatky/kto-lieci-cukrovku": [
+    [0.3, "Ktorý lekár sa špecializuje na cukrovku?", "Ktorý lekár sa špecializuje na cukrovku?"],
+    [6.7, "Diabetológ. Prvý odber ti spraví tvoj všeobecný lekár.", "Diabetológ. Prvý odber ti spraví tvoj všeobecný lekár."]
+  ],
+  "reels-doplatky/kto-je-pracovny-lekar": [
+    [0.3, "Kto lieči choroby z povolania?", "Kto lieči choroby z povolania?"],
+    [6.7, "Pracovný lekár. Zistí, či choroba súvisí s tvojou prácou.", "Pracovný lekár. Zistí, či choroba súvisí s tvojou prácou."]
+  ],
+  "reels-doplatky/kto-operuje-slepe-crevo": [
+    [0.3, "Kto ti vyoperuje slepé črevo?", "Kto ti vyoperuje slepé črevo?"],
+    [6.7, "Chirurg. S prudkou bolesťou brucha nečakaj.", "Chirurg. S prudkou bolesťou brucha nečakaj."]
+  ],
+  "reels-doplatky/kto-lieci-krv": [
+    [0.3, "Ktorý lekár sa venuje chorobám krvi?", "Ktorý lekár sa venuje chorobám krvi?"],
+    [6.7, "Hematológ. Pošle ťa k nemu lekár, ktorý videl výsledky.", "Hematológ. Pošle ťa k nemu lekár, ktorý videl výsledky."]
+  ],
+  "reels-doplatky/kto-operuje-mozog": [
+    [0.3, "Kto operuje mozog a chrbticu?", "Kto operuje mozog a chrbticu?"],
+    [6.7, "Neurochirurg. Neurológ lieči bez skalpela.", "Neurochirurg. Neurológ lieči bez skalpela."]
+  ],
+  "reels-doplatky/detsky-neurolog": [
+    [0.3, "Ku komu s dieťaťom, ktoré často bolí hlava?", "Ku komu s dieťaťom, ktoré často bolí hlava?"],
+    [6.7, "Detský neurológ. Pošle vás k nemu váš pediater.", "Detský neurológ. Pošle vás k nemu váš pediater."]
+  ],
+  "reels-doplatky/kde-liecia-zavislosti": [
+    [0.3, "Kde ti pomôžu so závislosťou?", "Kde ti pomôžu so závislosťou?"],
+    [4.0, "V sedemnástich mestách. Koleso znamená ambulanciu.", "V 17 mestách. Koleso znamená ambulanciu."],
+    [8.5, "Je to choroba a dá sa liečiť.", "Je to choroba a dá sa liečiť."]
+  ],
+  "reels-doplatky/slovenske-firmy": [
+    [0.3, "Koľko liekov v zozname patrí slovenským firmám?", "Koľko liekov v zozname patrí slovenským firmám?"],
+    [4.0, "Vyše tristotridsať balení z približne štyroch tisíc päťsto.", "Vyše 330 balení z približne 4500."],
+    [8.5, "To je asi každé trináste balenie.", "To je asi každé 13 balenie."]
+  ],
+  "reels-doplatky/gynekologicka-od-kolkych": [
+    [0.3, "Od koľkých rokov má žena nárok na prehliadku u gynekológa?", "Od koľkých rokov má žena nárok na prehliadku u gynekológa?"],
+    [6.7, "Od osemnástich rokov, raz za rok.", "Od 18 rokov, raz za rok."]
+  ],
+  "reels-doplatky/co-je-sukl-kod": [
+    [0.3, "Čo je šúkl kód lieku?", "Čo je šúkl kód lieku?"],
+    [4.0, "Päť znakov, ktoré patria jednému baleniu.", "5 znakov, ktoré patria jednému baleniu."],
+    [8.5, "Iná sila či počet tabliet má iný kód.", "Iná sila či počet tabliet má iný kód."]
+  ],
+  "reels-doplatky/dorastovy-lekar": [
+    [0.3, "Kde je lekár pre dospievajúcich?", "Kde je lekár pre dospievajúcich?"],
+    [4.0, "V deväťdesiatich štyroch mestách a obciach. Tam je ruksak.", "V 94 mestách a obciach. Tam je ruksak."],
+    [8.5, "Často je to pediater, ktorého už poznáš.", "Často je to pediater, ktorého už poznáš."]
+  ],
+  "reels-doplatky/nemocnice-pre-deti": [
+    [0.3, "Ktoré nemocnice liečia aj deti?", "Ktoré nemocnice liečia aj deti?"],
+    [4.0, "Päťdesiatdva nemocníc v štyridsiatich ôsmich mestách. Tam sedí macko.", "52 nemocníc v 48 mestách. Tam sedí macko."],
+    [8.5, "Je medzi nimi aj tvoje mesto?", "Je medzi nimi aj tvoje mesto?"]
+  ],
+  "reels-doplatky/co-znamena-retard": [
+    [0.3, "Čo znamená slovo retard v názve lieku?", "Čo znamená slovo retard v názve lieku?"],
+    [4.0, "Látka sa z neho uvoľňuje postupne.", "Látka sa z neho uvoľňuje postupne."],
+    [8.5, "Preto ho nedrv, kým sa nespýtaš lekárnika.", "Preto ho nedrv, kým sa nespýtaš lekárnika."]
+  ],
+  "reels-doplatky/indikacne-obmedzenie": [
+    [0.3, "Koľko liekov hradí poisťovňa len pri určitej chorobe?", "Koľko liekov hradí poisťovňa len pri určitej chorobe?"],
+    [6.7, "Asi polovicu. Spýtaj sa na to ešte v ambulancii.", "Asi polovicu. Spýtaj sa na to ešte v ambulancii."]
+  ],
+  "reels-doplatky/co-je-genericky-liek": [
+    [0.3, "Čo je generický liek?", "Čo je generický liek?"],
+    [4.0, "Má rovnaké liečivo ako originálny liek.", "Má rovnaké liečivo ako originálny liek."],
+    [8.5, "Iný je názov, výrobca a často aj cena.", "Iný je názov, výrobca a často aj cena."]
+  ],
+  "reels-doplatky/co-je-anamneza": [
+    [0.3, "Čo je anamnéza?", "Čo je anamnéza?"],
+    [4.0, "Otázky o tebe, o rodine aj o liekoch.", "Otázky o tebe, o rodine aj o liekoch."],
+    [8.5, "Lekár z nich poskladá celý príbeh.", "Lekár z nich poskladá celý príbeh."]
+  ],
+  "reels-doplatky/kod-diagnozy": [
+    [0.3, "Čo znamená kód jé nula šesť na papieri od lekára?", "Čo znamená kód J06 na papieri od lekára?"],
+    [6.7, "Prechladnutie. Presne akútnu infekciu horných dýchacích ciest.", "Prechladnutie. Presne akútnu infekciu horných dýchacích ciest."]
+  ],
+  "reels-doplatky/kde-transplantuju-oblicku": [
+    [0.3, "Kde na Slovensku transplantujú obličky?", "Kde na Slovensku transplantujú obličky?"],
+    [4.0, "V štyroch mestách. V každom je jedna oblička.", "V štyroch mestách. V každom je jedna oblička."],
+    [8.5, "Darcom môže byť aj živý človek.", "Darcom môže byť aj živý človek."]
+  ],
+  "reels-doplatky/kde-operuju-srdce": [
+    [0.3, "Kde na Slovensku operujú srdce?", "Kde na Slovensku operujú srdce?"],
+    [4.0, "V troch mestách. V Bratislave, Banskej Bystrici a Košiciach.", "V troch mestách. V Bratislave, Banskej Bystrici a Košiciach."],
+    [8.5, "Pri bolesti na hrudi hneď volaj záchranku.", "Pri bolesti na hrudi hneď volaj záchranku."]
+  ],
+  "reels-doplatky/co-je-placebo": [
+    [0.3, "Čo je placebo?", "Čo je placebo?"],
+    [4.0, "Vyzerá ako liek, no účinnú látku nemá.", "Vyzerá ako liek, no účinnú látku nemá."],
+    [8.5, "V štúdiách ukáže, či liek naozaj funguje.", "V štúdiách ukáže, či liek naozaj funguje."]
+  ],
+  "reels-doplatky/akutna-alebo-chronicka": [
+    [0.3, "Akútna alebo chronická choroba. Aký je rozdiel?", "Akútna alebo chronická choroba. Aký je rozdiel?"],
+    [4.0, "Akútna príde náhle a trvá krátko.", "Akútna príde náhle a trvá krátko."],
+    [8.5, "Chronická trvá dlho, často roky.", "Chronická trvá dlho, často roky."]
   ],
   "reels-fakticka/statna-pecat": [
     [0.3, "Kto uschováva štátnu pečať?", "Kto uschováva štátnu pečať?"],

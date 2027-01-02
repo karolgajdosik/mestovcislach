@@ -16,8 +16,8 @@ robot jedným kľúčom. Každý má tri obrázky (1080 × 1350) a text.
    Výroba 3D pozadí (`pip install bpy numpy pillow`, pre sanitku aj `scikit-image scipy`, bez grafickej karty asi minúta na obrázok): `cd socialne/grafika/sceny`, `node data.mjs`, `python3 teren.py`,
    `PCT=40 python3 mesto-prehliadky.py m29` (rýchly náhľad), potom bez `PCT` a `python3 vloz.py m29-1 m29-2 m29-3`. Pracovný priečinok je `$GRAFIKA` (inak `/tmp/grafika`).
    Zasnežená dedina, volebné schránky, sto obcí a mesto s kontajnermi: `PCT=40 python3 dedina.py volby|schranky|dedina|sto|pezinok`, potom bez `PCT`. V príbehu ide obrázok do poľa `obr`, posun scény nahor je `hore`.
-   Séria pre samosprávy: `starostovia.py uver|uver2|odpad|odpad2`. Scény na 1. až 3. januára: `januar-1.py`, na 4. až 10. januára `januar-2.py`, na 11. až 17. januára `januar-3.py` (Mesto a spoločné pomôcky), `januar-3-doplatky.py` a `januar-3-fakticka.py`, na 18. až 24. januára rovnako `januar-4*.py`, na 25. až 31. januára `januar-5*.py`, videá Doplatkov na 16. až 31. januára `januar-6-doplatky.py` a videá Mesta na 17. až 31. januára `januar-6.py`, príspevky a videá Doplatkov na 1. až 14. februára `februar-1-doplatky.py`, na 1. až 14. februára videá Mesta `februar-1.py` a príspevky `februar-2.py` (zoznam je na začiatku súboru), vysoké 1080 × 1920 slúžia videu aj príspevku. Videá Faktickej na 17. až 31. januára: `f2.py <názov>` (24 scén `f2-*`, náhľad s `PCT=35`). Príspevky a videá Faktickej na 1. až 14. februára: `f3.py <názov>` (51 scén `f3-*`; príspevky majú názov s číslom 1 alebo 2, pri `vloz.py` ich `--dole=60` posunie nižšie pod nadpis; `vla2` je vlajka po odpovedi kvízu). Na 15. až 28. februára: `f4.py f4-<názov>` (50 scén `f4-*`, príkaz musí mať predponu `f4-`, holé názvy patria starším scénam). Zhasnutú verziu pre video (`<názov>-0`) pridá `python3 vloz.py --tma <názov>`, kvízy majú svetlejšiu (`--tma=0.6`), aby prvá sekunda nebola čierna.
-   Séria „Pýtate sa, čísla odpovedajú“ (soboty, otázka z diskusií vždy bez mena a skupiny): školská tabuľa `tabula.py ot|odp|vlaky1|vlaky2|pet1|pet2|chodci1|chodci2|zapo1|zapo2|naj1|naj2|cud1|cud2|cud3|vyzva`, snímka výzvy je spoločná (`VYZVA` v `temy.mjs`). Ukážky pre partnerov: `partneri.py vinice|kupele`.
+   Séria pre samosprávy: `starostovia.py uver|uver2|odpad|odpad2`. Scény na 1. až 3. januára: `januar-1.py`, na 4. až 10. januára `januar-2.py`, na 11. až 17. januára `januar-3.py` (Mesto a spoločné pomôcky), `januar-3-doplatky.py` a `januar-3-fakticka.py`, na 18. až 24. januára rovnako `januar-4*.py`, na 25. až 31. januára `januar-5*.py`, videá Doplatkov na 16. až 31. januára `januar-6-doplatky.py` a videá Mesta na 17. až 31. januára `januar-6.py`, príspevky a videá Doplatkov na 1. až 14. februára `februar-1-doplatky.py`, na 15. až 28. februára `februar-2-doplatky.py` (50 scén `d15-*`; čísla zo zoznamu liekov a výpadkov po 1. 2. prepočítať: `slovenske-firmy`, `indikacne-obmedzenie`, `prerusene-dodavky`, `dieteticke-potraviny`, `kolko-je-registracii`), na 1. až 14. februára videá Mesta `februar-1.py` a príspevky `februar-2.py` (zoznam je na začiatku súboru), na 15. až 28. februára videá Mesta `februar-3.py` a príspevky `februar-4.py` (scény `f5-*`), vysoké 1080 × 1920 slúžia videu aj príspevku. Videá Faktickej na 17. až 31. januára: `f2.py <názov>` (24 scén `f2-*`, náhľad s `PCT=35`). Príspevky a videá Faktickej na 1. až 14. februára: `f3.py <názov>` (51 scén `f3-*`; príspevky majú názov s číslom 1 alebo 2, pri `vloz.py` ich `--dole=60` posunie nižšie pod nadpis; `vla2` je vlajka po odpovedi kvízu). Na 15. až 28. februára: `f4.py f4-<názov>` (50 scén `f4-*`, príkaz musí mať predponu `f4-`, holé názvy patria starším scénam). Zhasnutú verziu pre video (`<názov>-0`) pridá `python3 vloz.py --tma <názov>`, kvízy majú svetlejšiu (`--tma=0.6`), aby prvá sekunda nebola čierna.
+   Séria „Pýtate sa, čísla odpovedajú“ (soboty, otázka z diskusií vždy bez mena a skupiny): školská tabuľa `tabula.py ot|odp|vlaky1|vlaky2|pet1|pet2|chodci1|chodci2|zapo1|zapo2|naj1|naj2|cud1|cud2|cud3|stav1|stav2|vyzva`, snímka výzvy je spoločná (`VYZVA` v `temy.mjs`). Ukážky pre partnerov: `partneri.py vinice|kupele`.
    Náhrady príspevkov s opakovanou témou na január a február 2027: `n3.py <názov>` (`vloz.py n3-lek2` s `--dole=60`).
    Séria „Práve vyšlo“ (čísla v deň vydania Štatistickým úradom): prepísať `ubytovanie.json`, `hotel.py okna` a `hotel.py roky`, `vloz.py`, `vyrob.mjs hostia-v-hoteloch`, potom zapnúť a spustiť `socialne.yml` s režimom `prispevky`. Do prepísania ostáva `schvalene: false`, v repozitári sú čísla z minulého mesiaca. Rovnako hostia za celý rok 2026 (11. 2. 2027): doplniť `ubytovanie-rok.json`, `februar-2.py hos2`, `vloz.py f2-hos2`, `vyrob.mjs hostia-za-rok-2026`.
    Video s vlakmi: `pip install osmium`, `python3 vlak3d.py <slovakia.osm.pbf>`, `node vlak3d.mjs` (snímky do `$VLAK/fr`), v `temy-reels.mjs` typ `film`. Silvester v dedine a ohňostroj nad obcami: `SCENA=silvester3d node vlak3d.mjs`. Číslo musí byť správne v každej snímke.
@@ -52,7 +52,10 @@ Pozvánka na YouTube kanál (len Mesto, raz týždenne v nedeľu, len Instagram,
 - **Filmy z dát** kreslí prehliadač: texty sú v `src/lib/filmy-zoznam.ts`, scény v `src/scripts/filmy.ts` (`PRIBEHY`), prehrávač v `src/scripts/kino.ts`.
   Nový film: pridaj ho do oboch súborov, hlas vyrob `python3 socialne/hlas_filmy.py <id>` a náhľad `NODE_PATH=$(npm root -g) node scripts/nahlady_filmov.mjs` (pri spustenom `npx astro dev --port 4400`).
 - **Mestá z výšky** (`prelety/`): hotové filmy, na mesto jeden priečinok s veľkým filmom po častiach (`film.m3u8`, `*.m4s`, 1600 × 900), menším `mobil.mp4` a obalom. Zoznam, dĺžky a zastávky sú vo `filmy.json`, na web ich dáva `src/lib/prelety.ts` a prehráva `src/scripts/prelet-video.ts`. Každý súbor musí mať menej ako 25 MiB, mesto má spolu asi 80 MB.
-  Vety a zdroje sú v `prelety-hlasy.json`. Obraz vzniká mimo repozitára z výšok ÚGKK SR (0,5 m) a leteckých snímok GKÚ/NLC, obe CC BY 4.0. Košice a Prešov čakajú na jemné výšky. Starší prelet nad mapou pre ostatné obce je skrytý prepínačom `STARE_PRELETY` v `src/lib/prelety.ts`.
+  Sedem filmov má pole `dron` (autor): sú to skutočné zábery z dronu z Pexels (licencia dovoľuje použitie aj úpravy, autora uvádzame), 1920 × 1080, s informáciami priamo v obraze. Priečinok je v poli `dir`, stránka obce v poli `cesta`. Staršie filmy Bratislavy a Trenčína (`bratislava/`, `trencin/`) sú v repozitári, na web nejdú.
+  Čísla záberov: 33398497, 33398550, 33398552 (Bratislava), 10241199 (Trenčín), 33619814 (Bojnice), 39488591 (Strečno), 28078719 (Oravský hrad), 16387835, 16387833 (Krásna Hôrka), 19861131, 13127078, 13127081 (Spiš). Fakty sú z bojnicecastle.sk, pmza.sk, oravskemuzeum.sk, snm.sk, sita.sk, visitbratislava.com, slovakia.travel, visit.trencin.sk, spectator.sme.sk a z registra pamiatok.
+  Päť miest má pole `google` (Košice, Nitra, Prešov, Trnava, Žilina): 18 sekúnd z Google Earth Studia, schválené 1. 1. 2027. Nápis „Google Earth“ a dodávateľ snímok musia byť vo filme celý čas, neprekryť a neorezať. Zábery nepoužiť v reklame, upútavkách ani v hlavičke webu (https://about.google/brand-resource-center/products-and-services/geo-guidelines/). Staršie filmy Trnavy, Nitry a Žiliny (`trnava/`, `nitra/`, `zilina/`) sú v repozitári, na web nejdú.
+  Vety a zdroje týchto miest a Banskej Bystrice sú v `prelety-hlasy.json`. Obraz vzniká mimo repozitára z výšok ÚGKK SR (0,5 m) a leteckých snímok GKÚ/NLC, obe CC BY 4.0. Starší prelet nad mapou pre ostatné obce je skrytý prepínačom `STARE_PRELETY` v `src/lib/prelety.ts`.
 - Cloudflare Pages dovolí 20 000 súborov, každé krátke video pridá dva (mp4 a obal), najviac 150 videí naraz.
 
 ## Videá (reels)
@@ -128,7 +131,8 @@ spomenie jeho profil v texte a pozve ho za spoluautora. Mesto o ňom vopred nevi
 - Keď Meta odmietne len označenie na obrázku ako neplatný údaj, kus vyjde bez neho. Pri každej inej chybe ostane `"prebieha"` a **celá séria stojí**, kým to niekto neskontroluje. Obmedzenie od Mety sa neobchádza.
 - Vynechaný deň (beh po 14:45) sa nedoháňa dvoma kusmi, ďalší vyjde na druhý deň. Deň vydania je v poli `vyslo`.
 - GitHub plánované spustenia niekedy vynechá celý deň (31. 12. 2026). Preto `socialne.yml` po príspevkoch o 9:23 a po videách o 15:23 spustí aj `mesto-dna.yml` a `socialne-vecer.yml`.
-- `mesto-dna.yml` s režimom `kontrola` overí, či profily existujú, a vypíše stav pozvánok.
+- `mesto-dna.yml` s režimom `kontrola` overí, či profily existujú, a vypíše stav pozvánok. Ďalšie účty sa dajú pridať do poľa `profily`. Osobný profil Meta overiť nedovolí,
+  vtedy robot skúsi pripraviť kus s pozvánkou a s označením bez zverejnenia a vypíše, či ich Meta prijala.
 
 ## Stav a kľúč
 
@@ -139,6 +143,10 @@ Keď Instagram odmietne nahrať video, robot to skúsi trikrát. Ak neuspeje, vr
 
 Secrets repozitára: `META_TOKEN` (kľúč s právami na stránku a Instagram) a nepovinné `FB_STRANKA_ID` (inak sa stránka nájde podľa názvu). Účet na Instagrame sa nájde cez prepojenú stránku.
 Obrázky si Meta sťahuje z verejného repozitára (raw.githubusercontent.com), preto nezaberajú limit súborov Cloudflare Pages. Stavy zverejnenia robot ukladá so značkou `[CF-Pages-Skip]`, aby sa kvôli nim nenasadzoval web. Bez značky idú len zverejnené videá Mesta v číslach, tie web ukazuje. Keď web začne ukazovať aj niečo iné z `socialne/`, treba upraviť `meni_web` v `scripts/socialne.py`.
+
+**Zmeny, ktoré sa webu netýkajú.** Pull request, ktorý mení len `scripts/`, `.github/` alebo priečinky v `socialne/`, ktoré web nečíta (napríklad `mesto-dna`), má mať `[CF-Pages-Skip]` na začiatku každého commitu aj v názve. Inak Cloudflare zbytočne stavia celý web dvakrát. Web číta `socialne/reels`, `youtube`, `web`, `prelety` a `dohody.json`, tie značku mať nesmú.
+
+**Keď nasadenie webu zlyhá**, príspevky to nezastaví: robot berie plán aj obrázky priamo z vetvy `main` na GitHube. Na webe zatiaľ ostáva posledná úspešná verzia. Ak rovnaký obsah v náhľade pull requestu prešiel, najskôr ide o jednorazovú chybu na strane Cloudflare a stačí „Retry deployment“ alebo ďalšia zmena v `main`.
 
 ## Čísla z príspevkov
 
@@ -151,6 +159,13 @@ polovica kľúča je `socialne/siete-data.pem`, súkromnú má len Riadiace cent
 
 V tom istom behu sa čítajú aj návštevy všetkých webov za dnešok a dva dni dozadu (`scripts/navstevy_webov.py`), aj tie idú len do `neverejne.cms`.
 Vďaka tomu ich tlačidlo Synchronizovať v Riadiacom centre obnoví pri každom ťuknutí bez platených minút.
+
+## Skrývanie nadávok a spamu
+
+`scripts/socialne_moderovanie.py` v tom istom behu posúdi komentáre pod našimi príspevkami. Hrubú nadávku a spam skryje (nemaže), drsnejšie slovo a bežný odkaz
+len označí pre Riadiace centrum, kritiku nechá tak. Komentár, ktorý majiteľ znova zobrazí, už neskryje. Keď by ich naraz bolo viac než päť, neskryje nič a ohlási to.
+Kľúč na to potrebuje `pages_manage_engagement` a `instagram_manage_comments`, bez nich sa len zapíše, čo by sa skrylo. Cudzie skupiny Meta cez API nesprístupňuje.
+Zmenu pravidiel najprv schvaľuje majiteľ.
 
 ## Sledované profily (námety)
 

@@ -2,7 +2,7 @@
  "mesto": "trnava",
  "ico": "00313114",
  "od": "2022-01-01",
- "do": "2026-12-30",
+ "do": "2026-12-31",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
@@ -47,32 +47,14 @@
    {
     "ico": "50349287",
     "nazov": "Ministerstvo investícií regionálneho rozvoja a informatizácie Slovenskej republiky",
-    "pocet": 57,
-    "suma": 55993663
+    "pocet": 45,
+    "suma": 54494058
    },
    {
     "ico": "30416094",
     "nazov": "Ministerstvo dopravy Slovenskej republiky",
-    "pocet": 21,
-    "suma": 24122480
-   },
-   {
-    "ico": "47144190",
-    "nazov": "Metrostav Slovakia, a. s.",
-    "pocet": 5,
-    "suma": 14461923
-   },
-   {
-    "ico": "46282041",
-    "nazov": "PAMARCH, s.r.o.",
-    "pocet": 4,
-    "suma": 12320716
-   },
-   {
-    "ico": "00681156",
-    "nazov": "Ministerstvo práce, sociálnych vecí a rodiny Slovenskej republiky",
-    "pocet": 18,
-    "suma": 12006334
+    "pocet": 17,
+    "suma": 16041577
    },
    {
     "ico": "35920475",
@@ -81,58 +63,58 @@
     "suma": 10811486
    },
    {
+    "ico": "47144190",
+    "nazov": "Metrostav Slovakia, a. s.",
+    "pocet": 4,
+    "suma": 10035752
+   },
+   {
     "ico": "45887675",
     "nazov": "Mestské stavby Trnava s.r.o.",
     "pocet": 11,
     "suma": 10000000
    },
    {
-    "ico": "44101937",
-    "nazov": "CS, s.r.o.",
-    "pocet": 19,
-    "suma": 9994197
+    "ico": "46282041",
+    "nazov": "PAMARCH, s.r.o.",
+    "pocet": 3,
+    "suma": 9554603
    },
    {
-    "ico": "31651402",
-    "nazov": "COLAS Slovakia, a.s.",
-    "pocet": 7,
-    "suma": 9019699
+    "ico": "00681156",
+    "nazov": "Ministerstvo práce, sociálnych vecí a rodiny Slovenskej republiky",
+    "pocet": 13,
+    "suma": 8719414
+   },
+   {
+    "ico": "44101937",
+    "nazov": "CS, s.r.o.",
+    "pocet": 14,
+    "suma": 7775541
    },
    {
     "ico": "53606361",
     "nazov": "UNITED Real Estate, s. r. o.",
-    "pocet": 5,
+    "pocet": 3,
     "suma": 7636500
+   },
+   {
+    "ico": "31651402",
+    "nazov": "COLAS Slovakia, a.s.",
+    "pocet": 5,
+    "suma": 6744814
    },
    {
     "ico": "31450474",
     "nazov": "VUJE, a.s.",
-    "pocet": 6,
+    "pocet": 5,
     "suma": 6055020
    },
    {
     "ico": "31320155",
     "nazov": "Všeobecná úverová banka, a.s.",
-    "pocet": 6,
+    "pocet": 4,
     "suma": 5000000
-   },
-   {
-    "ico": "35686031",
-    "nazov": "United Industries a.s.",
-    "pocet": 4,
-    "suma": 4081720
-   },
-   {
-    "ico": "35954612",
-    "nazov": "Slovanet, a. s.",
-    "pocet": 2,
-    "suma": 3839601
-   },
-   {
-    "ico": "52846059",
-    "nazov": "Fond na podporu športu",
-    "pocet": 4,
-    "suma": 2978203
    },
    {
     "ico": "56661991",
@@ -147,12 +129,6 @@
     "suma": 2581617
    },
    {
-    "ico": "52774937",
-    "nazov": "playarchitects s.r.o.",
-    "pocet": 12,
-    "suma": 2573244
-   },
-   {
     "ico": "45318131",
     "nazov": "A B.K.P.Š, spol. s.r.o.",
     "pocet": 2,
@@ -163,6 +139,30 @@
     "nazov": "ViOn a.s.",
     "pocet": 2,
     "suma": 2215617
+   },
+   {
+    "ico": "55207499",
+    "nazov": "CED inžinierske staviteľstvo a.s.",
+    "pocet": 1,
+    "suma": 2027697
+   },
+   {
+    "ico": "36271390",
+    "nazov": "Gos-Sk, s.r.o.",
+    "pocet": 1,
+    "suma": 1500000
+   },
+   {
+    "ico": "52774937",
+    "nazov": "playarchitects s.r.o.",
+    "pocet": 6,
+    "suma": 1496352
+   },
+   {
+    "ico": "52846059",
+    "nazov": "Fond na podporu športu",
+    "pocet": 2,
+    "suma": 1330172
    }
   ],
   "najvacsie_12_mesiacov": [
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-31T13:18:45+00:00"
+ "aktualizovane": "2027-01-01T13:50:50+00:00"
 }

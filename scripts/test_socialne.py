@@ -122,6 +122,32 @@ class MestoDna(unittest.TestCase):
     def test_ide_len_vo_vlastnom_rezime(self):
         self.assertEqual({r for r, w in s.REZIMY.items() if s.MESTO_DNA in w}, {"kontrola", "mesto-dna"})
 
+    def test_kontrola_profilov_nic_nezverejni(self):
+        volania = []
+
+        def odmietni(text, kod):
+            e = s.Odmietnute(text)
+            e.kod = kod
+            return e
+
+        def volaj(metoda, cesta, token, **d):
+            volania.append((metoda, cesta))
+            if "business_discovery.username(firma)" in d.get("fields", ""):
+                return {"business_discovery": {"name": "Firma"}}
+            if metoda == "GET" and cesta == "1":
+                raise odmietni("Invalid user id", 110)
+            if "user_tags" in d:
+                raise odmietni("neplatné", 100)
+            return {"id": "9", "status_code": "FINISHED"}
+        with mock.patch.object(s, "volaj", volaj), mock.patch.dict(s.os.environ, {"GITHUB_REPOSITORY": "a/b"}), mock.patch("builtins.print") as von:
+            s.over_profily({"ig": "1", "token": "t"}, [p(**self.Q)], "firma, zlé{meno}")
+        text = "\n".join(str(c.args[0]) for c in von.call_args_list)
+        self.assertIn("profil firma: Firma", text)
+        self.assertIn("pozvánka: Meta prijala", text)
+        self.assertIn("označenie: Meta neprijala", text)
+        self.assertNotIn("zlé", text)
+        self.assertFalse([c for _, c in volania if "media_publish" in c])
+
     def test_pripravene_kusy(self):
         kusy = s.nacitaj(s.MESTO_DNA)
         dni = [q["datum"] for q in kusy]
@@ -331,6 +357,7 @@ class Odkazy(unittest.TestCase):
     def test_odkaz_len_ked_je_volny(self):
         self.assertIn("https://mestovcislach.sk", self.posli({"odkaz_volny": True}, fb_odkaz=True)[-1])
         self.assertIn("https://mestovcislach.sk/x/", self.posli({"odkaz_volny": True}, fb_odkaz=True, odkaz="https://mestovcislach.sk/x/")[-1])
+        self.assertTrue(self.posli({"odkaz_volny": True}, fb_odkaz=True, odkaz="https://mestovcislach.sk/x/", odkaz_veta="Stiahni: {}")[-1].endswith("\n\nStiahni: https://mestovcislach.sk/x/"))
         for u, q in (({"odkaz_volny": False}, {"fb_odkaz": True}), ({"odkaz_volny": True}, {})):
             self.assertNotRegex(self.posli(u, **q)[-1], s.ODKAZ)
 
@@ -458,6 +485,25 @@ class Reels(unittest.TestCase):
         self.assertEqual(self.posli(s.reel_na_facebook, {"publishing_phase": {"status": "complete"}}), ("v1", ["1/video_reels", "1/video_reels"], 1))
         with self.assertRaises(s.Chyba):
             self.posli(s.reel_na_facebook, {"video_status": "error"})
+
+    def test_facebook_video_hned_nenajde(self):
+        """1. 1. 2027: po prijatí videa prvé čítanie stavu zlyhalo, video pritom vyšlo."""
+        for kod, prejde in ((100, True), (368, False)):
+            stavy = [s.Odmietnute("x"), {"publishing_phase": {"status": "complete"}}]
+            stavy[0].kod = kod
+
+            def falosne(m, c, t, **d):
+                if m == "POST":
+                    return {"video_id": "v1", "upload_url": "https://rupload.facebook.com/b"}
+                if isinstance(x := stavy.pop(0), Exception):
+                    raise x
+                return {"status": x}
+            with mock.patch.object(s, "volaj", falosne), mock.patch.object(s, "nahraj"), mock.patch.object(s.time, "sleep"), mock.patch("builtins.print"):
+                if prejde:
+                    self.assertEqual(s.reel_na_facebook(U, self.Q, Path("v.mp4")), "v1")
+                else:
+                    with self.assertRaises(s.Chyba):
+                        s.reel_na_facebook(U, self.Q, Path("v.mp4"))
 
     def test_instagram(self):
         self.assertEqual(self.posli(s.reel_na_instagram, {}), ("k", ["2/media", "2/media_publish"], 1))
@@ -806,6 +852,27 @@ class Obsah(unittest.TestCase):
             self.assertLessEqual(len(json.dumps({f"option_{k}": m for k, m in zip("abcd", a["moznosti"])}, ensure_ascii=False)), 200)
         if q["schvalene"]:
             dt.date.fromisoformat(q["datum"])
+
+
+class PoVydani(unittest.TestCase):
+    """Zvuk sa meria v každom videu príbehu (zoznam čísel) a chyba pri jednom kuse nezastaví kontrolu ostatných."""
+
+    def test_pribeh_ma_zoznam_cisel(self):
+        pytane = []
+        with mock.patch.object(s, "volaj", lambda m, c, t, **d: {"data": [{"post_id": "1", "media_id": "v1"}, {"post_id": "2", "media_id": "v2"}]} if c == "1/stories" else pytane.append(c) or {}), mock.patch("builtins.print"):
+            s.zvuk_naozaj(U, p(fb=["1", "2"], ig=["3", "4"]))
+            s.zvuk_naozaj(U, p(fb="5", ig=s.PREBIEHA))
+        self.assertEqual(pytane, ["v1", "v2", "3", "4", "5"])
+
+    def test_chyba_kontroly_sa_nahlasi(self):
+        w = next(x for x in s.REELS if x.id == "mesto")
+        kusy = [p("a", fb="1", ig="2"), p("b", fb="3", ig="4")]
+        with mock.patch.object(s, "WEBY", []), mock.patch.object(s, "PRIBEHY", []), mock.patch.object(s, "REELS", [w]), mock.patch.object(s, "nacitaj", lambda w: kusy), \
+                mock.patch.object(s, "ucty", lambda *a: U), mock.patch.object(s, "hotove", lambda q: True), \
+                mock.patch.object(s, "zvuk_naozaj", mock.Mock(side_effect=[AttributeError("x"), ["b: ticho"]])):
+            zle = s.overenie("t", "1", dt.datetime(2027, 1, 11, 20, tzinfo=dt.timezone.utc))
+        self.assertEqual(len(zle), 2)
+        self.assertIn("AttributeError", zle[0])
 
 
 if __name__ == "__main__":

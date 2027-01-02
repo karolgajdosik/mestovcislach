@@ -28,9 +28,18 @@ export const CISLA = {
     const po = m.json('pohyb.json'), saldo = (a) => sucet(a.map((o) => sucet(Object.values(po.obce[o.kod]?.rad ?? {}).map((r) => r[2] ?? 0)))), a = m.obce.filter((o) => o.l > 20000 && o.l < 100000), b = m.obce.filter((o) => o.l < 5000);
     return [`${a.length} miest`, `obyvateľmi: ${cis(saldo(a))} ľudí`, `obyvateľov: +${cis(saldo(b))} ľudí`];
   },
+  'mesto/kosice-hlavne-mesto': (m) => {
+    const r = Math.PI / 180, km = ([a, b], [c, d]) => 12742 * Math.asin(Math.sqrt(Math.sin(((c - a) * r) / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin(((d - b) * r) / 2) ** 2));
+    const BA = [48.1486, 17.1077], blizsie = (s) => m.obce.filter((o) => km(o.poloha, s) < km(o.poloha, BA)), l = (a) => sucet(a.map((o) => o.l)), vs = l(m.obce), ke = blizsie([48.7203, 21.2581]), bb = blizsie([48.7363, 19.1462]);
+    return [`ako do Bratislavy: ${cis(l(ke) / 1e6, 1)} milióna ľudí a ${cis(ke.length)} obcí z ${cis(m.obce.length)}`, `bližšie do Bratislavy: ${cis(Math.round((vs - l(ke)) / 1e5) / 10)} milióny ľudí, teda ${zo100(vs - l(ke), vs)} zo 100`, `ako Bratislavu ${zo100(l(bb), vs)} ľudí zo 100`];
+  },
   'mesto/polovica-slovenska': (m) => { const l = m.obce.map((o) => o.l).sort((a, b) => b - a), p = sucet(l) / 2; let s = 0, n = 0; while (s < p) s += l[n++]; return [[n, n - 1].map((x) => `žije v ${x} obciach`), `Bratislava (${cis(m.ludi('582000'))})`, `Košice (${cis(m.ludi('599981'))})`]; },
   'mesto/jeden-v-domacnosti': (m) => { const o = Object.values(m.json('sodb2.json').obce).filter((x) => x.dom?.n), n = sucet(o.map((x) => x.dom.n)), j = sucet(o.map((x) => (x.dom.n * x.dom.jedn) / 100)); return [`V ${zo100(j, n)} zo 100`, `asi ${Math.round(j / 5000) * 5}-tisíc`]; },
   'mesto/kolko-odpadu': (m) => { const o = m.json('odpad.json'), x = m.obce.map((q) => ({ l: q.l, k: o.obce[q.kod]?.[o.rok]?.kg_zmes })).filter((q) => q.k != null), p = Math.round(sucet(x.map((q) => q.l * q.k)) / sucet(x.map((q) => q.l))); return [[p, p + 1].map((x) => `za rok ${x} kg`), `ako ${Math.round(p / 5)} plných vriec`]; },
+  'mesto/pezinok-vinice': (m) => {
+    const u = m.json('uzemie.json'), t = m.obce.map((o) => [o.kod, u.obce[o.kod]]).filter(([, x]) => x?.p).map(([k, x]) => [k, (x.ha * (x.p.vin ?? 0)) / 100, x.p]).sort((a, b) => b[1] - a[1]), i = t.findIndex((x) => x[0] === '508179'), [, ha, p] = t[i], spolu = p.vin + p.les;
+    return [`približne ${cis(ha)} hektárov viníc, ${i ? `NESEDÍ ${i + 1}. ` : 'najviac'} zo`, `tvoria ${cis(p.vin, 1)} % územia`, `zaberajú ${cis(p.les, 1)} %, sú to ${Math.abs(spolu - 200 / 3) < 2 ? 'približne dve tretiny' : `NESEDÍ ${cis(spolu, 1)} %`}`, `za rok ${u.rok}`];
+  },
   'mesto/myjava-triedenie': (m) => {
     const o = m.json('odpad.json'), k = new Set(m.json('mesta-statut.json').kody), v = (q) => o.obce[q.kod]?.[o.rok], x = m.obce.filter((q) => v(q)?.triedene != null);
     const t = x.filter((q) => k.has(q.kod) && q.kraj === 'Trenčiansky kraj').sort((a, b) => v(b).triedene - v(a).triedene), i = t.findIndex((q) => q.kod === '504581');
@@ -40,6 +49,15 @@ export const CISLA = {
   'mesto/kde-sa-zosuva-svah': (m) => { const g = m.json('geologia.json').obce, t = m.obce.map((o) => [o.nazov, g[o.kod]?.n ?? 0]).sort((a, b) => b[1] - a[1]); return [`v ${cis(t.filter((x) => x[1]).length)} obciach`, ...t.slice(0, 5).map(([n, x]) => `${n} ${x}`)]; },
   'mesto/radon-pod-nohami': (m) => { const g = Object.values(m.json('geologia.json').obce), n = (x) => g.filter((o) => o.radon === x).length; return [`vysoké riziko v ${n('vysoké')} obciach`, `stredné v ${cis(n('stredné'))} obciach`, `nízke v ${cis(n('nízke'))} obciach`]; },
   'mesto/kolko-sme-zastavali': (m) => { const u = m.json('uzemie.json').obce, z = m.obce.map((o) => [o.nazov, u[o.kod]?.zast ? u[o.kod].zast[2] - u[o.kod].zast[1] : 0]), s = sucet(z.map((x) => x[1])); return [`pribudlo ${cis(s)} hektárov`, `Priemerne ${cis(s / 3653, 1)} hektára`, ...z.sort((a, b) => b[1] - a[1]).slice(0, 4).map(([n, x]) => `${n} ${cis(x)} ha`)]; },
+  'mesto/odkial-ma-obec-peniaze': (m) => {
+    const h = Object.values(m.json('hospodarenie.json').obce).map((o) => o.roky?.['2025']).filter((x) => x?.vynosy != null), s = (k) => sucet(h.map((x) => x[k] ?? 0)), v = s('vynosy'), d = zo100(s('danove_vynosy'), v), t = zo100(s('transfery_prijate'), v);
+    return [`• ${d} eur z daní`, `• ${t} eur z transferov`, `• ${100 - d - t} eur z poplatkov`, `závierky ${cis(h.length)} obcí`];
+  },
+  'mesto/voda-z-kohutika': (m) => {
+    const b = m.json('byvanie.json'), o = Object.values(b.obce).filter((x) => x.studna != null && x.domov), n = sucet(o.map((x) => x.domov)), p = (k) => sucet(o.map((x) => x.domov * x[k])) / n;
+    return [`sčítaní v roku ${b.rok}`, `takmer ${Math.ceil(p('studna'))} domov zo 100`, `Vlastný zdroj: ${cis(p('studna'), 1)} % domov`, `Verejná sieť: ${cis(p('vodovod'), 1)} % domov`, `V ${cis(o.filter((x) => x.studna > 50).length)} obciach`, `Štvrtok na Ostrove: ${cis(b.obce['501913'].studna, 1)} % domov`];
+  },
+  'mesto/obce-ktore-sa-osamostatnili': (m) => { const o = Object.values(m.json('odclenene.json').obce), n = o.filter((x) => x[1] === '2002-12-07').length; return [`osamostatnilo ${o.length} obcí`, `7. decembra 2002, ${n === 8 ? 'osem' : 'NESEDÍ'}`]; },
   'doplatky/rok-s-doplatkami': (m, d) => {
     const a = d.archiv('2026-01'), k = Object.keys(a).filter((x) => x in d.plati), r = k.map((x) => Math.round(100 * (d.plati[x] - a[x][2]))), n = (f) => k.filter((x) => f(a[x][2], d.plati[x])).length;
     return [`Zo ${cis(k.length)} balení`, `• ${cis(r.filter((x) => !x).length)} má doplatok rovnaký`, `pri ${r.filter((x) => x > 0).length} stúpol`, `pri ${r.filter((x) => x < 0).length} klesol`, `${n((x, y) => x > 0 && y === 0)} balení je po novom bez doplatku`, `pri ${n((x, y) => x === 0 && y > 0)} sa naopak`];

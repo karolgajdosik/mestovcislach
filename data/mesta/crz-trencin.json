@@ -2,15 +2,15 @@
  "mesto": "trencin",
  "ico": "00312037",
  "od": "2022-01-01",
- "do": "2026-12-30",
+ "do": "2026-12-31",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 12847,
-  "skryte_fyzicke_osoby": 7059,
+  "zaznamov": 12861,
+  "skryte_fyzicke_osoby": 7073,
   "roky": {
    "2022": {
     "pocet": 1819,
@@ -37,65 +37,59 @@
     "fo_suma": 9669829
    },
    "2026": {
-    "pocet": 2588,
-    "suma": 109812891,
-    "fo_pocet": 1301,
-    "fo_suma": 2634269
+    "pocet": 2602,
+    "suma": 109812921,
+    "fo_pocet": 1315,
+    "fo_suma": 2634299
    }
   },
   "dodavatelia_posledne_3_roky": [
    {
-    "ico": "50349287",
-    "nazov": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky",
-    "pocet": 61,
-    "suma": 125818175
-   },
-   {
     "ico": "30416094",
     "nazov": "Ministerstvo dopravy Slovenskej republiky",
-    "pocet": 14,
-    "suma": 65728282
+    "pocet": 10,
+    "suma": 42905381
+   },
+   {
+    "ico": "50349287",
+    "nazov": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky",
+    "pocet": 36,
+    "suma": 42815891
    },
    {
     "ico": "46715894",
     "nazov": "Adifex a.s.",
-    "pocet": 24,
-    "suma": 31117422
+    "pocet": 21,
+    "suma": 23330008
    },
    {
     "ico": "37920413",
     "nazov": "Mestské hospodárstvo a správa lesov, m.r.o., Trenčín",
-    "pocet": 69,
-    "suma": 12083738
-   },
-   {
-    "ico": "00151653",
-    "nazov": "Slovenská sporiteľňa, a.s.",
-    "pocet": 3,
-    "suma": 9500000
-   },
-   {
-    "ico": "00681156",
-    "nazov": "Ministerstvo práce, sociálnych vecí a rodiny SR",
-    "pocet": 15,
-    "suma": 8343761
+    "pocet": 47,
+    "suma": 9865365
    },
    {
     "ico": "54345987",
     "nazov": "Kreatívny inštitút Trenčín,n.o. Anglická verzia názvu je: Creative Institute Trenčín, n.o.",
-    "pocet": 288,
-    "suma": 7524546
+    "pocet": 257,
+    "suma": 6858666
    },
    {
-    "ico": "30796491",
-    "nazov": "Environmentálny fond",
-    "pocet": 4,
-    "suma": 6490000
+    "ico": "00681156",
+    "nazov": "Ministerstvo práce, sociálnych vecí a rodiny SR",
+    "pocet": 13,
+    "suma": 6825881
+   },
+   {
+    "ico": "00151653",
+    "nazov": "Slovenská sporiteľňa, a.s.",
+    "pocet": 1,
+    "suma": 6500000
    },
    {
     "ico": "36854140",
     "nazov": "Československá obchodná banka, a.s.",
-    "pocet": 3,
+    "pocet": 2,
     "suma": 6000000
    },
    {
@@ -105,22 +99,16 @@
     "suma": 4936399
    },
    {
-    "ico": "31651402",
-    "nazov": "COLAS Slovakia, a.s.",
-    "pocet": 43,
-    "suma": 4930217
-   },
-   {
     "ico": "34115901",
     "nazov": "Marius Pedersen, a.s.",
     "pocet": 8,
     "suma": 4781570
    },
    {
-    "ico": "36302724",
-    "nazov": "Trenčianske vodárne a kanalizácie, a.s.",
-    "pocet": 48,
-    "suma": 4650313
+    "ico": "31651402",
+    "nazov": "COLAS Slovakia, a.s.",
+    "pocet": 29,
+    "suma": 3585839
    },
    {
     "ico": "31322000",
@@ -129,40 +117,52 @@
     "suma": 3370029
    },
    {
-    "ico": "36460141",
-    "nazov": "O.S.V.O. comp, a.s.",
-    "pocet": 3,
-    "suma": 2891141
-   },
-   {
-    "ico": "17317282",
-    "nazov": "STRABAG s.r.o.",
-    "pocet": 37,
-    "suma": 2801801
-   },
-   {
     "ico": "36726885",
     "nazov": "green project, s.r.o.",
     "pocet": 11,
     "suma": 2218785
    },
    {
-    "ico": null,
-    "nazov": "Marius Pedersen, a.s.",
-    "pocet": 1,
-    "suma": 2187842
+    "ico": "36302724",
+    "nazov": "Trenčianske vodárne a kanalizácie, a.s.",
+    "pocet": 29,
+    "suma": 1857222
+   },
+   {
+    "ico": "17317282",
+    "nazov": "STRABAG s.r.o.",
+    "pocet": 30,
+    "suma": 1789927
    },
    {
     "ico": "31612989",
     "nazov": "CORA GEO, s.r.o.",
-    "pocet": 4,
-    "suma": 1793639
+    "pocet": 3,
+    "suma": 1620191
    },
    {
-    "ico": "36833380",
-    "nazov": "M - SILNICE SK s.r.o.",
+    "ico": "34131710",
+    "nazov": "HEES - GASTROSLUŽBY, spol. s r.o.",
+    "pocet": 6,
+    "suma": 906413
+   },
+   {
+    "ico": "48282235",
+    "nazov": "FEROSTA a spol., s.r.o.",
     "pocet": 3,
-    "suma": 1583600
+    "suma": 787884
+   },
+   {
+    "ico": "00686832",
+    "nazov": "Ministerstvo hospodárstva SR",
+    "pocet": 4,
+    "suma": 772904
+   },
+   {
+    "ico": "50407821",
+    "nazov": "REDOX - ENEX s.r.o.",
+    "pocet": 7,
+    "suma": 740481
    }
   ],
   "najvacsie_12_mesiacov": [
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2026-12-31T13:18:45+00:00"
+ "aktualizovane": "2027-01-01T13:50:50+00:00"
 }

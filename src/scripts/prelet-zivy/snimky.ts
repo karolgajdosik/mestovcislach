@@ -1,5 +1,5 @@
 // Úradné letecké snímky (ortofotomozaika GKÚ Bratislava a NLC, CC BY 4.0) zo služby ZBGIS, priamo z prehliadača návštevníka.
-// Služba je dostupná len zo Slovenska. Kde neodpovedá, použijú sa vlastné kópie tých istých snímok (KOPIE, zoznam obcí je v data/prelety-kopie.json). Skúša sa ArcGIS REST aj WMS, vyhrá prvý spôsob, ktorý prejde cez CORS a vráti skutočnú snímku.
+// Služba je dostupná len zo Slovenska. Kde neodpovedá, použijú sa vlastné kópie tých istých snímok (zoznam obcí je v data/prelety-kopie.json). Skúša sa ArcGIS REST aj WMS, vyhrá prvý spôsob, ktorý prejde cez CORS a vráti skutočnú snímku.
 const AGS = 'https://zbgis.skgeodesy.sk/zbgis/rest/services/Ortofoto/MapServer', WMS = 'https://zbgisws.skgeodesy.sk/zbgis_ortofoto_wms/service.svc/get';
 export type Vyrez = [number, number, number, number];
 type Sablona = (b: Vyrez, R: number) => string;
@@ -32,10 +32,9 @@ export function najdiZdroj(x: number, y: number) {
     zdroj = null; return null;
   })());
 }
-/** Vlastné kópie z otvorených súborov GKÚ a NLC (CC BY 4.0), jeden súbor na dlaždicu aj s presahom; `k` je z/x/y, blízke dlaždice majú aj dvojnásobný rozmer. */
-export const KOPIE = 'https://mesto-snimky.pages.dev';
-export const kopie = (znak: AbortSignal) => async (_: Vyrez, R: number, k: string): Promise<ImageBitmap | null> => {
-  for (let i = 0; i < 2; i++) try { return await stiahni(`${KOPIE}/${k}${R > 1024 ? '-2' : ''}.webp`, 25000, znak); } catch { if (znak.aborted) return null; } return null;
+/** Vlastné kópie z otvorených súborov GKÚ a NLC (CC BY 4.0), jeden súbor na dlaždicu aj s presahom; `k` je z/x/y, blízke dlaždice majú aj dvojnásobný rozmer. Úložisko má limit 20 000 súborov, preto ich je viac, `n` je číslo z údajov obce. */
+export const kopie = (n: number, znak: AbortSignal) => async (_: Vyrez, R: number, k: string): Promise<ImageBitmap | null> => {
+  for (let i = 0; i < 2; i++) try { return await stiahni(`https://mesto-snimky${n > 1 ? `-${n}` : ''}.pages.dev/${k}${R > 1024 ? '-2' : ''}.webp`, 25000, znak); } catch { if (znak.aborted) return null; } return null;
 };
 /** Sťahovač so šiestimi súbežnými požiadavkami; keď služba veľkú snímku odmietne, poskladá ju zo štyroch. */
 export function stahovac(s: Sablona, znak: AbortSignal) {
