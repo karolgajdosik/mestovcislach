@@ -746,8 +746,10 @@
     [8.4, "Spolu ich je na Slovensku stopätnásť.", "Spolu ich je na Slovensku 115."]
   ],
   "reels/uhadni-mlyn": [
-    [0.3, "Uhádni mesto. Má zámok aj veterný mlyn.", "Uhádni mesto. Má zámok aj veterný mlyn."],
-    [6.7, "Je to Holíč. Mlyn tam stojí od konca devätnásteho storočia.", "Je to Holíč. Mlyn tam stojí od konca 19. storočia."]
+    [0.2, "Uhádneš mesto?", "Uhádneš mesto?"],
+    [2.6, "Má zámok aj veterný mlyn. Ktoré je to?", "Má zámok aj veterný mlyn. Ktoré je to?"],
+    [7.05, "Je to Holíč!", "Je to Holíč!"],
+    [9.8, "Mlyn je z konca devätnásteho storočia.", "Mlyn je z konca 19. storočia."]
   ],
   "reels/obce-s-bankomatom": [
     [0.3, "V koľkých obciach si vyberiete peniaze z bankomatu?", "V koľkých obciach si vyberiete peniaze z bankomatu?"],
@@ -1093,8 +1095,10 @@
     [8.5, "Prvý krok je rozhovor s gynekológom.", "Prvý krok je rozhovor s gynekológom."]
   ],
   "reels-doplatky/darca-krvi-vaha": [
-    [0.3, "Koľko musíš vážiť, aby si mohol darovať krv?", "Koľko musíš vážiť, aby si mohol darovať krv?"],
-    [6.7, "Aspoň päťdesiat kilogramov. A musíš byť zdravý.", "Aspoň 50 kilogramov. A musíš byť zdravý."]
+    [0.2, "Môžeš darovať krv?", "Môžeš darovať krv?"],
+    [2.6, "Koľko musíš aspoň vážiť?", "Koľko musíš aspoň vážiť?"],
+    [7.05, "Aspoň päťdesiat kilogramov.", "Aspoň 50 kg."],
+    [9.8, "A musíš byť zdravý.", "A musíš byť zdravý."]
   ],
   "reels-doplatky/kde-je-kardiolog": [
     [0.3, "Kde sa ti lekár pozrie na srdce?", "Kde sa ti lekár pozrie na srdce?"],
@@ -1351,8 +1355,10 @@
     [8.5, "Rozhodne o tom hlasovanie.", "Rozhodne o tom hlasovanie."]
   ],
   "reels-fakticka/rovnost-hlasov": [
-    [0.3, "Štátna komisia pre voľby hlasuje nerozhodne. Čo potom?", "Štátna komisia pre voľby hlasuje nerozhodne. Čo potom?"],
-    [6.7, "Rozhodne predseda. Jeho hlas je vtedy rozhodujúci.", "Rozhodne predseda. Jeho hlas je vtedy rozhodujúci."]
+    [0.2, "Nerozhodne. Čo teraz?", "Nerozhodne. Čo teraz?"],
+    [2.6, "Štátna komisia pre voľby hlasuje nerozhodne.", "Štátna komisia pre voľby hlasuje nerozhodne."],
+    [7.05, "Rozhodne predseda.", "Rozhodne predseda."],
+    [9.8, "Jeho hlas je vtedy rozhodujúci.", "Jeho hlas je vtedy rozhodujúci."]
   ],
   "reels-fakticka/kolko-je-volicov": [
     [0.3, "Koľko ľudí mohlo voliť v parlamentných voľbách v roku dvetisícdvadsaťtri?", "Koľko ľudí mohlo voliť v parlamentných voľbách v roku 2023?"],
