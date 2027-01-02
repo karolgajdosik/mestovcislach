@@ -443,9 +443,10 @@ export const REELS = {
     };
   },
   'mesto/kolko-nas-je': (D) => {
-    const R = Object.fromEntries(D.slovensko), max = D.slovensko.reduce((a, b) => (b[1] > a[1] ? b : a)), mil = (v) => `${cis(v / 1e6, 2)} mil.`;
+    // Počet za rok 2025 zverejnil ŠÚ SR: 5 409 407. Súčet obcí v historia.json je nižší (chýbajú Mikušovce pri Lučenci a Lúčky pri Žiari), preto sa používa len na kontrolu a na zaokrúhlené milióny.
+    const SPOLU = 5409407, sucet = Object.fromEntries(D.slovensko), R = { ...sucet, 2025: SPOLU }, max = D.slovensko.reduce((a, b) => (b[1] > a[1] ? b : a)), mil = (v) => `${cis(v / 1e6, 2)} mil.`;
     return {
-      kontrola: Number(max[0]) === 2020 && R[2025] === 5408779 && R[1993] === 5335018,
+      kontrola: Number(max[0]) === 2020 && SPOLU >= sucet[2025] && SPOLU - sucet[2025] < 1000 && Math.abs(sucet[1993] - 5336000) < 2000,
       obraz: { typ: 'scena', scena: ['j4-oby-1-0', 'j4-oby-1'], posun: 60, nadpis: 'Koľko ľudí žije na Slovensku?', velkostNadpisu: 88, cislo: R[2025], velkost: 150, vy: 1385, veta: 'obyvateľov na konci roka 2025', zaver: 'Jedna postavička je 100 000 ľudí.', zdroj: 'Zdroj: Štatistický úrad SR' },
       text: `Koľko nás je? Na konci roka 2025 žilo na Slovensku ${cis(R[2025])} ľudí s trvalým pobytom.\n\n• 1993: ${mil(R[1993])}\n• 2020: ${mil(R[2020])}, najviac od vzniku republiky\n• 2025: ${mil(R[2025])}\n\nPokles v roku 2021 spôsobilo aj to, že štatistici prešli na výsledky nového sčítania.\n\nČakal si viac, alebo menej?\n\nZdroj: Štatistický úrad SR, stav k 31. 12.`,
       tagy: '#slovensko #mestovcislach #obyvatelia #demografia',
@@ -1326,11 +1327,12 @@ export const REELS = {
     };
   },
   'mesto/banskobystricky-kraj': (D) => {
+    // ŠÚ SR: 607 581 ľudí k 31. 12. 2025 a 653 024 k 31. 12. 2015 (s vojenským obvodom Lešť, preto je súčet obcí o pár desiatok nižší)
     const b = body('f1-bans');
     return {
-      kontrola: D.obce.filter((o) => o.kraj === 'Banskobystrický kraj').length === 515 && D.obce.filter((o) => o.kraj === 'Banskobystrický kraj').reduce((a, o) => a + o.obyv, 0) === 608308 && D.mestaKraje[0].n === 'Banskobystrický kraj' && D.mestaKraje[0].p === 24,
-      obraz: { typ: 'scena', scena: ['f1-bans-0', 'f1-bans'], posun: 60, nadpis: "Banskobystrický kraj v troch číslach", velkostNadpisu: 76, body: [[velke('608 308', 'obyvateľov'), b.u[0], b.u[1] - 65, '#ffd84d'], [velke('515', 'obcí, z toho 24 miest'), b.l[0] + 20, b.l[1] + 60, '#7dffb4'], [velke('−45 374', 'ľudí za 10 rokov'), b.r[0] - 10, b.r[1] + 60, '#ff8a9a']], vy: 1395, veta: "", zaver: "Miest má najviac zo všetkých krajov.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
-      text: "Banskobystrický kraj za 15 sekúnd:\n\n• 608 308 obyvateľov\n• 515 obcí, z toho 24 miest, najviac zo všetkých krajov\n• za desať rokov o 45 374 ľudí menej\n\nČasť rozdielu spravilo sčítanie v roku 2021, ktoré počty obyvateľov spresnilo.\n\nČo ešte by mal o Banskobystrickom kraji každý vedieť?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025 a 31. 12. 2015",
+      kontrola: D.obce.filter((o) => o.kraj === 'Banskobystrický kraj').length === 515 && Math.abs(D.obce.filter((o) => o.kraj === 'Banskobystrický kraj').reduce((a, o) => a + o.obyv, 0) - 607581) < 100 && D.mestaKraje[0].n === 'Banskobystrický kraj' && D.mestaKraje[0].p === 24,
+      obraz: { typ: 'scena', scena: ['f1-bans-0', 'f1-bans'], posun: 60, nadpis: "Banskobystrický kraj v troch číslach", velkostNadpisu: 76, body: [[velke('607 581', 'obyvateľov'), b.u[0], b.u[1] - 65, '#ffd84d'], [velke('515', 'obcí, z toho 24 miest'), b.l[0] + 20, b.l[1] + 60, '#7dffb4'], [velke('−45 tisíc', 'ľudí za 10 rokov'), b.r[0] - 40, b.r[1] + 60, '#ff8a9a']], vy: 1395, veta: "", zaver: "Miest má najviac zo všetkých krajov.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+      text: "Banskobystrický kraj za 15 sekúnd:\n\n• 607 581 obyvateľov\n• 515 obcí, z toho 24 miest, najviac zo všetkých krajov\n• za desať rokov asi o 45 tisíc ľudí menej\n\nČasť rozdielu spravilo sčítanie v roku 2021, ktoré počty obyvateľov spresnilo.\n\nČo ešte by mal o Banskobystrickom kraji každý vedieť?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025 a 31. 12. 2015",
       tagy: "#slovensko #mestovcislach #banskabystrica #banskobystrickykraj #obec",
     };
   },

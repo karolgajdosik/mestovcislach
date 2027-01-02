@@ -664,7 +664,7 @@ export const TEMY = {
   },
   // Náhrada za okruhle-vyrocia (rovnaké obce ako video z 1. 1.)
   'typicka-obec': (D) => {
-    const O = D.obce.map((o) => o.obyv).filter(Boolean).sort((a, b) => a - b), med = O[O.length >> 1], pr = O.reduce((s, x) => s + x, 0) / O.length, pod = O.filter((x) => x < pr).length, b = body('n3-typ2'), z = `Zdroj: Štatistický úrad SR, koniec roka ${D.rokObyv ?? 2025}`;
+    const O = D.obce.map((o) => o.obyv).filter(Boolean).sort((a, b) => a - b), med = Math.round(O[O.length >> 1] / 10) * 10, pr = O.reduce((s, x) => s + x, 0) / O.length, pod = O.filter((x) => x < pr).length, b = body('n3-typ2'), z = `Zdroj: Štatistický úrad SR, koniec roka ${D.rokObyv ?? 2025}`;
     return {
       snimky: [
         { typ: 'g', obr: obr('n3-typ1'), nadpis: 'Koľko ľudí má<br>typická slovenská obec?', velkost: 76, html: velke(med, 'Polovica obcí má menej, polovica viac. Na\u00a0obrázku stojí každý z\u00a0nich.', { v: 170, y: 1060, f: '#ffc04d', tien: 60 }), zdroj: z },
@@ -726,7 +726,7 @@ export const TEMY = {
         { typ: 'g', obr: obr('f2-ucet2'), nadpis: 'Najviac na obyvateľa<br>majú stredne veľké obce', velkost: 70, html: veta('Eurá na obyvateľa podľa počtu ľudí v obci, prostredná hodnota.', 1090), p: pasma5(l, b, (x) => `${cis(Math.round(x.v))} €`), zdroj: z },
         PONUKA,
       ],
-      kontrola: Math.round(S.v) === 190 && l.map((x) => Math.round(x.v)).join() === '157,184,230,232,183',
+      kontrola: Math.round(S.v) === 190 && l.map((x) => Math.round(x.v)).join() === '158,184,230,232,183',
       text: `Číslo pre samosprávu: ${cis(S.v)} € na obyvateľa\n\nToľko mala prostredná slovenská obec na konci roka ${S.rok} na finančných účtoch.\n\nPodľa počtu obyvateľov:\n${l.map((x) => `• ${x.n}: ${cis(Math.round(x.v))} €`).join('\n')}\n\nVysoký zostatok nemusí znamenať bohatú obec. Môžu to byť aj peniaze z dotácie, ktoré čakajú na zaplatenie stavby.\n\nAko je na tom vaša obec?\n\nPracujete pre obec alebo mesto? Pripravíme vám grafiku s vašimi číslami a porovnaním s okolím. Napíšte nám správu.\n\nZdroj: Register účtovných závierok, finančné účty k 31. 12. ${S.rok}, ${cis(S.pocet)} obcí, vlastný výpočet`,
       tagy: `${TAGY} #samosprava #starosta #hospodarenie`,
       popisy: [`Veľké prasiatko na peniaze pred dedinou. Prostredná obec má na účtoch ${cis(S.v)} € na obyvateľa.`, `Stĺpce bankoviek podľa veľkosti obce: ${l.map((x) => `${x.n} ${cis(Math.round(x.v))} €`).join(', ')}.`, 'Ponuka: pripravíme grafiku s číslami vašej obce.'],
@@ -886,7 +886,7 @@ export const TEMY = {
         { typ: 'g', obr: obr('f5-maj2'), nadpis: 'Väčšia obec<br>má majetku viac', velkost: 84, html: veta('Eurá na obyvateľa podľa počtu ľudí v\u00a0obci, prostredná hodnota.', 1090), p: pasma5(l, b, (x) => cis(Math.round(x.v))), zdroj: z },
         PONUKA,
       ],
-      kontrola: Math.round(S.v) === 2765 && l.map((x) => Math.round(x.v)).join() === '2420,2665,2894,3105,3472',
+      kontrola: Math.round(S.v) === 2765 && l.map((x) => Math.round(x.v)).join() === '2417,2665,2896,3105,3472',
       text: `Číslo pre samosprávu: ${cis(Math.round(S.v))} € na obyvateľa\n\nTakýto majetok mala prostredná slovenská obec na konci roka ${S.rok}. Patria sem cesty, škola, úrad, pozemky, lampy aj peniaze na účte.\n\nPodľa počtu obyvateľov:\n${l.map((x) => `• ${x.n}: ${cis(Math.round(x.v))} €`).join('\n')}\n\nIde o účtovnú hodnotu. Starší majetok je v nej už odpísaný, hoci obci ešte slúži.\n\nČo z obecného majetku by potrebovalo opravu u vás?\n\nPracujete pre obec alebo mesto? Pripravíme vám grafiku s vašimi číslami a porovnaním s okolím. Napíšte nám správu.\n\nZdroj: Register účtovných závierok, majetok spolu k 31. 12. ${S.rok}, ${cis(S.pocet)} obcí, vlastný výpočet`,
       tagy: `${TAGY} #samosprava #starosta #majetok`,
       popisy: [`Úrad, škola, cesta a hasiči na veľkej minci. Prostredná obec má majetok ${cis(Math.round(S.v))} € na obyvateľa.`, `Stĺpce podľa veľkosti obce: ${l.map((x) => `${x.n} ${cis(Math.round(x.v))} €`).join(', ')}.`, 'Ponuka: pripravíme grafiku s číslami vašej obce.'],

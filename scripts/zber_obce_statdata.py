@@ -25,7 +25,7 @@ from datetime import datetime, timezone
 
 from spolocne import DATA, over_server, spusti, zapis_ak_zmena
 from statdata_obce import B, riadky_obce
-from zber_obce_temy import OBCE, cislo, kluc, median, najdi_obec
+from zber_obce_temy import OBCE, PODLA_NAZVU, cislo, kluc, median, najdi_obec
 
 OKRES: dict[str, str] = defaultdict(lambda: "_mc", {o["kod"]: o["okres"] for o in OBCE})  # mestské časti -> „_mc“ (nezapočítajú sa do okresov)
 
@@ -96,6 +96,9 @@ def tabulka(kocka: str, *dims: str, filtr=None, rokov: int | None = None, vyber:
             out[mesto] = dict(d)
             print(f"  {kocka}: {mesto} = súčet mestských častí")
     print(f"  {kocka}: {len(out)} obcí, nepriradených území {len(nenajdene)}")
+    # rovnomenná obec bez rozpoznaného okresu sa nepriradí; vypíš jej presný názov v tabuľke, aby sa dala doplniť
+    if sporne := sorted(n for n in nenajdene if len(PODLA_NAZVU.get(kluc(re.sub(r",\s*okres .*$", "", n)), [])) > 1):
+        print(f"  {kocka}: nepriradené rovnomenné obce: {sporne[:10]}")
     if len(out) < 2000:
         raise RuntimeError(f"{kocka}: priradených len {len(out)} obcí (napr. {sorted(nenajdene)[:6]})")
     return out
