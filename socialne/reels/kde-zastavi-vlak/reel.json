@@ -1,0 +1,21 @@
+{
+  "id": "kde-zastavi-vlak",
+  "datum": null,
+  "schvalene": false,
+  "nahlad_ms": 7500,
+  "text": "V ktorom kraji zastaví vlak v najväčšej časti obcí?\n\nV Bratislavskom, no aj tam len v každej štvrtej. Podiel obcí, kde zastaví aspoň jeden vlak:\n• Bratislavský kraj 25,0 %\n• Žilinský kraj 23,5 %\n• Nitriansky kraj 23,4 %\n• Trenčiansky kraj 19,9 %\n• Trnavský kraj 18,7 %\n• Košický kraj 17,0 %\n• Banskobystrický kraj 16,7 %\n• Prešovský kraj 12,0 %\n\nSpolu nezastaví vlak v 2 369 z 2 887 obcí.\n\nMáš to na stanicu ďaleko?\n\nZdroj: cestovný poriadok platný od 13. 12. 2026 (ZSSK, ŽSR), vlastný výpočet\nHlas: umelá inteligencia.",
+  "obraz": "16f7449be0",
+  "tagy": "#slovensko #mestovcislach #vlak #stanica #kraj",
+  "tema": "Doprava",
+  "yt_nazov": "V koľkých obciach zastaví vlak",
+  "anketa": {
+    "otazka": "Máš to na stanicu ďaleko?",
+    "moznosti": [
+      "Pár minút pešo",
+      "Treba auto či bus",
+      "Nejazdím vlakom"
+    ]
+  },
+  "fb": null,
+  "ig": null
+}
