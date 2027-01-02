@@ -2,15 +2,15 @@
  "mesto": "nitra",
  "ico": "00308307",
  "od": "2022-01-01",
- "do": "2026-12-31",
+ "do": "2027-01-01",
  "zdroj": {
   "nazov": "Centrálny register zmlúv (CRZ)",
   "url": "https://www.crz.gov.sk"
  },
  "zmluvy": {
   "typ": "zmluvy",
-  "zaznamov": 15640,
-  "skryte_fyzicke_osoby": 10210,
+  "zaznamov": 15646,
+  "skryte_fyzicke_osoby": 10214,
   "roky": {
    "2022": {
     "pocet": 2416,
@@ -37,10 +37,10 @@
     "fo_suma": 4260935
    },
    "2026": {
-    "pocet": 3911,
-    "suma": 57252383,
-    "fo_pocet": 2803,
-    "fo_suma": 4979332
+    "pocet": 3917,
+    "suma": 57252561,
+    "fo_pocet": 2807,
+    "fo_suma": 4979492
    }
   },
   "dodavatelia_posledne_3_roky": [
@@ -351,5 +351,5 @@
   ],
   "zdroj": "https://www.crz.gov.sk"
  },
- "aktualizovane": "2027-01-01T13:50:50+00:00"
+ "aktualizovane": "2027-01-02T12:28:44+00:00"
 }
