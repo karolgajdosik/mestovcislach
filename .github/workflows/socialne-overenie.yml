@@ -1,0 +1,44 @@
+name: Sociálne siete – overenie profilov
+
+# Ručne, pred oslovením nových profilov na Instagrame: overí, či účty existujú, aký uvádzajú web a či sú živé.
+# Nič nezverejňuje ani neposiela. Mená nie sú v logu a výsledok je zašifrovaný (scripts/socialne_overenie.py).
+on:
+  workflow_dispatch:
+    inputs:
+      profily:
+        description: "Mená účtov oddelené čiarkou (najviac 200)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: socialne-overenie
+  cancel-in-progress: false
+
+jobs:
+  over:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            socialne
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -q "requests>=2.34.2"
+      - name: Overiť profily
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          FB_STRANKA_ID: ${{ secrets.FB_STRANKA_ID }}
+        run: python scripts/socialne_overenie.py "$RUNNER_TEMP/overenie.cms"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: overenie
+          path: ${{ runner.temp }}/overenie.cms
+          retention-days: 3
