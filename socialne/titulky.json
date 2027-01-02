@@ -130,5 +130,11 @@
   "fakticka/rovnost-hlasov": {"scena": "f4-rov", "text": ["Rovnosť hlasov", "Kto rozhodne?"], "vyrez": [140, 940, 660, 1290]},
   "fakticka/kolko-je-volicov": {"scena": "f4-vol", "text": ["Voľby 2023", "Koľko bolo voličov?"], "vyrez": [120, 960, 640, 1210]},
   "fakticka/mesto-v-ustave": {"scena": "f4-mst", "text": ["Mesto v ústave", "Ktoré to je?"], "vyrez": [210, 870, 610, 1290]},
-  "fakticka/kto-vymenuva-rektorov": {"scena": "f4-rkt", "text": ["Rektor školy", "Kto ho vymenúva?"], "vyrez": [260, 820, 590, 1290]}
+  "fakticka/kto-vymenuva-rektorov": {"scena": "f4-rkt", "text": ["Rektor školy", "Kto ho vymenúva?"], "vyrez": [260, 820, 590, 1290]},
+  "fakticka/prvy-zakon-1993": {"scena": "fm-jed", "text": ["Zákon číslo 1", "O čom bol?"], "vyrez": [150, 930, 600, 1200]},
+  "fakticka/po-zaverecnej": {"scena": "fm-des", "text": ["Je 22:00", "Môžete voliť?"], "vyrez": [270, 900, 470, 1330]},
+  "fakticka/jaskyne": {"scena": "fm-jas", "text": ["Jaskyne", "Komu patria?"], "vyrez": [200, 930, 640, 1290]},
+  "fakticka/slub-prezidenta": {"scena": "fm-slb", "text": ["Sľub prezidenta", "Do čích rúk?"], "vyrez": [200, 880, 500, 1260]},
+  "fakticka/bez-limitu": {"scena": "fm-lim", "text": ["Bez limitu", "Kto tak smie?"], "vyrez": [150, 830, 530, 1260]},
+  "fakticka/nepouzite-listky": {"scena": "fm-lis", "text": ["Nepoužité lístky", "Kam s nimi?"], "vyrez": [180, 900, 560, 1240]}
 }

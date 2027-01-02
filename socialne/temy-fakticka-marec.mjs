@@ -1,5 +1,6 @@
 // Faktická poznámka, príspevky o 9:23 na 1. až 14. marca 2027 (scény grafika/sceny/fm1.py, po dvoch).
-import { obr, body, velke, veta } from './grafika.mjs';
+import { obr, body, velke, veta as veta0 } from './grafika.mjs';
+const veta = (t, ...x) => veta0(t.replace(/(^|[\s\u00a0])([ksvzouaiKSVZOUAI]) /g, '$1$2\u00a0'), ...x);
 const TAGY = '#slovensko #parlament #narodnarada', STRED = (h) => `<div style="position:static;text-align:center;line-height:1.2">${h}</div>`;
 const popis = (b, v, t, f, y, vel = 52, m = 32) => [STRED(`<b style="font-size:${vel}px;color:${f}">${v}</b>${t ? `<br>${t}` : ''}`), b[0], y, m, '#fff'];
 const s = (n, nadpis, html, zdroj, velkost = 92, p) => ({ typ: 'g', obr: obr(`fm-${n}`), nadpis, velkost, ...(p && { p }), html, zdroj });
@@ -9,7 +10,7 @@ export const MAREC = {
     const b = body('fm-zak2'), z = 'Zdroj: zákon č. 400/2015 Z. z., § 12';
     return {
       snimky: [
-        s('zak1', 'Čo znamená toto<br>číslo zákona?', veta('Takto sa označuje každý slovenský zákon.', 1085), z, 92),
+        s('zak1', 'Čo znamená toto<br>číslo zákona?', veta('Takto sa označuje každý nový zákon.', 1085), z, 92),
         s('zak2', 'Má tri časti', veta('Zákon číslo 180 z roku 2014 hovorí o voľbách.', 1120), z, 104, [popis(b.a, 'poradie', 'v tom roku', '#ffc04d', 985), popis(b.b, 'rok', 'vyhlásenia', '#7fe9cf', 985), popis(b.c, 'kde', 'vyšiel', '#a9c4ff', 985)]),
       ],
       kontrola: true,
@@ -35,7 +36,7 @@ export const MAREC = {
     const b = body('fm-kon2'), z = 'Zdroj: nrsr.sk, k 15. 12. 2026';
     return {
       snimky: [
-        s('kon1', 'Kde skončia<br>návrhy zákonov?', veta('Pozreli sme sa na návrhy od októbra 2023.', 1085), z, 94),
+        s('kon1', 'Kde skončia<br>návrhy zákonov?', veta('Sledovali sme ich od októbra 2023.', 1085), z, 94),
         s('kon2', 'Viac ich zastavia,<br>ako schvália', veta('Zvyšok vzali späť, vrátil ich prezident alebo čakajú.', 1135), z, 80, [popis(b.a, '364', 'prešlo všetkými čítaniami', '#7fe9cf', 1000, 62, 30), popis(b.b, '382', 'neprešlo prvým čítaním', '#ff9d90', 1000, 62, 30)]),
       ],
       kontrola: true,
@@ -62,7 +63,7 @@ export const MAREC = {
     return {
       snimky: [
         s('sta1', 'Ako sa sťažovať<br>na úrad?', veta('Písomne. Na papieri alebo elektronicky.', 1085), z, 96),
-        s('sta2', 'Kedy musia<br>odpovedať?', velke('60', 'pracovných dní má úrad. Pri náročnej sťažnosti ich môže byť o 30 viac.', { v: 170, y: 975, f: '#ffd27a' }), z, 96),
+        s('sta2', 'Kedy musia<br>odpovedať?', velke('60', 'pracovných dní má úrad. Pri náročnej sťažnosti ich môže byť o 30 viac.', { v: 170, y: 975, f: '#ffd27a' }), z, 96),
       ],
       kontrola: true,
       text: 'Úrad pochybil alebo nekoná. Ako podať sťažnosť, aby sa ňou musel zaoberať?\n\n• Musí byť písomná, na papieri alebo v elektronickej podobe.\n• Uveďte meno, priezvisko a adresu pobytu.\n• Papierovú sťažnosť vlastnoručne podpíšte.\n• Napíšte jasne, proti čomu sa sťažujete a čo žiadate.\n\nÚrad ju má vybaviť do 60 pracovných dní. Pri náročnej môže lehotu predĺžiť o ďalších 30 a musí vám to písomne oznámiť.\n\nPodávali ste už niekedy sťažnosť?\n\nZdroj: zákon č. 9/2010 Z. z. o sťažnostiach, § 5 a § 13',
@@ -75,7 +76,7 @@ export const MAREC = {
     return {
       snimky: [
         s('pam1', '6. marec je<br>pamätný deň', veta('Pripomíname si obete pandémie COVID-19.', 1085), z, 100),
-        s('pam2', 'Spomíname', veta('Pamätný deň nie je štátny sviatok ani voľno.', 1085), z, 110),
+        s('pam2', 'Spomíname', veta('Pamätný deň nie je štátny sviatok.', 1085), z, 110),
       ],
       kontrola: true,
       text: 'Dnes je Deň obetí pandémie COVID-19. Slovensko ho má v zákone medzi pamätnými dňami.\n\nPamätný deň nie je štátny sviatok ani deň pracovného pokoja. Pripomína udalosť alebo ľudí, na ktorých sa nemá zabudnúť. V tom istom zákone je aj Deň obetí banských nešťastí alebo Deň nespravodlivo stíhaných.\n\nMyslíme na všetkých, ktorým niekto chýba.\n\nZdroj: zákon č. 241/1993 Z. z. o štátnych sviatkoch, dňoch pracovného pokoja a pamätných dňoch, § 3',
@@ -88,8 +89,8 @@ export const MAREC = {
     const k = (p, n, t, f) => [STRED(`<b style="font-size:46px;color:${f}">${n}</b> ${t}`), p[0], p[1] + 34, 30, '#fff'];
     return {
       snimky: [
-        s('sus1', 'Koľko poslancov<br>majú susedia?', veta('Porovnali sme nás so susedmi v Európskej únii.', 1085), z, 94),
-        s('sus2', 'Poľsko trikrát<br>viac ako my', veta('Každá postava je jeden poslanec.', 1120), z, 92, [k(b.pl, 460, 'Poľsko', '#ffc04d'), k(b.hu, 199, 'Maďarsko', '#7fe9cf'), k(b.cz, 200, 'Česko', '#c9b5ff'), k(b.sk, 150, 'Slovensko', '#a9c4ff'), k(b.at, 183, 'Rakúsko', '#ff9d90')]),
+        s('sus1', 'Koľko poslancov<br>majú susedia?', veta('Vybrali sme susedov v Európskej únii.', 1085), z, 94),
+        s('sus2', 'Poľsko ich má 3× viac', veta('Každá postava je jeden poslanec.', 1120), z, 78, [k(b.pl, 460, 'Poľsko', '#ffc04d'), k(b.hu, 199, 'Maďarsko', '#7fe9cf'), k(b.cz, 200, 'Česko', '#c9b5ff'), k(b.sk, 150, 'Slovensko', '#a9c4ff'), k(b.at, 183, 'Rakúsko', '#ff9d90')]),
       ],
       kontrola: 460 / 150 > 3,
       text: 'Národná rada má 150 poslancov. Koľko ich majú susedia v Európskej únii?\n\n• Poľsko: 460\n• Česko: 200\n• Maďarsko: 199\n• Rakúsko: 183\n• Slovensko: 150\n\nRátame komoru, ktorú volia priamo občania. Česko, Poľsko a Rakúsko majú popri nej aj druhú komoru, senát alebo spolkovú radu.\n\nKoľko poslancov by podľa vás stačilo nám?\n\nZdroj: Ústava Slovenskej republiky, čl. 73, Medziparlamentná únia (IPU Parline) a parlamenty uvedených krajín',

@@ -52,7 +52,7 @@ export const MAREC = {
   }),
   'fakticka/guverner-narodnej-banky': () => ({
     obraz: ziva('guv', 'Ako sa stať guvernérom Národnej banky?', 'Cesta vedie cez tri úrady.', 'Jedno obdobie trvá šesť rokov, najviac dve.', 'zákon č. 566/1992 Zb., § 7', { velkostNadpisu: 82, posun: 20, beh: 3.6, krok: true, kedyBody: 2.7, krokBody: 1.0, vy: 1345, body: pri('guv', [['t0', '', '1. vláda<br>navrhne', '#7fe9cf', 0, 130], ['t1', '', '2. parlament<br>schváli', '#a9c4ff', 0, 155], ['t2', '', '3. prezident<br>vymenuje', '#ffd27a', 0, 180]], 50, 34) }),
-    text: 'Guvernér vedie Národnú banku Slovenska. Kto o ňom rozhoduje?\n\n1. Vláda navrhne kandidáta.\n2. Národná rada návrh schváli.\n3. Prezident guvernéra vymenuje.\n\nFunkčné obdobie trvá šesť rokov a ten istý človek môže byť guvernérom najviac dvakrát. Musí mať vysokú školu a aspoň päť rokov praxe v oblasti meny alebo financií.\n\nVedeli ste, že to ide cez tri úrady?\n\nZdroj: zákon č. 566/1992 Zb. o Národnej banke Slovenska, § 7',
+    text: 'Guvernér vedie Národnú banku Slovenska. Kto o ňom rozhoduje?\n\n1. Vláda navrhne kandidáta.\n2. Národná rada návrh schváli.\n3. Prezident guvernéra vymenuje.\n\nFunkčné obdobie trvá 6 rokov a ten istý človek môže mať najviac 2 také obdobia. Musí mať vysokú školu a aspoň päť rokov praxe v oblasti meny alebo financií.\n\nVedeli ste, že to ide cez tri úrady?\n\nZdroj: zákon č. 566/1992 Zb. o Národnej banke Slovenska, § 7',
     tagy: `${TAGY} #banka #peniaze #vedeliste`,
   }),
   'fakticka/bez-limitu': () => ({
