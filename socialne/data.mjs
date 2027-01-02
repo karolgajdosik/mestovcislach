@@ -182,6 +182,48 @@ export function februar2(koren, obce) {
   };
 }
 
+/** Starostka podľa krstného mena (voľby pohlavie neuvádzajú): ženské krstné meno, mužské výnimky na -a/-e a ženské mená bez -a sú vymenované. */
+const TITUL = new Set('ing mgr phdr judr mudr bc rndr paeddr mvdr thdr thlic pharmdr mba emba phd mpa mha llm dis art artd et dr rer nat csc doc prof th lic arch dba ll m sc msc akad ph d h c icdr ma ba b a bsc st ml amb'.split(' '));
+export function jeZena(meno) {
+  const w = meno.split(/[ ,.]+/).filter((x) => x && !TITUL.has(x.toLowerCase())), k = (w[0] ?? '').toLowerCase(), pr = (w.at(-1) ?? '').toLowerCase();
+  if (['atila', 'attila', 'béla', 'csaba', 'gejza', 'gyula', 'levente'].includes(k)) return false;
+  if (k === 'nikola') return /á$/.test(pr);
+  return /[aeá]$/.test(k) || ['anikó', 'edit', 'ildikó', 'ingrid', 'ágnes'].includes(k) || /(ová|ská|cká)$/.test(pr);
+}
+
+/** Poľnohospodárske plodiny, studne, nehody, starostky, mzdy úradu, výsledok hospodárenia, vek, rast miest a názvy (1. až 14. marca 2027). */
+export function marec(koren, obce) {
+  const json = (f) => JSON.parse(fs.readFileSync(path.join(koren, 'data/obce', f), 'utf8')), sucet = (a) => a.reduce((q, x) => q + x, 0), rok = '2025';
+  const PASMA = [['do 500', 0, 500], ['500 až 999', 500, 1000], ['1 000 až 1 999', 1000, 2000], ['2 000 až 4 999', 2000, 5000], ['5 000 a viac', 5000, Infinity]];
+  const median = (a) => { const s = [...a].sort((x, y) => x - y), i = s.length >> 1; return s.length % 2 ? s[i] : (s[i - 1] + s[i]) / 2; };
+  const pasma = (a, f) => PASMA.map(([n, o1, o2]) => { const s = a.filter((x) => x.o >= o1 && x.o < o2); return { n, pocet: s.length, v: f(s) }; });
+  const pod = json('poda.json'), by = json('byvanie.json').obce, neh = json('okresy.json').nehody, roz = json('rozpocet.json').obce, hos = json('hospodarenie.json').obce, urb = json('urbanizacia.json'), uz = json('uzemie.json'), poh = json('pohyb.json').okresy, sl = json('sluzby.json').obce, vl = json('vlaky.json').obce, vek = json('vek.json').obce, his = json('historia.json'), mst = new Set(json('mesta-statut.json').kody);
+  const volby = Object.fromEntries(['banskobystricky', 'bratislavsky', 'kosicky', 'nitriansky', 'presovsky', 'trenciansky', 'trnavsky', 'zilinsky'].flatMap((k) => json(`${k}-kraj.json`).obce.map((o) => [o.kod, o.volby2026])));
+  const plodina = (c) => { const a = obce.map((o) => ({ n: o.n, okr: o.okr, v: pod.obce[o.kod]?.p?.[c] ?? 0 })).filter((x) => x.v > 0).sort((x, y) => y.v - x.v), ok = {}; for (const x of a) ok[x.okr] = (ok[x.okr] ?? 0) + x.v; return { obci: a.length, ha: sucet(a.map((x) => x.v)), top: a.slice(0, 5), okresy: Object.entries(ok).sort((x, y) => y[1] - x[1]).slice(0, 4) }; };
+  const okrObyv = {}; for (const o of obce) { const k = o.okr.replace(/ [IV]+$/, ''); okrObyv[k] = (okrObyv[k] ?? 0) + o.obyv; }
+  const st = obce.map((o) => ({ o: o.obyv, n: o.n, mesto: mst.has(o.kod), s: volby[o.kod]?.starosta?.find((x) => x.zvoleny) })).filter((x) => x.s).map((x) => ({ o: x.o, n: x.n, mesto: x.mesto, z: jeZena(x.s.meno) }));
+  const mz = obce.map((o) => ({ o: o.obyv, r: roz[o.kod] })).filter((x) => String(x.r?.rok) === rok && x.r.vy?.mzdy).map((x) => ({ o: x.o, v: x.r.vy.mzdy / x.o, p: (100 * x.r.vy.mzdy) / sucet(Object.values(x.r.vy)) }));
+  const vy = obce.map((o) => ({ o: o.obyv, v: hos[o.kod]?.roky?.[rok]?.vysledok })).filter((x) => x.v != null), kratkeKraje = {};
+  for (const o of obce) { const k = (kratkeKraje[o.kraj] ??= [0, 0]); k[1]++; if (vl[o.kod]?.length) k[0]++; }
+  const nazov = (r) => obce.filter((o) => r.test(o.n)).map((o) => o.n), dom = obce.map((o) => ({ n: o.n, o: o.obyv, d: by[o.kod]?.domov ?? 0, s: by[o.kod]?.studna ?? 0 })), domov = sucet(dom.map((x) => x.d)), kn = obce.map((o) => ({ n: o.n, v: sl[o.kod]?.kniznica?.[1] ?? 0 })).filter((x) => x.v);
+  return { marec: {
+    podiely: pod.sr.p, pole: pod.sr.vym, rokPoda: pod.rok, psenica: plodina('psenica'), mak: plodina('mak'), zemiaky: plodina('zemiaky'), zelenina: plodina('zelenina'),
+    okresyLudi: Object.entries(okrObyv).sort((a, b) => a[1] - b[1]).slice(0, 4), okresyLes: Object.entries(uz.okresy).map(([n, x]) => ({ n, v: x.les })).sort((a, b) => b.v - a.v).slice(0, 4), okresyVek: Object.entries(poh).filter(([, x]) => x.vek).map(([n, x]) => ({ n, v: x.vek })).sort((a, b) => a.v - b.v),
+    skupiny: Array.from({ length: 18 }, (_, i) => sucet(Object.values(vek).map((v) => (v.m[i] ?? 0) + (v.z[i] ?? 0)))),
+    rast: obce.filter((o) => mst.has(o.kod) && o.z10 != null).map((o) => ({ n: o.n, v: o.z10, teraz: o.obyv, pred: his.obce[o.kod][his.roky.length - 11] })).sort((a, b) => b.v - a.v),
+    studne: { domov, sVlastnou: Math.round(sucet(dom.map((x) => (x.d * x.s) / 100))), nad50: dom.filter((x) => x.s > 50).length, top: dom.filter((x) => x.o > 1000).sort((a, b) => b.s - a.s).slice(0, 3) },
+    nehody: { rok: neh.rok, sr: [0, 1, 2, 3].map((i) => sucet(Object.values(neh.okresy).map((x) => x[i]))), okresy: Object.entries(neh.okresy).map(([n, x]) => ({ n, v: x[0], na1000: okrObyv[n] ? (1000 * x[0]) / okrObyv[n] : null })).sort((a, b) => b.v - a.v) },
+    starostky: { pocet: st.length, zien: st.filter((x) => x.z).length, mesta: st.filter((x) => x.z && x.mesto).map((x) => x.n), pasma: pasma(st, (q) => (100 * q.filter((x) => x.z).length) / q.length) },
+    mzdy: { pocet: mz.length, v: median(mz.map((x) => x.v)), podiel: median(mz.map((x) => x.p)), pasma: pasma(mz, (q) => median(q.map((x) => x.v))) },
+    plus: { pocet: vy.length, ma: vy.filter((x) => x.v > 0).length, nula: vy.filter((x) => x.v === 0).length, pasma: pasma(vy, (q) => (100 * q.filter((x) => x.v > 0).length) / q.length) },
+    vidiek: [1, 2, 3].map((t) => { const a = obce.filter((o) => urb.obce[o.kod] === t); return { t, obci: a.length, ludi: sucet(a.map((o) => o.obyv)) }; }), rokUrb: urb.rok,
+    vlak: Object.fromEntries(Object.entries(kratkeKraje).map(([k, [a, b]]) => [k.replace(' kraj', ''), (100 * a) / b])), vlakBez: obce.filter((o) => !vl[o.kod]?.length).length,
+    casti: (() => { const k = Object.keys(json('mc.json').historia.casti), ba = k.filter((x) => x < '530000').length; return { Bratislava: ba, 'Košice': k.length - ba }; })(),
+    podhradia: nazov(/podhradie/i), noveVsi: nazov(/Nová Ves/), ostrovy: nazov(/ na Ostrove$/), pi: obce.filter((o) => o.obyv === 314).map((o) => [o.n, o.okr]), vrchol: Object.fromEntries(['Veľk', 'Mal', 'Horn', 'Doln', 'Vyšn', 'Nižn'].map((a) => [a, nazov(new RegExp(`^${a}(á|ý|é|í|ie)? `)).length])),
+    kniznice: { obci: kn.length, spolu: sucet(kn.map((x) => x.v)), top: kn.sort((a, b) => b.v - a.v).slice(0, 3) },
+  } };
+}
+
 export async function nacitaj(koren) {
   process.chdir(koren); // webové moduly čítajú data/ podľa pracovného priečinka
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'socialne-'));
@@ -206,5 +248,5 @@ export async function nacitaj(koren) {
   const osm = JSON.parse(fs.readFileSync(path.join(koren, 'data/obce/osm.json'), 'utf8')), ih = osm.kategorie.indexOf('ihriska'), sIhr = obce.map((o) => ({ n: o.n, v: osm.obce[o.kod]?.[ih] ?? 0 })).filter((o) => o.v);
   const ihriska = { obci: sIhr.length, spolu: sIhr.reduce((s, o) => s + o.v, 0), top: sIhr.sort((x, y) => y.v - x.v).slice(0, 5), den: osm.datum.split('-').reverse().map(Number).join('. ') };
   const dop = doplnky(koren, obce);
-  return { ihriska, ...dop, ...januar(koren, dop.obce), ...januar2(koren, dop.obce), ...januar3(koren, dop.obce), ...januar5(koren, dop.obce), ...februar(koren, dop.obce), ...februar2(koren, dop.obce), samosprava: samosprava(koren, obce), ...okresyAMesta(koren, obce), ...pracaOkresov(koren), kraje, roky: rokyUkazovatelov(), rokObyv: Number(his.roky[p]) };
+  return { ihriska, ...dop, ...januar(koren, dop.obce), ...januar2(koren, dop.obce), ...januar3(koren, dop.obce), ...januar5(koren, dop.obce), ...februar(koren, dop.obce), ...februar2(koren, dop.obce), ...marec(koren, dop.obce), samosprava: samosprava(koren, obce), ...okresyAMesta(koren, obce), ...pracaOkresov(koren), kraje, roky: rokyUkazovatelov(), rokObyv: Number(his.roky[p]) };
 }

@@ -16,9 +16,11 @@ const pasmo = (n) => (/ (až|a) /.test(n) ? n.replace(/ (až|a) /, ' $1<br>') : 
 const PONUKA = { typ: 'g', obr: obr('p-obce-1'), hore: 280, nadpis: 'Chcete takýto obrázok<br>o svojej obci?', html: `<div class="tmd" style="height:560px;background:linear-gradient(#03050900,#030509e8 35%)"></div>${veta('Pripravíme vám grafiku s vašimi číslami a\u00a0porovnaním s\u00a0okolím. Na web, sociálne siete aj do novín.', 985)}<div style="left:72px;top:1175px;font-size:42px;font-weight:700;color:#ffc04d">Napíšte nám správu alebo e-mail</div>`, zdroj: 'info@mestovcislach.sk' };
 // Séria „Pýtate sa, čísla odpovedajú“: otázka z diskusií bez mena a bez názvu skupiny; prvá snímka otázka, druhá odpoveď, tretia výzva. Scény tabula.py.
 const OTAZKY = SERIA.replace('Číslo pre samosprávu', 'Pýtate sa, čísla odpovedajú');
+const NASA_OTAZKA = SERIA.replace('Číslo pre samosprávu', 'Zaujímavá otázka'); // otázku sme si položili sami, nikto sa nás na to nepýtal
 // Séria „Práve vyšlo“: čísla v deň, keď ich zverejní Štatistický úrad. Čísla (v tisícoch) sú v ubytovanie.json, scény hotel.py.
 const VYSLO = SERIA.replace('Číslo pre samosprávu', 'Práve vyšlo');
 const VYZVA = { typ: 'g', obr: obr('o-vyzva'), nadpis: 'Čo by si chcel vedieť<br>o svojom meste?', html: OTAZKY + `<div class="tmd" style="height:330px;background:linear-gradient(#03050900,#030509e0 45%)"></div>` + veta('Napíš otázku do komentára.<br>Odpoveď nájdeme vo verejných údajoch.', 1110), zdroj: 'Odpovedáme z verejných zdrojov' };
+const VYZVA_NASA = { ...VYZVA, html: VYZVA.html.replace('Pýtate sa, čísla odpovedajú', 'Zaujímavá otázka') };
 // Posuny popisov od bodov v scénach januar-1.py
 const POSUN = {
   okresy: { Senec: [150, -230], Pezinok: [90, -130], Bratislava: [150, 240], 'Košice - okolie': [-270, 250], Medzilaborce: [-60, -210], Snina: [-90, 270] },
@@ -579,12 +581,12 @@ export const TEMY = {
     const z = 'Zdroj: Polícia SR, 2025';
     return {
       snimky: [
-        { typ: 'g', obr: obr('o-chodci-1'), nadpis: 'Koľko zrážok s chodcami<br>sa u nás stane za rok?', velkost: 72, html: OTAZKY, zdroj: z },
-        { typ: 'g', obr: obr('o-chodci-2'), nadpis: 'V roku 2025 ich bolo 939.<br>Zomrelo 65 ľudí', velkost: 72, html: OTAZKY + `<div class="tmd" style="height:300px;background:linear-gradient(#03050900,#030509e8 40%)"></div><div style="left:72px;top:1130px;width:936px;font-size:37px;line-height:1.28;font-weight:700">Väčšina zrážok sa stala v obciach. Červení chodci na tabuli sú zrážky mimo obce.</div>`, zdroj: z },
-        VYZVA,
+        { typ: 'g', obr: obr('o-chodci-1'), nadpis: 'Koľko zrážok s chodcami<br>sa u nás stane za rok?', velkost: 72, html: NASA_OTAZKA, zdroj: z },
+        { typ: 'g', obr: obr('o-chodci-2'), nadpis: 'V roku 2025 ich bolo 939.<br>Zomrelo 65 ľudí', velkost: 72, html: NASA_OTAZKA + `<div class="tmd" style="height:300px;background:linear-gradient(#03050900,#030509e8 40%)"></div><div style="left:72px;top:1130px;width:936px;font-size:37px;line-height:1.28;font-weight:700">Väčšina zrážok sa stala v obciach. Červení chodci na tabuli sú zrážky mimo obce.</div>`, zdroj: z },
+        VYZVA_NASA,
       ],
       kontrola: Math.round((100 * 863) / 939) === 92,
-      text: `Pýtate sa, čísla odpovedajú: koľko zrážok s chodcami sa u nás stane za rok?\n\nV roku 2025 ich polícia zaznamenala 939, o 60 viac ako rok predtým. Zomrelo pri nich 65 ľudí a 167 sa ťažko zranilo.\n\n• v obciach: 863 zrážok, teda 92 zo 100\n• s dieťaťom: 191 zrážok\n\nZa tmy pomôže reflexný prvok na bunde alebo taške, vodič ťa zbadá skôr.\n\nKde by u vás pomohol priechod alebo lepšie svetlo? Napíš do komentára.\n\nZdroj: Ministerstvo vnútra SR, štatistika dopravnej nehodovosti za rok 2025`,
+      text: `Koľko zrážok s chodcami sa u nás stane za rok?\n\nV roku 2025 ich polícia zaznamenala 939, o 60 viac ako rok predtým. Zomrelo pri nich 65 ľudí a 167 sa ťažko zranilo.\n\n• v obciach: 863 zrážok, teda 92 zo 100\n• s dieťaťom: 191 zrážok\n\nZa tmy pomôže reflexný prvok na bunde alebo taške, vodič ťa zbadá skôr.\n\nKde by u vás pomohol priechod alebo lepšie svetlo? Napíš do komentára.\n\nZdroj: Ministerstvo vnútra SR, štatistika dopravnej nehodovosti za rok 2025`,
       tagy: `${TAGY} #chodci #doprava #bezpecnost`,
       popisy: ['Školská tabuľa s autom, priechodom a otázkou, koľko zrážok s chodcami sa stane za rok.', 'Zo 100 nakreslených chodcov je 92 bielych a 8 červených. V obciach sa v roku 2025 stalo 863 z 939 zrážok.', 'Výzva: napíš do komentára, čo by si chcel vedieť o svojom meste.'],
     };
@@ -652,9 +654,9 @@ export const TEMY = {
     const z = 'Zdroj: ŠÚ SR, 1993 až september 2026';
     return {
       snimky: [
-        { typ: 'g', obr: obr('t-zapo1'), nadpis: 'Dobieha Žilina<br>Prešov?', velkost: 76, html: OTAZKY, zdroj: z },
-        { typ: 'g', obr: obr('t-zapo2'), nadpis: `Áno. Chýba jej už len<br>${cis(1136)} ľudí`, velkost: 72, html: OTAZKY + `<div class="tmd" style="height:300px;background:linear-gradient(#03050900,#030509e8 40%)"></div>` + `<div style="left:72px;top:1130px;width:936px;font-size:35px;line-height:1.28;font-weight:700">Počet obyvateľov v tisícoch. V roku 2015 bol rozdiel ešte takmer 9 000 ľudí.</div>`, zdroj: z },
-        VYZVA,
+        { typ: 'g', obr: obr('t-zapo1'), nadpis: 'Dobieha Žilina<br>Prešov?', velkost: 76, html: NASA_OTAZKA, zdroj: z },
+        { typ: 'g', obr: obr('t-zapo2'), nadpis: `Áno. Chýba jej už len<br>${cis(1136)} ľudí`, velkost: 72, html: NASA_OTAZKA + `<div class="tmd" style="height:300px;background:linear-gradient(#03050900,#030509e8 40%)"></div>` + `<div style="left:72px;top:1130px;width:936px;font-size:35px;line-height:1.28;font-weight:700">Počet obyvateľov v tisícoch. V roku 2015 bol rozdiel ešte takmer 9 000 ľudí.</div>`, zdroj: z },
+        VYZVA_NASA,
       ],
       kontrola: D.obce.some((o) => o.n === 'Žilina' && o.obyv === 79873) && D.obce.some((o) => o.n === 'Prešov' && o.obyv === 81223) && 80816 - 79680 === 1136,
       text: `Dobieha Žilina Prešov?\n\nÁno. Na konci septembra 2026 mal Prešov ${cis(80816)} obyvateľov a Žilina ${cis(79680)}. Rozdiel je ${cis(1136)} ľudí.\n\n• 1993: Žilina ${cis(85686)}, Prešov ${cis(90963)}\n• 2015: Žilina ${cis(81114)}, Prešov ${cis(89959)}\n• 2025: Žilina ${cis(79873)}, Prešov ${cis(81223)}\n\nObe mestá sa zmenšujú, Prešov rýchlejšie. Časť poklesu spravilo sčítanie v roku 2021, ktoré počty spresnilo.\n\nČo by si chcel vedieť o svojom meste? Napíš do komentára.\n\nZdroj: Štatistický úrad SR, stav k 31. 12. a k 30. 9. 2026`,
@@ -981,9 +983,9 @@ export const TEMY = {
     const V = D.vystavba, z = 'Zdroj: ŠÚ SR, 2021 až 2025', m = V.at(-1);
     return {
       snimky: [
-        { typ: 'g', obr: obr('t-stav1'), nadpis: 'Kde sa najviac<br>stavajú byty?', velkost: 74, html: OTAZKY, zdroj: z },
-        { typ: 'g', obr: obr('t-stav2'), nadpis: 'Okolo Senca<br>a na juhozápade', velkost: 74, html: OTAZKY + `<div class="tmd" style="height:300px;background:linear-gradient(#03050900,#030509e8 40%)"></div>` + `<div style="left:72px;top:1130px;width:936px;font-size:35px;line-height:1.28;font-weight:700">Nové byty na 1 000 ľudí za päť rokov podľa okresov. V\u00a0okrese ${m.n} pribudol na tisíc ľudí asi jeden byt.</div>`, zdroj: z },
-        VYZVA,
+        { typ: 'g', obr: obr('t-stav1'), nadpis: 'Kde sa najviac<br>stavajú byty?', velkost: 74, html: NASA_OTAZKA, zdroj: z },
+        { typ: 'g', obr: obr('t-stav2'), nadpis: 'Okolo Senca<br>a na juhozápade', velkost: 74, html: NASA_OTAZKA + `<div class="tmd" style="height:300px;background:linear-gradient(#03050900,#030509e8 40%)"></div>` + `<div style="left:72px;top:1130px;width:936px;font-size:35px;line-height:1.28;font-weight:700">Nové byty na 1 000 ľudí za päť rokov podľa okresov. V\u00a0okrese ${m.n} pribudol na tisíc ľudí asi jeden byt.</div>`, zdroj: z },
+        VYZVA_NASA,
       ],
       kontrola: V.slice(0, 5).map((x) => `${x.n}${x.na1000.toFixed(1)}`).join() === 'Senec57.8,Dunajská Streda37.5,Malacky34.4,Trnava32.5,Galanta30.2' && m.n === 'Revúca' && m.v === 40 && V[0].v === 6257,
       text: `Kde sa na Slovensku najviac stavajú byty?\n\nNové byty na 1 000 obyvateľov za roky 2021 až 2025, podľa okresov:\n${V.slice(0, 5).map((x, i) => `${i + 1}. ${x.n}: ${cis(x.na1000, 1)}`).join('\n')}\n\nV okrese Senec ich za päť rokov dokončili ${cis(V[0].v)}. Rátajú sa byty v bytovkách aj v rodinných domoch.\n\nNa opačnom konci je okres ${m.n}, kde pribudlo ${m.v} bytov.\n\nČo by si chcel vedieť o svojom meste? Napíš do komentára.\n\nZdroj: Štatistický úrad SR, dokončené byty 2021 až 2025, vlastný výpočet`,
@@ -1006,4 +1008,145 @@ export const TEMY = {
     };
   },
   // Koniec príspevkov 15. až 28. 2. 2027
+  // Príspevky 1. až 14. 3. 2027 (scény marec-2.py, údaje D.marec). Mzdy úradu sú z rozpočtov obcí, bez zamestnancov škôl a iných organizácií obce.
+  'samosprava-platy': (D) => {
+    const M = D.marec.mzdy, l = M.pasma, b = body('m3-plat2'), z = 'Zdroj: rozpočty obcí 2025';
+    return {
+      vykanie: true,
+      snimky: [
+        { typ: 'g', obr: obr('m3-plat1'), nadpis: 'Koľko stoja mzdy<br>na obecnom úrade?', velkost: 82, html: SERIA.replace('top:352px', 'top:985px') + velke(`${cis(Math.round(M.v))} €`, 'na obyvateľa za rok 2025, prostredná hodnota.', { v: 140, y: 1080, f: '#ffc04d', tien: 135 }), zdroj: z },
+        { typ: 'g', obr: obr('m3-plat2'), nadpis: 'Najviac na obyvateľa<br>vychádza v menšej obci', velkost: 70, html: veta('Eurá na obyvateľa podľa počtu ľudí v\u00a0obci, prostredná hodnota.', 1090), p: pasma5(l, b, (x) => `${cis(Math.round(x.v))} €`), zdroj: z },
+        PONUKA,
+      ],
+      kontrola: Math.round(M.v) === 290 && M.pocet === 2846 && l.map((x) => Math.round(x.v)).join() === '275,354,277,249,246' && Math.round(M.podiel) === 40,
+      text: `Číslo pre samosprávu: ${cis(Math.round(M.v))} € na obyvateľa\n\nToľko vyšli v roku 2025 mzdy v prostrednej slovenskej obci. Polovica obcí dala na ne viac, polovica menej. Je to asi ${Math.round(M.podiel)} % výdavkov z rozpočtu obce.\n\nPodľa počtu obyvateľov:\n${l.map((x) => `• ${x.n}: ${cis(Math.round(x.v))} €`).join('\n')}\n\nMenšia obec má tie isté povinnosti ako väčšia, no delia sa medzi menej ľudí. Zamestnanci škôl s vlastným rozpočtom v tom nie sú.\n\nKoľko je to u vás?\n\nPracujete pre obec alebo mesto? Pripravíme vám grafiku s vašimi číslami a porovnaním s okolím. Napíšte nám správu.\n\nZdroj: rozpočty ${cis(M.pocet)} obcí za rok 2025 (RIS SAM), Štatistický úrad SR, vlastný výpočet`,
+      tagy: `${TAGY} #samosprava #rozpocet #starosta`,
+      popisy: [`Pracovníci pri stoloch pred obecným úradom. Mzdy vyšli ${cis(Math.round(M.v))} € na obyvateľa.`, `Mzdy na obyvateľa podľa veľkosti obce: ${l.map((x) => `${x.n} ${cis(Math.round(x.v))} €`).join(', ')}.`, 'Ponuka: pripravíme grafiku s číslami vašej obce.'],
+    };
+  },
+  'vlastna-studna': (D) => {
+    const S = D.marec.studne, z = 'Zdroj: ŠÚ SR, sčítanie 2021', p = (100 * S.sVlastnou) / S.domov, b = body('m3-stud2');
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('m3-stud1'), nadpis: 'Koľko domov má<br>vodu z vlastnej studne?', velkost: 76, html: velke(cis(S.sVlastnou), 'domov v\u00a0celej krajine.', { v: 130, y: 1070, f: '#ffc04d', tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr('m3-stud2'), nadpis: 'Je to asi<br>každý šiesty dom', velkost: 88, html: veta(`V\u00a0${S.nad50} obciach ju má viac než polovica domov.`, 1090), zdroj: z },
+      ],
+      kontrola: S.domov === 1234363 && S.sVlastnou === 218195 && Math.round(S.domov / S.sVlastnou) === 6 && S.nad50 === 635 && S.top.map((x) => `${x.n}${x.s}`).join() === 'Štvrtok na Ostrove97.8,Kráľovičove Kračany97.7,Kračúnovce97.2',
+      text: `Koľko domov berie vodu z vlastnej studne?\n\nPri sčítaní v roku 2021 ich bolo asi ${cis(Math.round(S.sVlastnou / 1000))}-tisíc, teda ${cis(p, 1)} % všetkých domov. V ${S.nad50} obciach ju mala viac než polovica domov.\n\nObce nad 1 000 obyvateľov s najväčším podielom:\n${S.top.map((x) => `• ${x.n}: ${cis(x.s, 1)} %`).join('\n')}\n\nVodu z vlastnej studne sa oplatí dať pravidelne skontrolovať, najmä po jarnom topení snehu a záplavách.\n\nMáte doma studňu? Pijete z nej?\n\nZdroj: Štatistický úrad SR, sčítanie obyvateľov, domov a bytov 2021, vlastný výpočet`,
+      tagy: `${TAGY} #voda #studna #dom`,
+      popisy: [`Dedinský dvor so studňou. Vlastnú studňu má asi ${cis(S.sVlastnou)} domov.`, 'Šesť domov, pri jednom z nich je studňa.'],
+    };
+  },
+  'kde-rastie-zelenina': (D) => {
+    const Z = D.marec.zelenina, T = Z.top.slice(0, 4), b = body('m3-zele2'), z = 'Zdroj: PPA, rok 2026';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('m3-zele1'), nadpis: 'Kde rastie najviac<br>zeleniny?', velkost: 88, html: velke(`${cis(Math.round(T[0].v))} ha`, `má Lakšárska Nová Ves, najviac na\u00a0Slovensku.`, { v: 140, y: 1060, f: '#ffc04d', tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr('m3-zele2'), nadpis: 'Prvé dve sú na Záhorí', velkost: 76, html: veta('Hektáre zeleniny, tekvíc a\u00a0jahôd v\u00a0obci.', 1115), p: T.flatMap((x, i) => [[`<b>${cis(Math.round(x.v))}</b>`, b[`k${i}`][0], b[`k${i}`][1] - 40, 54, '#ffd27a'], [STRED(x.n.replace('Lakšárska ', 'Lakšárska<br>')), b[`d${i}`][0], b[`d${i}`][1] + 62, 32, '#fff']]), zdroj: z },
+      ],
+      kontrola: T.map((x) => `${x.n} ${Math.round(x.v)} ${x.okr}`).join() === 'Lakšárska Nová Ves 366 Senica,Sekule 258 Senica,Tomášikovo 251 Galanta,Hlohovec 232 Hlohovec' && Z.obci === 460 && Math.round(Z.ha) === 10365,
+      text: `V ktorej obci rastie najviac zeleniny?\n\nV roku 2026 to bola Lakšárska Nová Ves na Záhorí.\n\n${T.map((x, i) => `${i + 1}. ${x.n}, okres ${x.okr}: ${cis(Math.round(x.v))} ha`).join('\n')}\n\nRátajú sa polia farmárov so zeleninou, tekvicami a jahodami. Nájdeš ich v ${Z.obci} obciach, spolu na ${cis(Math.round(Z.ha))} hektároch. Domáce záhradky v tom nie sú.\n\nKde kupuješ zeleninu ty? Priamo od farmára?\n\nZdroj: Pôdohospodárska platobná agentúra, LPIS 2026 (CC BY 4.0), obec podľa polohy poľa, vlastný výpočet`,
+      tagy: `${TAGY} #zelenina #farmari #zahorie`,
+      popisy: ['Debny s kapustou, mrkvou, paradajkami a tekvicami pri poli.', `Stĺpce z debien podľa hektárov zeleniny: ${T.map((x) => `${x.n} ${cis(Math.round(x.v))}`).join(', ')}.`],
+    };
+  },
+  // Volebné údaje pohlavie neuvádzajú, určili sme ho podľa mena (jeZena v data.mjs, overené ručne 2. 1. 2027)
+  'zeny-starostky': (D) => {
+    const S = D.marec.starostky, l = S.pasma, b = body('m3-zen2'), z = 'Zdroj: ŠÚ SR, voľby 2026', p = Math.round((100 * S.zien) / S.pocet);
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('m3-zen1'), nadpis: 'Koľko obcí<br>vedie žena?', velkost: 96, html: velke(`${p} %`, `Vo voľbách 2026 vyhralo ${cis(S.zien)} starostiek a\u00a0primátoriek.`, { v: 160, y: 1065, f: '#ffc04d', tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr('m3-zen2'), nadpis: 'Najviac ich je<br>v malých obciach', velkost: 88, html: veta('Podiel žien medzi starostami podľa počtu ľudí v\u00a0obci.', 1090), p: pasma5(l, b, (x) => `${Math.round(x.v)} %`), zdroj: z },
+      ],
+      kontrola: S.zien === 808 && S.pocet === 2875 && p === 28 && S.mesta.length === 16 && l.map((x) => Math.round(x.v)).join() === '37,27,21,20,10',
+      text: `Koľko slovenských obcí vedie žena?\n\n${cis(S.zien)} z ${cis(S.pocet)}, teda ${p} %. Toľko starostiek a primátoriek si ľudia zvolili vo voľbách v roku 2026.\n\nPodiel žien podľa počtu obyvateľov obce:\n${l.map((x) => `• ${x.n}: ${Math.round(x.v)} %`).join('\n')}\n\nPrimátorku má ${S.mesta.length} miest, napríklad Trnava, Topoľčany či Skalica.\n\nDnes je Medzinárodný deň žien. Všetkým ženám želáme pekný deň.\n\nVedie vašu obec žena?\n\nZdroj: Štatistický úrad SR, voľby do orgánov samosprávy obcí 2026, ženy určené podľa mena, vlastný výpočet`,
+      tagy: `${TAGY} #mdz #zeny #starostka`,
+      popisy: [`Starostka so zlatou reťazou a kyticou tulipánov pred obecným úradom. Ženy vedú ${p} % obcí.`, `Podiel starostiek podľa veľkosti obce: ${l.map((x) => `${x.n} ${Math.round(x.v)} %`).join(', ')}.`],
+    };
+  },
+  'menej-deti': (D) => {
+    const s = D.marec.skupiny, b = body('m3-deti2'), z = 'Zdroj: ŠÚ SR, 31. 12. 2025', r = s[1] - s[0];
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('m3-deti1'), nadpis: 'O koľko je menej<br>najmenších detí?', velkost: 84, html: velke(`${cis(Math.round(r / 1000))}-tisíc`, 'detí menej než v\u00a0skupine od 5 do 9 rokov.', { v: 110, y: 1075, f: '#ffc04d', tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr('m3-deti2'), nadpis: 'Namiesto tridsiatich<br>detí dvadsaťpäť', velkost: 76, html: `<div class="tmd" style="height:330px;background:linear-gradient(#03050900,#030509e0 45%)"></div>` + veta('Jedna postavička je 10-tisíc detí. Hore od\u00a05 do\u00a09\u00a0rokov, dole do\u00a05\u00a0rokov.', 1110), zdroj: z },
+      ],
+      kontrola: s[0] === 251722 && s[1] === 299620 && r === 47898 && Math.round(s[0] / 10000) === 25 && Math.round(s[1] / 10000) === 30,
+      text: `O koľko máme menej najmenších detí?\n\n• od 5 do 9 rokov: ${cis(s[1])} detí\n• do 5 rokov: ${cis(s[0])} detí\n\nRozdiel je ${cis(r)}, teda asi každé šieste dieťa. O pár rokov to pocítia školy. Pri rovnakom počte tried by z 30 detí v triede ostalo 25.\n\nJe vo vašej škôlke voľno, alebo je plná?\n\nZdroj: Štatistický úrad SR, vekové zloženie k 31. 12. 2025, vlastný výpočet`,
+      tagy: `${TAGY} #deti #skolka #skola`,
+      popisy: ['Deti sa hrajú na dvore materskej školy.', `Dve skupiny detí, jedna postavička je 10-tisíc: 30 od 5 do 9 rokov a 25 do 5 rokov.`],
+    };
+  },
+  'samosprava-v-pluse': (D) => {
+    const P = D.marec.plus, l = P.pasma, b = body('m3-plus2'), z = 'Zdroj: účtovné závierky 2025', p = Math.round((100 * P.ma) / P.pocet);
+    return {
+      vykanie: true,
+      snimky: [
+        { typ: 'g', obr: obr('m3-plus1'), nadpis: 'Koľko obcí skončilo<br>rok v pluse?', velkost: 82, html: SERIA.replace('top:352px', 'top:985px') + velke(`${p} %`, `Plusový výsledok malo ${cis(P.ma)} obcí a\u00a0miest.`, { v: 160, y: 1075, f: '#ffc04d', tien: 130 }), zdroj: z },
+        { typ: 'g', obr: obr('m3-plus2'), nadpis: 'Najťažšie to majú<br>najmenšie obce', velkost: 82, html: veta('Podiel obcí v\u00a0pluse podľa počtu obyvateľov.', 1100), p: pasma5(l, b, (x) => `${Math.round(x.v)} %`), zdroj: z },
+        PONUKA,
+      ],
+      kontrola: P.ma === 1710 && P.pocet === 2844 && p === 60 && l.map((x) => Math.round(x.v)).join() === '52,58,69,76,65',
+      text: `Číslo pre samosprávu: ${p} % obcí v pluse\n\nRok 2025 ukončilo s kladným výsledkom hospodárenia ${cis(P.ma)} z ${cis(P.pocet)} obcí a miest.\n\nPodľa počtu obyvateľov:\n${l.map((x) => `• ${x.n}: ${Math.round(x.v)} %`).join('\n')}\n\nVýsledok z účtovnej závierky je rozdiel výnosov a nákladov. Patria doň aj odpisy majetku, preto mínus ešte neznamená, že obci chýbajú peniaze na účte.\n\nAko skončila vaša obec?\n\nPracujete pre obec alebo mesto? Pripravíme vám grafiku s vašimi číslami a porovnaním s okolím. Napíšte nám správu.\n\nZdroj: register účtovných závierok, rok 2025, Štatistický úrad SR, vlastný výpočet`,
+      tagy: `${TAGY} #samosprava #rozpocet #hospodarenie`,
+      popisy: [`Veľká pokladnička v tvare prasiatka pred obecným úradom. V pluse skončilo ${p} % obcí.`, `Podiel obcí v pluse podľa veľkosti: ${l.map((x) => `${x.n} ${Math.round(x.v)} %`).join(', ')}.`, 'Ponuka: pripravíme grafiku s číslami vašej obce.'],
+    };
+  },
+  // Stupeň urbanizácie Eurostat (DEGURBA): 1 husto osídlené mestá, 2 mestečká a predmestia, 3 vidiek
+  'mesto-ci-vidiek': (D) => {
+    const V = D.marec.vidiek, sp = V.reduce((a, x) => a + x.ludi, 0), p = V.map((x) => Math.round((100 * x.ludi) / sp)), b = body('m3-vid2'), z = 'Zdroj: Eurostat 2026, ŠÚ SR 2025';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('m3-vid1'), nadpis: 'Žije nás viac v meste,<br>alebo na vidieku?', velkost: 76, html: velke(`${p[2]} %`, 'z\u00a0nás žije na vidieku, najviac zo\u00a0všetkých skupín.', { v: 160, y: 1060, f: '#ffc04d', tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr('m3-vid2'), nadpis: 'Keby nás bolo<br>na Slovensku sto', velkost: 88, html: veta('Jedna postavička je jeden človek zo\u00a0sto.', 1130), p: [[2, 'd-3', 'vidiek'], [1, 'd0', 'mestečká<br>a predmestia'], [0, 'd3', 'veľké mestá']].flatMap(([i, k, n]) => [[`<b>${p[i]}</b>`, b[k][0], b[k][1] + 30, 64, '#ffd27a'], [STRED(n), b[k][0], b[k][1] + 105, 34, '#fff']]), zdroj: z },
+      ],
+      kontrola: p.join() === '21,37,42' && V.map((x) => x.obci).join() === '8,314,2565',
+      text: `Žije nás viac v meste, alebo na vidieku?\n\nEurostat delí obce podľa toho, ako husto sú osídlené. Na Slovensku žije:\n• ${p[2]} % ľudí na vidieku, v ${cis(V[2].obci)} obciach\n• ${p[1]} % v mestečkách a na predmestiach, v ${cis(V[1].obci)} obciach\n• ${p[0]} % vo veľkých mestách, je ich ${V[0].obci}\n\nDo skupín sa teda neráta, či má obec úradne titul mesto.\n\nKde by si chcel bývať ty?\n\nZdroj: Eurostat, stupeň urbanizácie obcí 2026; Štatistický úrad SR, obyvatelia k 31. 12. 2025, vlastný výpočet`,
+      tagy: `${TAGY} #vidiek #mesto #byvanie`,
+      popisy: ['Vľavo dedina s kostolom a ovcami, vpravo mesto s vysokými domami.', `Sto postavičiek v troch skupinách: vidiek ${p[2]}, mestečká a predmestia ${p[1]}, veľké mestá ${p[0]}.`],
+    };
+  },
+  'dve-obce-314': (D) => {
+    const P = D.marec.pi, z = 'Zdroj: ŠÚ SR, 31. 12. 2025';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('m3-pi1'), nadpis: 'V ktorej obci žije<br>presne 314 ľudí?', velkost: 82, html: `<div class="tmd" style="height:330px;background:linear-gradient(#03050900,#030509e0 45%)"></div>` + veta('Dnes je deň čísla pí, teda 3,14. Na\u00a0obrázku je 314 postavičiek.', 1110), zdroj: z },
+        { typ: 'g', obr: obr('m3-pi2'), nadpis: 'Sú dve<br>a obe na východe', velkost: 92, html: velke('314', 'ľudí má obec Nižné Ladičkovce aj Šandal.', { v: 150, y: 1065, f: '#ffc04d', tien: 90 }), zdroj: z },
+      ],
+      kontrola: P.map((x) => x.join()).sort().join('|') === 'Nižné Ladičkovce,Humenné|Šandal,Stropkov',
+      text: `V ktorej obci žije presne 314 ľudí?\n\n14. marec je deň čísla pí, lebo začína číslicami 3,14. Pozreli sme sa preto, kde na Slovensku žije práve 314 obyvateľov. Sú to dve obce:\n• Nižné Ladičkovce, okres Humenné\n• Šandal, okres Stropkov\n\nPočet platil na konci roka 2025, odvtedy sa mohol zmeniť.\n\nKoľko ľudí žije u vás?\n\nZdroj: Štatistický úrad SR, počet obyvateľov k 31. 12. 2025`,
+      tagy: `${TAGY} #denpi #matematika #obec`,
+      popisy: ['314 postavičiek tvorí znak čísla pí.', 'Dve dediny so značkami Nižné Ladičkovce a Šandal.'],
+    };
+  },
+  'otazka-nehody': (D) => {
+    const H = D.marec.nehody, T = H.okresy.slice(0, 5), z = 'Zdroj: MV SR, rok 2025', n = H.okresy.find((x) => x.n === 'Nitra');
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('t-neh1'), nadpis: 'Kde je najviac<br>nehôd?', velkost: 74, html: NASA_OTAZKA, zdroj: z },
+        { typ: 'g', obr: obr('t-neh2'), nadpis: 'Najviac v Bratislave,<br>na tisíc ľudí v Nitre', velkost: 68, html: NASA_OTAZKA + `<div class="tmd" style="height:300px;background:linear-gradient(#03050900,#030509e8 40%)"></div>` + `<div style="left:72px;top:1130px;width:936px;font-size:35px;line-height:1.28;font-weight:700">Počet dopravných nehôd v\u00a0okresoch za rok. V\u00a0okrese Nitra pripadá na tisíc ľudí ${cis(n.na1000, 1)} nehody, v\u00a0Bratislave ${cis(T[0].na1000, 1)}.</div>`, zdroj: z },
+        VYZVA_NASA,
+      ],
+      kontrola: H.rok === '2025' && H.sr.join() === '10945,220,834,4565' && T.map((x) => x.n + x.v).join() === 'Bratislava1045,Nitra691,Prešov546,Žilina515,Poprad398' && n.na1000.toFixed(1) === '4.2' && T[0].na1000.toFixed(1) === '2.2',
+      text: `Kde sa stáva najviac dopravných nehôd?\n\nOkresy s najväčším počtom v roku 2025:\n${T.map((x, i) => `${i + 1}. ${x.n}: ${cis(x.v)}`).join('\n')}\n\nV prepočte na tisíc obyvateľov je na tom horšie okres Nitra (${cis(n.na1000, 1)}) než Bratislava (${cis(T[0].na1000, 1)}). Ráta sa však aj tranzit, teda autá, ktoré okresom len prechádzajú.\n\nNa celom Slovensku polícia zaznamenala ${cis(H.sr[0])} nehôd, zahynulo pri nich ${H.sr[1]} ľudí.\n\nKtoré miesto vo vašom okolí je podľa teba najnebezpečnejšie?\n\nZdroj: Ministerstvo vnútra SR, štatistika dopravnej nehodovosti 2025; Štatistický úrad SR, vlastný výpočet`,
+      tagy: `${TAGY} #doprava #nehody #cesta`,
+      popisy: ['Školská tabuľa s dvoma autami, výstražným trojuholníkom a otázkou, kde je najviac nehôd.', `Stĺpce na tabuli, počet nehôd v okrese: ${T.map((x) => `${x.n} ${cis(x.v)}`).join(', ')}.`, 'Výzva: napíš otázku do komentára.'],
+    };
+  },
+  // Úbytok stromov zo satelitu: Hansen Global Forest Change 2025 v1.13 (CC BY 4.0), plochy s aspoň 30 % stromov v roku 2000, súčet 2016 až 2025, rátané 2. 1. 2027
+  'otazka-ubytok-lesa': () => {
+    const K = [['Žilinský', 41156], ['Banskobystrický', 26648], ['Prešovský', 16364], ['Košický', 12140], ['Trenčiansky', 6270], ['Nitriansky', 2132], ['Trnavský', 2062], ['Bratislavský', 2028]], z = 'Zdroj: Hansen/UMD, 2016 až 2025', sp = K.reduce((a, x) => a + x[1], 0);
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('t-les1'), nadpis: 'Koľko lesa<br>u nás ubudlo?', velkost: 74, html: NASA_OTAZKA, zdroj: z },
+        { typ: 'g', obr: obr('t-les2'), nadpis: 'Za desať rokov<br>takmer 109-tisíc hektárov', velkost: 68, html: NASA_OTAZKA + `<div class="tmd" style="height:300px;background:linear-gradient(#03050900,#030509e8 40%)"></div>` + `<div style="left:72px;top:1130px;width:936px;font-size:35px;line-height:1.28;font-weight:700">V\u00a0tisícoch hektárov. Satelit nerozlíši ťažbu od vetra či\u00a0lykožrúta.</div>`, zdroj: z },
+        VYZVA_NASA,
+      ],
+      kontrola: Math.abs(sp - 108797) < 10,
+      text: `Koľko lesa na Slovensku ubudlo?\n\nSatelitné snímky ukazujú, že v rokoch 2016 až 2025 zmizli stromy z takmer 109-tisíc hektárov. Je to asi 4,6 % plochy, kde rástli v roku 2000.\n\nPodľa krajov, v tisícoch hektárov:\n${K.map(([n, v]) => `• ${n}: ${cis(v / 1000, 1)}`).join('\n')}\n\nPozor na dve veci. Satelit nerozlíši ťažbu od vetra, lykožrúta či výstavby. A na mnohých miestach už rastie nový les, ktorý toto číslo nezachytáva.\n\nAko vyzerá les pri vás?\n\nZdroj: Hansen/UMD/Google/USGS/NASA, Global Forest Change 2025 (CC BY 4.0), vlastný výpočet`,
+      tagy: `${TAGY} #les #priroda #satelit`,
+      popisy: ['Školská tabuľa so stromami, pňami a otázkou, koľko lesa ubudlo.', `Pásy na tabuli, tisíce hektárov podľa krajov: ${K.map(([n, v]) => `${n} ${cis(v / 1000, 1)}`).join(', ')}.`, 'Výzva: napíš otázku do komentára.'],
+    };
+  },
+  // Koniec príspevkov 1. až 14. 3. 2027
 };
