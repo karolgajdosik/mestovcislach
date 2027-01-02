@@ -2,7 +2,7 @@
 Predpona fm- je povinná. Videá 1080 × 1920 sa hýbu od prvej snímky: ziv() vykreslí celý obraz v prvej polohe a výrez s ostatnými polohami
 (socialne/grafika/fm-<n>.jpg, fm-<n>-p.jpg, súradnice v fm-pohyb.json), prehráva ich POHYB.polohy v reels.js.
 Videá: jed jdl des mil jas str slb guv lim rob lis krz vla ins ste dop ozn ref vyz zad pok zap.
-Príspevky 1080 × 1350 (dvojice s 1 a 2): zak okv kde cna sta pam sus zen tel par dem spr obc dni."""
+Malým vlajkám na budovách dokreslí znak znak.py. Príspevky 1080 × 1350 (dvojice s 1 a 2): zak okv kon cna sta pam sus zen tel par dem spr obc dni."""
 from importlib import import_module
 globals().update({k:v for k,v in vars(import_module('f4')).items() if not k.startswith('__')})
 from PIL import Image

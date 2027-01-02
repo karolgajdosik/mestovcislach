@@ -99,15 +99,15 @@ export const MAREC = {
     };
   },
   'zeny-a-volby': () => {
-    const b = body('fm-zen2'), z = 'Zdroj: TASR a Slovenská národná knižnica';
+    const b = body('fm-zen2'), z = 'Zdroj: TASR a Slovenská<br>národná knižnica';
     return {
       snimky: [
-        s('zen1', 'Odkedy volia<br>ženy parlament?', veta('Prvé voľby do parlamentu Československa boli v roku 1920.', 1060), z, 94),
-        s('zen2', 'Koľko ich zvolili?', veta('Toľko ich bolo v prvom zvolenom Národnom zhromaždení.', 1120), z, 96, [popis(b.a, '12', 'poslankýň', '#ffd27a', 975, 66, 34), popis(b.b, '3', 'senátorky', '#7fe9cf', 975, 66, 34)]),
+        s('zen1', 'Odkedy volia ženy?', veta('Prvé voľby do parlamentu Československa boli v roku 1920.', 1060), z, 92),
+        s('zen2', 'Koľko ich zvolili?', veta('Toľko ich bolo v prvom zvolenom Národnom zhromaždení.', 1092), z, 96, [popis(b.a, '12', 'poslankýň', '#ffd27a', 975, 66, 34), popis(b.b, '3', 'senátorky', '#7fe9cf', 975, 66, 34)]),
       ],
       kontrola: 12 + 3 === 15,
       text: 'Dnes je Medzinárodný deň žien. Viete, odkedy môžu ženy u nás voliť parlament?\n\nPrvé voľby do Národného zhromaždenia Československa sa konali 18. apríla 1920. Voliť mohli muži aj ženy od 21 rokov a voliť bolo dokonca povinné. Československo patrilo medzi prvé krajiny, ktoré ženám toto právo dali.\n\nV novom parlamente zasadlo 12 poslankýň a 3 senátorky.\n\nRozprávala vám o tom niekedy stará mama?\n\nZdroj: TASR a Slovenská národná knižnica, Česká televízia',
-      tagy: `${TAGY} #mdz #zeny #historia`,
+      tagy: `${TAGY} #mdz #zeny`,
       popisy: ['Štyri ženy v dlhých sukniach a klobúkoch čakajú pri volebnej schránke, nad nimi nápis 18. apríl 1920.', 'Dvanásť žien na väčšom a tri na menšom stupni.'],
     };
   },
@@ -151,11 +151,11 @@ export const MAREC = {
     };
   },
   'spravne-sudy': () => {
-    const z = 'Zdroj: zákon č. 371/2004 Z. z., § 3a a 4a', b = body('fm-spr2'), k = (i, t, f, dx, dy) => [STRED(`<b style="font-size:34px;color:${f}">${t}</b>`), b[`m${i}`][0] + dx, b[`m${i}`][1] + dy, 34, f];
+    const z = 'Zdroj: zákon č. 371/2004 Z. z.,<br>§ 3a a § 4a', b = body('fm-spr2'), k = (i, t, f, dx, dy) => [STRED(`<b style="font-size:34px;color:${f}">${t}</b>`), b[`m${i}`][0] + dx, b[`m${i}`][1] + dy, 34, f];
     return {
       snimky: [
         s('spr1', 'Kto rozhodne<br>spor s úradom?', veta('Správny súd. Na Slovensku sú tri.', 1085), z, 98),
-        s('spr2', 'Ktorý je váš?', veta('Nad nimi je Najvyšší správny súd v Bratislave.', 1085), z, 108, [k(0, 'Bratislava', '#ffd27a', 75, 190), k(1, 'Banská Bystrica', '#7fe9cf', 10, -130), k(2, 'Košice', '#a9c4ff', 20, 165)]),
+        s('spr2', 'Ktorý je váš?', veta('Nad nimi je Najvyšší správny súd v Bratislave.', 1070), z, 108, [k(0, 'Bratislava', '#ffd27a', 75, 190), k(1, 'Banská Bystrica', '#7fe9cf', 10, -130), k(2, 'Košice', '#a9c4ff', 20, 165)]),
       ],
       kontrola: true,
       text: 'Myslíte si, že úrad rozhodol nesprávne? Jeho rozhodnutie môže preskúmať správny súd. Sú tri:\n\n• Bratislava pre Bratislavský, Trnavský a Nitriansky kraj\n• Banská Bystrica pre Banskobystrický, Žilinský a Trenčiansky kraj\n• Košice pre Košický a Prešovský kraj\n\nNad nimi stojí Najvyšší správny súd so sídlom v Bratislave. Pred žalobou treba spravidla využiť odvolanie na úrade.\n\nVedeli ste, ktorý súd patrí vám?\n\nZdroj: zákon č. 371/2004 Z. z. o sídlach a obvodoch súdov, § 3a a § 4a, zákon č. 162/2015 Z. z. Správny súdny poriadok',

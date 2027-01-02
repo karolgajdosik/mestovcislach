@@ -22,7 +22,7 @@ export const MAREC = {
     tagy: `${TAGY} #jedlo #cisla #vedeliste`,
   }),
   'fakticka/po-zaverecnej': () => ({
-    obraz: kviz('des', 'Je 22:00 a vy stojíte v rade. Môžete ešte voliť?', ['Áno', 'Nie', 'Len so svedkom'], 0, 'Stačí byť v miestnosti alebo pred ňou.', 'zákon č. 180/2014 Z. z., § 28', { velkostNadpisu: 80, krok: true, beh: 6, posun: -230 }),
+    obraz: kviz('des', 'Je 22:00 a vy stojíte v rade. Môžete ešte voliť?', ['Áno', 'Nie', 'Len so svedkom'], 0, 'Stačí byť v miestnosti alebo pred ňou.', 'zákon č. 180/2014 Z. z., § 28', { velkostNadpisu: 80, krok: true, beh: 2.3, plav: 0.035, posun: -230 }),
     text: 'Volebný deň sa končí, no pred vami je ešte desať ľudí. Stihnete to?\n\nÁno. Keď čas na hlasovanie uplynie, hlasovať môžu všetci, ktorí sú už vo volebnej miestnosti alebo pred ňou. Až potom sa miestnosť zavrie a predseda komisie vyhlási hlasovanie za skončené.\n\nKto príde neskôr, už hlasovať nemôže.\n\nTipli ste si správne?\n\nZdroj: zákon č. 180/2014 Z. z. o podmienkach výkonu volebného práva, § 28',
     tagy: `${TAGY} #kviz #volby #vedeliste`,
     cas: '19:23',
@@ -51,12 +51,12 @@ export const MAREC = {
     cas: '19:23',
   }),
   'fakticka/guverner-narodnej-banky': () => ({
-    obraz: ziva('guv', 'Ako sa stať guvernérom Národnej banky?', 'Cesta vedie cez tri úrady.', 'Jedno obdobie trvá šesť rokov, najviac dve.', 'zákon č. 566/1992 Zb., § 7', { velkostNadpisu: 82, posun: 20, beh: 3.6, krok: true, kedyBody: 2.7, krokBody: 1.0, vy: 1345, body: pri('guv', [['t0', '', '1. vláda<br>navrhne', '#7fe9cf', 0, 130], ['t1', '', '2. parlament<br>schváli', '#a9c4ff', 0, 155], ['t2', '', '3. prezident<br>vymenuje', '#ffd27a', 0, 180]], 50, 34) }),
+    obraz: ziva('guv', 'Ako sa stať guvernérom Národnej banky?', 'Cesta vedie cez tri úrady.', 'Jedno obdobie trvá šesť rokov, najviac dve.', 'zákon č. 566/1992 Zb., § 7', { velkostNadpisu: 82, posun: 20, beh: 1.9, krok: true, kedyBody: 2.7, krokBody: 1.0, vy: 1345, body: pri('guv', [['t0', '', '1. vláda<br>navrhne', '#7fe9cf', 0, 130], ['t1', '', '2. parlament<br>schváli', '#a9c4ff', 0, 155], ['t2', '', '3. prezident<br>vymenuje', '#ffd27a', 0, 180]], 50, 34) }),
     text: 'Guvernér vedie Národnú banku Slovenska. Kto o ňom rozhoduje?\n\n1. Vláda navrhne kandidáta.\n2. Národná rada návrh schváli.\n3. Prezident guvernéra vymenuje.\n\nFunkčné obdobie trvá 6 rokov a ten istý človek môže mať najviac 2 také obdobia. Musí mať vysokú školu a aspoň päť rokov praxe v oblasti meny alebo financií.\n\nVedeli ste, že to ide cez tri úrady?\n\nZdroj: zákon č. 566/1992 Zb. o Národnej banke Slovenska, § 7',
     tagy: `${TAGY} #banka #peniaze #vedeliste`,
   }),
   'fakticka/bez-limitu': () => ({
-    obraz: kviz('lim', 'Kto smie v parlamente hovoriť bez limitu?', ['Predseda klubu', 'Minister', 'Prezident'], 2, 'Aj predseda vlády a predseda parlamentu.', 'zákon č. 350/1996 Z. z., § 28', { velkostNadpisu: 78, posun: -210, krok: true, beh: 4 }),
+    obraz: kviz('lim', 'Kto smie v parlamente hovoriť bez limitu?', ['Predseda klubu', 'Minister', 'Prezident'], 2, 'Aj predseda vlády a predseda parlamentu.', 'zákon č. 350/1996 Z. z., § 28', { velkostNadpisu: 78, posun: -210, krok: true, beh: 2.3, plav: 0.05 }),
     text: 'Poslancov v rozprave stráži časomer. Kto ho mať nemusí?\n\nPrezident, predseda vlády a predseda Národnej rady. Keď požiadajú o slovo, zákon im rečnícky čas neobmedzuje. Členovia vlády a podpredsedovia parlamentu majú k jednej veci spravidla spolu 20 minút.\n\nVýnimkou je napríklad minister, o ktorom sa rokuje pri vyslovení nedôvery. Ten limit nemá.\n\nTipli ste si správne?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 28',
     tagy: `${TAGY} #kviz #narodnarada #vedeliste`,
     cas: '19:23',
@@ -75,7 +75,7 @@ export const MAREC = {
 
   // 8. až 14. marca
   'fakticka/dva-podpisy': () => ({
-    obraz: ziva('krz', 'Kedy prezidentovi nestačí vlastný podpis?', 'Keď vyhlási amnestiu, musí podpísať aj vláda.', 'Zodpovednosť potom nesie vláda.', 'Ústava SR, čl. 102', { velkostNadpisu: 82, kedyVeta: 2.9 }),
+    obraz: ziva('krz', 'Kedy prezidentovi nestačí vlastný podpis?', 'Amnestiu musí podpísať aj vláda.', 'Zodpovedá za to potom vláda.', 'Ústava SR, čl. 102', { velkostNadpisu: 82, kedyVeta: 2.9, krok: true }),
     text: 'Prezident rozhoduje o mnohom sám. Pri niektorých veciach však jeho podpis nestačí.\n\nDruhý podpis treba:\n• pri amnestii\n• pri prijímaní, poverovaní a odvolávaní vedúcich diplomatických misií, napríklad veľvyslancov\n• pri rozhodnutiach hlavného veliteľa ozbrojených síl\n\nPridá ho predseda vlády alebo minister, ktorého poveril. Za také rozhodnutie potom zodpovedá vláda. Odborne sa to volá kontrasignácia.\n\nPočuli ste už toto slovo?\n\nZdroj: Ústava Slovenskej republiky, čl. 102 ods. 1 a 2',
     tagy: `${TAGY} #prezident #ustava #vedeliste`,
     cas: '19:23',
@@ -86,13 +86,13 @@ export const MAREC = {
     tagy: `${TAGY} #kviz #vlajka #vedeliste`,
   }),
   'fakticka/parlamentny-institut': () => ({
-    obraz: ziva('ins', 'Kto poslancom hľadá informácie?', 'Parlamentný inštitút. Patrí ku kancelárii parlamentu.', 'Pomáha s informáciami aj vzdelávaním.', 'zákon č. 350/1996 Z. z., § 144', { velkostNadpisu: 92, kedyVeta: 2.9 }),
+    obraz: ziva('ins', 'Kto poslancom hľadá informácie?', 'Parlamentný inštitút. Patrí ku kancelárii parlamentu.', 'Pomáha s informáciami aj vzdelávaním.', 'zákon č. 350/1996 Z. z., § 144', { velkostNadpisu: 92, kedyVeta: 2.9, krok: true }),
     text: 'Poslanec hlasuje o daniach, lesoch aj nemocniciach. Kto mu k tomu nájde informácie?\n\nNárodná rada má na to vlastné pracovisko, Parlamentný inštitút. Je súčasťou jej kancelárie a podľa zákona plní informačné a vzdelávacie úlohy, ktoré súvisia s činnosťou parlamentu a poslancov.\n\nVedeli ste, že parlament má vlastný inštitút?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 144',
     tagy: `${TAGY} #narodnarada #vedeliste`,
     cas: '19:23',
   }),
   'fakticka/na-stene': () => ({
-    obraz: kviz('ste', 'Čo musí byť na stene volebnej miestnosti?', ['Vlajka a štátny znak', 'Portrét prezidenta', 'Mapa Slovenska'], 0, 'Patria na čelnú stenu.', 'zákon č. 180/2014 Z. z., § 22', { velkostNadpisu: 84, posun: -130 }),
+    obraz: kviz('ste', 'Čo musí byť na stene volebnej miestnosti?', ['Vlajka a štátny znak', 'Portrét prezidenta', 'Mapa Slovenska'], 0, 'Patria na čelnú stenu.', 'zákon č. 180/2014 Z. z., § 22', { velkostNadpisu: 84, posun: -55 }),
     text: 'Prídete voliť a pozriete sa na čelnú stenu. Čo tam musí byť?\n\nŠtátna vlajka a štátny znak. Zákon presne vymenúva aj ďalšie vybavenie: volebnú schránku, prenosnú schránku, schránku na nepoužité lístky, zoznam voličov, dosť lístkov a nepriehľadné obálky.\n\nPri vchode má byť nápis volebná miestnosť a číslo okrsku.\n\nTipli ste si správne?\n\nZdroj: zákon č. 180/2014 Z. z. o podmienkach výkonu volebného práva, § 22',
     tagy: `${TAGY} #kviz #volby #vedeliste`,
     cas: '19:23',
@@ -103,24 +103,24 @@ export const MAREC = {
     tagy: `${TAGY} #doprava #cisla #vedeliste`,
   }),
   'fakticka/oznamenie-o-volbach': () => ({
-    obraz: kviz('ozn', 'Dokedy vám musí prísť oznámenie o voľbách?', ['5 dní vopred', '10 dní vopred', '25 dní vopred'], 2, 'Dostane ho každá domácnosť.', 'zákon č. 180/2014 Z. z., § 21', { velkostNadpisu: 82, posun: -220, beh: 5 }),
+    obraz: kviz('ozn', 'Dokedy vám musí prísť oznámenie o voľbách?', ['5 dní vopred', '10 dní vopred', '25 dní vopred'], 2, 'Dostane ho každá domácnosť.', 'zákon č. 180/2014 Z. z., § 21', { velkostNadpisu: 82, posun: -220, beh: 3.4, krok: true }),
     text: 'Kedy najneskôr má byť oznámenie o voľbách vo vašej schránke?\n\nObec ho musí doručiť do každej domácnosti najneskôr 25 dní predo dňom volieb. Nájdete v ňom čas konania, číslo okrsku, volebnú miestnosť aj to, ako upraviť hlasovací lístok.\n\nAk vám neprišlo, opýtajte sa na obecnom úrade.\n\nTipli ste si správne?\n\nZdroj: zákon č. 180/2014 Z. z. o podmienkach výkonu volebného práva, § 21 ods. 3',
     tagy: `${TAGY} #kviz #volby #obec`,
     cas: '19:23',
   }),
   'fakticka/referendum-znova': () => ({
-    obraz: kviz('ref', 'Kedy sa dá zopakovať rovnaké referendum?', ['O rok', 'O tri roky', 'O päť rokov'], 1, 'Najskôr tri roky po tom poslednom.', 'Ústava SR, čl. 99', { velkostNadpisu: 84, posun: -200, beh: 2.4 }),
+    obraz: kviz('ref', 'Kedy sa dá zopakovať rovnaké referendum?', ['O rok', 'O tri roky', 'O päť rokov'], 1, 'Najskôr tri roky po tom poslednom.', 'Ústava SR, čl. 99', { velkostNadpisu: 84, posun: -200, beh: 2, krok: true }),
     text: 'Referendum dopadlo inak, ako ste chceli. Kedy sa môže tá istá otázka položiť znova?\n\nNajskôr po uplynutí troch rokov od jeho vykonania. Hovorí to ústava.\n\nRovnaké tri roky chránia aj platný výsledok. Až potom ho môže Národná rada zmeniť alebo zrušiť svojím ústavným zákonom.\n\nTipli ste si správne?\n\nZdroj: Ústava Slovenskej republiky, čl. 99',
     tagy: `${TAGY} #kviz #referendum #ustava`,
     cas: '19:23',
   }),
   'fakticka/rad-bieleho-dvojkriza': () => ({
-    obraz: kviz('vyz', 'Komu sa udeľuje Rad Bieleho dvojkríža?', ['Vojakom', 'Občanom iných štátov', 'Športovcom'], 1, 'Za mimoriadne zásluhy o Slovensko.', 'zákon č. 522/2008 Z. z., § 3', { velkostNadpisu: 88, posun: -140 }),
+    obraz: kviz('vyz', 'Komu sa udeľuje Rad Bieleho dvojkríža?', ['Vojakom', 'Občanom iných štátov', 'Športovcom'], 1, 'Za mimoriadne zásluhy o Slovensko.', 'zákon č. 522/2008 Z. z., § 3', { velkostNadpisu: 88, posun: -165 }),
     text: 'Slovensko má vyznamenanie, ktoré Slovák podľa zákona nedostane. Ktoré?\n\nRad Bieleho dvojkríža. Udeľuje sa občanom iných štátov, ktorí sa mimoriadne zaslúžili o vzťahy so Slovenskom alebo o jeho dobré meno v zahraničí.\n\nVyznamenania udeľuje prezident. Na obrázku je voľná ilustrácia, nie presná podoba radu.\n\nTipli ste si správne?\n\nZdroj: zákon č. 522/2008 Z. z. o vyznamenaniach Slovenskej republiky, § 3, Ústava Slovenskej republiky, čl. 102',
     tagy: `${TAGY} #kviz #prezident #vedeliste`,
   }),
   'fakticka/zadrzanie-48-hodin': () => ({
-    obraz: kviz('zad', 'Ako dlho môže polícia držať zadržaného?', ['24 hodín', '48 hodín', '7 dní'], 1, 'Potom ho pustia alebo odovzdajú súdu.', 'Ústava SR, čl. 17', { velkostNadpisu: 86, posun: -170, krok: true, beh: 4 }),
+    obraz: kviz('zad', 'Ako dlho môže polícia držať zadržaného?', ['24 hodín', '48 hodín', '7 dní'], 1, 'Potom ho pustia alebo odovzdajú súdu.', 'Ústava SR, čl. 17', { velkostNadpisu: 86, posun: -150, krok: true, beh: 2.3 }),
     text: 'Polícia niekoho zadrží. Ako dlho ho môže držať, kým o ňom rozhodne súd?\n\nNajviac 48 hodín, pri trestných činoch terorizmu 96 hodín. Dovtedy ho musí prepustiť alebo odovzdať súdu.\n\nZadržaný sa musí ihneď dozvedieť prečo a musí dostať možnosť vyjadriť sa. Sudca má potom ďalší čas na to, aby ho vypočul a rozhodol o väzbe.\n\nTipli ste si správne?\n\nZdroj: Ústava Slovenskej republiky, čl. 17 ods. 3',
     tagy: `${TAGY} #kviz #ustava #prava`,
     cas: '19:23',
@@ -131,7 +131,7 @@ export const MAREC = {
     tagy: `${TAGY} #hlasovanie #narodnarada #vedeliste`,
   }),
   'fakticka/zapisnica-zo-schodze': () => ({
-    obraz: ziva('zap', 'Zapisuje niekto každé slovo poslancov?', 'Áno. Z každej schôdze je doslovná zápisnica.', 'Prepisy si môže prečítať každý.', 'zákon č. 350/1996 Z. z., § 41', { velkostNadpisu: 84, kedyVeta: 2.9 }),
+    obraz: ziva('zap', 'Zapisuje niekto každé slovo poslancov?', 'Áno, vzniká doslovná zápisnica.', 'Prepisy si môže prečítať každý.', 'zákon č. 350/1996 Z. z., § 41', { velkostNadpisu: 84, kedyVeta: 2.9, posun: 72, vy: 1340 }),
     text: 'Zostane po vystúpení v parlamente niečo aj o desať rokov?\n\nÁno. Z každej schôdze vzniká doslovná zápisnica a jej súčasťou je prepis zvukového záznamu. Je v nej aj to, kto schôdzu viedol, koľko poslancov prišlo, kto vystúpil a ako sa hlasovalo. Potom sa archivuje.\n\nPrepisy sú na webe Národnej rady. Práve z nich rátame, aké slová v sále znejú najčastejšie.\n\nČítali ste už niekedy takýto prepis?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 41, nrsr.sk',
     tagy: `${TAGY} #narodnarada #rozprava #vedeliste`,
     cas: '19:23',

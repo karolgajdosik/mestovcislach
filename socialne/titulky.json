@@ -136,5 +136,11 @@
   "fakticka/jaskyne": {"scena": "fm-jas", "text": ["Jaskyne", "Komu patria?"], "vyrez": [200, 930, 640, 1290]},
   "fakticka/slub-prezidenta": {"scena": "fm-slb", "text": ["Sľub prezidenta", "Do čích rúk?"], "vyrez": [200, 880, 500, 1260]},
   "fakticka/bez-limitu": {"scena": "fm-lim", "text": ["Bez limitu", "Kto tak smie?"], "vyrez": [150, 830, 530, 1260]},
-  "fakticka/nepouzite-listky": {"scena": "fm-lis", "text": ["Nepoužité lístky", "Kam s nimi?"], "vyrez": [180, 900, 560, 1240]}
+  "fakticka/nepouzite-listky": {"scena": "fm-lis", "text": ["Nepoužité lístky", "Kam s nimi?"], "vyrez": [180, 900, 560, 1240]},
+  "fakticka/vlajka-vlavo": {"scena": "fm-vla", "text": ["Štátna vlajka", "Kam patrí?"], "vyrez": [180, 900, 560, 1290]},
+  "fakticka/na-stene": {"scena": "fm-ste", "text": ["Dva rámy", "Čo v nich visí?"], "vyrez": [180, 900, 440, 1280]},
+  "fakticka/oznamenie-o-volbach": {"scena": "fm-ozn", "text": ["Oznámenie", "Dokedy príde?"], "vyrez": [120, 960, 620, 1250]},
+  "fakticka/referendum-znova": {"scena": "fm-ref", "text": ["To isté referendum", "Kedy znova?"], "vyrez": [200, 880, 560, 1260]},
+  "fakticka/rad-bieleho-dvojkriza": {"scena": "fm-vyz", "text": ["Štátny rad", "Kto ho dostane?"], "vyrez": [230, 850, 440, 1240]},
+  "fakticka/zadrzanie-48-hodin": {"scena": "fm-zad", "text": ["Zadržaný", "Na ako dlho?"], "vyrez": [150, 930, 520, 1180]}
 }

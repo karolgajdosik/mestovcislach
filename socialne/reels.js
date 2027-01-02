@@ -167,8 +167,9 @@ const POHYB={
    g.globalCompositeOperation='lighter';SV.forEach((s,j)=>{const[a,b,r]=Z.sv[j];ziar(g,s,x+a*m,y+b*m,r*m,.16+.12*Math.sin(t*3.4+j))});
    for(const p of P){const Y=(p.y-p.v*t+9)%1;ziar(g,SV[0]??(this.b??=bod('255,225,170')),1080*p.x+18*Math.sin(t*1.3+p.w),560+760*Y,p.r*3,.5*Math.sin(Math.PI*Y))}g.globalCompositeOperation='source-over'}}},
 };
+// plav = pomalé plávanie kamery tam, kde sa v scéne hýbe málo (0.03).
 // Strih: zabery = [[začiatok v s, priblíženie, (stred x, y vo výreze 0 až 1)], …], priblíženie 1 = celok, inak detail na pohyblivú časť scény. Vráti [m, x, y].
-const zaber=(o,t,Y,zakl)=>{const L=o.zabery??zakl,i=L.findLastIndex(z=>t>=z[0]),z=L[i],kon=L[i+1]?.[0]??13,u=(t-z[0])/(kon-z[0]),V=o.ziv.v,k=z[1]*(1+(i%2?-.045:.06)*u+(i%2?.045:0));
+const zaber=(o,t,Y,zakl)=>{const L=o.zabery??zakl,i=L.findLastIndex(z=>t>=z[0]),z=L[i],kon=L[i+1]?.[0]??13,u=(t-z[0])/(kon-z[0]),V=o.ziv.v,k=z[1]*(1+(i%2?-.045:.06)*u+(i%2?.045:0))*(1+(o.plav??0)*(1-Math.cos(t*1.7)));
  if(z[1]===1){const m=k;return[m,540*(1-m),(o.posun??0)+Y*(1-m)]}
  const cx=V[0]+V[2]*(z[2]??.5),cy=V[1]+V[3]*(z[3]??.5);return[k,Math.max(1080*(1-k),Math.min(0,540-cx*k)),Y-cy*k]};
 // Kvíz, v ktorom sa scéna hýbe a možnosti svietia od prvej snímky
