@@ -6,7 +6,7 @@ on:
     - cron: "17 5 10 1,12 *"
   workflow_dispatch:
   push:
-    branches: [main, "claude/project-thread-7n9av7"]
+    branches: [main]
     paths:
       - "scripts/zber_obce_poda.py"
       - ".github/workflows/obce-poda.yml"
