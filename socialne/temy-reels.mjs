@@ -2070,12 +2070,12 @@ export const REELS = {
     tagy: '#slovensko #doplatkyliekov #zdravie #rontgen #zaujimavosti',
   }),
   'doplatky/stlacanie-hrudnika': () => ({
-    obraz: { typ: 'kviz3d', scena: ['m1-kpr-0', 'm1-kpr'], posun: -200, zabery: ZABERY.kpr, nadpis: 'Ako rýchlo stláčať hrudník pri oživovaní?', velkostNadpisu: 82, moznosti: ['30-krát za minútu', '60-krát za minútu', '100 až 120-krát za minútu'], spravna: 2, vysvetlenie: 'Do hĺbky 5 až 6 centimetrov. Volaj 155.', zdroj: 'Zdroj: Európska resuscitačná rada' },
+    obraz: { typ: 'kviz3d', scena: ['m1-kpr-0', 'm1-kpr'], posun: -200, zabery: ZABERY.kpr, nadpis: 'Ako rýchlo stláčať hrudník pri oživovaní?', velkostNadpisu: 82, moznosti: ['30-krát za minútu', '60-krát za minútu', '100 až 120-krát za minútu'], spravna: 2, vysvetlenie: 'Do hĺbky 5 až 6 centimetrov. Volaj\u00a0155.', zdroj: 'Zdroj: Európska resuscitačná rada' },
     text: 'Človek pred tebou odpadne, nereaguje a nedýcha normálne. Čo teraz?\n\n1. Volaj 155 a zapni si hlasitý odposluch.\n2. Ruky daj na stred hrudníka.\n3. Stláčaj 100 až 120-krát za minútu, do hĺbky 5 až 6 centimetrov.\n4. Neprestávaj, kým nepríde pomoc. Keď je pri tebe niekto ďalší, striedajte sa.\n\nJe to rýchlejšie, než si väčšina ľudí myslí, skoro dva razy za sekundu. Operátor na linke ti bude rátať. Dýchať z úst do úst nemusíš, ak to nevieš.\n\nBáť sa netreba. Človeku, ktorý nedýcha, pomôže aj nedokonalé stláčanie viac než žiadne.\n\nUložil si si tento príspevok?\n\nZdroj: odporúčania Európskej resuscitačnej rady (ERC)',
     tagy: '#slovensko #doplatkyliekov #kviz #prvapomoc #resuscitacia',
   }),
   'doplatky/pismeno-atc': () => ({
-    obraz: { typ: 'scena', scena: ['m1-atc-0', 'm1-atc'], posun: 10, zabery: ZABERY.atc, nadpis: 'Čo znamená prvé písmeno v ATC kóde?', velkostNadpisu: 84, vy: 1385, veta: 'Časť tela, na ktorú liek pôsobí.', zaver: 'Písmeno C je srdce a cievy, N nervy.', zdroj: 'Zdroj: WHO, ATC klasifikácia' },
+    obraz: { typ: 'scena', scena: ['m1-atc-0', 'm1-atc'], posun: 10, zabery: ZABERY.atc, nadpis: 'Čo znamená prvé písmeno v ATC kóde?', velkostNadpisu: 84, vy: 1385, veta: 'Časť tela, na ktorú liek pôsobí.', zaver: 'Písmeno C je srdce a\u00a0cievy, N\u00a0sú nervy.', zdroj: 'Zdroj: WHO, ATC klasifikácia' },
     text: 'Každý liek má okrem názvu aj ATC kód. Nájdeš ho v databázach liekov aj na našom webe. Prvé písmeno ti prezradí, na čo je.\n\nSkupín je štrnásť:\n• A: trávenie a látková výmena\n• B: krv\n• C: srdce a cievy\n• D: koža\n• G: pohlavné a močové orgány\n• H: hormóny\n• J: infekcie\n• L: nádory a imunita\n• M: svaly a kosti\n• N: nervová sústava\n• P: parazity\n• R: dýchanie\n• S: oči a uši\n• V: rôzne\n\nKód je rovnaký na celom svete. Keď majú dva lieky celý kód rovnaký, majú aj rovnakú účinnú látku. O zámene sa však vždy poraď s lekárnikom.\n\nAkým písmenom sa začína ten tvoj?\n\nZdroj: Svetová zdravotnícka organizácia, ATC klasifikácia',
     tagy: '#slovensko #doplatkyliekov #lieky #atc #lekaren',
   }),

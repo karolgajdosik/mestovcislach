@@ -136,9 +136,9 @@
   "doplatky/preockovanie-tetanu": {"scena": "m1-tet", "text": ["Tetanus", "Kedy preočkovať?"], "vyrez": [110, 980, 620, 1340]},
   "doplatky/kto-je-patolog": {"scena": "m1-pat", "text": ["Pod mikroskopom", "Kto to skúma?"], "vyrez": [150, 940, 660, 1370]},
   "doplatky/ekg-od-kolkych": {"scena": "m1-ekg", "text": ["Vyšetrenie EKG", "Od koľkých rokov?"], "vyrez": [110, 940, 540, 1370]},
-  "doplatky/kto-lieci-hlas": {"scena": "m1-fon", "text": ["Chrapot a hlas", "Kto ich lieči?"], "vyrez": [90, 1000, 510, 1400]},
+  "doplatky/kto-lieci-hlas": {"scena": "m1-fon", "text": ["Poruchy hlasu", "Kto ich lieči?"], "vyrez": [90, 1000, 510, 1400]},
   "doplatky/kto-operuje-celust": {"scena": "m1-cel", "text": ["Zlomená čeľusť", "Kto ju operuje?"], "vyrez": [50, 1030, 800, 1330]},
   "doplatky/kto-operuje-cievy": {"scena": "m1-cie", "text": ["Upchaté cievy", "Kto ich operuje?"], "vyrez": [90, 990, 730, 1340]},
-  "doplatky/stlacanie-hrudnika": {"scena": "m1-kpr", "text": ["Stláčanie hrudníka", "Ako rýchlo?"], "vyrez": [140, 930, 540, 1380]},
+  "doplatky/stlacanie-hrudnika": {"scena": "m1-kpr", "text": ["Stláčanie hrudníka", "Ako rýchlo?"], "vyrez": [140, 930, 440, 1380]},
   "doplatky/kto-osetri-zlomeninu": {"scena": "m1-ura", "text": ["Zlomená ruka", "Kto ju ošetrí?"], "vyrez": [80, 1000, 600, 1390]}
 }

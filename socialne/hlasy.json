@@ -1397,7 +1397,7 @@
   ],
   "reels-doplatky/vyjazd-zachranky": [
     [0.3, "Do koľkých minút od pokynu musí sanitka vyraziť?", "Do koľkých minút od pokynu musí sanitka vyraziť?"],
-    [6.7, "Do dvoch minút. Počíta sa to od pokynu operačného strediska.", "Do 2 minút. Počíta sa to od pokynu operačného strediska."]
+    [6.7, "Do dvoch minút. Počíta sa to od pokynu operačného strediska.", "Do dvoch minút. Počíta sa to od pokynu operačného strediska."]
   ],
   "reels-doplatky/co-je-negativny-vysledok": [
     [0.3, "Negatívny výsledok. Je to zlé?", "Negatívny výsledok. Je to zlé?"],
@@ -1447,7 +1447,7 @@
   ],
   "reels-doplatky/kto-operuje-celust": [
     [0.3, "Kto operuje zlomenú čeľusť?", "Kto operuje zlomenú čeľusť?"],
-    [6.7, "Čeľustný chirurg. Venuje sa aj ďalším zraneniam tváre.", "Čeľustný chirurg. Venuje sa aj ďalším zraneniam tváre."]
+    [6.7, "Čeľustný chirurg. Ošetrí aj ďalšie zranenia tváre.", "Čeľustný chirurg. Ošetrí aj ďalšie zranenia tváre."]
   ],
   "reels-doplatky/kto-operuje-cievy": [
     [0.3, "Kto operuje upchaté cievy?", "Kto operuje upchaté cievy?"],
@@ -1460,7 +1460,7 @@
   "reels-doplatky/mapa-plastickych-chirurgov": [
     [0.3, "Kde ordinujú plastickí chirurgovia?", "Kde ordinujú plastickí chirurgovia?"],
     [3.8, "V dvadsiatich piatich mestách. Tam je náplasť.", "V 25 mestách. Tam je náplasť."],
-    [8.5, "Päťdesiattri zo stotridsiatich troch ambulancií je v Bratislave.", "53 zo 133 ambulancií je v Bratislave."]
+    [8.5, "Päťdesiattri ambulancií je v Bratislave.", "53 ambulancií je v Bratislave."]
   ],
   "reels-doplatky/lokalna-alebo-celkova": [
     [0.3, "Lokálna alebo celková anestézia?", "Lokálna alebo celková anestézia?"],
@@ -1489,6 +1489,6 @@
   "reels-doplatky/ako-vidi-ultrazvuk": [
     [0.3, "Ako vidí ultrazvuk?", "Ako vidí ultrazvuk?"],
     [3.8, "Počúva ozvenu, podobne ako netopier.", "Počúva ozvenu, podobne ako netopier."],
-    [8.3, "Nepoužíva röntgenové lúče, preto sa robí aj v tehotenstve.", "Nepoužíva röntgenové lúče, preto sa robí aj v tehotenstve."]
+    [8.3, "Nemá röntgenové lúče. Robí sa aj v tehotenstve.", "Nemá röntgenové lúče. Robí sa aj v tehotenstve."]
   ]
 }
