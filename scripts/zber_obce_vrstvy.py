@@ -163,8 +163,10 @@ def obec_bodu(adresa: str, lat: float | None, lon: float | None) -> str | None:
         kand = PODLA_NAZVU.get(kluc(c2), [])
         kand = [k for k in kand if k in POL]
         if kand:
-            if len(kand) == 1 or lat is None:
+            if len(kand) == 1:
                 return kand[0]
+            if lat is None:  # viac obcí s rovnakým názvom a bez polohy: nevieme, ktorá to je
+                return None
             return min(kand, key=lambda k: math.dist(POL[k], (lat, lon)))
     if lat is not None:
         d, k = min((math.dist(p, (lat, lon)), k) for k, p in POL.items())

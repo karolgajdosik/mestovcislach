@@ -11,6 +11,7 @@ import Kalendar from '../../../../components/Kalendar.astro';
 import { kraje, obceKraja, odkaz, posledne, zmena10, km, webMesta, jeVacsia, idsPoslancov, kvizObce, urlObce, zmluvyObce, zmluvyInfo, obstaravanieObce, obstaravanieInfo, eurofondyObce, eiaObce, eiaWeb, KAT_EIA, hospodarenieObce, medianOkresu, medianPodobnych, skupinaVelkosti, SKUPINY_VELKOSTI, cistyDlh, type HospRok, nezamInfo, odpadInfo, skolyInfo, volbyInfo, pohybInfo, byvanieInfo, firmyInfo, sluzbyInfo, turizmusInfo, vlakyInfo, obyvateliaInfo, uzemieInfo, stupenUrbanizacie, URBANIZACIA, chraneneInfo, socialneInfo, okresyInfo, vekInfo, mesacneInfo, sodb2Info, kulturaInfo, wikiInfo, osmInfo, rozpocetInfo, t9Info, pamiatkyInfo, trasyInfo, historiaInfo, starosta22Info, klimaInfo, podaInfo, geologiaInfo, obrazkyInfo, maturitaInfo, ovzdusieInfo, jeMesto, type Obec } from '../../../../lib/obce';
 import { skrat, skratStrany } from '../../../../lib/zastupitelstvo';
 import StupenUrbanizacie from '../../../../components/StupenUrbanizacie.astro';
+import PolnohospodarskaPoda from '../../../../components/PolnohospodarskaPoda.astro';
 import Por from '../../../../components/Por.astro';
 import OdberEmail from '../../../../components/OdberEmail.astro';
 import PonukaNazov from '../../../../components/PonukaNazov.astro';
@@ -81,7 +82,7 @@ const hosp = hospodarenieObce(o.kod);
 const hRoky = hosp ? Object.keys(hosp).sort() : [];
 const hRok = hRoky[hRoky.length - 1];
 const hP = hosp && hRok ? hosp[hRok] : null;
-const obyvH = p?.[1] ?? 0;
+const obyvH = p?.[1] ?? mesacneInfo()?.obce?.[o.kod] ?? 0;
 const naOb = (v?: number) => (v != null && obyvH ? v / obyvH : null);
 const HUK: [string, keyof HospRok | 'cisty_dlh', string][] = [
   ['Daňové výnosy', 'danove_vynosy', 'hlavne podiel na dani z príjmov a daň z nehnuteľností'],
@@ -186,15 +187,7 @@ const uzI = uzemieInfo();
 const uz = uzI?.obce?.[o.kod] ?? null;
 const uzOkr = uzI?.okresy?.[o.okres] ?? {};
 const UZT: [string, string][] = [['les', 'Lesy'], ['orna', 'Orná pôda'], ['ttp', 'Lúky a pasienky'], ['zast', 'Zastavané plochy'], ['zahr', 'Záhrady'], ['vin', 'Vinice'], ['sad', 'Ovocné sady'], ['voda', 'Vodné plochy']];
-// poľnohospodárska pôda a plodiny (LPIS)
-const podI = podaInfo();
-const pod = podI?.obce?.[o.kod] ?? null;
-const PODT: [string, string][] = [['orna', 'Orná pôda'], ['ttp', 'Lúky a pasienky'], ['vin', 'Vinice'], ['sad', 'Ovocné sady'], ['ost', 'Iné (trvalé plodiny, chmeľnice)']];
-const podHa = pod ? Object.values(pod.k).reduce((a, b) => a + b, 0) : 0;
-const podPct = uz && podHa <= uz.ha ? (100 * podHa) / uz.ha : null;
-const podOkr = podI?.okresy?.[o.okres] ?? {};
-const podPl = pod?.vym ? Object.entries(pod.p ?? {}).filter(([k]) => k !== 'ine').map(([k, h]) => ({ k, n: podI!.plodiny[k] ?? k, h, pct: (100 * h) / pod.vym! })).slice(0, 8) : [];
-const ha = (n: number) => `${des(n, n < 100 ? 1 : 0)} ha`;
+const pod = podaInfo()?.obce?.[o.kod] ?? null; // poľnohospodárska pôda (LPIS) – komponent PolnohospodarskaPoda
 const chr = chraneneInfo()?.obce?.[o.kod] ?? null;
 // sociálne služby
 const socI = socialneInfo();
@@ -290,11 +283,11 @@ const ucasti = okresObce.map((x) => x.volby2026?.ucast?.ucast_pct).filter((x): x
 const ucOkr = ucasti.length >= 3 ? ucasti[Math.floor(ucasti.length / 2)] : null;
 const fakty: [number, string][] = [];
 {
-  const pocty = okresObce.map((x) => [x.kod, posledne(x.obyvatelia)?.[1] ?? 0] as const).sort((a_, b_) => b_[1] - a_[1]);
+  const pocty = okresObce.map((x) => [x.kod, posledne(x.obyvatelia)?.[1] ?? mesI?.obce?.[x.kod] ?? 0] as const).sort((a_, b_) => b_[1] - a_[1]);
   const por_ = pocty.findIndex(([k]) => k === o.kod) + 1;
   if (okresObce.length >= 5 && por_ === 1) fakty.push([9, `Najviac obyvateľov zo všetkých ${okresObce.length} obcí okresu ${o.okres}`]);
   else if (okresObce.length >= 10 && por_ >= 2 && por_ <= 3) fakty.push([4, `${por_}. najväčšia obec okresu ${o.okres} (z ${okresObce.length})`]);
-  else if (okresObce.length >= 10 && por_ === okresObce.length) fakty.push([6, `Najmenšia obec okresu ${o.okres} podľa počtu obyvateľov`]);
+  else if (okresObce.length >= 10 && por_ === okresObce.length && pocty[por_ - 1][1] > 0) fakty.push([6, `Najmenšia obec okresu ${o.okres} podľa počtu obyvateľov`]);
   if (z10 != null && Math.abs(z10) >= 8) fakty.push([5 + Math.abs(z10) / 5, z10 > 0 ? `Za 10 rokov pribudlo ${des(z10, 0)} % obyvateľov` : `Za 10 rokov ubudlo ${des(-z10, 0)} % obyvateľov`]);
   if (pam?.unesco) fakty.push([10, 'Súčasť svetového dedičstva UNESCO']);
   else if (pam && pam.n >= 30) fakty.push([4, `${fmt(pam.n)} pamiatkových objektov`]);
@@ -854,24 +847,7 @@ const temySc = [
     </section>
   )}
 
-  {pod && podI && (
-    <section class="card" id="poda">
-      <h2>Polia, lúky a plodiny {podI.rok}</h2>
-      <p class="pozn">V štátnej evidencii poľnohospodárskej pôdy je tu <strong>{ha(podHa)}</strong>{podPct != null ? <>, čo je <strong>{des(podPct, podPct < 10 ? 1 : 0)} %</strong> územia {mesto ? 'mesta' : 'obce'}</> : ''}.</p>
-      <ul class="ob-cisla">
-        {PODT.filter(([k]) => pod.k[k]).map(([k, n]) => <li><b>{ha(pod.k[k])}</b><span>{n}</span></li>)}
-      </ul>
-      {podPl.length > 0 && (
-        <>
-          <h3>Čo sa pestuje na ornej pôde</h3>
-          <ul class="ob-bary">
-            {podPl.map((x) => <li><span>{x.n}</span><span class="pruh" aria-hidden="true"><i style={`width:${x.pct.toFixed(1)}%`}></i></span><span class="num"><strong>{x.pct < 1 ? 'menej ako 1' : des(x.pct, 0)} %</strong> <Por x={x.pct} r={podOkr[x.k] ?? 0} kto="okres" /> <small>({ha(x.h)}, okres {des(podOkr[x.k] ?? 0, 0)} %)</small></span></li>)}
-          </ul>
-        </>
-      )}
-      <details class="zdroj"><summary>Zdroj a poznámky</summary><p>Zdroj: Pôdohospodárska platobná agentúra – LPIS {podI.rok}, <a href={podI.zdroj.diely} rel="noopener">diely pôdnych blokov</a> a <a href={podI.zdroj.uzivanie} rel="noopener">hranice užívania</a> (CC BY 4.0), vlastné spočítanie; hranice obcí © prispievatelia OpenStreetMap. Pole na hranici obcí sa delí podľa plochy. Plodiny sú z ornej pôdy, na ktorú poľnohospodári žiadali podpory{pod.vym ? ` (tu ${ha(pod.vym)})` : ''}; záhrady a neevidované políčka v údajoch nie sú. Čísla sa preto líšia od katastra, kde sa pôda vedie podľa úradného druhu pozemku.</p></details>
-    </section>
-  )}
+  <PolnohospodarskaPoda kod={o.kod} okres={o.okres} mesto={mesto} />
 
   {(celostatne.length > 0 || starsie.length > 0) && (
     <section class="card" id="volby-celostatne">
@@ -972,7 +948,7 @@ const temySc = [
           <p class="pozn">Výdavky spolu {eur(rozSpolu)}{obyvH ? `, t. j. ${fmt(Math.round(rozSpolu / obyvH))} € na obyvateľa` : ''} (bez splácania úverov). Rozpočet obcí sa nečlení podľa oblastí (školstvo, cesty…) – len podľa druhu výdavku.</p>
         </>
       )}
-      <details class="zdroj"><summary>Zdroj a poznámky</summary><p>Zdroj: <a href="https://www.registeruz.sk" rel="noopener">Register účtovných závierok</a> – individuálna účtovná závierka obce (bez obecných firiem){roz ? <>; <a href="https://rozpocet.sk" rel="noopener">Rozpočtový portál MF SR</a> – plnenie rozpočtu obce (skutočnosť)</> : ''}. Účtovný výsledok nie je to isté ako prebytok rozpočtu: zahŕňa napr. odpisy majetku. Na obyvateľa podľa počtu obyvateľov {p?.[0]}.</p></details>
+      <details class="zdroj"><summary>Zdroj a poznámky</summary><p>Zdroj: <a href="https://www.registeruz.sk" rel="noopener">Register účtovných závierok</a> – individuálna účtovná závierka obce (bez obecných firiem){roz ? <>; <a href="https://rozpocet.sk" rel="noopener">Rozpočtový portál MF SR</a> – plnenie rozpočtu obce (skutočnosť)</> : ''}. Účtovný výsledok nie je to isté ako prebytok rozpočtu: zahŕňa napr. odpisy majetku. Na obyvateľa podľa počtu obyvateľov {p?.[0] ?? `ku ${mesText}`}.</p></details>
     </section>
   )}
 

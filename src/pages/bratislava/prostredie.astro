@@ -4,6 +4,7 @@ import { temaRokov, cs } from '../../lib/scena-stranky';
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../../layouts/Base.astro';
+import PolnohospodarskaPoda from '../../components/PolnohospodarskaPoda.astro';
 
 const p = path.join(process.cwd(), 'data', 'ovzdusie-bratislava.json');
 const data = fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf-8')) : null;
@@ -52,7 +53,7 @@ const temySc = o ? [
   <ScenaStranky druh="ulica" temy={temySc}>
     <p class="kicker">Bratislava</p>
     <h1>Životné prostredie</h1>
-    <p class="lead">Hladina Dunaja, kvalita ovzdušia, chránená príroda, odpad a recyklácia, výsadba stromov a nahlásené čierne skládky.</p>
+    <p class="lead">Hladina Dunaja, kvalita ovzdušia, chránená príroda, polia a plodiny, odpad a recyklácia, výsadba stromov a nahlásené čierne skládky.</p>
   </ScenaStranky>
 
   <div id="dunaj">
@@ -139,6 +140,8 @@ const temySc = o ? [
       ))}
     </div>
   )}
+
+  <PolnohospodarskaPoda kod="582000" okres="Bratislava" mesto />
 
   {prostredie && (
     <div id="prostredie" data-odpad={grafOdpad} data-skladky={JSON.stringify(prostredie.cierne_skladky.body.map((b: any) => [b.lat, b.lon]))}>

@@ -36,6 +36,11 @@ jobs:
       den: ${{ steps.plan.outputs.den }}
     steps:
       - uses: actions/checkout@v7
+        with:  # stačia skripty a plán, videá netreba
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /socialne/**/*.json
       - id: plan
         env:
           REZIM: ${{ inputs.rezim || 'podla-planu' }}
@@ -61,6 +66,11 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v7
+        with:  # stačia skripty a plán, videá netreba
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /socialne/**/*.json
       - run: python3 scripts/socialne_cas.py cakaj "$KEDY"
         env:
           KEDY: ${{ needs.cas.outputs.kedy }}

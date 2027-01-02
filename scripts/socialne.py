@@ -28,6 +28,7 @@ import cisla
 import dohody
 import kvalita
 import socialne_cas
+import videa_sklad
 import zvuk
 
 API = "https://graph.facebook.com/v27.0"
@@ -613,6 +614,7 @@ def nekvalitne(w: Web, kusy: list[dict], dnes: dt.date) -> list[str]:
 
 def odtlacok_kusu(w: Web, p: dict) -> str:
     u, d = {"web": w.id}, w.priecinok / p["id"]
+    videa_sklad.zabezpec(d)
     subory = [f for f in (d / "video.mp4", d / "video-fb.mp4") if f.exists()] if w.reel else [d / f"{i + 1}.jpg" for i in range(len(p["popisy"]))]
     return dohody.odtlacok([text_facebook(u, p, bool(p.get("fb_odkaz"))), text_instagram(u, p), json.dumps(p.get("anketa")), str(p.get("nahlad_ms")), *([str(p["fb_partner"])] if p.get("fb_partner") else [])], p.get("spoluautori", []), subory)
 
@@ -817,7 +819,7 @@ def spusti(w: Web, rezim: str, token: str, stranka: str) -> bool:
     cesta = (w.priecinok / p["id"]).relative_to(KOREN).as_posix()
     zaklad = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{git('rev-parse', 'HEAD')}/{cesta}"
     if w.reel:
-        u["titulka"], u["video"] = f"{zaklad}/obal.jpg", f"{zaklad}/video.mp4"
+        u["titulka"], u["video"] = f"{zaklad}/obal.jpg", videa_sklad.verejna(w.priecinok / p["id"] / "video.mp4")
         chyby = zverejni(u, p, w.priecinok / p["id"] / "video.mp4", lambda q, popis: uloz(w, q, popis), SIETE_REELS)
         for c in chyby:
             print(f"::error::{w.nazov}, videá: {c}")
