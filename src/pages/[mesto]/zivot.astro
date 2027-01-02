@@ -4,6 +4,8 @@
 import ScenaStranky from '../../components/ScenaStranky.astro';
 import { temaRokov, cs } from '../../lib/scena-stranky';
 import Base from '../../layouts/Base.astro';
+import PolnohospodarskaPoda from '../../components/PolnohospodarskaPoda.astro';
+import { zoznam } from '../../lib/obce';
 import { MESTA, type Mesto } from '../../mesta';
 import { kriminalita, maZivot, ovzdusie, posledny, temy, ua, vlaky, mhd } from '../../lib/temy';
 
@@ -12,6 +14,7 @@ export function getStaticPaths() {
 }
 const { m } = Astro.props as { m: Mesto };
 const t = temy();
+const obec = zoznam().find((x) => x.nazov === m.nazov);
 const ovz = ovzdusie();
 const fmt = (n: number | null | undefined, k = 0) => (n == null ? '–' : n.toLocaleString('sk-SK', { maximumFractionDigits: k, minimumFractionDigits: 0 }));
 const graf = (o: object) => JSON.stringify(o);
@@ -96,13 +99,13 @@ const temySc = [
   ...temaRokov('Turisti', '#ff8a5c', prenoc, (v) => cs(v), { veta: (r) => `prenocovaní v hoteloch a penziónoch za rok ${r}.`, popis: 'Každý dom je jeden rok, výška je počet prenocovaní.' }),
 ];
 ---
-<Base title={`Život v meste – ${m.nazov} – mestovcislach.sk`} description={`${m.nazov}: školy a žiaci, doprava, kriminalita, kvalita ovzdušia, odpad, voda, kultúra a ceny bytov – porovnateľné údaje Štatistického úradu a EEA.`}>
+<Base title={`Život v meste – ${m.nazov} – mestovcislach.sk`} description={`${m.nazov}: školy a žiaci, doprava, kriminalita, kvalita ovzdušia, odpad, voda, polia a plodiny, kultúra a ceny bytov – porovnateľné údaje Štatistického úradu a EEA.`}>
   <ScenaStranky druh="ulica" temy={temySc}>
     <p class="kicker">Život v meste</p>
     <h1>Školy, doprava, bezpečnosť a prostredie <span translate="no">{m.v}</span></h1>
     <p class="lead">Rovnaké ukazovatele pre všetky krajské mestá zo Štatistického úradu SR a z meraní ovzdušia – porovnanie nájdete v <a href={`/porovnanie#${m.slug}`}>Porovnaní miest</a>.</p>
     <nav class="kotvy" aria-label="Časti stránky">
-      <a href="#skoly">Školy</a><a href="#doprava">Doprava</a><a href="#bezpecnost">Bezpečnosť</a><a href="#prostredie">Životné prostredie</a><a href="#kultura">Kultúra</a><a href="#byvanie">Bývanie</a>
+      <a href="#skoly">Školy</a><a href="#doprava">Doprava</a><a href="#bezpecnost">Bezpečnosť</a><a href="#prostredie">Životné prostredie</a><a href="#poda">Polia a plodiny</a><a href="#kultura">Kultúra</a><a href="#byvanie">Bývanie</a>
     </nav>
   </ScenaStranky>
 
@@ -215,6 +218,8 @@ const temySc = [
       <p class="zdroj">Priemer staníc SHMÚ v meste (len roky s aspoň 75 % platných hodinových meraní). Zdroj: <a href={ovz.zdroj.url}>Európska environmentálna agentúra</a> – overené a priebežné merania. Aktuálny stav: <a href={`/${m.slug}#teraz`}>Teraz v meste</a>.</p>
     </section>
   )}
+
+  {obec && <PolnohospodarskaPoda kod={obec.kod} okres={obec.okres} mesto />}
 
   <h2 class="sekcia" id="kultura">Kultúra a cestovný ruch</h2>
   <section class="kpis">

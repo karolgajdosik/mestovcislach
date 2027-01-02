@@ -315,7 +315,7 @@ let _his: { od: string; roky: string[]; obce: Record<string, (number | null)[]> 
 let _st22: { obce: Record<string, [string, string, number, number, number][]> } | null | undefined;
 /** LPIS (PPA): k = hektáre podľa kultúry, vym = orná pôda so známou plodinou (ha), p = hektáre plodín; okresy a sr.p v %. */
 export type Poda = { k: Record<string, number>; vym?: number; p?: Record<string, number> };
-let _pod: { rok: number; plodiny: Record<string, string>; zdroj: { nazov: string; diely: string; uzivanie: string }; okresy: Record<string, Record<string, number>>; obce: Record<string, Poda> } | null | undefined;
+let _pod: { rok: number; plodiny: Record<string, string>; zdroj: { nazov: string; diely: string; uzivanie: string }; sr: { k: Record<string, number>; vym: number; p: Record<string, number> }; okresy: Record<string, Record<string, number>>; obce: Record<string, Poda> } | null | undefined;
 let _kli: { obdobie: string; hotovo: boolean; sr: number[] | null; obce: Record<string, number[]> } | null | undefined;
 let _geo: { obce: Record<string, { n?: number; ha?: number; akt?: number; radon?: string }> } | null | undefined;
 export type ObrCommons = { u: string; a: string; l: string; lu: string; s: string };
