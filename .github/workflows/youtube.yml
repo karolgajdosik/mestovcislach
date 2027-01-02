@@ -52,6 +52,16 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
+          sparse-checkout-cone-mode: false  # videá kusov si skript stiahne sám (scripts/videa_sklad.py), ostatné nepotrebuje
+          sparse-checkout: |
+            /*
+            !/public/hlas/
+            !/socialne/prelety/**/*.m4s
+            !/socialne/prelety/**/*.mp4
+            !/socialne/web/*.mp4
+            !/socialne/reels*/**/*.mp4
+            !/socialne/youtube/**/*.mp4
+            !/socialne/filmy/**/*.mp4
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
