@@ -18,6 +18,9 @@ export function porovnaj(bolo, je, kontrola = true) {
   const a = holy(bolo ?? ''), b = holy(je ?? ''), novsie = dni(b).some((d, i) => d > (dni(a)[i] ?? d));
   if (/undefined|NaN|null/.test(b)) return { stav: 'neoverene', preco: 'výpočet vrátil prázdnu hodnotu' };
   if (a === b && kontrola !== false) return { stav: 'sedi' };
+  // Kus uvádza zoznam, ktorý v údajoch (ešte alebo už) nie je: čísla zo staršieho zoznamu ho potvrdiť nemôžu
+  const starsi = dni(b).findIndex((d, i) => d < (dni(a)[i] ?? d));
+  if (starsi >= 0) return { stav: 'neoverene', preco: `kus uvádza údaje z ${dni(a)[starsi]}, k dispozícii sú len staršie z ${dni(b)[starsi]}` };
   if (a.replace(DEN, '#') === b.replace(DEN, '#') && kontrola !== false) return { stav: 'datum' };
   let i = 0; while (i < a.length && a[i] === b[i]) i++;
   const z = Math.max(0, i - 30), ukaz = a === b ? { preco: 'číslo alebo scéna v obraze nesedí s údajmi (poistka kontrola)' } : { bolo: a.slice(z, i + 50), je: b.slice(z, i + 50) };

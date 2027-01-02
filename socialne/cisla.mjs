@@ -10,11 +10,13 @@ export function mesto(json) {
   return { json, ludi, obce: zoznam.map((o) => ({ ...o, l: ludi(o.kod) })), vek: Object.values(vek).map((v) => ({ deti: skupina(v, 0, 3), stred: skupina(v, 3, 13), stari: skupina(v, 13) })) };
 }
 
-/** Porovnanie zoznamov liekov: najnovší zverejnený zoznam (`next`, po 1. dni mesiaca `full`) a archív. */
+/** Porovnanie zoznamov liekov: najnovší zverejnený zoznam a archív. `next.json` je len vtedy, keď MZ SR už zverejnilo zoznam na ďalší mesiac, inak platí `full.json`. */
 export function lieky(json) {
-  const full = json('full.json'), next = json('next.json'), udaje = Object.fromEntries(full.groups.flatMap((g) => g.i.map((x) => [x.kod, x.dop])));
-  const plati = next.platnostIso > full.platnostIso ? Object.fromEntries(Object.entries(next.prices).map(([k, v]) => [k, v[2]])) : udaje;
-  return { den: next.platnostIso > full.platnostIso ? next.platnostIso : full.platnostIso, plati, skupiny: full.groups.map((g) => g.i.filter((x) => x.kod in plati).map((x) => plati[x.kod])).filter((g) => g.length > 1), archiv: (m) => json(`history/${m}.json`) };
+  const full = json('full.json'), udaje = Object.fromEntries(full.groups.flatMap((g) => g.i.map((x) => [x.kod, x.dop])));
+  let next = null;
+  try { next = json('next.json'); } catch (e) { if (e.code !== 'ENOENT') throw e; } // poškodený súbor je chyba, chýbajúci nie
+  const buduci = next && next.platnostIso > full.platnostIso, plati = buduci ? Object.fromEntries(Object.entries(next.prices).map(([k, v]) => [k, v[2]])) : udaje;
+  return { den: buduci ? next.platnostIso : full.platnostIso, plati, skupiny: full.groups.map((g) => g.i.filter((x) => x.kod in plati).map((x) => plati[x.kod])).filter((g) => g.length > 1), archiv: (m) => json(`history/${m}.json`) };
 }
 
 export const CISLA = {

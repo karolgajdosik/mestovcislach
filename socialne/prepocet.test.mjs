@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { lieky } from './cisla.mjs';
 import { chybaju, hlasNavyse, odtlacokObrazu, porovnaj } from './prepocet.mjs';
 
 test('iné číslo pri rovnakom alebo chýbajúcom dátume nesedí', () => {
@@ -23,3 +24,14 @@ test('odtlačok obrazu sa mení s číslom, nie s dátumom ani polohou', () => {
   assert.notEqual(odtlacokObrazu(o(38, '1. 1. 2027', 5)), odtlacokObrazu(o(53, '1. 1. 2027', 5)));
 });
 test('úryvok s variantmi', () => assert.deepEqual(chybaju('žije v 109 obciach', [['v 110 obciach', 'v 109 obciach'], 'v 7 obciach']), ['v 7 obciach']));
+test('kus o budúcom zozname sa staršími údajmi nepotvrdí', () => {
+  assert.equal(porovnaj('Stúpol pri 68. Zoznam od 1. 2. 2027', 'Stúpol pri 68. Zoznam od 1. 1. 2027').stav, 'neoverene');
+  assert.equal(porovnaj('Stúpol pri 90. Zoznam od 1. 2. 2027', 'Stúpol pri 68. Zoznam od 1. 1. 2027').stav, 'neoverene');
+});
+test('chýbajúci next.json nie je pád: platí aktuálny zoznam s vlastným dátumom, poškodený pád je', () => {
+  const full = { platnostIso: '2027-01-01', groups: [{ i: [{ kod: 'A', dop: 1 }, { kod: 'B', dop: 2 }] }] };
+  const cita = (next) => (f) => { if (f === 'full.json') return full; if (next) return next(); throw Object.assign(new Error('chýba'), { code: 'ENOENT' }); };
+  assert.deepEqual([lieky(cita()).den, lieky(cita()).plati], ['2027-01-01', { A: 1, B: 2 }]);
+  assert.deepEqual([lieky(cita(() => ({ platnostIso: '2027-02-01', prices: { A: [0, 0, 5] } }))).den], ['2027-02-01']);
+  assert.throws(() => lieky(cita(() => JSON.parse('{'))));
+});
