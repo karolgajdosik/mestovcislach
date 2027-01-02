@@ -14,6 +14,7 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import videa_sklad
 import zvuk
 
 ROZMERY = {"prispevok": {(1080, 1350)}, "reel": {(1080, 1920), (1080, 1350)}, "pribeh": {(1080, 1920)}}
@@ -31,6 +32,7 @@ def druh(w) -> str:
 def subory(w, p: dict) -> list[Path]:
     """Presne tie súbory, ktoré pôjdu von."""
     d = w.priecinok / p["id"]
+    videa_sklad.zabezpec(d)
     if w.reel:
         return [d / "video.mp4", *(f for f in [d / "video-fb.mp4"] if f.exists())]
     return [d / f"{i + 1}.{'mp4' if w.pribeh and p.get('video') else 'jpg'}" for i in range(p["obrazkov"] if w.pribeh else len(p["popisy"]))]

@@ -1,0 +1,39 @@
+---
+// Poľnohospodárska pôda a plodiny v obci (PPA, LPIS; data/obce/poda.json). Stránky obcí aj krajských miest.
+// Porovnáva sa s okresom; Bratislava a Košice tvoria v údajoch celý svoj okres, preto sa porovnávajú so Slovenskom.
+import '../styles/obce.css';
+import Por from './Por.astro';
+import { podaInfo, uzemieInfo } from '../lib/obce';
+interface Props { kod?: string | null; okres: string; mesto?: boolean }
+const { kod, okres, mesto = false } = Astro.props;
+const des = (n: number, d = 1) => n.toLocaleString('sk-SK', { minimumFractionDigits: d, maximumFractionDigits: d });
+const ha = (n: number) => `${des(n, n < 100 ? 1 : 0)} ha`;
+const info = podaInfo();
+const pod = (kod && info?.obce?.[kod]) || null;
+const PODT: [string, string][] = [['orna', 'Orná pôda'], ['ttp', 'Lúky a pasienky'], ['vin', 'Vinice'], ['sad', 'Ovocné sady'], ['ost', 'Iné (trvalé plodiny, chmeľnice)']];
+const podHa = pod ? Object.values(pod.k).reduce((a, b) => a + b, 0) : 0;
+const uzHa = (kod && uzemieInfo()?.obce?.[kod]?.ha) || 0;
+const podPct = podHa <= uzHa ? (100 * podHa) / uzHa : null;
+const celyOkres = kod === '582000' || kod === '599981';
+const por: Record<string, number> = (celyOkres ? info?.sr?.p : info?.okresy?.[okres]) ?? {};
+const porKto = celyOkres ? 'Slovensko' : 'okres', porN = celyOkres ? 'SR' : 'okres';
+const podPl = pod?.vym ? Object.entries(pod.p ?? {}).filter(([k]) => k !== 'ine').map(([k, h]) => ({ k, n: info!.plodiny[k] ?? k, h, pct: (100 * h) / pod.vym! })).slice(0, 8) : [];
+---
+{pod && info && (
+    <section class="card" id="poda">
+      <h2>Polia, lúky a plodiny {info.rok}</h2>
+      <p class="pozn">V štátnej evidencii poľnohospodárskej pôdy je tu <strong>{ha(podHa)}</strong>{podPct != null ? <>, čo je <strong>{des(podPct, podPct < 10 ? 1 : 0)} %</strong> územia {mesto ? 'mesta' : 'obce'}</> : ''}.</p>
+      <ul class="ob-cisla">
+        {PODT.filter(([k]) => pod.k[k]).map(([k, n]) => <li><b>{ha(pod.k[k])}</b><span>{n}</span></li>)}
+      </ul>
+      {podPl.length > 0 && (
+        <>
+          <h3>Čo sa pestuje na ornej pôde</h3>
+          <ul class="ob-bary">
+            {podPl.map((x) => <li><span>{x.n}</span><span class="pruh" aria-hidden="true"><i style={`width:${x.pct.toFixed(1)}%`}></i></span><span class="num"><strong>{x.pct < 1 ? 'menej ako 1' : des(x.pct, 0)} %</strong> <Por x={x.pct} r={por[x.k] ?? 0} kto={porKto} /> <small>({ha(x.h)}, {porN} {des(por[x.k] ?? 0, 0)} %)</small></span></li>)}
+          </ul>
+        </>
+      )}
+      <details class="zdroj"><summary>Zdroj a poznámky</summary><p>Zdroj: Pôdohospodárska platobná agentúra – LPIS {info.rok}, <a href={info.zdroj.diely} rel="noopener">diely pôdnych blokov</a> a <a href={info.zdroj.uzivanie} rel="noopener">hranice užívania</a> (CC BY 4.0), vlastné spočítanie; hranice obcí © prispievatelia OpenStreetMap. Pole na hranici obcí sa delí podľa plochy. Plodiny sú z ornej pôdy, na ktorú poľnohospodári žiadali podpory{pod.vym ? ` (tu ${ha(pod.vym)})` : ''}; záhrady a neevidované políčka v údajoch nie sú. Čísla sa preto líšia od katastra, kde sa pôda vedie podľa úradného druhu pozemku.</p></details>
+    </section>
+)}

@@ -27,6 +27,7 @@ import requests
 import cisla
 import kvalita
 import socialne as s
+import videa_sklad
 
 API = "https://www.googleapis.com/youtube/v3"
 NAHRAVANIE = "https://www.googleapis.com/upload/youtube/v3"
@@ -276,6 +277,9 @@ def over_subor(p: dict, video: bytes) -> None:
 
 def zverejni(h: dict, p: dict, adresar: Path, ulozit, na_web: bool = True, cakat: bool = True) -> str:
     """`na_web` = web má video ukázať hneď, inak až pri ďalšom nasadení (každé nasadenie míňa mesačný limit Cloudflare)."""
+    videa_sklad.zabezpec(adresar)
+    if not (adresar / "video.mp4").exists():
+        raise s.Chyba(f"{p['id']}: video sa nepodarilo stiahnuť")
     video = (adresar / "video.mp4").read_bytes()
     over_subor(p, video)
     if not p.get("film") and (zle := kvalita.video(adresar / "video.mp4", "reel")):

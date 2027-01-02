@@ -124,7 +124,7 @@ def zmenene() -> list[str]:
     von = []
     for druh, web, id in sorted(set(re.findall(r"^socialne/(prispevky|reels|pribehy)(?:-(doplatky|fakticka))?/([^/]+)/", r, re.M))):
         d = KOREN / "socialne" / (f"{druh}-{web}" if web else druh) / id
-        f = next(d.glob("*.json"), None) if d.exists() else None
+        f = next((x for x in d.glob("*.json") if not x.name.endswith(".mp4.json")), None)  # odtlačok videa (videa_sklad.py) nie je kus
         if f and not any((p := json.loads(f.read_text(encoding="utf-8")))[k] for k in ("fb", "ig")) and p["schvalene"] is True and not p.get("spoluautori"):
             von.append(f"{web or 'mesto'}/{druh}/{id}")
     return von
