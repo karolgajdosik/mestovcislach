@@ -79,6 +79,18 @@ Režim `kontrola` zmeria pri videách z posledných troch dní aj to, čo Facebo
 Spoločné video s iným profilom má v `reel.json` pole `spoluautori` (ako pri príspevkoch), `presny_text: true` pošle text presne tak, ako ho partner schválil (bez vety s webom a značiek).
 Video v inom pomere než 9 : 16 potrebuje pre Facebook aj `video-fb.mp4` (1080 × 1920), Instagram dostane pôvodné.
 
+### Kde sú hotové videá
+
+Hotové `video.mp4` a `video-fb.mp4` z `reels*/`, `youtube/` a `filmy/` patria do repozitára [mesto-videa](https://github.com/karolgajdosik/mesto-videa) (rovnaké priečinky), aby ich nasadenie webu a robot nesťahovali všetky.
+Tu je vedľa nich len `video.mp4.json` s odtlačkom. Po výrobe videa, v tomto poradí:
+
+1. naklonuj `mesto-videa` vedľa tohto repozitára a spusti `python scripts/videa_sklad.py uloz socialne/reels/<id>` (bez priečinka uloží všetko nové),
+2. commit a push do `main` v `mesto-videa`,
+3. tu commitni `video.mp4.json`, `obal.jpg` a `reel.json`. Samotné `.mp4` z týchto priečinkov sem od 2. 1. 2027 nepridávaj.
+
+Keď skript alebo robot video potrebuje, stiahne si ho a overí odtlačok; ručne `python scripts/videa_sklad.py stiahni socialne/reels/<id>`. Stiahnuté videá necommituj.
+Kópie pre Videozónu (`web/`), prelety a videá príbehov ostávajú tu.
+
 ## YouTube
 
 Videá Mesta v číslach vie na kanál „Mesto v číslach“ nahrať `scripts/youtube.py` (workflow `youtube.yml`): od 1. 1. 2027 dve krátke denne, hneď po videách na Facebooku a Instagrame (od 15:23 a od 19:23). Web sa nasadí len po prvom z nich, druhé ukáže pri najbližšom nasadení. Ručne `kontrola`, `video` s id, `dalsie` alebo `naraz` (všetky videá, ktoré už sú na webe, s jedným nasadením, najviac 8 za beh, lebo kanál má denný strop). Pred nahratím robot overí pomer strán súboru a po nahratí aj to, že ho YouTube spracoval; `yt_stare` je chybná kópia, ktorú zmaže po výmene. Čo vyjde v najbližších dňoch, vypíše `python scripts/youtube.py plan`.
@@ -146,7 +158,7 @@ Obrázky si Meta sťahuje z verejného repozitára (raw.githubusercontent.com), 
 
 **Zmeny, ktoré sa webu netýkajú.** Pull request, ktorý mení len `scripts/`, `.github/` alebo priečinky v `socialne/`, ktoré web nečíta (napríklad `mesto-dna`), má mať `[CF-Pages-Skip]` na začiatku každého commitu aj v názve. Inak Cloudflare zbytočne stavia celý web dvakrát. Web číta `socialne/reels`, `youtube`, `web`, `prelety` a `dohody.json`, tie značku mať nesmú.
 
-**Keď nasadenie webu zlyhá**, príspevky to nezastaví: robot berie plán aj obrázky priamo z vetvy `main` na GitHube. Na webe zatiaľ ostáva posledná úspešná verzia. Ak rovnaký obsah v náhľade pull requestu prešiel, najskôr ide o jednorazovú chybu na strane Cloudflare a stačí „Retry deployment“ alebo ďalšia zmena v `main`.
+**Keď nasadenie webu zlyhá**, workflow `nasadenie-znova.yml` ho raz zopakuje (commit „Nasadenie webu znova“); keď zlyhá aj druhýkrát, skončí chybou. Príspevky to nezastaví: robot berie plán aj obrázky priamo z vetvy `main` na GitHube. Na webe zatiaľ ostáva posledná úspešná verzia. Ak rovnaký obsah v náhľade pull requestu prešiel, najskôr ide o jednorazovú chybu na strane Cloudflare a stačí „Retry deployment“ alebo ďalšia zmena v `main`.
 
 ## Čísla z príspevkov
 
@@ -175,4 +187,4 @@ Texty sú cudzie, preto idú na verejnú vetvu len zašifrované (`sledovane.cms
 
 Pred oslovením nových profilov: workflow `socialne-overenie.yml` (`scripts/socialne_overenie.py`, vstup `profily`) overí, či účty existujú, aký uvádzajú web, koľko majú sledovateľov a kedy naposledy niečo pridali. Nič neposiela, výsledok je zašifrovaný na vetve `siete-overenie` (`overenie.cms`).
 
-Vzhľad tých istých profilov a našich troch účtov (mriežka, prvé sekundy videí, profilová fotka, popis) číta raz za týždeň workflow „Sociálne siete – vzhľad profilov“ (`scripts/socialne_vzhlad.py`). Ide cez rovnaké rozhranie a zašifrovaný na vetvu `siete-vzhlad`; obrázky slúžia len na porovnanie, nikdy sa nepreberajú.
+Vzhľad tých istých profilov a našich troch účtov (mriežka, prvé sekundy videí, profilová fotka, popis) číta raz za týždeň workflow „Sociálne siete – vzhľad profilov“ (`scripts/socialne_vzhlad.py`). Ide cez rovnaké rozhranie a zašifrovaný na vetvu `siete-vzhlad`; obrázky slúžia len na porovnanie, nikdy sa nepreberajú. Pri troch najsilnejších a troch najslabších videách každého profilu, ktoré Meta dovolí stiahnuť, zmeria `scripts/video_pohyb.py` aj strihy, pohyb a text v celom videu. Rovnako sa dajú zmerať naše: `python scripts/video_pohyb.py socialne/reels/<id>/video.mp4`.

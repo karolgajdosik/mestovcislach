@@ -11,6 +11,8 @@ import re
 import subprocess
 from pathlib import Path
 
+import videa_sklad
+
 MINIMUM = -29.0  # dB nad 400 Hz
 FILTER = "highpass=f=400:p=2,highpass=f=400:p=2,volumedetect"
 
@@ -37,6 +39,7 @@ def chyba(video: Path) -> str:
 
 def subory(priecinok: Path) -> list[Path]:
     """Video pre Instagram a prípadné osobitné pre Facebook, pri príbehu všetky jeho časti."""
+    videa_sklad.zabezpec(priecinok)
     return [f for f in (priecinok / "video.mp4", priecinok / "video-fb.mp4") if f.exists()] + sorted(priecinok.glob("[0-9].mp4"))
 
 

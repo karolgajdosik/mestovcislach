@@ -1,0 +1,38 @@
+name: Nasadenie znova
+
+# Keď v Cloudflare zlyhá nasadenie webu, raz ho zopakuje malým zápisom do data/nasadenie.json.
+# Opakuje len najnovšie nasadenie v main; keď zlyhá aj opakovanie, skončí chybou a ďalej neskúša.
+on:
+  check_run:
+    types: [completed]
+
+permissions:
+  contents: write
+  checks: read
+
+concurrency:
+  group: nasadenie-znova
+  cancel-in-progress: false
+
+jobs:
+  znova:
+    if: github.event.check_run.app.slug == 'cloudflare-workers-and-pages' && github.event.check_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 50
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/nasadenie.json
+            /scripts/nasadenie_znova.py
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          ZLYHALO: ${{ github.event.check_run.head_sha }}
+        run: |
+          git config user.name "mestovcislach-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/nasadenie_znova.py "$ZLYHALO"

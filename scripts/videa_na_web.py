@@ -10,6 +10,8 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import videa_sklad
+
 SOC = Path(__file__).resolve().parents[1] / "socialne"
 WEB = SOC / "web"
 
@@ -17,6 +19,7 @@ WEB = SOC / "web"
 def sprav(zdroj: Path) -> tuple[str, int]:
     ciel = WEB / f"{zdroj.parent.name}.mp4"
     if not ciel.exists():
+        videa_sklad.zabezpec(zdroj.parent)
         docasny = ciel.with_suffix(".tmp.mp4")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(zdroj), "-vf", "scale=720:1280:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-threads", "2",
                         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "112k", "-movflags", "+faststart", str(docasny)], check=True)

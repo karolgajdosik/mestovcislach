@@ -54,6 +54,7 @@ def na_web(ident: str) -> None:
     koren = TU.parents[2] / repo
     kam, zoznam = koren / kam, koren / zoznam
     kam.mkdir(exist_ok=True)
+    subprocess.run([sys.executable, str(TU.parents[1] / "scripts/videa_sklad.py"), "stiahni", str(zdroj)], check=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(zdroj / "video.mp4"), "-vf", "scale=720:1280:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf", "26",
                     "-c:a", "aac", "-b:a", "112k", "-movflags", "+faststart", str(kam / f"{ident}.mp4")], check=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(zdroj / "obal.jpg"), "-vf", "scale=540:-1:flags=lanczos", "-q:v", "4", str(kam / f"{ident}.jpg")], check=True)

@@ -89,6 +89,7 @@ def ozvuc(hlas, sluch, dir: Path, vety: list) -> None:
     if any(udaje.get(k) for k in ("fb", "ig", "yt", "spoluautori")):
         raise SystemExit(f"{dir.name}: zverejnené alebo schválené partnerom, nemením")
     video = dir / "video.mp4"
+    subprocess.run([sys.executable, str(TU.parent / "scripts/videa_sklad.py"), "stiahni", str(dir)], check=True)
     dlzka = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)], capture_output=True, text=True, check=True).stdout)
     print(dir.name, dlzka, "s")
     stopa, t = np.zeros(int(dlzka * SR), np.float32), 0.0
