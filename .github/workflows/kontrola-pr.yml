@@ -37,7 +37,7 @@ jobs:
       - name: Test výpočtu sčítačov dopravy
         run: python scripts/test_scitace.py
       - name: Test výberu dňa pre počty vlakov
-        run: pip install -q -r scripts/requirements.txt && python scripts/test_vlaky.py && python scripts/test_druhy_zdroj.py && python scripts/test_obce_klima.py && python scripts/test_obce_urbanizacia.py
+        run: pip install -q -r scripts/requirements.txt && python scripts/test_vlaky.py && python scripts/test_druhy_zdroj.py && python scripts/test_obce_klima.py && python scripts/test_obce_urbanizacia.py && python scripts/test_obce_poda.py
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc

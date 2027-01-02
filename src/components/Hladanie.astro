@@ -100,7 +100,7 @@
     [['vek', 'pyramid', 'senior', 'deti'], 'vek', 'vek obyvateľov'], [['obyvat', 'pocet', 'scitan'], 'obyvatelia', 'obyvatelia'],
     [['sluzb', 'lekar', 'posta', 'lekarn', 'vlak', 'autobus', 'kniznic'], 'sluzby', 'služby'], [['vystavb', 'stavb', 'eia'], 'eia', 'výstavba'],
     [['firm', 'podnik', 'zivnost'], 'firmy', 'firmy'], [['vzdelan', 'vysokosk'], 'vzdelanie', 'vzdelanie'], [['mzd', 'plat', 'nehod'], 'okres-cisla', 'okres v číslach'],
-    [['prirod', 'les', 'zosuv', 'radon', 'park'], 'kataster', 'príroda'], [['byvan', 'byt', 'dom', 'kanaliz', 'plyn'], 'byvanie', 'domy a siete'],
+    [['prirod', 'les', 'zosuv', 'radon', 'park'], 'kataster', 'príroda'], [['plodin', 'polnohosp', 'polia', 'poda', 'psenic', 'vinic', 'orna'], 'poda', 'polia a plodiny'], [['byvan', 'byt', 'dom', 'kanaliz', 'plyn'], 'byvanie', 'domy a siete'],
   ];
   const sekcia = (slovo: string) => (slovo.length < 3 ? null : SEKCIE.find(([k]) => k.some((x) => slovo.startsWith(x) || (slovo.length >= 4 && x.startsWith(slovo)))) ?? null);
 

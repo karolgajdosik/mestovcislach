@@ -32,6 +32,7 @@ const Z = {
   ke: { n: 'Mesto Košice – opendata.kosice.sk', u: 'https://opendata.kosice.sk' },
   mesta: { n: 'Weby a úradné tabule krajských miest' },
   mhd: { n: 'Dopravné podniky – cestovné poriadky MHD (GTFS)' },
+  ppa: { n: 'Pôdohospodárska platobná agentúra – LPIS', u: 'https://www.apa.sk' },
   ssc: { n: 'Slovenská správa ciest – sčítanie dopravy', u: 'https://www.ssc.sk' },
 } satisfies Record<string, Zdroj>;
 
@@ -48,6 +49,7 @@ const POPIS: Record<string, { co: string; zdroje: Zdroj[] }> = {
   'obce-temy.yml': { co: 'Obce: sčítanie, nezamestnanosť, odpad, školy, vlaky, voľby, ovzdušie, príroda, erby a fotky', zdroje: [Z.su, Z.upsvar, Z.volby, Z.zsr, Z.eea, Z.sop, Z.wiki, Z.osm] },
   'katalog.yml': { co: 'Katalógy datasetov miest, mapy, faktúry, bezpečnosť, klíma Bratislavy', zdroje: [Z.ba, Z.ke, Z.osm] },
   'obce-doplnky.yml': { co: 'Výsledky Testovania 9 a plnenie rozpočtov obcí', zdroje: [Z.nivam, Z.rozpocet] },
+  'obce-poda.yml': { co: 'Poľnohospodárska pôda a pestované plodiny v obciach', zdroje: [Z.ppa, Z.osm] },
   'cyklo.yml': { co: 'Cyklotrasy, turistické trasy, vybavenosť, chránená príroda', zdroje: [Z.osm, Z.eea, Z.su] },
   'obce-pamiatky-body.yml': { co: 'Pamiatky so súradnicami pre 3D prelety nad obcami', zdroje: [Z.wiki, Z.pamiatky] },
   'obce-urbanizacia.yml': { co: 'Stupeň urbanizácie obcí: mesto, menšie mesto alebo predmestie, vidiecka oblasť', zdroje: [Z.eurostat] },
@@ -69,11 +71,12 @@ export const ZIVE: { n: string; co: string; zdroj: Zdroj; ako: string }[] = [
 const DNI = ['v nedeľu', 'v pondelok', 'v utorok', 'v stredu', 'vo štvrtok', 'v piatok', 'v sobotu'];
 const posun = (() => { const d = new Date(); const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Bratislava', hour: 'numeric', hourCycle: 'h23' }).format(d)); return (h - d.getUTCHours() + 24) % 24; })();
 function cronText(c: string): string {
-  const [m, h, dom, , dow] = c.trim().split(/\s+/);
+  const [m, h, dom, mes, dow] = c.trim().split(/\s+/);
   const cas = (hh: number) => `${(hh + posun) % 24}:${m.padStart(2, '0')}`;
   const kazdych = h.match(/^\*\/(\d+)$/);
   if (kazdych) { const n = Number(kazdych[1]); return `každé ${n} ${n < 5 ? 'hodiny' : 'hodín'}`; }
   if (!/^\d+$/.test(h)) return c;
+  if (dom !== '*' && /^[\d,]+$/.test(mes)) return `ročne ${mes.split(',').map((x) => `${dom}. ${x}.`).join(' a ')} o ${cas(Number(h))}`;
   if (dom !== '*' && dow === '*') return `mesačne ${dom}. o ${cas(Number(h))}`;
   if (dow !== '*') return `${dow.split(',').map((d) => DNI[Number(d) % 7]).join(' a ')} o ${cas(Number(h))}`;
   return `denne o ${cas(Number(h))}`;

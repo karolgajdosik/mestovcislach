@@ -20,7 +20,7 @@ export const SEKCIE: Record<string, string> = {
   obyvatelia: 'obyvatelia', vek: 'vek obyvateľov', vzdelanie: 'vzdelanie', skoly: 'školy', sluzby: 'služby a doprava',
   odpad: 'odpad', volby: 'voľby a starosta', pocasie: 'počasie', podnebie: 'podnebie a ovzdušie', hospodarenie: 'rozpočet a hospodárenie',
   nezamestnanost: 'nezamestnanosť', zmluvy: 'zmluvy', eurofondy: 'eurofondy', pamiatky: 'pamiatky', eia: 'výstavba (EIA)',
-  firmy: 'firmy', byvanie: 'bývanie, domy a siete', kataster: 'príroda a kataster', 'okres-cisla': 'okres v číslach',
+  firmy: 'firmy', byvanie: 'bývanie, domy a siete', kataster: 'príroda a kataster', poda: 'polia, lúky a plodiny', 'okres-cisla': 'okres v číslach',
 };
 // celoštátne stránky, na ktoré sa dá poslať povelom
 export const STRANKY: Record<string, [string, string]> = {
