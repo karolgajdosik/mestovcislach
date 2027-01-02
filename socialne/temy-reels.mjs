@@ -13,6 +13,32 @@ const velke = (v, t) => `<b style="font:700 68px/1 JB;letter-spacing:-.06em">${v
 /** Počet balení v zozname MZ SR sa mení aj medzi vydaniami, preto ho videá uvádzajú zaokrúhlene. */
 const ASI4500 = (n) => n > 4450 && n < 4550;
 
+// Strihy v scénach m1-*: [od v s, x, y, priblíženie] v bodoch obrázka, [od] = celok (pozri zaber v reels.js)
+const ZABERY = Object.fromEntries(Object.entries({
+  ane: [[340, 1040, 1.7], [850, 980, 1.8], [400, 930, 1.2]],
+  vyj: [[562, 662, 1.6], [680, 1130, 1.6], [560, 1000, 1.25]],
+  neg: [[540, 900, 1.6], [520, 1210, 1.9]],
+  tet: [[540, 860, 1.6], [540, 1170, 1.8], [540, 900, 1.3]],
+  hep: [[280, 950, 1.8], [820, 900, 1.8]],
+  pla: [[260, 950, 1.8], [820, 880, 1.8]],
+  tla: [[540, 950, 1.6], [190, 1150, 1.7]],
+  pat: [[540, 800, 1.6], [880, 1150, 1.6], [540, 900, 1.3]],
+  mrt: [[560, 950, 1.6], [345, 1200, 1.8]],
+  ekg: [[540, 800, 1.5], [540, 1100, 1.7], [540, 900, 1.3]],
+  ant: [[330, 1000, 1.8], [750, 1000, 1.8]],
+  bio: [[440, 990, 1.8], [705, 880, 1.8]],
+  fon: [[650, 720, 1.6], [190, 1180, 1.7], [540, 900, 1.3]],
+  lok: [[340, 1000, 1.7], [740, 1000, 1.7]],
+  cel: [[630, 1120, 1.9], [900, 1180, 1.7], [540, 1000, 1.3]],
+  tep: [[540, 880, 1.6], [530, 1260, 1.9]],
+  cie: [[540, 890, 1.7], [900, 1180, 1.7], [540, 950, 1.3]],
+  ron: [[540, 780, 1.8], [540, 1060, 1.9]],
+  kpr: [[540, 1100, 1.7], [540, 720, 1.6], [540, 1000, 1.25]],
+  atc: [[540, 700, 1.7], [840, 920, 1.9]],
+  ura: [[530, 850, 1.6], [540, 1240, 1.8], [540, 950, 1.3]],
+  son: [[540, 860, 1.8], [540, 1160, 1.9]],
+}).map(([k, [a, b, c]]) => [k, c ? [[0], [2.3, ...a], [4.6, ...b], [6.4], [9.2, ...c]] : [[0], [2.8, ...a], [5.6, ...b], [8.3]]]));
+
 export const REELS = {
   'mesto/obce-od-1993': (D) => {
     const n = D.roky.length - 1, x = D.historia.filter((o) => o.r[0] && o.r[n]), hore = x.filter((o) => o.r[n] > o.r[0]).length, dole = x.filter((o) => o.r[n] < o.r[0]).length;
@@ -444,9 +470,10 @@ export const REELS = {
     };
   },
   'mesto/kolko-nas-je': (D) => {
-    const R = Object.fromEntries(D.slovensko), max = D.slovensko.reduce((a, b) => (b[1] > a[1] ? b : a)), mil = (v) => `${cis(v / 1e6, 2)} mil.`;
+    // Počet za rok 2025 zverejnil ŠÚ SR: 5 409 407. Súčet obcí v historia.json je nižší (chýbajú Mikušovce pri Lučenci a Lúčky pri Žiari), preto sa používa len na kontrolu a na zaokrúhlené milióny.
+    const SPOLU = 5409407, sucet = Object.fromEntries(D.slovensko), R = { ...sucet, 2025: SPOLU }, max = D.slovensko.reduce((a, b) => (b[1] > a[1] ? b : a)), mil = (v) => `${cis(v / 1e6, 2)} mil.`;
     return {
-      kontrola: Number(max[0]) === 2020 && R[2025] === 5408779 && R[1993] === 5335018,
+      kontrola: Number(max[0]) === 2020 && SPOLU >= sucet[2025] && SPOLU - sucet[2025] < 1000 && Math.abs(sucet[1993] - 5336000) < 2000,
       obraz: { typ: 'scena', scena: ['j4-oby-1-0', 'j4-oby-1'], posun: 60, nadpis: 'Koľko ľudí žije na Slovensku?', velkostNadpisu: 88, cislo: R[2025], velkost: 150, vy: 1385, veta: 'obyvateľov na konci roka 2025', zaver: 'Jedna postavička je 100 000 ľudí.', zdroj: 'Zdroj: Štatistický úrad SR' },
       text: `Koľko nás je? Na konci roka 2025 žilo na Slovensku ${cis(R[2025])} ľudí s trvalým pobytom.\n\n• 1993: ${mil(R[1993])}\n• 2020: ${mil(R[2020])}, najviac od vzniku republiky\n• 2025: ${mil(R[2025])}\n\nPokles v roku 2021 spôsobilo aj to, že štatistici prešli na výsledky nového sčítania.\n\nČakal si viac, alebo menej?\n\nZdroj: Štatistický úrad SR, stav k 31. 12.`,
       tagy: '#slovensko #mestovcislach #obyvatelia #demografia',
@@ -1327,11 +1354,12 @@ export const REELS = {
     };
   },
   'mesto/banskobystricky-kraj': (D) => {
+    // ŠÚ SR: 607 581 ľudí k 31. 12. 2025 a 653 024 k 31. 12. 2015 (s vojenským obvodom Lešť, preto je súčet obcí o pár desiatok nižší)
     const b = body('f1-bans');
     return {
-      kontrola: D.obce.filter((o) => o.kraj === 'Banskobystrický kraj').length === 515 && D.obce.filter((o) => o.kraj === 'Banskobystrický kraj').reduce((a, o) => a + o.obyv, 0) === 608308 && D.mestaKraje[0].n === 'Banskobystrický kraj' && D.mestaKraje[0].p === 24,
-      obraz: { typ: 'scena', scena: ['f1-bans-0', 'f1-bans'], posun: 60, nadpis: "Banskobystrický kraj v troch číslach", velkostNadpisu: 76, body: [[velke('608 308', 'obyvateľov'), b.u[0], b.u[1] - 65, '#ffd84d'], [velke('515', 'obcí, z toho 24 miest'), b.l[0] + 20, b.l[1] + 60, '#7dffb4'], [velke('−45 374', 'ľudí za 10 rokov'), b.r[0] - 10, b.r[1] + 60, '#ff8a9a']], vy: 1395, veta: "", zaver: "Miest má najviac zo všetkých krajov.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
-      text: "Banskobystrický kraj za 15 sekúnd:\n\n• 608 308 obyvateľov\n• 515 obcí, z toho 24 miest, najviac zo všetkých krajov\n• za desať rokov o 45 374 ľudí menej\n\nČasť rozdielu spravilo sčítanie v roku 2021, ktoré počty obyvateľov spresnilo.\n\nČo ešte by mal o Banskobystrickom kraji každý vedieť?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025 a 31. 12. 2015",
+      kontrola: D.obce.filter((o) => o.kraj === 'Banskobystrický kraj').length === 515 && Math.abs(D.obce.filter((o) => o.kraj === 'Banskobystrický kraj').reduce((a, o) => a + o.obyv, 0) - 607581) < 100 && D.mestaKraje[0].n === 'Banskobystrický kraj' && D.mestaKraje[0].p === 24,
+      obraz: { typ: 'scena', scena: ['f1-bans-0', 'f1-bans'], posun: 60, nadpis: "Banskobystrický kraj v troch číslach", velkostNadpisu: 76, body: [[velke('607 581', 'obyvateľov'), b.u[0], b.u[1] - 65, '#ffd84d'], [velke('515', 'obcí, z toho 24 miest'), b.l[0] + 20, b.l[1] + 60, '#7dffb4'], [velke('−45 tisíc', 'ľudí za 10 rokov'), b.r[0] - 40, b.r[1] + 60, '#ff8a9a']], vy: 1395, veta: "", zaver: "Miest má najviac zo všetkých krajov.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+      text: "Banskobystrický kraj za 15 sekúnd:\n\n• 607 581 obyvateľov\n• 515 obcí, z toho 24 miest, najviac zo všetkých krajov\n• za desať rokov asi o 45 tisíc ľudí menej\n\nČasť rozdielu spravilo sčítanie v roku 2021, ktoré počty obyvateľov spresnilo.\n\nČo ešte by mal o Banskobystrickom kraji každý vedieť?\n\nZdroj: Štatistický úrad SR, 31. 12. 2025 a 31. 12. 2015",
       tagy: "#slovensko #mestovcislach #banskabystrica #banskobystrickykraj #obec",
     };
   },
@@ -1946,6 +1974,119 @@ export const REELS = {
       tagy: '#slovensko #doplatkyliekov #zdravie #srdce #mapa',
     };
   },
+  // Doplatky na 1. až 14. marca 2027 (scény marec-1-doplatky.py).
+  ...Object.fromEntries([
+    ['kto-ta-uspi', 'ane', 'anest', -190, 'Kto ťa uspí pred operáciou?', 92, ['Chirurg', 'Anestéziológ', 'Neurológ'], 1, 114, 57, 'Čaká ťa operácia v narkóze. Kto sa postará o to, aby si nič necítil?', 'Anestéziológ. Počas celej operácie je pri tebe a stráži dych, tlak aj srdce.', 'Pred plánovanou operáciou sa s ním stretneš. Povedz mu o všetkých liekoch, alergiách, fajčení aj o zlej skúsenosti s narkózou z minulosti. Pýtať sa môžeš na čokoľvek.', 'Bol si už niekedy v narkóze? Na čo si pamätáš?', '#operacia'],
+    ['kto-lieci-hlas', 'fon', 'foniater', -190, 'Kto lieči poruchy hlasu?', 96, ['Foniater', 'Alergológ', 'Kardiológ'], 0, 56, 31, 'Učiteľka, speváčka či operátor. Hlas je ich nástroj a zrazu neposlúcha. Ktorý lekár sa mu venuje?', 'Foniater. Pozrie sa na hlasivky a poradí, ako hlas šetriť a cvičiť.', 'Hlas si šetríš, keď dosť piješ, nekričíš a nefajčíš. Šepkanie nepomáha, hlasivky pri ňom môžu byť v kŕči.\n\nKeď chrapot trvá dlhšie ako tri týždne, daj sa vyšetriť.', 'Stratil si už niekedy hlas?', '#hlas'],
+    ['kto-operuje-celust', 'cel', 'celust', -190, 'Kto operuje zlomenú čeľusť?', 92, ['Ortopéd', 'Čeľustný chirurg', 'Dermatológ'], 1, 39, 14, 'Pád z bicykla alebo náraz pri športe a ústa sa nedajú poriadne zavrieť. Kto takúto zlomeninu operuje?', 'Čeľustný chirurg, odborne maxilofaciálny.', 'Venuje sa aj zraneniam tváre, zložitým zubom múdrosti alebo čeľusti, ktorá nerastie, ako má.\n\nS úrazom tváre choď na urgentný príjem. Pri silnom krvácaní alebo ťažkom dýchaní volaj 155.', 'Vedel si, že taký odbor existuje?', '#celust'],
+    ['kto-operuje-cievy', 'cie', 'cievna', -185, 'Kto operuje upchaté cievy?', 94, ['Cievny chirurg', 'Endokrinológ', 'Reumatológ'], 0, 90, 41, 'Po pár sto metroch chôdze rozbolí lýtko, po zastavení prejde. Môžu za to byť zúžené tepny. Kto ich operuje?', 'Cievny chirurg. Zúžené miesto vie obísť, vyčistiť alebo rozšíriť.', 'Najprv ťa väčšinou vyšetrí angiológ, ktorý cievy lieči bez skalpela. Fajčenie, cukrovka a vysoký tlak cievam škodia najviac.\n\nNoha zrazu studená, bledá a veľmi boľavá je dôvod volať 155.', 'Kto by ťa napadol prvý?', '#cievy'],
+    ['kto-osetri-zlomeninu', 'ura', 'uraz', -190, 'Kto ti ošetrí zlomenú ruku?', 92, ['Neurológ', 'Internista', 'Úrazový chirurg'], 2, 135, 64, 'Prvé jarné kolo a prvý pád. Zápästie opuchlo a bolí. Kto ti ruku dá do sadry?', 'Úrazový chirurg, hovorí sa mu aj traumatológ.', 'Ruku si dovtedy podlož, nehýb ňou a prilož na ňu niečo studené cez látku. Prstene daj dole hneď, kým prsty neopuchnú.\n\nPri otvorenej zlomenine alebo silnom krvácaní volaj 155.', 'Čo si mal zlomené ty?', '#uraz'],
+  ].map(([id, sc, odb, posun, nadpis, velkostNadpisu, moznosti, spravna, pocet, miest, uvod, odpoved, rada, otazka, tag]) => [`doplatky/${id}`, (D) => {
+    const O = D.marec[odb], kr = (i) => O.kraje[i][0].replace(/ý$/, 'om');
+    return {
+      kontrola: O.pocet === pocet && O.miest === miest,
+      obraz: { typ: 'kviz3d', scena: [`m1-${sc}-0`, `m1-${sc}`], posun, zabery: ZABERY[sc], nadpis, velkostNadpisu, moznosti, spravna, vysvetlenie: `Ambulancií je ${pocet} v ${miest} mestách a obciach.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `${uvod}\n\n${odpoved}\n\nAmbulancií s týmto odborom je na Slovensku ${pocet}, v ${miest} mestách a obciach. Najviac v ${kr(0)} (${O.kraje[0][1]}) a ${kr(1)} kraji (${O.kraje[1][1]}).\n\n${rada}\n\n${otazka}\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+      tagy: `#slovensko #doplatkyliekov #zdravie #kviz ${tag}`,
+    };
+  }])),
+  'doplatky/vyjazd-zachranky': () => ({
+    obraz: { typ: 'kviz3d', scena: ['m1-vyj-0', 'm1-vyj'], posun: -175, zabery: ZABERY.vyj, nadpis: 'Do koľkých minút musí sanitka vyraziť?', velkostNadpisu: 86, moznosti: ['Do 2 minút', 'Do 5 minút', 'Do 10 minút'], spravna: 0, vysvetlenie: 'Počíta sa od pokynu, ktorý dá operačné stredisko.', zdroj: 'Zdroj: zákon č. 579/2004 Z. z.' },
+    text: 'Zavoláš 155 a operačné stredisko pošle posádku. Koľko má času, kým musí vyraziť?\n\nDve minúty od pokynu, pozemná posádka. Pre vrtuľníky platia iné pravidlá.\n\nAko im pomôžeš prísť čo najskôr:\n• povedz presnú adresu, poschodie aj meno na zvončeku\n• neskladaj, kým ti to operátor nepovie\n• pošli niekoho pred dom, nech na sanitku zamáva\n• v noci rozsvieť svetlá\n\nOperátor ti medzitým poradí, čo robiť. To, že sa pýta, sanitku nezdržuje.\n\nTipol by si správne?\n\nZdroj: zákon č. 579/2004 Z. z. o záchrannej zdravotnej službe',
+    tagy: '#slovensko #doplatkyliekov #kviz #zachranka #prvapomoc',
+  }),
+  'doplatky/co-je-negativny-vysledok': () => ({
+    obraz: { typ: 'scena', scena: ['m1-neg-0', 'm1-neg'], posun: 10, zabery: ZABERY.neg, nadpis: 'Negatívny výsledok. Je to zlé?', velkostNadpisu: 92, vy: 1385, veta: 'Nie. To, čo lekár hľadal, sa nenašlo.', zaver: 'Pozitívny znamená, že sa to našlo.', zdroj: 'Zdroj: MedlinePlus, výsledky vyšetrení' },
+    text: 'V správe je napísané „negatívny“ a teba zalial pot? Väčšinou je to dobrá správa.\n\nNegatívny výsledok znamená, že vyšetrenie nenašlo to, čo hľadalo. Napríklad vírus, baktériu alebo protilátky.\n\nPozitívny znamená opak, hľadaná vec sa našla. Nemusí to však hneď znamenať chorobu.\n\nVýnimky existujú. Žiadny test nie je stopercentný a pri niektorých, napríklad na protilátky po očkovaní, si pozitívny výsledok želáš. Preto si ho nechaj vždy vysvetliť lekárom.\n\nZmiatlo ťa už niekedy toto slovo?\n\nZdroj: MedlinePlus, Národná lekárska knižnica USA',
+    tagy: '#slovensko #doplatkyliekov #zdravie #vysledky #lekar',
+  }),
+  'doplatky/preockovanie-tetanu': () => ({
+    obraz: { typ: 'kviz3d', scena: ['m1-tet-0', 'm1-tet'], posun: -190, zabery: ZABERY.tet, nadpis: 'Ako často sa dospelý preočkuje proti tetanu?', velkostNadpisu: 82, moznosti: ['Každých 5 rokov', 'Každých 15 rokov', 'Každých 30 rokov'], spravna: 1, vysvetlenie: 'Zároveň sa očkuje aj proti záškrtu.', zdroj: 'Zdroj: vyhláška č. 585/2008 Z. z., § 6' },
+    text: 'Stúpil si na klinec a v ambulancii sa ťa pýtajú: kedy vás naposledy očkovali proti tetanu? Väčšina ľudí nevie.\n\nDospelí sa preočkúvajú každých 15 rokov, naraz proti tetanu aj záškrtu. Očkovanie robí tvoj všeobecný lekár a nájdeš ho aj v očkovacom preukaze.\n\nBaktéria tetanu žije v hline a prachu. Do tela sa dostane aj malou rankou, napríklad v záhrade. Hrdza sama osebe tetanus nespôsobuje.\n\nZáhradkárska sezóna sa začína, tak si skontroluj dátum.\n\nVieš, kedy si bol naposledy očkovaný?\n\nZdroj: vyhláška Ministerstva zdravotníctva SR č. 585/2008 Z. z., § 6',
+    tagy: '#slovensko #doplatkyliekov #kviz #ockovanie #zahrada',
+  }),
+  'doplatky/kde-je-hepatolog': (D) => {
+    const O = D.marec.hepato;
+    return {
+      kontrola: O.pocet === 28 && O.miest === 16,
+      obraz: { typ: 'scena', scena: ['m1-hep-0', 'm1-hep'], zabery: ZABERY.hep, nadpis: 'Kde ordinuje lekár na\u00a0pečeň?', velkostNadpisu: 92, vy: 1385, veta: `V ${O.miest} mestách. Volá sa hepatológ.`, zaver: `Ambulancií má spolu ${O.pocet}.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `Pečeň bolí málokedy, aj keď je chorá. Často na to príde až odber krvi.\n\nPečeni sa venuje hepatológ. Ambulancií hepatológie je na Slovensku ${O.pocet}:\n\n${O.mesta.map(([n, p]) => `• ${n}${p > 1 ? `: ${p}` : ''}`).join('\n')}\n\nVäčšinu ľudí so zlými pečeňovými testami vyšetrí najprv všeobecný lekár, potom internista alebo gastroenterológ. K hepatológovi ťa pošlú, keď treba.\n\nKedy si bol naposledy na odbere?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #pecen #mapa',
+    };
+  },
+  'doplatky/co-znamena-120-80': () => ({
+    obraz: { typ: 'scena', scena: ['m1-tla-0', 'm1-tla'], posun: 10, zabery: ZABERY.tla, nadpis: 'Tlak 120 na 80. Čo znamenajú tie čísla?', velkostNadpisu: 84, vy: 1385, veta: 'Horné je tlak, keď sa srdce stiahne.', zaver: 'Dolné je tlak, keď sa srdce uvoľní.', zdroj: 'Zdroj: ÚVZ SR, 16. 5. 2025' },
+    text: 'Dve čísla, ktoré poznáš z každej prehliadky. Čo vlastne hovoria?\n\n• Horné číslo je tlak krvi v tepnách vo chvíli, keď sa srdce stiahne.\n• Dolné číslo je tlak, keď sa srdce uvoľní a plní krvou.\n\nZa optimálny sa považuje tlak pod 120 na 80. O vysokom tlaku sa hovorí od 140 na 90, ak ho nameriaš opakovane.\n\nAko merať doma:\n• pred meraním päť minút pokojne seď\n• nohy maj na zemi a ruku vo výške srdca\n• počas merania nerozprávaj\n\nVysoký tlak väčšinou nebolí, preto ho meraj aj vtedy, keď ti nič nie je. Hodnoty ukáž lekárovi.\n\nVieš, aký máš tlak?\n\nZdroj: Úrad verejného zdravotníctva SR, 16. 5. 2025',
+    tagy: '#slovensko #doplatkyliekov #zdravie #tlak #srdce',
+  }),
+  'doplatky/kto-je-patolog': (D) => {
+    const O = D.marec.patologia;
+    return {
+      kontrola: O.pocet === 59 && O.miest === 27,
+      obraz: { typ: 'kviz3d', scena: ['m1-pat-0', 'm1-pat'], posun: -190, zabery: ZABERY.pat, nadpis: 'Kto skúma vzorku tkaniva pod mikroskopom?', velkostNadpisu: 84, moznosti: ['Rádiológ', 'Kardiológ', 'Patológ'], spravna: 2, vysvetlenie: `Pracovísk patológie je ${O.pocet} v ${O.miest} mestách.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `Patológa väčšina ľudí pozná len zo seriálov. V skutočnosti pracuje najmä pre živých.\n\nKeď ti lekár odoberie znamienko alebo kúsok tkaniva, patológ ho skúma pod mikroskopom a určí, čo to je. Podľa jeho nálezu sa potom rozhoduje o liečbe.\n\nPracovísk s odborom patologická anatómia je na Slovensku ${O.pocet}, v ${O.miest} mestách. S patológom sa pri tom väčšinou nestretneš, výsledok ti povie lekár, ktorý vzorku odobral.\n\nVedel si to?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #kviz #patolog',
+    };
+  },
+  'doplatky/priznaky-mrtvice': () => ({
+    obraz: { typ: 'scena', scena: ['m1-mrt-0', 'm1-mrt'], posun: 10, zabery: ZABERY.mrt, nadpis: 'Ako spoznáš mŕtvicu?', velkostNadpisu: 104, vy: 1385, veta: 'Klesnutý kútik, slabá ruka, zlá reč.', zaver: 'Stačí jeden príznak a volaj 155.', zdroj: 'Zdroj: NCZI, 27. 10. 2025' },
+    text: 'Toto si zapamätaj, raz to môže niekomu zachrániť život.\n\nMŕtvica prichádza náhle. Skús tri veci:\n• Povedz mu, nech sa usmeje. Klesol jeden kútik?\n• Nech zdvihne obe ruky. Padá jedna dole?\n• Nech zopakuje jednoduchú vetu. Rozumieš mu?\n\nVarovať môže aj náhla strata zraku alebo prudká bolesť hlavy.\n\nStačí jeden príznak a volaj 155. Nečakaj, či to prejde, a zapamätaj si, kedy sa to začalo. Lekárom to pomôže rozhodnúť o liečbe.\n\nV roku 2024 mŕtvicu na Slovensku dostalo vyše 11-tisíc ľudí.\n\nPošli to rodičom.\n\nZdroj: Národné centrum zdravotníckych informácií, 27. 10. 2025',
+    tagy: '#slovensko #doplatkyliekov #zdravie #mrtvica #prvapomoc',
+  }),
+  'doplatky/ekg-od-kolkych': () => ({
+    obraz: { typ: 'kviz3d', scena: ['m1-ekg-0', 'm1-ekg'], posun: -190, zabery: ZABERY.ekg, nadpis: 'Od koľkých rokov patrí k prehliadke EKG?', velkostNadpisu: 86, moznosti: ['Od 30 rokov', 'Od 40 rokov', 'Od 60 rokov'], spravna: 1, vysvetlenie: 'Je súčasťou preventívnej prehliadky dospelých.', zdroj: 'Zdroj: zákon č. 577/2004 Z. z., príloha č. 2' },
+    text: 'Preventívna prehliadka nie je len tlak a odber. Od určitého veku k nej patrí aj EKG. Od koľkých rokov?\n\nOd 40. EKG zaznamená elektrickú činnosť srdca a trvá pár minút. Nebolí to, na hrudník, ruky a nohy ti len pripevnia elektródy.\n\nNa preventívnu prehliadku u všeobecného lekára máš nárok každé dva roky, darcovia krvi každý rok. Hradí ju poisťovňa.\n\nBolesť na hrudi, ktorá neprechádza, nie je na prevenciu. Vtedy volaj 155.\n\nKedy si bol naposledy na prehliadke?\n\nZdroj: zákon č. 577/2004 Z. z., príloha č. 2',
+    tagy: '#slovensko #doplatkyliekov #kviz #srdce #prevencia',
+  }),
+  'doplatky/antibiotika-a-virusy': () => ({
+    obraz: { typ: 'scena', scena: ['m1-ant-0', 'm1-ant'], posun: 10, zabery: ZABERY.ant, nadpis: 'Zaberú antibiotiká na chrípku?', velkostNadpisu: 96, vy: 1385, veta: 'Nie. Účinkujú len na baktérie.', zaver: 'Chrípku aj nádchu spôsobujú vírusy.', zdroj: 'Zdroj: ECDC, Európske centrum pre kontrolu chorôb' },
+    text: 'Máš horúčku, kašeľ a v skrinke zvyšok antibiotík z minula. Nechaj ich tam.\n\nAntibiotiká účinkujú len na baktérie. Chrípku, nádchu aj väčšinu prechladnutí spôsobujú vírusy a na tie nezaberú.\n\nPrečo na tom záleží: keď sa užívajú zbytočne, baktérie si na ne zvyknú a nabudúce nemusia zabrať, keď ich budeš naozaj potrebovať.\n\n• ber ich, len keď ti ich predpíše lekár\n• užívaj ich presne tak, ako povedal\n• zvyšok nikomu nedávaj a odnes ho do lekárne\n\nČi ide o vírus alebo baktériu, zistí lekár, niekedy mu pomôže rýchly test z prsta.\n\nNašiel by si doma zvyšok antibiotík?\n\nZdroj: Európske centrum pre prevenciu a kontrolu chorôb (ECDC)',
+    tagy: '#slovensko #doplatkyliekov #zdravie #antibiotika #chripka',
+  }),
+  'doplatky/co-je-biopsia': () => ({
+    obraz: { typ: 'scena', scena: ['m1-bio-0', 'm1-bio'], posun: 10, zabery: ZABERY.bio, nadpis: 'Čo je biopsia?', velkostNadpisu: 116, vy: 1385, veta: 'Odber kúska tkaniva na vyšetrenie.', zaver: 'Neznamená to hneď, že máš rakovinu.', zdroj: 'Zdroj: American Cancer Society' },
+    text: '„Spravíme biopsiu.“ Tri slová, po ktorých mnohí od strachu prestanú počúvať. Čo znamenajú?\n\nLekár odoberie malý kúsok tkaniva alebo pár buniek a pošle ich do laboratória. Tam zistia, čo presne to je. Niekedy stačí tenká ihla, inokedy sa odoberie celé znamienko.\n\nBiopsia neznamená, že máš rakovinu. Robí sa práve preto, aby sa to zistilo, a výsledok môže byť aj zápal alebo neškodný útvar.\n\nNa čo sa spýtať:\n• bude to bolieť a dostanem znecitlivenie?\n• mám pred odberom vysadiť niektoré lieky?\n• kedy a od koho sa dozviem výsledok?\n\nPošli to niekomu, kto na odber práve čaká.\n\nZdroj: American Cancer Society',
+    tagy: '#slovensko #doplatkyliekov #zdravie #biopsia #prevencia',
+  }),
+  'doplatky/mapa-plastickych-chirurgov': (D) => {
+    const O = D.marec.plasticka, B = O.mesta.find(([n]) => n === 'Bratislava')[1];
+    return {
+      kontrola: O.pocet === 133 && O.miest === 25 && B === 53,
+      obraz: { typ: 'scena', scena: ['m1-pla-0', 'm1-pla'], zabery: ZABERY.pla, nadpis: 'Kde ordinujú plastickí chirurgovia?', velkostNadpisu: 84, vy: 1385, veta: `V ${O.miest} mestách. Tam je náplasť.`, zaver: `Zo ${O.pocet} ambulancií je ${B} v Bratislave.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `Plastická chirurgia nie je len o kráse. Títo lekári liečia aj popáleniny, zranenia rúk, jazvy a pomáhajú po operácii prsníka.\n\nAmbulancií plastickej chirurgie je na Slovensku ${O.pocet}, v ${O.miest} mestách. Podľa krajov:\n\n${O.kraje.filter(([, p]) => p).map(([n, p]) => `• ${n}: ${p}`).join('\n')}\n\n${O.kraje.filter(([, p]) => !p).map(([n]) => `${n} kraj v registri nemá ani jednu.`).join(' ')}\n\nZákroky zo zdravotných dôvodov môže hradiť poisťovňa, skrášľujúce si platíš sám. Rozhoduje dôvod, nie lekár.\n\nPrekvapilo ťa to číslo?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #chirurgia #mapa',
+    };
+  },
+  'doplatky/lokalna-alebo-celkova': () => ({
+    obraz: { typ: 'scena', scena: ['m1-lok-0', 'm1-lok'], posun: 10, zabery: ZABERY.lok, nadpis: 'Lokálna alebo celková anestézia?', velkostNadpisu: 88, vy: 1385, veta: 'Pri lokálnej si hore, necítiš len jedno miesto.', zaver: 'Pri celkovej spíš a necítiš nič.', zdroj: 'Zdroj: MedlinePlus, anestézia' },
+    text: 'Pred zákrokom ti povedia, akú anestéziu dostaneš. Aký je medzi nimi rozdiel?\n\n• Lokálna: znecitlivie malé miesto, napríklad ďasno u zubára. Si pri vedomí.\n• Regionálna: znecitlivie väčšiu časť tela, napríklad nohy pri cisárskom reze.\n• Celková: spíš, nič necítiš a nič si nepamätáš. Dýchanie, srdce aj tlak pri tebe celý čas stráži anestéziológ.\n\nKtorá je vhodná, závisí od zákroku a od tvojho zdravia. Pred celkovou musíš byť nalačno, presný čas ti povedia v nemocnici.\n\nPovedz vopred všetky lieky, alergie a to, či niekto v rodine zle znášal narkózu.\n\nMal si už niektorú z nich?\n\nZdroj: MedlinePlus, Národná lekárska knižnica USA',
+    tagy: '#slovensko #doplatkyliekov #zdravie #operacia #anestezia',
+  }),
+  'doplatky/ortutovy-teplomer': () => ({
+    obraz: { typ: 'scena', scena: ['m1-tep-0', 'm1-tep'], posun: 10, zabery: ZABERY.tep, nadpis: 'Máš doma ešte ortuťový teplomer?', velkostNadpisu: 86, vy: 1385, veta: 'V lekárni ho už nekúpiš, je to zakázané.', zaver: 'Starý patrí na zberný dvor, nie do koša.', zdroj: 'Zdroj: zákon č. 362/2011 Z. z.' },
+    text: 'Strieborný pásik v skle pozná každý. Nový ortuťový teplomer však v lekárni nekúpiš, predávať sa už nesmie. Ortuť je jedovatá a pri izbovej teplote sa vyparuje.\n\nKeď sa ti rozbije:\n• otvor okno a pošli von deti aj zvieratá\n• nevysávaj ani nezametaj, kvapky by sa rozbili na menšie\n• v rukaviciach ich pozbieraj papierom alebo lepiacou páskou do zatváracieho pohára\n• pohár odovzdaj ako nebezpečný odpad\n\nAj celý teplomer, ktorý už nechceš, odnes na zberný dvor. Do koša ani do odpadu nepatrí.\n\nNájdeš doma ešte jeden? Pozri sa do zásuvky u rodičov.\n\nZdroj: zákon č. 362/2011 Z. z. o liekoch a zdravotníckych pomôckach',
+    tagy: '#slovensko #doplatkyliekov #zdravie #teplomer #domacnost',
+  }),
+  'doplatky/preco-su-kosti-biele': () => ({
+    obraz: { typ: 'scena', scena: ['m1-ron-0', 'm1-ron'], posun: 10, zabery: ZABERY.ron, nadpis: 'Prečo sú kosti na röntgene biele?', velkostNadpisu: 88, vy: 1385, veta: 'Vápnik v nich zastaví viac lúčov.', zaver: 'Cez pľúca lúče prejdú, preto sú tmavé.', zdroj: 'Zdroj: NIBIB, röntgenové vyšetrenie' },
+    text: 'Každý tú snímku pozná. Ale prečo sú kosti práve biele?\n\nRöntgenové lúče prejdú telom a na druhej strane ich zachytí detektor. Kosti obsahujú vápnik a ten veľa lúčov pohltí, preto na snímke ostane svetlé miesto. Svaly pohltia menej a sú sivé. Pľúca sú plné vzduchu, a preto takmer čierne.\n\nZlomenina sa ukáže ako tmavá čiara v bielej kosti.\n\nPred snímkou povedz, ak si alebo môžeš byť tehotná, a zlož šperky. Kov lúče neprepustí a zakryl by, čo lekár hľadá.\n\nKde všade ťa už röntgenovali?\n\nZdroj: NIBIB, Národný ústav biomedicínskeho zobrazovania USA',
+    tagy: '#slovensko #doplatkyliekov #zdravie #rontgen #zaujimavosti',
+  }),
+  'doplatky/stlacanie-hrudnika': () => ({
+    obraz: { typ: 'kviz3d', scena: ['m1-kpr-0', 'm1-kpr'], posun: -200, zabery: ZABERY.kpr, nadpis: 'Ako rýchlo stláčať hrudník pri oživovaní?', velkostNadpisu: 82, moznosti: ['30-krát za minútu', '60-krát za minútu', '100 až 120-krát za minútu'], spravna: 2, vysvetlenie: 'Do hĺbky 5 až 6 centimetrov. Volaj\u00a0155.', zdroj: 'Zdroj: Európska resuscitačná rada' },
+    text: 'Človek pred tebou odpadne, nereaguje a nedýcha normálne. Čo teraz?\n\n1. Volaj 155 a zapni si hlasitý odposluch.\n2. Ruky daj na stred hrudníka.\n3. Stláčaj 100 až 120-krát za minútu, do hĺbky 5 až 6 centimetrov.\n4. Neprestávaj, kým nepríde pomoc. Keď je pri tebe niekto ďalší, striedajte sa.\n\nJe to rýchlejšie, než si väčšina ľudí myslí, skoro dva razy za sekundu. Operátor na linke ti bude rátať. Dýchať z úst do úst nemusíš, ak to nevieš.\n\nBáť sa netreba. Človeku, ktorý nedýcha, pomôže aj nedokonalé stláčanie viac než žiadne.\n\nUložil si si tento príspevok?\n\nZdroj: odporúčania Európskej resuscitačnej rady (ERC)',
+    tagy: '#slovensko #doplatkyliekov #kviz #prvapomoc #resuscitacia',
+  }),
+  'doplatky/pismeno-atc': () => ({
+    obraz: { typ: 'scena', scena: ['m1-atc-0', 'm1-atc'], posun: 10, zabery: ZABERY.atc, nadpis: 'Čo znamená prvé písmeno v ATC kóde?', velkostNadpisu: 84, vy: 1385, veta: 'Časť tela, na ktorú liek pôsobí.', zaver: 'Písmeno C je srdce a\u00a0cievy, N\u00a0sú nervy.', zdroj: 'Zdroj: WHO, ATC klasifikácia' },
+    text: 'Každý liek má okrem názvu aj ATC kód. Nájdeš ho v databázach liekov aj na našom webe. Prvé písmeno ti prezradí, na čo je.\n\nSkupín je štrnásť:\n• A: trávenie a látková výmena\n• B: krv\n• C: srdce a cievy\n• D: koža\n• G: pohlavné a močové orgány\n• H: hormóny\n• J: infekcie\n• L: nádory a imunita\n• M: svaly a kosti\n• N: nervová sústava\n• P: parazity\n• R: dýchanie\n• S: oči a uši\n• V: rôzne\n\nKód je rovnaký na celom svete. Keď majú dva lieky celý kód rovnaký, majú aj rovnakú účinnú látku. O zámene sa však vždy poraď s lekárnikom.\n\nAkým písmenom sa začína ten tvoj?\n\nZdroj: Svetová zdravotnícka organizácia, ATC klasifikácia',
+    tagy: '#slovensko #doplatkyliekov #lieky #atc #lekaren',
+  }),
+  'doplatky/ako-vidi-ultrazvuk': () => ({
+    obraz: { typ: 'scena', scena: ['m1-son-0', 'm1-son'], posun: 10, zabery: ZABERY.son, nadpis: 'Ako vidí ultrazvuk?', velkostNadpisu: 104, vy: 1385, veta: 'Počúva ozvenu, podobne ako netopier.', zaver: 'Bez röntgenových lúčov, aj v tehotenstve.', zdroj: 'Zdroj: NIBIB, ultrazvuk' },
+    text: 'Studený gél, sonda na bruchu a na obrazovke sivý obraz. Ako to funguje?\n\nSonda vysiela zvuk taký vysoký, že ho nepočuješ. Zvuk sa od orgánov odrazí a sonda ozvenu zachytí. Podľa toho, ako dlho sa vracala, počítač nakreslí obraz. Podobne sa v tme orientujú netopiere.\n\nNačo je gél? Medzi sondou a kožou by inak ostal vzduch a ten zvuk takmer neprepustí.\n\nUltrazvuk nepoužíva röntgenové lúče, preto sa ním sleduje aj bábätko v brušku. Vyšetrenie väčšinou nebolí.\n\nPred ultrazvukom brucha zvyčajne nemáš jesť, spýtaj sa na to pri objednaní.\n\nČo ti už vyšetrovali ultrazvukom?\n\nZdroj: NIBIB, Národný ústav biomedicínskeho zobrazovania USA',
+    tagy: '#slovensko #doplatkyliekov #zdravie #ultrazvuk #zaujimavosti',
+  }),
   'doplatky/co-je-placebo': () => ({
     obraz: { typ: 'scena', scena: ['d15-pla-0', 'd15-pla'], posun: 10, nadpis: 'Čo je placebo?', velkostNadpisu: 104, vy: 1385, veta: 'Vyzerá ako liek, no účinnú látku nemá.', zaver: 'V štúdiách ukáže, či liek naozaj funguje.', zdroj: 'Zdroj: nariadenie (EÚ) č. 536/2014' },
     text: 'Dve rovnaké kapsuly. V jednej je liek, v druhej nič. Tá druhá sa volá placebo.\n\nPoužíva sa v klinických štúdiách. Časť ľudí dostane liek, časť placebo a často ani lekár nevie, kto čo má. Keď sa ľuďom s liekom darí lepšie, je to dôkaz, že účinkuje.\n\nZaujímavé je, že niektorým ľuďom sa uľaví aj po placebe. Volá sa to placebo efekt.\n\nV lekárni ti placebo namiesto lieku nedajú. Do štúdie sa dá vstúpiť len s písomným súhlasom.\n\nPrihlásil by si sa do klinickej štúdie?\n\nZdroj: nariadenie (EÚ) č. 536/2014 o klinickom skúšaní liekov',
