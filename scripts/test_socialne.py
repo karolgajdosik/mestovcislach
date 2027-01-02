@@ -10,6 +10,7 @@ from unittest import mock
 
 from test_den_vopred import DenVopred  # noqa: F401  (spustí sa spolu s týmito testami)
 import socialne as s
+import videa_sklad
 
 DNES = dt.date(2027, 1, 11)
 U = {"web": "mesto", "fb": "1", "ig": "2", "token": "t"}
@@ -648,6 +649,7 @@ class Reels(unittest.TestCase):
             for q in s.nacitaj(w):
                 d = w.priecinok / q["id"]
                 self.assertEqual(d.name, q["id"])
+                videa_sklad.zabezpec(d)  # nové videá sú len v mesto-videa, stiahne ich a overí odtlačok
                 self.assertEqual((d / "video.mp4").read_bytes()[4:8], b"ftyp")
                 self.assertLess((d / "video.mp4").stat().st_size, 20_000_000)
                 s.bez_odkazov(q["text"])
