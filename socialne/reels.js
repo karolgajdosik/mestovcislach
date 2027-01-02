@@ -159,16 +159,27 @@ const POHYB={
   return{obr:I,uder:()=>0,kresli(g,t,x,y,m){scenaObr(g,I[0],x,y,1080*m,1920*m);const sv=this.sv??=bod('255,230,160');g.globalCompositeOperation='lighter';ziar(g,sv,x+540*m,y+1080*m,330,.3+.12*Math.sin(t*5));g.globalCompositeOperation='source-over';
    const w=I[1].naturalWidth/6,h=I[1].naturalHeight/4,S=P.map(p=>({p,s:(p.o+t/3.4)%1})).sort((a,b)=>b.s-a.s);
    for(const{p,s}of S){const k=p.s*(.35+.9*s)*118*m,X=x+(540+p.a*(50+470*s**.8)+22*Math.sin(t*2+p.w))*m,Y=y+(1085-740*s)*m,n=Math.floor((Math.sin(t*2.6+p.w)+1)*1.999);g.save();g.globalAlpha=Math.min(1,s*9)*Math.min(1,(1-s)*4);g.translate(X,Y);g.rotate(p.r+.25*Math.sin(t*2+p.w));g.drawImage(I[1],p.c*w,n*h,w,h,-k/2,-k*h/w/2,k,k*h/w);g.restore()}}}},
+ // Všeobecný pohyb z vykreslených polôh (ziv() v grafika/sceny/fm1.py, medzipolohy dopočíta plynulo.py): o.ziv = {f, n polôh, v:[x,y,š,v] výrez, r riadkov v páse, sv svetlá}; o.beh = trvanie jedného obehu v s, o.krok = polohy bez prelínania (ručičky)
+ polohy(o){const A=o.ziv,K=o.krok?1:4,Z={...A,n:A.n*K},I=[obr(`fm-${Z.f}.jpg`),obr(`fm-${Z.f}-${o.krok?'p':'i'}.jpg`)],[bx,by,bw,bh]=Z.v,T=o.beh??2.4,rn=nahoda(5),P=Array.from({length:34},()=>({x:rn(),y:rn(),r:2+rn()*4,v:.03+rn()*.05,w:rn()*6})),SV=Z.sv.map(s=>bod(s[3]));
+  const c=document.createElement('canvas');c.width=bw;c.height=bh;const h=c.getContext('2d'),poloz=(i,a)=>{Z.r=Math.round(I[1].naturalHeight/bh);h.globalAlpha=a;h.drawImage(I[1],(i/Z.r|0)*bw,(i%Z.r)*bh,bw,bh,0,0,bw,bh)};
+  return{obr:I,posun:o.posun??0,uder:t=>t<1.2?Math.sin(Math.PI*os(t,0,1.2)):0,kresli(g,t,x,y,m){const q=((t/T)%1)*Z.n,i=Math.floor(q)%Z.n,f=o.krok?0:q-Math.floor(q);scenaObr(g,I[0],x,y,1080*m,1920*m);
+   h.globalCompositeOperation='copy';poloz(i,1);h.globalCompositeOperation='source-over';if(f)poloz((i+1)%Z.n,f);g.globalAlpha=1;g.drawImage(c,x+bx*m,y+by*m,bw*m,bh*m);
+   g.globalCompositeOperation='lighter';SV.forEach((s,j)=>{const[a,b,r]=Z.sv[j];ziar(g,s,x+a*m,y+b*m,r*m,.16+.12*Math.sin(t*3.4+j))});
+   for(const p of P){const Y=(p.y-p.v*t+9)%1;ziar(g,SV[0]??(this.b??=bod('255,225,170')),1080*p.x+18*Math.sin(t*1.3+p.w),560+760*Y,p.r*3,.5*Math.sin(Math.PI*Y))}g.globalCompositeOperation='source-over'}}},
 };
+// Strih: zabery = [[začiatok v s, priblíženie, (stred x, y vo výreze 0 až 1)], …], priblíženie 1 = celok, inak detail na pohyblivú časť scény. Vráti [m, x, y].
+const zaber=(o,t,Y,zakl)=>{const L=o.zabery??zakl,i=L.findLastIndex(z=>t>=z[0]),z=L[i],kon=L[i+1]?.[0]??13,u=(t-z[0])/(kon-z[0]),V=o.ziv.v,k=z[1]*(1+(i%2?-.045:.06)*u+(i%2?.045:0));
+ if(z[1]===1){const m=k;return[m,540*(1-m),(o.posun??0)+Y*(1-m)]}
+ const cx=V[0]+V[2]*(z[2]??.5),cy=V[1]+V[3]*(z[3]??.5);return[k,Math.max(1080*(1-k),Math.min(0,540-cx*k)),Y-cy*k]};
 // Kvíz, v ktorom sa scéna hýbe a možnosti svietia od prvej snímky
-window.SABLONY.kvizPohyb=o=>{const M=POHYB[o.pohyb](),K=window.SABLONY.kviz(o),T0=1055;
+window.SABLONY.kvizPohyb=o=>{const M=POHYB[o.pohyb](o),K=window.SABLONY.kviz(o),T0=1055;
  return{...K,pozadie:'g',cakaj:()=>Promise.all(M.obr.map(i=>i.decode())),
   html:K.html.replace(/top:(815|995|1175)px/g,(_,y)=>`height:112px;font-size:48px;border-radius:34px;background:#0b1424d9;top:${T0+(y-815)/180*128}px`).replace('top:690px','top:1026px').replace('height:26px','height:14px'),
-  kresli(g,t){const m=1.08-.08*os(t,0,2.2)+.05*os(t,2.2,12),x=540*(1-m),y=840*(1-m)+(o.posun??0);M.kresli(g,t,x,y,m);g.globalAlpha=1;
+  kresli(g,t){let m=1.08-.08*os(t,0,2.2)+.05*os(t,2.2,12),x=540*(1-m),y=840*(1-m)+(o.posun??0);if(o.ziv)[m,x,y]=zaber(o,t,830,[[0,1.45],[2.5,1],[6.4,1.45],[9.6,1]]);M.kresli(g,t,x,y,m);g.globalAlpha=1;
    let z=g.createLinearGradient(0,0,0,760);z.addColorStop(0,'#030509e0');z.addColorStop(.75,'#030509a0');z.addColorStop(1,'#03050900');g.fillStyle=z;g.fillRect(0,0,1080,760);
    z=g.createLinearGradient(0,1000,0,1920);z.addColorStop(0,'#03050900');z.addColorStop(.1,'#03050990');z.addColorStop(1,'#030509f0');g.fillStyle=z;g.fillRect(0,1000,1080,920);K.kresli(g,t);o.moznosti.forEach((_,i)=>{if(t<2){const e=document.getElementById('o'+i);ukaz('o'+i,1);e.style.scale=1+.04*Math.max(0,Math.sin(Math.PI*os(t,.15+i*.25,.6+i*.25)))}})}}};
 // Hotové číslo a pohyb hneď v prvej snímke. cislo = [číslo slovom na obrazovke, pod ním], veta = obdobie, zaver a otazka prídu v časoch casy
-window.SABLONY.zaciatok=o=>{const M=POHYB[o.pohyb](),[c1,c2]=o.casy??[6.6,9.05];
+window.SABLONY.zaciatok=o=>{const M=POHYB[o.pohyb](o),[c1,c2]=o.casy??[6.6,9.05];
  return{dlzka:12,nahlad:.55,zdroj:o.zdroj,pozadie:'g',cakaj:()=>Promise.all(M.obr.map(i=>i.decode())),
   html:`<div id="r" style="left:64px;top:356px;word-spacing:-.32em;font:700 ${o.velkost??166}px/1 JB;letter-spacing:-.07em;color:var(--akc2);white-space:nowrap;text-shadow:0 0 40px #030509">${o.cislo[0]}</div><h2 id="a" style="top:${354+(o.velkost??166)}px;font-size:${o.velkostVety??62}px;white-space:nowrap">${pevne(o.cislo[1])}</h2>
    <h2 id="b" style="top:376px;font-size:80px">${pevne(o.zaver)}</h2><h2 id="c" style="top:376px;font-size:80px">${pevne(o.otazka)}</h2><div id="p" style="left:72px;top:1378px;font-size:44px;font-weight:700;text-shadow:0 0 20px #030509,0 0 20px #030509">${pevne(o.veta)}</div>`,
@@ -177,6 +188,17 @@ window.SABLONY.zaciatok=o=>{const M=POHYB[o.pohyb](),[c1,c2]=o.casy??[6.6,9.05];
    z=g.createLinearGradient(0,1290,0,1920);z.addColorStop(0,'#03050900');z.addColorStop(.17,'#030509e0');z.addColorStop(1,'#030509f0');g.fillStyle=z;g.fillRect(0,1290,1080,630);
    const v=1-os(t,c1-.3,c1),r=document.getElementById('r');r.style.opacity=document.getElementById('a').style.opacity=v;r.style.transformOrigin='0 50%';r.style.scale=1+(t<2.4?.035*u:0);
    ukaz('b',cast(t,c1,c2));ukaz('c',os(t,c2,c2+.35));ukaz('p',os(t,2.3,2.7)*v)}}};
+// Scéna v pohybe a nadpis od prvej snímky (bez stmavenia). cislo sa ukáže v čase kedy, popisy body = [[text, x, y, farba, [x, y] vodiacej čiary]] jeden po druhom od kedyBody, veta v čase kedyVeta, zaver v čase kon
+window.SABLONY.ziva=o=>{const M=POHYB.polohy(o),body=o.body??[],kon=o.kon??8.2,k0=o.kedy??1.6,kb=o.kedyBody??2.7,kr=o.krokBody??.55,kv=o.kedyVeta??kb+body.length*kr+.3;
+ return{dlzka:o.dlzka??12,nahlad:7.5,zdroj:o.zdroj,pozadie:'g',cakaj:()=>Promise.all(M.obr.map(i=>i.decode())),
+  html:hlava(o)+(o.cislo==null?'':`<div id="r" style="left:66px;top:${o.cy??600}px;font:700 ${o.velkost??160}px/1 JB;letter-spacing:-.06em;word-spacing:-.35em;color:var(--akc);white-space:nowrap;text-shadow:0 0 40px #030509">${o.cislo}</div>`)+`<div id="p" style="left:${o.vx??72}px;top:${o.vy??1306}px;width:${1008-(o.vx??72)}px;font-size:${o.velkostVety??44}px;line-height:1.18;font-weight:700;text-shadow:0 0 20px #030509,0 0 20px #030509">${pevne(o.veta)}</div>`
+   +body.map(([t,,,f],i)=>`<div id="b${i}" class="p b" style="translate:0 0;font-size:${o.velkostBodov??32}px;line-height:1.12;text-align:center;color:${f??'#fff'};--f:${f??'#ffffff'}77">${t}</div>`).join(''),
+  kresli(g,t){const[m,x,y]=zaber(o,t,930,[[0,1.4],[2.4,1],[o.kon??8.2,1.4]]);M.kresli(g,t,x,y,m);g.globalAlpha=1;
+   let z=g.createLinearGradient(0,0,0,780);z.addColorStop(0,'#030509a0');z.addColorStop(.6,'#03050980');z.addColorStop(1,'#03050900');g.fillStyle=z;g.fillRect(0,0,1080,780);
+   z=g.createLinearGradient(0,1230,0,1920);z.addColorStop(0,'#03050900');z.addColorStop(.2,'#030509c8');z.addColorStop(1,'#030509f0');g.fillStyle=z;g.fillRect(0,1230,1080,690);
+   body.forEach((b,i)=>{const e=document.getElementById('b'+i),v=os(t,kb+i*kr,kb+i*kr+.35)*(t<kon?1:0),X=x+b[1]*m,Y=y+b[2]*m,K=b[4];e.style.left=X+'px';e.style.top=Y+'px';e.style.opacity=v;e.style.scale=.75+.25*v+.06*Math.sin(Math.PI*v);if(K&&v){g.globalAlpha=v*.8;g.strokeStyle=b[3]??'#fff';g.lineWidth=3;g.beginPath();g.moveTo(x+K[0]*m,y+K[1]*m);g.lineTo(X,Y);g.stroke();g.globalAlpha=1}});
+   if(o.cislo!=null){ukaz('r',os(t,k0,k0+.35));const e=document.getElementById('r');e.style.transformOrigin='0 50%';e.style.scale=1+.08*Math.sin(Math.PI*os(t,k0,k0+.7))}
+   ukaz('p',os(t,kv,kv+.45));strih(t,kon)}}};
 let R,PL;
 window.priprav=async(kluc,D)=>{await Promise.all(['700 20px SG','500 20px SG','700 20px JB','500 20px JB'].map(f=>document.fonts.load(f,'ľščťžý0')));
   R=D.obraz?window.SABLONY[D.obraz.typ](D.obraz,D):window.REELS[kluc](D);await R.cakaj?.();const web=kluc.split('/')[0],Z=ZNACKY[web];

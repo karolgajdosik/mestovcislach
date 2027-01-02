@@ -6,6 +6,7 @@ const TAGY = '#slovensko #parlament #narodnarada';
 const OBD = 'od októbra 2023';
 
 import { obr, body, popisy, velke, veta } from './grafika.mjs';
+import { MAREC } from './temy-fakticka-marec.mjs';
 
 const STRED = (h) => `<div style="position:static;text-align:center;line-height:1.2">${h}</div>`;
 const POSUN = { bezna: [250, 420], skratena: [250, 960] }; // popisy dráh v scéne j-skr-1
@@ -927,4 +928,5 @@ export const TEMY = {
       popisy: ['Zoznam voličov s lupou nad jedným riadkom.', 'Okienko obecného úradu a kalendárny list s nápisom do 3 dní.'],
     };
   },
+  ...MAREC,
 };
