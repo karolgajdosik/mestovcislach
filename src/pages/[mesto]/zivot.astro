@@ -3,6 +3,7 @@
 // Zdroje: ŠÚ SR STATdata (scripts/zber_mesta_temy.py), EEA merania ovzdušia (scripts/zber_ovzdusie_eea.py).
 import ScenaStranky from '../../components/ScenaStranky.astro';
 import { temaRokov, cs } from '../../lib/scena-stranky';
+import Kupanie from '../../components/Kupanie.astro';
 import Base from '../../layouts/Base.astro';
 import { MESTA, type Mesto } from '../../mesta';
 import { kriminalita, maZivot, ovzdusie, posledny, temy, ua, vlaky, mhd } from '../../lib/temy';
@@ -11,6 +12,7 @@ export function getStaticPaths() {
   return MESTA.filter((m) => m.aktivne && !m.plne && maZivot(m.slug)).map((m) => ({ params: { mesto: m.slug }, props: { m } }));
 }
 const { m } = Astro.props as { m: Mesto };
+const KODY: Record<string, string> = { trnava: '506745', nitra: '500011', trencin: '505820', zilina: '517402', 'banska-bystrica': '508438', presov: '524140', kosice: '599981' };
 const t = temy();
 const ovz = ovzdusie();
 const fmt = (n: number | null | undefined, k = 0) => (n == null ? '–' : n.toLocaleString('sk-SK', { maximumFractionDigits: k, minimumFractionDigits: 0 }));
@@ -215,6 +217,7 @@ const temySc = [
       <p class="zdroj">Priemer staníc SHMÚ v meste (len roky s aspoň 75 % platných hodinových meraní). Zdroj: <a href={ovz.zdroj.url}>Európska environmentálna agentúra</a> – overené a priebežné merania. Aktuálny stav: <a href={`/${m.slug}#teraz`}>Teraz v meste</a>.</p>
     </section>
   )}
+  <Kupanie kod={KODY[m.slug]} />
 
   <h2 class="sekcia" id="kultura">Kultúra a cestovný ruch</h2>
   <section class="kpis">

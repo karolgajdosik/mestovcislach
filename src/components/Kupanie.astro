@@ -1,0 +1,19 @@
+---
+// Kvalita vody na kúpanie v prírodných lokalitách obce alebo mesta (EEA, ročné hodnotenie) – data/obce/kupanie.json.
+import { kupanieInfo, KUP_TRIEDY } from '../lib/obce';
+const { kod } = Astro.props as { kod: string };
+const info = kupanieInfo();
+const loc = info?.obce?.[kod] ?? [];
+const skor = (q: Record<string, keyof typeof KUP_TRIEDY>) => Object.entries(q).filter(([r]) => Number(r) < info!.rok).sort(([a], [b]) => Number(b) - Number(a));
+const nehod = loc.some((x) => x.q[info!.rok] === 'neklasifikovana');
+---
+{info && loc.length > 0 && (
+  <section class="card" id="kupanie">
+    <h2>Kvalita vody na kúpanie {info.rok}</h2>
+    <ul class="ob-zoznam">
+      {loc.map((x) => <li><b translate="no">{x.n}</b>: kvalita vody <b>{KUP_TRIEDY[x.q[info.rok]]}</b>{skor(x.q).length > 0 && <small> (predtým {skor(x.q).map(([r, t]) => `${r} ${KUP_TRIEDY[t]}`).join(', ')})</small>}</li>)}
+    </ul>
+    <p class="pozn">Hodnotenie za celú sezónu {info.rok}, nie aktuálny stav vody. Pred kúpaním si pozrite <a href="https://www.uvzsr.sk" rel="noopener">aktuálne informácie Úradu verejného zdravotníctva SR</a>.</p>
+    <details class="zdroj"><summary>Zdroj a poznámky</summary><p>Zdroj: <a href={info.zdroj.url} rel="noopener">Európska environmentálna agentúra (EEA)</a>, licencia <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>, upravené: lokality sme priradili k obci podľa polohy. Trieda vychádza z rozborov na črevné baktérie spravidla za štyri sezóny (smernica 2006/7/ES): výborná, dobrá, dostatočná alebo nevyhovujúca.{nehod ? ' „Zatiaľ nehodnotená“ znamená, že na zaradenie nebolo dosť vzoriek, napríklad pri novej lokalite.' : ''} Zoznam obsahuje len oficiálne sledované prírodné lokality, nie kúpaliská s bazénmi.</p></details>
+  </section>
+)}

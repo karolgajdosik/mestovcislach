@@ -3,6 +3,7 @@ import ScenaStranky from '../../components/ScenaStranky.astro';
 import { temaRokov, cs } from '../../lib/scena-stranky';
 import fs from 'node:fs';
 import path from 'node:path';
+import Kupanie from '../../components/Kupanie.astro';
 import Base from '../../layouts/Base.astro';
 
 const p = path.join(process.cwd(), 'data', 'ovzdusie-bratislava.json');
@@ -139,6 +140,8 @@ const temySc = o ? [
       ))}
     </div>
   )}
+
+  <Kupanie kod="582000" />
 
   {prostredie && (
     <div id="prostredie" data-odpad={grafOdpad} data-skladky={JSON.stringify(prostredie.cierne_skladky.body.map((b: any) => [b.lat, b.lon]))}>

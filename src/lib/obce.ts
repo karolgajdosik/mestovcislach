@@ -312,6 +312,11 @@ let _mat: { rok: number; sr: Record<string, number>; obce: Record<string, ({ typ
 let _mc: Record<string, { meta: any; casti: Record<string, any> }> | null | undefined;
 let _ovz: { rok: number; max_km: number; obce: Record<string, Record<'pm10' | 'pm25' | 'no2', [number, number, string, string]>> } | null | undefined;
 export const ovzdusieInfo = () => (_ovz === undefined ? (_ovz = citaj('data', 'obce', 'ovzdusie.json')) : _ovz);
+export type KupTrieda = 'vyborna' | 'dobra' | 'dostatocna' | 'nevyhovujuca' | 'neklasifikovana';
+let _kup: { rok: number; zdroj: { url: string }; obce: Record<string, { n: string; p: [number, number]; q: Record<string, KupTrieda> }[]> } | null | undefined;
+/** Kvalita vody na kúpanie (EEA, raz ročne – scripts/zber_obce_kupanie.py). */
+export const kupanieInfo = () => (_kup === undefined ? (_kup = citaj('data', 'obce', 'kupanie.json')) : _kup);
+export const KUP_TRIEDY: Record<KupTrieda, string> = { vyborna: 'výborná', dobra: 'dobrá', dostatocna: 'dostatočná', nevyhovujuca: 'nevyhovujúca', neklasifikovana: 'zatiaľ nehodnotená' };
 let _pb: any;
 export const pamiatkyBodyInfo = () => (_pb === undefined ? (_pb = citaj('data', 'obce', 'pamiatky-body.json')) : _pb);
 export type PamiatkaPreletu = { n: string; p: [number, number]; t: string; q: string; f?: { u: string; a: string; l: string; s: string }; w?: string };
