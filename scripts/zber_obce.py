@@ -17,7 +17,7 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
 import statdata as sd
@@ -118,10 +118,19 @@ def _nazov_kluc(n15: str) -> str:
     return re.sub(r"\s*-\s*", "-", norm(n)).lower()
 
 
-def najdi(data: dict, okres: str, nazov: str):
+def rovnomenne(nazvy) -> set[str]:
+    """Kľúče názvov, ktoré má na Slovensku viac obcí (Mikušovce pri Lučenci a pri Ilave, Lúčky, Píla …)."""
+    return {n for n, x in Counter(map(_nazov_kluc, nazvy)).items() if x > 1}
+
+
+def najdi(data: dict, okres: str, nazov: str, viacere: set[str]):
+    """Údaje obce podľa okresu a názvu. Iný okres sa skúsi, len keď je názov na Slovensku jediný (viacere = rovnomenne(…)):
+    inak by obec, ktorá v tabuľke chýba, dostala čísla svojej menovkyne. Radšej žiadny údaj než cudzí."""
     k = (okres, _nazov_kluc(nazov))
     if k in data:
         return data[k]
+    if k[1] in viacere:
+        return None
     kand = [v for (o, n), v in data.items() if n == k[1]]
     return kand[0] if len(kand) == 1 else None
 
@@ -244,26 +253,34 @@ def main() -> int:
     po_krajoch: dict[str, list] = defaultdict(list)
     zoznam = []
     pouzite: set[str] = set()
+    mes_f = VYSTUP / "mesacne.json"
+    mesacne = json.loads(mes_f.read_text(encoding="utf-8"))["obce"] if mes_f.exists() else {}
+    viacere = rovnomenne(u["nazov"] for u in uzemie.values())
+    chybaju: list[str] = []
     for kod, u in sorted(uzemie.items(), key=lambda kv: (kv[1]["kraj"], kv[1]["okres"], kv[1]["nazov"])):
         ks, os_ = slug(u["kraj"]), slug(u["okres"])
         s_ = slug(u["nazov"])
         if f"{ks}/{os_}/{s_}" in pouzite:
             s_ = f"{s_}-{kod}"
         pouzite.add(f"{ks}/{os_}/{s_}")
-        rad = najdi(obyv, u["okres"], u["nazov"]) or {}
-        sc = najdi(scit, u["okres"], u["nazov"]) or {}
+        rad = najdi(obyv, u["okres"], u["nazov"], viacere) or {}
+        sc = najdi(scit, u["okres"], u["nazov"], viacere) or {}
+        if not rad or not sc:
+            chybaju.append(f"{u['nazov']} ({u['okres']})")
         m_ = MESTA_POL.get(u["nazov"])
         poloha = list(pol[kod]) if kod in pol else (list(m_) if m_ else None)
         o = {**u, "slug": s_, "kraj_slug": ks, "okres_slug": os_, "poloha": poloha,
              "obyvatelia": dict(sorted(rad.items())), "scitanie": {k: {kk: round(vv) for kk, vv in sorted(v.items(), key=lambda kv: -kv[1])} for k, v in sc.items()},
              "volby2026": vysl.get(kod)}
         po_krajoch[ks].append(o)
-        posl = rad[max(rad)] if rad else None
+        posl = rad[max(rad)] if rad else mesacne.get(kod)  # bez ročného údaja posledný mesačný stav ŠÚ SR
         st = next((x for x in (vysl.get(kod) or {}).get("starosta", []) if x["zvoleny"]), None)
         zoznam.append({"kod": kod, "nazov": u["nazov"], "kraj": u["kraj"], "okres": u["okres"], "url": f"/{ks}/{os_}/{s_}", "obyvatelia": posl,
                        "poloha": o["poloha"], "starosta": st["meno"] if st else None})
     bez_obyv = sum(1 for z in zoznam if not z["obyvatelia"])
     print(f"Obce: {len(zoznam)}, bez počtu obyvateľov {bez_obyv}, bez polohy {sum(1 for z in zoznam if not z['poloha'])}")
+    if chybaju:
+        print(f"::notice title=Obce bez údajov ŠÚ SR::{', '.join(chybaju[:20])}")
     if any(not z["kraj"] for z in zoznam):
         raise RuntimeError(f"Obce bez kraja: {[z['nazov'] for z in zoznam if not z['kraj']][:10]}")
     if len(zoznam) < 2800 or bez_obyv > 100:

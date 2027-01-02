@@ -1,6 +1,6 @@
 // Kľúčové ukazovatele všetkých obcí – spoločný výpočet pre porovnanie obcí, rebríčky, mapu obcí, náhľadové obrázky a stiahnutie dát.
 // Rovnaké zdroje a výpočty ako profil obce.
-import { kraje, obceKraja, webMesta, urlObce, posledne, zmena10, nezamInfo, pohybInfo, klimaInfo, rozpocetInfo, odpadInfo, uzemieInfo, wikiInfo, ovzdusieInfo, type Obec } from './obce';
+import { kraje, obceKraja, webMesta, urlObce, posledne, zmena10, nezamInfo, pohybInfo, klimaInfo, rozpocetInfo, odpadInfo, uzemieInfo, wikiInfo, ovzdusieInfo, mesacneInfo, type Obec } from './obce';
 
 export const POLIA: [string, string, string][] = [
   // kľúč, popis, jednotka
@@ -25,7 +25,7 @@ export function ukazovatele(): Ukazovatele[] {
   const nezI = nezamInfo(), pohI = pohybInfo(), kliI = klimaInfo(), rozI = rozpocetInfo(), odI = odpadInfo(), uzI = uzemieInfo(), wkI = wikiInfo(), ovzI = ovzdusieInfo();
   const out: Ukazovatele[] = [];
   for (const k of kraje()) for (const o of obceKraja(k.slug)) {
-    const ob = posledne(o.obyvatelia)?.[1] ?? null;
+    const ob = posledne(o.obyvatelia)?.[1] ?? mesacneInfo()?.obce?.[o.kod] ?? null; // bez ročného údaja posledný mesačný stav
     const uz = (uzI as any)?.obce?.[o.kod];
     const roz = (rozI as any)?.obce?.[o.kod]?.vy;
     const od = (odI as any)?.obce?.[o.kod];
