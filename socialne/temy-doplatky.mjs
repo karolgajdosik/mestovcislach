@@ -200,14 +200,14 @@ export const TEMY = {
   },
   // 4. až 10. januára 2027 (scény grafika/sceny/januar-2.py)
   'liek-nie-je': (D) => {
-    const v = D.vypadky, b = body('j2-nema-2'), z = `Zdroj: ŠÚKL a MZ SR, ${v.den}`;
+    const v = D.vypadky, b = body('j2-nema-2'), z = `Zdroj: ŠÚKL a MZ SR, ${v.den}`, asi = Math.round(v.spolu / 10) * 10; // počty sa menia každý deň, preto zaokrúhlene
     return {
       snimky: [
-        { typ: 'g', obr: obr('j2-nema-1'), nadpis: 'Lekáreň tvoj liek nemá.<br>Čo teraz?', velkost: 72, html: velke(`${v.sNahradou} z ${v.spolu}`, 'hradených balení s hláseným výpadkom má v zozname náhradu s rovnakou látkou', { v: 92, y: 1090, f: '#7dffc0', tien: 110 }), zdroj: z },
+        { typ: 'g', obr: obr('j2-nema-1'), nadpis: 'Lekáreň tvoj liek nemá.<br>Čo teraz?', velkost: 72, html: velke('Vyše 300', `z približne ${asi} hradených balení s hláseným výpadkom má v zozname náhradu s rovnakou látkou`, { v: 92, y: 1090, f: '#7dffc0', tien: 110 }), zdroj: z },
         { typ: 'g', obr: obr('j2-nema-2'), nadpis: 'Tri cesty, ktoré môžeš skúsiť', velkost: 62, html: `<div class="tmd" style="height:520px;background:linear-gradient(#03050900,#030509f0 28%)"></div><div style="left:72px;top:925px;width:936px;font-size:37px;line-height:1.22;font-weight:700">${[['#5ff0b8', 'Iné balenie.', 'Spýtaj sa lekárnika na liek s rovnakou látkou.'], ['#7fb4ff', 'Iná lekáreň.', 'Zavolaj vopred, či ho majú, a nechaj si ho odložiť.'], ['#ffa99c', 'Lekár.', 'Keď náhrada nie je, poradí, ako ďalej. Liek sám nevynechávaj.']].map(([f, a, t], i) => `<div style="position:static;margin-bottom:12px"><span style="position:static;color:${f}">${i + 1}. ${a}</span> ${t}</div>`).join('')}</div>`, zdroj: 'Zdroj: zákon č. 362/2011, ŠÚKL' },
       ],
-      kontrola: v.spolu > 300 && v.sNahradou > v.spolu / 2 && b.lekar != null,
-      text: `Lekáreň tvoj liek práve nemá. Čo teraz?\n\n1. Spýtaj sa lekárnika na iný liek s rovnakou látkou.\n2. Skús inú lekáreň. Zavolaj vopred, či ho majú, a nechaj si ho odložiť.\n3. Keď náhrada nie je, obráť sa na lekára. Liek sám nevynechávaj.\n\nK ${v.den} mali výrobcovia nahlásené prerušenie alebo ukončenie dodávok pri ${v.spolu} hradených baleniach. Pri ${v.sNahradou} z nich je v zozname aj balenie s rovnakou látkou, silou a veľkosťou bez hláseného výpadku.\n\nUlož si to, môže sa zísť.\n\nZdroj: ŠÚKL, Ministerstvo zdravotníctva SR, k ${v.den}, vlastný výpočet. Či je náhrada vhodná pre teba, povie lekár alebo lekárnik.`,
+      kontrola: v.sNahradou > 300 && v.sNahradou < 400 && v.sNahradou > v.spolu / 2 && b.lekar != null,
+      text: `Lekáreň tvoj liek práve nemá. Čo teraz?\n\n1. Spýtaj sa lekárnika na iný liek s rovnakou látkou.\n2. Skús inú lekáreň. Zavolaj vopred, či ho majú, a nechaj si ho odložiť.\n3. Keď náhrada nie je, obráť sa na lekára. Liek sám nevynechávaj.\n\nK ${v.den} mali výrobcovia nahlásené prerušenie alebo ukončenie dodávok pri približne ${asi} hradených baleniach. Pri vyše 300 z nich je v zozname aj balenie s rovnakou látkou, silou a veľkosťou bez hláseného výpadku.\n\nUlož si to, môže sa zísť.\n\nZdroj: ŠÚKL, Ministerstvo zdravotníctva SR, k ${v.den}, vlastný výpočet. Či je náhrada vhodná pre teba, povie lekár alebo lekárnik.`,
       tagy: `${TAGY} #lekaren #lieky`,
       popisy: ['Zákazník v lekárni, na polici za lekárnikom je prázdne miesto.', 'Rázcestie s tromi cestami: iné balenie, iná lekáreň, lekár.'],
     };
