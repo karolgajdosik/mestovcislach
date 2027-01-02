@@ -1284,7 +1284,7 @@ export const REELS = {
   },
   'mesto/uhadni-mlyn': (D) => ({
     kontrola: D.obce.some((o) => o.n === 'Holíč' && o.obyv === 10735),
-    obraz: { typ: 'kviz3d', scena: ['f1-holi-0', 'f1-holi'], posun: -130, nadpis: "Uhádni mesto: veterný mlyn a zámok", velkostNadpisu: 80, moznosti: ["Skalica", "Holíč", "Galanta"], spravna: 1, vysvetlenie: "Mlyn je z konca 19. storočia.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+    obraz: { typ: 'kvizFilm', film: { dir: `${process.env.GRAFIKA ?? '/tmp/grafika'}/film-holi`, n: 390 }, hak: 'Uhádneš mesto?', nadpis: 'Má zámok aj veterný mlyn. Ktoré je to?', moznosti: ['Skalica', 'Holíč', 'Galanta'], odpoved: 'Holíč!', vysvetlenie: 'Mlyn je z konca 19. storočia.', zdroj: 'Zdroj: TASR; ŠÚ SR, 31. 12. 2025' },
     text: "Uhádni mesto: má zámok aj veterný mlyn.\n\nHolíč. Mlyn holandského typu je jediný historický veterný mlyn, ktorý sa na Slovensku zachoval na pôvodnom mieste. Mesto má 10 735 obyvateľov.\n\nVyšiel ti tip na prvý pokus?\n\nZdroj: TASR; Štatistický úrad SR, 31. 12. 2025",
     tagy: "#slovensko #mestovcislach #kviz #holic #zahorie",
   }),
@@ -1845,7 +1845,7 @@ export const REELS = {
     };
   },
   'doplatky/darca-krvi-vaha': () => ({
-    obraz: { typ: 'kviz3d', scena: ['f1-krv-0', 'f1-krv'], posun: -175, nadpis: 'Koľko musíš vážiť, aby si mohol darovať krv?', velkostNadpisu: 80, moznosti: ['Aspoň 40 kg', 'Aspoň 50 kg', 'Aspoň 60 kg'], spravna: 1, vysvetlenie: 'Treba byť aj zdravý a mať aspoň 18\u00a0rokov.', zdroj: 'Zdroj: Slovenský Červený kríž' },
+    obraz: { typ: 'kvizFilm', film: { dir: `${process.env.GRAFIKA ?? '/tmp/grafika'}/film-krv`, n: 390 }, hak: 'Môžeš darovať krv?', nadpis: 'Koľko musíš aspoň vážiť?', moznosti: ['40 kilogramov', '50 kilogramov', '60 kilogramov'], odpoved: 'Aspoň 50 kg', vysvetlenie: 'Treba byť aj zdravý a mať aspoň 18\u00a0rokov.', zdroj: 'Zdroj: Slovenský Červený kríž' },
     text: 'Koľko musíš vážiť, aby si mohol darovať krv?\n\nAspoň 50 kilogramov. Darcom môže byť zdravý človek od 18 do 60 rokov.\n\nPred odberom vyplníš dotazník a krv ti skontroluje lekár, ten aj rozhodne, či môžeš darovať. Zober si doklad totožnosti a kartičku poistenca, dosť pi a ľahko sa najedz.\n\nUž si niekedy daroval? Napíš, ako to bolo prvýkrát.\n\nZdroj: Slovenský Červený kríž, informácie pre prvodarcov',
     tagy: '#slovensko #doplatkyliekov #darcovstvokrvi #kviz #pomoc',
   }),
@@ -2189,7 +2189,7 @@ export const REELS = {
     tagy: "#slovensko #parlament #kviz #poslanci #narodnarada",
   }),
   'fakticka/rovnost-hlasov': () => ({
-    obraz: { typ: "kviz3d", scena: ["f4-rov-0", "f4-rov"], posun: -190, nadpis: "Štátna komisia pre voľby hlasuje nerozhodne. Čo potom?", velkostNadpisu: 74, moznosti: ["Rozhodne predseda", "Žrebuje sa", "Hlasuje sa znova"], spravna: 0, vysvetlenie: "Jeho hlas je vtedy rozhodujúci.", zdroj: "Zdroj: zákon č. 180/2014 Z. z., § 15" },
+    obraz: { typ: 'kvizFilm', film: { dir: `${process.env.GRAFIKA ?? '/tmp/grafika'}/film-rov`, n: 390 }, hak: 'Nerozhodne.<br>Čo teraz?', nadpis: 'Štátna komisia pre voľby hlasuje nerozhodne.', moznosti: ['Rozhodne predseda', 'Žrebuje sa', 'Hlasuje sa znova'], odpoved: 'Rozhodne predseda', velkostOdpovede: 112, vysvetlenie: 'Jeho hlas je vtedy rozhodujúci.', zdroj: 'Zdroj: zákon č. 180/2014 Z. z., § 15' },
     text: "Čo sa stane, keď je pri hlasovaní Štátnej komisie pre voľby rovnaký počet hlasov na oboch stranách?\n\nRozhodne hlas predsedu komisie. V ostatných volebných komisiách to tak nie je, tam sa pri rovnosti hlasov návrh považuje za odmietnutý.\n\nTipli ste si správne?\n\nZdroj: zákon č. 180/2014 Z. z. o podmienkach výkonu volebného práva, § 15 a 18",
     tagy: "#slovensko #parlament #kviz #volby #vedeliste",
   }),
