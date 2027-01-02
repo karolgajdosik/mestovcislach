@@ -8,8 +8,9 @@ import '../../../../styles/stranka.css';
 import '../../../../styles/obce.css';
 import PoslatZnamemu from '../../../../components/PoslatZnamemu.astro';
 import Kalendar from '../../../../components/Kalendar.astro';
-import { kraje, obceKraja, odkaz, posledne, zmena10, km, webMesta, jeVacsia, idsPoslancov, kvizObce, urlObce, zmluvyObce, zmluvyInfo, obstaravanieObce, obstaravanieInfo, eurofondyObce, eiaObce, eiaWeb, KAT_EIA, hospodarenieObce, medianOkresu, medianPodobnych, skupinaVelkosti, SKUPINY_VELKOSTI, cistyDlh, type HospRok, nezamInfo, odpadInfo, skolyInfo, volbyInfo, pohybInfo, byvanieInfo, firmyInfo, sluzbyInfo, turizmusInfo, vlakyInfo, obyvateliaInfo, uzemieInfo, chraneneInfo, socialneInfo, okresyInfo, vekInfo, mesacneInfo, sodb2Info, kulturaInfo, wikiInfo, osmInfo, rozpocetInfo, t9Info, pamiatkyInfo, trasyInfo, historiaInfo, starosta22Info, klimaInfo, podaInfo, geologiaInfo, obrazkyInfo, maturitaInfo, ovzdusieInfo, jeMesto, type Obec } from '../../../../lib/obce';
+import { kraje, obceKraja, odkaz, posledne, zmena10, km, webMesta, jeVacsia, idsPoslancov, kvizObce, urlObce, zmluvyObce, zmluvyInfo, obstaravanieObce, obstaravanieInfo, eurofondyObce, eiaObce, eiaWeb, KAT_EIA, hospodarenieObce, medianOkresu, medianPodobnych, skupinaVelkosti, SKUPINY_VELKOSTI, cistyDlh, type HospRok, nezamInfo, odpadInfo, skolyInfo, volbyInfo, pohybInfo, byvanieInfo, firmyInfo, sluzbyInfo, turizmusInfo, vlakyInfo, obyvateliaInfo, uzemieInfo, stupenUrbanizacie, URBANIZACIA, chraneneInfo, socialneInfo, okresyInfo, vekInfo, mesacneInfo, sodb2Info, kulturaInfo, wikiInfo, osmInfo, rozpocetInfo, t9Info, pamiatkyInfo, trasyInfo, historiaInfo, starosta22Info, klimaInfo, podaInfo, geologiaInfo, obrazkyInfo, maturitaInfo, ovzdusieInfo, jeMesto, type Obec } from '../../../../lib/obce';
 import { skrat, skratStrany } from '../../../../lib/zastupitelstvo';
+import StupenUrbanizacie from '../../../../components/StupenUrbanizacie.astro';
 import Por from '../../../../components/Por.astro';
 import OdberEmail from '../../../../components/OdberEmail.astro';
 import PonukaNazov from '../../../../components/PonukaNazov.astro';
@@ -180,6 +181,7 @@ const vzdOkr = obyI?.okresy?.vzd?.[o.okres] ?? {};
 const VZDT: [string, string][] = [['zakl', 'Základné'], ['sbm', 'Stredné bez maturity'], ['sm', 'Stredné s maturitou'], ['vs', 'Vysokoškolské']];
 const jazIne = (oby?.jaz ?? []).filter(([n, x]) => n !== 'Slovenský' && x >= 1);
 // kataster a príroda
+const urb = stupenUrbanizacie(o.kod);
 const uzI = uzemieInfo();
 const uz = uzI?.obce?.[o.kod] ?? null;
 const uzOkr = uzI?.okresy?.[o.okres] ?? {};
@@ -417,7 +419,7 @@ const temySc = [
         {ukz.vek != null && <li><b>{des(ukz.vek!)}</b><span>priemerný vek{medianSR('vek') != null && <small>SR medián {des(medianSR('vek')!)}</small>}</span></li>}
         {ukz.nez != null && <li class={medianSR('nez') != null ? (ukz.nez! <= medianSR('nez')! ? 'ob-lepsie' : 'ob-horsie') : undefined}><b>{des(ukz.nez!)} %</b><span>nezamestnanosť{medianSR('nez') != null && <small>SR medián {des(medianSR('nez')!)} %</small>}</span></li>}
       </ul>
-      {(wk?.[0] || uz || obr?.partneri) && <p class="pozn ob-hero-info">{[wk?.[0] ? `Prvá písomná zmienka ${wk[0]}` : null, uz && wk?.[1] ? `rozloha ${des(uz.ha / 100, uz.ha < 1000 ? 2 : 1)} km²` : null, hustota != null ? `${fmt(Math.round(hustota))} obyvateľov na km²` : null].filter(Boolean).join(' · ')}{obr?.partneri ? <><br />Partnerské obce a mestá: <span translate="no">{obr.partneri.join(', ')}</span></> : ''}</p>}
+      {(wk?.[0] || uz || urb || obr?.partneri) && <p class="pozn ob-hero-info">{[wk?.[0] ? `Prvá písomná zmienka ${wk[0]}` : null, uz && wk?.[1] ? `rozloha ${des(uz.ha / 100, uz.ha < 1000 ? 2 : 1)} km²` : null, hustota != null ? `${fmt(Math.round(hustota))} obyvateľov na km²` : null, urb ? `${URBANIZACIA[urb].n} (Eurostat)` : null].filter(Boolean).join(' · ')}{obr?.partneri ? <><br />Partnerské obce a mestá: <span translate="no">{obr.partneri.join(', ')}</span></> : ''}</p>}
       <p class="ob-akcie"><button type="button" class="ob-akcia ob-moja" aria-pressed="false">☆ Moja obec</button><a class="ob-akcia ob-3d" href={`/datove-studio/?o=${o.kod}`}>3D model a porovnanie</a><a class="ob-akcia" href={`/datove-studio/?o=${o.kod}&v=susedia`}>Susedia na mape</a><button type="button" class="ob-akcia ob-tlac">Vytlačiť / PDF</button><PoslatZnamemu text={`${o.nazov} v číslach`} />{maKviz && <a class="ob-kviz" href={`${u}/kviz`}>Kvíz: {o.nazov}</a>}</p>
     </div>
     {obr?.foto && (
@@ -818,7 +820,7 @@ const temySc = [
     </section>
   )}
 
-  {(uz || chr || tra || geo) && (
+  {(uz || urb || chr || tra || geo) && (
     <section class="card" id="kataster">
       <h2>Kataster a príroda</h2>
       {uz && (
@@ -829,6 +831,7 @@ const temySc = [
           </ul>
         </>
       )}
+      <StupenUrbanizacie kod={o.kod} mesto={mesto} />
       {chr ? (
         <ul class="ob-zoznam">
           {chr.np && <li>Obec leží v <b>národnom parku</b> {chr.np.join(', ')}.</li>}

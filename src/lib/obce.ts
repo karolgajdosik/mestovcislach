@@ -282,6 +282,15 @@ let _soc: { stav: string; obce: Record<string, Record<string, [number, number]>>
 let _okr: { mzda: Record<string, Record<string, number>>; byty: Record<string, Record<string, [number, number]>>; krim?: Record<string, Record<string, number>>; krim_rok?: string } | null | undefined;
 export const obyvateliaInfo = () => (_oby === undefined ? (_oby = citaj('data', 'obce', 'obyvatelia.json')) : _oby);
 export const uzemieInfo = () => (_uze === undefined ? (_uze = citaj('data', 'obce', 'uzemie.json')) : _uze);
+/** Stupeň urbanizácie (Eurostat, DEGURBA): kódy obcí a mestských častí Bratislavy a Košíc */
+let _urb: { zdroj: string; rok: number; obce: Record<string, 1 | 2 | 3>; casti: Record<string, 1 | 2 | 3> } | null | undefined;
+export const urbanizaciaInfo = () => (_urb === undefined ? (_urb = citaj('data', 'obce', 'urbanizacia.json')) : _urb);
+export const stupenUrbanizacie = (kod?: string | null) => (kod ? urbanizaciaInfo()?.obce?.[kod] ?? urbanizaciaInfo()?.casti?.[kod] ?? null : null);
+export const URBANIZACIA: Record<1 | 2 | 3, { n: string; popis: string }> = {
+  1: { n: 'mesto', popis: 'aspoň polovica obyvateľov žije v husto osídlenom mestskom centre s najmenej 50 000 ľuďmi' },
+  2: { n: 'menšie mesto alebo predmestie', popis: 'osídlenie je hustejšie ako na vidieku, ale väčšina ľudí nežije vo veľkom mestskom centre' },
+  3: { n: 'vidiecka oblasť', popis: 'viac ako polovica obyvateľov žije v riedko osídlenom území' },
+};
 export const chraneneInfo = () => (_chr === undefined ? (_chr = citaj('data', 'obce', 'chranene.json')) : _chr);
 export const socialneInfo = () => (_soc === undefined ? (_soc = citaj('data', 'obce', 'socialne.json')) : _soc);
 export const okresyInfo = () => (_okr === undefined ? (_okr = citaj('data', 'obce', 'okresy.json')) : _okr);

@@ -19,6 +19,7 @@ import FotoMesta from '../../components/FotoMesta.astro';
 import VolbyPorovnanie from '../../components/VolbyPorovnanie.astro';
 import { maZivot } from '../../lib/temy';
 import RychleOdpovede from '../../components/RychleOdpovede.astro';
+import StupenUrbanizacie from '../../components/StupenUrbanizacie.astro';
 import OdberEmail from '../../components/OdberEmail.astro';
 import ZimaVMeste from '../../components/ZimaVMeste.astro';
 import Kalendar from '../../components/Kalendar.astro';
@@ -117,6 +118,7 @@ const vid = kodMesta ? videoObce(kodMesta, `/${m.slug}`, 'mesto v číslach') : 
       </>
     )}
     <p class="zdroj">Zdroj: ŠÚ SR – STATdata (om7101rr).</p>
+    <StupenUrbanizacie kod={kodMesta} mesto />
   </section>
   {Object.keys(sc).length > 0 && (
     <section class="card" id="scitanie">
