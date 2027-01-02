@@ -1504,6 +1504,141 @@ export const REELS = {
     };
   },
   // Koniec videí 15. až 28. 2. 2027
+  // Videá 1. až 14. 3. 2027 (scény marec-1.py, údaje D.marec)
+  'mesto/kde-rastie-psenica': (D) => ({
+    kontrola: D.marec.psenica.top[0].n === 'Bratislava' && Math.round(D.marec.psenica.top[0].v) === 3044 && Math.round(D.marec.psenica.top[1].v) === 2863 && Math.round(D.marec.psenica.top[2].v) === 1830 && D.marec.rokPoda == 2026,
+    obraz: { typ: 'kviz3d', scena: ['m3-psen-0', 'm3-psen'], zivo: [560, 1000], posun: -120, nadpis: "Kde na Slovensku rastie najviac pšenice?", velkostNadpisu: 82, moznosti: ["V Kolárove", "V Dvoroch nad Žitavou", "V Bratislave"], spravna: 2, vysvetlenie: "Na jej okraji sú veľké polia.", zdroj: "Zdroj: PPA, rok 2026" },
+    text: "V ktorom meste či obci rastie najviac pšenice?\n\nV Bratislave. Polia má najmä na okraji mesta a v roku 2026 tam farmári pestovali pšenicu na 3 044 hektároch.\n\n1. Bratislava: 3 044 ha\n2. Kolárovo: 2 863 ha\n3. Dvory nad Žitavou: 1 830 ha\n\nObec sme určili podľa polohy poľa.\n\nVyšiel ti tip na prvý pokus?\n\nZdroj: Pôdohospodárska platobná agentúra, LPIS 2026 (CC BY 4.0), vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #psenica #bratislava",
+  }),
+  'mesto/uhadni-maly-rim': (D) => ({
+    kontrola: D.obce.some((o) => o.n === 'Trnava' && o.okr === 'Trnava'),
+    obraz: { typ: 'kviz3d', scena: ['m3-tmal-0', 'm3-tmal'], zivo: [540, 860], posun: -130, nadpis: "Uhádni mesto: hradby a veľa kostolov", velkostNadpisu: 84, moznosti: ["Nitra", "Levoča", "Trnava"], spravna: 2, vysvetlenie: "Pre kostoly ju volajú Malý Rím.", zdroj: "Zdroj: mesto Trnava" },
+    text: "Uhádni mesto: obopínajú ho tehlové hradby a pre množstvo kostolov ho volajú Malý Rím.\n\nTrnava. Slobodným kráľovským mestom sa stala už v roku 1238. Hradby z 13. storočia obklopili takmer 60 hektárov a veľká časť z nich stojí dodnes. Od roku 1635 tu pôsobila aj univerzita.\n\nKtorý trnavský kostol sa ti páči najviac?\n\nZdroj: mesto Trnava",
+    tagy: "#slovensko #mestovcislach #kviz #trnava #historia",
+  }),
+  'mesto/najmensi-okres': (D) => ({
+    kontrola: D.marec.okresyLudi.map((x) => x.join()).slice(0, 3).join() === 'Medzilaborce,10518,Banská Štiavnica,15258,Turčianske Teplice,15580',
+    obraz: { typ: 'kviz3d', scena: ['m3-nokr-0', 'm3-nokr'], zivo: [540, 900], posun: -130, nadpis: "Ktorý okres má najmenej obyvateľov?", velkostNadpisu: 84, moznosti: ["Medzilaborce", "Banská Štiavnica", "Turčianske Teplice"], spravna: 0, vysvetlenie: "Žije v ňom 10 518 ľudí.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+    text: "Ktorý okres má na Slovensku najmenej obyvateľov?\n\nMedzilaborce. Žije tam 10 518 ľudí.\n\nTri najmenšie okresy:\n1. Medzilaborce: 10 518\n2. Banská Štiavnica: 15 258\n3. Turčianske Teplice: 15 580\n\nKoľko ľudí žije v tvojom okrese? Tipni si.\n\nZdroj: Štatistický úrad SR, počet obyvateľov k 31. 12. 2025, vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #medzilaborce #okres",
+  }),
+  'mesto/mestske-casti-kosic': (D) => ({
+    kontrola: D.marec.casti['Košice'] === 22 && D.marec.casti.Bratislava === 17,
+    obraz: { typ: 'kviz3d', scena: ['m3-kosi-0', 'm3-kosi'], zivo: [520, 870], posun: -130, nadpis: "Koľko mestských častí majú Košice?", velkostNadpisu: 86, moznosti: ["17", "22", "30"], spravna: 1, vysvetlenie: "Bratislava ich má 17.", zdroj: "Zdroj: zákon č. 401/1990 Zb." },
+    text: "Koľko mestských častí majú Košice?\n\n22. Je to viac než v Bratislave, ktorá ich má 17.\n\nKaždá mestská časť má vlastného starostu a miestne zastupiteľstvo.\n\nV ktorej košickej mestskej časti by si chcel bývať?\n\nZdroj: zákon č. 401/1990 Zb. o meste Košice, zoznam mestských častí",
+    tagy: "#slovensko #mestovcislach #kviz #kosice #mesto",
+  }),
+  'mesto/co-rastie-na-poliach': (D) => {
+    const b = body('m3-pola'), P = D.marec.podiely, t = (n, z) => velke(`${cis(n, 0)} %`, z), h = (k) => [b[`${k}h`][0], 622], d = (k) => [b[`${k}d`][0], 1290];
+    return {
+      kontrola: P.psenica === 28.9 && P.kukurica === 17.2 && P.repka === 10.9 && P.krmoviny === 9.3 && P.jacmen === 8.8 && D.marec.pole === 1263233 && P.slnecnica === 6.6,
+      obraz: { typ: 'scena', scena: ['m3-pola-0', 'm3-pola'], zivo: [500, 1000], posun: 30, nadpis: "Čo rastie na slovenských poliach?", velkostNadpisu: 84, body: [[t(29, 'pšenica'), h('pse')[0], h('pse')[1], '#ffd84d'], [t(17, 'kukurica'), d('kuk')[0], d('kuk')[1], '#7dffb4'], [t(11, 'repka'), h('rep')[0] + 15, h('rep')[1], '#fff27a'], [t(9, 'krmoviny'), d('krm')[0] + 50, d('krm')[1], '#d3b0ff'], [t(9, 'jačmeň'), h('jac')[0] + 120, h('jac')[1], '#f6e6b0'], [t(25, 'ostatné'), d('ost')[0] - 62, d('ost')[1], '#fff']], vy: 1410, veta: "", zaver: "Zemiaky majú menej než pol\u00a0percenta.", zdroj: "Zdroj: PPA, rok 2026" },
+      text: "Čo rastie na slovenských poliach?\n\nPodiel z plôch, na ktoré farmári v roku 2026 žiadali podporu:\n• pšenica 28,9 %\n• kukurica 17,2 %\n• repka 10,9 %\n• ďatelina, lucerna a trávy 9,3 %\n• jačmeň 8,8 %\n• slnečnica 6,6 %\n\nZemiaky zaberajú 0,4 % a zelenina 0,8 %.\n\nČo rastie na poli pri vás?\n\nZdroj: Pôdohospodárska platobná agentúra, LPIS 2026 (CC BY 4.0), 1,26 milióna hektárov, vlastný výpočet",
+      tagy: "#slovensko #mestovcislach #pole #psenica #farmari",
+    };
+  },
+  'mesto/okres-najviac-lesa': (D) => ({
+    kontrola: D.marec.okresyLes.map((x) => x.v).join() === '75.9,69.9,69.9,66.3' && D.marec.okresyLes[0].n === 'Gelnica',
+    obraz: { typ: 'kviz3d', scena: ['m3-leso-0', 'm3-leso'], zivo: [360, 1020], posun: -130, nadpis: "V ktorom okrese je najviac lesa?", velkostNadpisu: 86, moznosti: ["Poprad", "Brezno", "Gelnica"], spravna: 2, vysvetlenie: "Lesy sú na 75,9 % územia.", zdroj: "Zdroj: ŠÚ SR, kataster 2025" },
+    text: "V ktorom okrese pokrývajú lesy najväčšiu časť územia?\n\nV okrese Gelnica, tri štvrtiny.\n\n1. Gelnica: 75,9 %\n2. Poprad a Brezno: po 69,9 %\n4. Ružomberok: 66,3 %\n\nIde o lesné pozemky v katastri, časť z nich môže byť po ťažbe alebo víchrici dočasne bez stromov.\n\nKam chodíš do lesa najradšej?\n\nZdroj: Štatistický úrad SR, druhy pozemkov podľa katastra, 2025",
+    tagy: "#slovensko #mestovcislach #kviz #les #gelnica",
+  }),
+  'mesto/kde-rastie-mak': (D) => ({
+    kontrola: D.marec.mak.okresy.slice(0, 3).map(([n, v]) => n + Math.round(v)).join() === 'Nové Zámky1312,Dunajská Streda722,Nitra556' && D.marec.mak.obci === 188,
+    obraz: { typ: 'kviz3d', scena: ['m3-makk-0', 'm3-makk'], zivo: [560, 1000], posun: -110, nadpis: "V ktorom okrese rastie najviac maku?", velkostNadpisu: 84, moznosti: ["Nové Zámky", "Trnava", "Nitra"], spravna: 0, vysvetlenie: "Mak tu rástol na 1 312 hektároch.", zdroj: "Zdroj: PPA, rok 2026" },
+    text: "V ktorom okrese rastie najviac maku?\n\nV okrese Nové Zámky. V roku 2026 ho tam pestovali na 1 312 hektároch.\n\n1. Nové Zámky: 1 312 ha\n2. Dunajská Streda: 722 ha\n3. Nitra: 556 ha\n\nNa celom Slovensku rástol mak v 188 obciach.\n\nMakový koláč, šúľance alebo opekance? Čo vyhráva u vás doma?\n\nZdroj: Pôdohospodárska platobná agentúra, LPIS 2026 (CC BY 4.0), vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #mak #novezamky",
+  }),
+  'mesto/uhadni-vezu': (D) => ({
+    kontrola: D.obce.some((o) => o.n === 'Spišská Nová Ves'),
+    obraz: { typ: 'kviz3d', scena: ['m3-spis-0', 'm3-spis'], zivo: [470, 720], posun: -60, nadpis: "Uhádni mesto: kostolná veža má 87 metrov", velkostNadpisu: 82, moznosti: ["Spišská Nová Ves", "Kežmarok", "Poprad"], spravna: 0, vysvetlenie: "Najvyššia kostolná veža u nás.", zdroj: "Zdroj: slovakia.travel" },
+    text: "Uhádni mesto: nad dlhým námestím stojí najvyššia kostolná veža na Slovensku.\n\nSpišská Nová Ves. Veža kostola Nanebovzatia Panny Márie meria 87 metrov.\n\nBol si už hore?\n\nZdroj: slovakia.travel",
+    tagy: "#slovensko #mestovcislach #kviz #spisskanovaves #spis",
+  }),
+  'mesto/najmladsi-a-najstarsi-okres': (D) => {
+    const b = body('m3-vekk'), V = D.marec.okresyVek;
+    return {
+      kontrola: V[0].n === 'Námestovo' && V[0].v === 35.8 && V.at(-1).n === 'Medzilaborce' && V.at(-1).v === 47.5 && V[1].n === 'Kežmarok' && V[1].v === 37.4 && V.at(-2).n === 'Snina' && V.at(-2).v === 47,
+      obraz: { typ: 'scena', scena: ['m3-vekk-0', 'm3-vekk'], zivo: [330, 830], posun: -20, nadpis: "Kde žijú najmladší a kde najstarší ľudia?", velkostNadpisu: 82, body: [[velke('35,8 roka', 'Námestovo'), 300, b.nd[1] + 50, '#ffd84d'], [velke('47,5 roka', 'Medzilaborce'), 745, b.md[1] + 25, '#8fd0ff']], vy: 1385, veta: "Priemerný vek v okrese.", zaver: "Rozdiel je takmer dvanásť rokov.", zdroj: "Zdroj: ŠÚ SR, rok 2025" },
+      text: "Kde na Slovensku žijú najmladší a kde najstarší ľudia?\n\nPriemerný vek podľa okresov, najnižší:\n• Námestovo 35,8 roka\n• Kežmarok 37,4\n\nNajvyšší:\n• Medzilaborce 47,5 roka\n• Snina 47,0\n\nRozdiel medzi prvým a posledným okresom je takmer 12 rokov.\n\nAký je podľa teba priemerný vek u vás?\n\nZdroj: Štatistický úrad SR, priemerný vek obyvateľov v okresoch, 2025",
+      tagy: "#slovensko #mestovcislach #vek #namestovo #medzilaborce",
+    };
+  },
+  'mesto/podhradie-v-nazvoch': (D) => ({
+    kontrola: D.marec.podhradia.length === 11 && D.marec.podhradia.filter((n) => n === 'Podhradie').length === 3,
+    obraz: { typ: 'kviz3d', scena: ['m3-podh-0', 'm3-podh'], zivo: [560, 560], posun: -110, nadpis: "Koľko obcí má v názve Podhradie?", velkostNadpisu: 86, moznosti: ["5", "11", "24"], spravna: 1, vysvetlenie: "Tri sa volajú len Podhradie.", zdroj: "Zdroj: ŠÚ SR, zoznam obcí" },
+    text: "Koľko slovenských obcí má v názve Podhradie?\n\n11. Tri z nich sa volajú jednoducho Podhradie, ostatné sú:\n• Hričovské\n• Košecké\n• Krásnohorské\n• Plavecké\n• Spišské\n• Uhrovské\n• Vršatské\n• Zemianske\n\nPod ktorým hradom by si chcel bývať?\n\nZdroj: Štatistický úrad SR, zoznam obcí, vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #hrad #obec",
+  }),
+  'mesto/najpocetnejsi-vek': (D) => ({
+    kontrola: (() => { const s = D.marec.skupiny, m = Math.max(...s); return s.indexOf(m) === 9 && m === 447312 && s[8] === 426820 && s[10] === 407054 && s[0] === 251722; })(),
+    obraz: { typ: 'kviz3d', scena: ['m3-vekn-0', 'm3-vekn'], zivo: [540, 900], posun: -120, nadpis: "Ktorých ľudí je u nás najviac?", velkostNadpisu: 92, moznosti: ["30 až 34 rokov", "45 až 49 rokov", "60 až 64 rokov"], spravna: 1, vysvetlenie: "Je ich 447 312.", zdroj: "Zdroj: ŠÚ SR, 31. 12. 2025" },
+    text: "Ľudí v akom veku je na Slovensku najviac?\n\nOd 45 do 49 rokov. Je ich 447 312.\n\nVekové skupiny po piatich rokoch:\n1. 45 až 49 rokov: 447 312\n2. 40 až 44 rokov: 426 820\n3. 50 až 54 rokov: 407 054\n\nNajmenších detí do 5 rokov je 251 722.\n\nPatríš do najpočetnejšej skupiny?\n\nZdroj: Štatistický úrad SR, vekové zloženie k 31. 12. 2025, vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #vek #obyvatelia",
+  }),
+  'mesto/uhadni-obuvnicke-mesto': (D) => ({
+    kontrola: D.obce.some((o) => o.n === 'Partizánske'),
+    obraz: { typ: 'kviz3d', scena: ['m3-part-0', 'm3-part'], zivo: [560, 940], posun: -130, nadpis: "Uhádni mesto, ktoré vyrástlo okolo továrne na topánky", velkostNadpisu: 76, moznosti: ["Partizánske", "Svit", "Handlová"], spravna: 0, vysvetlenie: "Kedysi sa volalo Baťovany.", zdroj: "Zdroj: slovensko.sk" },
+    text: "Uhádni mesto: vyrástlo okolo továrne na topánky a volalo sa Baťovany.\n\nPartizánske. Prvé topánky tu vyrobili v júli 1939. Pri továrni vznikli tehlové domčeky pre robotníkov a v roku 1948 sa z osady stalo mesto. Dnešné meno má od februára 1949.\n\nMal si niekedy topánky z Partizánskeho?\n\nZdroj: Ústredný portál verejnej správy, História mesta Partizánske",
+    tagy: "#slovensko #mestovcislach #kviz #partizanske #bata",
+  }),
+  'mesto/velky-horny-dolny': (D) => ({
+    kontrola: Object.entries(D.marec.vrchol).map((x) => x.join('')).join() === 'Veľk72,Mal42,Horn47,Doln45,Vyšn36,Nižn30',
+    obraz: { typ: 'kviz3d', scena: ['m3-velk-0', 'm3-velk'], zivo: [300, 880], posun: -110, nadpis: "Ktorých obcí je najviac?", velkostNadpisu: 100, moznosti: ["Horných", "Dolných", "Veľkých"], spravna: 2, vysvetlenie: "Je ich 72, Horných je 47.", zdroj: "Zdroj: ŠÚ SR, zoznam obcí" },
+    text: "Ktorým slovom sa začína najviac názvov obcí: Horný, Dolný alebo Veľký?\n\nVeľký. Rátame aj tvary Veľká a Veľké.\n\n• Veľký 72\n• Horný 47\n• Dolný 45\n• Malý 42\n• Vyšný 36\n• Nižný 30\n\nPoznáš dvojicu, kde je malá obec väčšia než tá veľká?\n\nZdroj: Štatistický úrad SR, zoznam obcí, vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #obec #nazvy",
+  }),
+  'mesto/kde-rastu-zemiaky': (D) => ({
+    kontrola: D.marec.zemiaky.okresy.slice(0, 3).map(([n, v]) => n + Math.round(v)).join() === 'Senec1070,Trnava1058,Prešov362' && D.marec.zemiaky.obci === 465,
+    obraz: { typ: 'kviz3d', scena: ['m3-zemi-0', 'm3-zemi'], zivo: [520, 1000], posun: -120, nadpis: "V ktorom okrese rastie najviac zemiakov?", velkostNadpisu: 82, moznosti: ["Prešov", "Senec", "Trnava"], spravna: 1, vysvetlenie: "Trnava zaostala len o 12 hektárov.", zdroj: "Zdroj: PPA, rok 2026" },
+    text: "V ktorom okrese rastie najviac zemiakov?\n\nV okrese Senec, tesne pred Trnavou. V roku 2026 ich pestovali na:\n1. Senec: 1 070 ha\n2. Trnava: 1 058 ha\n3. Prešov: 362 ha\n\nRátajú sa polia farmárov, záhrady v tom nie sú.\n\nSadíte ešte doma zemiaky?\n\nZdroj: Pôdohospodárska platobná agentúra, LPIS 2026 (CC BY 4.0), vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #zemiaky #senec",
+  }),
+  // Podiel obcí kraja, kde podľa cestovného poriadku od 13. 12. 2026 zastaví aspoň jeden vlak
+  'mesto/kde-zastavi-vlak': (D) => {
+    const b = body('m3-vlak'), V = D.marec.vlak, K = { BA: 'Bratislavský', TT: 'Trnavský', TN: 'Trenčiansky', NR: 'Nitriansky', ZA: 'Žilinský', BB: 'Banskobystrický', PO: 'Prešovský', KE: 'Košický' };
+    return {
+      kontrola: Object.values(K).map((n) => V[n].toFixed(1)).join() === '25.0,18.7,19.9,23.4,23.5,16.7,12.0,17.0' && D.marec.vlakBez === 2369,
+      obraz: { typ: 'scena', scena: ['m3-vlak-0', 'm3-vlak'], zivo: [540, 1230], posun: 30, nadpis: "V ktorom kraji zastaví vlak vo väčšine obcí? V žiadnom.", velkostNadpisu: 72, body: Object.entries(K).map(([k, n]) => [`<b style="font:700 46px/1 JB;letter-spacing:-.05em">${Math.round(V[n])} %</b><br>${k}`, b[k][0] + ({ BA: 32, TT: 25, KE: 20, ZA: 15 }[k] ?? 0), b[k][1] + ({ TT: -60, NR: 45, TN: -55, BA: 50, KE: 40, PO: -25 }[k] ?? 0), k === 'BA' ? '#7dffb4' : k === 'PO' ? '#ff9ec2' : '#fff']), vy: 1360, veta: "Podiel obcí, kde zastaví vlak.", zaver: "Bez vlaku je 2 369 obcí.", zdroj: "Zdroj: cestovný poriadok 2027" },
+      text: `V ktorom kraji zastaví vlak v najväčšej časti obcí?\n\nV Bratislavskom, no aj tam len v každej štvrtej. Podiel obcí, kde zastaví aspoň jeden vlak:\n${Object.values(K).sort((x, y) => V[y] - V[x]).map((n) => `• ${n} kraj ${cis(V[n], 1)} %`).join('\n')}\n\nSpolu nezastaví vlak v 2 369 z 2 887 obcí.\n\nMáš to na stanicu ďaleko?\n\nZdroj: cestovný poriadok platný od 13. 12. 2026 (ZSSK, ŽSR), vlastný výpočet`,
+      tagy: "#slovensko #mestovcislach #vlak #stanica #kraj",
+    };
+  },
+  'mesto/obce-na-ostrove': (D) => ({
+    kontrola: D.marec.ostrovy.length === 7,
+    obraz: { typ: 'kviz3d', scena: ['m3-ostr-0', 'm3-ostr'], zivo: [540, 960], posun: -130, nadpis: "Koľko obcí má v názve „na Ostrove“?", velkostNadpisu: 84, moznosti: ["3", "7", "15"], spravna: 1, vysvetlenie: "Všetky sú na Žitnom ostrove.", zdroj: "Zdroj: ŠÚ SR, zoznam obcí" },
+    text: "Koľko slovenských obcí má v názve „na Ostrove“?\n\nSedem a všetky sú na Žitnom ostrove:\n• Blatná na Ostrove\n• Lúč na Ostrove\n• Michal na Ostrove\n• Okoličná na Ostrove\n• Štvrtok na Ostrove\n• Trstená na Ostrove\n• Zlatná na Ostrove\n\nBol si už na Žitnom ostrove na bicykli?\n\nZdroj: Štatistický úrad SR, zoznam obcí, vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #zitnyostrov #obec",
+  }),
+  'mesto/knihy-v-kniznici': (D) => ({
+    kontrola: D.marec.kniznice.spolu === 13138180 && D.marec.kniznice.obci === 1179 && Math.round((10 * D.marec.kniznice.spolu) / D.obce.reduce((a, o) => a + o.obyv, 0)) === 24,
+    obraz: { typ: 'kviz3d', scena: ['m3-knih-0', 'm3-knih'], zivo: [470, 1180], posun: -60, nadpis: "Koľko kníh majú verejné knižnice?", velkostNadpisu: 84, moznosti: ["3 milióny", "7 miliónov", "13 miliónov"], spravna: 2, vysvetlenie: "Viac než dve na každého z nás.", zdroj: "Zdroj: ŠÚ SR, rok 2025" },
+    text: "Koľko kníh majú verejné knižnice na Slovensku?\n\nViac než 13 miliónov, teda vyše dvoch na každého obyvateľa. Presne 13 138 180 knižničných jednotiek, ráta sa aj hudba či mapy.\n\nKnižnicu s vlastným fondom má 1 179 obcí. Najviac majú:\n1. Bratislava: 968 432\n2. Košice: 380 163\n3. Trenčín: 210 177\n\nMarec je mesiac knihy. Čo práve čítaš?\n\nZdroj: Štatistický úrad SR, knižnice v obciach v roku 2025, vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #kniznica #mesiacknihy",
+  }),
+  'mesto/uhadni-oltar': (D) => ({
+    kontrola: D.obce.some((o) => o.n === 'Levoča'),
+    obraz: { typ: 'kviz3d', scena: ['m3-levo-0', 'm3-levo'], zivo: [540, 930], posun: -10, nadpis: "Uhádni mesto: najvyšší drevený gotický oltár", velkostNadpisu: 80, moznosti: ["Bardejov", "Levoča", "Kremnica"], spravna: 1, vysvetlenie: "Oltár Majstra Pavla má 18,6 metra.", zdroj: "Zdroj: po-kraj.sk" },
+    text: "Uhádni mesto: v kostole na námestí stojí najvyšší drevený gotický oltár na svete.\n\nLevoča. Hlavný oltár v Bazilike svätého Jakuba meria 18,6 metra. Majster Pavol ho so svojou dielňou vyrezal z lipového dreva začiatkom 16. storočia.\n\nVidel si ho už naživo?\n\nZdroj: Prešovský samosprávny kraj",
+    tagy: "#slovensko #mestovcislach #kviz #levoca #majsterpavol",
+  }),
+  'mesto/najrychlejsie-rastuce-mesto': (D) => {
+    const b = body('m3-rast'), R = D.marec.rast;
+    return {
+      kontrola: R.slice(0, 3).map((x) => `${x.n} ${x.v} ${x.pred} ${x.teraz}`).join() === 'Stupava 22.5 10597 12979,Veľký Šariš 19 5913 7035,Bratislava 13.7 422932 480902' && R.at(-1).n === 'Veľký Krtíš' && R.at(-1).v === -18,
+      obraz: { typ: 'scena', scena: ['m3-rast-0', 'm3-rast'], zivo: [330, 760], posun: -15, nadpis: "Ktoré mesto rastie najrýchlejšie?", velkostNadpisu: 84, body: [['a', 20], ['b', 0], ['c', -20]].map(([k, x], i) => [velke(`+${cis(R[i].v, i === 1 ? 0 : 1)} %`, R[i].n), b[`${k}d`][0] + x, b[`${k}d`][1] + 130, ['#ffd84d', '#7dffb4', '#8fd0ff'][i]]), vy: 1400, veta: "", zaver: "Časť rozdielu spresnilo sčítanie\u00a02021.", zdroj: "Zdroj: ŠÚ SR, zmena 2015 až 2025" },
+      text: "Ktoré slovenské mesto rastie najrýchlejšie?\n\nStupava. Za desať rokov pribudla viac než pätina obyvateľov.\n\n1. Stupava: z 10 597 na 12 979, teda o 22,5 %\n2. Veľký Šariš: z 5 913 na 7 035, o 19,0 %\n3. Bratislava: z 422 932 na 480 902, o 13,7 %\n\nNajviac obyvateľov ubudlo vo Veľkom Krtíši, 18 %. Časť zmien spravilo sčítanie v roku 2021, ktoré počty spresnilo.\n\nRastie tvoje mesto?\n\nZdroj: Štatistický úrad SR, 31. 12. 2015 a 31. 12. 2025, vlastný výpočet",
+      tagy: "#slovensko #mestovcislach #stupava #velkysaris #mesto",
+    };
+  },
+  'mesto/kolko-novych-vsi': (D) => ({
+    kontrola: D.marec.noveVsi.length === 17,
+    obraz: { typ: 'kviz3d', scena: ['m3-novs-0', 'm3-novs'], zivo: [540, 900], posun: -130, nadpis: "Koľko obcí má v názve Nová Ves?", velkostNadpisu: 86, moznosti: ["6", "17", "41"], spravna: 1, vysvetlenie: "Najväčšia je Spišská Nová Ves.", zdroj: "Zdroj: ŠÚ SR, zoznam obcí" },
+    text: "Koľko slovenských obcí má v názve Nová Ves?\n\n17. Jedna sa volá len Nová Ves, ostatné majú prívlastok. Napríklad Lakšárska, Klátova, Diviacka, Tušická alebo Spišská, ktorá je dnes mestom.\n\nTaký názov zvyčajne vznikol, keď pri staršej obci založili novú dedinu.\n\nPoznáš niektorú z nich?\n\nZdroj: Štatistický úrad SR, zoznam obcí, vlastný výpočet",
+    tagy: "#slovensko #mestovcislach #kviz #novaves #obec",
+  }),
+  // Koniec videí 1. až 14. 3. 2027
 
   'fakticka/plna-sala': () => ({
     obraz: { typ: 'zaciatok', pohyb: 'sala', cislo: ["Len 49-krát", "bolo v sále všetkých 150 poslancov"], velkost: 150, velkostVety: 54, veta: "Zo 4 842 hlasovaní od októbra 2023", zaver: "Podarilo sa to len v piatich dňoch.", otazka: "Čakali by ste viac alebo menej?", zdroj: "Zdroj: nrsr.sk, stav k 15. 12. 2026" },

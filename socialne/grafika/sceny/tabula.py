@@ -1,4 +1,4 @@
-"""Séria „Pýtate sa, čísla odpovedajú“, školská tabuľa s kriedovými domami: PCT=40 python3 tabula.py ot|odp|vyzva|vlaky1|vlaky2|pet1|pet2|chodci1|chodci2|zapo1|zapo2|naj1|naj2|cud1|cud2|cud3|stav1|stav2 (potrebuje bpy, cud3 aj shapely)"""
+"""Séria „Pýtate sa, čísla odpovedajú“, školská tabuľa s kriedovými domami: PCT=40 python3 tabula.py ot|odp|vyzva|vlaky1|vlaky2|pet1|pet2|chodci1|chodci2|zapo1|zapo2|naj1|naj2|cud1|cud2|cud3|stav1|stav2|neh1|neh2|les1|les2 (potrebuje bpy, cud3 aj shapely)"""
 import os,random,sys
 from kit import *
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
@@ -19,7 +19,7 @@ def c80(d):
     for x in range(110,2290,75):ciara(d,(x,y80),(x+42,y80),8)
     d.text((120,y80-20),'80 000?',font=F(135),fill=245,anchor='ls')
 if V=='odp':krieda(c80,'#ff9a8a')
-if V in('ot','odp','vlaky1','pet1','pet2','zapo1','zapo2','naj1','stav1','stav2'):krieda(lambda d:ciara(d,(90,Z0),(2310,Z0),11),'#e9f0ea')
+if V in('ot','odp','vlaky1','pet1','pet2','zapo1','zapo2','naj1','stav1','stav2','neh1','neh2','les1'):krieda(lambda d:ciara(d,(90,Z0),(2310,Z0),11),'#e9f0ea')
 def panelak(d,x,w,y,plne=.5):
     for a,b in(((x,Z0),(x,y)),((x,y),(x+w,y)),((x+w,y),(x+w,Z0))):ciara(d,a,b,11)
     ry=y+45
@@ -130,6 +130,31 @@ def kufor(d,x,y,b,h,w=11):
     k=h/480;d.rounded_rectangle((x,y-h,x+b,y),int(46*k),outline=245,width=w);d.arc((x+b*.36,y-h-105*k,x+b*.64,y-h+75*k),180,360,fill=245,width=w)
     for q in(.13,.87):ciara(d,(x+b*q,y-h+4),(x+b*q,y-4),max(5,w-4));d.rounded_rectangle((x+b*q-20*k,y-h*.94,x+b*q+20*k,y-h*.82),5,outline=235,width=max(4,w-5),fill=130)
 CUD=[('z Ukrajiny',221920,'#ffd84a'),('z krajín EÚ',55896,'#ff9a8a'),('odinakiaľ',99016,'#8fdcff')] # Polícia SR, platné pobyty 30. 6. 2026, spolu 376 832
+def auto_k(d,x,y,k=1.0,o=1):
+    """Kriedové auto, o = smer"""
+    P=[(-260,0),(-260,-80),(-170,-95),(-95,-185),(95,-185),(175,-95),(265,-75),(265,0)];P=[(x+a*k*o,y-52*k+b*k) for a,b in P]
+    for a,b in zip(P,P[1:]+P[:1]):ciara(d,a,b,11)
+    for q in(-150,150):d.ellipse((x+q*k*o-52*k,y-104*k,x+q*k*o+52*k,y),outline=245,width=11,fill=0);d.ellipse((x+q*k*o-16*k,y-68*k,x+q*k*o+16*k,y-36*k),fill=235)
+    ciara(d,(x-85*k*o,y-155*k),(x-120*k*o,y-150*k+5),1);d.rectangle(sorted_box(x-8*k*o,y-218*k,x-76*k*o,y-152*k),outline=225,width=7);d.rectangle(sorted_box(x+12*k*o,y-218*k,x+78*k*o,y-152*k),outline=225,width=7)
+def sorted_box(a,b,c,e):return (min(a,c),min(b,e),max(a,c),max(b,e))
+if V=='neh1': # dve autá a výstražný trojuholník
+    krieda(lambda d:auto_k(d,520,Z0,1.35),'#8fdcff');krieda(lambda d:auto_k(d,1890,Z0,1.35,-1),'#ff9a8a')
+    krieda(lambda d:([ciara(d,a,b,14) for a,b in(((1060,Z0-20),(1200,Z0-270)),((1200,Z0-270),(1340,Z0-20)),((1340,Z0-20),(1060,Z0-20)))],ciara(d,(1200,Z0-190),(1200,Z0-100),16),d.ellipse((1188,Z0-72,1212,Z0-48),fill=245)),'#ff6a5a')
+    krieda(lambda d:(d.text((1200,300),'Kde je najviac',font=F(290),fill=255,anchor='mm'),d.text((1200,580),'nehôd?',font=F(330),fill=255,anchor='mm')),'#ffd84a')
+if V=='neh2': # výška od nuly podľa počtu nehôd v okrese 2025
+    for i,(n,v,c) in enumerate((('Bratislava',1045,'#ff9a8a'),('Nitra',691,'#ffd84a'),('Prešov',546,'#8fdcff'),('Žilina',515,'#a8f0a0'),('Poprad',398,'#e9f0ea'))):
+        x=330+i*440;h=v*.9;y=Z0-h;krieda(lambda d:([ciara(d,a,b,11) for a,b in(((x-130,Z0),(x-130,y)),((x-130,y),(x+130,y)),((x+130,y),(x+130,Z0)))],[ciara(d,(x-120,q),(x+120,q-60),5) for q in np.arange(y+80,Z0,62)]),c);krieda(lambda d:(d.text((x,y-85),f'{v:,}'.replace(',',' '),font=F(165),fill=255,anchor='mm'),d.text((x,Z0+95),n,font=F(112),fill=250,anchor='mm')),c)
+def smrek_k(d,x,y,k=1.0):
+    for z,w in((0,150),(-110,118),(-210,84)):
+        a=[(x-w*k,y-60*k+z*k),(x,y-250*k+z*k),(x+w*k,y-60*k+z*k)];ciara(d,a[0],a[1],10);ciara(d,a[1],a[2],10);ciara(d,a[2],a[0],10)
+    ciara(d,(x-16*k,y-58*k),(x-16*k,y),9);ciara(d,(x+16*k,y-58*k),(x+16*k,y),9)
+def pen_k(d,x,y,k=1.0):d.ellipse((x-62*k,y-120*k,x+62*k,y-76*k),outline=245,width=9);d.ellipse((x-30*k,y-110*k,x+30*k,y-86*k),outline=225,width=6);ciara(d,(x-62*k,y-98*k),(x-74*k,y),9);ciara(d,(x+62*k,y-98*k),(x+74*k,y),9)
+if V=='les1': # les, v ktorom chýba časť stromov
+    krieda(lambda d:[smrek_k(d,x,Z0,1.15) for x in(260,590,1810,2140)],'#a8f0a0');krieda(lambda d:[pen_k(d,x,Z0-6,1.25) for x in(960,1200,1440)],'#ffc98a')
+    krieda(lambda d:(d.text((1200,300),'Koľko lesa',font=F(310),fill=255,anchor='mm'),d.text((1200,600),'ubudlo?',font=F(310),fill=255,anchor='mm')),'#ffd84a')
+if V=='les2': # vodorovné pásy, dĺžka od nuly podľa hektárov (kraje, 2016 až 2025)
+    for i,(n,v) in enumerate((('Žilinský',41156),('Banskobystrický',26648),('Prešovský',16364),('Košický',12140),('Trenčiansky',6270),('Nitriansky',2132),('Trnavský',2062),('Bratislavský',2028))):
+        y=150+i*168;w=v/41156*1130;c='#ffd84a' if i==0 else '#8fdcff' if i<4 else '#e9f0ea';krieda(lambda d:(d.text((770,y),n,font=F(118),fill=250,anchor='rm'),d.rectangle((800,y-48,800+w,y+48),outline=245,width=9),[ciara(d,(800+q,y+44),(min(800+q+40,800+w),y-44),4) for q in np.arange(6,w-10,34)],d.text((830+w,y),f'{v/1000:.1f}'.replace('.',','),font=F(128),fill=255,anchor='lm')),c)
 if V=='cud1': # príchod: ľudia s kuframi idú k domu
     krieda(lambda d:ciara(d,(90,Z0),(2310,Z0),11),'#e9f0ea')
     krieda(lambda d:(domcek(d,1700,Z0,560,14),[d.rounded_rectangle((a,Z0-290,a+90,Z0-190),6,outline=230,width=9,fill=120) for a in(1770,2100)]),'#8fdcff')
