@@ -16,9 +16,11 @@ const pasmo = (n) => (/ (až|a) /.test(n) ? n.replace(/ (až|a) /, ' $1<br>') : 
 const PONUKA = { typ: 'g', obr: obr('p-obce-1'), hore: 280, nadpis: 'Chcete takýto obrázok<br>o svojej obci?', html: `<div class="tmd" style="height:560px;background:linear-gradient(#03050900,#030509e8 35%)"></div>${veta('Pripravíme vám grafiku s vašimi číslami a\u00a0porovnaním s\u00a0okolím. Na web, sociálne siete aj do novín.', 985)}<div style="left:72px;top:1175px;font-size:42px;font-weight:700;color:#ffc04d">Napíšte nám správu alebo e-mail</div>`, zdroj: 'info@mestovcislach.sk' };
 // Séria „Pýtate sa, čísla odpovedajú“: otázka z diskusií bez mena a bez názvu skupiny; prvá snímka otázka, druhá odpoveď, tretia výzva. Scény tabula.py.
 const OTAZKY = SERIA.replace('Číslo pre samosprávu', 'Pýtate sa, čísla odpovedajú');
+const NASA_OTAZKA = SERIA.replace('Číslo pre samosprávu', 'Zaujímavá otázka'); // otázku sme si položili sami, nikto sa nás na to nepýtal
 // Séria „Práve vyšlo“: čísla v deň, keď ich zverejní Štatistický úrad. Čísla (v tisícoch) sú v ubytovanie.json, scény hotel.py.
 const VYSLO = SERIA.replace('Číslo pre samosprávu', 'Práve vyšlo');
 const VYZVA = { typ: 'g', obr: obr('o-vyzva'), nadpis: 'Čo by si chcel vedieť<br>o svojom meste?', html: OTAZKY + `<div class="tmd" style="height:330px;background:linear-gradient(#03050900,#030509e0 45%)"></div>` + veta('Napíš otázku do komentára.<br>Odpoveď nájdeme vo verejných údajoch.', 1110), zdroj: 'Odpovedáme z verejných zdrojov' };
+const VYZVA_NASA = { ...VYZVA, html: VYZVA.html.replace('Pýtate sa, čísla odpovedajú', 'Zaujímavá otázka') };
 // Posuny popisov od bodov v scénach januar-1.py
 const POSUN = {
   okresy: { Senec: [150, -230], Pezinok: [90, -130], Bratislava: [150, 240], 'Košice - okolie': [-270, 250], Medzilaborce: [-60, -210], Snina: [-90, 270] },
@@ -1121,9 +1123,9 @@ export const TEMY = {
     const H = D.marec.nehody, T = H.okresy.slice(0, 5), z = 'Zdroj: MV SR, rok 2025', n = H.okresy.find((x) => x.n === 'Nitra');
     return {
       snimky: [
-        { typ: 'g', obr: obr('t-neh1'), nadpis: 'Kde je najviac<br>nehôd?', velkost: 74, html: OTAZKY, zdroj: z },
-        { typ: 'g', obr: obr('t-neh2'), nadpis: 'Najviac v Bratislave,<br>na tisíc ľudí v Nitre', velkost: 68, html: OTAZKY + `<div class="tmd" style="height:300px;background:linear-gradient(#03050900,#030509e8 40%)"></div>` + `<div style="left:72px;top:1130px;width:936px;font-size:35px;line-height:1.28;font-weight:700">Počet dopravných nehôd v\u00a0okresoch za rok. V\u00a0okrese Nitra pripadá na tisíc ľudí ${cis(n.na1000, 1)} nehody, v\u00a0Bratislave ${cis(T[0].na1000, 1)}.</div>`, zdroj: z },
-        VYZVA,
+        { typ: 'g', obr: obr('t-neh1'), nadpis: 'Kde je najviac<br>nehôd?', velkost: 74, html: NASA_OTAZKA, zdroj: z },
+        { typ: 'g', obr: obr('t-neh2'), nadpis: 'Najviac v Bratislave,<br>na tisíc ľudí v Nitre', velkost: 68, html: NASA_OTAZKA + `<div class="tmd" style="height:300px;background:linear-gradient(#03050900,#030509e8 40%)"></div>` + `<div style="left:72px;top:1130px;width:936px;font-size:35px;line-height:1.28;font-weight:700">Počet dopravných nehôd v\u00a0okresoch za rok. V\u00a0okrese Nitra pripadá na tisíc ľudí ${cis(n.na1000, 1)} nehody, v\u00a0Bratislave ${cis(T[0].na1000, 1)}.</div>`, zdroj: z },
+        VYZVA_NASA,
       ],
       kontrola: H.rok === '2025' && H.sr.join() === '10945,220,834,4565' && T.map((x) => x.n + x.v).join() === 'Bratislava1045,Nitra691,Prešov546,Žilina515,Poprad398' && n.na1000.toFixed(1) === '4.2' && T[0].na1000.toFixed(1) === '2.2',
       text: `Kde sa stáva najviac dopravných nehôd?\n\nOkresy s najväčším počtom v roku 2025:\n${T.map((x, i) => `${i + 1}. ${x.n}: ${cis(x.v)}`).join('\n')}\n\nV prepočte na tisíc obyvateľov je na tom horšie okres Nitra (${cis(n.na1000, 1)}) než Bratislava (${cis(T[0].na1000, 1)}). Ráta sa však aj tranzit, teda autá, ktoré okresom len prechádzajú.\n\nNa celom Slovensku polícia zaznamenala ${cis(H.sr[0])} nehôd, zahynulo pri nich ${H.sr[1]} ľudí.\n\nKtoré miesto vo vašom okolí je podľa teba najnebezpečnejšie?\n\nZdroj: Ministerstvo vnútra SR, štatistika dopravnej nehodovosti 2025; Štatistický úrad SR, vlastný výpočet`,
@@ -1136,9 +1138,9 @@ export const TEMY = {
     const K = [['Žilinský', 41156], ['Banskobystrický', 26648], ['Prešovský', 16364], ['Košický', 12140], ['Trenčiansky', 6270], ['Nitriansky', 2132], ['Trnavský', 2062], ['Bratislavský', 2028]], z = 'Zdroj: Hansen/UMD, 2016 až 2025', sp = K.reduce((a, x) => a + x[1], 0);
     return {
       snimky: [
-        { typ: 'g', obr: obr('t-les1'), nadpis: 'Koľko lesa<br>u nás ubudlo?', velkost: 74, html: OTAZKY, zdroj: z },
-        { typ: 'g', obr: obr('t-les2'), nadpis: 'Za desať rokov<br>takmer 109-tisíc hektárov', velkost: 68, html: OTAZKY + `<div class="tmd" style="height:300px;background:linear-gradient(#03050900,#030509e8 40%)"></div>` + `<div style="left:72px;top:1130px;width:936px;font-size:35px;line-height:1.28;font-weight:700">V\u00a0tisícoch hektárov. Satelit nerozlíši ťažbu od vetra či\u00a0lykožrúta.</div>`, zdroj: z },
-        VYZVA,
+        { typ: 'g', obr: obr('t-les1'), nadpis: 'Koľko lesa<br>u nás ubudlo?', velkost: 74, html: NASA_OTAZKA, zdroj: z },
+        { typ: 'g', obr: obr('t-les2'), nadpis: 'Za desať rokov<br>takmer 109-tisíc hektárov', velkost: 68, html: NASA_OTAZKA + `<div class="tmd" style="height:300px;background:linear-gradient(#03050900,#030509e8 40%)"></div>` + `<div style="left:72px;top:1130px;width:936px;font-size:35px;line-height:1.28;font-weight:700">V\u00a0tisícoch hektárov. Satelit nerozlíši ťažbu od vetra či\u00a0lykožrúta.</div>`, zdroj: z },
+        VYZVA_NASA,
       ],
       kontrola: Math.abs(sp - 108797) < 10,
       text: `Koľko lesa na Slovensku ubudlo?\n\nSatelitné snímky ukazujú, že v rokoch 2016 až 2025 zmizli stromy z takmer 109-tisíc hektárov. Je to asi 4,6 % plochy, kde rástli v roku 2000.\n\nPodľa krajov, v tisícoch hektárov:\n${K.map(([n, v]) => `• ${n}: ${cis(v / 1000, 1)}`).join('\n')}\n\nPozor na dve veci. Satelit nerozlíši ťažbu od vetra, lykožrúta či výstavby. A na mnohých miestach už rastie nový les, ktorý toto číslo nezachytáva.\n\nAko vyzerá les pri vás?\n\nZdroj: Hansen/UMD/Google/USGS/NASA, Global Forest Change 2025 (CC BY 4.0), vlastný výpočet`,
