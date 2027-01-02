@@ -581,12 +581,12 @@ export const TEMY = {
     const z = 'Zdroj: Polícia SR, 2025';
     return {
       snimky: [
-        { typ: 'g', obr: obr('o-chodci-1'), nadpis: 'Koľko zrážok s chodcami<br>sa u nás stane za rok?', velkost: 72, html: OTAZKY, zdroj: z },
-        { typ: 'g', obr: obr('o-chodci-2'), nadpis: 'V roku 2025 ich bolo 939.<br>Zomrelo 65 ľudí', velkost: 72, html: OTAZKY + `<div class="tmd" style="height:300px;background:linear-gradient(#03050900,#030509e8 40%)"></div><div style="left:72px;top:1130px;width:936px;font-size:37px;line-height:1.28;font-weight:700">Väčšina zrážok sa stala v obciach. Červení chodci na tabuli sú zrážky mimo obce.</div>`, zdroj: z },
-        VYZVA,
+        { typ: 'g', obr: obr('o-chodci-1'), nadpis: 'Koľko zrážok s chodcami<br>sa u nás stane za rok?', velkost: 72, html: NASA_OTAZKA, zdroj: z },
+        { typ: 'g', obr: obr('o-chodci-2'), nadpis: 'V roku 2025 ich bolo 939.<br>Zomrelo 65 ľudí', velkost: 72, html: NASA_OTAZKA + `<div class="tmd" style="height:300px;background:linear-gradient(#03050900,#030509e8 40%)"></div><div style="left:72px;top:1130px;width:936px;font-size:37px;line-height:1.28;font-weight:700">Väčšina zrážok sa stala v obciach. Červení chodci na tabuli sú zrážky mimo obce.</div>`, zdroj: z },
+        VYZVA_NASA,
       ],
       kontrola: Math.round((100 * 863) / 939) === 92,
-      text: `Pýtate sa, čísla odpovedajú: koľko zrážok s chodcami sa u nás stane za rok?\n\nV roku 2025 ich polícia zaznamenala 939, o 60 viac ako rok predtým. Zomrelo pri nich 65 ľudí a 167 sa ťažko zranilo.\n\n• v obciach: 863 zrážok, teda 92 zo 100\n• s dieťaťom: 191 zrážok\n\nZa tmy pomôže reflexný prvok na bunde alebo taške, vodič ťa zbadá skôr.\n\nKde by u vás pomohol priechod alebo lepšie svetlo? Napíš do komentára.\n\nZdroj: Ministerstvo vnútra SR, štatistika dopravnej nehodovosti za rok 2025`,
+      text: `Koľko zrážok s chodcami sa u nás stane za rok?\n\nV roku 2025 ich polícia zaznamenala 939, o 60 viac ako rok predtým. Zomrelo pri nich 65 ľudí a 167 sa ťažko zranilo.\n\n• v obciach: 863 zrážok, teda 92 zo 100\n• s dieťaťom: 191 zrážok\n\nZa tmy pomôže reflexný prvok na bunde alebo taške, vodič ťa zbadá skôr.\n\nKde by u vás pomohol priechod alebo lepšie svetlo? Napíš do komentára.\n\nZdroj: Ministerstvo vnútra SR, štatistika dopravnej nehodovosti za rok 2025`,
       tagy: `${TAGY} #chodci #doprava #bezpecnost`,
       popisy: ['Školská tabuľa s autom, priechodom a otázkou, koľko zrážok s chodcami sa stane za rok.', 'Zo 100 nakreslených chodcov je 92 bielych a 8 červených. V obciach sa v roku 2025 stalo 863 z 939 zrážok.', 'Výzva: napíš do komentára, čo by si chcel vedieť o svojom meste.'],
     };
@@ -654,9 +654,9 @@ export const TEMY = {
     const z = 'Zdroj: ŠÚ SR, 1993 až september 2026';
     return {
       snimky: [
-        { typ: 'g', obr: obr('t-zapo1'), nadpis: 'Dobieha Žilina<br>Prešov?', velkost: 76, html: OTAZKY, zdroj: z },
-        { typ: 'g', obr: obr('t-zapo2'), nadpis: `Áno. Chýba jej už len<br>${cis(1136)} ľudí`, velkost: 72, html: OTAZKY + `<div class="tmd" style="height:300px;background:linear-gradient(#03050900,#030509e8 40%)"></div>` + `<div style="left:72px;top:1130px;width:936px;font-size:35px;line-height:1.28;font-weight:700">Počet obyvateľov v tisícoch. V roku 2015 bol rozdiel ešte takmer 9 000 ľudí.</div>`, zdroj: z },
-        VYZVA,
+        { typ: 'g', obr: obr('t-zapo1'), nadpis: 'Dobieha Žilina<br>Prešov?', velkost: 76, html: NASA_OTAZKA, zdroj: z },
+        { typ: 'g', obr: obr('t-zapo2'), nadpis: `Áno. Chýba jej už len<br>${cis(1136)} ľudí`, velkost: 72, html: NASA_OTAZKA + `<div class="tmd" style="height:300px;background:linear-gradient(#03050900,#030509e8 40%)"></div>` + `<div style="left:72px;top:1130px;width:936px;font-size:35px;line-height:1.28;font-weight:700">Počet obyvateľov v tisícoch. V roku 2015 bol rozdiel ešte takmer 9 000 ľudí.</div>`, zdroj: z },
+        VYZVA_NASA,
       ],
       kontrola: D.obce.some((o) => o.n === 'Žilina' && o.obyv === 79873) && D.obce.some((o) => o.n === 'Prešov' && o.obyv === 81223) && 80816 - 79680 === 1136,
       text: `Dobieha Žilina Prešov?\n\nÁno. Na konci septembra 2026 mal Prešov ${cis(80816)} obyvateľov a Žilina ${cis(79680)}. Rozdiel je ${cis(1136)} ľudí.\n\n• 1993: Žilina ${cis(85686)}, Prešov ${cis(90963)}\n• 2015: Žilina ${cis(81114)}, Prešov ${cis(89959)}\n• 2025: Žilina ${cis(79873)}, Prešov ${cis(81223)}\n\nObe mestá sa zmenšujú, Prešov rýchlejšie. Časť poklesu spravilo sčítanie v roku 2021, ktoré počty spresnilo.\n\nČo by si chcel vedieť o svojom meste? Napíš do komentára.\n\nZdroj: Štatistický úrad SR, stav k 31. 12. a k 30. 9. 2026`,
@@ -983,9 +983,9 @@ export const TEMY = {
     const V = D.vystavba, z = 'Zdroj: ŠÚ SR, 2021 až 2025', m = V.at(-1);
     return {
       snimky: [
-        { typ: 'g', obr: obr('t-stav1'), nadpis: 'Kde sa najviac<br>stavajú byty?', velkost: 74, html: OTAZKY, zdroj: z },
-        { typ: 'g', obr: obr('t-stav2'), nadpis: 'Okolo Senca<br>a na juhozápade', velkost: 74, html: OTAZKY + `<div class="tmd" style="height:300px;background:linear-gradient(#03050900,#030509e8 40%)"></div>` + `<div style="left:72px;top:1130px;width:936px;font-size:35px;line-height:1.28;font-weight:700">Nové byty na 1 000 ľudí za päť rokov podľa okresov. V\u00a0okrese ${m.n} pribudol na tisíc ľudí asi jeden byt.</div>`, zdroj: z },
-        VYZVA,
+        { typ: 'g', obr: obr('t-stav1'), nadpis: 'Kde sa najviac<br>stavajú byty?', velkost: 74, html: NASA_OTAZKA, zdroj: z },
+        { typ: 'g', obr: obr('t-stav2'), nadpis: 'Okolo Senca<br>a na juhozápade', velkost: 74, html: NASA_OTAZKA + `<div class="tmd" style="height:300px;background:linear-gradient(#03050900,#030509e8 40%)"></div>` + `<div style="left:72px;top:1130px;width:936px;font-size:35px;line-height:1.28;font-weight:700">Nové byty na 1 000 ľudí za päť rokov podľa okresov. V\u00a0okrese ${m.n} pribudol na tisíc ľudí asi jeden byt.</div>`, zdroj: z },
+        VYZVA_NASA,
       ],
       kontrola: V.slice(0, 5).map((x) => `${x.n}${x.na1000.toFixed(1)}`).join() === 'Senec57.8,Dunajská Streda37.5,Malacky34.4,Trnava32.5,Galanta30.2' && m.n === 'Revúca' && m.v === 40 && V[0].v === 6257,
       text: `Kde sa na Slovensku najviac stavajú byty?\n\nNové byty na 1 000 obyvateľov za roky 2021 až 2025, podľa okresov:\n${V.slice(0, 5).map((x, i) => `${i + 1}. ${x.n}: ${cis(x.na1000, 1)}`).join('\n')}\n\nV okrese Senec ich za päť rokov dokončili ${cis(V[0].v)}. Rátajú sa byty v bytovkách aj v rodinných domoch.\n\nNa opačnom konci je okres ${m.n}, kde pribudlo ${m.v} bytov.\n\nČo by si chcel vedieť o svojom meste? Napíš do komentára.\n\nZdroj: Štatistický úrad SR, dokončené byty 2021 až 2025, vlastný výpočet`,
