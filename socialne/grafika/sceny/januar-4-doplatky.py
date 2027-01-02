@@ -1,4 +1,4 @@
-"""Scény Doplatkov na 18. až 24. januára 2027: python3 januar-4-doplatky.py leh1|leh2|sof1|sof2|det1d|det2d|vrt1|vrt2|chl1|chl2|vol1|vol2|cak1 (náhľad PCT=35)"""
+"""Scény Doplatkov na 18. až 24. januára 2027: python3 januar-4-doplatky.py leh1|leh2|sof1|sof2|det1d|det2d|vrt1|vrt2|chl1|chl2|vol1|vol2|cak1|lat1|lat2|lat3 (náhľad PCT=35)"""
 from importlib import import_module
 globals().update({k:v for k,v in vars(import_module('januar-3-doplatky')).items() if not k.startswith('__')})
 _4=import_module('januar-4');sivy,ZELE=_4.sivy,_4.ZELE
@@ -142,3 +142,37 @@ if W=='cak1': # tri rady, jedna postava = 250 čakajúcich
         for j in range(k):q=j%5;osoba(s,(X+(q-2)*.48+rnd.uniform(-.04,.04),1.75-(j//5)*.6+rnd.uniform(-.04,.04),.16),LUD[(j*3+i)%8],.98,math.pi+rnd.uniform(-.25,.25),False)
         s.an(f'd{i}',(X,-3.8,.1));s.an(f'h{i}',(X,3.35,z+1.5));s.point((X,1.9,2.0),14,(1,.9,.7),.2)
     hviezdy(s,110,14,16,6,15);s.cam((0,-16.8,11.8),(0,-.1,.6),36,shift=(0,.03));s.render('j4-cak-1',.45)
+if W=='lat1': # dve rovnaké balenia na pulte, jedna a šesť mincí
+    s=S('doplatky',bg=(.006,.016,.02));izba(s,'#1f5a5c','#6a5f54');b=s.mat('#f2f6f5',rough=.45,coat=.4);K=[balik(s,c) for c in('#38c8ff','#ffb52e','#ff6fa5','#a98bff','#2dd0c0','#ff8a3c')];schovaj(*K);P=balik(s,ZEL,.5);schovaj(P);mi=minca(s,R=.3);schovaj(mi)
+    s.box((0,2.35,2.45),(7.6,.3,3.7),s.mat('#12363a',rough=.6),.03)
+    for r in range(3):
+        z=2.15+r*1.0;s.box((0,2.05,z-.05),(7.4,.7,.08),b,.02);s.box((0,1.72,z-.1),(7.4,.03,.03),s.mat('#2dffa6',e=2))
+        for i in range(9):s.copy(K[(i*5+r*2+i//3)%6],((i-4)*.8+rnd.uniform(-.03,.03),2.0,z+.215),(0,0,rnd.uniform(-.08,.08)),(.82,.8,.86))
+    s.box((0,-.2,.6),(6.4,1.5,1.2),s.mat('#e9f2ee',rough=.5),.05);s.box((0,-.2,1.24),(6.7,1.7,.1),s.mat('#8a6a4a',rough=.4,coat=.6),.03);s.cross((0,-.97,.62),.3,s.mat(ZEL,e=1.6),h=.05,up=True)
+    for i,(x,n,c) in enumerate(((-1.75,1,'#2dffa6'),(1.75,6,'#ffb52e'))):
+        s.tor((x,-.3,1.3),.98,.03,s.mat(c,e=2));s.copy(P,(x-.28,.0,1.3+.37),(0,0,.08),(1.45,)*3)
+        for j in range(n):s.copy(mi,(x+.55,-.7,1.34+j*.16),(0,0,j),(1,1,2))
+        s.point((x,-1.6,2.6),16,(1,.95,.85),.25);s.an(f'd{i}',(x,-1.0,1.2))
+    doktor(s,(0,.95,0),2.75,0);osoba(s,(-2.75,-2.0,0),'#c8102e',2.0,math.pi-.5,False);osoba(s,(2.75,-2.0,0),'#1f7ae0',2.1,math.pi+.5,False)
+    s.cam((0,-13.6,5.0),(0,.2,2.0),43.5,shift=(0,.0));bez_odleskov();s.render('j4-lat-1',.45)
+if W=='lat2': # 42 balení, pod nimi mince: 1 minca = 1 euro
+    s=S('doplatky',**STUDIO);studio(s,.85,800);K=[balik(s,c,.25) for c in('#38c8ff','#ffb52e','#ff6fa5','#a98bff','#2dffa6','#ff8a3c')];schovaj(*K);mi=minca(s,R=.24);schovaj(mi);A,B=DD()['kosik'][1:3];V=[round(float(q.replace(',','.'))) for q in(A,B)];print(V)
+    s.box((0,2.75,2.95),(7.2,.2,3.5),s.mat('#12363a',rough=.5),.05)
+    for r in range(3):
+        z=1.75+r*1.0;s.box((0,2.35,z-.05),(7.1,.7,.08),s.mat('#e9f2ee',rough=.5),.02);s.box((0,2.0,z-.1),(7.1,.03,.03),s.mat('#2dffa6',e=1.6))
+        for i in range(14):s.copy(K[(i*5+r)%6],((i-6.5)*.495,2.25,z+.215),(0,0,0),(.52,.8,.86))
+    for i,(x,n,c) in enumerate(((-1.85,V[0],'#2dffa6'),(1.85,V[1],'#ffb52e'))):
+        z=stupen(s,x,-.5,.3,c,1.6);k=0
+        for j in range(12):
+            if k>=n:break
+            q,r=j%4,j//4
+            for h in range(min(10,n-k)):s.copy(mi,(x+(q-1.5)*.58+rnd.uniform(-.015,.015),-.02-r*.55,z+.03+h*.125),(0,0,h),(1,1,1.55));k+=1
+        s.an(f'd{i}',(x,-2.1,0));s.point((x,-1.9,2.9),42,(1,.93,.75),.05)
+    s.cam((0,-14.4,6.6),(0,.2,1.6),48,shift=(0,.0));s.render('j4-lat-2',.45)
+if W=='lat3': # veže z krabičiek, 1 krabička = 10 skupín
+    s=S('doplatky',**STUDIO);studio(s,.85,800);C=('#38c8ff','#2dffa6','#ffb52e','#ff6a5a')
+    for i,n in enumerate((810,483,241,167)):
+        x=(i-1.5)*1.98;z=stupen(s,x,0,.25,C[i],.96);p=balik(s,C[i],.3);schovaj(p)
+        for j in range(round(n/10)):q=j%9;s.copy(p,(x+(q%3-1)*.46,.32-(q//3)*.36,z+.165+(j//9)*.33),(0,0,0),(.5,.5,.62))
+        s.an(f'd{i}',(x,-.96,0));s.an(f'h{i}',(x,0,z+math.ceil(round(n/10)/9)*.33))
+    osoba(s,(.99,.0,.25+.99),'#c8102e',1.5,.15,False);doktor(s,(2.97,.1,.25+.66),1.6,-.2);s.cam((0,-14.4,5.0),(0,0,1.85),46,shift=(0,.0));s.render('j4-lat-3',.45)

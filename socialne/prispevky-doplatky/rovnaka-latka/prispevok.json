@@ -1,14 +1,15 @@
 {
   "id": "rovnaka-latka",
   "datum": "2027-01-18",
-  "schvalene": false,
-  "text": "Lieky s rovnakou látkou, silou aj veľkosťou balenia môžu mať rozdielny doplatok.\n\nZobrali sme 42 bežných liekov, z každého jedno balenie. Pri najnižších doplatkoch vyjdú spolu na 48,53 €, pri priemerných na 112,37 €. Rozdiel je 63,84 €.\n\nV zozname ministerstva je 803 skupín, v ktorých je z čoho vyberať. V 228 z nich je rozdiel aspoň 5 €.\n\nČi je zámena vhodná pre teba, povie lekár alebo lekárnik.\n\nZdroj: Ministerstvo zdravotníctva SR, výpočet doplatkyliekov.sk. Ide o najvyššie možné doplatky, lekáreň ich môže znížiť.",
+  "schvalene": true,
+  "text": "Lieky s rovnakou látkou, silou aj veľkosťou balenia môžu mať rozdielny doplatok.\n\nZobrali sme 42 bežných liekov, z každého jedno balenie. Pri najnižších doplatkoch vyjdú spolu na 49,44 €, pri priemerných na 111,77 €. Rozdiel je 62,33 €.\n\nV zozname ministerstva od 1. 1. 2027 je 810 skupín, v ktorých je z čoho vyberať. V 241 z nich je rozdiel medzi najnižším a najvyšším doplatkom aspoň 5 €.\n\nČi je zámena vhodná pre teba, povie lekár alebo lekárnik.\n\nZdroj: Ministerstvo zdravotníctva SR, výpočet doplatkyliekov.sk. Ide o najvyššie možné doplatky, lekáreň ich môže znížiť.",
   "tagy": "#slovensko #doplatkyliekov #zdravie #lekaren #peniaze",
   "popisy": [
-    "Lieky s rovnakou látkou, silou aj balením môžu mať iný doplatok.",
-    "42 bežných liekov vyjde na 48,53 € pri najnižšom a 112,37 € pri priemernom doplatku.",
-    "Skupín s výberom je 803, rozdiel aspoň 5 € je v 228."
+    "Lekárnik za pultom s dvoma rovnakými baleniami lieku, pri jednom je jedna minca, pri druhom šesť.",
+    "Regál so 42 liekmi a dve kôpky mincí: 49,44 € pri najnižšom a 111,77 € pri priemernom doplatku.",
+    "Štyri veže zo škatuliek: skupín s výberom je 810, rozdiel aspoň 1 € je v 483, aspoň 5 € v 241, aspoň 10 € v 167."
   ],
+  "obraz": "1f87121bf2",
   "fb": null,
   "ig": null
 }

@@ -21,11 +21,11 @@ export async function nacitaj(koren) {
   const rozdiely = skupiny.filter((s) => s.length > 1).map((s) => Math.max(...s) - Math.min(...s));
   const PRIEMER_2025 = 14.102367831541219; // priemer 4 464 balení v zozname z januára 2025; história v repozitári drží len 24 mesiacov, súbor tam už nie je
   const priemer = (a) => a.reduce((s, x) => s + x, 0) / a.length;
-  const kosik = citaj('site/data/index-doplatkov.csv').trim().split('\n').pop().split(';');
   const mzda = Number(citaj('scripts/build_pages.py').match(/^ {4}2027: ([\d.]+),/m)[1]);
   const lekari = json('data/lekari.json'), pohot = (re) => lekari.pohotovosti.filter((x) => re.test(x[5]) && !/do 31\.10\.2017/.test(x[5])).length;
   const siet = json('data/nemocnice_extra.json').zzs, stanice = Object.values(Object.fromEntries(siet.filter((x) => x.g).map((x) => [x.obec, x.g])));
   const riadky = citaj('site/data/index-doplatkov.csv').trim().split('\n').slice(1).map((r) => r.replace('\r', '').split(';')).filter((r) => !r[4]);
+  const kosik = riadky.at(-1); // posledný platný mesiac, nie dopredu zverejnený
   const KRAJ = { bsk: 'Bratislavský kraj', ttsk: 'Trnavský kraj', tsk: 'Trenčiansky kraj', nsk: 'Nitriansky kraj', zsk: 'Žilinský kraj', bbsk: 'Banskobystrický kraj', psk: 'Prešovský kraj', ksk: 'Košický kraj' };
   const kup = json('data/kupele.json');
   // Spôsob výdaja balení z najnovšieho zoznamu a hlásené výpadky dodávok. next.json je len vtedy, keď MZ SR už zverejnilo zoznam na ďalší mesiac; inak platí full.json aj s jeho dátumom
@@ -114,7 +114,7 @@ export async function nacitaj(koren) {
     kosikMesiace: riadky.map((r) => r[0].split('-').reverse().map(Number).join('/')), kosikPriemer: riadky.map((r) => Number(r[2].replace(',', '.'))),
     nove: { pocet: nove.zaznamy.length, od: den(nove.od), do: den(nove.datum), odbory: Object.entries(odbory).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'sk')) },
     kraje, obce: obce.filter((o) => o.p).map((o) => ({ ...o, km: Math.min(...body.map((b) => km(o.p, b))) })),
-    lekarni: lekarne.length, lekarneDen: den(reg.datum), zoznamDen: den(full.platnostIso), novyRok: json('data/novy_rok.json'),
+    lekarni: lekarne.length, lekarneDen: den(reg.datum), zoznamDen: den(full.platnostIso), zoznamIso: full.platnostIso, novyRok: json('data/novy_rok.json'),
     balenia: full.groups.reduce((s, g) => s + g.i.length, 0), bezDoplatku: balenia.filter((d) => d === 0).length, priemer: priemer(balenia), priemer2025: PRIEMER_2025,
     skupin: rozdiely.length, rozdielAspon: (eur) => rozdiely.filter((r) => r >= eur - 1e-9).length, kosik,
     kupele: { den: den(kup.datum), zariadeni: kup.kupele.length, miesta: [...new Set(kup.kupele.map((x) => x.m))].sort((a, b) => a.localeCompare(b, 'sk')) },
