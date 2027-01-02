@@ -1,6 +1,6 @@
 name: Sociálne siete – vzhľad profilov
 
-# Raz za týždeň prečíta mriežku, prvé sekundy videí a popis sledovaných profilov aj našich účtov na porovnanie vzhľadu.
+# Raz za týždeň prečíta mriežku, prvé sekundy videí, pohyb v celých videách a popis sledovaných profilov aj našich účtov na porovnanie vzhľadu.
 # Obrázky sú cudzie, preto idú na vetvu siete-vzhlad len zašifrované (jeden commit, prepisuje sa). Nič nezverejňuje.
 on:
   schedule:
@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: (command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) && pip install -q "requests>=2.34.2"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg tesseract-ocr tesseract-ocr-slk && pip install -q "requests>=2.34.2" numpy
       - name: Prečítať vzhľad
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
