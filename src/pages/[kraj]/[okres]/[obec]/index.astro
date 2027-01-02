@@ -854,7 +854,7 @@ const temySc = [
   {pod && podI && (
     <section class="card" id="poda">
       <h2>Polia, lúky a plodiny {podI.rok}</h2>
-      <p class="pozn">Poľnohospodári tu obhospodarujú <strong>{ha(podHa)}</strong> pôdy{podPct != null ? <>, čo je <strong>{des(podPct, podPct < 10 ? 1 : 0)} %</strong> územia {mesto ? 'mesta' : 'obce'}</> : ''}.</p>
+      <p class="pozn">V štátnej evidencii poľnohospodárskej pôdy je tu <strong>{ha(podHa)}</strong>{podPct != null ? <>, čo je <strong>{des(podPct, podPct < 10 ? 1 : 0)} %</strong> územia {mesto ? 'mesta' : 'obce'}</> : ''}.</p>
       <ul class="ob-cisla">
         {PODT.filter(([k]) => pod.k[k]).map(([k, n]) => <li><b>{ha(pod.k[k])}</b><span>{n}</span></li>)}
       </ul>
