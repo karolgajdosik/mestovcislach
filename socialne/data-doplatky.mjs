@@ -28,8 +28,8 @@ export async function nacitaj(koren) {
   const riadky = citaj('site/data/index-doplatkov.csv').trim().split('\n').slice(1).map((r) => r.replace('\r', '').split(';')).filter((r) => !r[4]);
   const KRAJ = { bsk: 'Bratislavský kraj', ttsk: 'Trnavský kraj', tsk: 'Trenčiansky kraj', nsk: 'Nitriansky kraj', zsk: 'Žilinský kraj', bbsk: 'Banskobystrický kraj', psk: 'Prešovský kraj', ksk: 'Košický kraj' };
   const kup = json('data/kupele.json');
-  // Spôsob výdaja balení z najnovšieho zoznamu (januárový je pred 1. 1. v next.json) a hlásené výpadky dodávok
-  const dalsi = json('data/next.json'), akt = dalsi.platnostIso > full.platnostIso ? { iso: dalsi.platnostIso, kody: Object.keys(dalsi.prices) } : { iso: full.platnostIso, kody: full.groups.flatMap((g) => g.i.map((x) => x.kod)) };
+  // Spôsob výdaja balení z najnovšieho zoznamu a hlásené výpadky dodávok. next.json je len vtedy, keď MZ SR už zverejnilo zoznam na ďalší mesiac; inak platí full.json aj s jeho dátumom
+  const dalsi = fs.existsSync(path.join(repo, 'data/next.json')) ? json('data/next.json') : null, akt = dalsi && dalsi.platnostIso > full.platnostIso ? { iso: dalsi.platnostIso, kody: Object.keys(dalsi.prices) } : { iso: full.platnostIso, kody: full.groups.flatMap((g) => g.i.map((x) => x.kod)) };
   const spVydaj = json('data/register.json').vydaj, vyp = json('data/vypadky.json'), chyba = (k) => /^[RZ]$/.test(vyp.lieky[k]?.stav ?? '');
   const vypadli = full.groups.flatMap((g) => g.i.filter((x) => chyba(x.kod)).map(() => g.i.some((y) => !chyba(y.kod))));
   // Ambulancie z e-VÚC podľa odboru a sieť nemocníc podľa kategórie ministerstva
