@@ -18,7 +18,7 @@ import socialne as s
 import socialne_neverejne as neverejne
 import socialne_sledovane as sledovane
 
-NAJVIAC = 200
+NAJVIAC = 250
 PAUZA = 1.0  # sekundy medzi profilmi, limit Mety je spoločný s robotom na zverejňovanie
 POLIA = "username,name,biography,website,followers_count,media_count,media.limit(3){timestamp,like_count,comments_count}"
 

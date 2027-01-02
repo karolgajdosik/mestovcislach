@@ -1,16 +1,16 @@
 name: Sociálne siete – overenie profilov
 
 # Ručne, pred oslovením nových profilov na Instagrame: overí, či účty existujú, aký uvádzajú web a či sú živé.
-# Nič nezverejňuje ani neposiela. Mená nie sú v logu a výsledok je zašifrovaný (scripts/socialne_overenie.py).
+# Nič nezverejňuje ani neposiela. Mená nie sú v logu a výsledok ide na vetvu siete-overenie len zašifrovaný (jeden commit, prepisuje sa).
 on:
   workflow_dispatch:
     inputs:
       profily:
-        description: "Mená účtov oddelené čiarkou (najviac 200)"
+        description: "Mená účtov oddelené čiarkou (najviac 250)"
         required: true
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: socialne-overenie
@@ -25,9 +25,12 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            scripts
-            socialne
+            /scripts/
+            /socialne/*.json
+            /socialne/*.pem
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -36,9 +39,15 @@ jobs:
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
           FB_STRANKA_ID: ${{ secrets.FB_STRANKA_ID }}
-        run: python scripts/socialne_overenie.py "$RUNNER_TEMP/overenie.cms"
-      - uses: actions/upload-artifact@v7
-        with:
-          name: overenie
-          path: ${{ runner.temp }}/overenie.cms
-          retention-days: 3
+        run: |
+          mkdir "$RUNNER_TEMP/von"
+          python scripts/socialne_overenie.py "$RUNNER_TEMP/von/overenie.cms"
+      - name: Uložiť na vetvu siete-overenie
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/von"
+          git init -q -b siete-overenie
+          git add .
+          git -c user.name="mestovcislach-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "[CF-Pages-Skip] Overenie profilov"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" siete-overenie

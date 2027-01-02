@@ -173,6 +173,6 @@ Zmenu pravidiel najprv schvaľuje majiteľ.
 
 Texty sú cudzie, preto idú na verejnú vetvu len zašifrované (`sledovane.cms`). Slúžia ako námet: text ani obrázok sa nepreberá a každé číslo sa overí v pôvodnom zdroji.
 
-Pred oslovením nových profilov: workflow `socialne-overenie.yml` (`scripts/socialne_overenie.py`, vstup `profily`) overí, či účty existujú, aký uvádzajú web, koľko majú sledovateľov a kedy naposledy niečo pridali. Nič neposiela, výsledok je zašifrovaný artefakt `overenie`.
+Pred oslovením nových profilov: workflow `socialne-overenie.yml` (`scripts/socialne_overenie.py`, vstup `profily`) overí, či účty existujú, aký uvádzajú web, koľko majú sledovateľov a kedy naposledy niečo pridali. Nič neposiela, výsledok je zašifrovaný na vetve `siete-overenie` (`overenie.cms`).
 
 Vzhľad tých istých profilov a našich troch účtov (mriežka, prvé sekundy videí, profilová fotka, popis) číta raz za týždeň workflow „Sociálne siete – vzhľad profilov“ (`scripts/socialne_vzhlad.py`). Ide cez rovnaké rozhranie a zašifrovaný na vetvu `siete-vzhlad`; obrázky slúžia len na porovnanie, nikdy sa nepreberajú.
