@@ -1390,5 +1390,55 @@
     [0.3, "Kedy bola účasť v parlamentných voľbách najvyššia?", "Kedy bola účasť v parlamentných voľbách najvyššia?"],
     [3.9, "V roku tisícdeväťstodeväťdesiatosem, osemdesiatštyri percent.", "V roku 1998, 84 %."],
     [8.9, "Najnižšia bola v roku dvetisícšesť.", "Najnižšia bola v roku 2006."]
+  ],
+  "reels-doplatky/kto-ta-uspi": [
+    [0.3, "Kto ťa uspí pred operáciou?", "Kto ťa uspí pred operáciou?"],
+    [6.7, "Anestéziológ. Celú operáciu stráži tvoj dych, tlak aj srdce.", "Anestéziológ. Celú operáciu stráži tvoj dych, tlak aj srdce."]
+  ],
+  "reels-doplatky/vyjazd-zachranky": [
+    [0.3, "Do koľkých minút od pokynu musí sanitka vyraziť?", "Do koľkých minút od pokynu musí sanitka vyraziť?"],
+    [6.7, "Do dvoch minút. Počíta sa to od pokynu operačného strediska.", "Do 2 minút. Počíta sa to od pokynu operačného strediska."]
+  ],
+  "reels-doplatky/co-je-negativny-vysledok": [
+    [0.3, "Negatívny výsledok. Je to zlé?", "Negatívny výsledok. Je to zlé?"],
+    [4.0, "Nie. To, čo lekár hľadal, sa nenašlo.", "Nie. To, čo lekár hľadal, sa nenašlo."],
+    [8.5, "Pozitívny znamená, že sa to našlo.", "Pozitívny znamená, že sa to našlo."]
+  ],
+  "reels-doplatky/preockovanie-tetanu": [
+    [0.3, "Ako často sa dospelý preočkuje proti tetanu?", "Ako často sa dospelý preočkuje proti tetanu?"],
+    [6.7, "Každých pätnásť rokov, zároveň aj proti záškrtu.", "Každých 15 rokov, zároveň aj proti záškrtu."]
+  ],
+  "reels-doplatky/kde-je-hepatolog": [
+    [0.3, "Kde ordinuje lekár na pečeň?", "Kde ordinuje lekár na pečeň?"],
+    [4.0, "V šestnástich mestách. Volá sa hepatológ.", "V 16 mestách. Volá sa hepatológ."],
+    [8.5, "Ambulancií má spolu dvadsaťosem.", "Ambulancií má spolu 28."]
+  ],
+  "reels-doplatky/co-znamena-120-80": [
+    [0.3, "Tlak stodvadsať na osemdesiat. Čo to znamená?", "Tlak 120 na 80. Čo to znamená?"],
+    [4.0, "Horné číslo je tlak, keď sa srdce stiahne.", "Horné číslo je tlak, keď sa srdce stiahne."],
+    [8.5, "Dolné je tlak, keď sa srdce uvoľní.", "Dolné je tlak, keď sa srdce uvoľní."]
+  ],
+  "reels-doplatky/kto-je-patolog": [
+    [0.3, "Kto skúma vzorku tkaniva pod mikroskopom?", "Kto skúma vzorku tkaniva pod mikroskopom?"],
+    [6.7, "Patológ. Podľa jeho nálezu sa potom rozhoduje o liečbe.", "Patológ. Podľa jeho nálezu sa potom rozhoduje o liečbe."]
+  ],
+  "reels-doplatky/priznaky-mrtvice": [
+    [0.3, "Ako spoznáš mŕtvicu?", "Ako spoznáš mŕtvicu?"],
+    [3.6, "Klesne kútik úst, zoslabne ruka alebo sa zhorší reč.", "Klesne kútik úst, zoslabne ruka alebo sa zhorší reč."],
+    [8.7, "Stačí jeden príznak a volaj stopäťdesiatpäť.", "Stačí jeden príznak a volaj 155."]
+  ],
+  "reels-doplatky/ekg-od-kolkych": [
+    [0.3, "Od koľkých rokov patrí k preventívnej prehliadke EKG?", "Od koľkých rokov patrí k preventívnej prehliadke EKG?"],
+    [6.7, "Od štyridsiatich. Trvá pár minút a nebolí.", "Od 40. Trvá pár minút a nebolí."]
+  ],
+  "reels-doplatky/antibiotika-a-virusy": [
+    [0.3, "Zaberú antibiotiká na chrípku?", "Zaberú antibiotiká na chrípku?"],
+    [4.0, "Nie. Účinkujú len na baktérie.", "Nie. Účinkujú len na baktérie."],
+    [8.5, "Chrípku aj nádchu spôsobujú vírusy.", "Chrípku aj nádchu spôsobujú vírusy."]
+  ],
+  "reels-doplatky/co-je-biopsia": [
+    [0.3, "Čo je biopsia?", "Čo je biopsia?"],
+    [4.0, "Odber kúska tkaniva na vyšetrenie.", "Odber kúska tkaniva na vyšetrenie."],
+    [8.5, "Neznamená to hneď, že máš rakovinu.", "Neznamená to hneď, že máš rakovinu."]
   ]
 }

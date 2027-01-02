@@ -920,6 +920,92 @@ export const TEMY = {
       popisy: [`Farebná závitnica DNA a ľudia so srdiečkami. Ambulancií lekárskej genetiky je ${h.pocet}.`, `Mapa Slovenska so ${h.miest} mestami, kde je lekárska genetika.`],
     };
   },
+  // Doplatky na 1. až 14. marca 2027 (scény marec-1-doplatky.py). Po novom zozname pomôcok (1. 4.) prepočítať orteza-na-koleno a polohovacia-postel.
+  'volno-k-lekarovi': () => {
+    const b = body('m1-vol-2'), z = 'Zdroj: Zákonník práce č. 311/2001 Z. z., § 141';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('m1-vol-1'), nadpis: 'Musíš k lekárovi<br>cez prácu?', velkost: 92, html: velke('7 dní', 'plateného voľna za rok máš na vlastné vyšetrenie', { v: 140, y: 1075, f: '#7dffc0', tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr('m1-vol-2'), nadpis: 'Platené voľno<br>dostaneš aj na toto', velkost: 84, p: [['tvoje vyšetrenie', '7 dní<br>za rok', '#8fe0ff'], ['sprievod blízkeho', '7 dní<br>za rok', '#ffd27a'], ['tehotenské prehliadky', 'koľko<br>treba', '#7dffc0']].map(([v, t2, f], i) => [STRED(`<b style="font-size:33px;color:${f}">${v}</b><br>${t2}`), b[`d${i}`][0], b[`d${i}`][1] + 56, 38, '#fff']), html: veta('Platí, keď sa vyšetrenie nedá vybaviť mimo pracovného času.', 1110), zdroj: z },
+      ],
+      text: `Ordinácia má otvorené presne vtedy, keď si v práci. Na vyšetrenie máš nárok na platené voľno.\n\n• vlastné vyšetrenie alebo ošetrenie: najviac 7 dní za kalendárny rok\n• sprevádzanie člena rodiny, napríklad dieťaťa alebo rodiča: ďalších 7 dní\n• preventívne prehliadky v tehotenstve: potrebný čas navyše\n\nVoľno patrí na čas, ktorý naozaj treba, nie automaticky na celý deň. Podmienkou je, že sa vyšetrenie nedalo vybaviť mimo pracovného času. Keď sedem dní na vlastné vyšetrenia miniete, zamestnávateľ musí dať voľno aj ďalej, už však bez náhrady mzdy.\n\nOsamelý rodič dieťaťa do 15 rokov má na jeho sprevádzanie ešte 7 dní navyše.\n\nV ordinácii si pýtaj potvrdenie o návšteve. Ulož si príspevok, zíde sa.\n\nZdroj: Zákonník práce č. 311/2001 Z. z., § 141 ods. 2`,
+      tagy: `${TAGY} #praca #zakonnikprace`,
+      popisy: ['Kancelária s kalendárom, na ktorom svieti sedem dní, a zamestnanec odchádzajúci k lekárovi. Na vlastné vyšetrenie je 7 dní plateného voľna za rok.', 'Tri podstavce: vlastné vyšetrenie 7 dní, sprievod blízkeho 7 dní, prehliadky v tehotenstve koľko treba.'],
+    };
+  },
+  'skratky-v-sprave': () => {
+    const b = body('m1-spr-2'), z = 'Zdroj: AGEL, zoznam skratiek v lekárskych správach';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('m1-spr-1'), nadpis: 'Čo znamenajú skratky<br>v lekárskej správe?', velkost: 78, html: TMA + veta('<b style="color:#ffb0b8">OA</b> čo si mal v živote ty, <b style="color:#8fe0ff">RA</b> choroby v rodine, <b style="color:#7dffc0">LA</b> tvoje lieky, <b style="color:#ffd27a">AA</b> alergie.', 1080), zdroj: z },
+        { typ: 'g', obr: obr('m1-spr-2'), nadpis: 'Tri skratky,<br>ktoré nájdeš často', velkost: 88, p: [['bpn', 'bez chorobného<br>nálezu', '#8fe0ff'], ['st. p.', 'stav po<br>úraze, operácii', '#ffd27a'], ['TK', 'tlak<br>krvi', '#7dffc0']].map(([v, t2, f], i) => [STRED(`<b style="font-size:54px;color:${f}">${v}</b><br>${t2}`), b[`d${i}`][0], b[`d${i}`][1] + 72, 34, '#fff']), html: veta('Skratka bpn je dobrá správa. Lekár nič chorobné nenašiel.', 1110), zdroj: z },
+      ],
+      text: `Prídeš domov od lekára, čítaš správu a je plná skratiek. Tu sú tie najčastejšie:\n\n• OA: osobná anamnéza, teda choroby a operácie, ktoré máš za sebou\n• RA: rodinná anamnéza, choroby rodičov a súrodencov\n• LA: lieky, ktoré berieš\n• AA: alergie\n• TO: terajšie ochorenie\n• TK: tlak krvi, P: pulz\n• KO: krvný obraz\n• st. p.: stav po, napríklad po operácii\n• bpn: bez patologického nálezu, teda v poriadku\n• p. o.: ústami\n\nJednotný zoznam pre celé Slovensko nie je a niektoré skratky majú viac významov. Keď niečomu nerozumieš, spýtaj sa lekára, vysvetlenie ti má podať zrozumiteľne.\n\nKtorú skratku si musel lúštiť ty?\n\nZdroj: zoznam skratiek používaných v lekárskych správach, nemocnica AGEL Komárno`,
+      tagy: `${TAGY} #lekar #pacient`,
+      popisy: ['Veľká lekárska správa so skratkami OA, RA, LA a AA, pred ňou lupa, pacient a lekár.', 'Tri podstavce: bpn znamená bez chorobného nálezu, st. p. znamená stav po úraze či operácii, TK je tlak krvi.'],
+    };
+  },
+  'skrining-sluchu': () => {
+    const b = body('m1-slu-2'), z = 'Zdroj: Pediatria pre prax, 1/2011';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('m1-slu-1'), nadpis: 'Sluch sa skontroluje<br>už v pôrodnici', velkost: 84, html: TMA + veta('Bábätku vložia do uška malú sondu. Nebolí to a väčšinou pritom spí.', 1092), zdroj: z },
+        { typ: 'g', obr: obr('m1-slu-2'), nadpis: 'Približne jedno<br>dieťa z tisíca', velkost: 92, p: [['trvalá porucha sluchu', b.d0[0], b.d0[1] - 60, 36, '#ffe88a', 1]], html: veta('má vážnu poruchu sluchu na oboch ušiach. Keď sa na ňu príde včas, dá sa pomôcť.', 1080), zdroj: z },
+      ],
+      text: `Dnes je Svetový deň sluchu. Vedel si, že sluch sa na Slovensku kontroluje už novorodencom?\n\nVyšetrenie je povinné od 1. mája 2006. Sestra vloží bábätku do uška malú sondu, tá vydá tichý zvuk a zmeria, či naň ucho odpovie. Trvá to chvíľu a nebolí to.\n\nTrvalú poruchu sluchu na oboch ušiach má približne jedno dieťa z tisíca. Vďaka skríningu sa na ňu príde skôr, a to rozhoduje o tom, ako sa dieťa naučí hovoriť.\n\nKeď prvé meranie nevyjde, ešte to neznamená poruchu. Príčinou môže byť aj plodová voda v uchu, preto sa vyšetrenie zopakuje. Na opakovaný termín však určite choď.\n\nVieš, ako dopadlo vyšetrenie tvojho dieťaťa? Pozri sa do správy z pôrodnice.\n\nZdroj: Pediatria pre prax, Skríning sluchu novorodencov, 1/2011`,
+      tagy: `${TAGY} #sluch #babatko`,
+      popisy: ['Novorodenec spí v postieľke, v uchu má malú sondu a sestra drží prístroj.', 'Tisíc guličiek, jedna z nich svieti na žlto. Približne jedno dieťa z tisíca má trvalú poruchu sluchu na oboch ušiach.'],
+    };
+  },
+  'orteza-na-koleno': (D) => {
+    const { koleno: k, clenok: c } = D.marec, b = body('m1-kol-2'), z = `Zdroj: MZ SR, zoznam od ${D.february2.pomOd}`;
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('m1-kol-1'), nadpis: 'Ortéza na koleno<br>býva bez doplatku', velkost: 88, html: velke(`${k.bez} z ${k.p}`, 'druhov v zozname máš na poukaz bez doplatku', { v: 130, y: 1075, f: '#7dffc0', tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr('m1-kol-2'), nadpis: 'Koleno a členok,<br>dva rôzne doplatky', velkost: 88, p: [['koleno', k, '#7dffc0'], ['členok', c, '#8fe0ff']].map(([v, h, f], i) => [STRED(`<b style="font-size:46px;color:${f}">${v}</b><br>${h.bez} z ${h.p} bez doplatku<br>najviac ${eur(h.max)}`), b[`d${i}`][0] + [-40, 40][i], b[`d${i}`][1] + 72, 34, '#fff']), html: veta('Typ ortézy určí lekár. Na cenu sa ho spýtaj ešte pred poukazom.', 1110), zdroj: z },
+      ],
+      kontrola: k.p === 142 && k.bez === 103 && c.p === 71 && c.bez === 33,
+      text: `Koniec lyžovačky, vykrútené koleno a lekár ti napíše poukaz na ortézu. Koľko za ňu zaplatíš?\n\nV zozname pomôcok je:\n• ${k.p} druhov ortéz na koleno, ${k.bez} bez doplatku, najvyšší doplatok je ${eur(k.max)}\n• ${c.p} druhov ortéz na členok, ${c.bez} bez doplatku, najvyšší doplatok je ${eur(c.max)}\n\nRozdiel je v type. Mäkká bandáž drží koleno v teple a spevní ho, pevná ortéza s kĺbom obmedzí pohyb po operácii. Ktorú potrebuješ, určí lekár.\n\nPredpíše ju väčšinou ortopéd, chirurg alebo úrazový chirurg. Skôr než odídeš z ordinácie, spýtaj sa, či existuje aj rovnaký typ bez doplatku.\n\nMal si už niekedy ortézu? Koľko stála?\n\nZdroj: Ministerstvo zdravotníctva SR, zoznam zdravotníckych pomôcok platný od ${D.february2.pomOd}, vlastný výpočet`,
+      tagy: `${TAGY} #koleno #lyzovanie`,
+      popisy: [`Koleno s ortézou na podstavci, vedľa neho lyžiar a lekár. Bez doplatku je ${k.bez} zo ${k.p} druhov.`, `Dva podstavce: koleno ${k.bez} zo ${k.p} druhov bez doplatku, členok ${c.bez} zo ${c.p} druhov bez doplatku.`],
+    };
+  },
+  'ucet-poistenca': () => {
+    const b = body('m1-uce-2'), z = 'Zdroj: zákon č. 581/2004 Z. z., § 16';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('m1-uce-1'), nadpis: 'Koľko za teba<br>zaplatila poisťovňa?', velkost: 84, html: TMA + veta('Uvidíš to v účte poistenca. Nájdeš ho v appke alebo na webe svojej poisťovne.', 1092), zdroj: `${z}. Obrazovka je ukážka.` },
+        { typ: 'g', obr: obr('m1-uce-2'), nadpis: 'Čo v ňom nájdeš', velkost: 104, p: [['vyšetrenia', 'kto, kedy<br>a za koľko', '#8fe0ff'], ['lieky', 'čo sa vydalo<br>na tvoj recept', '#ffd27a'], ['nemocnica', 'koľko stál<br>tvoj pobyt', '#7dffc0']].map(([v, t2, f], i) => [STRED(`<b style="font-size:42px;color:${f}">${v}</b><br>${t2}`), b[`d${i}`][0], b[`d${i}`][1] + 66, 34, '#fff']), html: veta('Vidíš tam niečo, čo sa nestalo? Ozvi sa poisťovni.', 1110), zdroj: z },
+      ],
+      text: `Každá návšteva lekára, recept aj operácia niečo stojí, len ten účet nevidíš. Pozrieť si ho však môžeš.\n\nPoisťovňa ti musí na požiadanie sprístupniť účet poistenca. Je v ňom, aká starostlivosť sa na teba vykázala a koľko za ňu zaplatila. Najrýchlejšie ho nájdeš v appke alebo na webe svojej poisťovne.\n\nNačo je dobrý:\n• overíš si, či ti lekár nevykázal niečo, čo sa nestalo\n• nájdeš, kedy si bol na poslednej prehliadke\n• skontroluješ, čo sa vydalo na tvoj recept\n\nKeď niečo nesedí, napíš poisťovni, nech to preverí. Môže ísť aj o obyčajný omyl.\n\nPozrel si sa už niekedy, koľko stálo tvoje zdravie?\n\nZdroj: zákon č. 581/2004 Z. z. o zdravotných poisťovniach, § 16`,
+      tagy: `${TAGY} #poistovna #pacient`,
+      popisy: ['Notebook s účtom poistenca, pred ním mince, pacient a lekár. Obrazovka je vymyslená ukážka.', 'Tri podstavce: lekár, škatuľky liekov a nemocnica. V účte nájdeš vyšetrenia, lieky aj pobyt v nemocnici.'],
+    };
+  },
+  'kliest-ako-vybrat': () => {
+    const b = body('m1-kli-2'), z = 'Zdroj: Úrad verejného zdravotníctva SR, 14. 5. 2025';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('m1-kli-1'), nadpis: 'Kliešť v koži.<br>Ako ho dostať von?', velkost: 92, html: TMA + veta('Chyť ho pinzetou tesne pri koži. Bez oleja a bez stláčania.', 1092), zdroj: z },
+        { typ: 'g', obr: obr('m1-kli-2'), nadpis: 'Tri kroky', velkost: 120, p: [['1. vytiahni', 'kývavo a kolmo,<br>nekrúť ním', '#7dffc0'], ['2. vydezinfikuj', 'ranku<br>aj pinzetu', '#8fe0ff'], ['3. zapíš dátum', 'mesiac sleduj<br>kožu', '#ffd27a']].map(([v, t2, f], i) => [STRED(`<b style="font-size:38px;color:${f}">${v}</b><br>${t2}`), b[`d${i}`][0], b[`d${i}`][1] + 64, 34, '#fff']), html: veta('Červený kruh alebo horúčka? Choď k lekárovi.', 1120), zdroj: z },
+      ],
+      text: `Prvé teplé dni, prvé prechádzky a s nimi aj kliešte. Ulož si tento postup:\n\n1. Chyť kliešťa pinzetou čo najbližšie ku koži.\n2. Ťahaj ho kývavým pohybom kolmo von. Nekrúť ním a nestláčaj mu telo.\n3. Ranku vydezinfikuj.\n4. Zapíš si dátum a miesto na tele.\n\nNepoužívaj olej, krém ani masť. Kliešť pri nich môže do rany vypustiť viac nákazy.\n\nMiesto sleduj aspoň mesiac. Keď sa na koži objaví červený kruh alebo ťa chytí horúčka, bolesť hlavy či kĺbov, choď k lekárovi a povedz mu, kedy si kliešťa mal.\n\nPo prechádzke skontroluj aj deti, najmä za ušami a vo vlasoch.\n\nMal si už tento rok kliešťa?\n\nZdroj: Úrad verejného zdravotníctva SR, 14. 5. 2025`,
+      tagy: `${TAGY} #kliest #priroda`,
+      popisy: ['Obrovský kliešť na koži, pinzeta ho drží pri hlave. Okolo stoja človek a lekár.', 'Tri kroky: kliešťa vytiahni kolmo von, ranku vydezinfikuj a zapíš si dátum do kalendára.'],
+    };
+  },
+  'dlhodobe-osetrovne': () => {
+    const b = body('m1-ose-2'), z = 'Zdroj: zákon č. 461/2003 Z. z., § 39 až 41';
+    return {
+      snimky: [
+        { typ: 'g', obr: obr('m1-ose-1'), nadpis: 'Staráš sa doma<br>o ťažko chorého?', velkost: 92, html: velke('90 dní', 'môžeš dostávať dlhodobé ošetrovné', { v: 150, y: 1070, f: '#ffd27a', tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr('m1-ose-2'), nadpis: 'O 90 dní sa viete<br>v rodine podeliť', velkost: 88, html: veta('Jeden štvorec je jeden deň. Vystriedať sa môžete najskôr po 30 dňoch.', 1100), zdroj: z },
+      ],
+      text: `Mama príde po vážnej operácii domov a niekoľko týždňov sa o seba nepostará. Kto pri nej ostane, môže dostať dlhodobé ošetrovné.\n\nPlatí to, keď chorý ležal v nemocnici aspoň päť dní po sebe a doma bude potrebovať starostlivosť najmenej 30 dní, alebo keď je na konci života. Potvrdí to lekár.\n\n• vypláca sa najviac 90 dní\n• výška je 55 percent denného vymeriavacieho základu, teda sumy, z ktorej sa ráta aj nemocenské\n• v rodine sa môžete vystriedať, najskôr však po 30 dňoch\n\nDlhodobé ošetrovné môže dostať rodič, dieťa, súrodenec, manžel či manželka alebo nevesta a zať. Musí byť nemocensky poistený a starať sa osobne a celý deň.\n\nNemýľ si ho s krátkodobým ošetrovným, ktoré sa vypláca napríklad pri chorom dieťati najviac 14 dní.\n\nPošli príspevok tomu, kto sa práve o niekoho stará.\n\nZdroj: zákon č. 461/2003 Z. z. o sociálnom poistení, § 39 až 41`,
+      tagy: `${TAGY} #osetrovne #rodina`,
+      popisy: ['Senior leží doma v polohovacej posteli a blízky človek mu nesie čaj a ovocie. Dlhodobé ošetrovné je najviac 90 dní.', 'Deväťdesiat štvorcov v troch farbách po tridsať, pri každej farbe iný člen rodiny.'],
+    };
+  },
   // Predstavenie appky. Obrazovky sú skutočné (kreslene/appka), názvy liekov na nich sú rozmazané. Keď appka vyjde aj v App Store, vetu o Androide prepísať.
   'appka-v-mobile': () => ({
     snimky: [

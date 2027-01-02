@@ -1945,6 +1945,76 @@ export const REELS = {
       tagy: '#slovensko #doplatkyliekov #zdravie #srdce #mapa',
     };
   },
+  // Doplatky na 1. až 14. marca 2027 (scény marec-1-doplatky.py).
+  ...Object.fromEntries([
+    ['kto-ta-uspi', 'ane', 'anest', -190, 'Kto ťa uspí pred operáciou?', 92, ['Chirurg', 'Anestéziológ', 'Neurológ'], 1, 114, 57, 'Čaká ťa operácia v narkóze. Kto sa postará o to, aby si nič necítil?', 'Anestéziológ. Počas celej operácie je pri tebe a stráži dych, tlak aj srdce.', 'Pred plánovanou operáciou sa s ním stretneš. Povedz mu o všetkých liekoch, alergiách, fajčení aj o zlej skúsenosti s narkózou z minulosti. Pýtať sa môžeš na čokoľvek.', 'Bol si už niekedy v narkóze? Na čo si pamätáš?', '#operacia'],
+  ].map(([id, sc, odb, posun, nadpis, velkostNadpisu, moznosti, spravna, pocet, miest, uvod, odpoved, rada, otazka, tag]) => [`doplatky/${id}`, (D) => {
+    const O = D.marec[odb], kr = (i) => O.kraje[i][0].replace(/ý$/, 'om');
+    return {
+      kontrola: O.pocet === pocet && O.miest === miest,
+      obraz: { typ: 'kviz3d', scena: [`m1-${sc}-0`, `m1-${sc}`], posun, nadpis, velkostNadpisu, moznosti, spravna, vysvetlenie: `Ambulancií má ${pocet} v ${miest} mestách a obciach.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `${uvod}\n\n${odpoved}\n\nAmbulancií s týmto odborom je na Slovensku ${pocet}, v ${miest} mestách a obciach. Najviac v ${kr(0)} (${O.kraje[0][1]}) a ${kr(1)} kraji (${O.kraje[1][1]}).\n\n${rada}\n\n${otazka}\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+      tagy: `#slovensko #doplatkyliekov #zdravie #kviz ${tag}`,
+    };
+  }])),
+  'doplatky/vyjazd-zachranky': () => ({
+    obraz: { typ: 'kviz3d', scena: ['m1-vyj-0', 'm1-vyj'], posun: -175, nadpis: 'Do koľkých minút musí sanitka vyraziť?', velkostNadpisu: 86, moznosti: ['Do 2 minút', 'Do 5 minút', 'Do 10 minút'], spravna: 0, vysvetlenie: 'Počíta sa od pokynu, ktorý dá operačné stredisko.', zdroj: 'Zdroj: zákon č. 579/2004 Z. z.' },
+    text: 'Zavoláš 155 a operačné stredisko pošle posádku. Koľko má času, kým musí vyraziť?\n\nDve minúty od pokynu, pozemná posádka. Pre vrtuľníky platia iné pravidlá.\n\nAko im pomôžeš prísť čo najskôr:\n• povedz presnú adresu, poschodie aj meno na zvončeku\n• neskladaj, kým ti to operátor nepovie\n• pošli niekoho pred dom, nech na sanitku zamáva\n• v noci rozsvieť svetlá\n\nOperátor ti medzitým poradí, čo robiť. To, že sa pýta, sanitku nezdržuje.\n\nTipol by si správne?\n\nZdroj: zákon č. 579/2004 Z. z. o záchrannej zdravotnej službe',
+    tagy: '#slovensko #doplatkyliekov #kviz #zachranka #prvapomoc',
+  }),
+  'doplatky/co-je-negativny-vysledok': () => ({
+    obraz: { typ: 'scena', scena: ['m1-neg-0', 'm1-neg'], posun: 10, nadpis: 'Negatívny výsledok. Je to zlé?', velkostNadpisu: 92, vy: 1385, veta: 'Nie. To, čo lekár hľadal, sa nenašlo.', zaver: 'Pozitívny znamená, že sa to našlo.', zdroj: 'Zdroj: MedlinePlus, výsledky vyšetrení' },
+    text: 'V správe je napísané „negatívny“ a teba zalial pot? Väčšinou je to dobrá správa.\n\nNegatívny výsledok znamená, že vyšetrenie nenašlo to, čo hľadalo. Napríklad vírus, baktériu alebo protilátky.\n\nPozitívny znamená opak, hľadaná vec sa našla. Nemusí to však hneď znamenať chorobu.\n\nVýnimky existujú. Žiadny test nie je stopercentný a pri niektorých, napríklad na protilátky po očkovaní, si pozitívny výsledok želáš. Preto si ho nechaj vždy vysvetliť lekárom.\n\nZmiatlo ťa už niekedy toto slovo?\n\nZdroj: MedlinePlus, Národná lekárska knižnica USA',
+    tagy: '#slovensko #doplatkyliekov #zdravie #vysledky #lekar',
+  }),
+  'doplatky/preockovanie-tetanu': () => ({
+    obraz: { typ: 'kviz3d', scena: ['m1-tet-0', 'm1-tet'], posun: -190, nadpis: 'Ako často sa dospelý preočkuje proti tetanu?', velkostNadpisu: 82, moznosti: ['Každých 5 rokov', 'Každých 15 rokov', 'Každých 30 rokov'], spravna: 1, vysvetlenie: 'Zároveň sa očkuje aj proti záškrtu.', zdroj: 'Zdroj: vyhláška č. 585/2008 Z. z., § 6' },
+    text: 'Stúpil si na klinec a v ambulancii sa ťa pýtajú: kedy vás naposledy očkovali proti tetanu? Väčšina ľudí nevie.\n\nDospelí sa preočkúvajú každých 15 rokov, naraz proti tetanu aj záškrtu. Očkovanie robí tvoj všeobecný lekár a nájdeš ho aj v očkovacom preukaze.\n\nBaktéria tetanu žije v hline a prachu. Do tela sa dostane aj malou rankou, napríklad v záhrade. Hrdza sama osebe tetanus nespôsobuje.\n\nZáhradkárska sezóna sa začína, tak si skontroluj dátum.\n\nVieš, kedy si bol naposledy očkovaný?\n\nZdroj: vyhláška Ministerstva zdravotníctva SR č. 585/2008 Z. z., § 6',
+    tagy: '#slovensko #doplatkyliekov #kviz #ockovanie #zahrada',
+  }),
+  'doplatky/kde-je-hepatolog': (D) => {
+    const O = D.marec.hepato;
+    return {
+      kontrola: O.pocet === 28 && O.miest === 16,
+      obraz: { typ: 'scena', scena: ['m1-hep-0', 'm1-hep'], nadpis: 'Kde ordinuje lekár na pečeň?', velkostNadpisu: 92, vy: 1385, veta: `V ${O.miest} mestách. Volá sa hepatológ.`, zaver: `Ambulancií má spolu ${O.pocet}.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `Pečeň bolí málokedy, aj keď je chorá. Často na to príde až odber krvi.\n\nPečeni sa venuje hepatológ. Ambulancií hepatológie je na Slovensku ${O.pocet}:\n\n${O.mesta.map(([n, p]) => `• ${n}${p > 1 ? `: ${p}` : ''}`).join('\n')}\n\nVäčšinu ľudí so zlými pečeňovými testami vyšetrí najprv všeobecný lekár, potom internista alebo gastroenterológ. K hepatológovi ťa pošlú, keď treba.\n\nKedy si bol naposledy na odbere?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #pecen #mapa',
+    };
+  },
+  'doplatky/co-znamena-120-80': () => ({
+    obraz: { typ: 'scena', scena: ['m1-tla-0', 'm1-tla'], posun: 10, nadpis: 'Tlak 120 na 80. Čo znamenajú tie čísla?', velkostNadpisu: 84, vy: 1385, veta: 'Horné je tlak, keď sa srdce stiahne.', zaver: 'Dolné je tlak, keď sa srdce uvoľní.', zdroj: 'Zdroj: ÚVZ SR, 16. 5. 2025' },
+    text: 'Dve čísla, ktoré poznáš z každej prehliadky. Čo vlastne hovoria?\n\n• Horné číslo je tlak krvi v tepnách vo chvíli, keď sa srdce stiahne.\n• Dolné číslo je tlak, keď sa srdce uvoľní a plní krvou.\n\nZa optimálny sa považuje tlak pod 120 na 80. O vysokom tlaku sa hovorí od 140 na 90, ak ho nameriaš opakovane.\n\nAko merať doma:\n• pred meraním päť minút pokojne seď\n• nohy maj na zemi a ruku vo výške srdca\n• počas merania nerozprávaj\n\nVysoký tlak väčšinou nebolí, preto ho meraj aj vtedy, keď ti nič nie je. Hodnoty ukáž lekárovi.\n\nVieš, aký máš tlak?\n\nZdroj: Úrad verejného zdravotníctva SR, 16. 5. 2025',
+    tagy: '#slovensko #doplatkyliekov #zdravie #tlak #srdce',
+  }),
+  'doplatky/kto-je-patolog': (D) => {
+    const O = D.marec.patologia;
+    return {
+      kontrola: O.pocet === 59 && O.miest === 27,
+      obraz: { typ: 'kviz3d', scena: ['m1-pat-0', 'm1-pat'], posun: -190, nadpis: 'Kto skúma vzorku tkaniva pod mikroskopom?', velkostNadpisu: 84, moznosti: ['Rádiológ', 'Kardiológ', 'Patológ'], spravna: 2, vysvetlenie: `Pracovísk patológie je ${O.pocet} v ${O.miest} mestách.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      text: `Patológa väčšina ľudí pozná len zo seriálov. V skutočnosti pracuje najmä pre živých.\n\nKeď ti lekár odoberie znamienko alebo kúsok tkaniva, patológ ho skúma pod mikroskopom a určí, čo to je. Podľa jeho nálezu sa potom rozhoduje o liečbe.\n\nPracovísk s odborom patologická anatómia je na Slovensku ${O.pocet}, v ${O.miest} mestách. S patológom sa pri tom väčšinou nestretneš, výsledok ti povie lekár, ktorý vzorku odobral.\n\nVedel si to?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
+      tagy: '#slovensko #doplatkyliekov #zdravie #kviz #patolog',
+    };
+  },
+  'doplatky/priznaky-mrtvice': () => ({
+    obraz: { typ: 'scena', scena: ['m1-mrt-0', 'm1-mrt'], posun: 10, nadpis: 'Ako spoznáš mŕtvicu?', velkostNadpisu: 104, vy: 1385, veta: 'Klesnutý kútik, slabá ruka, zlá reč.', zaver: 'Stačí jeden príznak a volaj 155.', zdroj: 'Zdroj: NCZI, 27. 10. 2025' },
+    text: 'Toto si zapamätaj, raz to môže niekomu zachrániť život.\n\nMŕtvica prichádza náhle. Skús tri veci:\n• Povedz mu, nech sa usmeje. Klesol jeden kútik?\n• Nech zdvihne obe ruky. Padá jedna dole?\n• Nech zopakuje jednoduchú vetu. Rozumieš mu?\n\nVarovať môže aj náhla strata zraku alebo prudká bolesť hlavy.\n\nStačí jeden príznak a volaj 155. Nečakaj, či to prejde, a zapamätaj si, kedy sa to začalo. Lekárom to pomôže rozhodnúť o liečbe.\n\nV roku 2024 mŕtvicu na Slovensku dostalo vyše 11-tisíc ľudí.\n\nPošli to rodičom.\n\nZdroj: Národné centrum zdravotníckych informácií, 27. 10. 2025',
+    tagy: '#slovensko #doplatkyliekov #zdravie #mrtvica #prvapomoc',
+  }),
+  'doplatky/ekg-od-kolkych': () => ({
+    obraz: { typ: 'kviz3d', scena: ['m1-ekg-0', 'm1-ekg'], posun: -190, nadpis: 'Od koľkých rokov patrí k prehliadke EKG?', velkostNadpisu: 86, moznosti: ['Od 30 rokov', 'Od 40 rokov', 'Od 60 rokov'], spravna: 1, vysvetlenie: 'Je súčasťou preventívnej prehliadky dospelých.', zdroj: 'Zdroj: zákon č. 577/2004 Z. z., príloha č. 2' },
+    text: 'Preventívna prehliadka nie je len tlak a odber. Od určitého veku k nej patrí aj EKG. Od koľkých rokov?\n\nOd 40. EKG zaznamená elektrickú činnosť srdca a trvá pár minút. Nebolí to, na hrudník, ruky a nohy ti len pripevnia elektródy.\n\nNa preventívnu prehliadku u všeobecného lekára máš nárok každé dva roky, darcovia krvi každý rok. Hradí ju poisťovňa.\n\nBolesť na hrudi, ktorá neprechádza, nie je na prevenciu. Vtedy volaj 155.\n\nKedy si bol naposledy na prehliadke?\n\nZdroj: zákon č. 577/2004 Z. z., príloha č. 2',
+    tagy: '#slovensko #doplatkyliekov #kviz #srdce #prevencia',
+  }),
+  'doplatky/antibiotika-a-virusy': () => ({
+    obraz: { typ: 'scena', scena: ['m1-ant-0', 'm1-ant'], posun: 10, nadpis: 'Zaberú antibiotiká na chrípku?', velkostNadpisu: 96, vy: 1385, veta: 'Nie. Účinkujú len na baktérie.', zaver: 'Chrípku aj nádchu spôsobujú vírusy.', zdroj: 'Zdroj: ECDC, Európske centrum pre kontrolu chorôb' },
+    text: 'Máš horúčku, kašeľ a v skrinke zvyšok antibiotík z minula. Nechaj ich tam.\n\nAntibiotiká účinkujú len na baktérie. Chrípku, nádchu aj väčšinu prechladnutí spôsobujú vírusy a na tie nezaberú.\n\nPrečo na tom záleží: keď sa užívajú zbytočne, baktérie si na ne zvyknú a nabudúce nemusia zabrať, keď ich budeš naozaj potrebovať.\n\n• ber ich, len keď ti ich predpíše lekár\n• užívaj ich presne tak, ako povedal\n• zvyšok nikomu nedávaj a odnes ho do lekárne\n\nČi ide o vírus alebo baktériu, zistí lekár, niekedy mu pomôže rýchly test z prsta.\n\nNašiel by si doma zvyšok antibiotík?\n\nZdroj: Európske centrum pre prevenciu a kontrolu chorôb (ECDC)',
+    tagy: '#slovensko #doplatkyliekov #zdravie #antibiotika #chripka',
+  }),
+  'doplatky/co-je-biopsia': () => ({
+    obraz: { typ: 'scena', scena: ['m1-bio-0', 'm1-bio'], posun: 10, nadpis: 'Čo je biopsia?', velkostNadpisu: 116, vy: 1385, veta: 'Odber kúska tkaniva na vyšetrenie.', zaver: 'Neznamená to hneď, že máš rakovinu.', zdroj: 'Zdroj: American Cancer Society' },
+    text: '„Spravíme biopsiu.“ Tri slová, po ktorých mnohí od strachu prestanú počúvať. Čo znamenajú?\n\nLekár odoberie malý kúsok tkaniva alebo pár buniek a pošle ich do laboratória. Tam zistia, čo presne to je. Niekedy stačí tenká ihla, inokedy sa odoberie celé znamienko.\n\nBiopsia neznamená, že máš rakovinu. Robí sa práve preto, aby sa to zistilo, a výsledok môže byť aj zápal alebo neškodný útvar.\n\nNa čo sa spýtať:\n• bude to bolieť a dostanem znecitlivenie?\n• mám pred odberom vysadiť niektoré lieky?\n• kedy a od koho sa dozviem výsledok?\n\nPošli to niekomu, kto na odber práve čaká.\n\nZdroj: American Cancer Society',
+    tagy: '#slovensko #doplatkyliekov #zdravie #biopsia #prevencia',
+  }),
   'doplatky/co-je-placebo': () => ({
     obraz: { typ: 'scena', scena: ['d15-pla-0', 'd15-pla'], posun: 10, nadpis: 'Čo je placebo?', velkostNadpisu: 104, vy: 1385, veta: 'Vyzerá ako liek, no účinnú látku nemá.', zaver: 'V štúdiách ukáže, či liek naozaj funguje.', zdroj: 'Zdroj: nariadenie (EÚ) č. 536/2014' },
     text: 'Dve rovnaké kapsuly. V jednej je liek, v druhej nič. Tá druhá sa volá placebo.\n\nPoužíva sa v klinických štúdiách. Časť ľudí dostane liek, časť placebo a často ani lekár nevie, kto čo má. Keď sa ľuďom s liekom darí lepšie, je to dôkaz, že účinkuje.\n\nZaujímavé je, že niektorým ľuďom sa uľaví aj po placebe. Volá sa to placebo efekt.\n\nV lekárni ti placebo namiesto lieku nedajú. Do štúdie sa dá vstúpiť len s písomným súhlasom.\n\nPrihlásil by si sa do klinickej štúdie?\n\nZdroj: nariadenie (EÚ) č. 536/2014 o klinickom skúšaní liekov',

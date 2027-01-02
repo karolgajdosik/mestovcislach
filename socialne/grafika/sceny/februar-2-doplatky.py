@@ -6,11 +6,11 @@ globals().update({k:v for k,v in vars(import_module('februar-1-doplatky')).items
 rnd.seed(83);UN=lambda:DD()['february2'];OD=lambda k:DD()['odbory'][k];C15=lambda s,z=2.15,f=36,y=4.6:s.cam((0,-15,y),(0,.2,z),f)
 def ud(s,a,b,r1,r2,m,n=32):d=Vector(b)-Vector(a);o=s.cyl(tuple((Vector(a)+Vector(b))/2),r1,d.length,m,.015,n=n,r2=r2);o.rotation_euler=d.to_track_quat('Z','Y').to_euler();return o
 def otaznik(s,p,v,c='#ffd23e'):napis(s,'?',p,v,s.mat(c,e=2))
-def stopky(s,p,R,c='#ff8a3c'):
+def stopky(s,p,R,c='#ff8a3c',u=2.2):
     x,y,z=p;k=s.mat(KV,metal=.85,rough=.18);s.cyl(p,R,.4,s.mat(c,rough=.25,coat=1),.08,RX,72);s.tor((x,y-.2,z),R*.93,.075,k,RX);s.cyl((x,y-.2,z),R*.86,.06,s.mat('#fbfdff',rough=.4,e=.12),0,RX,72)
     for i in range(12):a=i*math.pi/6;s.box((x+R*.72*math.sin(a),y-.25,z+R*.72*math.cos(a)),(.06 if i%3 else .1,.03,.16 if i%3 else .26),s.mat('#26364a'),0,(0,a,0))
-    s.poly([(R*.8*0,0)]+[(R*.62*math.sin(a),R*.62*math.cos(a)) for a in np.linspace(0,2.2,24)],-.01,.01,s.mat('#ffb52e',e=.6)).__setattr__('rotation_euler',RX);bpy.context.collection.objects[-1].location=(x,y-.245,z)
-    s.line([(x,y-.29,z),(x+R*.62*math.sin(2.2),y-.29,z+R*.62*math.cos(2.2))],.045,s.mat('#e02a3a',e=.6));s.sph((x,y-.29,z),.1,s.mat('#e02a3a'),n=16);s.cyl((x,y,z+R+.2),.13,.4,k,.02,n=24);s.cyl((x,y,z+R+.5),.26,.24,s.mat(c,rough=.3,coat=1),.05,n=28)
+    s.poly([(R*.8*0,0)]+[(R*.62*math.sin(a),R*.62*math.cos(a)) for a in np.linspace(0,u,24)],-.01,.01,s.mat('#ffb52e',e=.6)).__setattr__('rotation_euler',RX);bpy.context.collection.objects[-1].location=(x,y-.245,z)
+    s.line([(x,y-.29,z),(x+R*.62*math.sin(u),y-.29,z+R*.62*math.cos(u))],.045,s.mat('#e02a3a',e=.6));s.sph((x,y-.29,z),.1,s.mat('#e02a3a'),n=16);s.cyl((x,y,z+R+.2),.13,.4,k,.02,n=24);s.cyl((x,y,z+R+.5),.26,.24,s.mat(c,rough=.3,coat=1),.05,n=28)
     for q in(-1,1):o=s.cyl((x+q*R*.72,y,z+R*.82),.11,.34,k,.03,(0,q*.72,0),20)
 def zavazie(s,p,k,c):x,y,z=p;[s.cyl((x+q*.36*k,y,z),.24*k,.16*k,s.mat(c,rough=.35,coat=.4),.03,(0,math.pi/2,0),28) for q in(-1,1)];s.cyl(p,.06*k,.8*k,s.mat(KV,metal=.8,rough=.2),0,(0,math.pi/2,0),14)
 def koleso(s,c):
