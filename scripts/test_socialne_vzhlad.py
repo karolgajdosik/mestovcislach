@@ -66,6 +66,14 @@ class Vzhlad(unittest.TestCase):
             self.assertLess(p[:18].max(), 0.01)
             self.assertGreater(p[21:].min(), 0.05)
 
+    def test_strih_v_tmavom_videu(self):
+        import numpy as np
+        f = np.zeros((40, video_pohyb.V, video_pohyb.S, 3), np.int16)
+        f[:20, :64] = 20
+        f[20:, 64:] = 20
+        self.assertEqual(video_pohyb.strihy(f), [20])
+        self.assertEqual(video_pohyb.strihy(f[:20]), [])
+
 
 if __name__ == "__main__":
     unittest.main()

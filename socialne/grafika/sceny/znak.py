@@ -1,4 +1,4 @@
-"""Na malé vlajky na budovách dokreslí štátny znak: bez neho vyzerajú ako ruské. python3 znak.py <n>:<x>,<y>,<výška> (stred a výška znaku v px), pri videu aj vo všetkých polohách."""
+"""Na malé vlajky na budovách dokreslí štátny znak: bez neho vyzerajú ako ruské. python3 znak.py <n>:<x>,<y>,<výška> (n je názov scény marca bez fm-, alebo celý názov inej scény; stred a výška znaku v px), pri videu aj vo všetkých polohách."""
 import json,os,sys
 import numpy as np
 from PIL import Image,ImageDraw
@@ -14,7 +14,7 @@ def znak(h):
 if __name__=='__main__':
     for a in sys.argv[1:]:
         n,p=a.split(':');x,y,h=map(float,p.split(','));z=znak(h)
-        f=f'{KAM}/fm-{n}.jpg';im=Image.open(f).convert('RGB');X,Y=round(x-z.width/2),round(y-z.height/2);J=json.load(open(f'{KAM}/fm-pohyb.json')).get(n);R=None
+        f=f'{KAM}/fm-{n}.jpg';f=f if os.path.exists(f) else f'{KAM}/{n}.jpg';im=Image.open(f).convert('RGB');X,Y=round(x-z.width/2),round(y-z.height/2);J=json.load(open(f'{KAM}/fm-pohyb.json')).get(n);R=None
         def poloz(im,X,Y): # čo stojí pred vlajkou (iné než vo väčšine polôh), ostane pred znakom
             o=np.asarray(im.crop((X,Y,X+z.width,Y+z.height))).astype(int);m=np.asarray(z)[...,3].astype(float)
             if R is not None:m*=np.abs(o-R).max(2)<45

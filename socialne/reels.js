@@ -204,6 +204,18 @@ window.SABLONY.ziva=o=>{const M=POHYB.polohy(o),body=o.body??[],kon=o.kon??8.2,k
    body.forEach((b,i)=>{const e=document.getElementById('b'+i),v=os(t,kb+i*kr,kb+i*kr+.35)*(t<kon?1:0),X=x+b[1]*m,Y=y+b[2]*m,K=b[4];e.style.left=X+'px';e.style.top=Y+'px';e.style.opacity=v;e.style.scale=.75+.25*v+.06*Math.sin(Math.PI*v);if(K&&v){g.globalAlpha=v*.8;g.strokeStyle=b[3]??'#fff';g.lineWidth=3;g.beginPath();g.moveTo(x+K[0]*m,y+K[1]*m);g.lineTo(X,Y);g.stroke();g.globalAlpha=1}});
    if(o.cislo!=null){ukaz('r',os(t,k0,k0+.35));const e=document.getElementById('r');e.style.transformOrigin='0 50%';e.style.scale=1+.08*Math.sin(Math.PI*os(t,k0,k0+.7))}
    ukaz('p',os(t,kv,kv+.45));strih(t,kon)}}};
+// Kvíz nad animovaným filmom zo scény (grafika/sceny/pohyb-kvizy.py): háčik dvoma až tromi slovami, otázka s možnosťami, odpoveď v strihu a jedna veta
+window.SABLONY.kvizFilm=o=>{const[z1,z2,z3]=o.zabery??[2.4,6.8,9.8],kon=o.film.n/30;let im,pred;
+ const zn=()=>document.querySelectorAll('.zd');
+ return{dlzka:kon,nahlad:.9,zdroj:o.zdroj,pozadie:'g',cakaj:async t=>{const c=`file://${o.film.dir}/${String(Math.min(o.film.n-1,Math.round((t??0)*30))).padStart(3,'0')}.jpg`;if(c!==pred){pred=c;im=new Image;im.src=c;await im.decode()}},
+  html:`<style>#web{bottom:440px}h1,h2{text-shadow:0 0 30px #030509,0 0 12px #030509}</style><h1 id="n" style="top:372px;font-size:${o.velkostHaku??128}px;line-height:1.02;transform-origin:0 50%">${pevne(o.hak)}</h1><h2 id="q" style="top:372px;font-size:${o.velkostNadpisu??74}px">${pevne(o.nadpis)}</h2><h2 id="s" style="top:372px;font-size:${o.velkostOdpovede??120}px;line-height:1.02;color:var(--akc);transform-origin:0 50%">${pevne(o.odpoved)}</h2><h2 id="z" style="top:372px;font-size:70px">${pevne(o.vysvetlenie)}</h2>`
+   +o.moznosti.map((m,i)=>`<div id="o${i}" class="k o" style="height:118px;font-size:52px;border-radius:36px;background:#0b1424e0;top:${1120+i*136}px"><em>${'ABC'[i]}</em>${m}</div>`).join('')+`<div id="r" style="left:72px;top:1088px;width:936px;height:14px;border-radius:13px;background:#ffffff2b;overflow:hidden"><i id="cas" style="display:block;height:100%;border-radius:13px;background:var(--akc)"></i></div>`,
+  kresli(g,t){g.imageSmoothingQuality='high';g.drawImage(im,0,0,1080,1920);let z=g.createLinearGradient(0,0,0,760);z.addColorStop(0,'#030509d0');z.addColorStop(.6,'#03050980');z.addColorStop(1,'#03050900');g.fillStyle=z;g.fillRect(0,0,1080,760);
+   z=g.createLinearGradient(0,1080,0,1920);z.addColorStop(0,'#03050900');z.addColorStop(.35,'#030509a0');z.addColorStop(1,'#030509e0');g.fillStyle=z;g.globalAlpha=.35+.65*Math.max(os(t,z1,z1+.2)*(1-os(t,z2,z2+.2)),os(t,z3,z3+.3));g.fillRect(0,1080,1080,840);g.globalAlpha=1;
+   const e=i=>document.getElementById(i),v=(a,b)=>os(t,a,a+.25)*(1-os(t,b-.2,b));
+   ukaz('n',1-os(t,z1-.2,z1));e('n').style.scale=1+.05*Math.exp(-t*3)*Math.cos(t*9);ukaz('q',v(z1,z2));ukaz('s',v(z2+.35,z3));e('s').style.scale=1+.14*Math.exp(-Math.max(0,t-z2-.35)*4)*Math.cos(Math.max(0,t-z2-.35)*11);ukaz('z',os(t,z3,z3+.3));
+   o.moznosti.forEach((_,i)=>{const a=z1+.15+i*.22;ukaz('o'+i,v(a,z2));e('o'+i).style.scale=1+.03*Math.max(0,Math.sin(Math.PI*os(t,a,a+.5)))});
+   e('cas').style.width=`${100*(1-Math.max(0,Math.min(1,(t-z1-.7)/(z2-z1-.9))))}%`;ukaz('r',v(z1+.5,z2));e('web').style.opacity=os(t,z3,z3+.3);zn().forEach(x=>x.style.opacity=os(t,z3,z3+.3))}}};
 let R,PL;
 window.priprav=async(kluc,D)=>{await Promise.all(['700 20px SG','500 20px SG','700 20px JB','500 20px JB'].map(f=>document.fonts.load(f,'ľščťžý0')));
   R=D.obraz?window.SABLONY[D.obraz.typ](D.obraz,D):window.REELS[kluc](D);await R.cakaj?.();const web=kluc.split('/')[0],Z=ZNACKY[web];
