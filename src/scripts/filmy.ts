@@ -168,7 +168,7 @@ const PRIBEHY: Record<string, (obce: Obec[]) => Promise<Pribeh>> = {
       cislo: (p) => [`${fmt(kum[kolko(p) - 1] * 100, p > 0.72 ? 0 : 1)} %`, 'obyvateľov Slovenska'],
       bok: (p) => [[fmt(kolko(p)), sklon(kolko(p), 'najväčšia obec', 'najväčšie obce', 'najväčších obcí'), JANTAR], ...(p > 0.8 ? [[fmt(obce.length - N), 'obcí má druhú polovicu', MODRA] as [string, string, Farba]] : [])],
       znacky: por.slice(0, 5).map((i, k) => ({ i, od: 0.02 + k * 0.07, sub: fmt(obce[i].ob), f: JANTAR, do: 0.75 })),
-      zaver: [[fmt(N), 'najväčších obcí má spolu polovicu obyvateľov'], [fmt(obce.length - N), 'ostatných obcí má druhú polovicu'], [fmt(spolu), 'ľudí s trvalým pobytom na Slovensku']],
+      zaver: [[fmt(N), 'najväčších obcí má spolu polovicu obyvateľov'], [fmt(obce.length - N), 'ostatných obcí má druhú polovicu'], [`${fmt(spolu / 1e6, 2)} mil.`, 'ľudí s trvalým pobytom na Slovensku']],
       top: por.slice(0, 4).map((i) => ({ i, sub: fmt(obce[i].ob) })),
     };
   },

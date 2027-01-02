@@ -146,5 +146,15 @@
   "mesto/obce-na-ostrove": {"scena": "m3-ostr", "text": ["Obce na ostrove", "Koľko ich je?"], "vyrez": [60, 1060, 640, 1310]},
   "mesto/knihy-v-kniznici": {"scena": "m3-knih", "text": ["Knihy v knižnici", "Koľko ich je?"], "vyrez": [60, 1040, 480, 1450]},
   "mesto/uhadni-oltar": {"scena": "m3-levo", "text": ["Najvyšší oltár", "Ktoré mesto?"], "vyrez": [110, 970, 300, 1480]},
-  "mesto/kolko-novych-vsi": {"scena": "m3-novs", "text": ["Nová Ves", "Koľko ich je?"], "vyrez": [20, 1070, 680, 1310]}
+  "mesto/kolko-novych-vsi": {"scena": "m3-novs", "text": ["Nová Ves", "Koľko ich je?"], "vyrez": [20, 1070, 680, 1310]},
+  "doplatky/kto-ta-uspi": {"scena": "m1-ane", "text": ["Operácia", "Kto ťa uspí?"], "vyrez": [150, 910, 820, 1340]},
+  "doplatky/vyjazd-zachranky": {"scena": "m1-vyj", "text": ["Záchranka", "Ako rýchlo vyrazí?"], "vyrez": [120, 880, 420, 1390]},
+  "doplatky/preockovanie-tetanu": {"scena": "m1-tet", "text": ["Tetanus", "Kedy preočkovať?"], "vyrez": [110, 980, 620, 1340]},
+  "doplatky/kto-je-patolog": {"scena": "m1-pat", "text": ["Pod mikroskopom", "Kto to skúma?"], "vyrez": [150, 940, 660, 1370]},
+  "doplatky/ekg-od-kolkych": {"scena": "m1-ekg", "text": ["Vyšetrenie EKG", "Od koľkých rokov?"], "vyrez": [110, 940, 540, 1370]},
+  "doplatky/kto-lieci-hlas": {"scena": "m1-fon", "text": ["Poruchy hlasu", "Kto ich lieči?"], "vyrez": [90, 1000, 510, 1400]},
+  "doplatky/kto-operuje-celust": {"scena": "m1-cel", "text": ["Zlomená čeľusť", "Kto ju operuje?"], "vyrez": [50, 1030, 800, 1330]},
+  "doplatky/kto-operuje-cievy": {"scena": "m1-cie", "text": ["Upchaté cievy", "Kto ich operuje?"], "vyrez": [90, 990, 730, 1340]},
+  "doplatky/stlacanie-hrudnika": {"scena": "m1-kpr", "text": ["Stláčanie hrudníka", "Ako rýchlo?"], "vyrez": [140, 930, 440, 1380]},
+  "doplatky/kto-osetri-zlomeninu": {"scena": "m1-ura", "text": ["Zlomená ruka", "Kto ju ošetrí?"], "vyrez": [80, 1000, 600, 1390]}
 }

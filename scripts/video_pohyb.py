@@ -23,7 +23,7 @@ import numpy as np
 
 FPS, S, V, KROK = 10, 72, 128, 2
 NAJDLHSIE = 180
-ZMENA, STRIH, STATIE = 12, 0.10, 0.01
+ZMENA, STRIH, STRIH_TMA, STATIE = 12, 0.10, 0.025, 0.01  # v tmavom videu je aj úplná výmena obrazu malý rozdiel, preto sa berie aj pomer k jasu
 CASY = (0, 0.5, 1, 1.5, 2, 2.5, 3)
 TEXTOV = 12
 
@@ -42,10 +42,11 @@ def snimky(video: Path) -> np.ndarray:
 def strihy(f: np.ndarray) -> list[int]:
     """Poradie snímok, kde sa obraz naraz vymenil: veľký rozdiel, ktorý výrazne prevyšuje okolie (rýchly let kamery nie je strih)."""
     d = np.abs(np.diff(f, axis=0)).mean(axis=(1, 2, 3)) / 255
-    von = []
+    jas, von = f.mean(axis=(1, 2, 3)) / 255, []
     for i, x in enumerate(d):
         okolie = np.concatenate([d[max(0, i - 5):i], d[i + 1:i + 6]])
-        if x > STRIH and (not len(okolie) or x > 3 * np.median(okolie) + 0.02) and (not von or i + 1 - von[-1] > 2):
+        pomerne = x / max(0.02, (jas[i] + jas[i + 1]) / 2)
+        if (x > STRIH or (x > STRIH_TMA and pomerne > 0.25)) and (not len(okolie) or x > 3 * np.median(okolie) + 0.01) and (not von or i + 1 - von[-1] > 2):
             von.append(i + 1)
     return von
 

@@ -43,6 +43,11 @@ def porovnania(zoznam: list[dict], vek: dict, pam: dict) -> list[dict]:
         if zle:
             text = ", ".join(f"{mena.get(k, k)} {a:g} / {b:g}" for k, a, b in zle[:5]) + (f" a ďalšie obce ({len(zle) - 5})" if len(zle) > 5 else "")
             von.append({"subor": subor, "co": f"{popis}: {text}", "vratene": False})
+    # rovnomenné obce s úplne rovnakým počtom ľudí: jedna zrejme dostala čísla druhej (Mikušovce pri Lučenci a pri Ilave, 2. 1. 2027)
+    videne: dict[tuple, str] = {}
+    for o in zoznam:
+        if (o.get("obyvatelia") or 0) > 50 and videne.setdefault((o["nazov"], o["obyvatelia"]), o["okres"]) != o["okres"]:
+            von.append({"subor": "data/obce/zoznam.json", "co": f"{o['nazov']}: rovnaký počet obyvateľov ({o['obyvatelia']}) v okresoch {videne[(o['nazov'], o['obyvatelia'])]} a {o['okres']}", "vratene": False})
     celkom = sum(obyv.values())
     if not 5_200_000 < celkom < 5_700_000:
         von.append({"subor": "data/obce/zoznam.json", "co": f"súčet obyvateľov obcí je {celkom:,}".replace(",", " ") + ", čo nesedí so Slovenskom", "vratene": False})

@@ -12,11 +12,11 @@
  },
  "mesto": {
   "km": {
-   "cyklocesticka": 150.6,
-   "spolocna": 31.4,
+   "cyklocesticka": 150.8,
+   "spolocna": 31.5,
    "cyklopruh": 36.7
   },
-  "km_spolu": 218.7
+  "km_spolu": 219.0
  },
  "mestske_casti": [
   {
@@ -24,10 +24,10 @@
    "nazov": "Petržalka",
    "km": {
     "cyklocesticka": 36.9,
-    "spolocna": 10.9,
+    "spolocna": 11.0,
     "cyklopruh": 2.3
    },
-   "km_spolu": 50.1,
+   "km_spolu": 50.2,
    "km_na_km2": 1.75,
    "m_na_obyvatela": 0.45
   },
@@ -179,13 +179,13 @@
    "kod_obce": "529362",
    "nazov": "Vajnory",
    "km": {
-    "cyklocesticka": 1.1,
+    "cyklocesticka": 1.3,
     "spolocna": 0.0,
     "cyklopruh": 2.7
    },
-   "km_spolu": 3.8,
-   "km_na_km2": 0.28,
-   "m_na_obyvatela": 0.63
+   "km_spolu": 4.0,
+   "km_na_km2": 0.3,
+   "m_na_obyvatela": 0.67
   },
   {
    "kod_obce": "529389",
@@ -224,5 +224,5 @@
    "m_na_obyvatela": 0.13
   }
  ],
- "aktualizovane": "2026-12-27T10:48:30+00:00"
+ "aktualizovane": "2027-01-02T15:20:51+00:00"
 }
