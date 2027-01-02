@@ -24,6 +24,17 @@ jobs:
     timeout-minutes: 130
     steps:
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false  # zber videá nepotrebuje
+          sparse-checkout: |
+            /*
+            !/public/hlas/
+            !/socialne/prelety/**/*.m4s
+            !/socialne/prelety/**/*.mp4
+            !/socialne/web/*.mp4
+            !/socialne/reels*/**/*.mp4
+            !/socialne/youtube/**/*.mp4
+            !/socialne/filmy/**/*.mp4
 
       - uses: actions/setup-python@v7
         with:
