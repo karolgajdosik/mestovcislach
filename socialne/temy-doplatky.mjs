@@ -976,7 +976,7 @@ export const TEMY = {
     const b = body('m1-uce-2'), z = 'Zdroj: zákon č. 581/2004 Z. z., § 16';
     return {
       snimky: [
-        { typ: 'g', obr: obr('m1-uce-1'), nadpis: 'Koľko za teba<br>zaplatila poisťovňa?', velkost: 84, html: TMA + veta('Uvidíš to v účte poistenca. Nájdeš ho v appke alebo na webe svojej poisťovne.', 1092), zdroj: `${z}. Obrazovka je ukážka.` },
+        { typ: 'g', obr: obr('m1-uce-1'), nadpis: 'Koľko za teba<br>zaplatila poisťovňa?', velkost: 84, html: TMA + veta('Uvidíš to v účte poistenca. Nájdeš ho v appke alebo na webe svojej poisťovne.', 1092), zdroj: 'Zdroj: zákon č. 581/2004 Z. z., ukážka' },
         { typ: 'g', obr: obr('m1-uce-2'), nadpis: 'Čo v ňom nájdeš', velkost: 104, p: [['vyšetrenia', 'kto, kedy<br>a za koľko', '#8fe0ff'], ['lieky', 'čo sa vydalo<br>na tvoj recept', '#ffd27a'], ['nemocnica', 'koľko stál<br>tvoj pobyt', '#7dffc0']].map(([v, t2, f], i) => [STRED(`<b style="font-size:42px;color:${f}">${v}</b><br>${t2}`), b[`d${i}`][0], b[`d${i}`][1] + 66, 34, '#fff']), html: veta('Vidíš tam niečo, čo sa nestalo? Ozvi sa poisťovni.', 1110), zdroj: z },
       ],
       text: `Každá návšteva lekára, recept aj operácia niečo stojí, len ten účet nevidíš. Pozrieť si ho však môžeš.\n\nPoisťovňa ti musí na požiadanie sprístupniť účet poistenca. Je v ňom, aká starostlivosť sa na teba vykázala a koľko za ňu zaplatila. Najrýchlejšie ho nájdeš v appke alebo na webe svojej poisťovne.\n\nNačo je dobrý:\n• overíš si, či ti lekár nevykázal niečo, čo sa nestalo\n• nájdeš, kedy si bol na poslednej prehliadke\n• skontroluješ, čo sa vydalo na tvoj recept\n\nKeď niečo nesedí, napíš poisťovni, nech to preverí. Môže ísť aj o obyčajný omyl.\n\nPozrel si sa už niekedy, koľko stálo tvoje zdravie?\n\nZdroj: zákon č. 581/2004 Z. z. o zdravotných poisťovniach, § 16`,
@@ -989,7 +989,7 @@ export const TEMY = {
     return {
       snimky: [
         { typ: 'g', obr: obr('m1-kli-1'), nadpis: 'Kliešť v koži.<br>Ako ho dostať von?', velkost: 92, html: TMA + veta('Chyť ho pinzetou tesne pri koži. Bez oleja a bez stláčania.', 1092), zdroj: z },
-        { typ: 'g', obr: obr('m1-kli-2'), nadpis: 'Tri kroky', velkost: 120, p: [['1. vytiahni', 'kývavo a kolmo,<br>nekrúť ním', '#7dffc0'], ['2. vydezinfikuj', 'ranku<br>aj pinzetu', '#8fe0ff'], ['3. zapíš dátum', 'mesiac sleduj<br>kožu', '#ffd27a']].map(([v, t2, f], i) => [STRED(`<b style="font-size:33px;color:${f}">${v}</b><br>${t2}`), b[`d${i}`][0], b[`d${i}`][1] + 64, 33, '#fff']), html: veta('Červený kruh alebo horúčka? Choď k lekárovi.', 1120), zdroj: z },
+        { typ: 'g', obr: obr('m1-kli-2'), nadpis: 'Tri kroky', velkost: 120, p: [['1. vytiahni', 'kývavo a kolmo,<br>nekrúť ním', '#7dffc0'], ['2. vydezinfikuj', 'ranku<br>aj pinzetu', '#8fe0ff'], ['3. zapíš dátum', 'mesiac sleduj<br>kožu', '#ffd27a']].map(([v, t2, f], i) => [STRED(`<b style="font-size:33px;color:${f}">${v}</b><br>${t2}`), b[`d${i}`][0], b[`d${i}`][1] + 64, 33, '#fff']), html: veta('Červený kruh alebo horúčka? Choď k\u00a0lekárovi.', 1120), zdroj: z },
       ],
       text: `Prvé teplé dni, prvé prechádzky a s nimi aj kliešte. Ulož si tento postup:\n\n1. Chyť kliešťa pinzetou čo najbližšie ku koži.\n2. Ťahaj ho kývavým pohybom kolmo von. Nekrúť ním a nestláčaj mu telo.\n3. Ranku vydezinfikuj.\n4. Zapíš si dátum a miesto na tele.\n\nNepoužívaj olej, krém ani masť. Kliešť pri nich môže do rany vypustiť viac nákazy.\n\nMiesto sleduj aspoň mesiac. Keď sa na koži objaví červený kruh alebo ťa chytí horúčka, bolesť hlavy či kĺbov, choď k lekárovi a povedz mu, kedy si kliešťa mal.\n\nPo prechádzke skontroluj aj deti, najmä za ušami a vo vlasoch.\n\nMal si už tento rok kliešťa?\n\nZdroj: Úrad verejného zdravotníctva SR, 14. 5. 2025`,
       tagy: `${TAGY} #kliest #priroda`,
@@ -1012,7 +1012,7 @@ export const TEMY = {
     const b = body('m1-mdz-2'), z = 'Zdroj: NCZI, koniec roka 2024', zien = 14579, muzov = 9790;
     return {
       snimky: [
-        { typ: 'g', obr: obr('m1-mdz-1'), nadpis: 'Šesť z desiatich<br>lekárov sú ženy', velkost: 92, html: TMA + veta('Všetko najlepšie k MDŽ všetkým lekárkam, sestrám aj lekárničkám.', 1092), zdroj: z },
+        { typ: 'g', obr: obr('m1-mdz-1'), nadpis: 'Šesť z desiatich<br>lekárov sú ženy', velkost: 92, html: TMA + veta('Počítame aj zubárov. Všetkým ženám v zdravotníctve pekný sviatok!', 1092), zdroj: z },
         { typ: 'g', obr: obr('m1-mdz-2'), nadpis: 'Koľko ich<br>na Slovensku je', velkost: 96, p: [[zien, 'lekárok<br>a zubárok', '#ffb0d0'], [muzov, 'lekárov<br>a zubárov', '#8fe0ff']].map(([v, t2, f], i) => [STRED(`<b style="font-size:58px;color:${f}">${cis(v)}</b><br>${t2}`), b[`d${i}`][0], b[`d${i}`][1] + 78, 36, '#fff']), html: veta('Výška stĺpcov ukazuje skutočný pomer.', 1130), zdroj: z },
       ],
       kontrola: Math.round((100 * zien) / (zien + muzov)) === 60,
@@ -1026,7 +1026,7 @@ export const TEMY = {
     return {
       snimky: [
         { typ: 'g', obr: obr('m1-far-1'), nadpis: 'Prečo na urgente<br>niekto predbehne?', velkost: 88, html: TMA + veta('Nejde sa podľa poradia, ale podľa toho, kto je na tom najhoršie.', 1092), zdroj: z },
-        { typ: 'g', obr: obr('m1-far-2'), nadpis: 'Päť farieb,<br>päť rýchlostí', velkost: 92, hore: 90, p: [['hneď', 0], ['do 10 minút', 1], ['do 60 minút', 2], ['do 120 minút', 3], ['do 240 minút', 4]].map(([t2, i]) => [STRED(`<b style="font-size:${40 + i * 2}px;color:#06101c">${t2}</b>`), b[`d${i}`][0], b[`d${i}`][1], 40, '#06101c']), html: veta('Farby aj časy má každá nemocnica trochu iné.', 1150), zdroj: z },
+        { typ: 'g', obr: obr('m1-far-2'), nadpis: 'Päť farieb,<br>päť rýchlostí', velkost: 92, p: [['hneď', 0], ['do 10 minút', 1], ['do 60 minút', 2], ['do 120 minút', 3], ['do 240 minút', 4]].map(([t2, i]) => [STRED(`<b style="font-size:${40 + i * 2}px;">${t2}</b>`), b[`d${i}`][0], b[`d${i}`][1], 40, '#fff']), html: veta('Farby aj časy sa v nemocniciach líšia.', 1130), zdroj: z },
       ],
       text: `Sedíš na urgente druhú hodinu a zrazu zavolajú niekoho, kto práve prišiel. Nie je to protekcia.\n\nNa urgentnom príjme sestra každého najprv posúdi a zaradí podľa závažnosti. Takto to má rozdelené jedna zo slovenských nemocníc:\n\n🔴 červená: ide hneď\n🟠 oranžová: do 10 minút\n🟡 žltá: do 60 minút\n🟢 zelená: do 120 minút\n🔵 modrá: do 240 minút\n\nInde sa farby aj časy môžu líšiť. Keď sa ti pri čakaní priťaží, povedz to sestre hneď, môže ťa preradiť.\n\nS bežnou chorobou patríš k svojmu lekárovi a večer na pohotovosť, tam to väčšinou pôjde rýchlejšie.\n\nAko dlho si na urgente čakal ty?\n\nZdroj: materiál o urgentnom príjme, Nemocnica Michalovce, 2023`,
       tagy: `${TAGY} #urgent #nemocnica`,
@@ -1037,7 +1037,7 @@ export const TEMY = {
     const { postel: p, chodulky: c } = D.marec, b = body('m1-pos-2'), z = `Zdroj: MZ SR, zoznam od ${D.february2.pomOd}`;
     return {
       snimky: [
-        { typ: 'g', obr: obr('m1-pos-1'), nadpis: 'Aj posteľ môže<br>byť na poukaz', velkost: 92, html: velke(`${p.bez} z ${p.p}`, 'polohovacích postelí v zozname je bez doplatku', { v: 140, y: 1075, f: '#7dffc0', tien: 90 }), zdroj: z },
+        { typ: 'g', obr: obr('m1-pos-1'), nadpis: 'Aj posteľ môže<br>byť na poukaz', velkost: 92, html: velke(`${p.bez} z ${p.p}`, 'polohovacích postelí v&nbsp;zozname je bez doplatku', { v: 140, y: 1075, f: '#7dffc0', tien: 90 }), zdroj: z },
         { typ: 'g', obr: obr('m1-pos-2'), nadpis: 'Čo pomôže<br>pri starostlivosti doma', velkost: 80, p: [['posteľ', p, '#7dffc0'], ['chodúľka', c, '#ffd27a']].map(([v, h, f], i) => [STRED(`<b style="font-size:46px;color:${f}">${v}</b><br>${h.bez} z ${h.p} bez doplatku<br>najviac ${eur(h.max)}`), b[`d${i}`][0] + [-20, 20][i], b[`d${i}`][1] + 72, 34, '#fff']), html: veta('Na posteľ je nárok raz za 10 rokov. Predpíše ju lekár a schvaľuje poisťovňa.', 1110), zdroj: z },
       ],
       kontrola: p.p === 16 && p.bez === 10 && c.p === 63 && c.bez === 21,

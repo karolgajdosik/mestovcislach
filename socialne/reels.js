@@ -56,8 +56,9 @@ const hlava=o=>`<h1 id="n" style="font-size:${o.velkostNadpisu??88}px">${pevne(o
 const strih=(t,k)=>{const v=os(t,k,k+.6);ukaz('n',(1-os(t,k-.35,k)));ukaz('z',v)};
 const hodnota=(v,o)=>`${o.znak??''}${fmt(v,o.miesta??0)}${o.jednotka?'\u00a0'+o.jednotka:''}`;
 // Strihy v hotovej scéne: zabery = [[od v s, x, y, priblíženie], …], x a y je stred záberu v obrázku scény, [od] = celok. Každý záber sa pomaly pohybuje.
-const zaber=(o,t,[m,x,y],ys)=>{const i=(o.zabery??[]).findLastIndex(z=>z[0]<=t),z=o.zabery?.[i];if(!z||z.length<2)return z?[m*(1+.02*(t-z[0])),540-540*m*(1+.02*(t-z[0])),y-(m*.02*(t-z[0]))*1000]:[m,x,y];
- const d=t-z[0],q=z[3]*(1+.03*d),s=(i%2?1:-1)*14*d;return[q,Math.min(0,Math.max(1080*(1-q),540+s-z[1]*q)),Math.min(0,ys-z[2]*q)]};
+const zaber=(o,t,[m,x,y],ys)=>{const i=(o.zabery??[]).findLastIndex(z=>z[0]<=t),z=o.zabery?.[i];if(!z)return[m,x,y];
+ const d=t-z[0];if(z.length<2){const k=1+.045*d;return[m*k,540-(540-x)*k,960-(960-y)*k]}
+ const q=z[3]*(1+.055*d),s=(i%2?1:-1)*26*d;return[q,Math.min(0,Math.max(1080*(1-q),540+s-z[1]*q)),Math.min(0,ys-z[2]*q)]};
 window.SABLONY={
  // Rebríček od posledného po prvého, pruhy rastú podľa hodnoty
  rebricek:o=>{

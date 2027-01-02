@@ -2006,7 +2006,7 @@ export const REELS = {
     const O = D.marec.hepato;
     return {
       kontrola: O.pocet === 28 && O.miest === 16,
-      obraz: { typ: 'scena', scena: ['m1-hep-0', 'm1-hep'], zabery: ZABERY.hep, nadpis: 'Kde ordinuje lekár na pečeň?', velkostNadpisu: 92, vy: 1385, veta: `V ${O.miest} mestách. Volá sa hepatológ.`, zaver: `Ambulancií má spolu ${O.pocet}.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      obraz: { typ: 'scena', scena: ['m1-hep-0', 'm1-hep'], zabery: ZABERY.hep, nadpis: 'Kde ordinuje lekár na\u00a0pečeň?', velkostNadpisu: 92, vy: 1385, veta: `V ${O.miest} mestách. Volá sa hepatológ.`, zaver: `Ambulancií má spolu ${O.pocet}.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
       text: `Pečeň bolí málokedy, aj keď je chorá. Často na to príde až odber krvi.\n\nPečeni sa venuje hepatológ. Ambulancií hepatológie je na Slovensku ${O.pocet}:\n\n${O.mesta.map(([n, p]) => `• ${n}${p > 1 ? `: ${p}` : ''}`).join('\n')}\n\nVäčšinu ľudí so zlými pečeňovými testami vyšetrí najprv všeobecný lekár, potom internista alebo gastroenterológ. K hepatológovi ťa pošlú, keď treba.\n\nKedy si bol naposledy na odbere?\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
       tagy: '#slovensko #doplatkyliekov #zdravie #pecen #mapa',
     };
