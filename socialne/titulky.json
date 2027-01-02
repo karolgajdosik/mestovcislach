@@ -119,5 +119,16 @@
   "doplatky/kod-diagnozy": {"scena": "d15-j06", "text": ["Kód J06", "Čo znamená?"], "vyrez": [130, 960, 670, 1310]},
   "doplatky/kto-lieci-krv": {"scena": "d15-hem", "text": ["Kto lieči", "choroby krvi?"], "vyrez": [184, 913, 655, 1240]},
   "doplatky/kto-operuje-mozog": {"scena": "d15-nch", "text": ["Kto operuje", "mozog?"], "vyrez": [201, 896, 630, 1240]},
-  "doplatky/detsky-neurolog": {"scena": "d15-dne", "text": ["Bolí ho hlava?", "Ku komu ísť?"], "vyrez": [159, 912, 677, 1350]}
+  "doplatky/detsky-neurolog": {"scena": "d15-dne", "text": ["Bolí ho hlava?", "Ku komu ísť?"], "vyrez": [159, 912, 677, 1350]},
+  "fakticka/statna-pecat": {"scena": "f4-pec", "text": ["Štátna pečať", "Kto ju má?"], "vyrez": [230, 850, 640, 1290]},
+  "fakticka/dvadsat-sekund": {"scena": "f4-dva", "text": ["Hlasovanie", "Koľko má sekúnd?"], "vyrez": [330, 750, 480, 960]},
+  "fakticka/volit-vo-vazeni": {"scena": "f4-vaz", "text": ["Vo väzení", "Môže voliť?"], "vyrez": [290, 790, 680, 1290]},
+  "fakticka/nariadenie-vlady": {"scena": "f4-nrv", "text": ["Nariadenie vlády", "Kto ho podpíše?"], "vyrez": [310, 740, 655, 1260]},
+  "fakticka/clen-okrskovej-komisie": {"scena": "f4-kos", "text": ["Volebná komisia", "Od koľkých rokov?"], "vyrez": [250, 830, 860, 1290]},
+  "fakticka/kolko-europoslancov": {"scena": "f4-eur", "text": ["Europoslanci", "Koľko ich máme?"], "vyrez": [270, 810, 500, 1290]},
+  "fakticka/ospravedlnenie-poslanca": {"scena": "f4-osp", "text": ["Ospravedlnenie", "Koľko má času?"], "vyrez": [230, 890, 600, 1290]},
+  "fakticka/rovnost-hlasov": {"scena": "f4-rov", "text": ["Rovnosť hlasov", "Kto rozhodne?"], "vyrez": [140, 940, 660, 1290]},
+  "fakticka/kolko-je-volicov": {"scena": "f4-vol", "text": ["Voľby 2023", "Koľko bolo voličov?"], "vyrez": [120, 960, 640, 1210]},
+  "fakticka/mesto-v-ustave": {"scena": "f4-mst", "text": ["Mesto v ústave", "Ktoré to je?"], "vyrez": [210, 870, 610, 1290]},
+  "fakticka/kto-vymenuva-rektorov": {"scena": "f4-rkt", "text": ["Rektor školy", "Kto ho vymenúva?"], "vyrez": [260, 820, 590, 1290]}
 }

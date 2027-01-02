@@ -1291,5 +1291,104 @@
     [0.3, "Akútna alebo chronická choroba. Aký je rozdiel?", "Akútna alebo chronická choroba. Aký je rozdiel?"],
     [4.0, "Akútna príde náhle a trvá krátko.", "Akútna príde náhle a trvá krátko."],
     [8.5, "Chronická trvá dlho, často roky.", "Chronická trvá dlho, často roky."]
+  ],
+  "reels-fakticka/statna-pecat": [
+    [0.3, "Kto uschováva štátnu pečať?", "Kto uschováva štátnu pečať?"],
+    [6.7, "Prezident. V strede pečate je štátny znak.", "Prezident. V strede pečate je štátny znak."]
+  ],
+  "reels-fakticka/dvadsat-sekund": [
+    [0.3, "Koľko sekúnd má poslanec na hlasovanie?", "Koľko sekúnd má poslanec na hlasovanie?"],
+    [6.7, "Dvadsať. Za ten čas musí stlačiť tlačidlo.", "20. Za ten čas musí stlačiť tlačidlo."]
+  ],
+  "reels-fakticka/predbezna-informacia": [
+    [0.3, "Dá sa zistiť, aký zákon sa ešte len chystá?", "Dá sa zistiť, aký zákon sa ešte len chystá?"],
+    [4, "Áno. Volá sa to predbežná informácia.", "Áno. Volá sa to predbežná informácia."],
+    [8.6, "Je v nej cieľ zákona aj termín.", "Je v nej cieľ zákona aj termín."]
+  ],
+  "reels-fakticka/vybor-s-navrhmi": [
+    [0.3, "Ktorý výbor má na starosti najviac návrhov zákonov?", "Ktorý výbor má na starosti najviac návrhov zákonov?"],
+    [4.3, "Výbor pre financie a rozpočet. Má ich stopäťdesiatdeväť.", "Výbor pre financie a rozpočet. Má ich 159."],
+    [9.0, "Druhý je výbor pre sociálne veci.", "Druhý je výbor pre sociálne veci."]
+  ],
+  "reels-fakticka/volit-vo-vazeni": [
+    [0.3, "Môže voliť človek vo väzení?", "Môže voliť človek vo väzení?"],
+    [6.7, "Áno. Komisia príde s prenosnou schránkou.", "Áno. Komisia príde s prenosnou schránkou."]
+  ],
+  "reels-fakticka/poslanecke-gremium": [
+    [0.3, "Kde sa radia zástupcovia poslaneckých klubov?", "Kde sa radia zástupcovia poslaneckých klubov?"],
+    [4.1, "V poslaneckom grémiu.", "V poslaneckom grémiu."],
+    [8.5, "Jeho stanoviská sú len odporúčania.", "Jeho stanoviská sú len odporúčania."]
+  ],
+  "reels-fakticka/nariadenie-vlady": [
+    [0.3, "Kto podpisuje nariadenie vlády?", "Kto podpisuje nariadenie vlády?"],
+    [6.7, "Predseda vlády. Vláda ním spresňuje zákon.", "Predseda vlády. Vláda ním spresňuje zákon."]
+  ],
+  "reels-fakticka/mesto-v-ustave": [
+    [0.3, "Ktoré mesto spomína ústava?", "Ktoré mesto spomína ústava?"],
+    [6.7, "Bratislavu. Je v nej ako hlavné mesto.", "Bratislavu. Je v nej ako hlavné mesto."]
+  ],
+  "reels-fakticka/preambula-ustavy": [
+    [0.3, "Akými slovami sa začína naša ústava?", "Akými slovami sa začína naša ústava?"],
+    [4, "My, národ slovenský.", "My, národ slovenský."],
+    [8.4, "Ďalej hovorí aj o menšinách a občanoch.", "Ďalej hovorí aj o menšinách a občanoch."]
+  ],
+  "reels-fakticka/clen-okrskovej-komisie": [
+    [0.3, "Od koľkých rokov môžete sedieť vo volebnej komisii?", "Od koľkých rokov môžete sedieť vo volebnej komisii?"],
+    [6.7, "Od osemnástich. Rovnako ako pri práve voliť.", "Od 18. Rovnako ako pri práve voliť."]
+  ],
+  "reels-fakticka/co-je-uznesenie": [
+    [0.3, "Aký je rozdiel medzi zákonom a uznesením?", "Aký je rozdiel medzi zákonom a uznesením?"],
+    [4, "Zákonom sa musia riadiť všetci.", "Zákonom sa musia riadiť všetci."],
+    [8.4, "Uznesenie je rozhodnutie parlamentu.", "Uznesenie je rozhodnutie parlamentu."]
+  ],
+  "reels-fakticka/kolko-europoslancov": [
+    [0.3, "Koľko europoslancov má Slovensko?", "Koľko europoslancov má Slovensko?"],
+    [6.7, "Pätnásť. Volíme ich na päť rokov.", "15. Volíme ich na 5 rokov."]
+  ],
+  "reels-fakticka/bod-programu": [
+    [0.3, "Ako sa dostane nový bod na program schôdze?", "Ako sa dostane nový bod na program schôdze?"],
+    [4, "Poslanec ho navrhne. Má na to minútu.", "Poslanec ho navrhne. Má na to minútu."],
+    [8.5, "Rozhodne o tom hlasovanie.", "Rozhodne o tom hlasovanie."]
+  ],
+  "reels-fakticka/rovnost-hlasov": [
+    [0.3, "Štátna komisia pre voľby hlasuje nerozhodne. Čo potom?", "Štátna komisia pre voľby hlasuje nerozhodne. Čo potom?"],
+    [6.7, "Rozhodne predseda. Jeho hlas je vtedy rozhodujúci.", "Rozhodne predseda. Jeho hlas je vtedy rozhodujúci."]
+  ],
+  "reels-fakticka/kolko-je-volicov": [
+    [0.3, "Koľko ľudí mohlo voliť v parlamentných voľbách v roku dvetisícdvadsaťtri?", "Koľko ľudí mohlo voliť v parlamentných voľbách v roku 2023?"],
+    [6.7, "Štyri celé štyri milióna. Hlasovať prišli viac ako tri milióny.", "4,4 milióna. Hlasovať prišli viac ako 3 milióny."]
+  ],
+  "reels-fakticka/kto-vymenuva-rektorov": [
+    [0.3, "Kto vymenúva rektorov vysokých škôl?", "Kto vymenúva rektorov vysokých škôl?"],
+    [6.7, "Prezident. Hovorí to priamo ústava.", "Prezident. Hovorí to priamo ústava."]
+  ],
+  "reels-fakticka/kancelaria-narodnej-rady": [
+    [0.3, "Kto sa stará, aby parlament fungoval?", "Kto sa stará, aby parlament fungoval?"],
+    [4, "Kancelária Národnej rady.", "Kancelária Národnej rady."],
+    [8.5, "Vedie aj archív záznamov zo schôdzí.", "Vedie aj archív záznamov zo schôdzí."]
+  ],
+  "reels-fakticka/hokej-alebo-futbal": [
+    [0.3, "Zaznel v parlamente viac hokej, alebo futbal?", "Zaznel v parlamente viac hokej, alebo futbal?"],
+    [4.3, "Futbal. Zaznel dvestoštyridsaťkrát.", "Futbal. Zaznel 240-krát."],
+    [8.6, "Hokej osemdesiatdeväťkrát.", "Hokej 89-krát."]
+  ],
+  "reels-fakticka/zakony-za-tri-roky": [
+    [0.3, "V ktorom roku pribudlo najviac zákonov?", "V ktorom roku pribudlo najviac zákonov?"],
+    [4, "V roku dvetisícdvadsaťštyri. Vyšlo ich stotridsaťštyri.", "V roku 2024. Vyšlo ich 134."],
+    [8.6, "Vlani stojedenásť, rok predtým sto osem.", "Vlani 111, rok predtým 108."]
+  ],
+  "reels-fakticka/kto-ma-slovo": [
+    [0.3, "Kto má v parlamente slovo najčastejšie?", "Kto má v parlamente slovo najčastejšie?"],
+    [4, "Ten, kto schôdzu vedie.", "Ten, kto schôdzu vedie."],
+    [8.3, "Slovo mal približne dvadsaťšesťtisíckrát.", "Slovo mal približne 26 tisíckrát."]
+  ],
+  "reels-fakticka/ospravedlnenie-poslanca": [
+    [0.3, "Koľko najviac smie trvať ospravedlnenie poslanca?", "Koľko najviac smie trvať ospravedlnenie poslanca?"],
+    [6.7, "Dve minúty. Inak mu môže hroziť pokuta.", "Dve minúty. Inak mu môže hroziť pokuta."]
+  ],
+  "reels-fakticka/ucast-vo-volbach": [
+    [0.3, "Kedy bola účasť v parlamentných voľbách najvyššia?", "Kedy bola účasť v parlamentných voľbách najvyššia?"],
+    [3.9, "V roku tisícdeväťstodeväťdesiatosem, osemdesiatštyri percent.", "V roku 1998, 84 %."],
+    [8.9, "Najnižšia bola v roku dvetisícšesť.", "Najnižšia bola v roku 2006."]
   ]
 }
