@@ -21,6 +21,7 @@ const Z = {
   pamiatky: { n: 'Pamiatkový úrad SR / Wikidata', u: 'https://www.pamiatky.sk' },
   eia: { n: 'Enviroportál – EIA/SEA (MŽP SR)', u: 'https://www.enviroportal.sk' },
   osm: { n: 'OpenStreetMap (ODbL)', u: 'https://www.openstreetmap.org' },
+  eurostat: { n: 'Eurostat – stupeň urbanizácie (LAU)', u: 'https://ec.europa.eu/eurostat/web/nuts/local-administrative-units' },
   eea: { n: 'Európska environmentálna agentúra (EEA)', u: 'https://www.eea.europa.eu' },
   shmu: { n: 'SHMÚ – ovzdušie, výstrahy, rieky', u: 'https://www.shmu.sk' },
   meteo: { n: 'Open-Meteo (ERA5, Copernicus)', u: 'https://open-meteo.com' },
@@ -49,6 +50,7 @@ const POPIS: Record<string, { co: string; zdroje: Zdroj[] }> = {
   'obce-doplnky.yml': { co: 'Výsledky Testovania 9 a plnenie rozpočtov obcí', zdroje: [Z.nivam, Z.rozpocet] },
   'cyklo.yml': { co: 'Cyklotrasy, turistické trasy, vybavenosť, chránená príroda', zdroje: [Z.osm, Z.eea, Z.su] },
   'obce-pamiatky-body.yml': { co: 'Pamiatky so súradnicami pre 3D prelety nad obcami', zdroje: [Z.wiki, Z.pamiatky] },
+  'obce-urbanizacia.yml': { co: 'Stupeň urbanizácie obcí: mesto, menšie mesto alebo predmestie, vidiecka oblasť', zdroje: [Z.eurostat] },
   'hranice.yml': { co: 'Hranice mestských častí', zdroje: [Z.osm] },
 };
 // workflowy, ktoré nezbierajú dáta (kontrola, e-maily, štatistiky, Claude)

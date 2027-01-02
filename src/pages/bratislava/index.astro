@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import PozriObec from '../../components/PozriObec.astro';
 import { videoObce } from '../../lib/video-data';
 import ScenaMesta from '../../components/ScenaMesta.astro';
+import StupenUrbanizacie from '../../components/StupenUrbanizacie.astro';
 import PasPodklady from '../../components/PasPodklady.astro';
 import MapaCasti from '../../components/MapaCasti.astro';
 import DnesVBratislave from '../../components/DnesVBratislave.astro';
@@ -107,6 +108,7 @@ const vid = videoObce('582000', '/bratislava', 'hlavné mesto v číslach');
           {(mesto as any).poznamka && <> ({(mesto as any).poznamka})</>}
           {aktualizovane && <> · Aktualizované {aktualizovane}</>}
         </p>
+        <StupenUrbanizacie kod="582000" mesto />
       </section>
 
       <section class="card">

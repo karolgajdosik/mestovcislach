@@ -1,0 +1,15 @@
+---
+// Stupeň urbanizácie obce alebo mestskej časti (Eurostat, DEGURBA; data/obce/urbanizacia.json).
+import { urbanizaciaInfo, stupenUrbanizacie, URBANIZACIA } from '../lib/obce';
+interface Props { kod?: string | null; mesto?: boolean }
+const { kod, mesto = false } = Astro.props;
+const stupen = stupenUrbanizacie(kod), info = urbanizaciaInfo();
+const cast = !!kod && info?.casti?.[kod] != null;
+const u = stupen ? URBANIZACIA[stupen] : null;
+---
+{u && info && (
+  <>
+    <p class="pozn">Stupeň urbanizácie: <strong>{u.n}</strong> – {cast ? 'rovnako ako všetky mestské časti Bratislavy a Košíc' : u.popis}.{mesto && stupen === 3 ? ' Ide o mesto podľa štatútu, Eurostat však obce triedi podľa hustoty osídlenia, nie podľa štatútu.' : ''}</p>
+    <details class="zdroj"><summary>Zdroj a poznámky</summary><p>Zdroj: <a href={info.zdroj} rel="noopener">Eurostat</a> – stupeň urbanizácie (DEGURBA), zoznam miestnych správnych jednotiek LAU {info.rok}. Eurostat delí obce na mestá, menšie mestá a predmestia a vidiecke oblasti podľa toho, aká časť obyvateľov žije v husto osídlených štvorcoch 1 × 1 km. Slovenské názvy a opisy sú naše; Bratislava a Košice sú v zozname po mestských častiach, ktoré majú všetky rovnaký stupeň. Eurostat za úpravy nezodpovedá.</p></details>
+  </>
+)}
