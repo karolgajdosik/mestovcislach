@@ -14,7 +14,7 @@ const ASI4500 = (n) => n > 4450 && n < 4550;
 
 // Strihy v scénach m1-*: [od v s, x, y, priblíženie] v bodoch obrázka, [od] = celok (pozri zaber v reels.js)
 const ZABERY = Object.fromEntries(Object.entries({
-  ane: [[340, 1040, 1.7], [850, 980, 1.8], [540, 850, 1.3]],
+  ane: [[340, 1040, 1.7], [850, 980, 1.8], [400, 930, 1.2]],
   vyj: [[562, 662, 1.6], [680, 1130, 1.6], [560, 1000, 1.25]],
   neg: [[540, 900, 1.6], [520, 1210, 1.9]],
   tet: [[540, 860, 1.6], [540, 1170, 1.8], [540, 900, 1.3]],
@@ -1982,7 +1982,7 @@ export const REELS = {
     const O = D.marec[odb], kr = (i) => O.kraje[i][0].replace(/ý$/, 'om');
     return {
       kontrola: O.pocet === pocet && O.miest === miest,
-      obraz: { typ: 'kviz3d', scena: [`m1-${sc}-0`, `m1-${sc}`], posun, zabery: ZABERY[sc], nadpis, velkostNadpisu, moznosti, spravna, vysvetlenie: `Ambulancií má ${pocet} v ${miest} mestách a obciach.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
+      obraz: { typ: 'kviz3d', scena: [`m1-${sc}-0`, `m1-${sc}`], posun, zabery: ZABERY[sc], nadpis, velkostNadpisu, moznosti, spravna, vysvetlenie: `Ambulancií je ${pocet} v ${miest} mestách a obciach.`, zdroj: `Zdroj: e-VÚC, ${D.ambulancie.den}` },
       text: `${uvod}\n\n${odpoved}\n\nAmbulancií s týmto odborom je na Slovensku ${pocet}, v ${miest} mestách a obciach. Najviac v ${kr(0)} (${O.kraje[0][1]}) a ${kr(1)} kraji (${O.kraje[1][1]}).\n\n${rada}\n\n${otazka}\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
       tagy: `#slovensko #doplatkyliekov #zdravie #kviz ${tag}`,
     };

@@ -1071,13 +1071,13 @@ export const TEMY = {
     };
   },
   'pamat-u-seniorov': (D) => {
-    const h = D.marec.gerontopsych, b = body('m1-pam-2'), z = `Zdroj: e-VÚC, ${D.ambulancie.den}`, P = { Bratislava: [-10, 84], Pezinok: [10, -66], Trenčín: [-20, -74], 'Veľké Zálužie': [-20, -86], Nitra: [70, -60], Komárno: [20, 84], Levice: [80, 70], 'Nová Baňa': [110, -60] };
+    const h = D.marec.gerontopsych, z = `Zdroj: e-VÚC, ${D.ambulancie.den}`;
     return {
       snimky: [
-        { typ: 'g', obr: obr('m1-pam-1'), nadpis: 'Rodič zabúda<br>čoraz viac', velkost: 100, html: TMA + veta('Začnite u jeho všeobecného lekára. Pomôcť môže aj gerontopsychiater, teda psychiater pre seniorov.', 1080), zdroj: z },
-        { typ: 'g', obr: obr('m1-pam-2'), nadpis: `Len ${h.pocet} ambulancií<br>na celom Slovensku`, velkost: 84, p: h.mesta.map(([m, p]) => [`${m}${p > 1 ? ` ${p}` : ''}`, b[`o_${m}`][0] + P[m][0], b[`o_${m}`][1] + P[m][1], 30, '#fff', 1]), html: veta('Pomôže aj neurológ alebo psychiater, tých je oveľa viac.', 1090), zdroj: z },
+        { typ: 'g', obr: obr('m1-pam-1'), nadpis: 'Rodič zabúda<br>čoraz viac', velkost: 100, html: TMA + veta('Začnite u všeobecného lekára. Pomôcť môže aj psychiater pre seniorov.', 1100), zdroj: z },
+        { typ: 'g', obr: obr('m1-pam-2'), nadpis: `Psychiater pre seniorov:<br>len ${h.pocet} ambulancií`, velkost: 74, html: `<div style="position:absolute;left:72px;top:850px;width:936px;font-size:36px;line-height:1.5;font-weight:700;color:#ffd24a;text-shadow:0 0 16px #030509,0 0 16px #030509">${h.mesta.map(([m, p]) => `${m.replace(' ', '\u00a0')}${p > 1 ? `\u00a0${p}` : ''}`).join(' · ')}</div>` + veta('Pomôže aj neurológ alebo psychiater, tých je oveľa viac.', 1090), zdroj: z },
       ],
-      kontrola: h.pocet === 9 && h.miest === 8 && h.mesta.every(([m]) => P[m]),
+      kontrola: h.pocet === 9 && h.miest === 8,
       text: `Mama sa trikrát spýta na to isté, otec zablúdi cestou z obchodu. Je to ešte vek, alebo už choroba?\n\nVarovné znaky, s ktorými sa oplatí ísť k lekárovi:\n• zabúda nedávne udalosti, staré si pamätá\n• stráca sa na známych miestach\n• nezvláda veci, ktoré robil roky, napríklad účty\n• zmenila sa mu povaha alebo nálada\n\nZačni u jeho všeobecného lekára. Zabúdanie môže mať aj príčinu, ktorá sa dá liečiť, napríklad chorú štítnu žľazu alebo nedostatok vitamínu B12.\n\nGerontopsychiatrov, teda psychiatrov pre seniorov, má Slovensko ${h.pocet} ambulancií: ${h.mesta.map(([m, p]) => `${m}${p > 1 ? ` ${p}` : ''}`).join(', ')}. Pomôže aj neurológ alebo psychiater.\n\nChoď na vyšetrenie s ním a zapíš si, čo ste si doma všimli.\n\nZdroj: registre zdravotníckych zariadení krajov (e-VÚC) k ${D.ambulancie.den}, vlastný výpočet`,
       tagy: `${TAGY} #pamat #seniori`,
       popisy: ['Senior pred obrovskou skladačkou, ktorej chýbajú dva diely, vedľa neho lekárka.', `Mapa Slovenska s ôsmimi mestami, kde je spolu ${h.pocet} gerontopsychiatrických ambulancií.`],
