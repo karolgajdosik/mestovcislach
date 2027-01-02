@@ -74,8 +74,8 @@ if W=='tet': # hrdzavý klinec v doske, striekačka, štít
     osoba(s,(-2.6,-.9,0),'#ff8a3c',2.05,.4,False);doktor(s,(2.6,-.9,0),2.15,-.4);C15(s,2.25);s.render('m1-tet',.45)
 if W=='hep': # pečeň v každom meste, kde ordinuje hepatológ (urgentné príjmy nie: program urgentnej medicíny nemá napríklad Žilina, mapa by zavádzala)
     def pecen(s,c='#b8402e'):
-        m=s.mat(c,rough=.2,coat=1,e=.35);e=spoj(s,[s.sph((-.12,0,.34),.3,m,(1.15,.75,.95),30),s.sph((.24,0,.4),.22,m,(1.5,.7,.72),26),s.sph((.02,-.2,.2),.09,s.mat('#3fd07a',rough=.15,coat=1,e=.6),(.8,.8,1.3),18),s.cyl((0,0,.04),.27,.08,s.mat('#ffd9a8',rough=.3,e=.8),.02,n=32)]);schovaj(e);return e
-    MAPA('m1-hep',MA()['hepato'],lambda s:[pecen(s)],lambda p:1.45+.22*min(p-1,3),0,[(90,'#1f5a80'),(600,'#2f7298'),(1500,'#74a6c4'),(2300,'#d5ecf6')],'#7fe3ff',.5,28,svetlo=(5,(1,.5,.35)))
+        m=s.mat(c,rough=.2,coat=1,e=.35);e=spoj(s,[s.sph((-.14,0,.62),.34,m,(1.1,.7,1.0),30),s.sph((.26,0,.7),.24,m,(1.55,.65,.72),26),s.sph((.04,-.22,.44),.1,s.mat('#3fd07a',rough=.15,coat=1,e=.6),(.8,.8,1.3),18),s.cyl((0,0,.15),.035,.3,s.mat('#ffd9a8',rough=.3,e=.8),0,n=12),s.cyl((0,0,.04),.2,.08,s.mat('#ffd9a8',rough=.3,e=.8),.02,n=32)]);schovaj(e);return e
+    MAPA('m1-hep',MA()['hepato'],lambda s:[pecen(s)],lambda p:.92+.1*min(p-1,3),0,[(90,'#1f5a80'),(600,'#2f7298'),(1500,'#74a6c4'),(2300,'#d5ecf6')],'#7fe3ff',.5,28,svetlo=(5,(1,.5,.35)))
 if W=='tla': # obrí tlakomer, manžeta na ruke
     s=S('doplatky',**RS);studio(s,.85,820);z=stupen(s,0,.9,.4,'#2dffa6',1.9);tlakomer(s,0,.9,z,1.6);srdce3(s,(0,.9,z+4.05),.62);s.line([(1.55,.5,z+.5),(2.3,-.2,.15),(1.9,-1.5,.1),(.9,-1.7,.55)],.06,s.mat('#26364a',rough=.5),typ='NURBS')
     s.cyl((0,-1.75,.5),.27,1.9,s.mat('#e8b893',rough=.6),.1,(0,math.pi/2,0),36);s.cyl((.15,-1.75,.5),.42,.95,s.mat('#1f7ae0',rough=.6,coat=.2),.08,(0,math.pi/2,0),44);s.box((-.95,-1.75,.13),(.9,.8,.2),s.mat('#ffffff',rough=.8),.08);s.sph((-1.1,-1.75,.5),.31,s.mat('#e8b893',rough=.6),(1.2,.9,.75),22)
@@ -195,8 +195,7 @@ if W=='pla': # veľká náplasť so srdiečkom v každom meste s plastickou chir
 if W=='lok': # vľavo bdie a znecitlivená je len ruka, vpravo spí celý
     s=S('doplatky',**RS);studio(s,.85,850);(xa,za),(xb,zb)=pod2(s,('#38c8ff','#a98bff'),r=1.42);ko=s.mat('#f0c8a4',rough=.6)
     osoba(s,(xa-.25,.5,za),'#ff8a3c',2.2,.15,False);s.cyl((xa+.72,.05,za+1.15),.17,1.1,ko,.08,Z12,26);s.sph((xa+1.28,.05,za+1.15),.2,ko,(1.2,1,.8),20);s.tor((xa+.75,.05,za+1.15),.27,.05,s.mat('#38e0ff',e=3),Z12);striek(s,(xa+.75,.0,za+2.15),.85,(0,0,0),'#38c8ff')
-    lozko(s,xb,.35,.72,'#8b5cf6',0,.25);s.sph((xb-.9,.28,zb+1.2-.25),.25,ko,n=24);s.sph((xb-.96,.33,zb+1.28-.25),.255,s.mat('#5b3423',rough=.85),(1,1,.8),20)
-    for o in []:pass
+    lozko(s,xb,.35,.72,'#8b5cf6',0,.25).location=(xb,.35,zb);s.sph((xb-.9,.28,zb+1.22),.25,ko,n=24);s.sph((xb-.96,.33,zb+1.3),.255,s.mat('#5b3423',rough=.85),(1,1,.8),20)
     [napis(s,'Z',(xb-.35+i*.42,-.1,zb+2.1+i*.5),.42+.16*i,s.mat('#c9b8ff',e=2.0)) for i in range(3)];doktor(s,(0,-1.75,0),1.95,0);C15(s,2.3,40);s.render('m1-lok',.45)
 if W=='cel': # obrovská dolná čeľusť so zubami a dlahou cez zlomeninu
     s=S('doplatky',**RS);studio(s,.85,850);z=stupen(s,0,.5,.4,'#ff8a3c',2.15);g=s.mat('#e8708a',rough=.3,coat=.8);b=s.mat('#fffdf4',rough=.15,coat=1,e=.15);kst=s.mat('#f0e6d2',rough=.5,coat=.3);P=[(1.55*math.sin(a),.9-1.75*math.cos(a)) for a in np.linspace(-1.75,1.75,40)]
@@ -207,7 +206,7 @@ if W=='cel': # obrovská dolná čeľusť so zubami a dlahou cez zlomeninu
     s.line([(.62,-.98,z+1.1),(.5,-1.08,z+.85),(.68,-1.12,z+.62),(.52,-1.1,z+.38),(.64,-1.05,z+.18)],.035,s.mat('#c8102e',e=.9));kv=s.mat('#dfe8f0',metal=.95,rough=.12);s.box((.58,-1.2,z+.55),(1.25,.07,.2),kv,.06,(0,0,.33));[s.cyl((.58+d,-1.27+d*.33,z+.55),.075,.06,s.mat('#38c8ff',metal=.6,rough=.2,e=.4),.01,RX,20) for d in(-.45,-.2,.2,.45)]
     osoba(s,(-2.65,-1.5,0),'#ffb52e',1.95,.4,False);doktor(s,(2.65,-1.5,0),2.05,-.4);C15(s,2.05);s.render('m1-cel',.45)
 if W=='tep': # ortuťový teplomer v zákaze, kvapky ortuti na zemi
-    s=S('doplatky',**RS);studio(s,.85,850);z=stupen(s,0,.9,.4,'#ff4a4a',1.9);hg=s.mat('#e6ebf2',metal=1,rough=.05);sk=s.mat('#eaf6ff',rough=.04,alpha=.28,coat=1)
+    s=S('doplatky',**RS);studio(s,.85,850);z=stupen(s,0,.9,.4,'#ff4a4a',1.9);hg=s.mat('#e9eef6',metal=.55,rough=.18,e=.22);sk=s.mat('#eaf6ff',rough=.04,alpha=.28,coat=1)
     o=[s.cyl((0,0,.35),.34,3.6,sk,.16,n=44),s.box((0,.12,.45),(.4,.04,2.9),s.mat('#fffdf4',rough=.6),.02),s.cyl((0,-.05,-.1),.055,2.3,s.mat('#aab4c2',metal=.9,rough=.15),0,n=18),s.sph((0,0,-1.62),.27,hg,(1,1,1.5),28)]+[s.box((.11,.09,-.6+i*.17),(.2 if i%5==0 else .12,.02,.025),s.mat('#1b2744')) for i in range(13)]
     e=spoj(s,o);e.location=(0,.9,z+2.25);e.scale=(1.08,)*3;e.rotation_euler=(0,.42,0);s.tor((0,.35,z+2.2),1.75,.12,s.mat('#ff3b3b',rough=.25,coat=1,e=1.1),RX);s.line([(-1.24,.35,z+3.44),(1.24,.35,z+.96)],.11,s.mat('#ff3b3b',rough=.25,coat=1,e=1.1))
     for x,y,r in((-.9,-1.7,.2),(-.45,-2.0,.12),(-.1,-1.6,.26),(.45,-1.95,.16),(.85,-1.65,.11),(1.15,-2.05,.19),(-1.3,-2.1,.1),(.15,-2.2,.08)):s.sph((x,y,r*.75),r,hg,(1,1,.8),24)
@@ -257,5 +256,89 @@ if W=='son': # sonda vysiela vlny, obraz sa skladá na monitore
     V=lambda r,a:(r*math.sin(a),z+4.1-r*math.cos(a));P=[V(.35,a) for a in np.linspace(-.72,.72,16)]+[V(2.15,a) for a in np.linspace(.72,-.72,24)];o=s.poly(P,-.015,.015,s.mat('#1d3a56',rough=.6,e=.5));o.rotation_euler=RX;o.location=(0,.79,0)
     for i in range(150):r,a=rnd.uniform(.45,2.08),rnd.uniform(-.68,.68);x,zz=V(r,a);s.sph((x,.765,zz),rnd.uniform(.014,.034),s.mat('#9cc8e8',e=.6),(1,.4,1),8)
     b=s.mat('#dff3ff',e=1.5);s.sph((-.28,.74,z+2.62),.33,b,(1,.16,1),28);s.sph((.28,.74,z+2.5),.38,b,(1.25,.16,.78),28);s.sph((-.28,.7,z+2.62),.24,s.mat('#5f92b8',e=.5),(1,.1,1),24);[s.line([(x,.72,zz),(x2,.72,z2)],.055,b) for x,zz,x2,z2 in((.1,z+2.72,-.05,z+2.95),(.6,z+2.42,.78,z+2.72),(.78,z+2.72,.62,z+2.9))];s.tor((0,.75,z+2.55),.01,.005,b)
-    w=s.mat('#f4f8fb',rough=.3,coat=.8);p_=spoj(s,[s.cyl((0,0,.75),.2,1.2,w,.08,n=32),s.sph((0,0,.1),.4,w,(1.25,.7,.75),32),s.box((0,0,-.14),(.92,.4,.14),s.mat('#1c2634',rough=.4),.06),s.cyl((0,0,1.6),.06,.6,s.mat('#26364a'),.02,n=14)]);p_.location=(0,-1.5,1.35);p_.scale=(.95,)*3;vlny(s,(0,-1.5,1.35),'#38e0ff',(.5,.75,1.0),.62,-math.pi/2,.04)
+    w=s.mat('#f4f8fb',rough=.3,coat=.8);p_=spoj(s,[s.cyl((0,0,.75),.2,1.2,w,.08,n=32),s.sph((0,0,.1),.4,w,(1.25,.7,.75),32),s.box((0,0,-.14),(.92,.4,.14),s.mat('#1c2634',rough=.4),.06)]);p_.location=(0,-1.5,1.25);p_.scale=(.85,)*3;vlny(s,(0,-1.5,1.25),'#38e0ff',(.5,.75,1.0),.62,-math.pi/2,.04)
     osoba(s,(-2.5,-1.0,0),'#ff6fa5',2.0,.4,False);doktor(s,(2.5,-1.0,0),2.1,-.4);C15(s,2.6);s.render('m1-son',.5)
+# ---- príspevky, 8. až 14. marca
+def lekarka(s,p,v,ot=0,c='#ffffff',vl='#7a3b1e'):
+    """Lekárka: postavička s dlhšími vlasmi a fonendoskopom"""
+    osoba(s,p,c,v,ot,False);x,y,z=p;h=s.mat(vl,rough=.8);s.sph((x+.03*v*math.sin(ot),y+.07*v,z+.80*v),.155*v,h,(1.12,.85,1.25),24);s.tor((x,y-.02*v,z+.60*v),.12*v,.018*v,s.mat('#2b7fff',rough=.4,e=.4),(.5,0,0))
+def tulipan(s,p,k,c):x,y,z=p;s.cyl((x,y,z+.35*k),.028*k,.7*k,s.mat('#3b9f4a',rough=.7),0,n=10);s.sph((x+.12*k,y,z+.3*k),.1*k,s.mat('#3b9f4a',rough=.7),(.4,.6,2.1),14);[s.sph((x+.07*k*math.cos(a),y+.07*k*math.sin(a),z+.8*k),.12*k,s.mat(c,rough=.45,e=.18),(.8,.8,1.5),16) for a in(0,2.1,4.2)]
+def strazca(s,p,k,c):
+    """Farebný náramok s číslom poradia"""
+    s.tor(p,.55*k,.13*k,s.mat(c,rough=.25,coat=1,e=.8),(math.pi/2-.35,0,0))
+if W=='mdz1': # šesť lekárok a štyria lekári, tulipány
+    s=P5();studio(s,.85,860);z=stupen(s,0,.9,.35,'#ff8fc0',3.4);i=0
+    for j in range(6):lekarka(s,(-2.1+j*.84,-.75+.25*abs(j-2.5)*.6,z),1.85,0,'#ffffff' if j%2 else '#ffd0e4',('#7a3b1e','#d9a441','#2b1a12','#a8502a','#4a2a1a','#c98a3a')[j])
+    for j in range(4):doktor(s,(-1.95+j*1.3,1.5,z+.75),1.85,0,'#bcdcf4')
+    s.box((0,1.5,z+.36),(5.3,.9,.72),s.mat('#14263a',rough=.5,coat=.4),.06);[tulipan(s,(x,y,0),1.15,c) for x,y,c in((-3.3,-1.7,'#ff5a8f'),(-2.9,-2.0,'#ffd23e'),(-2.45,-1.85,'#ff8a3c'),(2.45,-1.85,'#a98bff'),(2.9,-2.0,'#ff5a8f'),(3.3,-1.7,'#ffd23e'))];KAM(s,1.9,47);s.render('m1-mdz-1',.4)
+if W=='mdz2': # dva stĺpce v pomere 14 579 : 9 790
+    s=P5();studio(s,.85,860)
+    for i,(X,n,c) in enumerate(((-1.5,14579,'#ff8fc0'),(1.5,9790,'#38a0ff'))):
+        h=n/14579*3.0;s.cyl((X,.8,h/2),.95,h,s.mat(c,rough=.2,coat=1,e=.35),.08,n=64);s.tor((X,.8,h),.95,.05,s.mat('#ffffff',e=1.6));(lekarka if i==0 else doktor)(s,(X,.7,h),1.5,0);s.an(f'd{i}',(X,-.2,0));s.an(f'h{i}',(X,-.2,h*.55))
+    [tulipan(s,(x,-1.5,0),.95,c) for x,c in((-.25,'#ff5a8f'),(.05,'#ffd23e'),(.35,'#a98bff'))];KAM(s,1.95,47);s.render('m1-mdz-2',.45)
+FAR=('#ff3b3b','#ff8a1f','#ffd21f','#2fcf6a','#3a8bff')
+if W=='far1': # čakáreň urgentu, päť ľudí v piatich farbách
+    s=P5();stena6(s,'#234a66','#5f7484',620);s.box((0,2.55,5.0),(5.2,.14,.95),s.mat('#c8102e',rough=.35,coat=.6,e=.5),.08);napis(s,'URGENTNÝ PRÍJEM',(0,2.44,5.0),.52,s.mat('#ffffff',e=1.5))
+    for i,c in enumerate(FAR):
+        X=(i-2)*1.45;z=stupen(s,X,.6,.35,c,.62)
+        if i==0:continue
+        osoba(s,(X,.5,z),c,1.75,0,False)
+    X=-2.9;osoba(s,(X,.5,.35),FAR[0],1.75,0,False);srdce3(s,(X,.1,2.75),.3,'#ff3b4a');doktor(s,(-.74,-2.0,0),1.85,.1);s.box((-.3,-2.35,1.05),(.5,.1,.65),s.mat('#14263a',rough=.3),.04,(-.3,0,0));s.box((-.3,-2.4,1.07),(.42,.03,.55),s.mat('#8fe0ff',e=1.0),.02,(-.3,0,0));KAM(s,2.2,48);s.render('m1-far-1',.4)
+if W=='far2': # päť farebných pruhov, od najnaliehavejšej po najmenej
+    s=P5();s.floor(-.05,(.006,.01,.022),.35);vecer(s,10,.75);s.area((0,-10,9),(0,0,0),5,900,(1,.92,.8),True)
+    for i,c in enumerate(FAR):
+        y_=2.9-i*1.45;s.box((.55,y_,.2),(5.4,1.05,.4),s.mat(c,rough=.3,coat=.7,e=.45),.16);osoba(s,(-2.85,y_-.05,0),c,1.2,.5,False);s.an(f'd{i}',(.55,y_,.45))
+    s.cam((0,-11.6,10.2),(0,.05,.1),45.5);s.render('m1-far-2',.4)
+if W=='pos1': # izba, polohovacia posteľ a diaľkové ovládanie
+    s=P5();stena6(s,'#2f5a5a','#6f7c70',600);okno6(s,-2.1,4.3,1.9,2.0);ram(s,1.2,4.4,1.5,1.1,'#c08a54');s.box((1.2,2.54,4.4),(1.3,.03,.9),s.mat('#ffcf8a',rough=.7));lozko(s,0,.5,1.35,'#2d9a86',0,.62)
+    s.line([(.2,-.55,1.3),(.5,-1.2,.8),(1.3,-1.5,1.1)],.035,s.mat('#26364a'),typ='NURBS');s.box((1.35,-1.55,1.35),(.38,.12,.8),s.mat('#f4f8fb',rough=.35,coat=.6),.05,(-.2,0,.1));[s.box((1.35+q*.08,-1.63,1.2+i*.2),(.12,.03,.11),s.mat(c,e=.8),.02,(-.2,0,.1)) for i,c in enumerate(('#2dffa6','#ffb52e','#38c8ff')) for q in(-1,1)]
+    s.line([(-2.75,.1,1.9),(-2.95,.1,2.5),(-2.6,.1,3.1)],.05,s.mat('#2dffa6',e=2.4),typ='NURBS');[s.line([(-2.6,.1,3.15),(-2.6+dx,.1,3.15+dz)],.05,s.mat('#2dffa6',e=2.4)) for dx,dz in((-.3,-.03),(-.02,-.32))];osoba(s,(2.9,-.7,0),'#c8102e',2.2,-.5,False);bez_odleskov();KAM(s,2.2,47);s.render('m1-pos-1',.4)
+if W=='pos2': # posteľ a chodúľka na podstavcoch, výška = podiel druhov bez doplatku
+    s=P5();studio(s,.85,860);M=MA()
+    for i,(X,d,c) in enumerate(((-1.75,M['postel'],'#2dffa6'),(1.75,M['chodulky'],'#ffb52e'))):
+        h=.35+d['bez']/d['p']*1.8;z=stupen(s,X,.6,h,c,1.5);s.an(f'd{i}',(X,-.9,0))
+        if i==0:lozko(s,X,.6,.72,'#2d9a86',0,.62).location=(X,.6,z)
+        else:
+            kv=s.mat('#dfe8f0',metal=.9,rough=.15);t=s.mat('#1c2634',rough=.6)
+            for q in(-1,1):s.line([(X+q*.55,.15,z),(X+q*.48,.3,z+1.25),(X+q*.48,.9,z+1.25),(X+q*.55,1.05,z)],.05,kv);s.cyl((X+q*.48,.6,z+1.27),.075,.5,t,.03,RX,20);[s.cyl((X+q*.55,yy,z+.06),.08,.12,t,.02,n=18) for yy in(.15,1.05)]
+            [s.cyl((X,1.0,z+zz),.045,1.0,kv,0,Z12,16) for zz in(.55,1.1)]
+    senior(s,(-.35,-1.6,0),'#8b5cf6',1.7,.2);doktor(s,(.45,-1.6,0),1.75,-.2);KAM(s,1.95,47);s.render('m1-pos-2',.45)
+def skatula(s,x,y,z,k):
+    o=s.mat('#ff7a1c',rough=.35,coat=.7,e=.1);s.box((x,y,z+.62*k),(2.2*k,.8*k,1.24*k),o,.14*k);s.box((x,y-.02*k,z+.62*k),(2.22*k,.82*k,.05*k),s.mat('#c8550a',rough=.5),0);s.cross((x,y-.43*k,z+.64*k),.36*k,s.mat('#ffffff',e=.9),h=.03,up=True);s.line([(x-.35*k,y,z+1.22*k),(x-.3*k,y,z+1.48*k),(x+.3*k,y,z+1.48*k),(x+.35*k,y,z+1.22*k)],.06*k,s.mat('#26364a',rough=.5),typ='NURBS')
+if W=='aut1': # veľká autolekárnička, za ňou auto
+    s=P5();studio(s,.85,880);z=stupen(s,-.9,.6,.4,'#ff8a3c',1.75);skatula(s,-.9,.5,z,1.35);a=auto(s,'#1f7ae0');a.scale=(1.55,)*3;a.location=(2.25,.9,0);a.rotation_euler=(0,0,-.45);osoba(s,(-2.9,-1.3,0),'#2dc48a',1.95,.4,False);doktor(s,(1.0,-1.6,0),1.85,-.2);KAM(s,1.75,47);s.render('m1-aut-1',.4)
+if W=='aut2': # obväzy, rukavice a nožnice, fólia a náplasť
+    s=P5();O=P3(s,(.7,1.15,.7),('#38c8ff','#ff8a3c','#2dffa6'));w=s.mat('#fdfdf8',rough=.9,e=.18);X,z=O[0];[(s.cyl((X+dx,.45,z+dz),.3,.5,w,.03,RX if f else (0,0,0),36),s.tor((X+dx,.19,z+dz),.16,.02,s.mat('#c9d5e3'),RX) if f else 0) for dx,dz,f in((-.34,.31,1),(.34,.31,1),(0,.84,1))]
+    X,z=O[1];r=s.mat('#38a0ff',rough=.5,coat=.4,e=.15)
+    for q in(-1,1):o=[s.sph((0,0,.5),.3,r,(1,.4,1.15),24),s.cyl((0,0,.15),.2,.35,r,.04,n=24)]+[s.cyl((-.2+.13*i,0,.95),.062,.42,r,.05,(0,(i-1.5)*.1,0),14) for i in range(4)]+[s.cyl((.33,0,.62),.065,.4,r,.05,(0,.8,0),14)];e=spoj(s,o);e.location=(X+q*.42,.45,z);e.scale=(-q*1.05,1.05,1.05);e.rotation_euler=(0,q*.12,0)
+    X,z=O[2];g=s.mat('#ffd24a',metal=.5,rough=.3,e=.4);s.box((X-.3,.55,z+.5),(.85,.28,1.0),g,.08);[s.line([(X-.7+i*.16,.4,z+.05),(X-.66+i*.16,.4,z+.95)],.012,s.mat('#b88a10')) for i in range(6)];s.box((X+.5,.35,z+.55),(.3,.1,1.05),s.mat('#f3c39a',rough=.5,e=.2),.13,(0,.25,0));s.box((X+.5,.29,z+.55),(.27,.03,.32),w,.03,(0,.25,0));KAM(s,1.9,46);s.render('m1-aut-2',.45)
+def vak(s,x,y,z,k):r=s.mat('#c8102e',rough=.15,coat=1,e=.35);s.box((x,y,z),(.8*k,.26*k,1.1*k),s.mat('#ffe9ec',rough=.1,alpha=.4,coat=1),.12*k);s.box((x,y,z-.1*k),(.7*k,.22*k,.82*k),r,.11*k);s.box((x,y-.14*k,z+.02*k),(.42*k,.02,.34*k),s.mat('#ffffff',rough=.6,e=.3),.02);s.cross((x,y-.16*k,z+.02*k),.11*k,s.mat('#c8102e',e=.5),h=.02,up=True);s.cyl((x,y,z+.62*k),.05*k,.2*k,s.mat('#ffffff'),0,n=12)
+if W=='dar1': # odberové kreslo, darca a vak s krvou
+    s=P5();stena6(s,'#6a2f3f','#7a6a6a',600);srdce3(s,(-1.9,2.3,4.45),.8);c=s.mat('#2d9a86',rough=.5,coat=.4);X=0.1;s.box((X+.35,.4,.95),(1.9,1.25,.3),c,.12);s.box((X-.85,.4,1.65),(.32,1.2,1.7),c,.13,(0,-.5,0));s.box((X+1.6,.4,.6),(.28,1.1,.95),c,.11,(0,-.35,0));[s.cyl((X+q*.6,.4,.4),.07,.8,s.mat(KV,metal=.8,rough=.2),n=16) for q in(-1,1)];s.box((X+.2,-.35,1.4),(1.3,.26,.14),c,.06)
+    k=s.mat('#f0c8a4',rough=.6);s.sph((X-.95,.35,2.65),.36,k,n=28);s.sph((X-1.03,.42,2.76),.365,s.mat('#3b2418',rough=.85),(1,1,.82),22);s.sph((X-.4,.38,1.75),.45,s.mat('#ffb52e',rough=.8),(1.15,.95,1.2),28);s.cyl((X+.75,.38,1.28),.24,1.5,s.mat('#26364a',rough=.8),.1,Z12,24);s.cyl((X+.2,-.35,1.58),.11,1.25,k,.06,Z12,20)
+    s.cyl((2.2,.7,2.0),.05,4.0,s.mat(KV,metal=.85,rough=.18),n=16);s.cyl((2.2,.7,.06),.45,.1,s.mat('#26364a'),.03,n=32);vak(s,2.2,.45,3.1,1.25);s.line([(2.2,.4,2.4),(1.9,-.2,1.5),(1.2,-.6,1.2),(.55,-.45,1.65)],.045,s.mat('#d01430',rough=.2,e=.6),typ='NURBS');doktor(s,(-2.6,-.8,0),2.2,.5,'#ffb0d0');bez_odleskov();KAM(s,2.25,47);s.render('m1-dar-1',.4)
+if W=='dar2': # cesta, odber, oddych
+    s=P5();O=P3(s,(.7,1.15,.7),('#38c8ff','#ff4a5a','#2dffa6'));X,z=O[0];a=auto(s,'#ffb52e');a.location=(X,.5,z);a.scale=(.85,)*3;a.rotation_euler=(0,0,-.6);X,z=O[1];vak(s,X,.5,z+.85,1.35);X,z=O[2];m=s.mat('#8b5cf6',rough=.85);s.box((X,.65,z+.3),(1.5,.75,.34),m,.12);s.box((X,.98,z+.68),(1.5,.26,.8),m,.12);[s.box((X+q*.72,.65,z+.45),(.24,.78,.5),m,.1) for q in(-1,1)];osoba(s,(X-.1,.45,z+.1),'#2dc48a',1.3,.1,False);s.cyl((X+.5,.0,z+.2),.14,.24,s.mat('#ffffff',rough=.3,coat=.6),.03,n=24);KAM(s,1.9,46);s.render('m1-dar-2',.45)
+if W=='pam1': # senior a skladačka spomienok
+    s=P5();studio(s,.85,860);z=stupen(s,0,.9,.35,'#a98bff',2.3);H=z+2.2;K=('#38c8ff','#ffb52e','#ff6fa5','#2dc48a','#a98bff','#ff8a3c')
+    for r in range(3):
+        for j in range(4):
+            if (r,j) in((0,3),(0,2)):continue
+            X=(j-1.5)*.92;Zr=H+.92-r*.92;m=s.mat(K[(r*2+j)%6],rough=.3,coat=.7,e=.25);s.box((X,.9,Zr),(.88,.3,.88),m,.06)
+            if j<3 and (r,j+1) not in((0,3),(0,2)):s.cyl((X+.46,.9,Zr),.17,.31,m,.03,RX,28)
+            if r<2:s.cyl((X,.9,Zr-.46),.17,.31,m,.03,RX,28)
+    for X,Zr,rt,c in((1.35,H+1.95,.5,'#ff6fa5'),(2.35,H+1.15,-.35,'#ffb52e')):e=spoj(s,[s.box((0,0,0),(.8,.28,.8),s.mat(c,rough=.3,coat=.7,e=.35),.06),s.cyl((.42,0,0),.16,.29,s.mat(c,rough=.3,coat=.7,e=.35),.03,RX,28)]);e.location=(X,.7,Zr);e.rotation_euler=(0,rt,0)
+    senior(s,(-2.7,-1.0,0),'#1f7ae0',2.05,.4);lekarka(s,(2.7,-1.0,0),2.1,-.4);KAM(s,2.15,48);s.render('m1-pam-1',.4)
+if W=='pam2': # skladačka v ôsmich mestách
+    s=S('doplatky');D=MA()['gerontopsych'];assert D['pocet']==9 and D['miest']==8;relief(s,he=.6,st=[(90,'#2f2452'),(600,'#40306a'),(1500,'#75659c'),(2300,'#cfc3ea')],hranice='#c9b8ff');n=0
+    for g,p,(la,lo) in sorted(D['mesta'],key=lambda q:-q[2][0]):
+        x,y=xy(la,lo);h=vyska(la,lo);m=s.mat('#ffb52e',rough=.3,coat=.7,e=.8);k=.85+.25*(p-1);e=spoj(s,[s.box((0,0,.42),(.46,.16,.46),m,.04),s.cyl((.25,0,.42),.1,.165,m,.02,RX,24),s.cyl((0,0,.68),.1,.165,m,.02,RX,24),s.cyl((0,0,.09),.03,.2,m,n=10)]);e.location=(x,y,h);e.scale=(k,)*3;s.point((x,y-.5,h+.6),2.5,(1,.8,.4),.05);s.an(g,(x,y,h+.9*k));s.an('o_'+g,(x,y-.1,h));n+=p
+    assert n==9;mapa_svetla(s);s.cam((0,-14.2,12.4),(0,-.6,.25),48);s.render('m1-pam-2',.45)
+if W=='eur1': # recept s hviezdami EÚ, pas a kufor
+    s=P5();studio(s,.85,870);z=stupen(s,0,.8,.35,'#3a7bff',2.3);papier(s,(-.1,.8,z+1.95),2.9,3.7,'#1f3fb8',(0,0,0),'RECEPT',.42);hv=s.mat('#ffd23e',e=1.6)
+    for i in range(12):
+        a=i*math.pi/6;o=s.poly([((.15 if j%2==0 else .062)*math.sin(j*math.pi/5),(.15 if j%2==0 else .062)*math.cos(j*math.pi/5)) for j in range(10)][::-1],-.02,.02,hv,.002);o.rotation_euler=RX;o.location=(-.1+.78*math.sin(a),.66,z+2.15+.78*math.cos(a))
+    g=s.mat('#c3ccd6');[s.box((-.35+.0,.74,z+.85-i*.24),(2.0-.5*i,.03,.09),g) for i in range(2)];s.line([(.45,.72,z+.5),(.6,.72,z+.7),(.72,.72,z+.48),(.88,.72,z+.68),(1.05,.72,z+.52)],.022,s.mat('#1f3fb8'),typ='NURBS')
+    s.box((1.75,-.6,.62),(1.0,.5,1.15),s.mat('#ff8a3c',rough=.4,coat=.5),.1);[s.box((1.75+q*.3,-.86,.62),(.06,.03,1.1),s.mat('#c8550a')) for q in(-1,1)];s.line([(1.55,-.6,1.2),(1.55,-.6,1.42),(1.95,-.6,1.42),(1.95,-.6,1.2)],.035,s.mat('#26364a'));osoba(s,(-2.5,-1.1,0),'#2dc48a',2.0,.4,False);doktor(s,(2.9,-1.0,0),2.05,-.45);KAM(s,2.0,47);s.render('m1-eur-1',.4)
+if W=='eur2': # čo má byť na recepte: pacient, liečivo, lekár
+    s=P5();O=P3(s,(.7,1.15,.7),('#38c8ff','#ffd23e','#2dffa6'));X,z=O[0];osoba(s,(X,.5,z),'#ff8a3c',1.7,0,False);X,z=O[1];kapsula3(s,(X,.4,z+.95),.72,'#38c8ff','#ffffff',(0,.9,0));X,z=O[2];doktor(s,(X-.2,.5,z),1.7,0);pero(s,(X+.62,.2,z+.95),.85,(0,.35,0));KAM(s,1.9,46);s.render('m1-eur-2',.45)
