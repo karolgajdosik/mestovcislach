@@ -304,6 +304,9 @@ let _pam: { obce: Record<string, { n: number; unesco?: number; top: string[] }> 
 let _tra: { obce: Record<string, [number, number]> } | null | undefined;
 let _his: { od: string; roky: string[]; obce: Record<string, (number | null)[]> } | null | undefined;
 let _st22: { obce: Record<string, [string, string, number, number, number][]> } | null | undefined;
+/** LPIS (PPA): k = hektáre podľa kultúry, vym = orná pôda so známou plodinou (ha), p = hektáre plodín; okresy a sr.p v %. */
+export type Poda = { k: Record<string, number>; vym?: number; p?: Record<string, number> };
+let _pod: { rok: number; plodiny: Record<string, string>; zdroj: { nazov: string; diely: string; uzivanie: string }; okresy: Record<string, Record<string, number>>; obce: Record<string, Poda> } | null | undefined;
 let _kli: { obdobie: string; hotovo: boolean; sr: number[] | null; obce: Record<string, number[]> } | null | undefined;
 let _geo: { obce: Record<string, { n?: number; ha?: number; akt?: number; radon?: string }> } | null | undefined;
 export type ObrCommons = { u: string; a: string; l: string; lu: string; s: string };
@@ -338,6 +341,7 @@ export const maturitaInfo = () => (_mat === undefined ? (_mat = citaj('data', 'o
 export const mcInfo = () => (_mc === undefined ? (_mc = citaj('data', 'obce', 'mc.json')) : _mc);
 export const historiaInfo = () => (_his === undefined ? (_his = citaj('data', 'obce', 'historia.json')) : _his);
 export const starosta22Info = () => (_st22 === undefined ? (_st22 = citaj('data', 'obce', 'starosta2022.json')) : _st22);
+export const podaInfo = () => (_pod === undefined ? (_pod = citaj('data', 'obce', 'poda.json')) : _pod);
 export const klimaInfo = () => (_kli === undefined ? (_kli = citaj('data', 'obce', 'klima.json')) : _kli);
 export const geologiaInfo = () => (_geo === undefined ? (_geo = citaj('data', 'obce', 'geologia.json')) : _geo);
 export const rozpocetInfo = () => (_roz === undefined ? (_roz = citaj('data', 'obce', 'rozpocet.json')) : _roz);

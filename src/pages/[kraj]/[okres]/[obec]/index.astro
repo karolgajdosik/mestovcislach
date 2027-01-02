@@ -8,7 +8,7 @@ import '../../../../styles/stranka.css';
 import '../../../../styles/obce.css';
 import PoslatZnamemu from '../../../../components/PoslatZnamemu.astro';
 import Kalendar from '../../../../components/Kalendar.astro';
-import { kraje, obceKraja, odkaz, posledne, zmena10, km, webMesta, jeVacsia, idsPoslancov, kvizObce, urlObce, zmluvyObce, zmluvyInfo, obstaravanieObce, obstaravanieInfo, eurofondyObce, eiaObce, eiaWeb, KAT_EIA, hospodarenieObce, medianOkresu, medianPodobnych, skupinaVelkosti, SKUPINY_VELKOSTI, cistyDlh, type HospRok, nezamInfo, odpadInfo, skolyInfo, volbyInfo, pohybInfo, byvanieInfo, firmyInfo, sluzbyInfo, turizmusInfo, vlakyInfo, obyvateliaInfo, uzemieInfo, chraneneInfo, socialneInfo, okresyInfo, vekInfo, mesacneInfo, sodb2Info, kulturaInfo, wikiInfo, osmInfo, rozpocetInfo, t9Info, pamiatkyInfo, trasyInfo, historiaInfo, starosta22Info, klimaInfo, geologiaInfo, obrazkyInfo, maturitaInfo, ovzdusieInfo, jeMesto, type Obec } from '../../../../lib/obce';
+import { kraje, obceKraja, odkaz, posledne, zmena10, km, webMesta, jeVacsia, idsPoslancov, kvizObce, urlObce, zmluvyObce, zmluvyInfo, obstaravanieObce, obstaravanieInfo, eurofondyObce, eiaObce, eiaWeb, KAT_EIA, hospodarenieObce, medianOkresu, medianPodobnych, skupinaVelkosti, SKUPINY_VELKOSTI, cistyDlh, type HospRok, nezamInfo, odpadInfo, skolyInfo, volbyInfo, pohybInfo, byvanieInfo, firmyInfo, sluzbyInfo, turizmusInfo, vlakyInfo, obyvateliaInfo, uzemieInfo, chraneneInfo, socialneInfo, okresyInfo, vekInfo, mesacneInfo, sodb2Info, kulturaInfo, wikiInfo, osmInfo, rozpocetInfo, t9Info, pamiatkyInfo, trasyInfo, historiaInfo, starosta22Info, klimaInfo, podaInfo, geologiaInfo, obrazkyInfo, maturitaInfo, ovzdusieInfo, jeMesto, type Obec } from '../../../../lib/obce';
 import { skrat, skratStrany } from '../../../../lib/zastupitelstvo';
 import Por from '../../../../components/Por.astro';
 import OdberEmail from '../../../../components/OdberEmail.astro';
@@ -184,6 +184,15 @@ const uzI = uzemieInfo();
 const uz = uzI?.obce?.[o.kod] ?? null;
 const uzOkr = uzI?.okresy?.[o.okres] ?? {};
 const UZT: [string, string][] = [['les', 'Lesy'], ['orna', 'Orná pôda'], ['ttp', 'Lúky a pasienky'], ['zast', 'Zastavané plochy'], ['zahr', 'Záhrady'], ['vin', 'Vinice'], ['sad', 'Ovocné sady'], ['voda', 'Vodné plochy']];
+// poľnohospodárska pôda a plodiny (LPIS)
+const podI = podaInfo();
+const pod = podI?.obce?.[o.kod] ?? null;
+const PODT: [string, string][] = [['orna', 'Orná pôda'], ['ttp', 'Lúky a pasienky'], ['vin', 'Vinice'], ['sad', 'Ovocné sady'], ['ost', 'Iné (trvalé plodiny, chmeľnice)']];
+const podHa = pod ? Object.values(pod.k).reduce((a, b) => a + b, 0) : 0;
+const podPct = uz && podHa <= uz.ha ? (100 * podHa) / uz.ha : null;
+const podOkr = podI?.okresy?.[o.okres] ?? {};
+const podPl = pod?.vym ? Object.entries(pod.p ?? {}).filter(([k]) => k !== 'ine').map(([k, h]) => ({ k, n: podI!.plodiny[k] ?? k, h, pct: (100 * h) / pod.vym! })).slice(0, 8) : [];
+const ha = (n: number) => `${des(n, n < 100 ? 1 : 0)} ha`;
 const chr = chraneneInfo()?.obce?.[o.kod] ?? null;
 // sociálne služby
 const socI = socialneInfo();
@@ -375,7 +384,7 @@ const skratka = fakty.sort((a_, b_) => b_[0] - a_[0]).slice(0, 4).map(([, t_]) =
 // obsah sekcií (čipy) – rovnaké podmienky ako pri sekciách nižšie
 const BLOKY: [string, string, [string, string, unknown][]][] = [
   ['prakticky', 'Prakticky', [['video', 'Video', true], ['pocasie', 'Počasie', o.poloha], ['kalendar', 'Meniny a sviatky', true], ['volby', 'Voľby 2026', v], ['skoly', 'Školy', skI], ['sluzby', 'Služby', slu || vl || sluI || kul || os_], ['odpad', 'Odpad', odP && odI && odRok], ['pamiatky', 'Pamiatky', pam && pam.n > 0]]],
-  ['zivot', 'Ako sa tu žije', [['obyvatelia', 'Obyvatelia', rad.length > 2 || sklad.length > 0], ['pohyb', 'Pohyb', poh?.rad || poh?.vek != null], ['vek', 'Vek', vk && vkSpolu > 0], ['vzdelanie', 'Vzdelanie', oby?.vzd], ['domacnosti', 'Domácnosti', so2 && (so2.dom || so2.byty || so2.ekon)], ['byvanie', 'Domy a siete', byv], ['nezamestnanost', 'Práca', nez && nezI], ['firmy', 'Firmy', firP], ['okres-cisla', 'Okres', mzP || byP || neh || nro], ['podnebie', 'Podnebie', kli && kliI], ['kataster', 'Príroda', uz || chr || tra || geo], ['volby-celostatne', 'Ako sa volilo', celostatne.length > 0 || starsie.length > 0]]],
+  ['zivot', 'Ako sa tu žije', [['obyvatelia', 'Obyvatelia', rad.length > 2 || sklad.length > 0], ['pohyb', 'Pohyb', poh?.rad || poh?.vek != null], ['vek', 'Vek', vk && vkSpolu > 0], ['vzdelanie', 'Vzdelanie', oby?.vzd], ['domacnosti', 'Domácnosti', so2 && (so2.dom || so2.byty || so2.ekon)], ['byvanie', 'Domy a siete', byv], ['nezamestnanost', 'Práca', nez && nezI], ['firmy', 'Firmy', firP], ['okres-cisla', 'Okres', mzP || byP || neh || nro], ['podnebie', 'Podnebie', kli && kliI], ['kataster', 'Príroda', uz || chr || tra || geo], ['poda', 'Polia a lúky', pod], ['volby-celostatne', 'Ako sa volilo', celostatne.length > 0 || starsie.length > 0]]],
   ['peniaze', mesto ? 'Mesto a peniaze' : 'Obec a peniaze', [['hospodarenie', 'Rozpočet', hP || roz], ['eurofondy', 'Eurofondy', nfp || euf], ['obstaravanie', 'Obstarávanie', obst], ['zmluvy', 'Zmluvy', zmInfo], ['eia', 'Výstavba', eia]]],
 ];
 const obsah = BLOKY.map(([id, n, s_]) => ({ id, n, s: s_.filter(([, , ok]) => ok).map(([i, t_]) => ({ i, t: t_ })) })).filter((x) => x.s.length);
@@ -839,6 +848,25 @@ const temySc = [
       )}
       {tra && (tra[0] >= 1 || tra[1] >= 1) && <p class="pozn">Územím obce vedie {[tra[1] >= 1 ? `${fmt(Math.round(tra[1]))} km značených turistických trás` : null, tra[0] >= 1 ? `${fmt(Math.round(tra[0]))} km cyklotrás` : null].filter(Boolean).join(' a ')} (podľa OpenStreetMap).</p>}
       <details class="zdroj"><summary>Zdroj a poznámky</summary><p>Zdroj: ŠÚ SR – výmera územia a využitie pôdy podľa katastra nehnuteľností (STATdata pl5001rr); ŠOP SR – chránené územia a chránené stromy{geo ? '; ŠGÚDŠ – Atlas máp stability svahov 1 : 50 000 a mapa radónového rizika' : ''}{tra ? '; © prispievatelia OpenStreetMap – trasy' : ''}. Národný park, CHKO a vtáčie územie posudzujeme podľa polohy stredu obce, územia európskeho významu a maloplošné územia podľa hraníc obce (OpenStreetMap).</p></details>
+    </section>
+  )}
+
+  {pod && podI && (
+    <section class="card" id="poda">
+      <h2>Polia, lúky a plodiny {podI.rok}</h2>
+      <p class="pozn">Poľnohospodári tu obhospodarujú <strong>{ha(podHa)}</strong> pôdy{podPct != null ? <>, čo je <strong>{des(podPct, podPct < 10 ? 1 : 0)} %</strong> územia {mesto ? 'mesta' : 'obce'}</> : ''}.</p>
+      <ul class="ob-cisla">
+        {PODT.filter(([k]) => pod.k[k]).map(([k, n]) => <li><b>{ha(pod.k[k])}</b><span>{n}</span></li>)}
+      </ul>
+      {podPl.length > 0 && (
+        <>
+          <h3>Čo sa pestuje na ornej pôde</h3>
+          <ul class="ob-bary">
+            {podPl.map((x) => <li><span>{x.n}</span><span class="pruh" aria-hidden="true"><i style={`width:${x.pct.toFixed(1)}%`}></i></span><span class="num"><strong>{x.pct < 1 ? 'menej ako 1' : des(x.pct, 0)} %</strong> <Por x={x.pct} r={podOkr[x.k] ?? 0} kto="okres" /> <small>({ha(x.h)}, okres {des(podOkr[x.k] ?? 0, 0)} %)</small></span></li>)}
+          </ul>
+        </>
+      )}
+      <details class="zdroj"><summary>Zdroj a poznámky</summary><p>Zdroj: Pôdohospodárska platobná agentúra – LPIS {podI.rok}, <a href={podI.zdroj.diely} rel="noopener">diely pôdnych blokov</a> a <a href={podI.zdroj.uzivanie} rel="noopener">hranice užívania</a> (CC BY 4.0), vlastné spočítanie; hranice obcí © prispievatelia OpenStreetMap. Pole na hranici obcí sa delí podľa plochy. Plodiny sú z ornej pôdy, na ktorú poľnohospodári žiadali podpory{pod.vym ? ` (tu ${ha(pod.vym)})` : ''}; záhrady a neevidované políčka v údajoch nie sú. Čísla sa preto líšia od katastra, kde sa pôda vedie podľa úradného druhu pozemku.</p></details>
     </section>
   )}
 
