@@ -55,6 +55,10 @@ const scenaObr=(g,i,x,y,w,h)=>{g.drawImage(i,x,y,w,h);const W=i.naturalWidth,H=i
 const hlava=o=>`<h1 id="n" style="font-size:${o.velkostNadpisu??88}px">${pevne(o.nadpis)}</h1><h2 id="z" style="top:380px;font-size:64px">${pevne(o.zaver)}</h2>`;
 const strih=(t,k)=>{const v=os(t,k,k+.6);ukaz('n',(1-os(t,k-.35,k)));ukaz('z',v)};
 const hodnota=(v,o)=>`${o.znak??''}${fmt(v,o.miesta??0)}${o.jednotka?'\u00a0'+o.jednotka:''}`;
+// Strihy v hotovej scéne: zabery = [[od v s, x, y, priblíženie], …], x a y je stred záberu v obrázku scény, [od] = celok. Každý záber sa pomaly pohybuje.
+const zaber=(o,t,[m,x,y],ys)=>{const i=(o.zabery??[]).findLastIndex(z=>z[0]<=t),z=o.zabery?.[i];if(!z)return[m,x,y];
+ const d=t-z[0];if(z.length<2){const k=1+.045*d;return[m*k,540-(540-x)*k,960-(960-y)*k]}
+ const q=z[3]*(1+.055*d),s=(i%2?1:-1)*36*d;return[q,Math.min(0,Math.max(1080*(1-q),540+s-z[1]*q)),Math.min(0,ys-z[2]*q)]};
 window.SABLONY={
  // Rebríček od posledného po prvého, pruhy rastú podľa hodnoty
  rebricek:o=>{
@@ -70,7 +74,7 @@ window.SABLONY={
   return{dlzka:o.dlzka??12,nahlad:7.5,zdroj:o.zdroj,pozadie:'g',cakaj:()=>Promise.all([a,b,c].filter(Boolean).map(i=>i.decode())),
    html:hlava(o)+`<div id="r" style="left:66px;top:640px;font:700 ${o.velkost??170}px/1 JB;letter-spacing:-.06em;word-spacing:-.35em;color:var(--akc);white-space:nowrap;text-shadow:0 0 40px #030509"></div><div id="p" style="left:${o.vx??72}px;top:${o.vy??1310}px;width:${1008-(o.vx??72)}px;font-size:42px;line-height:1.18;font-weight:700;text-shadow:0 0 20px #030509,0 0 20px #030509">${o.viac?o.viac.map((x,i)=>`<span style="position:static;color:${x.farba};margin-right:44px">${x.nazov} <b id="q${i}" style="position:static;font:700 1.15em JB;letter-spacing:-.05em"></b></span>`).join(''):pevne(o.veta)}</div>`
     +body.map(([t,,,f],i)=>`<div id="b${i}" class="p b" style="translate:0 0;font-size:30px;line-height:1.15;text-align:center;color:${f??'#fff'};--f:${f??'#ffffff'}77">${t}</div>`).join(''),
-   kresli(g,t){const m=1+.07*t/12,x=1080*(1-m)/2,y=1920*(1-m)/2+(o.posun??0),k=o.naraz?2.4:o.rada?6.6:5.2,u=(t-1.4)/(k-1.4),q=o.rada?Math.max(0,Math.min(1,u)):os(t,1.4,k),z3=c?os(t,kon,kon+.8):0;scenaObr(g,a,x,y,1080*m,1920*m);
+   kresli(g,t){const M=1+.07*t/12,[m,x,y]=zaber(o,t,[M,1080*(1-M)/2,1920*(1-M)/2+(o.posun??0)],985),k=o.zabery?2.5:o.naraz?2.4:o.rada?6.6:5.2,u=(t-1.4)/(k-1.4),q=o.rada?Math.max(0,Math.min(1,u)):os(t,o.zabery?.3:1.4,k),z3=c?os(t,kon,kon+.8):0;scenaObr(g,a,x,y,1080*m,1920*m);
     if(o.naraz){g.globalAlpha=q;scenaObr(g,b,x,y,1080*m,1920*m)}else if(q>0){g.save();g.beginPath();g.rect(0,0,1080*q,1920);g.clip();scenaObr(g,b,x,y,1080*m,1920*m);g.restore()}
     if(z3){g.globalAlpha=z3;scenaObr(g,c,x,y,1080*m,1920*m)}
     g.globalAlpha=1;let z=g.createLinearGradient(0,0,0,820);z.addColorStop(0,'#030509f0');z.addColorStop(.6,'#030509b0');z.addColorStop(1,'#03050900');g.fillStyle=z;g.fillRect(0,0,1080,820);
@@ -107,7 +111,7 @@ window.SABLONY={
  kviz3d:o=>{if(o.pohyb)return window.SABLONY.kvizPohyb(o);const[a,b]=o.scena.map(f=>{const i=new Image;i.src=`grafika/${f}.jpg`;return i}),K=window.SABLONY.kviz(o),T0=1055;
   return{...K,pozadie:'g',cakaj:()=>Promise.all([a.decode(),b.decode()]),
    html:K.html.replace(/top:(815|995|1175)px/g,(_,y)=>`height:112px;font-size:48px;border-radius:34px;background:#0b1424d9;top:${T0+(y-815)/180*128}px`).replace('top:690px','top:1026px').replace('height:26px','height:14px'),
-   kresli(g,t){const m=1+.06*t/12,x=1080*(1-m)/2,y=840*(1-m)+(o.posun??0),q=os(t,6.4,7);scenaObr(g,a,x,y,1080*m,1920*m);if(q){g.globalAlpha=q;scenaObr(g,b,x,y,1080*m,1920*m);g.globalAlpha=1}
+   kresli(g,t){const M=1+.06*t/12,[m,x,y]=zaber(o,t,[M,1080*(1-M)/2,840*(1-M)+(o.posun??0)],720),q=o.zabery?.6+.4*os(t,6.4,7):os(t,6.4,7);scenaObr(g,a,x,y,1080*m,1920*m);if(q){g.globalAlpha=q;scenaObr(g,b,x,y,1080*m,1920*m);g.globalAlpha=1}
     let z=g.createLinearGradient(0,0,0,700);z.addColorStop(0,'#030509f0');z.addColorStop(.7,'#030509a0');z.addColorStop(1,'#03050900');g.fillStyle=z;g.fillRect(0,0,1080,700);
     z=g.createLinearGradient(0,1000,0,1920);z.addColorStop(0,'#03050900');z.addColorStop(.1,'#030509b0');g.fillStyle=z;g.fillRect(0,1000,1080,920);K.kresli(g,t)}}},
  // Otázka, tri možnosti, odpočet a odpoveď
