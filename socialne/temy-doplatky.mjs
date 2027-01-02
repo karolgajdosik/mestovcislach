@@ -43,17 +43,19 @@ export const TEMY = {
     };
   },
   'rovnaka-latka': (D) => {
-    const [mesiac, min, pri] = D.kosik, od = mesiac.split('-').reverse().map(Number).join('. '), z = `Zdroj: MZ SR, zoznam od 1. ${od}`, a = [1, 5, 10].map(D.rozdielAspon);
-    const rozdiel = Number(pri.replace(',', '.')) - Number(min.replace(',', '.'));
+    const [mesiac, min, pri] = D.kosik, z = `Zdroj: MZ SR, zoznam od ${D.zoznamDen}`, a = [1, 5, 10].map(D.rozdielAspon), N = [D.skupin, ...a];
+    const [m, q] = [min, pri].map((x) => Number(x.replace(',', '.'))), b2 = body('j4-lat-2'), b3 = body('j4-lat-3'), F = ['#8fd8ff', '#7dffc0', '#ffd27a', '#ff9a8c'];
     return {
+      // Scény j4-lat-2 a j4-lat-3 majú presný počet mincí a škatuliek, pri nových číslach ich treba vykresliť znova.
+      kontrola: mesiac === D.zoznamIso.slice(0, 7) && Math.round(m) === 49 && Math.round(q) === 112 && N.map((x) => Math.round(x / 10)).join() === '81,48,24,17',
       snimky: [
-        { typ: 'aObal', nadpis: 'Rovnaká látka, iný doplatok', karty: [['Najnižší doplatok', 'spolu za 42 bežných liekov', '? €'], ['Priemerný doplatok', 'spolu za 42 bežných liekov'], ['42 bežných liekov', 'z každého jedno balenie']], zdroj: z },
-        { typ: 'aZaver', nadpis: '42 bežných liekov spolu', karty: [[`${min} €`, 'pri najnižšom doplatku'], [`${pri} €`, 'pri priemernom doplatku']], zdroj: z },
-        { typ: 'aRebricek', bezPoradia: true, nadpis: 'Ako veľmi sa doplatky líšia', riadky: [['Skupiny s výberom', 'rovnaká látka, sila aj balenie', cis(D.skupin)], ...[1, 5, 10].map((e, i) => [`Rozdiel aspoň ${e} €`, 'medzi najnižším a najvyšším', cis(a[i])])], zdroj: `MZ SR, zoznam od ${D.zoznamDen}` },
+        { typ: 'g', obr: obr('j4-lat-1'), nadpis: 'Rovnaká látka,<br>iný doplatok', velkost: 92, html: `<div class="tmd" style="height:400px"></div>${veta('Účinná látka, sila aj veľkosť balenia sú rovnaké. Doplatok môže byť iný.', 1085)}`, zdroj: z },
+        { typ: 'g', obr: obr('j4-lat-2'), nadpis: '42 bežných liekov,<br>z každého jedno balenie', velkost: 70, html: `<div class="tmd" style="height:470px"></div>${[[min, 'pri najnižšom doplatku', F[1], 0], [pri, 'pri priemernom doplatku', F[2], 1]].map(([v, t, f, i]) => `<div style="left:${Math.round(b2[`d${i}`][0]) - 220}px;top:1012px;width:440px;text-align:center;font-size:34px;font-weight:700"><span style="position:static;display:block;font:700 92px/1.15 JB;letter-spacing:-.06em;color:${f}">${v}<span style="position:static;display:inline-block;width:.16em"></span>€</span>${t}</div>`).join('')}<div style="left:72px;top:1186px;width:936px;text-align:center;font-size:32px;color:#cfe3e6">1 minca = 1 € (zaokrúhlené)</div>`, zdroj: z },
+        { typ: 'g', obr: obr('j4-lat-3'), nadpis: 'Ako veľmi sa<br>doplatky líšia', velkost: 84, p: [...N.map((v, i) => [STRED(`<b>${cis(v)}</b>`), b3[`h${i}`][0], b3[`h${i}`][1] - [50, 50, 245, 225][i], 52, F[i], 1]), ...['s výberom', 'aspoň 1 €', 'aspoň 5 €', 'aspoň 10 €'].map((t, i) => [`<b>${t}</b>`, b3[`d${i}`][0], b3[`d${i}`][1] + 55, 29, F[i], 1])], html: `<div class="tmd" style="height:360px"></div>${veta(`Z ${cis(D.skupin)} skupín rovnakých liekov je v ${a[1]} rozdiel medzi najnižším a najvyšším doplatkom aspoň 5 €.`, 1055)}`, zdroj: z },
       ],
-      text: `Lieky s rovnakou látkou, silou aj veľkosťou balenia môžu mať rozdielny doplatok.\n\nZobrali sme 42 bežných liekov, z každého jedno balenie. Pri najnižších doplatkoch vyjdú spolu na ${min} €, pri priemerných na ${pri} €. Rozdiel je ${eur(rozdiel)}.\n\nV zozname ministerstva je ${cis(D.skupin)} skupín, v ktorých je z čoho vyberať. V ${a[1]} z nich je rozdiel aspoň 5 €.\n\nČi je zámena vhodná pre teba, povie lekár alebo lekárnik.\n\nZdroj: Ministerstvo zdravotníctva SR, výpočet doplatkyliekov.sk. Ide o najvyššie možné doplatky, lekáreň ich môže znížiť.`,
+      text: `Lieky s rovnakou látkou, silou aj veľkosťou balenia môžu mať rozdielny doplatok.\n\nZobrali sme 42 bežných liekov, z každého jedno balenie. Pri najnižších doplatkoch vyjdú spolu na ${min} €, pri priemerných na ${pri} €. Rozdiel je ${eur(q - m)}.\n\nV zozname ministerstva od ${D.zoznamDen} je ${cis(D.skupin)} skupín, v ktorých je z čoho vyberať. V ${a[1]} z nich je rozdiel medzi najnižším a najvyšším doplatkom aspoň 5 €.\n\nČi je zámena vhodná pre teba, povie lekár alebo lekárnik.\n\nZdroj: Ministerstvo zdravotníctva SR, výpočet doplatkyliekov.sk. Ide o najvyššie možné doplatky, lekáreň ich môže znížiť.`,
       tagy: `${TAGY} #lekaren #peniaze`,
-      popisy: ['Lieky s rovnakou látkou, silou aj balením môžu mať iný doplatok.', `42 bežných liekov vyjde na ${min} € pri najnižšom a ${pri} € pri priemernom doplatku.`, `Skupín s výberom je ${D.skupin}, rozdiel aspoň 5 € je v ${a[1]}.`],
+      popisy: ['Lekárnik za pultom s dvoma rovnakými baleniami lieku, pri jednom je jedna minca, pri druhom šesť.', `Regál so 42 liekmi a dve kôpky mincí: ${min} € pri najnižšom a ${pri} € pri priemernom doplatku.`, `Štyri veže zo škatuliek: skupín s výberom je ${D.skupin}, rozdiel aspoň 1 € je v ${a[0]}, aspoň 5 € v ${a[1]}, aspoň 10 € v ${a[2]}.`],
     };
   },
   'najdalej-do-lekarne': (D) => {
