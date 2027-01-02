@@ -1,5 +1,6 @@
 // Texty krátkych videí, obraz je v reels.js. Platia rovnaké pravidlá ako pre príspevky (pozri temy*.mjs). Bez adries webov, vetu s webom pridáva robot.
 import { body } from './grafika.mjs';
+import { MAREC } from './temy-fakticka-marec-reels.mjs';
 const cis = (v, d = 0) => v.toLocaleString('sk-SK', { minimumFractionDigits: d, maximumFractionDigits: d });
 
 // Popis posunutý od bodu, s vodiacou čiarou (pole body v šablóne scena)
@@ -2343,4 +2344,6 @@ export const REELS = {
     text: "Kto sa stará o to, aby schôdza parlamentu mohla prebehnúť?\n\nKancelária Národnej rady. Zabezpečuje odborné, organizačné a technické úlohy pre celú Národnú radu aj jej výbory, vedie parlamentnú dokumentáciu a tlačovú službu.\n\nNa webe má aj verejný archív, v ktorom si môžete pozrieť záznamy zo schôdzí.\n\nPozerali ste už niekedy schôdzu zo záznamu?\n\nZdroj: zákon č. 350/1996 Z. z. o rokovacom poriadku, § 143",
     tagy: "#slovensko #parlament #narodnarada #kancelaria #vedeliste",
   }),
+
+  ...MAREC,
 };

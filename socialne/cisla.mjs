@@ -143,3 +143,18 @@ Object.assign(CISLA, {
     return [`${z} zo ${l.length} poslancov`, `To je ${zo100(z, l.length)} percent`, `Mužov bolo ${l.length - z}.`];
   },
 });
+
+// 1. až 14. marca 2027. Slovo = tvary s malým písmenom a to isté slovo s veľkým na začiatku vety.
+const slovo = (p, kmen, konce) => p.tvary(kmen, konce) + sucet(konce.split(' ').map((k) => p.zaciatky[kmen[0].toUpperCase() + kmen.slice(1) + k.replace('-', '')] ?? 0));
+const umela = zapamataj((f) => { const o = {}; for (const x of prepisy(f).reci) if (x.kind !== 'Vstup predsedajúceho') o[x.start.slice(0, 4)] = (o[x.start.slice(0, 4)] ?? 0) + [...(x.text ?? '').matchAll(/(?<!\p{L})umel(?:á|ej|ú|ou) inteligenci(?:a|e|i|u|ou)(?!\p{L})/giu)].length; return o; });
+Object.assign(CISLA, {
+  'fakticka/jedlo-v-parlamente': (m, d, f) => { const p = prepisy(f); return [`• ${poradie({ chlieb: slovo(p, 'chl', 'ieb eba ebu ebe ebom eby ebov ebmi eboch'), maslo: slovo(p, 'masl', 'o a u e om á'), rožok: slovo(p, 'rož', 'ok ka ku kom ky kov kami koch kom'), káva: slovo(p, 'káv', 'a y e u ou -'), cukor: slovo(p, 'cuk', 'or ru re rom'), mlieko: slovo(p, 'mliek', 'o a u om') })}`]; },
+  'fakticka/milion-alebo-miliarda': (m, d, f) => { const p = prepisy(f); return [`milión ${cis(slovo(p, 'milión', '- a u e om y ov mi och'))}-krát`, `miliarda ${cis(slovo(p, 'miliar', 'da dy de du dou d dám dách dami') + slovo(p, 'miliárd', '- a y'))}-krát`]; },
+  'fakticka/umela-inteligencia': (m, d, f) => { const o = umela(f); return [`V roku 2024 to bolo ${o[2024]}-krát`, `v roku 2025 ${o[2025]}-krát`, `v roku 2026 ${o[2026]}-krát`]; },
+  'fakticka/doprava-v-sale': (m, d, f) => { const p = prepisy(f); return [`• ${poradie({ auto: slovo(p, 'aut', 'o a u e om á ám ách ami') + slovo(p, 'áut', '-'), vlak: slovo(p, 'vlak', '- u om y ov och mi'), lietadlo: slovo(p, 'lietadl', 'o a u e om á ám ách ami') + slovo(p, 'lietadiel', '-'), autobus: slovo(p, 'autobus', '- u e om y ov och mi'), bicykel: slovo(p, 'bicyk', 'el la li lom le lov loch lami lu'), loď: slovo(p, 'lo', 'ď de di ďou dí diam diach ďami') - p.dvojice(/vlajkov(?:á|ej|ú|ou) lo(?:ď|de|di|ďou)(?!\p{L})/giu) })}`]; },
+  'fakticka/kde-skoncili-navrhy': (m, d, f) => { const l = rad(f, 'extra/law', 1, 400), n = (g) => l.filter(g).length; return [`prešlo všetkými troma čítaniami ${n((x) => x.state === 'Redakcia' || x.stateNote === 'Zákon vyšiel v Zbierke zákonov')} návrhov`, `Ďalších ${n((x) => /nebude pokračovať/.test(x.stateNote ?? ''))} sa skončilo hneď v prvom čítaní`]; },
+  'fakticka/dni-v-tyzdni': (m, d, f) => {
+    const p = prepisy(f), bez = (o, k) => p.dvojice(new RegExp(`(?<!\\p{L})${o}(?:á|ej|ú|ou) (?:${k})(?!\\p{L})`, 'gu'));
+    return [`• ${poradie({ pondelok: slovo(p, 'pondel', 'ok ka ku kom ky kov kami koch'), utorok: slovo(p, 'utor', 'ok ka ku kom ky kov kami koch'), streda: slovo(p, 'stred', 'a u y ou') , štvrtok: slovo(p, 'štvrt', 'ok ka ku kom ky kov kami koch'), piatok: slovo(p, 'piat', 'ok ka ku kom ky kov kami koch'), sobota: slovo(p, 'sobot', 'a y e u ou ách ám ami') + slovo(p, 'sobôt', '-'), nedeľa: slovo(p, 'nede', 'ľa le ľu li ľou liach ľami') + slovo(p, 'nedieľ', '-') })}`];
+  },
+});
