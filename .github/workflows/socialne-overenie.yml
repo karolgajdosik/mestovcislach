@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       profily:
-        description: "Mená účtov oddelené čiarkou (najviac 250)"
+        description: "Mená účtov oddelené čiarkou (najviac 100, raz za hodinu a nie tesne pred zverejnením)"
         required: true
 
 permissions:
