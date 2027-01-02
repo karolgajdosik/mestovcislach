@@ -9,7 +9,7 @@ name: Automatická oprava chýb
 # Pokus o opravu toho istého workflowu najviac raz za 20 hodín.
 on:
   workflow_run:
-    workflows: ["Zmluvy mestských častí, miest a obcí (CRZ)", "OpenStreetMap", "Eurofondy obcí (Kohesio)", "Hospodárenie obcí (RÚZ)", "Hranice", "Katalógy miest", "Kontrola webu", "Kontrola kvízov", "Nočný test webu", "Život v mestách", "Obce – Testovanie 9 a rozpočty", "Obce – klíma (Open-Meteo)", "Obce – pamiatky pre prelet", "Obce – nezamestnanosť, odpad, školy", "Obstarávanie obcí (TED)", "E-mailové upozornenia", "Celoštátne dáta", "Týždenné štatistiky návštevnosti", "Komunálne voľby", "Výstavba, bývanie a krajské mestá", "Zber dát"]
+    workflows: ["Zmluvy mestských častí, miest a obcí (CRZ)", "OpenStreetMap", "Eurofondy obcí (Kohesio)", "Hospodárenie obcí (RÚZ)", "Hranice", "Katalógy miest", "Kontrola webu", "Kontrola kvízov", "Nočný test webu", "Život v mestách", "Obce – Testovanie 9 a rozpočty", "Obce – klíma (Open-Meteo)", "Obce – pamiatky pre prelet", "Obce – poľnohospodárska pôda (LPIS)", "Obce – nezamestnanosť, odpad, školy", "Obstarávanie obcí (TED)", "E-mailové upozornenia", "Celoštátne dáta", "Týždenné štatistiky návštevnosti", "Komunálne voľby", "Výstavba, bývanie a krajské mestá", "Zber dát"]
     types: [completed]
     branches: [main]
 

@@ -1,0 +1,54 @@
+name: Obce – poľnohospodárska pôda (LPIS)
+
+# PPA zverejňuje ročník koncom novembra; druhý termín zachytí oneskorenie alebo opravu súboru. Beh trvá ~10 min (stiahne ~800 MB).
+on:
+  schedule:
+    - cron: "17 5 10 1,12 *"
+  workflow_dispatch:
+  push:
+    branches: [main, "claude/project-thread-7n9av7"]
+    paths:
+      - "scripts/zber_obce_poda.py"
+      - ".github/workflows/obce-poda.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: obce-poda-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  poda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - run: pip install -r scripts/requirements.txt "pyogrio>=0.11"
+
+      - name: OSM výrez Slovenska (hranice obcí)
+        uses: ./.github/actions/osm
+
+      - name: Poľnohospodárska pôda a plodiny (PPA)
+        run: python scripts/zber_obce_poda.py
+
+      - name: Uložiť zmeny v dátach
+        run: |
+          git config user.name "mestovcislach-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/strazca_poklesu.py obce-poda || true  # pri nápadnom poklese ostane predošlá verzia
+          git add data/
+          if git diff --cached --quiet; then
+            echo "Žiadne nové dáta."
+          else
+            git commit -m "Dáta: obce – poľnohospodárska pôda $(date -u +%Y-%m-%d)"
+            for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push -q && break; sleep $((i * 5)); done
+            git fetch -q origin "$GITHUB_REF_NAME" && git diff --quiet HEAD FETCH_HEAD -- data || { echo "::error::Push dát zlyhal"; exit 1; }
+          fi
